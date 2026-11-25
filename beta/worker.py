@@ -3,7 +3,7 @@ import asyncio
 import signal
 from datetime import timedelta
 
-from sqlalchemy import select, update
+from sqlalchemy import select, update, func, text
 
 from beta.db import Job, Record, factory, now, put
 from beta.runtime import Superseded, reception
@@ -39,6 +39,9 @@ async def _run_job(sessions, id):
         elif kind == "evaluation":
             from beta.evaluation import evaluate
             await evaluate(sessions, id)
+        elif kind == 'summary':
+            from beta.memory import summarize
+            await summarize(sessions,id)
         elif kind == "followup":
             with sessions() as db:
                 job = db.get(Job, id)
@@ -78,9 +81,18 @@ async def worker(sessions, stop):
         active = {task for task in active if not task.done()}
         if len(active) < 2:
             with sessions() as db:
+                # Serialize claims across a rolling overlap of worker processes.
+                if db.bind.dialect.name == 'postgresql' and not db.scalar(text('SELECT pg_try_advisory_xact_lock(72819341)')):
+                    await asyncio.sleep(0.2)
+                    continue
+                running = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind=='reception'))
+                if running >= 2:
+                    await asyncio.sleep(0.2)
+                    continue
                 job = db.scalar(select(Job).where(Job.status == "queued", Job.kind == "reception").order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
-                if job is None and not active:
-                    job = db.scalar(select(Job).where(Job.status == "queued", Job.kind.in_(["learning", "candidate_check", "evaluation", "followup"])).order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
+                backgrounds = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind.in_(['learning','candidate_check','evaluation','followup','summary'])))
+                if job is None and not active and not backgrounds and not running:
+                    job = db.scalar(select(Job).where(Job.status == "queued", Job.kind.in_(["learning", "candidate_check", "evaluation", "followup", "summary"])).order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
                 if job:
                     job.status = "running"
                     job.lease_until = now() + timedelta(seconds=210)

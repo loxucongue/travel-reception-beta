@@ -44,6 +44,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history = list(db.scalars(select(Record).where(Record.owner == s.id, Record.kind == "message").order_by(Record.created_at, Record.id)))
         messages = [{"role": m.payload["role"], "content": (f"[event_id={m.id}] " if m.payload["role"] == "user" else "") + m.payload["content"]} for m in history[-40:]]
         messages.append({"role": "user", "content": "当前有来源需求（不是新客户发言）：" + json.dumps(s.payload.get("needs", {}), ensure_ascii=False)})
+        if s.payload.get('summary'):
+            messages.append({'role':'user','content':'历史摘要（以最新原始消息和需求纠正为准）：'+json.dumps(s.payload['summary'],ensure_ascii=False)})
     provider = provider_factory(config["provider"])
     first = None
     usage = []
@@ -92,6 +94,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     "release_id": s.payload["release_id"], "model": config["provider"], "usage": usage}, owner=s.id)
                 job.status = "completed"
                 job.result = {"message_id": m.id, "first_visible_seconds": first, "total_seconds": time.monotonic() - started, "rounds": round_index + 1, "usage": usage}
+                if len(history)>=11 and sum(m.payload['role']=='user' for m in history)%6==0:
+                    db.add(Job(kind='summary',dedup_key='summary:'+s.id+':'+str(s.revision),owner=s.id,payload={'revision':s.revision}))
                 db.commit()
             return
     raise ValueError("Tool round limit reached; task incomplete")

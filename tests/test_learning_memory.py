@@ -1,0 +1,69 @@
+import asyncio
+import json
+
+import pytest
+from sqlalchemy import select
+
+from beta.config import compile_release,seed_config
+from beta.db import Base,Job,Record,factory,public,put
+from beta.learning import learn,check_candidate
+from beta.memory import summarize
+
+
+@pytest.fixture
+def store(tmp_path):
+    e,s=factory('sqlite:///'+str(tmp_path/'learn.db'));Base.metadata.create_all(e);return s
+
+
+@pytest.mark.parametrize('category,change',[('fact','knowledge'),('communication','skill'),('context','developer_task')])
+def test_learning_routes_to_reviewable_changes(store,category,change):
+    with store() as db:
+        release=put(db,'release',compile_release(seed_config(),[]))
+        session=put(db,'session',{'mode':'zh_sales','release_id':release.id})
+        message=put(db,'message',{'role':'user','content':'这里是否含早餐？'},owner=session.id)
+        a=put(db,'annotation',{'message_id':'answer','rating':'problem','reason':'missing evidence','expected':'explain source','scope':['北京'],
+            'snapshot':{'release':public(release),'session':public(session),'events':[public(message)]}})
+        j=Job(kind='learning',dedup_key='learn',owner=a.id,status='running',payload={});db.add(j);db.commit();jid=j.id;mid=message.id
+    class Fake:
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            yield {'type':'text','text':json.dumps({'category':category,'title':'test candidate','explanation':'test only','change_type':change,
+                'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['北京'],'uncertainties':[]})}
+    asyncio.run(learn(store,jid,Fake))
+    with store() as db:
+        j=db.get(Job,jid);assert j.status=='completed'
+        candidate=db.get(Record,j.result['candidate_id'])
+        assert candidate.payload['status']=='awaiting_evaluation'
+        check=db.scalar(select(Job).where(Job.kind=='candidate_check'))
+        check.status='running';db.commit();checkid=check.id;cid=candidate.id
+    check_candidate(store,checkid)
+    with store() as db:
+        c=db.get(Record,cid)
+        assert c.payload['checks']['eligible'] is False
+        if change=='developer_task':
+            assert c.payload['status']=='review_required'
+            assert not c.payload.get('trial_release_id')
+        else:
+            assert db.get(Record,c.payload['trial_release_id']).payload['trial_only']
+            assert len(list(db.scalars(select(Job).where(Job.kind=='evaluation'))))==2
+        assert not db.scalar(select(Record).where(Record.kind=='deployment'))
+
+
+def test_late_summary_cannot_overwrite_correction(store):
+    with store() as db:
+        release=put(db,'release',compile_release(seed_config(),[]))
+        session=put(db,'session',{'release_id':release.id,'mode':'zh_sales','needs':{'party':2}})
+        message=put(db,'message',{'role':'user','content':'two people'},owner=session.id)
+        j=Job(kind='summary',dedup_key='summary',owner=session.id,status='running',payload={'revision':session.revision});db.add(j);db.commit()
+        jid,sid,mid=j.id,session.id,message.id
+    class Fake:
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            with store() as db:
+                s=db.get(Record,sid);s.revision+=1;s.payload={**s.payload,'needs':{'party':3}};db.commit()
+            yield {'type':'text','text':json.dumps({'summary':'two people','event_ids':[mid]})}
+    asyncio.run(summarize(store,jid,Fake))
+    with store() as db:
+        s=db.get(Record,sid)
+        assert s.payload['needs']['party']==3 and 'summary' not in s.payload
+        assert db.get(Job,jid).status=='cancelled'
