@@ -13,7 +13,7 @@ export function RouteAnnotationScope({routes,ids,onChange}:{routes:any[],ids:str
 export function RouteBinding({ids,onChange}:{ids:string[],onChange:(ids:string[])=>void}){
  const [routes,setRoutes]=useState<Doc[]>([]),[error,setError]=useState('');
  useEffect(()=>{api('/domain/route?limit=200').then(setRoutes).catch(e=>setError(String(e)))},[]);
- return <fieldset><legend>本版本绑定的线路</legend><p>待审核线路只能编译为演练候选；正式版本需完成资料审核。每次编译固定所选资料版本。</p>{error&&<p role="alert">{error}</p>}{routes.map(r=><label className="check" key={r.id}><input type="checkbox" checked={ids.includes(r.id)} onChange={e=>onChange(e.target.checked?[...ids,r.id]:ids.filter(id=>id!==r.id))}/>{r.data.name} · {r.data.status}</label>)}{!routes.some(r=>r.data.status==='reviewed')&&<p>尚无审核完成的线路。</p>}</fieldset>
+ return <fieldset><legend>本版本绑定的线路</legend><p>待审核线路只能编译为演练候选；正式版本需完成资料审核。每次编译固定所选资料版本。</p>{error&&<p role="alert">{error}</p>}{routes.map(r=><label className="check" key={r.id}><input type="checkbox" checked={ids.includes(r.id)} onChange={e=>onChange(e.target.checked?[...ids,r.id]:ids.filter(id=>id!==r.id))}/>{r.data.name} · {statusLabel(r.data.status)}</label>)}{!routes.some(r=>r.data.status==='reviewed')&&<p>尚无审核完成的线路。</p>}</fieldset>
 }
 function ApprovalButton({kind,item,busy,onApproved}:{kind:string,item:Doc,busy:boolean,onApproved:(item:Doc)=>Promise<void>}){
  if(!['offer','scenario'].includes(kind))return null;
