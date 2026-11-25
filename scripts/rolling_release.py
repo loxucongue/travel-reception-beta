@@ -42,6 +42,12 @@ run(['chmod','-R','a+rX',str(checkout)])
 run(['runuser','-u','reception-beta','--',str(root/'venv/bin/python'),'-c','import beta.api,beta.worker'],cwd=checkout,capture_output=True)
 port=18020 if state['port']==18019 else 18019
 env['RELEASE_SHA']=sha
+# Add comparison profiles without changing the settings pinned by old sessions.
+profiles=json.loads(env.get('MODEL_PROFILES','{}'))
+for name in ('flash','pro'):
+    if name in profiles:
+        profiles[name+'_low']={**profiles[name],'thinking':'enabled','reasoning_effort':'low'}
+env['MODEL_PROFILES']=json.dumps(profiles,separators=(',',':'))
 env.setdefault('BETA_BLOB_ROOT',str(root/'data/blobs'))
 blobroot=Path(env['BETA_BLOB_ROOT']).resolve()
 assert blobroot.is_relative_to(root/'data'),'Unexpected Beta blob root'
