@@ -33,9 +33,11 @@ with connect() as c:
     stdin,out,err=c.exec_command('python3 -c '+shlex.quote(source),timeout=90)
     inventory=json.loads(Path('private/inventory-before.json').read_text(encoding='utf8'))
     stdin.write(json.dumps({'containers_before':[item['Id'][:12]+' '+item['Name'].lstrip('/') for item in inventory['containers']],
-        'public_checks':json.loads(Path('private/public-acceptance.json').read_text()),
-        'entrances':json.loads(Path('private/public-after.json').read_text()),
-        'free_tests':33,'real_models_tested':False,'paid_cost_cny':0}))
+        'public_checks':json.loads(Path('private/paid-public-acceptance.json').read_text(encoding='utf8')),
+        'entrances':json.loads(Path('private/public-final.json').read_text(encoding='utf8')),
+        'free_tests':39,'real_models_tested':True,
+        'acceptance':json.loads(Path('output/acceptance-20261125/results.json').read_text(encoding='utf8')),
+        'summary_recheck':json.loads(Path('private/summary-recheck.json').read_text(encoding='utf8'))}))
     stdin.channel.shutdown_write()
     value,error=out.read().decode(),err.read().decode()
     if out.channel.recv_exit_status():raise RuntimeError(error)

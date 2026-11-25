@@ -34,7 +34,9 @@ if Path('private/learning-comparison.json').exists():
 if Path('private/public-load.json').exists():
     load=json.loads(Path('private/public-load.json').read_text(encoding='utf8'))
     summary['load']={'complete':load['complete'],'elapsed_seconds':load['elapsed_seconds'],'turns':len(load['results']),
-        'failed':sum(bool(r.get('failure') or r.get('job',{}).get('status')!='completed') for r in load['results'])}
+        'failed':sum(bool(r.get('failure') or r.get('job',{}).get('status')!='completed') for r in load['results']),
+        'client_complete_seconds':percentiles([r['wall_seconds'] for r in load['results'] if 'wall_seconds' in r]),
+        'server_first_text_seconds':percentiles([r.get('job',{}).get('result',{}).get('first_visible_seconds') for r in load['results']])}
     parts.append('<h2>公网持续演练</h2><pre>'+html.escape(json.dumps(summary['load'],ensure_ascii=False,indent=2))+'</pre>')
 if Path('private/load-resources.json').exists():
     resources=json.loads(Path('private/load-resources.json').read_text(encoding='utf8'))
