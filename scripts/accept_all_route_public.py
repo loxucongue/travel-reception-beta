@@ -43,6 +43,6 @@ with httpx.Client(timeout=240,headers={'Origin':'https://www.travlegu.com'}) as 
  assert c.post(base+'/api/logout',headers={'Origin':'https://invalid.example'}).status_code==403
  assert c.post(base+'/api/logout').status_code==200 and c.get(base+'/api/me').status_code==401
  checks.append('deep link, missing JS 404, CSRF, logout')
-result={'runtime':receipt['runtime'],'release_id':release['id'],'checks':checks,'model_spec':release['data']['model_spec'],'reply':replies[0]['data']['content'],'job':events[-1]}
+result={'runtime':httpx.get(base+'/api/health',timeout=30).json()['version'],'release_id':release['id'],'checks':checks,'model_spec':release['data']['model_spec'],'reply':replies[0]['data']['content'],'job':events[-1]}
 Path('private/all-route-public-acceptance.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps(result,ensure_ascii=False))
