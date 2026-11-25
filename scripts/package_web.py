@@ -2,6 +2,10 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
+
+# Never package a previous dist after a failed build.
+subprocess.run([shutil.which('npm.cmd') or shutil.which('npm'),'run','build'],cwd='frontend',check=True,timeout=120)
 
 source=Path('frontend/dist').resolve()
 target=Path('web').resolve()

@@ -32,7 +32,7 @@ parts.append('<div class="scroll">'+table(['线路','事实','模块','案例','
 parts.append('<p>素材共'+str(len(materials))+'项引用、'+str(len({m['sha256'] for m in materials}))+'份唯一文件，已校验'+str(sum(m['available'] for m in materials))+'项。原始发布文件和来源哈希保留；不迁移真实待发任务，不重放历史消息。上海没有最新启用产品资料，作为资料缺口处理，未虚构产品、价格或酒店。</p>')
 parts.append('''<p>资料完整保留与结构化覆盖率不同：少数线路有明确D1/D2编号可转换，其他路线仍以原始事实及模块提供，住宿城市/酒店/车程缺证据时为未知。北京价格按原表2026/2027；云南无明确年份，限当前参考。特殊团期、儿童及个别组合仍需复核，不能把价格条目数理解为所有可能报价都已覆盖。</p>
 <h2>与参考项目的关系</h2><p>参考 <a href="https://github.com/anthropics/commerce-agents">anthropics/commerce-agents</a> 的角色、技能、工具、执行器分离，接待与运营学习分开运行；技能先给目录、按需读取，长期摘要放回复之后。没有把多智能体讨论当作每轮必经流程。</p><p>本项目补齐独立PostgreSQL、来源和版本、持久化任务、鉴权分权、发布审核、预算与评测。当前本地只读资料工具仍按调用顺序执行，未照搬其全部提前执行/并行优化；没有性能证据前不承诺同等速度。未取得Claude调用凭据，因此Claude标记未测，不作优劣结论。</p>
-<h2>真实模型全线路评测</h2><p>同一冻结资料、同一评审模型比较Flash和Pro。每模型40个独立场景，含多轮与保留案例，关键场景重复3次。下列为模型评审结果，需结合人工抽查；未完成的模型不计算完整通过率。</p>''')
+<h2>真实模型全线路评测</h2><p>同一冻结资料、同一评审模型比较Flash和Pro。每模型40个独立场景，含多轮与保留案例。Flash关键场景重复3次；Pro在预算内先做同题单轮对照，未完成三次重复时不视为完整验收。下列为模型评审结果，需结合人工抽查；未完成的模型不计算完整通过率。</p>''')
 comparisons=[];details=[]
 for model in ('flash','pro'):
     record=load('output/all-route-acceptance/'+model+'.json')
@@ -46,7 +46,7 @@ for model in ('flash','pro'):
         verdict=case.get('model_assessment') or {}
         details.append('<details><summary>'+esc(model+' · '+case['case_id']+' · 第'+str(case['repeat']+1)+'次 · '+('可接受' if verdict.get('acceptable') and not case['failure'] else '未通过'))+'</summary><pre>'+esc(json.dumps({'dialogue':[{k:v for k,v in t.items() if k in ('input','output','metrics')} for t in case['dialogue']],'failure':case['failure'],'assessment':verdict},ensure_ascii=False,indent=2))+'</pre></details>')
     executed={c['case_id'] for c in cases if c.get('dialogue')}
-    comparisons.append([model,f"实际取得回复{len(executed)}/{data['independent_scenarios']}场景，记录{len(cases)}次",f"{data['acceptance_rate']:.1%}",data['critical_failures'],f"{statistics.median(first):.1f}s" if first else '无',f"{statistics.median(times):.1f}s" if times else '无'])
+    comparisons.append([model+' / 关键'+str(data.get('critical_repeats',3))+'次',f"实际取得回复{len(executed)}/{data['independent_scenarios']}场景，记录{len(cases)}次",f"{data['acceptance_rate']:.1%}",data['critical_failures'],f"{statistics.median(first):.1f}s" if first else '无',f"{statistics.median(times):.1f}s" if times else '无'])
 parts.append(table(['模型','完成量','模型评审可接受率','关键失败/运行失败','首字中位数','完整答复中位数'],comparisons))
 parts.append('''<p>人工抽查已发现：部分回复偏长；按景点顺序推测住宿节奏；儿童价格工具返回未确认后仍推算金额；日期明确未定后再次追问。评审模型自身也有误判，例如把附条件介绍误说成已经确认客户人数，因此不能直接把自动分数作为业务结论。最终正式发布必须结合原话、工具结果和真实动作逐项复核。</p>
 <h2>工程、部署及负载证据</h2>''')
