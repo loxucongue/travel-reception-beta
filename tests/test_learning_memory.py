@@ -80,8 +80,11 @@ def test_summary_repairs_invalid_source_once(store):
         db.add(job);db.commit();jid,sid,mid=job.id,session.id,message.id
     class Fake:
         calls=0
-        def __init__(self,_):pass
+        main_profile={'model':'test-main','protocol':'openai','thinking':'enabled'}
+        def __init__(self,_):self.cfg=Fake.main_profile
         async def stream(self,*args):
+            assert self.cfg['thinking']=='disabled'
+            assert Fake.main_profile['thinking']=='enabled'
             Fake.calls+=1
             yield {'type':'text','text':json.dumps({'summary':'two people','event_ids':['invented'] if Fake.calls==1 else [mid]})}
     asyncio.run(summarize(store,jid,Fake))
@@ -89,6 +92,7 @@ def test_summary_repairs_invalid_source_once(store):
         assert db.get(Job,jid).status=='completed'
         assert db.get(Record,sid).payload['summary']['event_ids']==[mid]
         assert Fake.calls==2
+        assert db.get(Job,jid).result['task_model_spec']['thinking']=='disabled'
 
 
 def test_learning_test_variants_cannot_contain_scripted_answers():

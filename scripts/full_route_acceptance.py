@@ -29,19 +29,25 @@ async def main():
         materials=json.loads(Path('seed/materials.json').read_text(encoding='utf8'))
         snapshot=compile_release(cfg,[],routes,offers=[{'id':'offer-'+o['id'],'data':o} for o in catalog['offers']],
             materials=[{'id':'material-'+m['id'],'data':m} for m in materials if m['id'] in required],trial=True)
-        marker='all-route-final-'+snapshot['digest']
+        repeats=int(os.getenv('BETA_CRITICAL_REPEATS','3'))
+        marker='all-route-final-'+snapshot['digest']+('' if repeats==3 else '-single')
         with sessions() as db:
             job=db.scalar(select(Job).where(Job.dedup_key==marker))
             if not job:
                 release=put(db,'release',snapshot,owner='isolated-acceptance')
                 job=Job(kind='evaluation',dedup_key=marker,owner=release.id,status='running',
-                    payload={'release_id':release.id,'judge_provider':'common_judge'})
+                    payload={'release_id':release.id,'judge_provider':'common_judge','critical_repeats':repeats})
                 db.add(job);db.commit()
             jid=job.id;complete=job.status=='completed'
+            if job.status=='paused':job.status='running';db.commit()
         print(model,'job',jid,'resumed' if complete else 'running',flush=True)
         if not complete:await evaluate(sessions,jid)
         with sessions() as db:
-            job=db.get(Job,jid);result=db.get(Record,job.result['evaluation_id'])
+            job=db.get(Job,jid)
+            if job.status!='completed':
+                print(model,job.status,'saved partial cases; no complete result',flush=True)
+                return
+            result=db.get(Record,job.result['evaluation_id'])
             (out/(model+'.json')).write_text(json.dumps(public(result),ensure_ascii=False,indent=2),encoding='utf8')
             print(model,'completed',result.payload['acceptance_rate'],'critical',result.payload['critical_failures'],flush=True)
 

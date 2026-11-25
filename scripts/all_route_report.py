@@ -45,7 +45,8 @@ for model in ('flash','pro'):
             tool.extend(turn.get('tool_evidence',[]))
         verdict=case.get('model_assessment') or {}
         details.append('<details><summary>'+esc(model+' · '+case['case_id']+' · 第'+str(case['repeat']+1)+'次 · '+('可接受' if verdict.get('acceptable') and not case['failure'] else '未通过'))+'</summary><pre>'+esc(json.dumps({'dialogue':[{k:v for k,v in t.items() if k in ('input','output','metrics')} for t in case['dialogue']],'failure':case['failure'],'assessment':verdict},ensure_ascii=False,indent=2))+'</pre></details>')
-    comparisons.append([model,f"{data['independent_scenarios']}场景/{len(cases)}次",f"{data['acceptance_rate']:.1%}",data['critical_failures'],f"{statistics.median(first):.1f}s" if first else '无',f"{statistics.median(times):.1f}s" if times else '无'])
+    executed={c['case_id'] for c in cases if c.get('dialogue')}
+    comparisons.append([model,f"实际取得回复{len(executed)}/{data['independent_scenarios']}场景，记录{len(cases)}次",f"{data['acceptance_rate']:.1%}",data['critical_failures'],f"{statistics.median(first):.1f}s" if first else '无',f"{statistics.median(times):.1f}s" if times else '无'])
 parts.append(table(['模型','完成量','模型评审可接受率','关键失败/运行失败','首字中位数','完整答复中位数'],comparisons))
 parts.append('''<p>人工抽查已发现：部分回复偏长；按景点顺序推测住宿节奏；儿童价格工具返回未确认后仍推算金额；日期明确未定后再次追问。评审模型自身也有误判，例如把附条件介绍误说成已经确认客户人数，因此不能直接把自动分数作为业务结论。最终正式发布必须结合原话、工具结果和真实动作逐项复核。</p>
 <h2>工程、部署及负载证据</h2>''')
