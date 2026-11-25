@@ -33,6 +33,7 @@ class Improvement(BaseModel):
     source_event_ids: list[str]
     scope: list[str]
     route_ids: list[str] = Field(default_factory=list)
+    replaces_facts: dict[str, list[str]] = Field(default_factory=dict, description='事实纠正时，用线路ID映射被替代的原事实ID；只引用冻结版本已有事实，新增知识无替代时为空。')
     uncertainties: list[str]
     validation_variants: list[Variant] = Field(min_length=2,max_length=6)
 
@@ -65,6 +66,12 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
     allowed = {e["id"] for e in frozen["events"]}
     def validate(improvement):
+        routes={r['data']['id']:r['data'] for r in frozen['release']['data'].get('routes',[])}
+        if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
+            raise ValueError('Only a factual knowledge correction can replace product facts')
+        for rid,ids in improvement.replaces_facts.items():
+            if rid not in improvement.route_ids or rid not in routes or not ids or not set(ids)<={f['id'] for f in routes[rid]['facts']}:
+                raise ValueError('Replacement facts must exist in the frozen operator-selected route')
         if not set(improvement.scope) <= set(data['scope']):
             raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
         if not set(improvement.route_ids)<=set(data.get('route_ids',[])):
@@ -114,6 +121,7 @@ def check_candidate(sessions, job_id):
                     'type':'case' if proposal.change_type == 'case' else 'fact', 'status':'candidate',
                     'source':'annotation:' + annotation.id, 'destinations':proposal.scope,
                     'route_ids':proposal.route_ids,
+                    'replaces_facts':proposal.replaces_facts,
                     'uncertainties':proposal.uncertainties, 'candidate_id':candidate.id})
                 trial_data = {**item.payload, 'status':'approved', 'trial_unreviewed':True}
                 snapshot['knowledge'].append({'id':item.id, 'data':trial_data})

@@ -80,6 +80,21 @@ def compile_release(config, knowledge, routes=None, *, materials=None, offers=No
             raise ValueError("Invalid validity interval")
     from beta.domain import Route,Material,Offer,Scenario
     routes=json.loads(json.dumps(routes or [],ensure_ascii=False))
+    # Corrections replace explicit facts only inside this immutable version.
+    # Keep the original text as retired evidence instead of accumulating contradictions.
+    route_map={r['data']['id']:r['data'] for r in routes}
+    replaced=set()
+    for item in knowledge:
+        data=item['data']
+        for rid,ids in data.get('replaces_facts',{}).items():
+            if rid not in data.get('route_ids',[]) or rid not in route_map or not ids:
+                raise ValueError('Fact replacement scope invalid')
+            facts={f['id']:f for f in route_map[rid]['facts']}
+            for fid in ids:
+                if fid not in facts or (rid,fid) in replaced:
+                    raise ValueError('Missing or conflicting fact replacement')
+                replaced.add((rid,fid))
+                facts[fid]['status']='retired'
     scenario_map={s['data']['id']:Scenario.model_validate(s['data']).model_dump(mode='json') for s in (scenarios or [])}
     if len(scenario_map)!=len(scenarios or []):raise ValueError('Duplicate scenario ID')
     for item in routes:

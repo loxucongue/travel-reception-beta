@@ -325,6 +325,8 @@ def create_app(url=None):
         type: str = Field(pattern="^(fact|case|material|itinerary_module|price)$")
         destinations: list[str]
         source: str = Field(min_length=1, max_length=2000)
+        route_ids: list[str] = Field(default_factory=list)
+        replaces_facts: dict[str, list[str]] = Field(default_factory=dict)
         valid_from: str | None = None
         valid_until: str | None = None
         price: Price | None = None

@@ -15,7 +15,7 @@ access=json.loads(access_path.read_text()) if access_path.exists() else {'userna
 with sessions() as db:
     actor=db.scalar(select(Record).where(Record.kind=='user',Record.owner==access['username']))
     if not actor:actor=put(db,'user',{'password':password_hash(access['password']),'role':'admin'},owner=access['username'])
-    catalogue=json.loads((root/'seed/catalog.json').read_text(encoding='utf8'))
+    catalogue=json.loads((root/'seed/catalog-separated.json').read_text(encoding='utf8'))
     materials=json.loads((root/'seed/materials.json').read_text(encoding='utf8'))
     result=import_catalog(db,catalogue,materials,actor.id)
     draft=db.get(Record,'browser-catalog-draft')
