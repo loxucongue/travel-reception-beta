@@ -34,6 +34,7 @@ header='Authorization: Basic '+base64.b64encode((data['username']+':'+data['pass
 env={**os.environ,'GIT_TERMINAL_PROMPT':'0','GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'http.extraHeader','GIT_CONFIG_VALUE_0':header}
 if not root.exists():
  subprocess.run(['git','clone','--quiet','--single-branch','--branch','codex/reception-beta','https://github.com/loxucongue/travel-reception-beta.git',str(root)],env=env,check=True,timeout=120)
+subprocess.run(['git','fetch','--quiet','origin',sha],cwd=root,env=env,check=True,timeout=120)
 subprocess.run(['git','checkout','--quiet','--detach',sha],cwd=root,check=True,timeout=30)
 actual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 assert actual==sha
