@@ -8,7 +8,7 @@ from beta.db import Job, Record, put
 
 SPECS = {
  "wait": ("仅定时触达评估可用：没有值得新增的内容就等待，不生成打扰客户的文字。", {"reason":"string"}),
- "search_knowledge": ("检索本版本已批准资料，使用产品范围与关键词；未检索到不等于产品没有该服务。", {"query": "string", "destination": "string"}),
+ "search_knowledge": ("检索本版本资料，返回有来源的片段。片段足以回答即可使用，截断或需完整条件时再read_knowledge。未检索到不等于没有该服务。", {"query": "string", "destination": "string"}),
  "read_knowledge": ("读取检索到的资料及其来源、适用条件。", {"id": "string"}),
  "load_skill": ("按需读取接待方法，技能不代表产品事实。", {"name": "string"}),
  "remember_need": ("只记录客户明确表达的需求，附本会话客户消息原话。广告容量、假设问题不能当实际人数或偏好。", {"key": "string", "value": "string", "status": "string", "source_id": "string", "quote": "string"}),
@@ -23,9 +23,14 @@ READ_ONLY = {"search_knowledge", "read_knowledge", "load_skill", "calculate_date
 
 
 def schemas(enabled):
-    return [{"type": "function", "function": {"name": name, "description": SPECS[name][0], "parameters": {
+    result=[{"type": "function", "function": {"name": name, "description": SPECS[name][0], "parameters": {
         "type": "object", "properties": {k: ({"type": v, "items": {"type": "string"}} if v == "array" else {"type": v}) for k, v in SPECS[name][1].items()},
         "required": list(SPECS[name][1]), "additionalProperties": False}}} for name in enabled]
+    for tool in result:
+        props=tool['function']['parameters']['properties']
+        if tool['function']['name']=='remember_need':props['status']['enum']=['known','undecided','declined']
+        if tool['function']['name']=='schedule_followup':props['purpose']['enum']=['contact_invitation','alternative_introduction','value_followup']
+    return result
 
 
 class Tools:
@@ -85,7 +90,8 @@ class Tools:
                 text = json.dumps(k, ensure_ascii=False).casefold()
                 score=(10 if q and q in text else 0)+sum(t in text for t in tokens)
                 result.append({"id": id, "title": k.get("title"), "type": k.get("type"), "destinations": k.get("destinations"),
-                    "retrieval_score":score,"match":"lexical" if score else "scope_only"})
+                    "retrieval_score":score,"match":"lexical" if score else "scope_only",
+                    'excerpt':k.get('content','')[:600],'excerpt_complete':len(k.get('content',''))<=600,'source':k.get('source')})
             result.sort(key=lambda item:item['retrieval_score'],reverse=True)
             # Scoped catalogue fallback is explicit; no-match never implies no service.
             if any(r['retrieval_score'] for r in result):

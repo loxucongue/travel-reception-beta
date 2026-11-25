@@ -69,3 +69,29 @@ def test_late_summary_cannot_overwrite_correction(store):
         s=db.get(Record,sid)
         assert s.payload['needs']['party']==3 and 'summary' not in s.payload
         assert db.get(Job,jid).status=='cancelled'
+
+
+def test_summary_repairs_invalid_source_once(store):
+    with store() as db:
+        release=put(db,'release',compile_release(seed_config(),[]))
+        session=put(db,'session',{'release_id':release.id,'needs':{}})
+        message=put(db,'message',{'role':'user','content':'two people'},owner=session.id)
+        job=Job(kind='summary',dedup_key='source-repair',owner=session.id,status='running',payload={'revision':session.revision})
+        db.add(job);db.commit();jid,sid,mid=job.id,session.id,message.id
+    class Fake:
+        calls=0
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            Fake.calls+=1
+            yield {'type':'text','text':json.dumps({'summary':'two people','event_ids':['invented'] if Fake.calls==1 else [mid]})}
+    asyncio.run(summarize(store,jid,Fake))
+    with store() as db:
+        assert db.get(Job,jid).status=='completed'
+        assert db.get(Record,sid).payload['summary']['event_ids']==[mid]
+        assert Fake.calls==2
+
+
+def test_learning_test_variants_cannot_contain_scripted_answers():
+    from beta.learning import Variant
+    with pytest.raises(ValueError):
+        Variant(kind='paraphrase',turns=['User: hello\nAssistant: approved answer'],rubric='check independently')

@@ -12,8 +12,15 @@ from beta.providers import Provider
 class Variant(BaseModel):
     model_config = ConfigDict(extra='forbid')
     kind: Literal['paraphrase','counterexample']
-    turns: list[str] = Field(min_length=1,max_length=6)
+    turns: list[str] = Field(min_length=1,max_length=6,description='仅客户发言序列，每个元素是一轮纯客户原话；禁止模拟助手回复、理想答案或用户/助手角色前缀')
     rubric: str = Field(min_length=1,max_length=1000)
+
+    @model_validator(mode='after')
+    def customer_only_format(self):
+        import re
+        if any(re.match(r'^\s*(用户|客户|助手|user|assistant)\s*[:：]',t,re.I) for t in self.turns):
+            raise ValueError('Test turns must be customer messages only, without role-labelled scripted dialogue or assistant answers')
+        return self
 
 
 class Improvement(BaseModel):
