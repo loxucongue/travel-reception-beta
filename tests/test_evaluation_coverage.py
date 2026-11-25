@@ -33,3 +33,35 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
         result=db.get(Record,db.get(Job,jid).result['evaluation_id']).payload
         assert result['complete_suite']==(repeats==3)
         assert not result['eligible']
+
+
+@pytest.mark.parametrize('exhaust_at',['reception','judge'])
+def test_budget_exhaustion_preserves_incomplete_case_and_stops_batch(env,monkeypatch,exhaust_at):
+    import beta.evaluation as module
+    import beta.route_scenarios
+    from beta.budget import BudgetExhausted
+    cases=[{'id':str(n),'mode':'zh_sales','turns':['question'],'rubric':'test','critical':True,'held_out':False} for n in range(2)]
+    monkeypatch.setattr(beta.route_scenarios,'scenarios',lambda _:cases)
+    seen=[]
+    async def reception(sessions,jid,provider_factory):
+        seen.append(jid)
+        if exhaust_at=='reception':raise BudgetExhausted('no request sent')
+        with sessions() as db:
+            j=db.get(Job,jid);m=put(db,'message',{'role':'assistant','content':'preserve this answer'},owner=j.owner)
+            j.status='completed';j.result={'message_id':m.id};db.commit()
+    monkeypatch.setattr(module,'reception',reception)
+    class Judge:
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            raise BudgetExhausted('no request sent')
+            yield
+    with env[1]() as db:
+        r=put(db,'release',{'digest':'test','routes':[{}],'config':{'provider':'test'},'knowledge':[]})
+        j=Job(kind='evaluation',dedup_key='budget-'+exhaust_at,status='running',owner=r.id,payload={'release_id':r.id})
+        db.add(j);db.commit();jid=j.id
+    asyncio.run(evaluate(env[1],jid,Judge))
+    with env[1]() as db:
+        assert db.get(Job,jid).status=='paused' and len(seen)==1
+        assert not list(db.scalars(select(Record).where(Record.kind.in_(['evaluation','evaluation_case']))))
+        partial=db.scalar(select(Record).where(Record.kind=='evaluation_incomplete',Record.owner==jid)).payload
+        assert not partial['complete'] and len(partial['dialogue'])==(exhaust_at=='judge')

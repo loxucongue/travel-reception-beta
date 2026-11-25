@@ -10,6 +10,10 @@ from sqlalchemy import select
 
 async def main():
     sessions=environment()
+    if os.getenv('BETA_HELD_OUT_FIRST')=='1':
+        import beta.route_scenarios as case_module
+        original=case_module.scenarios
+        case_module.scenarios=lambda snapshot:sorted(original(snapshot),key=lambda c:not c.get('held_out'))
     catalog=json.loads(Path('seed/catalog-separated.json').read_text(encoding='utf8'))
     extraction=json.loads(Path('private/fact-extraction-report.json').read_text(encoding='utf8'))
     if extraction['unextracted']:raise RuntimeError('Finish missing extraction batches before all-route acceptance')
@@ -41,7 +45,22 @@ async def main():
             jid=job.id;complete=job.status=='completed'
             if job.status=='paused':job.status='running';db.commit()
         print(model,'job',jid,'resumed' if complete else 'running',flush=True)
-        if not complete:await evaluate(sessions,jid)
+        if not complete:
+            async def protect_budget():
+                while True:
+                    await asyncio.sleep(15)
+                    with sessions() as db:
+                        budget=db.get(Record,'model-budget').payload
+                        job=db.get(Job,jid)
+                        if job.status!='running':return
+                        if budget['limit_cny']-budget['reserved_cny']<0.75:
+                            job.status='paused';job.payload={**job.payload,'pause_reason':'budget buffer; finish current case, preserve remaining coverage as incomplete'};db.commit();return
+            monitor=asyncio.create_task(protect_budget())
+            try:await evaluate(sessions,jid)
+            finally:
+                monitor.cancel()
+                try:await monitor
+                except asyncio.CancelledError:pass
         with sessions() as db:
             job=db.get(Job,jid)
             if job.status!='completed':

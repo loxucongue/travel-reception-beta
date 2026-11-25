@@ -9,6 +9,19 @@ from sqlalchemy import select
 from beta.db import Job, Record, now, put, uid
 from beta.providers import Provider
 from beta.runtime import reception
+from beta.budget import BudgetExhausted
+
+
+def pause_for_budget(sessions,job_id,case,repeat,session_id,outputs,error,turn_id=None):
+    with sessions() as db:
+        job=db.get(Job,job_id)
+        job.status='paused';job.error=str(error)
+        put(db,'evaluation_incomplete',{'case_id':case['id'],'repeat':repeat,'session_id':session_id,
+            'dialogue':outputs,'reason':'budget_exhausted','complete':False},owner=job_id)
+        job.result={**job.result,'incomplete_case':case['id'],'pause_reason':'budget_exhausted'}
+        if turn_id:
+            turn=db.get(Job,turn_id);turn.status='blocked';turn.error=str(error)
+        db.commit()
 
 
 class Verdict(BaseModel):
@@ -79,6 +92,9 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
                 turn_id = j.id
             try:
                 await reception(sessions, turn_id, provider_factory)
+            except BudgetExhausted as exc:
+                pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc,turn_id)
+                return
             except Exception as exc:
                 failure = type(exc).__name__ + ": " + str(exc)[:200]
                 with sessions() as db:
@@ -99,6 +115,9 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
             try:
                 verdict=(await generate(provider_factory(judge_profile),prompt,
                     {'rubric':case['rubric'],'dialogue':outputs,'knowledge':snapshot['knowledge']},Verdict.model_json_schema(),Verdict,1800)).model_dump()
+            except BudgetExhausted as exc:
+                pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc)
+                return
             except Exception as exc:
                 failure='Evaluator '+type(exc).__name__+': '+str(exc)[:150]
         result = {"case_id": case["id"], "held_out": case["held_out"], "repeat": repeat, "session_id": sid,

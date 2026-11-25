@@ -20,12 +20,17 @@ with sessions() as db:
  jobs=[{'kind':j.kind,'status':j.status,'error':j.error,'created_at':j.created_at.isoformat(),'result':j.result} for j in db.scalars(select(Job).where(Job.created_at>=datetime.fromisoformat(cutoff)))]
  rows=[list(r) for r in db.execute(select(Record.kind,func.count()).where(Record.kind.in_(['route','material','offer','scenario','customer','trip'])).group_by(Record.kind))]
  budget=db.get(Record,'model-budget').payload
+ queue=[list(r) for r in db.execute(select(Job.kind,Job.status,func.count()).group_by(Job.kind,Job.status))]
 manifest=json.loads((checkout/'web/manifest.json').read_text())
 assert all(hashlib.sha256((checkout/'web'/p).read_bytes()).hexdigest()==h for p,h in manifest.items())
-data={'runtime':state,'records':rows,'jobs_since_cutover':jobs,'server_budget':budget,'web_manifest_verified':True,
+oom=subprocess.run(['journalctl','-k','--since',cutoff,'--grep','Out of memory|Killed process|oom-kill','--no-pager'],text=True,capture_output=True)
+if oom.returncode not in (0,1) or oom.stderr.strip():raise RuntimeError('Could not inspect kernel OOM records: '+oom.stderr[:300])
+data={'runtime':state,'records':rows,'jobs_since_cutover':jobs,'queue':queue,'server_budget':budget,'web_manifest_verified':True,
  'backup':json.loads((root/'backups'/('release-'+state['sha'][:8])/'manifest.json').read_text()),
  'memory':subprocess.check_output(['free','-m'],text=True),'disk':subprocess.check_output(['df','-h',str(root)],text=True),
  'active_units':subprocess.check_output(['systemctl','is-active',state['api'],state['worker']],text=True),
+ 'unit_resources':subprocess.check_output(['systemctl','show',state['api'],state['worker'],'-p','Id,MainPID,NRestarts,MemoryCurrent,MemoryPeak,Result'],text=True),
+ 'kernel_oom_since_cutover':{'exit_code':oom.returncode,'output':oom.stdout},
  'recent_service_log':subprocess.check_output(['journalctl','-u',state['api'],'-u',state['worker'],'--since',cutoff,'-n','30','--no-pager'],text=True)}
 (root/'evidence/all-route-final.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
 print(json.dumps(data,ensure_ascii=False))

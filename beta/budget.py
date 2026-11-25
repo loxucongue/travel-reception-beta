@@ -6,6 +6,10 @@ from sqlalchemy import select, text
 from beta.db import Record, factory, put, uid
 
 
+class BudgetExhausted(ValueError):
+    """No request was sent; stop the batch without inventing failed answers."""
+
+
 def reserve(profile, amount=None):
     amount = amount if amount is not None else profile.get("max_request_cny")
     if not isinstance(amount, (float, int)) or amount <= 0:
@@ -19,7 +23,7 @@ def reserve(profile, amount=None):
             raise ValueError("Paid model budget has not been approved")
         spent = float(budget.payload.get("reserved_cny", 0))
         if spent + amount > float(budget.payload["limit_cny"]):
-            raise ValueError("Model budget exhausted; no request sent")
+            raise BudgetExhausted("Model budget exhausted; no request sent")
         budget.payload = {**budget.payload, "reserved_cny": spent + amount}
         r = put(db, "cost", {"reserved_cny": amount, "model": profile["model"], "status": "reserved"})
         db.commit()
