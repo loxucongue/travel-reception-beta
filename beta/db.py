@@ -66,8 +66,9 @@ def put(db, kind, payload, owner="", id=None):
 
 
 def public(item):
+    timestamp = item.created_at if item.created_at.tzinfo else item.created_at.replace(tzinfo=timezone.utc)
     return {"id": item.id, "kind": item.kind, "owner": item.owner, "revision": item.revision,
-            "created_at": item.created_at.isoformat(), "data": item.payload}
+            "created_at": timestamp.isoformat(), "data": item.payload}
 
 
 def initialize(engine):
