@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--resume-route',action='store_true')
     parser.add_argument('--retire-test-stack',action='store_true')
     parser.add_argument('--rolling',action='store_true')
+    parser.add_argument('--fetch-only',action='store_true')
     args=parser.parse_args()
     sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     if subprocess.check_output(['git','status','--porcelain'],text=True).strip():
@@ -46,6 +47,7 @@ print(json.dumps({'checkout':str(root),'sha':actual}))
         if out.channel.recv_exit_status():raise RuntimeError(errors[:600])
         print(result)
         root=json.loads(result)['checkout']
+        if args.fetch_only:return
         # Managed remote unit continues if the SSH connection is interrupted.
         unit='reception-beta-bootstrap-'+sha[:8]
         script='rolling_release.py' if args.rolling else 'retire_test_stack.py' if args.retire_test_stack else 'resume_initial_route.py' if args.resume_route else 'bootstrap_remote.py'

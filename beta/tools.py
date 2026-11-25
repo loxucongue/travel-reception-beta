@@ -7,6 +7,7 @@ from beta.db import Job, Record, put
 
 
 SPECS = {
+ "wait": ("仅定时触达评估可用：没有值得新增的内容就等待，不生成打扰客户的文字。", {"reason":"string"}),
  "search_knowledge": ("检索本版本已批准资料，使用产品范围与关键词；未检索到不等于产品没有该服务。", {"query": "string", "destination": "string"}),
  "read_knowledge": ("读取检索到的资料及其来源、适用条件。", {"id": "string"}),
  "load_skill": ("按需读取接待方法，技能不代表产品事实。", {"name": "string"}),
@@ -63,6 +64,8 @@ class Tools:
         return result
 
     def _run(self, name, a):
+        if name == 'wait':
+            return {'wait':True,'reason':a['reason'],'rehearsal_only':True}
         if name == "load_skill":
             if a["name"] not in self.config["skills"]:
                 raise ValueError("Unknown skill")
@@ -72,12 +75,21 @@ class Tools:
                 raise ValueError('Destination outside this release scope')
             q = a["query"].casefold().strip()
             result = []
+            import re
+            tokens=set(re.findall(r'[a-z0-9]+',q))
+            chinese=''.join(re.findall(r'[\u3400-\u9fff]',q))
+            tokens.update(chinese[i:i+2] for i in range(max(0,len(chinese)-1)))
             for id, k in self.knowledge.items():
                 if a["destination"] and k.get('destinations') and a["destination"] not in k["destinations"]:
                     continue
                 text = json.dumps(k, ensure_ascii=False).casefold()
-                if not q or q in text or any(t in text for t in q.split()):
-                    result.append({"id": id, "title": k.get("title"), "type": k.get("type"), "destinations": k.get("destinations")})
+                score=(10 if q and q in text else 0)+sum(t in text for t in tokens)
+                result.append({"id": id, "title": k.get("title"), "type": k.get("type"), "destinations": k.get("destinations"),
+                    "retrieval_score":score,"match":"lexical" if score else "scope_only"})
+            result.sort(key=lambda item:item['retrieval_score'],reverse=True)
+            # Scoped catalogue fallback is explicit; no-match never implies no service.
+            if any(r['retrieval_score'] for r in result):
+                result=[r for r in result if r['retrieval_score']]
             self.seen.update(x["id"] for x in result[:8])
             return result[:8]
         if name == "read_knowledge":

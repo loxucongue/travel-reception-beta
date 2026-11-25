@@ -55,18 +55,19 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "事实纠正必须保留产品范围、来源和待核实项；记忆/执行缺陷生成开发任务。"
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
         "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
-    text = ""
-    async for event in provider_factory(model).stream(system, [{"role": "user", "content": json.dumps(data, ensure_ascii=False)}], [], 2200, 90):
-        if event["type"] == "text":
-            text += event["text"]
-    improvement = Improvement.model_validate_json(text)
-    if not set(improvement.scope) <= set(data["scope"]):
-        raise ValueError("Candidate expanded annotated scope")
     allowed = {e["id"] for e in frozen["events"]}
-    if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
-        raise ValueError("Candidate lacks valid frozen event evidence")
-    if improvement.category in ("execution", "context") and improvement.change_type != "developer_task":
-        raise ValueError("Execution and memory defects require development review")
+    def validate(improvement):
+        if not set(improvement.scope) <= set(data['scope']):
+            raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
+        if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
+            raise ValueError('source_event_ids must reference frozen event IDs')
+        if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
+            raise ValueError('Execution and memory defects require developer_task')
+    schema=Improvement.model_json_schema()
+    schema['properties']['scope']['items']['enum']=data['scope']
+    schema['properties']['source_event_ids']['items']['enum']=sorted(allowed)
+    from beta.structured import generate
+    improvement=await generate(provider_factory(model),system,data,schema,Improvement,validator=validate)
     with sessions() as db:
         job = db.get(Job, job_id)
         c = put(db, "candidate", {"annotation_id": job.owner, "status": "awaiting_evaluation",

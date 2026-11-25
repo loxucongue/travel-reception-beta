@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 TOOLS = {"search_knowledge", "read_knowledge", "load_skill", "remember_need", "calculate_dates",
-         "quote", "plan_itinerary", "select_material", "schedule_followup", "handoff"}
+         "quote", "plan_itinerary", "select_material", "schedule_followup", "handoff", "wait"}
 
 
 class Mode(BaseModel):
@@ -24,6 +24,8 @@ class Policy(BaseModel):
     max_output_tokens: int = Field(1800, ge=100, le=4096)
     daily_followups: int = Field(1, ge=0, le=1)
     timezone: str = "Asia/Taipei"
+    quiet_start: int = Field(1, ge=0, le=23)
+    quiet_end: int = Field(7, ge=0, le=23)
 
 
 class Release(BaseModel):

@@ -43,19 +43,29 @@ async def _run_job(sessions, id):
             from beta.memory import summarize
             await summarize(sessions,id)
         elif kind == "followup":
+            ready=False
             with sessions() as db:
                 job = db.get(Job, id)
                 s = db.get(Record, job.owner)
                 if not s or s.revision != job.payload['revision'] or s.payload.get('handoff'):
                     job.status = 'cancelled'
                 else:
-                    # A due task is a rehearsal review event, not a successful customer send.
-                    put(db, 'progress', {'name':'followup_due','purpose':job.payload['purpose'],
-                        'result':{'status':'review_due','rehearsal_only':True}},owner=s.id)
-                    s.payload = {**s.payload, 'followup':{**s.payload.get('followup',{}),'status':'review_due'}}
-                    job.status = 'completed'
-                    job.result = {'rehearsal_review_due':True,'sent':False}
+                    from zoneinfo import ZoneInfo
+                    from datetime import datetime
+                    config=db.get(Record,s.payload['release_id']).payload['config']
+                    policy=config['policy'];local=now().astimezone(ZoneInfo(policy['timezone']))
+                    start,end=policy.get('quiet_start',1),policy.get('quiet_end',7)
+                    quiet=(start<=local.hour<end) if start<end else (local.hour>=start or local.hour<end) if start!=end else False
+                    last=s.payload.get('last_followup_at')
+                    same_day=last and datetime.fromisoformat(last).astimezone(local.tzinfo).date()==local.date()
+                    if quiet:
+                        job.status='scheduled';job.available_at=now()+timedelta(minutes=30);job.lease_until=None
+                    elif same_day or not policy['daily_followups'] or (job.payload['purpose']=='contact_invitation' and not config['modes'][s.payload['mode']]['proactive_contact']):
+                        job.status='cancelled';job.result={'sent':False,'reason':'current_policy'}
+                    else:ready=True
                 db.commit()
+            if ready:
+                await reception(sessions,id)
         else:
             raise ValueError("Unsupported job kind")
     except Superseded:

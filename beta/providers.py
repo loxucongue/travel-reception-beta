@@ -32,7 +32,6 @@ class Provider:
     async def stream(self, system, messages, tools, max_tokens, timeout):
         from beta.budget import reserve, settle
         c = self.cfg
-        reservation = reserve(c)
         usages = []
         completed = False
         key = os.environ[c["key_env"]]
@@ -58,8 +57,16 @@ class Provider:
                     "stream_options": {"include_usage": True}, "messages": [{"role": "system", "content": system}, *messages]}
             if tools:
                 body["tools"] = tools
+            if c.get('thinking') == 'disabled':
+                body['thinking'] = {'type':'disabled'}
             headers = {"Authorization": f"Bearer {key}"}
             path = "/chat/completions"
+        prices=c.get('prices_cny_million')
+        # UTF-8 byte length plus framing is a conservative text-token bound.
+        amount=None
+        if prices:
+            amount=((len(json.dumps(body,ensure_ascii=False).encode('utf8'))+4096)*prices['input']+max_tokens*prices['output'])/1e6
+        reservation=reserve(c, amount)
         calls = {}
         async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
             async with client.stream("POST", c["base_url"].rstrip("/") + path, headers=headers, json=body) as response:
