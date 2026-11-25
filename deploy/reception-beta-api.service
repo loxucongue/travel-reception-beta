@@ -1,0 +1,22 @@
+[Unit]
+Description=Travel reception Beta rehearsal API
+After=network.target docker.service
+
+[Service]
+User=reception-beta
+Group=reception-beta
+WorkingDirectory=/opt/reception-beta/current
+EnvironmentFile=/opt/reception-beta/config/runtime.env
+ExecStart=/opt/reception-beta/venv/bin/uvicorn beta.api:create_app --factory --host 127.0.0.1 --port 18019 --workers 1 --timeout-graceful-shutdown 180
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=200
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/reception-beta/data
+MemoryMax=240M
+CPUQuota=60%
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,79 @@
+import os
+from functools import lru_cache
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from sqlalchemy import JSON, DateTime, Integer, String, Text, UniqueConstraint, create_engine, inspect, text
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def uid():
+    return uuid4().hex
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Record(Base):
+    """Versioned document store. Immutable event/version kinds are API-enforced."""
+    __tablename__ = "records"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=uid)
+    kind: Mapped[str] = mapped_column(String(32), index=True)
+    owner: Mapped[str] = mapped_column(String(64), default="", index=True)
+    revision: Mapped[int] = mapped_column(Integer, default=1)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Job(Base):
+    __tablename__ = "jobs"
+    __table_args__ = (UniqueConstraint("dedup_key"),)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=uid)
+    kind: Mapped[str] = mapped_column(String(32), index=True)
+    dedup_key: Mapped[str] = mapped_column(String(160))
+    owner: Mapped[str] = mapped_column(String(64), index=True)
+    status: Mapped[str] = mapped_column(String(24), default="queued", index=True)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+    error: Mapped[str] = mapped_column(Text, default="")
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    available_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+def factory(url=None):
+    url = url or os.environ.get("DATABASE_URL", "sqlite:///data/beta.db")
+    return _factory(url)
+
+
+@lru_cache(maxsize=32)
+def _factory(url):
+    kwargs = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
+    engine = create_engine(url, pool_pre_ping=True, **kwargs)
+    return engine, sessionmaker(engine, expire_on_commit=False)
+
+
+def put(db, kind, payload, owner="", id=None):
+    item = Record(kind=kind, payload=payload, owner=owner, **({"id": id} if id else {}))
+    db.add(item)
+    db.flush()
+    return item
+
+
+def public(item):
+    return {"id": item.id, "kind": item.kind, "owner": item.owner, "revision": item.revision,
+            "created_at": item.created_at.isoformat(), "data": item.payload}
+
+
+def initialize(engine):
+    Base.metadata.create_all(engine)
+    columns = {c['name'] for c in inspect(engine).get_columns('jobs')}
+    if 'available_at' not in columns:
+        with engine.begin() as db:
+            db.execute(text('ALTER TABLE jobs ADD COLUMN available_at TIMESTAMP'))
+            db.execute(text('CREATE INDEX IF NOT EXISTS ix_jobs_available_at ON jobs (available_at)'))

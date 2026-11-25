@@ -1,0 +1,121 @@
+"""Provider-native SSE normalized into text/tool/usage events; no model secrets in DB."""
+import json
+import os
+
+import httpx
+
+
+class ModelUnavailable(RuntimeError):
+    pass
+
+
+def configurations():
+    # Environment contains JSON profiles and environment variable names, never client supplied URLs.
+    return json.loads(os.getenv("MODEL_PROFILES", "{}"))
+
+
+def available():
+    return [{"id": key, "model": value.get("model"), "protocol": value.get("protocol"),
+             "configured": bool(os.getenv(value.get("key_env", ""))),
+             "paid_enabled": os.getenv("PAID_MODELS_ENABLED") == "true"}
+            for key, value in configurations().items()]
+
+
+class Provider:
+    def __init__(self, profile):
+        if os.getenv("PAID_MODELS_ENABLED") != "true":
+            raise ModelUnavailable("付费模型调用未启用。当前可维护资料、标注及运行免费回归；不能将占位回复作为模型效果。")
+        self.cfg = configurations().get(profile)
+        if not self.cfg or not os.getenv(self.cfg.get("key_env", "")):
+            raise ModelUnavailable("模型未配置，不能执行真实模型演练")
+
+    async def stream(self, system, messages, tools, max_tokens, timeout):
+        from beta.budget import reserve, settle
+        c = self.cfg
+        reservation = reserve(c)
+        usages = []
+        completed = False
+        key = os.environ[c["key_env"]]
+        anthropic = c.get("protocol") == "anthropic"
+        if anthropic:
+            converted = []
+            for m in messages:
+                if m["role"] == "tool":
+                    converted.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": m["tool_call_id"], "content": m["content"]}]})
+                elif m.get("tool_calls"):
+                    blocks = ([{"type": "text", "text": m["content"]}] if m.get("content") else [])
+                    blocks += [{"type": "tool_use", "id": t["id"], "name": t["function"]["name"], "input": json.loads(t["function"]["arguments"])} for t in m["tool_calls"]]
+                    converted.append({"role": "assistant", "content": blocks})
+                else:
+                    converted.append(m)
+            body = {"model": c["model"], "max_tokens": max_tokens, "stream": True,
+                    "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}], "messages": converted,
+                    "tools": [{"name": t["function"]["name"], "description": t["function"]["description"], "input_schema": t["function"]["parameters"]} for t in tools]}
+            headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
+            path = "/messages"
+        else:
+            body = {"model": c["model"], "max_tokens": max_tokens, "stream": True,
+                    "stream_options": {"include_usage": True}, "messages": [{"role": "system", "content": system}, *messages]}
+            if tools:
+                body["tools"] = tools
+            headers = {"Authorization": f"Bearer {key}"}
+            path = "/chat/completions"
+        calls = {}
+        async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
+            async with client.stream("POST", c["base_url"].rstrip("/") + path, headers=headers, json=body) as response:
+                if response.status_code >= 400:
+                    # Do not include credentials/request bodies in error logs.
+                    raise ModelUnavailable(f"Model HTTP {response.status_code}")
+                async for line in response.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if raw == "[DONE]":
+                        completed = True
+                        break
+                    event = json.loads(raw)
+                    if anthropic:
+                        typ = event.get("type")
+                        if typ == "content_block_start" and event["content_block"]["type"] == "tool_use":
+                            b = event["content_block"]
+                            calls[event["index"]] = {"id": b["id"], "name": b["name"], "arguments": ""}
+                        if typ == "content_block_delta":
+                            delta = event["delta"]
+                            if delta.get("text"):
+                                yield {"type": "text", "text": delta["text"]}
+                            if "partial_json" in delta:
+                                calls[event["index"]]["arguments"] += delta["partial_json"]
+                        if typ == "content_block_stop" and event["index"] in calls:
+                            yield {"type": "tool", **calls.pop(event["index"])}
+                        if typ == "message_start":
+                            usages.append(event["message"].get("usage", {}))
+                            yield {"type": "usage", "usage": event["message"].get("usage", {})}
+                        if typ == "message_delta":
+                            if event.get("delta", {}).get("stop_reason") == "max_tokens":
+                                raise ModelUnavailable("Model output truncated")
+                            usages.append(event.get("usage", {}))
+                            yield {"type": "usage", "usage": event.get("usage", {})}
+                        if typ == "message_stop":
+                            completed = True
+                        if typ == "error":
+                            raise ModelUnavailable("Provider stream error")
+                    else:
+                        if event.get("usage"):
+                            usages.append(event["usage"])
+                            yield {"type": "usage", "usage": event["usage"]}
+                        for choice in event.get("choices", []):
+                            delta = choice.get("delta", {})
+                            if delta.get("content"):
+                                yield {"type": "text", "text": delta["content"]}
+                            for t in delta.get("tool_calls", []):
+                                acc = calls.setdefault(t["index"], {"id": "", "name": "", "arguments": ""})
+                                acc["id"] += t.get("id", "")
+                                acc["name"] += t.get("function", {}).get("name", "")
+                                acc["arguments"] += t.get("function", {}).get("arguments", "")
+                            if choice.get("finish_reason") == "length":
+                                raise ModelUnavailable("模型输出被截断，本轮未完成")
+        if not completed:
+            raise ModelUnavailable("Provider stream ended without completion; response not committed")
+        settle(reservation, usages, c)
+        for call in calls.values():
+            yield {"type": "tool", **call}

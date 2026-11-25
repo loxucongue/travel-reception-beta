@@ -1,0 +1,469 @@
+{
+  "source_host": "47.84.62.157",
+  "export_date": "2026-11-25",
+  "status": "raw candidates; not accepted product knowledge",
+  "files": [
+    {
+      "relative": "0/visual-assets-20261106.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/visual-assets-20261106.json",
+      "sha256": "49a0851865249d643d0411f8bb170b9455604b9a634a4c843d4a226bdefb4e30",
+      "bytes": 1078,
+      "mtime": 1793936885.7308586
+    },
+    {
+      "relative": "0/price-sheet-20261014/cells.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/price-sheet-20261014/cells.json",
+      "sha256": "fe7f3ef439a1ec9a1b3433c0adfde4d954a89b9c09cf45d7d5b699a617c9397d",
+      "bytes": 2281,
+      "mtime": 1791973459.5340543
+    },
+    {
+      "relative": "0/routes-1-2/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/routes-1-2/manifest.json",
+      "sha256": "421575f54b3bd1d5b9539b8ef6c5a08d81aba99e746d9d2710e6bed6769697da",
+      "bytes": 29672,
+      "mtime": 1788494286.0
+    },
+    {
+      "relative": "0/website-1013-20261014/content.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-1013-20261014/content.txt",
+      "sha256": "79c814f5515c5a91aedea72302b068c8755f4bd96c0399314b488e41cb9e82e2",
+      "bytes": 56042,
+      "mtime": 1791973459.5340543
+    },
+    {
+      "relative": "0/website-1013-20261014/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-1013-20261014/manifest.json",
+      "sha256": "b7a8959ec611bab4311e16e380cd8c7d86488768c2ee9d4cf5592e5ced440575",
+      "bytes": 368,
+      "mtime": 1791973459.5340543
+    },
+    {
+      "relative": "0/route-packages/reception-journey-policy.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-packages/reception-journey-policy.json",
+      "sha256": "96c7c39467b94fe645955da718d8bdb79926d1355952b50c1144f0b6ca607cfa",
+      "bytes": 8237,
+      "mtime": 1788539901.6938848
+    },
+    {
+      "relative": "0/route-packages/README.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-packages/README.md",
+      "sha256": "79de19ee683fac565c9cb7b466cf1e050ebbe176a854b46fd7da2cb5dad62167",
+      "bytes": 543,
+      "mtime": 1790600296.9964259
+    },
+    {
+      "relative": "0/global-website-knowledge/reviewed-library.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/global-website-knowledge/reviewed-library.json",
+      "sha256": "7b7d903cfaafa4c17f193df17a1af4474fecdb0e4d3e76a501240b340156e404",
+      "bytes": 67817,
+      "mtime": 1789991687.659272
+    },
+    {
+      "relative": "0/global-website-knowledge/curated-modules.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/global-website-knowledge/curated-modules.json",
+      "sha256": "81bad8f065492dae6cabd6149a2929a2a10aa15616037357c0c412bf0a572341",
+      "bytes": 17349,
+      "mtime": 1789991687.658272
+    },
+    {
+      "relative": "0/website-7693-full/CATALOG.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/CATALOG.md",
+      "sha256": "5d2ce336727e5ace4378757cdc0256aeaa4f13e762481111bb47f4669775fec4",
+      "bytes": 2466,
+      "mtime": 1788016100.0
+    },
+    {
+      "relative": "0/website-7693-full/README.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/README.md",
+      "sha256": "d557b131dc1cdb5a372dac150fdaf69b0415037071356bed008da2579aa16120",
+      "bytes": 2074,
+      "mtime": 1788016100.0
+    },
+    {
+      "relative": "0/website-7693-full/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/manifest.json",
+      "sha256": "a30836a0619ff61fadca34e2a1323e0812fa83ad7ca992f9dc4f7afc5732eaef",
+      "bytes": 63222,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/catalog.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/catalog.json",
+      "sha256": "8758cfa896727a98ecf1e3e41078d3a9745e4cec254ea086ad26d887b8d7d4b9",
+      "bytes": 1086,
+      "mtime": 1788016100.0
+    },
+    {
+      "relative": "0/service-knowledge/service-knowledge.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/service-knowledge.json",
+      "sha256": "e38365c616efe19db7d41f91650cdfe47b58bdb98572f23624e534ecc75ea877",
+      "bytes": 36852,
+      "mtime": 1793933497.2787747
+    },
+    {
+      "relative": "0/route-releases/20261014/release.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/release.json",
+      "sha256": "9b836373a47fc1cd6e2c2244b5ee86fdcc66ff6ce6c4ba27f342a0184b3d9362",
+      "bytes": 919,
+      "mtime": 1791973459.5330544
+    },
+    {
+      "relative": "0/route-releases/20261014/configuration-patch.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/configuration-patch.json",
+      "sha256": "57526fbbe4f3f9b12e990ca31b8e4562ca8ab98732485a2cdc146318a58fb6c5",
+      "bytes": 556,
+      "mtime": 1791973459.5320542
+    },
+    {
+      "relative": "0/route-releases/20261014/price-sheet-reconciliation.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/price-sheet-reconciliation.json",
+      "sha256": "eb9d8b4238ed6f89348ac9e51b9ab2cc5ff1164d891f954209d389d8cffab311",
+      "bytes": 5241,
+      "mtime": 1791973459.5330544
+    },
+    {
+      "relative": "0/route-releases/20261014/asset-manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/asset-manifest.json",
+      "sha256": "c85163e335a93760ed1b83c312787447bbff05b9326c54005ed0c774dfb76f37",
+      "bytes": 35748,
+      "mtime": 1791973459.5320542
+    },
+    {
+      "relative": "0/route-releases/20261102-ali/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261102-ali/route-package.json",
+      "sha256": "1be84ea0de862c5fd7851027e21c4f5d7bd8a6756140d1dc62b6d0e00651b6d0",
+      "bytes": 29927,
+      "mtime": 1793627892.5439453
+    },
+    {
+      "relative": "0/route-releases/20261102-ali/asset-manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261102-ali/asset-manifest.json",
+      "sha256": "9596055030cbe06fe24eb45efb7e41610d51df75532446fae7afc6d5513b6ed0",
+      "bytes": 15602,
+      "mtime": 1793627890.180916
+    },
+    {
+      "relative": "0/route-releases/20261105-ali-north-central/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261105-ali-north-central/route-package.json",
+      "sha256": "18bbc3a4e841dbe1844c02be00c71c817b9ea71df0804c392704a9569affa98b",
+      "bytes": 43181,
+      "mtime": 1793870882.4889863
+    },
+    {
+      "relative": "0/route-releases/20261105-ali-north-central/asset-manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261105-ali-north-central/asset-manifest.json",
+      "sha256": "1a72586a34cb15a325bd942fb867810fd255c8f9e9ac4a19fd0fbd2c9884b250",
+      "bytes": 3033,
+      "mtime": 1793870728.6829264
+    },
+    {
+      "relative": "0/route-releases/20261113-beijing/source.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261113-beijing/source.txt",
+      "sha256": "1810a11e9c03d24daeacd2c53e573f14430ec06baf486b25b19eff7151d3e3b8",
+      "bytes": 52870,
+      "mtime": 1794541660.8097296
+    },
+    {
+      "relative": "0/route-releases/20261113-beijing/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261113-beijing/route-package.json",
+      "sha256": "5bef577a33cb53bc01061e76d9fc8a153e2f26b19ddaffea358d2293950905f7",
+      "bytes": 104651,
+      "mtime": 0.0
+    },
+    {
+      "relative": "0/route-releases/20261113-beijing/asset-manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261113-beijing/asset-manifest.json",
+      "sha256": "200bdd0723d0e08c11e77ac4d74a0ed121e44b7a952ba5e7804c719584738dc0",
+      "bytes": 18025,
+      "mtime": 1794541661.114668
+    },
+    {
+      "relative": "0/route-releases/20261017-winter/asset-manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261017-winter/asset-manifest.json",
+      "sha256": "d2fd67f9586fa58d3736388981e9036cb340c3260415788c7b4c2d5b1a120927",
+      "bytes": 14664,
+      "mtime": 1792228337.5816927
+    },
+    {
+      "relative": "0/route-releases/20261014/tibet-essence-8d/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/tibet-essence-8d/route-package.json",
+      "sha256": "ea73113a2493b13c87883510e858c43793ff05d6a2abe877b69c925e0d8a8cb1",
+      "bytes": 22352,
+      "mtime": 1791973459.5330544
+    },
+    {
+      "relative": "0/route-releases/20261014/tibet-overview-10d/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261014/tibet-overview-10d/route-package.json",
+      "sha256": "037b621bfaa3aa1f08abfc2cf6098098f285424f6692713a7aa1b61e9b141749",
+      "bytes": 22430,
+      "mtime": 1791973459.5330544
+    },
+    {
+      "relative": "0/route-releases/20261017-winter/tibet-winter-8d/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-releases/20261017-winter/tibet-winter-8d/route-package.json",
+      "sha256": "7fd4b516e8fbb0b1ceee12637244d1ecfb5b7bbd33022ab5d9a3dcb027fe7710",
+      "bytes": 16613,
+      "mtime": 1792228612.7053432
+    },
+    {
+      "relative": "0/route-packages/peach-11d-2027/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-packages/peach-11d-2027/route-package.json",
+      "sha256": "42d5ae5d4ce898f929fb7d765c9540c2f71ab5cca6349a8d32f160013df638c5",
+      "bytes": 63479,
+      "mtime": 1793673362.3030605
+    },
+    {
+      "relative": "0/route-packages/peach-9d-2027/route-package.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/route-packages/peach-9d-2027/route-package.json",
+      "sha256": "dba2c2be36df37e320e4f0289300e8a2f2a27080024f7a9b4423dcc17944cbd9",
+      "bytes": 58808,
+      "mtime": 1793673362.3129754
+    },
+    {
+      "relative": "0/website-current/nyingchi-peach-blossom-festival-guide/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-current/nyingchi-peach-blossom-festival-guide/content.md",
+      "sha256": "84a75d1cfb20539ad527301d0511a66d95abd8296897e7dcf95a73cedd346e09",
+      "bytes": 581,
+      "mtime": 1788862094.0
+    },
+    {
+      "relative": "0/website-7693-full/02-peach-9d/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/02-peach-9d/content.md",
+      "sha256": "2976f0fe63c2a9860aad8e488bd2cb04b546509a6851c4e0d9b09590174455e8",
+      "bytes": 8929,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/02-peach-9d/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/02-peach-9d/manifest.json",
+      "sha256": "5f13216b92f5399f9d6ef227ada500aaf3f82357f80051d362911df086b48ece",
+      "bytes": 4537,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/03-tibet-overview-10d/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/03-tibet-overview-10d/content.md",
+      "sha256": "16a205897bbe820b411508a3fb045362b92ff5d30e426a7f72a7bad663dcd7dd",
+      "bytes": 14232,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/03-tibet-overview-10d/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/03-tibet-overview-10d/manifest.json",
+      "sha256": "47a4d5db8a059f4b3ddec4d8726bdbe3c42254fa8692af3e767aee08705249b5",
+      "bytes": 4974,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/00-global-rules/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/00-global-rules/content.md",
+      "sha256": "7acc1981c3812feb1860ef63b9a61854855b789efc41a0bdc22c100a07de2421",
+      "bytes": 2705,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/00-global-rules/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/00-global-rules/manifest.json",
+      "sha256": "ec051a35e554e4c3f70e7cf2a30c2ff509459aa518c59c37f58cc796dffeab44",
+      "bytes": 112,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/source/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/source/content.md",
+      "sha256": "646506b32f3de3c3077da207ae7939bf90257548307d9c82e302ad2f1c41f663",
+      "bytes": 100302,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/source/post-metadata.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/source/post-metadata.json",
+      "sha256": "c7f21f3fca76d016a23b1ad4de9b63cc48fee1ea9198ff813dc01f55f7ed073a",
+      "bytes": 365,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/06-private-group-or-other/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/06-private-group-or-other/content.md",
+      "sha256": "97fee13d2f8c26fbefe549f28564df8503ebd417dacd08013b78b6b88d57323e",
+      "bytes": 10477,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/06-private-group-or-other/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/06-private-group-or-other/manifest.json",
+      "sha256": "50ce5e52f062e3bfa509a2cebc7141beeccca7358ce5107c3b3d32e9283ace5c",
+      "bytes": 6781,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/05-other-time-no-everest/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/05-other-time-no-everest/content.md",
+      "sha256": "abd480f09f5d50b153a93fa135e8e96925ffa58f715a9f8366277d289dca5f30",
+      "bytes": 29166,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/05-other-time-no-everest/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/05-other-time-no-everest/manifest.json",
+      "sha256": "13d221c0aecd8f20b280b5a8fdeeb7b15fb9ed9b827941701231d9a194b14ce5",
+      "bytes": 10753,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/04-other-time-everest/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/04-other-time-everest/content.md",
+      "sha256": "b9cd9a853f7655ae32fcf536b6227a13d8649ab200885bd9b3429607c8462cd7",
+      "bytes": 25987,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/04-other-time-everest/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/04-other-time-everest/manifest.json",
+      "sha256": "f0b227f19dde668b431ce4625040b04d9f2452b1746f2a0a2d460987b42c7a26",
+      "bytes": 9581,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/01-peach-everest-11d/content.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/01-peach-everest-11d/content.md",
+      "sha256": "498dd8940e5372a252342b7d0b0466ea4cad5f30bfa8e31d7074fa1148535552",
+      "bytes": 9878,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/website-7693-full/01-peach-everest-11d/manifest.json",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/website-7693-full/01-peach-everest-11d/manifest.json",
+      "sha256": "d457a99cad3400a9368e842c121ece8ba9a0f4fa05cd0b5e0eb49c06c340d328",
+      "bytes": 4846,
+      "mtime": 1788015959.0
+    },
+    {
+      "relative": "0/service-knowledge/sources/tibet-insurance.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/tibet-insurance.md",
+      "sha256": "6f22a56a35a037d5c03ef2153f1112f7b6faa2f11b68eac1f21899a75e7a8d51",
+      "bytes": 14829,
+      "mtime": 1788941083.7161038
+    },
+    {
+      "relative": "0/service-knowledge/sources/tibet-altitude-sickness-guide.md",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/tibet-altitude-sickness-guide.md",
+      "sha256": "74695c37f00363004232b21025924b626f624efce44e6138e9621d828163c1b0",
+      "bytes": 22549,
+      "mtime": 1788941083.9169068
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261027/rongbuk-business-feedback.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261027/rongbuk-business-feedback.txt",
+      "sha256": "a0ff786282dcb3bf4b5909a53902ad15990e134a7497a4bba902da0cf8d39625",
+      "bytes": 510,
+      "mtime": 1793106027.2339017
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261031/everest-availability.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261031/everest-availability.txt",
+      "sha256": "f850fbffe05d1b96c90ce4bd4bb8364e491a6b615a354e014e3b0e2822a5382a",
+      "bytes": 397,
+      "mtime": 1793416477.1849
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261106/taiwan-flight-sop.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261106/taiwan-flight-sop.txt",
+      "sha256": "1288c1b10ab9a130b8fe548cdece906d26592e97960a0ad3b5d92400b9b0a089",
+      "bytes": 15877,
+      "mtime": 1793933497.6247795
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261106/ali-sop.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261106/ali-sop.txt",
+      "sha256": "5d6fefad59c803beead62a1e6fae3a4303f735d8536a06cbeeef89ed68411d74",
+      "bytes": 30245,
+      "mtime": 1793933497.978784
+    },
+    {
+      "relative": "0/service-knowledge/sources/20260912/tibet-insurance.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20260912/tibet-insurance.txt",
+      "sha256": "ccc6c2b6e550046e3ae6d06ad1da8ceb7006fd87c482191772af02a74f69e1e3",
+      "bytes": 14265,
+      "mtime": 1789219018.8291216
+    },
+    {
+      "relative": "0/service-knowledge/sources/20260912/altitude-ams-guide.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20260912/altitude-ams-guide.txt",
+      "sha256": "ddfce8927f6801f968d059b9fad83f2b6cf3e013f6de8fc2b24ade2198a316da",
+      "bytes": 18775,
+      "mtime": 1789219020.8675728
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261105/taiwan-flight-qa.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261105/taiwan-flight-qa.txt",
+      "sha256": "de707838e6904fde8ef8dfa7644df968483238166a3c612502185c791f73265f",
+      "bytes": 6137,
+      "mtime": 1793886518.950369
+    },
+    {
+      "relative": "0/service-knowledge/sources/20261101/shared-trip-travel-days.txt",
+      "source": "/opt/china2go-ai/data/knowledge/china2go/service-knowledge/sources/20261101/shared-trip-travel-days.txt",
+      "sha256": "3fa21a684d1a6920da683d23abec4a46b22137409da39a1b88ef0d960764e352",
+      "bytes": 1052,
+      "mtime": 1793505477.171605
+    },
+    {
+      "relative": "1/tibet_essence_8d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/tibet_essence_8d/route-package.json",
+      "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+      "bytes": 45995,
+      "mtime": 1794929421.6125627
+    },
+    {
+      "relative": "1/tibet_winter_8d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/tibet_winter_8d/route-package.json",
+      "sha256": "f3aa8b04a5633fe5d11a4c9d7d2d2e612766d50e705578ca2f2d367ebdd304c5",
+      "bytes": 30983,
+      "mtime": 1794929421.613576
+    },
+    {
+      "relative": "1/tibet_linzhi_8d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/tibet_linzhi_8d/route-package.json",
+      "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+      "bytes": 28931,
+      "mtime": 1794929421.6145964
+    },
+    {
+      "relative": "1/peach_11d_2027/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/peach_11d_2027/route-package.json",
+      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "bytes": 81438,
+      "mtime": 1795336621.0750854
+    },
+    {
+      "relative": "1/beijing_micro_5d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/beijing_micro_5d/route-package.json",
+      "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+      "bytes": 104631,
+      "mtime": 1794929421.617763
+    },
+    {
+      "relative": "1/tibet_ali_15d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/tibet_ali_15d/route-package.json",
+      "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+      "bytes": 43714,
+      "mtime": 1794929421.618913
+    },
+    {
+      "relative": "1/peach_9d_2027/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/peach_9d_2027/route-package.json",
+      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "bytes": 73826,
+      "mtime": 1795336621.0760853
+    },
+    {
+      "relative": "1/tibet_overview_10d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/tibet_overview_10d/route-package.json",
+      "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+      "bytes": 50138,
+      "mtime": 1794929421.6210055
+    }
+  ]
+}

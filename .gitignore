@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+private/
+data/
+artifacts/
+node_modules/
+frontend/dist/
+*.db
+*.egg-info/
+.playwright-cli/
+output/

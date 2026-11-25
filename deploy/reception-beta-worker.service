@@ -1,0 +1,22 @@
+[Unit]
+Description=Travel reception Beta isolated worker
+After=network.target docker.service
+
+[Service]
+User=reception-beta
+Group=reception-beta
+WorkingDirectory=/opt/reception-beta/current
+EnvironmentFile=/opt/reception-beta/config/runtime.env
+ExecStart=/opt/reception-beta/venv/bin/python -m beta.worker
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=220
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/reception-beta/data
+MemoryMax=280M
+CPUQuota=60%
+
+[Install]
+WantedBy=multi-user.target
