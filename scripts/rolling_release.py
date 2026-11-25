@@ -68,7 +68,14 @@ os.replace(candidate,root/'current')
 site.write_text(before.replace(needle,f'proxy_pass http://127.0.0.1:{port}/api/;'))
 try:
     run(['nginx','-t'],capture_output=True);run(['systemctl','reload','nginx'])
-    assert json.load(urllib.request.urlopen('https://www.travlegu.com/__reception_beta/api/health',timeout=15))['version']==sha
+    observed=[]
+    for _ in range(20):
+        request=urllib.request.Request('https://www.travlegu.com/__reception_beta/api/health?release='+sha,headers={'Cache-Control':'no-cache','Connection':'close'})
+        value=json.load(urllib.request.urlopen(request,timeout=15))['version']
+        observed.append(value)
+        if value==sha:break
+        time.sleep(0.5)
+    else:raise RuntimeError('Public route did not converge to ready version: '+str(set(observed)))
     for rel,expected in new_manifest.items():
         with urllib.request.urlopen('https://www.travlegu.com/__reception_beta/'+rel,timeout=15) as r:
             assert hashlib.sha256(r.read()).hexdigest()==expected

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Depends, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 from sqlalchemy import select, func
 
 from beta.auth import issue, verify
@@ -270,14 +270,46 @@ def create_app(url=None):
                 await asyncio.sleep(0.3)
         return StreamingResponse(generate(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
+    class Price(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+        amount: float = Field(gt=0, allow_inf_nan=False)
+        currency: str = Field(pattern='^(CNY|TWD|USD)$')
+        group_type: str = Field(pattern='^(private|shared)$')
+        min_people: int = Field(ge=1,le=100)
+        max_people: int = Field(ge=1,le=100)
+        valid_from: str
+        valid_until: str
+        excluded_dates: list[str] = []
+        conditions: str = Field(min_length=1,max_length=2000)
+        requires_confirmation: bool = True
+
+        @model_validator(mode='after')
+        def dates(self):
+            from datetime import date
+            if self.min_people>self.max_people or date.fromisoformat(self.valid_from)>date.fromisoformat(self.valid_until):
+                raise ValueError('Invalid price range')
+            for d in self.excluded_dates:date.fromisoformat(d)
+            return self
+
     class Knowledge(BaseModel):
+        model_config = ConfigDict(extra='forbid')
         title: str = Field(min_length=1, max_length=200)
         content: str = Field(min_length=1, max_length=20000)
-        type: str = Field(pattern="^(fact|case|material|itinerary_module)$")
+        type: str = Field(pattern="^(fact|case|material|itinerary_module|price)$")
         destinations: list[str]
         source: str = Field(min_length=1, max_length=2000)
         valid_from: str | None = None
         valid_until: str | None = None
+        price: Price | None = None
+        days: int | None = Field(None,ge=1,le=60)
+
+        @model_validator(mode='after')
+        def required_fields(self):
+            if self.type=='price' and self.price is None:
+                raise ValueError('Price data required')
+            if self.type=='itinerary_module' and self.days is None:
+                raise ValueError('Known module duration required')
+            return self
 
     @app.post("/api/knowledge")
     def knowledge(body: Knowledge, actor=Depends(user), db=Depends(db_session)):

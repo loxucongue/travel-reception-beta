@@ -33,6 +33,9 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
             suite = [{'id':'annotated-original','mode':annotation.payload['snapshot']['session']['data']['mode'],
                 'turns':user_turns, 'rubric':annotation.payload['reason'] + '\n' + annotation.payload['expected'],
                 'critical':True,'held_out':False}, *suite]
+            variants = candidate.payload['proposal'].get('validation_variants',[])
+            suite = [{'id':f'candidate-{v["kind"]}-{index}','mode':annotation.payload['snapshot']['session']['data']['mode'],
+                'turns':v['turns'],'rubric':v['rubric'],'critical':True,'held_out':False} for index,v in enumerate(variants)] + suite
     results = []
     for case in suite:
         # Yield between cases; reception jobs have scheduling priority.

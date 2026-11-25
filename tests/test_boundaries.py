@@ -156,3 +156,29 @@ def test_unknown_tool_does_not_execute(env):
         s = put(db, "session", {"mode": "zh_sales"})
         t = Tools(db, s, compile_release(seed_config(), []))
         assert t.execute("send_message_to_customer", {}, "x")["status"] == "blocked"
+
+
+def test_disabled_capability_removes_dependent_skill():
+    cfg=seed_config()
+    cfg['tools'].remove('plan_itinerary')
+    snapshot=compile_release(cfg,[])
+    assert 'planning' not in snapshot['config']['skills']
+    assert 'planning' in cfg['skills']
+
+
+def test_structured_price_and_module_validation(env):
+    c=client(env)
+    base={'title':'Test knowledge','content':'test conditions','type':'price','source':'approved source','destinations':['北京']}
+    assert c.post('/api/knowledge',json=base).status_code==422
+    price={'amount':1000,'currency':'CNY','group_type':'private','min_people':2,'max_people':6,'valid_from':'2027-01-01','valid_until':'2027-12-31','conditions':'adults only; holidays require confirmation'}
+    r=c.post('/api/knowledge',json={**base,'price':price})
+    assert r.status_code==200 and r.json()['data']['status']=='candidate'
+    assert c.post('/api/knowledge',json={**base,'price':{**price,'min_people':9}}).status_code==422
+    assert c.post('/api/knowledge',json={**base,'type':'itinerary_module'}).status_code==422
+    assert c.post('/api/knowledge',json={**base,'type':'itinerary_module','days':2}).status_code==200
+
+
+def test_cross_product_knowledge_cannot_enter_release():
+    cfg=seed_config();cfg['knowledge_ids']=['other']
+    with pytest.raises(ValueError,match='scope'):
+        compile_release(cfg,[{'id':'other','data':{'status':'approved','source':'s','destinations':['西藏']}}])

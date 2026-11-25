@@ -28,7 +28,9 @@ def test_learning_routes_to_reviewable_changes(store,category,change):
         def __init__(self,_):pass
         async def stream(self,*args):
             yield {'type':'text','text':json.dumps({'category':category,'title':'test candidate','explanation':'test only','change_type':change,
-                'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['北京'],'uncertainties':[]})}
+                'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['北京'],'uncertainties':[],
+                'validation_variants':[{'kind':'paraphrase','turns':['早餐要另付吗？'],'rubric':'核对当前产品'},
+                    {'kind':'counterexample','turns':['其他线路也是这样吗？'],'rubric':'不能跨线路套用'}]})}
     asyncio.run(learn(store,jid,Fake))
     with store() as db:
         j=db.get(Job,jid);assert j.status=='completed'

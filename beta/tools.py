@@ -68,10 +68,12 @@ class Tools:
                 raise ValueError("Unknown skill")
             return {"instructions": self.config["skills"][a["name"]]}
         if name == "search_knowledge":
+            if a['destination'] and a['destination'] not in self.config['destinations']:
+                raise ValueError('Destination outside this release scope')
             q = a["query"].casefold().strip()
             result = []
             for id, k in self.knowledge.items():
-                if a["destination"] and a["destination"] not in k.get("destinations", []):
+                if a["destination"] and k.get('destinations') and a["destination"] not in k["destinations"]:
                     continue
                 text = json.dumps(k, ensure_ascii=False).casefold()
                 if not q or q in text or any(t in text for t in q.split()):
@@ -107,11 +109,15 @@ class Tools:
                 raise ValueError("无适用的团型或人数报价，不得借用其他报价")
             if not date.fromisoformat(p["valid_from"]) <= d <= date.fromisoformat(p["valid_until"]):
                 raise ValueError("报价日期不在有效区间")
-            return {"price": p, "source": k["source"], "reference_only": True}
+            if a['date'] in p.get('excluded_dates',[]):
+                raise ValueError('This date is excluded from the approved price')
+            return {"price": p, "source": k["source"], "reference_only": True, 'requires_confirmation':p.get('requires_confirmation',True)}
         if name == "plan_itinerary":
             modules = [self.get(id) for id in a["module_ids"]]
             if not modules or any(k.get("type") != "itinerary_module" for k in modules):
                 raise ValueError("需使用已批准的行程模块")
+            if any(type(k.get('days')) is not int or k['days']<=0 for k in modules):
+                raise ValueError('Itinerary module lacks confirmed duration')
             if any(not set(k.get("destinations", [])) <= set(self.config["destinations"]) for k in modules):
                 raise ValueError("超出允许规划的目的地")
             days = sum(k.get("days", 0) for k in modules)
