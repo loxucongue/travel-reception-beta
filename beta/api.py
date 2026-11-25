@@ -128,12 +128,18 @@ def create_app(url=None):
         return public(r)
 
     @app.post("/api/drafts/{id}/compile")
-    def compile(id: str, actor=Depends(user), db=Depends(db_session)):
+    def compile(id: str, trial:bool=False, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         draft = record(db, id, "draft")
         knowledge = [public(record(db, k, "knowledge")) for k in draft.payload["knowledge_ids"]]
+        routes=[public(record(db,k,'route')) for k in draft.payload.get('route_ids',[])]
+        material_ids={k for r in routes for k in r['data']['material_ids']}
+        offer_ids={k for r in routes for k in r['data']['offer_ids']}
+        scenario_ids={k for r in routes for k in r['data'].get('scenario_ids',[])}
+        children={kind:[public(r) for r in db.scalars(select(Record).where(Record.kind==kind)) if r.payload['id'] in ids]
+                  for kind,ids in [('material',material_ids),('offer',offer_ids),('scenario',scenario_ids)]}
         try:
-              snapshot = compile_release(draft.payload, knowledge, [public(record(db,k,'route')) for k in draft.payload.get('route_ids',[])])
+              snapshot = compile_release(draft.payload, knowledge,routes,materials=children['material'],offers=children['offer'],scenarios=children['scenario'],trial=trial)
         except ValueError as exc:
             raise HTTPException(422, str(exc))
         r = put(db, "release", snapshot, owner=actor.id)
@@ -144,6 +150,12 @@ def create_app(url=None):
     def publish(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         release = record(db, id, "release")
+        # Trial inspection must never bypass source/route approval just because
+        # an evaluator liked its answers.
+        if any(r['data'].get('status')!='reviewed' for r in release.payload.get('routes',[])):
+            raise HTTPException(409,'Trial route data must be reviewed and recompiled before publication')
+        if any(o['data'].get('status')!='approved' for o in release.payload.get('offers',[])):
+            raise HTTPException(409,'Trial prices must be reviewed and recompiled before publication')
         if release.payload.get('candidate_id'):
             candidate = record(db, release.payload['candidate_id'], 'candidate')
             if candidate.payload.get('status') != 'approved':
@@ -164,6 +176,11 @@ def create_app(url=None):
         evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == c.payload['trial_release_id'])))
         if not any(e.payload.get('eligible') for e in evaluations):
             raise HTTPException(409, 'Trial evaluation and business review must pass first')
+        for item in db.scalars(select(Record).where(Record.kind=='knowledge',Record.payload['candidate_id'].as_string()==id)):
+            if item.payload.get('status')!='candidate':continue
+            put(db,'document_history',{'document_id':item.id,'revision':item.revision,'data':item.payload},owner=item.owner)
+            item.payload={**item.payload,'status':'approved','reviewer':actor.id}
+            item.revision+=1
         c.payload = {**c.payload, 'status':'approved', 'reviewer':actor.id}
         put(db, 'audit', {'action':'candidate_approved','target':id},owner=actor.id)
         db.commit()
@@ -347,6 +364,7 @@ def create_app(url=None):
         reason: str = Field(min_length=1, max_length=2000)
         expected: str = Field(max_length=2000)
         scope: list[str]
+        route_ids: list[str] = Field(default_factory=list)
 
     @app.post("/api/annotations")
     def annotate(body: Annotation, actor=Depends(user), db=Depends(db_session)):
@@ -355,8 +373,18 @@ def create_app(url=None):
         if m.owner != s.id or m.payload["role"] != "assistant":
             raise HTTPException(422, "Choose an assistant response")
         release = record(db, s.payload["release_id"], "release")
-        frozen = [public(r) for r in db.scalars(select(Record).where(Record.owner == s.id, Record.kind.in_(["message", "tool"])).order_by(Record.created_at))]
-        r = put(db, "annotation", {**body.model_dump(), "snapshot": {"events": frozen, "session": public(s), "release": public(release)}}, owner=actor.id)
+        if not set(body.route_ids)<={r['data']['id'] for r in release.payload.get('routes',[])}:
+            raise HTTPException(422,'Annotation route is outside this conversation release')
+        if not set(body.scope)<=set(release.payload['config']['destinations']):
+            raise HTTPException(422,'Annotation destination is outside this release')
+        frozen = [public(r) for r in db.scalars(select(Record).where(Record.owner == s.id, Record.kind.in_(["message", "tool", "need_change"])).order_by(Record.created_at,Record.id))]
+        trip=db.get(Record,s.payload['trip_id']) if s.payload.get('trip_id') else None
+        snapshot={"events":frozen,"session":public(s),"release":public(release),
+            'trip_at_annotation':public(trip) if trip else None,
+            'state_timing':'annotation_time; use need_change history to reconstruct earlier decisions'}
+        # Contacts are intentionally absent: learning needs the travel context,
+        # not private customer identity or authentication material.
+        r = put(db, "annotation", {**body.model_dump(), "snapshot": snapshot}, owner=actor.id)
         db.add(Job(kind="learning", dedup_key="learn:" + r.id, owner=r.id, payload={}))
         db.commit()
         return public(r)

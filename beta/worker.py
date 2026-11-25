@@ -89,7 +89,9 @@ async def worker(sessions, stop):
             db.execute(update(Job).where(Job.status == "scheduled", Job.available_at <= now()).values(status="queued"))
             db.commit()
         active = {task for task in active if not task.done()}
-        if len(active) < 2:
+        # One background job must not consume either of the two interactive
+        # slots. Database counts still enforce limits across rolling workers.
+        if len(active) < 3:
             with sessions() as db:
                 # Serialize claims across a rolling overlap of worker processes.
                 if db.bind.dialect.name == 'postgresql' and not db.scalar(text('SELECT pg_try_advisory_xact_lock(72819341)')):

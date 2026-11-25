@@ -7,9 +7,12 @@ from beta.db import Job, Record, put
 
 
 SPECS = {
+ "plan_routes": ("核对多个完整线路组合是否放得进假期，列出已知游览天数、来源和交通待确认项。不会把线路裁剪成已售新产品，不修改客户选线、不预订。",{'route_ids':'array','days':'integer'}),
+ "search_route": ("按当前问题检索一条线路内的少量相关事实；适合答疑，不需每次读取整套介绍。返回原文、适用条件及来源。",{"route_id":"string","query":"string"}),
+ "quote_route": ("按当前线路价格版本核算参考团费。date只接收明确的YYYY-MM-DD；日期未定用空串，返回适用区间而非擅自选一天。party_size与children必须是实际人数。special_period区分客人明确询问节假日、普通日或尚不明确。", {"route_id":"string","date":"string","party_size":"integer","service_mode":"string","children":"integer","special_period":"string"}),
  "update_trip": ("更新旅行需求，每次附客户原话；未定、拒答和推测分开。家庭/朋友同行与拼团/包团分别记录。interests/concerns用topic说明兴趣或顾虑主题，其余字段topic留空。", {"field":"string","topic":"string","value":"string","state":"string","source_id":"string","quote":"string"}),
  "list_routes": ("查看本版本所有可咨询线路目录。目录是产品信息，不代表客户已选择。", {}),
- "read_route": ("按线路读取事实、介绍大纲或场景。参考话术不是必须发送的脚本；缺资料时不能跨线路套用。", {"route_id":"string","section":"string"}),
+ "read_route": ("按线路读取facts产品事实、itinerary逐日活动与独立住宿/交通证据、modules介绍大纲、scenarios已审核案例、materials素材或offers价格。行程景点顺序本身不是逐晚酒店表；参考内容不是必须发送的脚本。", {"route_id":"string","section":"string"}),
  "wait": ("仅定时触达评估可用：没有值得新增的内容就等待，不生成打扰客户的文字。", {"reason":"string"}),
  "search_knowledge": ("检索本版本资料，返回有来源的片段。片段足以回答即可使用，截断或需完整条件时再read_knowledge。未检索到不等于没有该服务。", {"query": "string", "destination": "string"}),
  "read_knowledge": ("读取检索到的资料及其来源、适用条件。", {"id": "string"}),
@@ -22,7 +25,7 @@ SPECS = {
  "schedule_followup": ("创建演练任务；原平台英语模式不允许主动联系方式邀请。不得假称已向客户发送。", {"purpose": "string", "due_at": "string"}),
  "handoff": ("记录演练中的顾问交接与原因，不向真实顾问或客户发送消息。", {"reason": "string"}),
 }
-READ_ONLY = {"search_knowledge", "read_knowledge", "load_skill", "calculate_dates", "quote", "plan_itinerary", "list_routes", "read_route"}
+READ_ONLY = {"search_knowledge", "read_knowledge", "load_skill", "calculate_dates", "quote", "quote_route", "plan_itinerary", "plan_routes", "list_routes", "read_route", "search_route"}
 
 
 def schemas(enabled):
@@ -32,7 +35,10 @@ def schemas(enabled):
     for tool in result:
         props=tool['function']['parameters']['properties']
         if tool['function']['name']=='remember_need':props['status']['enum']=['known','undecided','declined']
-        if tool['function']['name']=='read_route':props['section']['enum']=['facts','modules','scenarios','overview']
+        if tool['function']['name']=='read_route':props['section']['enum']=['facts','itinerary','modules','scenarios','materials','offers','overview']
+        if tool['function']['name']=='quote_route':
+            props['special_period']['enum']=['unknown','ordinary','holiday']
+            props['service_mode']['enum']=['shared','private','custom']
         if tool['function']['name']=='update_trip':
             props['field']['enum']=['current_priority','destination','dates','duration','party_size','composition','travel_party','service_mode','budget','accessibility','selected_route','interests','concerns']
             props['state']['enum']=['known','undecided','declined','inferred']
@@ -105,14 +111,72 @@ class Tools:
             trip.payload=new;trip.revision+=1
             return {'field':a['field'],'topic':a['topic'],'claim':entry}
         routes={r['data']['id']:r['data'] for r in self.snapshot.get('routes',[])}
+        if name=='plan_routes':
+            ids=a['route_ids']
+            if not ids or len(ids)!=len(set(ids)) or any(id not in routes for id in ids):
+                raise ValueError('Choose distinct routes from this release catalogue')
+            if not 1<=a['days']<=365:raise ValueError('Provide a valid holiday length')
+            if any(not routes[id].get('days') for id in ids):raise ValueError('Route duration not confirmed')
+            known=sum(routes[id]['days'] for id in ids)
+            return {'status':'constraint_conflict' if known>a['days'] else 'reference_pending_transport',
+                'ordered_routes':[{k:routes[id][k] for k in ('id','name','days','destinations','source')} for id in ids],
+                'known_route_days':known,'holiday_days':a['days'],'remaining_before_transport':a['days']-known,
+                'conflicts':['完整线路天数超过假期，需重新选择或另行确认可裁剪模块'] if known>a['days'] else [],
+                'unconfirmed':['跨城市交通、衔接日期与抵离占时','客户特定日期可售性、库存和最终价格'],
+                'scope':'whole-route reference only; no itinerary edits or booking'}
+        if name=='search_route':
+            import re
+            route=routes.get(a['route_id'])
+            if not route:raise ValueError('Route is not in this release')
+            query=a['query'].strip().casefold()
+            if not query:raise ValueError('Provide the question to search')
+            tokens=set(re.findall(r'[a-z0-9]+',query))
+            chinese=''.join(re.findall(r'[\u3400-\u9fff]',query))
+            tokens.update(chinese[i:i+2] for i in range(max(0,len(chinese)-1)))
+            from beta.product_sources import product_facts
+            facts=product_facts(route)
+            facts.extend({'id':k,'topic':v['title'],'text':v['content'],'source':v['source'],'status':v['status']}
+                for k,v in self.knowledge.items() if route['id'] in v.get('route_ids',[]))
+            scored=[(sum(t in (f['text']+' '+f['topic']).casefold() for t in tokens),f) for f in facts]
+            scored.sort(key=lambda pair:pair[0],reverse=True)
+            hits=[f for score,f in scored if score>0][:6]
+            return {'route_id':route['id'],'matches':hits,'source':route['source'],'match_method':'lexical',
+                'no_match_means':'可继续read_route查看目录或完整资料；不能把检索无结果解释为服务不存在。'}
+        if name=='quote_route':
+            if a['route_id'] not in routes:raise ValueError('Route is not in this release')
+            from beta.pricing import quote_offers
+            from beta.db import now
+            from zoneinfo import ZoneInfo
+            return quote_offers([o['data'] for o in self.snapshot.get('offers',[])],a['route_id'],a['date'],a['party_size'],
+                a['service_mode'],a['children'],now().astimezone(ZoneInfo(self.config['policy']['timezone'])).date(),
+                trial=self.snapshot.get('trial_only',False),special_period=a['special_period'])
         if name=='list_routes':
             return [{k:r[k] for k in ('id','name','aliases','destinations','days','status')} for r in routes.values()]
         if name=='read_route':
             route=routes.get(a['route_id'])
             if not route:raise ValueError('Route is not in this fixed release')
-            if a['section'] not in ('facts','modules','scenarios','overview'):raise ValueError('Unknown route section')
-            data=({k:route[k] for k in ('id','name','destinations','days','material_ids','offer_ids','unresolved')} if a['section']=='overview' else route[a['section']])
-            if a['section']=='facts':data=[f for f in data if f.get('status') not in ('conflict','retired')]
+            if a['section'] not in ('facts','itinerary','modules','scenarios','materials','offers','overview'):raise ValueError('Unknown route section')
+            if a['section']=='itinerary':
+                return {'route_id':route['id'],'status':route.get('itinerary_status','unknown'),
+                    'days':route.get('itinerary_days',[]),'source':route['source'],
+                    'meaning':'逐日活动、当晚城市、酒店与交通时长分别记录。unknown表示未确认，不能把游览城市自动当成住宿。'}
+            if a['section'] in ('materials','offers'):
+                key='material_ids' if a['section']=='materials' else 'offer_ids'
+                data=[r['data'] for r in self.snapshot.get(a['section'],[]) if r['data']['id'] in route[key]]
+                if a['section']=='materials':
+                    self.session.payload={**self.session.payload,'seen_materials':sorted(set(self.session.payload.get('seen_materials',[]))|{m['id'] for m in data})}
+            else:data=({k:route[k] for k in ('id','name','destinations','days','material_ids','offer_ids','unresolved')} if a['section']=='overview' else route[a['section']])
+            if a['section']=='facts':
+                from beta.product_sources import product_facts
+                data=product_facts(route)
+                data.extend({'id':k,'topic':'reviewed_experience','text':v['content'],'source':v['source'],
+                    'conditions':{'route_ids':v['route_ids']},'status':v['status']}
+                    for k,v in self.knowledge.items() if route['id'] in v.get('route_ids',[]))
+            if a['section']=='modules':
+                from beta.product_sources import module_outline
+                data=module_outline(route)
+            if a['section']=='scenarios':
+                data=[s for s in data if s.get('status')=='approved']
             return {'route_id':route['id'],'source':route['source'],'section':a['section'],'data':data,
                 'review_status':route['status'],'reference_only':a['section'] in ('modules','scenarios')}
         if name == 'wait':
@@ -131,6 +195,9 @@ class Tools:
             chinese=''.join(re.findall(r'[\u3400-\u9fff]',q))
             tokens.update(chinese[i:i+2] for i in range(max(0,len(chinese)-1)))
             for id, k in self.knowledge.items():
+                # Product-specific learned content is retrieved through read_route,
+                # never mixed into a destination-wide result shared by other trips.
+                if k.get('route_ids'):continue
                 if a["destination"] and k.get('destinations') and a["destination"] not in k["destinations"]:
                     continue
                 text = json.dumps(k, ensure_ascii=False).casefold()
@@ -190,6 +257,16 @@ class Tools:
             return {"modules": modules, "known_days": days, "remaining_days": a["days"] - days,
                     "status": "reference_pending_transport", "unconfirmed": ["跨城交通及抵离占时尚需核实", "资源与最终费用尚未确认"]}
         if name == "select_material":
+            material=next((m for m in self.snapshot.get('materials',[]) if m['data']['id']==a['id']),None)
+            if material:
+                data=material['data']
+                if a['id'] not in self.session.payload.get('seen_materials',[]):raise ValueError('Read route materials first')
+                if not data['available']:raise ValueError('Material file migration/verification not complete')
+                shown=list(self.session.payload.get('material_hashes',[]))
+                if data['sha256'] in shown:return {'skipped':'already_presented'}
+                self.session.payload={**self.session.payload,'material_hashes':[*shown,data['sha256']]}
+                return {'rehearsal_only':True,'material':data,
+                    'url':'/__reception_beta/api/releases/'+self.session.payload['release_id']+'/materials/'+material['id']+'/content'}
             k = self.get(a["id"])
             if k.get("type") != "material":
                 raise ValueError("条目不是素材")

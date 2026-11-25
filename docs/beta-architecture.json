@@ -1,0 +1,29 @@
+{
+ "schema_version":1,"diagram_type":"architecture",
+ "meta":{"title":"旅游接待 Beta：接待与运营学习","locale":"zh-CN","quality_profile":"showcase","viewBox":[1320,650]},
+ "components":[
+  {"id":"rehearsal","type":"frontend","label":"演练后台","sublabel":"聊天、素材、标注","pos":[30,150],"size":[180,80]},
+  {"id":"context","type":"backend","label":"会话与权限","sublabel":"原始事件、旅行需求","pos":[300,150],"size":[180,80]},
+  {"id":"reception","type":"backend","label":"主接待 Agent","sublabel":"自主答疑与调用工具","pos":[570,150],"size":[180,80]},
+  {"id":"execution","type":"security","label":"工具执行","sublabel":"范围、参数、去重","pos":[840,150],"size":[180,80]},
+  {"id":"sources","type":"database","label":"版本化资料","sublabel":"线路、报价、素材","pos":[1110,150],"size":[180,80]},
+  {"id":"learning","type":"backend","label":"后台学习 Agent","sublabel":"归因、生成改进候选","pos":[840,450],"size":[180,80]},
+  {"id":"review","type":"security","label":"评测与人工审核","sublabel":"对照、反例、保留集","pos":[570,450],"size":[180,80]},
+  {"id":"release","type":"database","label":"固定发布版本","sublabel":"模式、技能、资料权限","pos":[300,450],"size":[180,80]}
+ ],
+ "connections":[
+  {"from":"rehearsal","to":"context","label":"客户消息","variant":"emphasis"},
+  {"from":"context","to":"reception","label":"上下文","variant":"emphasis"},
+  {"from":"reception","to":"execution","label":"按需调用","variant":"emphasis"},
+  {"from":"execution","to":"sources","label":"核对依据"},
+  {"from":"context","to":"learning","label":"冻结标注","variant":"dashed","fromSide":"bottom","toSide":"top"},
+  {"from":"learning","to":"review","label":"候选变更"},
+  {"from":"review","to":"release","label":"人工发布"},
+  {"from":"release","to":"context","label":"固定版本"}
+ ],
+ "cards":[
+  {"dot":"cyan","title":"模型负责理解与表达","items":["普通回复不串行经过多个意图分类器","使用当前线路依据，不把历史回答当事实"]},
+  {"dot":"emerald","title":"程序负责执行边界","items":["需求保留原话，报价使用确定性计算","跟进、素材与交接仅在演练中执行"]},
+  {"dot":"amber","title":"学习不会直接改线上","items":["标注产生候选，自动对照评测","资料冲突与关键失败阻止正式发布"]}
+ ]
+}

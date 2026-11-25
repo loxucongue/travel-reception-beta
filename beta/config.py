@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 TOOLS = {"search_knowledge", "read_knowledge", "load_skill", "remember_need", "calculate_dates",
-         "quote", "plan_itinerary", "select_material", "schedule_followup", "handoff", "wait", "list_routes", "read_route", "update_trip"}
+         "quote", "quote_route", "plan_itinerary", "plan_routes", "select_material", "schedule_followup", "handoff", "wait", "list_routes", "read_route", "search_route", "update_trip"}
 
 
 class Mode(BaseModel):
@@ -15,6 +15,7 @@ class Mode(BaseModel):
     language: str = "zh-TW"
     goal: str
     proactive_contact: bool = False
+    response_style: str = '你在即时聊天中接待客人。先直接回答他眼前的问题，通常两三小段就够；客人主动要详细介绍、比较表或完整行程时再展开。资料目录供查阅，不需要逐项复述。是否追问由这轮实际需要决定，不把聊天变成连续问卷。'
 
 
 class Policy(BaseModel):
@@ -59,7 +60,7 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def compile_release(config, knowledge, routes=None, *, trial=False):
+def compile_release(config, knowledge, routes=None, *, materials=None, offers=None, scenarios=None, trial=False):
     release = Release.model_validate(config).model_dump()
     release['skills'] = {k:v for k,v in release['skills'].items() if set(release['skill_requirements'].get(k,[])) <= set(release['tools'])}
     release['skill_requirements'] = {k:v for k,v in release['skill_requirements'].items() if k in release['skills']}
@@ -77,8 +78,18 @@ def compile_release(config, knowledge, routes=None, *, trial=False):
             raise ValueError("Expired knowledge cannot enter a new release")
         if start and until and date.fromisoformat(start) > date.fromisoformat(until):
             raise ValueError("Invalid validity interval")
-    from beta.domain import Route
-    routes=routes or []
+    from beta.domain import Route,Material,Offer,Scenario
+    routes=json.loads(json.dumps(routes or [],ensure_ascii=False))
+    scenario_map={s['data']['id']:Scenario.model_validate(s['data']).model_dump(mode='json') for s in (scenarios or [])}
+    if len(scenario_map)!=len(scenarios or []):raise ValueError('Duplicate scenario ID')
+    for item in routes:
+        route=item['data'];ids=route.get('scenario_ids',[])
+        if ids and scenarios is not None:
+            if any(id not in scenario_map for id in ids):raise ValueError('Scenario references missing')
+            if any(route['id'] not in scenario_map[id]['route_ids'] for id in ids):raise ValueError('Scenario scope mismatch')
+            route['scenarios']=[scenario_map[id] for id in ids]
+        elif ids and not trial:raise ValueError('Load referenced scenario versions before compiling')
+    materials=materials or [];offers=offers or []
     if set(release['route_ids'])!={r['id'] for r in routes}:
         raise ValueError('Route references missing')
     for r in routes:
@@ -87,8 +98,33 @@ def compile_release(config, knowledge, routes=None, *, trial=False):
             raise ValueError('Route exceeds release destinations')
         if route.status!='reviewed' and not trial:
             raise ValueError('Imported routes need review or an explicitly trial-only release')
+        if not trial and any(f.status not in ('retired','conflict') and f.separation_status!='reviewed' for f in route.facts):
+            raise ValueError('Product evidence must be separated from archived scripts and reviewed')
+    canonical_routes={r['data']['id'] for r in routes}
+    if any(not set(k['data'].get('route_ids',[]))<=canonical_routes for k in knowledge):
+        raise ValueError('Knowledge route scope exceeds this release')
+    if len(canonical_routes)!=len(routes):raise ValueError('Duplicate canonical route ID')
+    material_map={m['data']['id']:Material.model_validate(m['data']) for m in materials}
+    offer_map={o['data']['id']:Offer.model_validate(o['data']) for o in offers}
+    if len(material_map)!=len(materials) or len(offer_map)!=len(offers):raise ValueError('Duplicate child ID')
+    required_materials={m for r in routes for m in r['data']['material_ids']}
+    required_offers={o for r in routes for o in r['data']['offer_ids']}
+    # Old standalone route trials may inspect text before files are copied, but
+    # production-like compilation and any supplied manifest must be complete.
+    if (not trial or materials) and required_materials!=set(material_map):raise ValueError('Material references missing or unbound')
+    if (not trial or offers) and required_offers!=set(offer_map):raise ValueError('Offer references missing or unbound')
+    for r in routes:
+        rid=r['data']['id']
+        if any(rid not in material_map[k].route_ids for k in r['data']['material_ids'] if k in material_map):
+            raise ValueError('Material route scope mismatch')
+        if any(offer_map[k].route_id!=rid for k in r['data']['offer_ids'] if k in offer_map):
+            raise ValueError('Offer route scope mismatch')
+    if not trial and (any(not m.available for m in material_map.values()) or any(o.status!='approved' for o in offer_map.values())):
+        raise ValueError('Files must be verified and prices approved')
     # Copy values: later edits cannot silently change an already compiled release.
-    body = json.loads(json.dumps({"config": release, "knowledge": knowledge, "routes":routes}, ensure_ascii=False))
+    body = json.loads(json.dumps({"config": release, "knowledge": knowledge, "routes":routes,"materials":materials,"offers":offers}, ensure_ascii=False))
+    from beta.providers import public_profile
+    body['model_spec']=public_profile(release['provider'])
     if trial:body['trial_only']=True
     return {**body, "digest": digest(body)}
 

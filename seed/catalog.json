@@ -8774,9 +8774,17 @@
       ],
       "offer_ids": [
         "tibet_overview_10d:band-0-2027-0-0",
+        "tibet_overview_10d:private-band-0-2027-0-0-4",
+        "tibet_overview_10d:private-band-0-2027-0-0-6",
         "tibet_overview_10d:band-0-2027-1-0",
+        "tibet_overview_10d:private-band-0-2027-1-0-4",
+        "tibet_overview_10d:private-band-0-2027-1-0-6",
         "tibet_overview_10d:band-1-2027-0-0",
+        "tibet_overview_10d:private-band-1-2027-0-0-4",
+        "tibet_overview_10d:private-band-1-2027-0-0-6",
         "tibet_overview_10d:band-2-2027-0-0",
+        "tibet_overview_10d:private-band-2-2027-0-0-4",
+        "tibet_overview_10d:private-band-2-2027-0-0-6",
         "tibet_overview_10d:special_departures-0"
       ],
       "source": {
@@ -14887,7 +14895,26 @@
         "beijing_20261113_39",
         "beijing_20261113_40"
       ],
-      "offer_ids": [],
+      "offer_ids": [
+        "beijing_micro_5d:price_low_2_3-2026-0",
+        "beijing_micro_5d:price_low_2_3-2026-1",
+        "beijing_micro_5d:price_low_2_3-2027-0",
+        "beijing_micro_5d:price_low_2_3-2027-1",
+        "beijing_micro_5d:price_low_4_5-2026-0",
+        "beijing_micro_5d:price_low_4_5-2026-1",
+        "beijing_micro_5d:price_low_4_5-2027-0",
+        "beijing_micro_5d:price_low_4_5-2027-1",
+        "beijing_micro_5d:price_low_6_6-2026-0",
+        "beijing_micro_5d:price_low_6_6-2026-1",
+        "beijing_micro_5d:price_low_6_6-2027-0",
+        "beijing_micro_5d:price_low_6_6-2027-1",
+        "beijing_micro_5d:price_high_2_3-2026-0",
+        "beijing_micro_5d:price_high_2_3-2027-0",
+        "beijing_micro_5d:price_high_4_5-2026-0",
+        "beijing_micro_5d:price_high_4_5-2027-0",
+        "beijing_micro_5d:price_high_6_6-2026-0",
+        "beijing_micro_5d:price_high_6_6-2027-0"
+      ],
       "source": {
         "schema_version": 1,
         "source_id": "1/beijing_micro_5d/route-package.json",
@@ -14905,10 +14932,6 @@
             "intake"
           ],
           "action": "Archive original; review business constraints separately. Do not inject old orchestration instructions."
-        },
-        {
-          "kind": "price_normalization",
-          "action": "Source prices retained in facts/scenarios; reviewed structured offers required"
         }
       ],
       "archived_fields": [
@@ -17978,7 +18001,10 @@
         "yunnan_tw_8d_yn_9_2",
         "yunnan_tw_8d_yn_guarantee"
       ],
-      "offer_ids": [],
+      "offer_ids": [
+        "yunnan_tw_8d:low",
+        "yunnan_tw_8d:high"
+      ],
       "source": {
         "schema_version": 1,
         "source_id": "1/yunnan_tw_8d/route-package.json",
@@ -18002,10 +18028,6 @@
             "intake"
           ],
           "action": "Archive original; review business constraints separately. Do not inject old orchestration instructions."
-        },
-        {
-          "kind": "price_normalization",
-          "action": "Source prices retained in facts/scenarios; reviewed structured offers required"
         }
       ],
       "archived_fields": [
@@ -18040,6 +18062,7 @@
       "party_min": 1,
       "party_max": 1,
       "per_person": "12780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18076,6 +18099,7 @@
       "party_min": 2,
       "party_max": 2,
       "per_person": "12780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18112,6 +18136,7 @@
       "party_min": 3,
       "party_max": 3,
       "per_person": "12780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18148,6 +18173,7 @@
       "party_min": 4,
       "party_max": 4,
       "per_person": "12580",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18184,6 +18210,7 @@
       "party_min": 4,
       "party_max": 4,
       "per_person": "12980",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [],
         "minimum_notice_days": 30,
@@ -18216,6 +18243,7 @@
       "party_min": 5,
       "party_max": 5,
       "per_person": "12580",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18252,6 +18280,7 @@
       "party_min": 6,
       "party_max": 6,
       "per_person": "12380",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18288,6 +18317,7 @@
       "party_min": 6,
       "party_max": 6,
       "per_person": "12380",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [],
         "minimum_notice_days": 30,
@@ -18320,6 +18350,7 @@
       "party_min": 1,
       "party_max": 1,
       "per_person": "10780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18356,6 +18387,7 @@
       "party_min": 2,
       "party_max": 2,
       "per_person": "10780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18392,6 +18424,7 @@
       "party_min": 3,
       "party_max": 3,
       "per_person": "10780",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18428,6 +18461,7 @@
       "party_min": 4,
       "party_max": 4,
       "per_person": "10580",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18464,6 +18498,7 @@
       "party_min": 4,
       "party_max": 4,
       "per_person": "10980",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [],
         "minimum_notice_days": 30,
@@ -18496,6 +18531,7 @@
       "party_min": 5,
       "party_max": 5,
       "per_person": "10580",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18532,6 +18568,7 @@
       "party_min": 6,
       "party_max": 6,
       "per_person": "10380",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [
           4,
@@ -18568,6 +18605,7 @@
       "party_min": 6,
       "party_max": 6,
       "per_person": "10380",
+      "pricing_basis": "dated",
       "conditions": {
         "weekdays": [],
         "minimum_notice_days": 30,
@@ -18600,6 +18638,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "7980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -18656,6 +18695,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "7980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -18712,6 +18752,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9480",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -18768,6 +18809,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9480",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -18824,6 +18866,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -18880,6 +18923,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "11480",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -18910,6 +18954,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "8280",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -18968,6 +19013,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "8280",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19026,6 +19072,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9580",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19084,6 +19131,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19142,6 +19190,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "10480",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19195,6 +19244,164 @@
         },
         "single_supplement_cny": 2400,
         "reference_base_price": true
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/0",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-0-2027-0-0-4",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-0-2027-0-0-4",
+      "currency": "CNY",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-03-10",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 4,
+      "per_person": "10480",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 2400
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/0",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-0-2027-0-0-6",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-0-2027-0-0-6",
+      "currency": "CNY",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-03-10",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "10480",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 2400
       },
       "evidence": [
         {
@@ -19220,6 +19427,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "10480",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19288,6 +19496,164 @@
     },
     {
       "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-0-2027-1-0-4",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-0-2027-1-0-4",
+      "currency": "CNY",
+      "valid_from": "2027-10-15",
+      "valid_until": "2027-12-31",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 4,
+      "per_person": "10480",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 2400
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/0",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-0-2027-1-0-6",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-0-2027-1-0-6",
+      "currency": "CNY",
+      "valid_from": "2027-10-15",
+      "valid_until": "2027-12-31",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "10480",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 2400
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/0",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
       "id": "tibet_overview_10d:band-1-2027-0-0",
       "route_id": "tibet_overview_10d",
       "title": "西藏全覽10天・林芝＋拉薩＋珠峰 band-1-2027-0-0",
@@ -19298,6 +19664,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "12280",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19366,6 +19733,164 @@
     },
     {
       "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-1-2027-0-0-4",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-1-2027-0-0-4",
+      "currency": "CNY",
+      "valid_from": "2027-05-06",
+      "valid_until": "2027-06-30",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 4,
+      "per_person": "12280",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 3000
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/1",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-1-2027-0-0-6",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-1-2027-0-0-6",
+      "currency": "CNY",
+      "valid_from": "2027-05-06",
+      "valid_until": "2027-06-30",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "12280",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 3000
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/1",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
       "id": "tibet_overview_10d:band-2-2027-0-0",
       "route_id": "tibet_overview_10d",
       "title": "西藏全覽10天・林芝＋拉薩＋珠峰 band-2-2027-0-0",
@@ -19376,6 +19901,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "12880",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 1,
@@ -19444,6 +19970,164 @@
     },
     {
       "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-2-2027-0-0-4",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-2-2027-0-0-4",
+      "currency": "CNY",
+      "valid_from": "2027-07-01",
+      "valid_until": "2027-09-24",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 4,
+      "per_person": "12880",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 3200
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/2",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "tibet_overview_10d:private-band-2-2027-0-0-6",
+      "route_id": "tibet_overview_10d",
+      "title": "西藏全覽10天・林芝＋拉薩＋珠峰 private-band-2-2027-0-0-6",
+      "currency": "CNY",
+      "valid_from": "2027-07-01",
+      "valid_until": "2027-09-24",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "12880",
+      "pricing_basis": "dated",
+      "conditions": {
+        "minimum_notice_days": 30,
+        "weekday": null,
+        "advisor_months": [
+          12,
+          1,
+          2
+        ],
+        "holiday_ranges": [
+          [
+            "02-01",
+            "02-16"
+          ],
+          [
+            "04-25",
+            "05-05"
+          ],
+          [
+            "09-25",
+            "10-14"
+          ]
+        ],
+        "unavailable_ranges": [
+          [
+            "03-11",
+            "04-30"
+          ]
+        ],
+        "private_departure_min_party_size": 4,
+        "group_pricing": {
+          "source_ref": "麗麗 2026-11-08 11:06：4人獨團10480+400-200；6人獨團10480+0-400；4人拼團10480-200。奇數沿用2026-10-26已確認達檔優惠；早鳥不在本次啟用。 2026-11-08用戶確認：10480檔六人最終10080，不再額外扣早鳥。",
+          "private_from": 6,
+          "discounts_per_person": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 200,
+            "5": 200,
+            "6": 400
+          },
+          "private_supplements_per_person": {
+            "4": 400,
+            "6": 0
+          },
+          "no_additional_early_booking": [
+            {
+              "base_price_cny": 10480,
+              "party_size": 6
+            }
+          ]
+        },
+        "weekdays": [],
+        "single_supplement_cny": 3200
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_overview_10d/route-package.json",
+          "pointer": "/seasonal_pricing/bands/2",
+          "quote": "",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
       "id": "tibet_overview_10d:special_departures-0",
       "route_id": "tibet_overview_10d",
       "title": "西藏全覽10天・林芝＋拉薩＋珠峰 special_departures-0",
@@ -19454,6 +20138,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "12980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19484,6 +20169,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9280",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -19523,6 +20209,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "9280",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "weekday": 3,
@@ -19562,6 +20249,7 @@
       "party_min": 1,
       "party_max": 6,
       "per_person": "10980",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19590,8 +20278,9 @@
       "valid_until": "2027-05-10",
       "service_mode": "shared",
       "party_min": 4,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "24800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19620,8 +20309,9 @@
       "valid_until": "2027-06-10",
       "service_mode": "shared",
       "party_min": 1,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "24800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19650,8 +20340,9 @@
       "valid_until": "2027-07-10",
       "service_mode": "shared",
       "party_min": 1,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "26800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19680,8 +20371,9 @@
       "valid_until": "2027-08-10",
       "service_mode": "shared",
       "party_min": 1,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "26800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19710,8 +20402,9 @@
       "valid_until": "2027-09-10",
       "service_mode": "shared",
       "party_min": 1,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "26800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "",
@@ -19740,8 +20433,9 @@
       "valid_until": "2027-10-10",
       "service_mode": "shared",
       "party_min": 1,
-      "party_max": 6,
+      "party_max": 5,
       "per_person": "26800",
+      "pricing_basis": "dated",
       "conditions": {
         "minimum_notice_days": 30,
         "advisory": "可能下雪封山，先確認客人仍選這個日期再報價。",
@@ -19759,13 +20453,809 @@
         }
       ],
       "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_2_3-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_2_3-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-01-01",
+      "valid_until": "2026-06-30",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "5780",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/0",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_2_3-2026-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_2_3-2026-1",
+      "currency": "CNY",
+      "valid_from": "2026-09-01",
+      "valid_until": "2026-12-31",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "5780",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/0",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_2_3-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_2_3-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-06-30",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "5780",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/0",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_2_3-2027-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_2_3-2027-1",
+      "currency": "CNY",
+      "valid_from": "2027-09-01",
+      "valid_until": "2027-12-31",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "5780",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/0",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_4_5-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_4_5-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-01-01",
+      "valid_until": "2026-06-30",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "5580",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/1",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_4_5-2026-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_4_5-2026-1",
+      "currency": "CNY",
+      "valid_from": "2026-09-01",
+      "valid_until": "2026-12-31",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "5580",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/1",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_4_5-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_4_5-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-06-30",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "5580",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/1",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_4_5-2027-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_4_5-2027-1",
+      "currency": "CNY",
+      "valid_from": "2027-09-01",
+      "valid_until": "2027-12-31",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "5580",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/1",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_6_6-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_6_6-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-01-01",
+      "valid_until": "2026-06-30",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5380",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/2",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_6_6-2026-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_6_6-2026-1",
+      "currency": "CNY",
+      "valid_from": "2026-09-01",
+      "valid_until": "2026-12-31",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5380",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/2",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_6_6-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_6_6-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-01-01",
+      "valid_until": "2027-06-30",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5380",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/2",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_low_6_6-2027-1",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_low_6_6-2027-1",
+      "currency": "CNY",
+      "valid_from": "2027-09-01",
+      "valid_until": "2027-12-31",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5380",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1700,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；1～6月、9～12月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/2",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_2_3-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_2_3-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-08-31",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "6280",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/3",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_2_3-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_2_3-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-07-01",
+      "valid_until": "2027-08-31",
+      "service_mode": "private",
+      "party_min": 2,
+      "party_max": 3,
+      "per_person": "6280",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，2～3位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠0，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/3",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_4_5-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_4_5-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-08-31",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "6080",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/4",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_4_5-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_4_5-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-07-01",
+      "valid_until": "2027-08-31",
+      "service_mode": "private",
+      "party_min": 4,
+      "party_max": 5,
+      "per_person": "6080",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，4～5位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠200，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/4",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_6_6-2026-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_6_6-2026-0",
+      "currency": "CNY",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-08-31",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5880",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/5",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "beijing_micro_5d:price_high_6_6-2027-0",
+      "route_id": "beijing_micro_5d",
+      "title": "北京VIP微包團精華5天 price_high_6_6-2027-0",
+      "currency": "CNY",
+      "valid_from": "2027-07-01",
+      "valid_until": "2027-08-31",
+      "service_mode": "private",
+      "party_min": 6,
+      "party_max": 6,
+      "per_person": "5880",
+      "pricing_basis": "dated",
+      "conditions": {
+        "adults_only": true,
+        "standard_days": 5,
+        "no_extra_discount": true,
+        "single_supplement_cny": 1950,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "requires_confirmation": true,
+        "source_conditions": "僅全部同行人都是成人時適用，2026、2027年標準5日；7～8月，6～6位成人。混合成人兒童的家庭不能依總人數使用本模板，也不主動抽出成人部分報價。已扣人數優惠400，不可再扣或加西藏包團費。跨季分別列出，不自行選最低價。"
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/beijing_micro_5d/route-package.json",
+          "pointer": "/fixed_answers/5",
+          "quote": "",
+          "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "yunnan_tw_8d:low",
+      "route_id": "yunnan_tw_8d",
+      "title": "七彩雲南・昆大麗＋瀘沽湖8天 low",
+      "currency": "CNY",
+      "valid_from": null,
+      "valid_until": null,
+      "service_mode": "shared",
+      "party_min": 1,
+      "party_max": 6,
+      "per_person": "7580",
+      "pricing_basis": "current_reference",
+      "conditions": {
+        "months": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          12
+        ],
+        "adults_only": true,
+        "requires_confirmation": true,
+        "single_supplement_cny": 1350,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "source_conditions": "目前標準8天參考團費（人民幣、每人、2人一間）：1～6月及9～12月¥7,580；7～8月¥8,980。單人房差淡季¥1,350、旺季¥2,150，僅單人或主動問單房才說。春節、五一、十一另核，不報普通季節價。7人以上/訂製/兒童無批准價，另確認；不得把7580當包團價。多人優惠只說有優惠，不自算或公開內部折扣。資料未指定報價有效年份，不對任意年份承諾固定價；報目前參考價後確認具體時間。",
+        "no_extra_discount": true,
+        "single_traveler_requires_confirmation": true
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/yunnan_tw_8d/route-package.json",
+          "pointer": "/knowledge_facts/13",
+          "quote": "",
+          "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
+    },
+    {
+      "schema_version": 1,
+      "id": "yunnan_tw_8d:high",
+      "route_id": "yunnan_tw_8d",
+      "title": "七彩雲南・昆大麗＋瀘沽湖8天 high",
+      "currency": "CNY",
+      "valid_from": null,
+      "valid_until": null,
+      "service_mode": "shared",
+      "party_min": 1,
+      "party_max": 6,
+      "per_person": "8980",
+      "pricing_basis": "current_reference",
+      "conditions": {
+        "months": [
+          7,
+          8
+        ],
+        "adults_only": true,
+        "requires_confirmation": true,
+        "single_supplement_cny": 2150,
+        "excluded_named_periods": [
+          "春节",
+          "五一",
+          "十一"
+        ],
+        "holiday_calendar_unverified": true,
+        "source_conditions": "目前標準8天參考團費（人民幣、每人、2人一間）：1～6月及9～12月¥7,580；7～8月¥8,980。單人房差淡季¥1,350、旺季¥2,150，僅單人或主動問單房才說。春節、五一、十一另核，不報普通季節價。7人以上/訂製/兒童無批准價，另確認；不得把7580當包團價。多人優惠只說有優惠，不自算或公開內部折扣。資料未指定報價有效年份，不對任意年份承諾固定價；報目前參考價後確認具體時間。",
+        "no_extra_discount": true,
+        "single_traveler_requires_confirmation": true
+      },
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/yunnan_tw_8d/route-package.json",
+          "pointer": "/knowledge_facts/13",
+          "quote": "",
+          "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "imported"
     }
   ],
   "missing_routes": [],
   "business_acceptance": "pending",
   "counts": {
     "routes": 9,
-    "offers": 40,
+    "offers": 68,
     "facts": 312,
     "modules": 331,
     "scenarios": 131,

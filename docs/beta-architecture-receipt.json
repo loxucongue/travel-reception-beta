@@ -1,0 +1,12 @@
+{
+  "diagram_type":"architecture",
+  "output":"E:/ai_code/travel-reception-beta/docs/beta-architecture.html",
+  "specification_sha256":"f45e9c7e5a4e24f074429bddcddf7bd3ecf8b80135591d05ec37dfc19587954d",
+  "artifact_sha256":"4dcd3814e7c2faab0c0e6b006c4f8e09ed78e48c1aefc099a828ee515687dbd4",
+  "validation":"9/9 showcase, 0 errors, 0 warnings",
+  "browser_evidence":"passed",
+  "visual_review":"passed",
+  "correction_rounds":1,
+  "reviewed_images":["beta-architecture.visual-check.2048x1320.light.png","beta-architecture.visual-check.1440x900.dark.png"],
+  "review_notes":"Main path and review loop are distinct; no masked arrows or node text clipping. Full delivered diagram remains within all four tested desktop viewports."
+}

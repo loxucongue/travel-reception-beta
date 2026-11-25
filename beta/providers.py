@@ -21,6 +21,14 @@ def available():
             for key, value in configurations().items()]
 
 
+def public_profile(profile):
+    value=configurations().get(profile)
+    if not value:return None
+    # Credential material may rotate without changing the declared model.
+    return {'profile':profile,**{k:value.get(k) for k in
+        ('model','protocol','base_url','thinking','reasoning_effort')}}
+
+
 class Provider:
     def __init__(self, profile):
         if os.getenv("PAID_MODELS_ENABLED") != "true":
@@ -57,8 +65,9 @@ class Provider:
                     "stream_options": {"include_usage": True}, "messages": [{"role": "system", "content": system}, *messages]}
             if tools:
                 body["tools"] = tools
-            if c.get('thinking') == 'disabled':
-                body['thinking'] = {'type':'disabled'}
+            if c.get('thinking') in ('disabled','enabled'):
+                body['thinking'] = {'type':c['thinking']}
+            if c.get('thinking')=='enabled':body['reasoning_effort']=c.get('reasoning_effort','low')
             headers = {"Authorization": f"Bearer {key}"}
             path = "/chat/completions"
         prices=c.get('prices_cny_million')
@@ -68,6 +77,7 @@ class Provider:
             amount=((len(json.dumps(body,ensure_ascii=False).encode('utf8'))+4096)*prices['input']+max_tokens*prices['output'])/1e6
         reservation=reserve(c, amount)
         calls = {}
+        reasoning = '' # Ephemeral provider continuation; never an audit/log field.
         async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
             async with client.stream("POST", c["base_url"].rstrip("/") + path, headers=headers, json=body) as response:
                 if response.status_code >= 400:
@@ -112,6 +122,7 @@ class Provider:
                             yield {"type": "usage", "usage": event["usage"]}
                         for choice in event.get("choices", []):
                             delta = choice.get("delta", {})
+                            reasoning += delta.get('reasoning_content') or ''
                             if delta.get("content"):
                                 yield {"type": "text", "text": delta["content"]}
                             for t in delta.get("tool_calls", []):
@@ -124,5 +135,6 @@ class Provider:
         if not completed:
             raise ModelUnavailable("Provider stream ended without completion; response not committed")
         settle(reservation, usages, c)
+        if reasoning and calls:yield {'type':'continuation','data':{'reasoning_content':reasoning}}
         for call in calls.values():
             yield {"type": "tool", **call}

@@ -40,6 +40,16 @@ run(['chmod','-R','a+rX',str(checkout)])
 run(['runuser','-u','reception-beta','--',str(root/'venv/bin/python'),'-c','import beta.api,beta.worker'],cwd=checkout,capture_output=True)
 port=18020 if state['port']==18019 else 18019
 env['RELEASE_SHA']=sha
+env.setdefault('BETA_BLOB_ROOT',str(root/'data/blobs'))
+blobroot=Path(env['BETA_BLOB_ROOT']).resolve()
+assert blobroot.is_relative_to(root/'data'),'Unexpected Beta blob root'
+manifest_path=checkout/'seed/materials.json'
+if manifest_path.exists():
+    for item in json.loads(manifest_path.read_text()):
+        assert item['available'],'Catalogue advertises an unavailable material'
+        blob=blobroot/item['sha256']
+        assert blob.is_file() and blob.stat().st_size==item['bytes'],'Material not staged'
+        assert hashlib.sha256(blob.read_bytes()).hexdigest()==item['sha256'],'Material hash mismatch'
 envpath=root/'config'/('release-'+sha[:8]+'.env')
 envpath.write_text(''.join(k+'='+v+'\n' for k,v in env.items()));envpath.chmod(0o640)
 run(['chown','root:reception-beta',str(envpath)])

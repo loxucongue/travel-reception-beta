@@ -62,14 +62,11 @@ def install(app,user,db_session):
     def schemas(actor=Depends(user)):
         return {kind:model.model_json_schema() for kind,model in DOCUMENT_TYPES.items()}
 
-    @app.get('/api/materials/{id}/content')
-    def material_content(id:str,actor=Depends(user),db=Depends(db_session)):
+    def material_response(payload):
         import os,hashlib
         from pathlib import Path
         from fastapi.responses import FileResponse
-        item=db.get(Record,id)
-        if not item or item.kind!='material':raise HTTPException(404)
-        data=DOCUMENT_TYPES['material'].model_validate(item.payload)
+        data=DOCUMENT_TYPES['material'].model_validate(payload)
         if not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
         root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
         # Ignore user-editable filesystem paths; the object key is always its hash.
@@ -81,6 +78,20 @@ def install(app,user,db_session):
         mime=data.mime_type if data.mime_type in allowed else 'application/octet-stream'
         return FileResponse(path,media_type=mime,headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'},
             filename=None if mime in allowed else data.sha256)
+
+    @app.get('/api/materials/{id}/content')
+    def material_content(id:str,actor=Depends(user),db=Depends(db_session)):
+        item=db.get(Record,id)
+        if not item or item.kind!='material':raise HTTPException(404)
+        return material_response(item.payload)
+
+    @app.get('/api/releases/{release_id}/materials/{id}/content')
+    def frozen_material_content(release_id:str,id:str,actor=Depends(user),db=Depends(db_session)):
+        release=db.get(Record,release_id)
+        if not release or release.kind!='release':raise HTTPException(404)
+        material=next((m for m in release.payload.get('materials',[]) if m['id']==id),None)
+        if not material:raise HTTPException(404)
+        return material_response(material['data'])
 
     @app.get('/api/domain/{kind}')
     def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
@@ -94,6 +105,8 @@ def install(app,user,db_session):
     def create(kind:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
         permission(actor,kind)
         value=validated(db,actor,kind,body.data)
+        if value.get('id') and db.scalar(select(Record.id).where(Record.kind==kind,Record.payload['id'].as_string()==value['id']).limit(1)):
+            raise HTTPException(409,'Canonical ID already exists; edit its version instead')
         r=put(db,kind,value,owner=actor.id)
         put(db,'audit',{'action':'domain_create','kind':kind,'target':r.id},owner=actor.id)
         db.commit();return public(r)
@@ -106,6 +119,8 @@ def install(app,user,db_session):
         permission(actor,kind,r)
         if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
         value=validated(db,actor,kind,body.data)
+        if r.payload.get('id') and value.get('id')!=r.payload['id']:
+            raise HTTPException(409,'Canonical identity is immutable')
         put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
         r.payload=value;r.revision+=1
         put(db,'audit',{'action':'domain_update','kind':kind,'target':r.id,'revision':r.revision},owner=actor.id)
@@ -118,8 +133,33 @@ def install(app,user,db_session):
         if not r:raise HTTPException(404)
         if body.revision!=r.revision:raise HTTPException(409,'Route changed')
         if r.payload.get('unresolved'):raise HTTPException(409,'Resolve route issues before review')
+        if any(f.get('status')=='conflict' for f in r.payload.get('facts',[])):
+            raise HTTPException(409,'Resolve conflicting product facts before review')
+        if any(f.get('separation_status','raw')!='reviewed' for f in r.payload.get('facts',[]) if f.get('status')!='retired'):
+            raise HTTPException(409,'Review extracted product evidence before approving the route')
+        put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
         value={**r.payload,'status':'reviewed'}
         DOCUMENT_TYPES['route'].model_validate(value)
         r.payload=value;r.revision+=1
         put(db,'audit',{'action':'route_reviewed','target':r.id,'revision':r.revision},owner=actor.id)
+        db.commit();return public(r)
+
+    @app.post('/api/domain/{kind}/{id}/approve')
+    def approve(kind:str,id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
+        if kind not in ('offer','scenario'):raise HTTPException(404)
+        permission(actor,kind)
+        r=db.scalar(select(Record).where(Record.kind==kind,Record.id==id).with_for_update())
+        if not r:raise HTTPException(404)
+        if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
+        if r.payload.get('status') in ('conflict','retired'):
+            raise HTTPException(409,'Resolve conflicts in a new draft before approval')
+        try:value=DOCUMENT_TYPES[kind].model_validate({**r.payload,'status':'approved'}).model_dump(mode='json')
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        route_ids=[value['route_id']] if kind=='offer' else value.get('route_ids',[])
+        for route_id in route_ids:
+            if not db.scalar(select(Record.id).where(Record.kind=='route',Record.payload['id'].as_string()==route_id).limit(1)):
+                raise HTTPException(422,'Referenced route does not exist')
+        put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
+        r.payload=value;r.revision+=1
+        put(db,'audit',{'action':kind+'_approved','target':r.id,'revision':r.revision},owner=actor.id)
         db.commit();return public(r)

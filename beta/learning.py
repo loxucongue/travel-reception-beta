@@ -32,6 +32,7 @@ class Improvement(BaseModel):
     proposed_text: str = Field(max_length=5000)
     source_event_ids: list[str]
     scope: list[str]
+    route_ids: list[str] = Field(default_factory=list)
     uncertainties: list[str]
     validation_variants: list[Variant] = Field(min_length=2,max_length=6)
 
@@ -66,12 +67,19 @@ async def learn(sessions, job_id, provider_factory=Provider):
     def validate(improvement):
         if not set(improvement.scope) <= set(data['scope']):
             raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
+        if not set(improvement.route_ids)<=set(data.get('route_ids',[])):
+            raise ValueError('route_ids must stay inside the operator selected products')
+        if frozen['release']['data'].get('routes') and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
+            raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
+        if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
+            raise ValueError('Global skills are only for route-independent communication; scoped changes must be knowledge or cases')
         if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
             raise ValueError('source_event_ids must reference frozen event IDs')
         if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
             raise ValueError('Execution and memory defects require developer_task')
     schema=Improvement.model_json_schema()
     schema['properties']['scope']['items']['enum']=data['scope']
+    if data.get('route_ids'):schema['properties']['route_ids']['items']['enum']=data['route_ids']
     schema['properties']['source_event_ids']['items']['enum']=sorted(allowed)
     from beta.structured import generate
     improvement=await generate(provider_factory(model),system,data,schema,Improvement,validator=validate)
@@ -105,11 +113,13 @@ def check_candidate(sessions, job_id):
                 item = put(db, 'knowledge', {'title':proposal.title, 'content':proposal.proposed_text,
                     'type':'case' if proposal.change_type == 'case' else 'fact', 'status':'candidate',
                     'source':'annotation:' + annotation.id, 'destinations':proposal.scope,
+                    'route_ids':proposal.route_ids,
                     'uncertainties':proposal.uncertainties, 'candidate_id':candidate.id})
                 trial_data = {**item.payload, 'status':'approved', 'trial_unreviewed':True}
                 snapshot['knowledge'].append({'id':item.id, 'data':trial_data})
                 snapshot['config']['knowledge_ids'].append(item.id)
-            compiled = compile_release(snapshot['config'], snapshot['knowledge'], snapshot.get('routes',[]),trial=True)
+            compiled = compile_release(snapshot['config'], snapshot['knowledge'], snapshot.get('routes',[]),
+                materials=snapshot.get('materials',[]),offers=snapshot.get('offers',[]),trial=True)
             trial = put(db, 'release', {**compiled, 'candidate_id':candidate.id, 'trial_only':True}, owner='learning')
             candidate.payload = {**candidate.payload, 'trial_release_id':trial.id, 'base_release_id':original['id']}
             for rid in (original['id'], trial.id):

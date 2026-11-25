@@ -75,6 +75,16 @@ class Fact(Document):
     evidence: list[Evidence]=Field(min_length=1)
     conditions: dict[str,Any]=Field(default_factory=dict)
     status: Literal['imported','approved','conflict','retired']='imported'
+    product_quotes: list[str]|None=None
+    separation_status: Literal['raw','candidate','reviewed']='raw'
+
+    @model_validator(mode='after')
+    def quotes_are_source_spans(self):
+        if self.product_quotes is not None and any(not q.strip() or q not in self.text for q in self.product_quotes):
+            raise ValueError('Product excerpts must be exact, nonempty source spans')
+        if self.separation_status!='raw' and self.product_quotes is None:
+            raise ValueError('Separated facts require explicit excerpts, including an empty list for policy-only sources')
+        return self
 
 
 class ContentModule(Document):
@@ -127,6 +137,7 @@ class Offer(Document):
     party_min: int=Field(1,ge=1)
     party_max: int=Field(99,ge=1)
     per_person: str|None=None
+    pricing_basis: Literal['dated','current_reference']='dated'
     conditions: dict[str,Any]=Field(default_factory=dict)
     evidence: list[Evidence]=Field(min_length=1)
     status: Literal['imported','approved','conflict','retired']='imported'
@@ -135,7 +146,7 @@ class Offer(Document):
     def boundaries(self):
         if self.party_min>self.party_max or (self.valid_from and self.valid_until and self.valid_from>self.valid_until):
             raise ValueError('Invalid offer interval')
-        if self.status=='approved' and (not self.valid_from or not self.valid_until or self.per_person is None):
+        if self.status=='approved' and (self.per_person is None or (self.pricing_basis=='dated' and (not self.valid_from or not self.valid_until))):
             raise ValueError('An executable price needs explicit validity and amount')
         if self.per_person is not None:
             from decimal import Decimal, InvalidOperation
@@ -143,6 +154,16 @@ class Offer(Document):
             except InvalidOperation as exc:raise ValueError('Invalid price') from exc
             if not price.is_finite() or price<0:raise ValueError('Invalid price')
         return self
+
+
+class ItineraryDay(Document):
+    day: int=Field(ge=1,le=365)
+    activities: str
+    evidence: list[Evidence]=Field(min_length=1)
+    overnight_city: Claim=Field(default_factory=Claim)
+    hotel: Claim=Field(default_factory=Claim)
+    transport_duration: Claim=Field(default_factory=Claim)
+    # A city mentioned among visits does not establish that night's hotel.
 
 
 class Route(Document):
@@ -156,8 +177,11 @@ class Route(Document):
     facts: list[Fact]=Field(default_factory=list)
     modules: list[ContentModule]=Field(default_factory=list)
     scenarios: list[Scenario]=Field(default_factory=list)
+    scenario_ids: list[str]=Field(default_factory=list)
     material_ids: list[str]=Field(default_factory=list)
     offer_ids: list[str]=Field(default_factory=list)
+    itinerary_days: list[ItineraryDay]=Field(default_factory=list)
+    itinerary_status: Literal['unknown','imported','reviewed']='unknown'
     source: Evidence
     unresolved: list[dict[str,Any]]=Field(default_factory=list)
     # Full source remains addressable; hidden old prompts are never executed.
@@ -171,6 +195,9 @@ class Route(Document):
         materials=set(self.material_ids)
         if any(set(m.material_ids)-materials for m in self.modules):
             raise ValueError('Module material outside route manifest')
+        days=[d.day for d in self.itinerary_days]
+        if len(days)!=len(set(days)) or (self.days and any(d>self.days for d in days)):
+            raise ValueError('Invalid or duplicate itinerary day')
         return self
 
 
