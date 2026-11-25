@@ -16,7 +16,7 @@ from beta.db import factory,Record,Job
 from sqlalchemy import select,func
 _,sessions=factory()
 with sessions() as db:
- cutoff='2026-11-25T17:11:17+00:00'
+ cutoff=state.get('verified_at','2026-11-25T17:11:17+00:00')
  jobs=[{'kind':j.kind,'status':j.status,'error':j.error,'created_at':j.created_at.isoformat(),'result':j.result} for j in db.scalars(select(Job).where(Job.created_at>=datetime.fromisoformat(cutoff)))]
  rows=[list(r) for r in db.execute(select(Record.kind,func.count()).where(Record.kind.in_(['route','material','offer','scenario','customer','trip'])).group_by(Record.kind))]
  budget=db.get(Record,'model-budget').payload

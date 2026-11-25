@@ -8,6 +8,7 @@ import subprocess
 import time
 import urllib.request
 import shutil
+from datetime import datetime,timezone
 
 
 def run(args,**kwargs):return subprocess.run(args,check=True,timeout=240,**kwargs)
@@ -121,6 +122,6 @@ except Exception:
 run(['systemctl','stop',state['worker']]);run(['systemctl','stop',state['api']])
 run(['systemctl','disable',state['worker'],state['api']],capture_output=True)
 run(['systemctl','enable',units['worker'],units['api']],capture_output=True)
-newstate={'sha':sha,'port':port,**units,'previous':state,'status':'cutover_verified'}
+newstate={'sha':sha,'port':port,**units,'previous':state,'status':'cutover_verified','verified_at':datetime.now(timezone.utc).isoformat()}
 state_path.write_text(json.dumps(newstate,indent=2));(evidence/'release.json').write_text(json.dumps(newstate,indent=2))
 print(json.dumps(newstate))
