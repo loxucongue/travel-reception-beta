@@ -1,5 +1,6 @@
 """Fetch the pinned private remote commit; never upload application source."""
 import json
+import argparse
 import os
 from pathlib import Path
 import shlex
@@ -9,6 +10,9 @@ from test_host import connect, command
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--resume-route',action='store_true')
+    args=parser.parse_args()
     sha=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     if subprocess.check_output(['git','status','--porcelain'],text=True).strip():
         raise RuntimeError('Commit all deployment code first')
@@ -42,7 +46,8 @@ print(json.dumps({'checkout':str(root),'sha':actual}))
         root=json.loads(result)['checkout']
         # Managed remote unit continues if the SSH connection is interrupted.
         unit='reception-beta-bootstrap-'+sha[:8]
-        value=command(c,'systemd-run --unit='+unit+' --property=RuntimeMaxSec=900 --property=CPUQuota=70% --property=MemoryMax=600M --collect /usr/bin/python3 '+shlex.quote(root+'/scripts/bootstrap_remote.py'))
+        script='resume_initial_route.py' if args.resume_route else 'bootstrap_remote.py'
+        value=command(c,'systemd-run --unit='+unit+' --property=RuntimeMaxSec=900 --property=CPUQuota=70% --property=MemoryMax=600M --collect /usr/bin/python3 '+shlex.quote(root+'/scripts/'+script))
         Path('private/deploy-task.json').write_text(json.dumps({'sha':sha,'unit':unit,'checkout':root}),encoding='utf8')
         print('Started managed bootstrap:',unit)
 

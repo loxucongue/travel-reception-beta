@@ -53,6 +53,7 @@ def main():
     run(['python3','-m','venv',str(root/'venv')])
     run([str(root/'venv/bin/pip'),'install','--disable-pip-version-check','-q','-r',str(checkout/'requirements.lock')],capture_output=True)
     run([str(root/'venv/bin/pip'),'install','--disable-pip-version-check','--no-deps','-q',str(checkout)],capture_output=True)
+    run(['chmod','-R','a+rX',str(root/'venv')])
     env = {'DATABASE_URL':f'postgresql+psycopg://beta:{pg_password}@127.0.0.1:15439/beta',
         'PUBLIC_ORIGIN':'https://www.travlegu.com','COOKIE_PATH':'/__reception_beta/',
         'COOKIE_SECURE':'true','PAID_MODELS_ENABLED':'false','MODEL_PROFILES':'{}','RELEASE_SHA':sha}
@@ -74,6 +75,7 @@ def main():
     # Checkout read permission is required by Nginx and the dedicated service user.
     run(['chmod','-R','a+rX',str(checkout)])
     run(['chmod','755',str(checkout.parent)])
+    run(['runuser','-u','reception-beta','--',str(root/'venv/bin/python'),'-c','import fastapi,psycopg,beta.api'],cwd=checkout,capture_output=True)
     for service in ('api','worker'):
         src=checkout/f'deploy/reception-beta-{service}.service'
         shutil.copy2(src,Path('/etc/systemd/system')/src.name)
