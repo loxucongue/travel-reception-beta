@@ -30,7 +30,7 @@ def main():
     known = Path("private/china2go-known-hosts")
     if known.exists():
         c.load_host_keys(str(known))
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    c.set_missing_host_key_policy(paramiko.RejectPolicy())
     c.connect(cfg["DEPLOY_HOST"], username=cfg["DEPLOY_SSH_USER"], password=cfg["DEPLOY_SSH_PASSWORD"], timeout=20)
     c.save_host_keys(str(known))
     remote = '''

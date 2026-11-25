@@ -109,7 +109,7 @@ def check_candidate(sessions, job_id):
                 trial_data = {**item.payload, 'status':'approved', 'trial_unreviewed':True}
                 snapshot['knowledge'].append({'id':item.id, 'data':trial_data})
                 snapshot['config']['knowledge_ids'].append(item.id)
-            compiled = compile_release(snapshot['config'], snapshot['knowledge'])
+            compiled = compile_release(snapshot['config'], snapshot['knowledge'], snapshot.get('routes',[]),trial=True)
             trial = put(db, 'release', {**compiled, 'candidate_id':candidate.id, 'trial_only':True}, owner='learning')
             candidate.payload = {**candidate.payload, 'trial_release_id':trial.id, 'base_release_id':original['id']}
             for rid in (original['id'], trial.id):

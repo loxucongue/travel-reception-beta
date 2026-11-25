@@ -133,7 +133,7 @@ def create_app(url=None):
         draft = record(db, id, "draft")
         knowledge = [public(record(db, k, "knowledge")) for k in draft.payload["knowledge_ids"]]
         try:
-            snapshot = compile_release(draft.payload, knowledge)
+              snapshot = compile_release(draft.payload, knowledge, [public(record(db,k,'route')) for k in draft.payload.get('route_ids',[])])
         except ValueError as exc:
             raise HTTPException(422, str(exc))
         r = put(db, "release", snapshot, owner=actor.id)
@@ -198,13 +198,23 @@ def create_app(url=None):
     class NewSession(BaseModel):
         release_id: str
         mode: str
+        trip_id: str|None=None
 
     @app.post("/api/sessions")
     def new_session(body: NewSession, actor=Depends(user), db=Depends(db_session)):
         release = record(db, body.release_id, "release")
         if body.mode not in release.payload["config"]["modes"]:
             raise HTTPException(422, "Unknown mode")
-        r = put(db, "session", {"release_id": release.id, "mode": body.mode, "needs": {}}, owner=actor.id)
+        from beta.domain import Customer,TripNeeds
+        if body.trip_id:
+            trip=record(db,body.trip_id,'trip')
+            if trip.owner!=actor.id and actor.payload['role']=='annotator':raise HTTPException(403)
+        else:
+            customer=put(db,'customer',Customer(language=release.payload['config']['modes'][body.mode]['language']).model_dump(mode='json'),owner=actor.id)
+            trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner=actor.id)
+            customer.payload={**customer.payload,'trip_ids':[trip.id]}
+        r = put(db, "session", {"release_id": release.id, "mode": body.mode, "needs": {},'trip_id':trip.id}, owner=actor.id)
+        trip.payload={**trip.payload,'conversation_ids':[*trip.payload['conversation_ids'],r.id]}
         db.commit()
         return public(r)
 
@@ -351,4 +361,6 @@ def create_app(url=None):
         db.commit()
         return public(r)
 
+    from beta.domain_api import install
+    install(app,user,db_session)
     return app

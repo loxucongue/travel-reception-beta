@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 TOOLS = {"search_knowledge", "read_knowledge", "load_skill", "remember_need", "calculate_dates",
-         "quote", "plan_itinerary", "select_material", "schedule_followup", "handoff", "wait"}
+         "quote", "plan_itinerary", "select_material", "schedule_followup", "handoff", "wait", "list_routes", "read_route", "update_trip"}
 
 
 class Mode(BaseModel):
@@ -35,6 +35,7 @@ class Release(BaseModel):
     modes: dict[str, Mode]
     destinations: list[str]
     knowledge_ids: list[str] = []
+    route_ids: list[str] = []
     skills: dict[str, str] = {}
     skill_requirements: dict[str, list[str]] = {}
     tools: list[str] = Field(default_factory=lambda: sorted(TOOLS))
@@ -58,7 +59,7 @@ def digest(data):
     return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def compile_release(config, knowledge):
+def compile_release(config, knowledge, routes=None, *, trial=False):
     release = Release.model_validate(config).model_dump()
     release['skills'] = {k:v for k,v in release['skills'].items() if set(release['skill_requirements'].get(k,[])) <= set(release['tools'])}
     release['skill_requirements'] = {k:v for k,v in release['skill_requirements'].items() if k in release['skills']}
@@ -76,8 +77,19 @@ def compile_release(config, knowledge):
             raise ValueError("Expired knowledge cannot enter a new release")
         if start and until and date.fromisoformat(start) > date.fromisoformat(until):
             raise ValueError("Invalid validity interval")
+    from beta.domain import Route
+    routes=routes or []
+    if set(release['route_ids'])!={r['id'] for r in routes}:
+        raise ValueError('Route references missing')
+    for r in routes:
+        route=Route.model_validate(r['data'])
+        if not set(route.destinations)<=set(release['destinations']):
+            raise ValueError('Route exceeds release destinations')
+        if route.status!='reviewed' and not trial:
+            raise ValueError('Imported routes need review or an explicitly trial-only release')
     # Copy values: later edits cannot silently change an already compiled release.
-    body = json.loads(json.dumps({"config": release, "knowledge": knowledge}, ensure_ascii=False))
+    body = json.loads(json.dumps({"config": release, "knowledge": knowledge, "routes":routes}, ensure_ascii=False))
+    if trial:body['trial_only']=True
     return {**body, "digest": digest(body)}
 
 

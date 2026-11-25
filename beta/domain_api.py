@@ -1,0 +1,125 @@
+"""Typed, role-scoped editing surfaces shared by every configuration page."""
+from fastapi import Depends,HTTPException
+from pydantic import BaseModel,ConfigDict
+from sqlalchemy import select
+from beta.db import Record,put,public
+from beta.domain import DOCUMENT_TYPES
+
+
+class EditDocument(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    data: dict
+    revision: int|None=None
+
+
+def install(app,user,db_session):
+    private={'customer','trip'}
+
+    def check_kind(kind):
+        if kind not in DOCUMENT_TYPES:raise HTTPException(404)
+
+    def permission(actor,kind,r=None):
+        check_kind(kind)
+        if kind not in private and actor.payload['role'] not in ('admin','reviewer'):
+            raise HTTPException(403,'Catalogue edits require reviewer')
+        if r and kind in private and actor.payload['role']=='annotator' and r.owner!=actor.id:
+            raise HTTPException(404)
+
+    def validated(db,actor,kind,data):
+        try:value=DOCUMENT_TYPES[kind].model_validate(data).model_dump(mode='json')
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        if kind=='trip':
+            customer=db.get(Record,value['customer_id'])
+            if not customer or customer.kind!='customer':raise HTTPException(422,'Missing customer')
+            permission(actor,'customer',customer)
+            for sid in value['conversation_ids']:
+                s=db.get(Record,sid)
+                if not s or s.kind!='session' or (actor.payload['role']=='annotator' and s.owner!=actor.id):
+                    raise HTTPException(422,'Invalid conversation reference')
+            def check_claims(node):
+                if isinstance(node,dict):
+                    if 'state' in node and 'evidence' in node:
+                        for evidence in node['evidence']:
+                            if evidence['source_kind']=='operator_review':
+                                if evidence['source_id']!=actor.id:raise HTTPException(422,'Operator evidence must identify current reviewer')
+                            elif evidence['source_kind'] in ('customer_event','advisor_event'):
+                                event=db.get(Record,evidence['source_id'])
+                                if not event or event.kind!='message' or event.owner not in value['conversation_ids']:
+                                    raise HTTPException(422,'Claim source is outside the trip conversations')
+                                expected='user' if evidence['source_kind']=='customer_event' else 'advisor'
+                                if event.payload.get('role')!=expected or not evidence['quote'] or evidence['quote'] not in event.payload.get('content',''):
+                                    raise HTTPException(422,'Claim must cite actual source text and role')
+                            else:raise HTTPException(422,'Product documents cannot establish customer needs')
+                    for child in node.values():check_claims(child)
+                elif isinstance(node,list):
+                    for child in node:check_claims(child)
+            check_claims(value)
+        if kind=='route':value['status']='imported'
+        if kind in ('offer','scenario'):value['status']='imported'
+        return value
+
+    @app.get('/api/domain/schemas')
+    def schemas(actor=Depends(user)):
+        return {kind:model.model_json_schema() for kind,model in DOCUMENT_TYPES.items()}
+
+    @app.get('/api/materials/{id}/content')
+    def material_content(id:str,actor=Depends(user),db=Depends(db_session)):
+        import os,hashlib
+        from pathlib import Path
+        from fastapi.responses import FileResponse
+        item=db.get(Record,id)
+        if not item or item.kind!='material':raise HTTPException(404)
+        data=DOCUMENT_TYPES['material'].model_validate(item.payload)
+        if not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
+        root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
+        # Ignore user-editable filesystem paths; the object key is always its hash.
+        path=(root/data.sha256).resolve()
+        if not path.is_relative_to(root) or not path.is_file():raise HTTPException(404,'Material file missing')
+        if path.stat().st_size!=data.bytes or hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
+            raise HTTPException(409,'Material integrity mismatch')
+        allowed={'image/png','image/jpeg','image/webp','image/gif','application/pdf','video/mp4'}
+        mime=data.mime_type if data.mime_type in allowed else 'application/octet-stream'
+        return FileResponse(path,media_type=mime,headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'},
+            filename=None if mime in allowed else data.sha256)
+
+    @app.get('/api/domain/{kind}')
+    def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
+        check_kind(kind)
+        if offset<0 or not 1<=limit<=200:raise HTTPException(422,'Invalid pagination')
+        q=select(Record).where(Record.kind==kind)
+        if kind in private and actor.payload['role']=='annotator':q=q.where(Record.owner==actor.id)
+        return [public(r) for r in db.scalars(q.order_by(Record.created_at,Record.id).offset(offset).limit(limit))]
+
+    @app.post('/api/domain/{kind}')
+    def create(kind:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,kind)
+        value=validated(db,actor,kind,body.data)
+        r=put(db,kind,value,owner=actor.id)
+        put(db,'audit',{'action':'domain_create','kind':kind,'target':r.id},owner=actor.id)
+        db.commit();return public(r)
+
+    @app.put('/api/domain/{kind}/{id}')
+    def update(kind:str,id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,kind)
+        r=db.scalar(select(Record).where(Record.id==id,Record.kind==kind).with_for_update())
+        if not r:raise HTTPException(404)
+        permission(actor,kind,r)
+        if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
+        value=validated(db,actor,kind,body.data)
+        put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
+        r.payload=value;r.revision+=1
+        put(db,'audit',{'action':'domain_update','kind':kind,'target':r.id,'revision':r.revision},owner=actor.id)
+        db.commit();return public(r)
+
+    @app.post('/api/domain/route/{id}/review')
+    def review(id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'route')
+        r=db.scalar(select(Record).where(Record.kind=='route',Record.id==id).with_for_update())
+        if not r:raise HTTPException(404)
+        if body.revision!=r.revision:raise HTTPException(409,'Route changed')
+        if r.payload.get('unresolved'):raise HTTPException(409,'Resolve route issues before review')
+        value={**r.payload,'status':'reviewed'}
+        DOCUMENT_TYPES['route'].model_validate(value)
+        r.payload=value;r.revision+=1
+        put(db,'audit',{'action':'route_reviewed','target':r.id,'revision':r.revision},owner=actor.id)
+        db.commit();return public(r)

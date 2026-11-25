@@ -7,6 +7,9 @@ from beta.db import Job, Record, put
 
 
 SPECS = {
+ "update_trip": ("更新旅行需求，每次附客户原话；未定、拒答和推测分开。家庭/朋友同行与拼团/包团分别记录。interests/concerns用topic说明兴趣或顾虑主题，其余字段topic留空。", {"field":"string","topic":"string","value":"string","state":"string","source_id":"string","quote":"string"}),
+ "list_routes": ("查看本版本所有可咨询线路目录。目录是产品信息，不代表客户已选择。", {}),
+ "read_route": ("按线路读取事实、介绍大纲或场景。参考话术不是必须发送的脚本；缺资料时不能跨线路套用。", {"route_id":"string","section":"string"}),
  "wait": ("仅定时触达评估可用：没有值得新增的内容就等待，不生成打扰客户的文字。", {"reason":"string"}),
  "search_knowledge": ("检索本版本资料，返回有来源的片段。片段足以回答即可使用，截断或需完整条件时再read_knowledge。未检索到不等于没有该服务。", {"query": "string", "destination": "string"}),
  "read_knowledge": ("读取检索到的资料及其来源、适用条件。", {"id": "string"}),
@@ -19,7 +22,7 @@ SPECS = {
  "schedule_followup": ("创建演练任务；原平台英语模式不允许主动联系方式邀请。不得假称已向客户发送。", {"purpose": "string", "due_at": "string"}),
  "handoff": ("记录演练中的顾问交接与原因，不向真实顾问或客户发送消息。", {"reason": "string"}),
 }
-READ_ONLY = {"search_knowledge", "read_knowledge", "load_skill", "calculate_dates", "quote", "plan_itinerary"}
+READ_ONLY = {"search_knowledge", "read_knowledge", "load_skill", "calculate_dates", "quote", "plan_itinerary", "list_routes", "read_route"}
 
 
 def schemas(enabled):
@@ -29,6 +32,10 @@ def schemas(enabled):
     for tool in result:
         props=tool['function']['parameters']['properties']
         if tool['function']['name']=='remember_need':props['status']['enum']=['known','undecided','declined']
+        if tool['function']['name']=='read_route':props['section']['enum']=['facts','modules','scenarios','overview']
+        if tool['function']['name']=='update_trip':
+            props['field']['enum']=['current_priority','destination','dates','duration','party_size','composition','travel_party','service_mode','budget','accessibility','selected_route','interests','concerns']
+            props['state']['enum']=['known','undecided','declined','inferred']
         if tool['function']['name']=='schedule_followup':props['purpose']['enum']=['contact_invitation','alternative_introduction','value_followup']
     return result
 
@@ -69,6 +76,45 @@ class Tools:
         return result
 
     def _run(self, name, a):
+        if name=='update_trip':
+            from beta.domain import TripNeeds,Claim,Evidence
+            trip_id=self.session.payload.get('trip_id')
+            trip=self.db.scalar(select(Record).where(Record.id==trip_id,Record.kind=='trip').with_for_update()) if trip_id else None
+            if not trip:raise ValueError('This legacy session has no trip document; use its existing memory interface')
+            allowed={'current_priority','destination','dates','duration','party_size','composition','travel_party','service_mode','budget','accessibility','selected_route','interests','concerns'}
+            if a['field'] not in allowed:raise ValueError('Unknown trip field')
+            grouped=a['field'] in ('interests','concerns')
+            if grouped!=bool(a['topic'].strip()) or len(a['topic'])>100:raise ValueError('Topic is required only for interests and concerns')
+            if a['state'] not in ('known','undecided','declined','inferred'):raise ValueError('Invalid claim state')
+            if a['field']=='selected_route' and a['state']=='known' and a['value'] not in {r['data']['id'] for r in self.snapshot.get('routes',[])}:
+                raise ValueError('Selected route must reference a route ID in this release')
+            source=self.db.get(Record,a['source_id'])
+            if not source or source.kind!='message' or source.owner!=self.session.id or source.payload.get('role')!='user':
+                raise ValueError('Use a customer event in the current conversation')
+            if not a['quote'].strip() or a['quote'] not in source.payload['content']:raise ValueError('Source quote does not match')
+            previous=trip.payload.get(a['field'],{})
+            if grouped:previous=previous.get(a['topic'],{})
+            for evidence in previous.get('evidence',[]):
+                old=self.db.get(Record,evidence['source_id'])
+                if old and old.kind=='message' and old.created_at>source.created_at:raise ValueError('Older evidence cannot overwrite newer customer information')
+            claim=Claim(value=a['value'],state=a['state'],evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=a['quote'])],updated_event_revision=self.session.revision)
+            entry=claim.model_dump(mode='json')
+            new={**trip.payload,a['field']:({**trip.payload.get(a['field'],{}),a['topic']:entry} if grouped else entry)}
+            TripNeeds.model_validate(new)
+            put(self.db,'need_change',{'trip_id':trip.id,'field':a['field'],'topic':a['topic'],'before':previous,'after':entry},owner=self.session.id)
+            trip.payload=new;trip.revision+=1
+            return {'field':a['field'],'topic':a['topic'],'claim':entry}
+        routes={r['data']['id']:r['data'] for r in self.snapshot.get('routes',[])}
+        if name=='list_routes':
+            return [{k:r[k] for k in ('id','name','aliases','destinations','days','status')} for r in routes.values()]
+        if name=='read_route':
+            route=routes.get(a['route_id'])
+            if not route:raise ValueError('Route is not in this fixed release')
+            if a['section'] not in ('facts','modules','scenarios','overview'):raise ValueError('Unknown route section')
+            data=({k:route[k] for k in ('id','name','destinations','days','material_ids','offer_ids','unresolved')} if a['section']=='overview' else route[a['section']])
+            if a['section']=='facts':data=[f for f in data if f.get('status') not in ('conflict','retired')]
+            return {'route_id':route['id'],'source':route['source'],'section':a['section'],'data':data,
+                'review_status':route['status'],'reference_only':a['section'] in ('modules','scenarios')}
         if name == 'wait':
             return {'wait':True,'reason':a['reason'],'rehearsal_only':True}
         if name == "load_skill":

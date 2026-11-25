@@ -1,0 +1,5379 @@
+[
+  {
+    "schema_version": 1,
+    "id": "ali15_dangra_lake",
+    "title": "當惹雍措湖景與對岸雪山",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d",
+    "bytes": 620087,
+    "blob_path": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "當惹雍措湖景與對岸雪山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:194",
+        "pointer": "knowledge_version:4",
+        "quote": "2026-11-05 麗麗提供素材",
+        "sha256": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_earth_tree",
+    "title": "大地之樹",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920",
+    "bytes": 3580542,
+    "blob_path": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "大地之樹",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:170",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_followup_kora",
+    "title": "轉山經幡",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b",
+    "bytes": 2998180,
+    "blob_path": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "轉山經幡",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:180",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_followup_murals",
+    "title": "古格壁畫",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8",
+    "bytes": 2815535,
+    "blob_path": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "古格壁畫",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:181",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_followup_stars",
+    "title": "藏北星空",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819",
+    "bytes": 1673209,
+    "blob_path": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "藏北星空",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:182",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_followup_wenbu",
+    "title": "文布南村石屋與羊（綠色木門）",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f",
+    "bytes": 2131070,
+    "blob_path": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "文布南村石屋與羊（綠色木門）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:195",
+        "pointer": "knowledge_version:4",
+        "quote": "2026-11-05 麗麗提供素材",
+        "sha256": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_followup_yaks",
+    "title": "湖邊牦牛",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4",
+    "bytes": 2087452,
+    "blob_path": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "湖邊牦牛",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:183",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_guest_review",
+    "title": "客人轉山回饋",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de",
+    "bytes": 143840,
+    "blob_path": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "客人轉山回饋",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:174",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_guge",
+    "title": "古格王朝",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a",
+    "bytes": 2894835,
+    "blob_path": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "古格王朝",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:166",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_kailash",
+    "title": "岡仁波齊北壁",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6",
+    "bytes": 1375538,
+    "blob_path": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "岡仁波齊北壁",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:178",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_manasarovar",
+    "title": "瑪旁雍措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b",
+    "bytes": 2420557,
+    "blob_path": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "瑪旁雍措",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:176",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": true
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_map",
+    "title": "阿里北+中線15日路線海報（換新圖）",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+    "bytes": 2164585,
+    "blob_path": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "阿里北+中線15日路線海報（換新圖）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:175",
+        "pointer": "knowledge_version:4",
+        "quote": "2026-11-05 麗麗提供素材",
+        "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_namtso",
+    "title": "納木措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d",
+    "bytes": 1786281,
+    "blob_path": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "納木措",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:169",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_oxygen",
+    "title": "車載供氧設備",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:173",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_prayer_flags",
+    "title": "客人掛經幡",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721",
+    "bytes": 298103,
+    "blob_path": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "客人掛經幡",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:177",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_rongbuk",
+    "title": "絨布旅館房間",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601",
+    "bytes": 1855889,
+    "blob_path": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "絨布旅館房間",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:171",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_trekkers",
+    "title": "客人轉山徒步",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525",
+    "bytes": 182885,
+    "blob_path": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "客人轉山徒步",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:179",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_vehicle",
+    "title": "9座VIP車座位",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "9座VIP車座位",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:172",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_wenbu_manor",
+    "title": "那倉卓姆莊園看當惹雍措夕陽",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9",
+    "bytes": 1960317,
+    "blob_path": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "那倉卓姆莊園看當惹雍措夕陽",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:193",
+        "pointer": "knowledge_version:4",
+        "quote": "2026-11-05 麗麗提供素材",
+        "sha256": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_wenbu_village",
+    "title": "文布南村村落與當惹雍措雪山",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b",
+    "bytes": 776411,
+    "blob_path": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "文布南村村落與當惹雍措雪山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:192",
+        "pointer": "knowledge_version:4",
+        "quote": "2026-11-05 麗麗提供素材",
+        "sha256": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_wildlife",
+    "title": "羌塘野生動物",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343",
+    "bytes": 2348947,
+    "blob_path": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "羌塘野生動物",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:168",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "ali15_wuma",
+    "title": "物瑪措湖中公路",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b",
+    "bytes": 1688169,
+    "blob_path": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "物瑪措湖中公路",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:167",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+        "sha256": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_01",
+    "title": "圖BJ-1・北京5日行程總覽海報（",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627",
+    "bytes": 1555094,
+    "blob_path": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:196",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-1・北京5日行程總覽海報（.png",
+        "sha256": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_02",
+    "title": "圖BJ-2・導遊兼司機＋座車",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190",
+    "bytes": 50804,
+    "blob_path": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:197",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-2・導遊兼司機＋座車.jpg",
+        "sha256": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_03",
+    "title": "圖BJ-3・故宮珍寶館九龍壁（",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348",
+    "bytes": 2927201,
+    "blob_path": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:198",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-3・故宮珍寶館九龍壁（.png",
+        "sha256": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_04",
+    "title": "圖BJ-4・三輪車胡同遊",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+    "bytes": 2066199,
+    "blob_path": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:199",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-4・三輪車胡同遊.png",
+        "sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_05",
+    "title": "圖BJ-5・慕田峪長城",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+    "bytes": 2548854,
+    "blob_path": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:200",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-5・慕田峪長城.png",
+        "sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_06",
+    "title": "圖BJ-6・宮事頤庭下午茶",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+    "bytes": 3254861,
+    "blob_path": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:201",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-6・宮事頤庭下午茶.png",
+        "sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_07",
+    "title": "圖BJ-7・北京朝陽潘家園美居酒店",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9",
+    "bytes": 106341,
+    "blob_path": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:202",
+        "pointer": "knowledge_version:4",
+        "quote": "beijing-hotel-20261122.jpg",
+        "sha256": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_08",
+    "title": "圖BJ-8・宮宴",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb",
+    "bytes": 62724,
+    "blob_path": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:203",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-8・宮宴.jpg",
+        "sha256": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_09",
+    "title": "圖BJ-9・客人照・頤和園拿旗合照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5",
+    "bytes": 2623322,
+    "blob_path": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:204",
+        "pointer": "knowledge_version:4",
+        "quote": "圖BJ-9・客人照・頤和園拿旗合照.png",
+        "sha256": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_10",
+    "title": "圖QA-周邊-古北水鎮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf",
+    "bytes": 2604904,
+    "blob_path": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:205",
+        "pointer": "knowledge_version:4",
+        "quote": "圖QA-周邊-古北水鎮.png",
+        "sha256": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_11",
+    "title": "圖QA-周邊-天津",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+    "bytes": 1817065,
+    "blob_path": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:206",
+        "pointer": "knowledge_version:4",
+        "quote": "圖QA-周邊-天津.png",
+        "sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_12",
+    "title": "圖QA-周邊-崇禮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d",
+    "bytes": 1767634,
+    "blob_path": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:207",
+        "pointer": "knowledge_version:4",
+        "quote": "圖QA-周邊-崇禮.png",
+        "sha256": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_13",
+    "title": "圖QA-周邊-承德-避暑山莊",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+    "bytes": 1853677,
+    "blob_path": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:208",
+        "pointer": "knowledge_version:4",
+        "quote": "圖QA-周邊-承德-避暑山莊.png",
+        "sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_14",
+    "title": "圖QA-周邊-秦皇島-老龍頭",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684",
+    "bytes": 1616183,
+    "blob_path": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:209",
+        "pointer": "knowledge_version:4",
+        "quote": "圖QA-周邊-秦皇島-老龍頭.png",
+        "sha256": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_15",
+    "title": "圖qa 宮宴 宮宴荷葉舞表演",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68",
+    "bytes": 1847825,
+    "blob_path": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:210",
+        "pointer": "knowledge_version:4",
+        "quote": "圖qa 宮宴 宮宴荷葉舞表演.png",
+        "sha256": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_16",
+    "title": "圖季BJ-冬-1・雪落紫禁城",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa",
+    "bytes": 71727,
+    "blob_path": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:211",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-冬-1・雪落紫禁城.jpg",
+        "sha256": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_17",
+    "title": "圖季BJ-冬-2・天壇雪景旅拍",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb",
+    "bytes": 43465,
+    "blob_path": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:212",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-冬-2・天壇雪景旅拍.jpg",
+        "sha256": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_18",
+    "title": "圖季BJ-夏-1・夏天滿山綠的慕田峪長城",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72",
+    "bytes": 75795,
+    "blob_path": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:213",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-夏-1・夏天滿山綠的慕田峪長城.jpg",
+        "sha256": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_19",
+    "title": "圖季BJ-夏-2・頤和園荷花配佛香閣",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa",
+    "bytes": 54478,
+    "blob_path": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:214",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-夏-2・頤和園荷花配佛香閣.jpg",
+        "sha256": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_20",
+    "title": "圖季BJ-春-1・頤和園蠟梅（2月底～3月中）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7",
+    "bytes": 91378,
+    "blob_path": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:215",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-春-1・頤和園蠟梅（2月底～3月中）.jpg",
+        "sha256": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_21",
+    "title": "圖季BJ-春-2・頤和園山桃配佛香閣",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16",
+    "bytes": 64559,
+    "blob_path": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:216",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-春-2・頤和園山桃配佛香閣.jpg",
+        "sha256": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_22",
+    "title": "圖季BJ-春-3・春花配彩繪亭閣",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61",
+    "bytes": 50049,
+    "blob_path": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:217",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-春-3・春花配彩繪亭閣.jpg",
+        "sha256": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_23",
+    "title": "圖季BJ-春-4・頤和園春柳＋昆明湖畫舫",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0",
+    "bytes": 78460,
+    "blob_path": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:218",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-春-4・頤和園春柳＋昆明湖畫舫.jpg",
+        "sha256": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_24",
+    "title": "圖季BJ-秋-1・故宮角樓配金黃銀杏",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435",
+    "bytes": 72748,
+    "blob_path": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:219",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-秋-1・故宮角樓配金黃銀杏.jpg",
+        "sha256": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_25",
+    "title": "圖季BJ-秋-2・秋天紅葉配亭閣",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b",
+    "bytes": 71312,
+    "blob_path": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:220",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-秋-2・秋天紅葉配亭閣.jpg",
+        "sha256": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_26",
+    "title": "圖季BJ-秋-3・長城滿山秋色",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919",
+    "bytes": 60818,
+    "blob_path": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:221",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-秋-3・長城滿山秋色.jpg",
+        "sha256": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_27",
+    "title": "圖季BJ-藍天・藍天下的故宮（5～6月、夏天共用）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6",
+    "bytes": 62205,
+    "blob_path": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:222",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季BJ-藍天・藍天下的故宮（5～6月、夏天共用）.jpg",
+        "sha256": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_28",
+    "title": "圖洗BJ-1・故宮全景（夕陽）",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+    "bytes": 2400787,
+    "blob_path": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:223",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-1・故宮全景（夕陽）.png",
+        "sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_29",
+    "title": "圖洗BJ-2・北京烤鴨現場片鴨",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb",
+    "bytes": 1401447,
+    "blob_path": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:224",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-2・北京烤鴨現場片鴨.png",
+        "sha256": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_30",
+    "title": "圖洗BJ-3-1・故宮皇帝皇后全家福旅拍",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078",
+    "bytes": 1919022,
+    "blob_path": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:225",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-3-1・故宮皇帝皇后全家福旅拍.png",
+        "sha256": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_31",
+    "title": "圖洗BJ-3・故宮紅牆換裝旅拍",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78",
+    "bytes": 2000464,
+    "blob_path": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:226",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-3・故宮紅牆換裝旅拍.png",
+        "sha256": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_32",
+    "title": "圖洗BJ-4-1・慕田峪索道＋滑道",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72",
+    "bytes": 3306985,
+    "blob_path": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:227",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-4-1・慕田峪索道＋滑道.png",
+        "sha256": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_33",
+    "title": "圖洗BJ-4-2・慕田峪滑道",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+    "bytes": 2450633,
+    "blob_path": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:228",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-4-2・慕田峪滑道.png",
+        "sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_34",
+    "title": "圖洗BJ-5・頤和園佛香閣",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612",
+    "bytes": 84237,
+    "blob_path": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:229",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗BJ-5・頤和園佛香閣.jpg",
+        "sha256": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_35",
+    "title": "圖親子 2 古北水鎮扎染",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62",
+    "bytes": 1665838,
+    "blob_path": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:230",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子 2 古北水鎮扎染.png",
+        "sha256": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_36",
+    "title": "圖親子 3 小朋友織布體驗",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c",
+    "bytes": 1953358,
+    "blob_path": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:231",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子 3 小朋友織布體驗.png",
+        "sha256": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_37",
+    "title": "圖親子 4 小朋友做荷花燈",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735",
+    "bytes": 1845594,
+    "blob_path": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:232",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子 4 小朋友做荷花燈.png",
+        "sha256": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_38",
+    "title": "圖親子 5 荷花燈完成品",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834",
+    "bytes": 1405100,
+    "blob_path": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:233",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子 5 荷花燈完成品.png",
+        "sha256": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_39",
+    "title": "圖親子 6 小朋友描金拓印 ·",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc",
+    "bytes": 1824547,
+    "blob_path": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:234",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子 6 小朋友描金拓印 ·.png",
+        "sha256": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "beijing_20261113_40",
+    "title": "圖親子-1・環球影城（小朋友）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423",
+    "bytes": 57113,
+    "blob_path": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423",
+    "route_ids": [
+      "beijing_micro_5d"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:235",
+        "pointer": "knowledge_version:4",
+        "quote": "圖親子-1・環球影城（小朋友）.jpg",
+        "sha256": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "china2go-altitude-guide-v1",
+    "title": "西藏行前：高原與健康準備",
+    "media_type": "image",
+    "mime_type": "application/pdf",
+    "sha256": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f",
+    "bytes": 162456,
+    "blob_path": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "西藏高原行前准备、两条桃花线路差异、供氧、用药与途中不适处理",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:84",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "img_847b006731d7f750",
+    "title": "VIP车辆座椅与车内环境",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:22",
+        "pointer": "knowledge_version:2",
+        "quote": "",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "img_f3a8572a1d90d993",
+    "title": "车内供氧设备近照",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:15",
+        "pointer": "knowledge_version:2",
+        "quote": "",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_ali_wuma",
+    "title": "圖R-12-1・物瑪措空拍（湖中公路）",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8",
+    "bytes": 1078435,
+    "blob_path": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8",
+    "route_ids": [
+      "tibet_ali_15d"
+    ],
+    "description": "圖R-12-1・物瑪措空拍（湖中公路）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:188",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_basum",
+    "title": "圖L-林1・巴松措湖心島",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516",
+    "bytes": 1269702,
+    "blob_path": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "圖L-林1・巴松措湖心島",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:186",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_everest_guests",
+    "title": "圖E-珠2・客人在珠峰大本營紀念碑合照",
+    "media_type": "image",
+    "mime_type": "application/octet-stream",
+    "sha256": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704",
+    "bytes": 176492,
+    "blob_path": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704",
+    "route_ids": [
+      "tibet_essence_8d",
+      "tibet_overview_10d"
+    ],
+    "description": "圖E-珠2・客人在珠峰大本營紀念碑合照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:185",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_everest_sunset",
+    "title": "圖E-珠1・珠峰日照金山",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826",
+    "bytes": 1579730,
+    "blob_path": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826",
+    "route_ids": [
+      "tibet_essence_8d",
+      "tibet_overview_10d"
+    ],
+    "description": "圖E-珠1・珠峰日照金山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:184",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_guests",
+    "title": "圖客-1・我們的客人合照",
+    "media_type": "image",
+    "mime_type": "application/octet-stream",
+    "sha256": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e",
+    "bytes": 140700,
+    "blob_path": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_ali_15d",
+      "tibet_essence_8d",
+      "tibet_linzhi_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "圖客-1・我們的客人合照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:191",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_peach_castle",
+    "title": "圖P-桃1・秀巴古堡與桃花",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea",
+    "bytes": 4611279,
+    "blob_path": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "圖P-桃1・秀巴古堡與桃花",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:187",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "private_winter_ice",
+    "title": "圖W-冬1・恰央措冰面空拍",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+    "bytes": 3178738,
+    "blob_path": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "圖W-冬1・恰央措冰面空拍",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:189",
+        "pointer": "knowledge_version:4",
+        "quote": "https://china2go.com/8425-2/ (2026-10-27 business version)",
+        "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "rongbuk-bathroom-20261016",
+    "title": "絨布旅館獨立衛浴",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97",
+    "bytes": 157872,
+    "blob_path": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97",
+    "route_ids": [
+      "peach_11d_2027",
+      "tibet_essence_8d",
+      "tibet_overview_10d"
+    ],
+    "description": "業務提供的絨布旅館衛浴照片，可見洗手台、馬桶及熱水器。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:117",
+        "pointer": "knowledge_version:4",
+        "quote": "f4b8314b4a01b52cb5c4aa8adbb6f124.jpg",
+        "sha256": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-11d-itinerary",
+    "title": "11日行程圖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+    "bytes": 3308784,
+    "blob_path": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+    "route_ids": [
+      "peach_11d_2027"
+    ],
+    "description": "桃花加珠峰11日每日行程、路線順序和主要停留點",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:71",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-9d-itinerary",
+    "title": "9日行程總覽",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+    "bytes": 3154062,
+    "blob_path": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+    "route_ids": [
+      "peach_9d_2027"
+    ],
+    "description": "桃花9日每日行程、路線順序和主要停留點",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:72",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-barkhor",
+    "title": "八廓街",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67",
+    "bytes": 1632270,
+    "blob_path": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "八廓街街区与拉萨城市人文环境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:82",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-hilton-oxygen",
+    "title": "希爾頓製氧機",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "bytes": 392881,
+    "blob_path": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "希爾頓客房內的供氧設備位置與房間環境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:77",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-hilton-room",
+    "title": "希爾頓客房",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "bytes": 489981,
+    "blob_path": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "希爾頓客房的實際房間環境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:76",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-hotel-secondary",
+    "title": "住宿第二張",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+    "bytes": 431531,
+    "blob_path": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "路線住宿的另一組客房環境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:80",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-pabongka",
+    "title": "帕邦喀寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e",
+    "bytes": 3595230,
+    "blob_path": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "帕邦喀寺桃花与寺院环境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:74",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-potala",
+    "title": "布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3",
+    "bytes": 2344959,
+    "blob_path": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "布达拉宫景观",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:81",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-rongbuk-room",
+    "title": "絨布旅館",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "bytes": 765730,
+    "blob_path": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "route_ids": [
+      "peach_11d_2027"
+    ],
+    "description": "業務確認的絨布旅館雙床客房照片（2026-10-16）。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:73",
+        "pointer": "knowledge_version:4",
+        "quote": "f3dca50af44720837223b6ef43ec5e75.png",
+        "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-vehicle",
+    "title": "車輛照片",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "9座VIP航空座椅車輛的內部配置",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:78",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-vehicle-oxygen",
+    "title": "車輛製氧機",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+    "bytes": 1257717,
+    "blob_path": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "車輛內部安裝的瀰散式供氧設備",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:79",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-xiuba-fort",
+    "title": "秀巴古堡",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32",
+    "bytes": 1261888,
+    "blob_path": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "秀巴古堡与周边景观",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:75",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "routes12-zhaji",
+    "title": "扎基寺財神廟",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1",
+    "bytes": 1248580,
+    "blob_path": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "description": "扎基寺及其寺院环境",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:83",
+        "pointer": "knowledge_version:4",
+        "quote": "",
+        "sha256": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-essence-guarantee-20261019",
+    "title": "精華8日承諾與保證",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f",
+    "bytes": 162828,
+    "blob_path": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "業務提供的西藏希爾頓精華8日保證圖，含無購物違約賠償人民幣5000元條款。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:142",
+        "pointer": "knowledge_version:4",
+        "quote": "5.png",
+        "sha256": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-everest-stars-20261019",
+    "title": "珠峰大本營星空",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333",
+    "bytes": 177708,
+    "blob_path": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333",
+    "route_ids": [
+      "peach_11d_2027",
+      "tibet_essence_8d",
+      "tibet_overview_10d"
+    ],
+    "description": "業務提供的珠峰大本營星空照片，畫面可見繁星、山谷與旗杆。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:141",
+        "pointer": "knowledge_version:4",
+        "quote": "3.jpg",
+        "sha256": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-everest-stars-20261025",
+    "title": "珠峰附近星空（業務供圖）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732",
+    "bytes": 141158,
+    "blob_path": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732",
+    "route_ids": [
+      "peach_11d_2027",
+      "tibet_essence_8d",
+      "tibet_overview_10d"
+    ],
+    "description": "繁星、銀河與雪山夜景；業務說明為客人在珠峰大本營附近拍攝。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:161",
+        "pointer": "knowledge_version:4",
+        "quote": "everest-stars.jpg",
+        "sha256": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-golden-mountains-20261025",
+    "title": "日照金山",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e",
+    "bytes": 215596,
+    "blob_path": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_essence_8d",
+      "tibet_linzhi_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "陽光照亮雪山山脊，前景為山谷；具體山峰及拍攝時間未確認。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:162",
+        "pointer": "knowledge_version:4",
+        "quote": "golden-mountains.jpg",
+        "sha256": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-potala-garden-20261025",
+    "title": "布達拉宮與花園",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013",
+    "bytes": 662354,
+    "blob_path": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_essence_8d",
+      "tibet_linzhi_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "布達拉宮外觀、花園與草坪；作為西藏風景配圖，不是合約或美食照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:163",
+        "pointer": "knowledge_version:4",
+        "quote": "potala-garden.jpg",
+        "sha256": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-potala-tea-20261019",
+    "title": "布達拉宮觀景下午茶",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+    "bytes": 3504019,
+    "blob_path": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_essence_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "旅客坐在觀景平台休憩，背景為布達拉宮；照片未展示藏裝拍攝。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:140",
+        "pointer": "knowledge_version:4",
+        "quote": "1.jpg",
+        "sha256": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-yak-food-20261025",
+    "title": "氂牛酸奶與冰淇淋",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e",
+    "bytes": 196642,
+    "blob_path": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_essence_8d",
+      "tibet_linzhi_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "桌上有酸奶、冰淇淋及一塊白色甜點；業務提供的西藏美食照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:165",
+        "pointer": "knowledge_version:4",
+        "quote": "yak-food.jpg",
+        "sha256": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet-followup-zaki-souvenir-20261025",
+    "title": "扎基寺小金卡伴手禮",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58",
+    "bytes": 135409,
+    "blob_path": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58",
+    "route_ids": [
+      "peach_11d_2027",
+      "peach_9d_2027",
+      "tibet_essence_8d",
+      "tibet_linzhi_8d",
+      "tibet_overview_10d",
+      "tibet_winter_8d"
+    ],
+    "description": "扎基寺前手持小金卡、護身符及飾品；介紹自願選購的伴手禮。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:164",
+        "pointer": "knowledge_version:4",
+        "quote": "zaki-souvenir.jpg",
+        "sha256": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_barkhor",
+    "title": "八廓街",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde",
+    "bytes": 1883158,
+    "blob_path": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "八廓街，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:91",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-5・八廓街.png",
+        "sha256": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_everest",
+    "title": "珠峰日照金山",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+    "bytes": 1842835,
+    "blob_path": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "珠峰日照金山，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:85",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-10・珠峰大本營日落金山.png",
+        "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_guests",
+    "title": "團友合照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+    "bytes": 2168019,
+    "blob_path": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "團友合照，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:87",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-19・我們的客人+牌子.png",
+        "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_hotel_1",
+    "title": "希爾頓房間照片1",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "bytes": 489981,
+    "blob_path": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "希爾頓房間照片1，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:93",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B15希爾頓1.jpeg",
+        "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_hotel_2",
+    "title": "希爾頓房間照片2",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "bytes": 392881,
+    "blob_path": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "希爾頓房間照片2，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:94",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B16希爾頓2.jpeg",
+        "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_itinerary",
+    "title": "行程圖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+    "bytes": 2022963,
+    "blob_path": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "行程圖，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:89",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-2・西藏8天精華地圖.png",
+        "sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_potala",
+    "title": "布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+    "bytes": 3499407,
+    "blob_path": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "布達拉宮，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:90",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-4・布達拉宮.jpeg",
+        "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_railway",
+    "title": "拉日鐵路窗景",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "bytes": 1390327,
+    "blob_path": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "拉日鐵路窗景，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:98",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回B-4・拉日鐵路.png",
+        "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_rongbuk",
+    "title": "絨布旅館房間",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "bytes": 765730,
+    "blob_path": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "業務確認的絨布旅館雙床客房照片（2026-10-16）。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:86",
+        "pointer": "knowledge_version:4",
+        "quote": "f3dca50af44720837223b6ef43ec5e75.png",
+        "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_sakya",
+    "title": "薩迦寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+    "bytes": 2553249,
+    "blob_path": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "薩迦寺，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:97",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回B-2・薩迦寺.png",
+        "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_sera",
+    "title": "色拉寺辯經",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+    "bytes": 2989329,
+    "blob_path": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "色拉寺辯經，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:92",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-7色拉寺辯經.png",
+        "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_vehicle",
+    "title": "車內座椅",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "車內座椅，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:95",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B18車車照.jpeg",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_vehicle_oxygen",
+    "title": "車內供氧設備",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:88",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B-20・車子製氧機.jpeg",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_essence_8d_zaki",
+    "title": "扎基寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+    "bytes": 1281908,
+    "blob_path": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+    "route_ids": [
+      "tibet_essence_8d"
+    ],
+    "description": "扎基寺，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:96",
+        "pointer": "knowledge_version:4",
+        "quote": "圖B6財神廟扎基寺.png",
+        "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_basum",
+    "title": "巴松措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19",
+    "bytes": 2094141,
+    "blob_path": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "巴松措風景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:154",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-8・巴松措.png",
+        "sha256": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_chicken",
+    "title": "墨脫石鍋雞",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d",
+    "bytes": 2438282,
+    "blob_path": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "當地餐食；午晚餐自理，不當作贈送餐",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:159",
+        "pointer": "knowledge_version:4",
+        "quote": "洗對話-7・墨脫石鍋雞.png",
+        "sha256": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_flags",
+    "title": "團友掛經幡",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f",
+    "bytes": 2698683,
+    "blob_path": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "團友掛經幡照片；不是保單或保額證明",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:156",
+        "pointer": "knowledge_version:4",
+        "quote": "洗對話-2・好禮＋保險.png",
+        "sha256": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_forest",
+    "title": "魯朗林海",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d",
+    "bytes": 2241248,
+    "blob_path": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "魯朗林海風景；檔名不作行程日期依據",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:160",
+        "pointer": "knowledge_version:4",
+        "quote": "第4天・魯朗林海.png",
+        "sha256": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_lulang",
+    "title": "魯朗騎馬射箭",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0",
+    "bytes": 2956616,
+    "blob_path": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "團友在魯朗的騎馬射箭體驗",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:155",
+        "pointer": "knowledge_version:4",
+        "quote": "洗對話-1・魯朗騎馬射箭.png",
+        "sha256": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_railway",
+    "title": "鐵路風景",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6",
+    "bytes": 1927016,
+    "blob_path": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "拉日鐵路風景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:158",
+        "pointer": "knowledge_version:4",
+        "quote": "洗對話-6・拉日鐵路.png",
+        "sha256": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_followup_tashilhunpo",
+    "title": "扎什倫布寺風景",
+    "media_type": "image",
+    "mime_type": "application/octet-stream",
+    "sha256": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2",
+    "bytes": 235144,
+    "blob_path": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "扎什倫布寺風景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:157",
+        "pointer": "knowledge_version:4",
+        "quote": "洗對話-5・扎什倫布寺.webp",
+        "sha256": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_guests",
+    "title": "團友合照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f",
+    "bytes": 2544767,
+    "blob_path": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "團友與旗幟合照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:151",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-23・我們的客人+旗子.png",
+        "sha256": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_hotel",
+    "title": "拉薩供氧酒店",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "bytes": 392881,
+    "blob_path": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "房內圈出的供氧設備；圖片不證明濃度或時數",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:148",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-18・拉薩希爾頓（圈出供氧設備）.jpeg",
+        "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_itinerary",
+    "title": "林芝8日行程圖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+    "bytes": 2027260,
+    "blob_path": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "林芝進、拉薩出，不含珠峰的8日行程圖",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:143",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-2・林芝8天地圖.png",
+        "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_jokhang",
+    "title": "大昭寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1",
+    "bytes": 2436507,
+    "blob_path": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "大昭寺景觀",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:145",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-11・大昭寺.png",
+        "sha256": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_lulang_guests",
+    "title": "魯朗體驗合照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2",
+    "bytes": 2069106,
+    "blob_path": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "魯朗騎馬體驗合照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:153",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-6・魯朗騎馬客人合照.png",
+        "sha256": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_namcha",
+    "title": "南迦巴瓦峰",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f",
+    "bytes": 1349606,
+    "blob_path": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "南迦巴瓦峰景觀，非珠峰",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:152",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-5・南迦巴瓦峰.png",
+        "sha256": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_oxygen",
+    "title": "車上供氧設備",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:150",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-21・車上的供氧設備.jpeg",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_potala",
+    "title": "布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e",
+    "bytes": 2529987,
+    "blob_path": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "布達拉宮景觀",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:144",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-10・布達拉宮.png",
+        "sha256": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_railway",
+    "title": "拉日鐵路",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "bytes": 1390327,
+    "blob_path": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "拉日鐵路沿途風景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:147",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-16・拉日鐵路.png",
+        "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_tashilhunpo",
+    "title": "扎什倫布寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc",
+    "bytes": 1740706,
+    "blob_path": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "日喀則扎什倫布寺",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:146",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-14・扎什倫布寺.png",
+        "sha256": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_linzhi_8d_vehicle",
+    "title": "VIP車座位",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "tibet_linzhi_8d"
+    ],
+    "description": "VIP車內座位",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:149",
+        "pointer": "knowledge_version:4",
+        "quote": "圖L-20・VIP保姆車內裝.jpeg",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_basum",
+    "title": "巴松措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc",
+    "bytes": 1907264,
+    "blob_path": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "巴松措，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:108",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-4・巴松錯.png",
+        "sha256": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_castle",
+    "title": "秀巴古堡",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b",
+    "bytes": 2935975,
+    "blob_path": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "秀巴古堡，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:109",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-5・千年古堡.png",
+        "sha256": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_everest",
+    "title": "珠峰日照金山",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+    "bytes": 1842835,
+    "blob_path": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "珠峰日照金山，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:105",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-19・日照金山.png",
+        "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_guests_1",
+    "title": "團友合照1",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+    "bytes": 2168019,
+    "blob_path": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "團友合照1，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:99",
+        "pointer": "knowledge_version:4",
+        "quote": "「給您分享一下我們的客人照∼」1.png",
+        "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_guests_2",
+    "title": "團友合照2",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+    "bytes": 3008113,
+    "blob_path": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "團友合照2，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:100",
+        "pointer": "knowledge_version:4",
+        "quote": "「給您分享一下我們的客人照∼」2.png",
+        "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_guests_3",
+    "title": "團友合照3",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96",
+    "bytes": 2360321,
+    "blob_path": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "團友合照3，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:101",
+        "pointer": "knowledge_version:4",
+        "quote": "「給您分享一下我們的客人照∼」3.png",
+        "sha256": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_hotel_1",
+    "title": "希爾頓房間照片1",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "bytes": 489981,
+    "blob_path": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "希爾頓房間照片1，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:102",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-11・希爾頓1.jpeg",
+        "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_hotel_2",
+    "title": "希爾頓房間照片2",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "bytes": 392881,
+    "blob_path": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "希爾頓房間照片2，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:103",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-13・希爾頓2.jpeg",
+        "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_itinerary",
+    "title": "行程圖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+    "bytes": 2316527,
+    "blob_path": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "行程圖，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:107",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-2・10天林芝希爾頓行程.png",
+        "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_lulang_guests",
+    "title": "魯朗林海團友合照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674",
+    "bytes": 2239035,
+    "blob_path": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "魯朗林海團友合照，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:106",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-21・客人魯朗林海照.png",
+        "sha256": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_potala",
+    "title": "布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+    "bytes": 3499407,
+    "blob_path": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "布達拉宮，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:112",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A7 布達拉宮.jpeg",
+        "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_railway",
+    "title": "拉日鐵路窗景",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "bytes": 1390327,
+    "blob_path": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "拉日鐵路窗景，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:116",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回A-4・拉日鐵路.png",
+        "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_rongbuk",
+    "title": "絨布旅館房間",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "bytes": 765730,
+    "blob_path": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "業務確認的絨布旅館雙床客房照片（2026-10-16）。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:111",
+        "pointer": "knowledge_version:4",
+        "quote": "f3dca50af44720837223b6ef43ec5e75.png",
+        "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_sakya",
+    "title": "薩迦寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+    "bytes": 2553249,
+    "blob_path": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "薩迦寺，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:115",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回A-2・薩迦寺.png",
+        "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_sera",
+    "title": "色拉寺辯經",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+    "bytes": 2989329,
+    "blob_path": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "色拉寺辯經，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:114",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A9色拉寺.png",
+        "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_vehicle",
+    "title": "車內座椅",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "車內座椅，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:110",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A15車車照.jpeg",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_vehicle_oxygen",
+    "title": "車內供氧設備",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:104",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A-17・車子製氧機.jpeg",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_overview_10d_zaki",
+    "title": "扎基寺",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+    "bytes": 1281908,
+    "blob_path": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+    "route_ids": [
+      "tibet_overview_10d"
+    ],
+    "description": "扎基寺，來自業務本次提供的壓縮包。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:113",
+        "pointer": "knowledge_version:4",
+        "quote": "圖A8財神廟.png",
+        "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_barkhor",
+    "title": "八廓街",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405",
+    "bytes": 1597749,
+    "blob_path": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "八廓街",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:135",
+        "pointer": "knowledge_version:4",
+        "quote": "2追蹤2沒回圖-八廓街.png",
+        "sha256": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_basum",
+    "title": "巴松措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b",
+    "bytes": 1464336,
+    "blob_path": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "巴松措",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:123",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-12・巴松措.png",
+        "sha256": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_guide",
+    "title": "冬季團隊參考照",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47",
+    "bytes": 389996,
+    "blob_path": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "冬季團隊參考照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:134",
+        "pointer": "knowledge_version:4",
+        "quote": "1追蹤1客人沒回圖・旗子照.jpg",
+        "sha256": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_hotel-a",
+    "title": "希爾頓客房參考",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+    "bytes": 431531,
+    "blob_path": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "希爾頓客房參考",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:129",
+        "pointer": "knowledge_version:4",
+        "quote": "圖回1-14 希爾頓1.jpeg",
+        "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_hotel-b",
+    "title": "希爾頓客房參考",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091",
+    "bytes": 433502,
+    "blob_path": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "客房床頭旁的供氧設備已用紅框標示，可與一般客房全景照區分；用於展示房內設備位置。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:130",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-21・希爾頓2.jpeg",
+        "sha256": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_namcha",
+    "title": "南迦巴瓦峰",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947",
+    "bytes": 904003,
+    "blob_path": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "南迦巴瓦峰",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:119",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-4・南迦巴瓦峰.png",
+        "sha256": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_oxygen",
+    "title": "車載供氧設備",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "bytes": 2045772,
+    "blob_path": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "車廂側壁固定安裝的供氧設備近照，可見流量計與接口；不是手持便攜氧氣罐或整個醫用鋼瓶的照片。",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:132",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-27・車上的彌散氧氣瓶.jpeg",
+        "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_potala",
+    "title": "布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7",
+    "bytes": 2608190,
+    "blob_path": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "布達拉宮",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:124",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-14・布達拉宮.png",
+        "sha256": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_potala-guest",
+    "title": "布達拉宮團友照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc",
+    "bytes": 2086846,
+    "blob_path": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "布達拉宮團友照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:139",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回W-4・旱地拔蔥.png",
+        "sha256": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_qiayang-a",
+    "title": "恰央措冰湖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d",
+    "bytes": 3043994,
+    "blob_path": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "恰央措冰湖",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:125",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-16・恰央措.png",
+        "sha256": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_qiayang-b",
+    "title": "恰央措藍冰",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+    "bytes": 3178738,
+    "blob_path": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "恰央措藍冰",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:126",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-16-1・恰央措.png",
+        "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_qiayang-guests",
+    "title": "恰央措團友照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc",
+    "bytes": 2558048,
+    "blob_path": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "恰央措團友照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:127",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-17・旅客上恰央措.png",
+        "sha256": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_qiayang-guests-rest",
+    "title": "恰央措團友參考照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51",
+    "bytes": 3064218,
+    "blob_path": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "恰央措團友參考照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:128",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-18・旅客上恰央措躺著.png",
+        "sha256": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_ranwu",
+    "title": "然烏湖",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9",
+    "bytes": 1833172,
+    "blob_path": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "然烏湖",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:120",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-6・然烏湖.png",
+        "sha256": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_ranwu-guests",
+    "title": "然烏湖團友照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+    "bytes": 3008113,
+    "blob_path": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "然烏湖團友照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:121",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-7・然烏湖客人合照.png",
+        "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_vehicle",
+    "title": "VIP車內座位",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "bytes": 2261882,
+    "blob_path": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "VIP車內座位",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:131",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-25・大VIP車.jpeg",
+        "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_winter-guests",
+    "title": "冬季團友照",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3",
+    "bytes": 2112118,
+    "blob_path": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "冬季團友照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:133",
+        "pointer": "knowledge_version:4",
+        "quote": "圖W-29・冬天客人合照.png",
+        "sha256": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_winter-namcha",
+    "title": "南迦巴瓦峰參考照",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562",
+    "bytes": 208721,
+    "blob_path": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "南迦巴瓦峰參考照",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:137",
+        "pointer": "knowledge_version:4",
+        "quote": "4追蹤-4沒回圖南嘉巴瓦峰.jpg",
+        "sha256": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_winter-potala",
+    "title": "冬季布達拉宮",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc",
+    "bytes": 3050619,
+    "blob_path": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "冬季布達拉宮",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:136",
+        "pointer": "knowledge_version:4",
+        "quote": "3追蹤-3沒回圖冬天布達拉宮.png",
+        "sha256": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "tibet_winter_8d_yamdrok",
+    "title": "羊卓雍措",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "sha256": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403",
+    "bytes": 1954306,
+    "blob_path": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403",
+    "route_ids": [
+      "tibet_winter_8d"
+    ],
+    "description": "羊卓雍措",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:138",
+        "pointer": "knowledge_version:4",
+        "quote": "圖後回W-2・羊湖／卡若拉冰川.png",
+        "sha256": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_follow_yn_1",
+    "title": "瀘沽湖水性楊花",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5",
+    "bytes": 442532,
+    "blob_path": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "瀘沽湖水性楊花",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:278",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗YN-1_瀘沽湖水性楊花.jpg",
+        "sha256": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_follow_yn_2",
+    "title": "大理古城夜景",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370",
+    "bytes": 249183,
+    "blob_path": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "大理古城夜景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:279",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗YN-2_大理古城夜景.jpg",
+        "sha256": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_follow_yn_3",
+    "title": "束河古鎮",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41",
+    "bytes": 360854,
+    "blob_path": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "束河古鎮",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:280",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗YN-3_束河古鎮.jpg",
+        "sha256": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_follow_yn_5",
+    "title": "雪山日照金山",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c",
+    "bytes": 151121,
+    "blob_path": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "雪山日照金山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:281",
+        "pointer": "knowledge_version:4",
+        "quote": "圖洗YN-5_雪山日照金山.jpg",
+        "sha256": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_food_yn_1",
+    "title": "過橋米線",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709",
+    "bytes": 343502,
+    "blob_path": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "過橋米線",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:282",
+        "pointer": "knowledge_version:4",
+        "quote": "圖食YN-1_過橋米線.jpg",
+        "sha256": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_food_yn_2",
+    "title": "汽鍋雞",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38",
+    "bytes": 322187,
+    "blob_path": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "汽鍋雞",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:283",
+        "pointer": "knowledge_version:4",
+        "quote": "圖食YN-2_汽鍋雞.jpg",
+        "sha256": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_food_yn_3",
+    "title": "喜洲拉絲乳扇",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb",
+    "bytes": 190324,
+    "blob_path": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "喜洲拉絲乳扇",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:284",
+        "pointer": "knowledge_version:4",
+        "quote": "圖食YN-3_喜洲拉絲乳扇.jpg",
+        "sha256": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_month_yn_03",
+    "title": "3月喜洲田野小火車",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a",
+    "bytes": 330804,
+    "blob_path": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "3月喜洲田野小火車",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:274",
+        "pointer": "knowledge_version:4",
+        "quote": "圖月YN-03_3月喜洲田野小火車.jpg",
+        "sha256": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_month_yn_04",
+    "title": "4月麗江古城花海",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8",
+    "bytes": 670197,
+    "blob_path": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "4月麗江古城花海",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:275",
+        "pointer": "knowledge_version:4",
+        "quote": "圖月YN-04_4月麗江古城花海.jpg",
+        "sha256": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_month_yn_05",
+    "title": "5月藍月谷",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531",
+    "bytes": 336614,
+    "blob_path": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "5月藍月谷",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:276",
+        "pointer": "knowledge_version:4",
+        "quote": "圖月YN-05_5月藍月谷.jpg",
+        "sha256": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_month_yn_06",
+    "title": "6月洱海藍天",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f",
+    "bytes": 321106,
+    "blob_path": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "6月洱海藍天",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:277",
+        "pointer": "knowledge_version:4",
+        "quote": "圖月YN-06_6月洱海藍天.jpg",
+        "sha256": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_1",
+    "title": "喜洲金黃稻田小火車（秋）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d",
+    "bytes": 307852,
+    "blob_path": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "喜洲金黃稻田小火車（秋）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:265",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-1_喜洲金黃稻田小火車（秋）.jpg",
+        "sha256": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_10",
+    "title": "玉龍雪山冰川（5月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4",
+    "bytes": 675456,
+    "blob_path": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "玉龍雪山冰川（5月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:257",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-10_玉龍雪山冰川（5月）.jpg",
+        "sha256": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_11",
+    "title": "麗江古城水道（5-6月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca",
+    "bytes": 791066,
+    "blob_path": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "麗江古城水道（5-6月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:258",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-11_麗江古城水道（5-6月）.jpg",
+        "sha256": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_12",
+    "title": "藍月谷（7-9月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d",
+    "bytes": 534110,
+    "blob_path": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "藍月谷（7-9月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:259",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-12_藍月谷（7-9月）.jpg",
+        "sha256": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_13",
+    "title": "玉龍雪山棧道（7-9月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb",
+    "bytes": 572700,
+    "blob_path": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "玉龍雪山棧道（7-9月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:260",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-13_玉龍雪山棧道（7-9月）.jpg",
+        "sha256": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_14",
+    "title": "黑龍潭日照金山（10月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0",
+    "bytes": 429402,
+    "blob_path": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "黑龍潭日照金山（10月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:261",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-14_黑龍潭日照金山（10月）.jpg",
+        "sha256": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_15",
+    "title": "黑龍潭（11月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829",
+    "bytes": 468675,
+    "blob_path": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "黑龍潭（11月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:262",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-15_黑龍潭（11月）.jpg",
+        "sha256": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_16",
+    "title": "沙溪銀杏（11月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee",
+    "bytes": 828529,
+    "blob_path": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "沙溪銀杏（11月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:263",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-16_沙溪銀杏（11月）.jpg",
+        "sha256": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_17",
+    "title": "沙溪晨霧（1月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5",
+    "bytes": 507019,
+    "blob_path": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "沙溪晨霧（1月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:264",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-17_沙溪晨霧（1月）.jpg",
+        "sha256": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_2",
+    "title": "瀘沽湖里格半島（冬）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+    "bytes": 310328,
+    "blob_path": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "瀘沽湖里格半島（冬）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:266",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-2_瀘沽湖里格半島（冬）.jpg",
+        "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_3",
+    "title": "洱海紅嘴鷗（冬）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2",
+    "bytes": 279622,
+    "blob_path": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "洱海紅嘴鷗（冬）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:267",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-3_洱海紅嘴鷗（冬）.jpg",
+        "sha256": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_4",
+    "title": "藍月谷晴天（四季）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d",
+    "bytes": 408730,
+    "blob_path": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "藍月谷晴天（四季）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:268",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-4_藍月谷晴天（四季）.jpg",
+        "sha256": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_5",
+    "title": "藍月谷下雪（難得）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913",
+    "bytes": 403874,
+    "blob_path": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "藍月谷下雪（難得）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:269",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-5_藍月谷下雪（難得）.jpg",
+        "sha256": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_6",
+    "title": "藍月谷白水河（1月）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2",
+    "bytes": 339835,
+    "blob_path": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "藍月谷白水河（1月）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:270",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-6_藍月谷白水河（1月）.jpg",
+        "sha256": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_7",
+    "title": "瀘沽湖冬日",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08",
+    "bytes": 466846,
+    "blob_path": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "瀘沽湖冬日",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:271",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-7_瀘沽湖冬日.jpg",
+        "sha256": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_8",
+    "title": "束河古鎮冬天",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015",
+    "bytes": 400279,
+    "blob_path": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "束河古鎮冬天",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:272",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-8_束河古鎮冬天.jpg",
+        "sha256": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_season_yn_9",
+    "title": "麗江古城花海",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71",
+    "bytes": 880180,
+    "blob_path": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "麗江古城花海",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:273",
+        "pointer": "knowledge_version:4",
+        "quote": "圖季YN-9_麗江古城花海.jpg",
+        "sha256": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_10",
+    "title": "喜洲稻田小火車",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69",
+    "bytes": 489788,
+    "blob_path": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "喜洲稻田小火車",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:236",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-10_喜洲稻田小火車.jpg",
+        "sha256": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_11",
+    "title": "沙溪玉津橋",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0",
+    "bytes": 252529,
+    "blob_path": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "沙溪玉津橋",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:237",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-11_沙溪玉津橋.jpg",
+        "sha256": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_12",
+    "title": "黑龍潭玉龍雪山",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25",
+    "bytes": 386663,
+    "blob_path": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "黑龍潭玉龍雪山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:238",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-12_黑龍潭玉龍雪山.jpg",
+        "sha256": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_13",
+    "title": "麗江古城",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211",
+    "bytes": 697417,
+    "blob_path": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "麗江古城",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:239",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-13_麗江古城.jpg",
+        "sha256": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_14",
+    "title": "印象麗江實景演出",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553",
+    "bytes": 498069,
+    "blob_path": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "印象麗江實景演出",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:240",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-14_印象麗江實景演出.jpg",
+        "sha256": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_15",
+    "title": "麗江－昆明動車",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a",
+    "bytes": 180885,
+    "blob_path": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "麗江－昆明動車",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:241",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-15_麗江－昆明動車.jpg",
+        "sha256": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_16",
+    "title": "昆明老街",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4",
+    "bytes": 499319,
+    "blob_path": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "昆明老街",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:242",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-16_昆明老街.jpg",
+        "sha256": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_17",
+    "title": "麗江束河希爾頓歡朋酒店",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867",
+    "bytes": 89366,
+    "blob_path": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "麗江束河希爾頓歡朋酒店",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:243",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-17_麗江束河希爾頓歡朋酒店.jpg",
+        "sha256": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_18",
+    "title": "沙溪蘭林閣酒店",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068",
+    "bytes": 165291,
+    "blob_path": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "沙溪蘭林閣酒店",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:244",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-18_沙溪蘭林閣酒店.jpg",
+        "sha256": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_19",
+    "title": "7座商務車",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d",
+    "bytes": 43334,
+    "blob_path": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "7座商務車",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:245",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-19_7座商務車.jpg",
+        "sha256": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_2",
+    "title": "藍月谷",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96",
+    "bytes": 533206,
+    "blob_path": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "藍月谷",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:246",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-2_藍月谷.jpg",
+        "sha256": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_3",
+    "title": "玉龍雪山冰川公園4680",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a",
+    "bytes": 519892,
+    "blob_path": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "玉龍雪山冰川公園4680",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:248",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-3_玉龍雪山冰川公園4680.jpg",
+        "sha256": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_3_2",
+    "title": "玉龍雪山",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9",
+    "bytes": 624443,
+    "blob_path": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "玉龍雪山",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:247",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-3-2_玉龍雪山.jpg",
+        "sha256": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_4",
+    "title": "瀘沽湖里格半島",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+    "bytes": 310328,
+    "blob_path": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "瀘沽湖里格半島",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:249",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-4_瀘沽湖里格半島.jpg",
+        "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_5",
+    "title": "湖景房窗景",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4",
+    "bytes": 248481,
+    "blob_path": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "湖景房窗景",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:250",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-5_湖景房窗景.jpg",
+        "sha256": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_6",
+    "title": "瀘沽湖豬槽船",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76",
+    "bytes": 471108,
+    "blob_path": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "瀘沽湖豬槽船",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:251",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-6_瀘沽湖豬槽船.jpg",
+        "sha256": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_7",
+    "title": "摩梭篝火晚會",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e",
+    "bytes": 468397,
+    "blob_path": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "摩梭篝火晚會",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:252",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-7_摩梭篝火晚會.jpg",
+        "sha256": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_8",
+    "title": "洱海湖畔下午茶",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5",
+    "bytes": 357305,
+    "blob_path": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "洱海湖畔下午茶",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:253",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-8_洱海湖畔下午茶.jpg",
+        "sha256": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_9",
+    "title": "大理古城",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b",
+    "bytes": 523289,
+    "blob_path": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "大理古城",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:255",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-9_大理古城.jpg",
+        "sha256": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_9_2",
+    "title": "鳳陽邑",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190",
+    "bytes": 547019,
+    "blob_path": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "鳳陽邑",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:254",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-9-2_鳳陽邑.jpg",
+        "sha256": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  },
+  {
+    "schema_version": 1,
+    "id": "yunnan_tw_8d_yn_guarantee",
+    "title": "純玩無購物保證（行程表截圖）",
+    "media_type": "image",
+    "mime_type": "image/jpeg",
+    "sha256": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c",
+    "bytes": 55659,
+    "blob_path": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c",
+    "route_ids": [
+      "yunnan_tw_8d"
+    ],
+    "description": "純玩無購物保證（行程表截圖）",
+    "evidence": [
+      {
+        "schema_version": 1,
+        "source_id": "material_assets:256",
+        "pointer": "knowledge_version:4",
+        "quote": "圖YN-保證_純玩無購物保證（行程表截圖）.jpg",
+        "sha256": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c",
+        "source_kind": "legacy_release"
+      }
+    ],
+    "available": false
+  }
+]

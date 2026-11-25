@@ -419,9 +419,9 @@
     {
       "relative": "1/tibet_winter_8d/route-package.json",
       "source": "/opt/china2go-ai/backend/data/route-packages/tibet_winter_8d/route-package.json",
-      "sha256": "f3aa8b04a5633fe5d11a4c9d7d2d2e612766d50e705578ca2f2d367ebdd304c5",
-      "bytes": 30983,
-      "mtime": 1794929421.613576
+      "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+      "bytes": 31677,
+      "mtime": 1795613032.3311398
     },
     {
       "relative": "1/tibet_linzhi_8d/route-package.json",
@@ -429,6 +429,13 @@
       "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
       "bytes": 28931,
       "mtime": 1794929421.6145964
+    },
+    {
+      "relative": "1/yunnan_tw_8d/route-package.json",
+      "source": "/opt/china2go-ai/backend/data/route-packages/yunnan_tw_8d/route-package.json",
+      "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+      "bytes": 75312,
+      "mtime": 1795616755.63394
     },
     {
       "relative": "1/peach_11d_2027/route-package.json",

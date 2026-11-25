@@ -46,6 +46,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history = list(db.scalars(select(Record).where(Record.owner == s.id, Record.kind == "message").order_by(Record.created_at, Record.id)))
         messages = [{"role": m.payload["role"], "content": (f"[event_id={m.id}] " if m.payload["role"] == "user" else "") + m.payload["content"]} for m in history[-40:]]
         messages.append({"role": "user", "content": "当前有来源需求（不是新客户发言）：" + json.dumps(s.payload.get("needs", {}), ensure_ascii=False)})
+        if s.payload.get('trip_id'):
+            trip=db.get(Record,s.payload['trip_id'])
+            if trip:
+                messages.append({'role':'user','content':'本次旅行需求档案（系统数据；known明确、inferred推测、undecided未定，勿混为一谈）：'+json.dumps(trip.payload,ensure_ascii=False)})
         from beta.db import now
         from zoneinfo import ZoneInfo
         messages.append({'role':'user','content':'本轮业务时间（系统上下文，不是客户发言）：'+now().astimezone(ZoneInfo(config['policy']['timezone'])).isoformat()})
