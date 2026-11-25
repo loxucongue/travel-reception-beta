@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 import urllib.request
+import shutil
 
 
 def run(args,**kwargs):return subprocess.run(args,check=True,timeout=240,**kwargs)
@@ -20,6 +21,7 @@ old=(root/'current').resolve()
 state_path=root/'evidence/runtime.json'
 state=json.loads(state_path.read_text()) if state_path.exists() else {'port':18019,'api':'reception-beta-api','worker':'reception-beta-worker','sha':old.name}
 assert old.name==state['sha']
+before_units={name:subprocess.check_output(['systemctl','show',name,'-p','MainPID,ExecMainStartTimestamp'],text=True) for name in (state['api'],state['worker'])}
 assert json.load(urllib.request.urlopen(f"http://127.0.0.1:{state['port']}/api/health",timeout=5))['version']==state['sha']
 old_manifest=json.loads((old/'web/manifest.json').read_text())
 new_manifest=json.loads((checkout/'web/manifest.json').read_text())
@@ -53,6 +55,16 @@ if manifest_path.exists():
 envpath=root/'config'/('release-'+sha[:8]+'.env')
 envpath.write_text(''.join(k+'='+v+'\n' for k,v in env.items()));envpath.chmod(0o640)
 run(['chown','root:reception-beta',str(envpath)])
+# A restricted, traceable DB/config snapshot precedes any traffic changes.
+backup=root/'backups'/('release-'+sha[:8]);backup.mkdir(mode=0o700,exist_ok=True)
+with (backup/'beta.dump').open('wb') as stream:
+    run(['docker','exec','reception-beta-postgres','pg_dump','-U','beta','-d','beta','-Fc'],stdout=stream)
+(backup/'beta.dump').chmod(0o600)
+with (backup/'beta.dump').open('rb') as stream:
+    run(['docker','exec','-i','reception-beta-postgres','pg_restore','--list'],stdin=stream,capture_output=True)
+shutil.copy2(root/'config/runtime.env',backup/'runtime.env');(backup/'runtime.env').chmod(0o600)
+(backup/'runtime.json').write_text(json.dumps(state,indent=2))
+(backup/'manifest.json').write_text(json.dumps({'previous':state,'target':sha,'database_sha256':hashlib.sha256((backup/'beta.dump').read_bytes()).hexdigest(),'units':before_units},indent=2))
 units={}
 for component in ('api','worker'):
     name='reception-beta-'+component+'-'+sha[:8]
@@ -71,6 +83,9 @@ else:raise RuntimeError('New API not ready; old route preserved')
 site=Path('/etc/nginx/sites-available/travelgu-guilin.conf');before=site.read_text()
 needle=f"proxy_pass http://127.0.0.1:{state['port']}/api/;"
 assert before.count(needle)==1
+assert (root/'current').resolve()==old
+for name,fingerprint in before_units.items():
+    assert subprocess.check_output(['systemctl','show',name,'-p','MainPID,ExecMainStartTimestamp'],text=True)==fingerprint,'Runtime changed during preflight'
 evidence=root/'evidence'/sha[:8];evidence.mkdir(mode=0o700,exist_ok=True)
 (evidence/'nginx-before.conf').write_text(before)
 candidate=root/'current-next';candidate.symlink_to(checkout)
