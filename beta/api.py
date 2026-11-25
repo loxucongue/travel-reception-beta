@@ -201,6 +201,40 @@ def create_app(url=None):
         db.commit()
         return {"job_id": j.id}
 
+    class CaseReview(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+        revision: int
+        case_id: str
+        repeat: int = Field(ge=0,le=2)
+        acceptable: bool
+        critical_failure: bool
+        reason: str = Field(min_length=10,max_length=3000)
+
+    @app.post('/api/evaluations/{id}/cases/review')
+    def review_evaluation_case(id:str,body:CaseReview,actor=Depends(user),db=Depends(db_session)):
+        require(actor,{'admin','reviewer'})
+        r=record(db,id,'evaluation')
+        db.refresh(r,with_for_update=True)
+        if r.revision!=body.revision:raise HTTPException(409,'Evaluation changed; reload before reviewing')
+        if r.payload.get('business_review')=='approved':raise HTTPException(409,'Approved evaluation is immutable; run a new evaluation')
+        if body.acceptable and body.critical_failure:raise HTTPException(422,'Critical failures cannot be acceptable')
+        p=json.loads(json.dumps(r.payload));cases=p.get('cases',[])
+        matches=[c for c in cases if c['case_id']==body.case_id and c['repeat']==body.repeat]
+        if len(matches)!=1:raise HTTPException(404,'Case not found')
+        case=matches[0]
+        if case.get('failure') or not case.get('dialogue') or not case.get('model_assessment'):
+            raise HTTPException(409,'Incomplete or failed execution must be rerun; cannot approve missing evidence')
+        review=put(db,'evaluation_review',{'case_id':body.case_id,'repeat':body.repeat,'previous':case.get('human_assessment'),
+            'acceptable':body.acceptable,'critical_failure':body.critical_failure,'reason':body.reason,'reviewer':actor.id,'source_revision':r.revision},owner=id)
+        case['human_assessment']={'acceptable':body.acceptable,'critical_failure':body.critical_failure,'reason':body.reason,'reviewer':actor.id,'review_id':review.id}
+        p.setdefault('automatic_acceptance_rate',p.get('acceptance_rate'))
+        p.setdefault('automatic_critical_failures',p.get('critical_failures'))
+        effective=[c.get('human_assessment') or c.get('model_assessment') or {} for c in cases]
+        p['acceptance_rate']=sum(bool(v.get('acceptable') and not c.get('failure')) for c,v in zip(cases,effective))/max(1,len(cases))
+        p['critical_failures']=sum(bool(c.get('failure') or v.get('critical_failure')) for c,v in zip(cases,effective))
+        p['eligible']=False;p['business_review']='pending';p['human_reviewed_cases']=sum(bool(c.get('human_assessment')) for c in cases)
+        r.payload=p;r.revision+=1;db.commit();return public(r)
+
     @app.post("/api/evaluations/{id}/approve")
     def approve_evaluation(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
