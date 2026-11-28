@@ -1,0 +1,10 @@
+{
+  "scenarios_sha256": "6d2b06f0d08afee7a1c181d556de794e83b19448927740ecb775c615a88f2753",
+  "baseline_sha256": "805d5724fa19a5926a2ded1fbf21ded9051bfd872f228a50ea1c142554be8226",
+  "cases": 40,
+  "zh": 20,
+  "en": 20,
+  "multiturn": 28,
+  "holdout": 8,
+  "note": "Frozen requirements, not completed model acceptance"
+}

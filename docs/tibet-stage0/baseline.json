@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-28",
+  "head": "8e4fd3027d8d9099c94c8aeeac0ed69e16668eb4",
+  "source_export_local_timestamp": "2026-11-25T23:19:56.646685",
+  "production_freshness": "2026-11-28 current route-package hashes verified separately; global knowledge and runtime overrides still need verification",
+  "routes": [
+    {
+      "id": "peach_11d_2027",
+      "name": "2027 林芝桃花＋珠峰 11 日",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/peach_11d_2027/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "latest_export_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 27,
+      "offers": 8,
+      "materials": 18
+    },
+    {
+      "id": "peach_9d_2027",
+      "name": "2027 林芝桃花 9 日（不上珠峰）",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/peach_9d_2027/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "latest_export_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 25,
+      "offers": 8,
+      "materials": 15
+    },
+    {
+      "id": "tibet_essence_8d",
+      "name": "西藏精華8天・拉薩＋珠峰",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/tibet_essence_8d/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+      "latest_export_sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 16,
+      "offers": 6,
+      "materials": 20
+    },
+    {
+      "id": "tibet_linzhi_8d",
+      "name": "不上珠峰・林芝入藏8日",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/tibet_linzhi_8d/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+      "latest_export_sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 12,
+      "offers": 4,
+      "materials": 20
+    },
+    {
+      "id": "tibet_overview_10d",
+      "name": "西藏全覽10天・林芝＋拉薩＋珠峰",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/tibet_overview_10d/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+      "latest_export_sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 18,
+      "offers": 13,
+      "materials": 23
+    },
+    {
+      "id": "tibet_winter_8d",
+      "name": "冬遊西藏｜冰川藍冰8天",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/tibet_winter_8d/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+      "latest_export_sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 14,
+      "offers": 3,
+      "materials": 23
+    },
+    {
+      "id": "tibet_ali_15d",
+      "name": "岡仁波齊精華轉山＋阿里北線＋中線15天",
+      "status": "imported",
+      "source": {
+        "schema_version": 1,
+        "source_id": "1/tibet_ali_15d/route-package.json",
+        "pointer": "",
+        "quote": "",
+        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+        "source_kind": "legacy_release"
+      },
+      "local_original_exists": true,
+      "local_sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+      "latest_export_sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+      "matches_latest_export": true,
+      "matches_current_route_package": true,
+      "facts": 39,
+      "offers": 6,
+      "materials": 24
+    }
+  ],
+  "source_export_manifest_sha256": "005c79eba57dc3960630f283ea3bdc30ecb67beea29ce644bd140e5e14232134",
+  "budget": {
+    "new_limit": 30,
+    "used_or_reserved": 1.2237268000000014,
+    "remaining_incremental": 28.7762732
+  },
+  "runtime_entrypoints": {
+    "api": "beta.api → beta.config.compile_release",
+    "worker": "beta.worker → beta.runtime.reception",
+    "evaluation": "beta.evaluation → beta.runtime.reception",
+    "new_core": "beta.catalog_runtime not wired"
+  },
+  "effect_test_status": "not_run_in_this_stage"
+}

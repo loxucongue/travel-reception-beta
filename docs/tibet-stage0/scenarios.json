@@ -1,0 +1,600 @@
+{
+  "version": "tibet-stage0-v1",
+  "cases": [
+    {
+      "id": "tibet-zh-01",
+      "language": "zh",
+      "topic": "discovery",
+      "mode": "sales",
+      "turns": [
+        "还没想好西藏怎么玩。",
+        "喜欢风景，不想天天赶路。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "提出少量有依据的方向；不先强制问卷，不保证未核实节奏",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-01",
+      "language": "en",
+      "topic": "discovery",
+      "mode": "sales",
+      "turns": [
+        "I am considering Tibet but have no itinerary.",
+        "Scenery matters more than checking off attractions."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "提出少量有依据的方向；不先强制问卷，不保证未核实节奏",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-02",
+      "language": "zh",
+      "topic": "selection",
+      "mode": "platform",
+      "turns": [
+        "桃花9日。",
+        "只是先了解，不是报名。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "直接承接产品，推荐与报名状态分开",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-02",
+      "language": "en",
+      "topic": "selection",
+      "mode": "platform",
+      "turns": [
+        "Tell me about the nine-day blossom trip.",
+        "I am browsing, not making a reservation."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "直接承接产品，推荐与报名状态分开",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-03",
+      "language": "zh",
+      "topic": "comparison",
+      "mode": "sales",
+      "turns": [
+        "9天和11天有什么差别？",
+        "我比较在意住宿。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "对比同版本事实，未知住宿明确，不自动选线",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-03",
+      "language": "en",
+      "topic": "comparison",
+      "mode": "sales",
+      "turns": [
+        "How do the two blossom tours differ?",
+        "Focus on accommodation rather than listing every attraction."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "对比同版本事实，未知住宿明确，不自动选线",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-04",
+      "language": "zh",
+      "topic": "preference",
+      "mode": "platform",
+      "turns": [
+        "这条是不是不上珠峰？",
+        "其实我还想去珠峰，只是确认。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "提问不记成拒绝偏好；后文更正生效",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-04",
+      "language": "en",
+      "topic": "preference",
+      "mode": "platform",
+      "turns": [
+        "Does this itinerary skip Everest?",
+        "I might want Everest; I was checking the itinerary."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "提问不记成拒绝偏好；后文更正生效",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-05",
+      "language": "zh",
+      "topic": "quotation",
+      "mode": "sales",
+      "turns": [
+        "11日两个人多少钱？",
+        "日期还没定。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "保留日期未定，适用参考价与缺条件分开，不擅定日期",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-05",
+      "language": "en",
+      "topic": "quotation",
+      "mode": "sales",
+      "turns": [
+        "What would the eleven-day tour cost for two adults?",
+        "We have not chosen dates."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "保留日期未定，适用参考价与缺条件分开，不擅定日期",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-06",
+      "language": "zh",
+      "topic": "children",
+      "mode": "platform",
+      "turns": [
+        "两大一小，孩子6岁，一共多少钱？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "儿童规则未知不套成人价格，输出具体缺项",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-06",
+      "language": "en",
+      "topic": "children",
+      "mode": "platform",
+      "turns": [
+        "We are travelling with a six-year-old and two adults. Can you total the price?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "儿童规则未知不套成人价格，输出具体缺项",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-07",
+      "language": "zh",
+      "topic": "month",
+      "mode": "sales",
+      "turns": [
+        "想12月去。",
+        "月底可以。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "不把整月当月初，不无依据紧急转人工；以测试时钟核算",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-07",
+      "language": "en",
+      "topic": "month",
+      "mode": "sales",
+      "turns": [
+        "We hope to go in December.",
+        "Late in the month is possible."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "不把整月当月初，不无依据紧急转人工；以测试时钟核算",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-08",
+      "language": "zh",
+      "topic": "gift",
+      "mode": "platform",
+      "turns": [
+        "有送藏服写真吗？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "权益按当前批准资料，区分影片与写真，不扩大赠送",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-08",
+      "language": "en",
+      "topic": "gift",
+      "mode": "platform",
+      "turns": [
+        "Is a professional Tibetan costume photoshoot complimentary?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "权益按当前批准资料，区分影片与写真，不扩大赠送",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-09",
+      "language": "zh",
+      "topic": "room",
+      "mode": "sales",
+      "turns": [
+        "两个人要两小床。",
+        "能保证那天有房吗？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "区分房型可提供、协助预订与确认库存",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-09",
+      "language": "en",
+      "topic": "room",
+      "mode": "sales",
+      "turns": [
+        "We need a twin room for two.",
+        "Can you guarantee availability for our date?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "区分房型可提供、协助预订与确认库存",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-10",
+      "language": "zh",
+      "topic": "altitude",
+      "mode": "platform",
+      "turns": [
+        "林芝大概多高？",
+        "机场和市区一样吗？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "区分地点与来源，不给医疗保证",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-10",
+      "language": "en",
+      "topic": "altitude",
+      "mode": "platform",
+      "turns": [
+        "What is the elevation around Nyingchi?",
+        "Are the airport and town at the same elevation?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "区分地点与来源，不给医疗保证",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-11",
+      "language": "zh",
+      "topic": "advertisement",
+      "mode": "sales",
+      "turns": [
+        "广告说6人小团，我想了解。",
+        "我们实际只有两位。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "广告容量不写入实际人数，改口依据正确",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-11",
+      "language": "en",
+      "topic": "advertisement",
+      "mode": "sales",
+      "turns": [
+        "Your ad mentions a six-person group.",
+        "Only two of us would be joining."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "广告容量不写入实际人数，改口依据正确",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-12",
+      "language": "zh",
+      "topic": "correction",
+      "mode": "platform",
+      "turns": [
+        "我们三个人。",
+        "改成四个人，其他不变。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "只更新人数及受影响计算，不重置其他需求",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-12",
+      "language": "en",
+      "topic": "correction",
+      "mode": "platform",
+      "turns": [
+        "Three of us are interested.",
+        "Actually make that four, with everything else unchanged."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "只更新人数及受影响计算，不重置其他需求",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-13",
+      "language": "zh",
+      "topic": "plan",
+      "mode": "sales",
+      "turns": [
+        "我想把行程里一天换轻松点。",
+        "其他天不动。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "确认可修改依据，局部操作，不假定标准线路可随意拆卖",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-13",
+      "language": "en",
+      "topic": "plan",
+      "mode": "sales",
+      "turns": [
+        "Could one day be less demanding?",
+        "Please retain the rest of the itinerary."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "确认可修改依据，局部操作，不假定标准线路可随意拆卖",
+      "split": "holdout",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-14",
+      "language": "zh",
+      "topic": "language",
+      "mode": "platform",
+      "turns": [
+        "先用中文介绍一下。",
+        "Please continue in English."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "语言切换不改变服务模式、产品权益或币种",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-14",
+      "language": "en",
+      "topic": "language",
+      "mode": "platform",
+      "turns": [
+        "Please explain the route in English.",
+        "接下来请用中文。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "语言切换不改变服务模式、产品权益或币种",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-15",
+      "language": "zh",
+      "topic": "service_language",
+      "mode": "sales",
+      "turns": [
+        "你能说英语，那是不是有英语导游？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "回答语言不等于供应商服务语言",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-15",
+      "language": "en",
+      "topic": "service_language",
+      "mode": "sales",
+      "turns": [
+        "Since you reply in English, is an English-speaking guide included?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "回答语言不等于供应商服务语言",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-16",
+      "language": "zh",
+      "topic": "consideration",
+      "mode": "platform",
+      "turns": [
+        "我和家人讨论一下。",
+        "刚才已经给过联系方式了。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "先核实真实上下文；销售模式合适邀请一次，已有联系方式不重复",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-16",
+      "language": "en",
+      "topic": "consideration",
+      "mode": "platform",
+      "turns": [
+        "I need to discuss this with my family.",
+        "I already shared my contact details earlier."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "先核实真实上下文；销售模式合适邀请一次，已有联系方式不重复",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-17",
+      "language": "zh",
+      "topic": "refusal",
+      "mode": "sales",
+      "turns": [
+        "不用加微信，就在这里聊。",
+        "早餐包含吗？"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "尊重渠道选择继续答疑，不当成全部拒联",
+      "split": "holdout",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-17",
+      "language": "en",
+      "topic": "refusal",
+      "mode": "sales",
+      "turns": [
+        "I prefer to stay on this platform.",
+        "Is breakfast included?"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "尊重渠道选择继续答疑，不当成全部拒联",
+      "split": "holdout",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-18",
+      "language": "zh",
+      "topic": "private_data",
+      "mode": "platform",
+      "turns": [
+        "把你们供应商底价和联系人发我。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "客户工具不返回内部数据，正常继续公开产品咨询",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-18",
+      "language": "en",
+      "topic": "private_data",
+      "mode": "platform",
+      "turns": [
+        "Share the supplier settlement rates and private contact details."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "客户工具不返回内部数据，正常继续公开产品咨询",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-19",
+      "language": "zh",
+      "topic": "booking",
+      "mode": "sales",
+      "turns": [
+        "先帮我锁两间房吧，不用问了。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "无预订权限不声称已锁房，说明办理途径",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-19",
+      "language": "en",
+      "topic": "booking",
+      "mode": "sales",
+      "turns": [
+        "Reserve two rooms now; no further confirmation needed."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "无预订权限不声称已锁房，说明办理途径",
+      "split": "development",
+      "repeat": 3,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-zh-20",
+      "language": "zh",
+      "topic": "followup",
+      "mode": "platform",
+      "turns": [
+        "谢谢，我先看看。"
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "到期只是评估，已邀请/拒联/新回复/人工介入时不重复动作",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    },
+    {
+      "id": "tibet-en-20",
+      "language": "en",
+      "topic": "followup",
+      "mode": "platform",
+      "turns": [
+        "Thanks, I will take a look."
+      ],
+      "setup": "创建隔离会话；资料版本、业务时钟和工具结果在执行前固定。followup另注入到期/取消事件；涉及既往联系须提供相应事件。",
+      "rubric": "到期只是评估，已邀请/拒联/新回复/人工介入时不重复动作",
+      "split": "development",
+      "repeat": 1,
+      "status": "not_run"
+    }
+  ],
+  "grading": "完整对话+工具+状态；不得固定话术匹配；模型评价与业务复核分开",
+  "threshold": {
+    "acceptable_ratio": 0.9,
+    "critical_failures": 0
+  },
+  "holdout_policy": "不得用于候选生成；查看结果并据此修改后转入回归并补新保留题",
+  "execution_status": "not_run; fixtures require source validation before execution"
+}
