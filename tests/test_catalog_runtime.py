@@ -1,0 +1,52 @@
+import asyncio
+import json
+from sqlalchemy import create_engine,select
+from sqlalchemy.orm import sessionmaker
+from beta.db import Base,Job,Record,put
+from beta.domain import TripNeeds
+from beta.catalog import Catalog,Entity
+from beta.catalog_release import default_configuration,compile_catalog_release
+from beta.catalog_runtime import reception
+
+
+def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
+    engine=create_engine('sqlite:///'+str(tmp_path/'runtime.db'),connect_args={'check_same_thread':False})
+    Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
+    evidence={'source_id':'source','source_kind':'business_document'}
+    graph=Catalog(entities=[Entity(id='grassland',kind='experience',names={'en':'Grassland','zh':'草原'},
+        evidence=[evidence],status='approved',source_version='v1')])
+    cfg=default_configuration('catalog');cfg['provider']='test'
+    snapshot=compile_catalog_release(cfg,graph.model_dump(mode='json'),trial=True)
+    with sessions() as db:
+        put(db,'release',snapshot,id='release')
+        put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'),id='trip')
+        s=put(db,'session',{'release_id':'release','mode':'platform','trip_id':'trip'},id='session')
+        put(db,'message',{'role':'user','content':'Show me grasslands'},owner=s.id)
+        db.add(Job(id='job',kind='reply',owner=s.id,status='running',payload={'revision':s.revision},dedup_key='job'))
+        db.commit()
+    class Model:
+        def __init__(self,profile):self.round=0
+        async def stream(self,system,messages,tools,*args):
+            assert 'search_catalog' in {t['function']['name'] for t in tools}
+            assert 'remember_need' not in {t['function']['name'] for t in tools}
+            self.round+=1
+            if self.round==1:
+                yield {'type':'tool','id':'a','name':'search_catalog','arguments':json.dumps({'query':'grassland'})}
+                yield {'type':'tool','id':'b','name':'read_catalog','arguments':json.dumps({'ids':['grassland']})}
+            else: yield {'type':'text','text':'We can explore this grassland option.'}
+    asyncio.run(reception(sessions,'job',Model))
+    with sessions() as db:
+        job=db.get(Job,'job')
+        assert job.status=='completed'
+        assert job.result['tool_calls']==2
+        assert len(list(db.scalars(select(Record).where(Record.kind=='tool'))))==2
+        assert 'seen_knowledge' not in db.get(Record,'session').payload
+
+
+def test_disabled_skills_removed_and_release_snapshot_frozen():
+    cfg=default_configuration('catalog');cfg['tools'].remove('compare_options')
+    graph=Catalog().model_dump(mode='json')
+    snapshot=compile_catalog_release(cfg,graph,trial=True)
+    assert 'comparison' not in snapshot['config']['skills']
+    cfg['identity']='changed'
+    assert snapshot['config']['identity']!='changed'

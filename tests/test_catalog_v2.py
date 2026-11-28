@@ -1,0 +1,92 @@
+from datetime import date
+import json
+import pytest
+from beta.catalog import Catalog, Entity, CatalogFact, CatalogPrice, ScopedRule, Scope, compile_rules
+from beta.catalog_service import CatalogService
+
+E = {'source_id': 'original', 'pointer': 'page/2', 'quote': 'private adjacent text', 'source_kind': 'business_document'}
+
+
+def entity(id='route', **changes):
+    return Entity(id=id, kind='route', names={'zh': '草原', 'en': 'Grassland'}, aliases=['Nalati'],
+                  supplier_id='supplier-a', evidence=[E], source_version='2026', status='approved', **changes)
+
+
+def price(**changes):
+    args = dict(id='retail', product_id='route', supplier_id='supplier-a', audience='customer', kind='retail',
+                amount='100', currency='CNY', unit='person', valid_from='2026-01-01', valid_until='2026-12-31',
+                party_min=1, party_max=6, group_type='shared', evidence=[E], status='approved')
+    args.update(changes)
+    return CatalogPrice(**args)
+
+
+def service(**changes):
+    return CatalogService(Catalog(entities=[entity()], **changes), date(2026, 11, 28))
+
+
+def test_internal_prices_and_source_quotes_cannot_leak():
+    c = service(prices=[price(id='internal', audience='internal', kind='settlement', amount='77')])
+    text = json.dumps(c.read(['route']))
+    assert 'private adjacent text' not in text
+    assert '77' not in text
+    assert not c.quote('route', '2026-12-01', 2, 0, 'shared')['offers']
+
+
+def test_unknown_constraints_retained_and_preferences_not_required():
+    result = service().search('Nalati', [], [], {'english_guide': True}, {'pace': 'slow'})
+    assert result['matches'][0]['unknown_constraints'] == ['english_guide']
+
+
+def test_unapproved_fact_not_returned():
+    product = entity(facts=[CatalogFact(id='f', key='hotel', value='Secret', evidence=[E])])
+    c = CatalogService(Catalog(entities=[product]))
+    assert c.read(['route'])['items'][0]['facts'] == []
+
+
+def test_expired_and_undated_prices_not_executable():
+    for p in [price(valid_until='2025-12-31', valid_from='2025-01-01'), price(valid_from=None, valid_until=None)]:
+        assert not service(prices=[p]).quote('route', '2026-12-01', 2, 0, 'shared')['offers']
+
+
+def test_child_unknown_not_adult_multiplication():
+    c = service(prices=[price()])
+    assert c.quote('route', '2026-12-01', 2, 1, 'shared')['missing'] == ['child_price']
+    assert c.quote('route', '2026-12-01', 2, 0, 'shared')['offers'][0]['total'] == '200'
+
+
+def test_compare_unknown_is_visible():
+    c = CatalogService(Catalog(entities=[entity('a'), entity('b')]))
+    result = c.compare(['a', 'b'], ['hotel'])
+    assert all(o['dimensions']['hotel']['state'] == 'unknown' for o in result['options'])
+
+
+def test_broken_and_cross_supplier_references_rejected():
+    with pytest.raises(ValueError): Catalog(entities=[entity(module_ids=['absent'])])
+    with pytest.raises(ValueError): Catalog(entities=[entity()], prices=[price(supplier_id='supplier-b')])
+
+
+def test_rules_require_explicit_exception_and_do_not_allow_permission_override():
+    base = ScopedRule(id='global', key='contact', value=True, kind='method', evidence=[E])
+    local = ScopedRule(id='local', key='contact', value=False, kind='method', scope=Scope(service_modes=['platform']), evidence=[E])
+    with pytest.raises(ValueError): compile_rules([base, local])
+    local.replaces = ['global']
+    assert len(compile_rules([base, local])) == 2
+    base.kind = 'permission'
+    with pytest.raises(ValueError): compile_rules([base, local])
+
+
+def test_unknown_module_combinability_is_not_saleable_itinerary():
+    m = Entity(id='m', kind='module', names={'en': 'day'}, source_version='v1', evidence=[E], status='approved',
+               duration_days={'state':'known','value':1,'evidence':[E]})
+    c = CatalogService(Catalog(entities=[m]))
+    result = c.check_plan({'id':'p','trip_id':'t','source_event_revision':1,'items':[{'module_id':'m'}]}, 10)
+    assert result['status'] == 'insufficient_data'
+    assert {u['field'] for u in result['unknown']} == {'combination', 'transport'}
+
+
+def test_read_search_compare_have_no_mutations():
+    c = service()
+    before = c.catalog.model_dump_json()
+    c.search('grassland', [], [], {}, {})
+    c.read(['route'])
+    assert c.catalog.model_dump_json() == before

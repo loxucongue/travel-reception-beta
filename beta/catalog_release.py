@@ -1,0 +1,56 @@
+"""Compile one immutable catalogue/method/policy version for the upgraded runtime."""
+import json
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from beta.catalog import Catalog, compile_rules
+from beta.catalog_actions import CONTRACTS
+from beta.config import Mode, Policy, digest
+from beta.providers import public_profile
+
+
+class ReceptionConfiguration(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    name: str
+    identity: str
+    catalog_id: str
+    modes: dict[str,Mode]
+    skills: dict[str,str] = Field(default_factory=dict)
+    skill_requirements: dict[str,list[str]] = Field(default_factory=dict)
+    tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
+    policy: Policy = Field(default_factory=Policy)
+    provider: str='unconfigured'
+
+    @model_validator(mode='after')
+    def capabilities(self):
+        if not self.modes: raise ValueError('At least one service mode required')
+        if len(self.tools)!=len(set(self.tools)) or set(self.tools)-CONTRACTS.keys(): raise ValueError('Invalid tools')
+        if set(self.skill_requirements)-self.skills.keys(): raise ValueError('Requirements reference absent skill')
+        if any(set(v)-CONTRACTS.keys() for v in self.skill_requirements.values()): raise ValueError('Unknown skill capability')
+        return self
+
+
+def compile_catalog_release(configuration, catalog, *, trial=False):
+    cfg=ReceptionConfiguration.model_validate(configuration).model_dump(mode='json')
+    graph=Catalog.model_validate(catalog)
+    cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
+    cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
+    if not trial and any(e.status in ('imported','conflict') for e in graph.entities):
+        raise ValueError('Unreviewed catalogue cannot enter a published release')
+    body={'schema_version':2,'config':cfg,'catalog':graph.model_dump(mode='json'),
+          'rules':compile_rules(graph.rules),'model_spec':public_profile(cfg['provider']),'trial_only':trial}
+    body=json.loads(json.dumps(body,ensure_ascii=False))
+    return {**body,'digest':digest(body)}
+
+
+def default_configuration(catalog_id):
+    return ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
+        identity='你是一位旅游顾问。帮客人发现值得去的方向，理解取舍并形成有依据的参考方案。',
+        modes={
+            'sales':Mode(name='销售咨询',goal='先提供有用的建议，合适时说明进一步沟通的具体价值。',proactive_contact=True),
+            'platform':Mode(name='原平台咨询',language='en',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
+        skills={
+            'discovery':'客户没有明确方向时，结合已知兴趣查询少量有依据的目的地或体验。给具体亮点与取舍；不必先收齐问卷。明确限制用于筛选，推测偏好只用于排序。没有结果可换查询或解释资料缺口。',
+            'comparison':'围绕客户关心的差异比较，区分事实、未知和偏好。避免罗列所有信息；推荐是参考，不代表客人已经选择。',
+            'planning':'先理解总时间和重点，再读取可用模块；可局部修改参考方案。衔接、可组合性和库存未核实时明确列出，不能用常识补成事实。',
+            'consultation':'接住客户眼前问题，沿用已知信息。考虑不等于拒绝；可说明下一步具体帮助，是否邀请遵守服务模式和交流记录。拒绝换平台后继续在原平台帮助。'},
+        skill_requirements={'discovery':['search_catalog'],'comparison':['compare_options'],
+                            'planning':['revise_plan','check_plan','read_catalog']}).model_dump(mode='json')

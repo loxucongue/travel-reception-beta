@@ -1,0 +1,133 @@
+"""Pure catalogue operations. No DB, session mutations or language-specific branching."""
+from datetime import date
+from decimal import Decimal
+import json
+import re
+
+from beta.catalog import Catalog, TravelPlan, customer_catalog
+
+
+def terms(text):
+    # Retrieval tokens, not intent decisions. Semantic interpretation stays with the Agent.
+    text = text.casefold()
+    words = set(re.findall(r'[^\W_]+', text))
+    for run in re.findall(r'[\u3400-\u9fff]+', text):
+        words.update(run[i:i+2] for i in range(len(run)-1))
+    return words
+
+
+class CatalogService:
+    def __init__(self, catalog, today=None):
+        self.catalog = Catalog.model_validate(catalog)
+        self.today = today or date.today()
+        self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today)}
+
+    def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):
+        if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
+        if set(kinds) - {'destination', 'experience', 'module', 'route'}: raise ValueError('Unknown catalogue kind')
+        query_terms = terms(query)
+        matches = []
+        for entity in self.entities.values():
+            if kinds and entity['kind'] not in kinds: continue
+            if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})): continue
+            facts = {f['key']: f['value'] for f in entity['facts']}
+            unknown, conflicts = [], []
+            for key, expected in constraints.items():
+                actual = facts.get(key)
+                if actual is None: unknown.append(key)
+                elif actual != expected: conflicts.append(key)
+            if conflicts: continue
+            searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], facts], ensure_ascii=False).casefold()
+            lexical = sum(token in searchable for token in query_terms)
+            preference_score = sum(facts.get(key) == value for key, value in preferences.items())
+            matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days')},
+                            'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
+        matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
+        if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
+        return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
+                'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True}
+
+    def read(self, ids):
+        if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
+        return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',
+                'items': [self.entities[i] for i in ids if i in self.entities],
+                'unavailable_ids': [i for i in ids if i not in self.entities]}
+
+    def compare(self, ids, dimensions):
+        if not 2 <= len(ids) <= 6 or len(set(ids)) != len(ids): raise ValueError('Compare 2..6 distinct options')
+        result = []
+        for id in ids:
+            entity = self.entities.get(id)
+            if not entity: return {'status': 'insufficient_data', 'missing': [id]}
+            facts = {f['key']: {'value': f['value'], 'evidence': f['evidence']} for f in entity['facts']}
+            facts['duration_days'] = entity['duration_days']
+            result.append({'id': id, 'names': entity['names'],
+                           'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
+        return {'status': 'success', 'options': result}
+
+    def quote(self, product_id, departure, party_size, children, group_type):
+        if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
+        if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
+            raise ValueError('Actual party size and child count required')
+        if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')
+        if not departure: return {'status': 'insufficient_data', 'missing': ['departure_date'], 'offers': []}
+        day = date.fromisoformat(departure)
+        if day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
+        offers, missing = [], set()
+        for p in self.catalog.prices:
+            if p.product_id != product_id or p.audience != 'customer' or p.kind != 'retail' or p.status != 'approved': continue
+            if not p.valid_from or not p.valid_until:
+                missing.add('price_validity'); continue
+            if not p.valid_from <= day <= p.valid_until: continue
+            if p.group_type != group_type: continue
+            if p.party_min is None or p.party_max is None:
+                missing.add('party_conditions'); continue
+            if not p.party_min <= party_size <= p.party_max: continue
+            if children and p.children != 'included':
+                missing.add('child_price'); continue
+            if p.conditions:
+                # Conditional prices require a typed executable price rule; free prose is not arithmetic authority.
+                missing.add('conditional_price_confirmation'); continue
+            if p.amount is None or p.unit not in ('person', 'group'):
+                missing.add('amount_or_unit'); continue
+            total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
+            offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
+                           'total': str(total), 'departure': departure, 'party_size': party_size,
+                           'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
+        return {'status': 'success' if offers else 'insufficient_data', 'offers': offers,
+                'missing': sorted(missing or ([] if offers else ['applicable_retail_price'])), 'booking': False}
+
+    def check_plan(self, plan, holiday_days):
+        plan = TravelPlan.model_validate(plan)
+        if type(holiday_days) is not int or not 1 <= holiday_days <= 365: raise ValueError('Invalid holiday duration')
+        known_days, unknown, conflicts = 0, [], []
+        last = None
+        for item in plan.items:
+            module = self.entities.get(item.module_id)
+            if not module or module['kind'] != 'module':
+                unknown.append({'module_id': item.module_id, 'field': 'approved_module'}); continue
+            duration = module['duration_days']
+            if duration['state'] == 'known' and type(duration['value']) in (int, float) and duration['value'] > 0:
+                known_days += duration['value']
+            else: unknown.append({'module_id': item.module_id, 'field': 'duration'})
+            if module['combination'] == 'not_allowed': conflicts.append({'module_id': item.module_id, 'field': 'combination'})
+            elif module['combination'] == 'unknown': unknown.append({'module_id': item.module_id, 'field': 'combination'})
+            if module['transport']['state'] != 'known': unknown.append({'module_id': item.module_id, 'field': 'transport'})
+            if last:
+                end, start = last['end_place'], module['start_place']
+                if end['state'] != 'known' or start['state'] != 'known' or end['value'] != start['value']:
+                    unknown.append({'from': last['id'], 'to': module['id'], 'field': 'connection_transport'})
+            last = module
+        if known_days > holiday_days: conflicts.append({'field': 'holiday_days', 'minimum_known_days': known_days})
+        return {'status': 'not_applicable' if conflicts else ('insufficient_data' if unknown else 'success'),
+                'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
+                'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False}
+
+    def present(self, ids, reasons, kind):
+        if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
+        data = self.read(ids)
+        return {'status': data['status'], 'kind': kind,
+                'cards': [{'id': e['id'], 'names': e['names'], 'summary': e['summary'],
+                           'duration_days': e['duration_days'], 'material_ids': e['material_ids'],
+                           'reason': reasons.get(e['id'], ''), 'evidence': e['evidence']} for e in data['items']],
+                'unavailable_ids': data['unavailable_ids']}

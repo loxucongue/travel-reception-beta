@@ -1,0 +1,81 @@
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import sessionmaker
+import pytest
+from beta.db import Base, Record, put
+from beta.domain import TripNeeds
+from beta.catalog import Catalog, Entity
+from beta.catalog_actions import read_call
+from beta.catalog_execution import CatalogExecutor
+
+E = {'source_id':'original','source_kind':'business_document','quote':'day'}
+
+
+@pytest.fixture
+def context(tmp_path):
+    engine=create_engine('sqlite:///'+str(tmp_path/'test.db'))
+    Base.metadata.create_all(engine)
+    factory=sessionmaker(engine,expire_on_commit=False)
+    with factory() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='customer').model_dump(mode='json'),id='trip')
+        session=put(db,'session',{'trip_id':trip.id,'release_id':'release','mode':'platform'},id='session')
+        put(db,'message',{'role':'user','content':'We are 3 adults. Please replace day two.'},owner=session.id,id='message')
+        db.commit()
+    modules=[Entity(id=id,kind='module',names={'en':id},evidence=[E],status='approved',source_version='v1') for id in ('a','b','c')]
+    snapshot={'catalog':Catalog(entities=modules).model_dump(mode='json'),'digest':'frozen','config':{
+        'tools':['search_catalog','read_catalog','revise_plan','check_plan','update_trip','present','schedule_followup','handoff'],
+        'skills':{},'modes':{'platform':{'proactive_contact':False}},'policy':{'daily_followups':1}}}
+    return factory,snapshot
+
+
+def execute(context, name, args, call_id='call'):
+    factory,snapshot=context
+    with factory() as db:
+        session=db.get(Record,'session')
+        result=CatalogExecutor(db,session,snapshot,session.revision).execute(name,args,call_id)
+        db.commit()
+        return result
+
+
+def test_local_plan_replacement_keeps_other_days_and_survives_reopen(context):
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b'],'expected_version':0},'create')['plan']
+    revised=execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'replace','position':1,'module_ids':['c'],'expected_version':1},'edit')['plan']
+    assert [i['module_id'] for i in revised['items']]==['a','c']
+    with pytest.raises(ValueError,match='version'):
+        execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'remove','position':0,'expected_version':1},'stale')
+    # Same call ID returns its original outcome, not another mutation.
+    again=execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'replace','position':1,'module_ids':['c'],'expected_version':1},'edit')['plan']
+    assert again==revised
+
+
+def test_typed_needs_and_source_evidence(context):
+    args={'field':'party_size','value':3,'state':'known','source_id':'message','quote':'3 adults'}
+    assert execute(context,'update_trip',args)['claim']['value']==3
+    with pytest.raises(ValueError): execute(context,'update_trip',{**args,'value':'3'},'wrong-type')
+    with pytest.raises(ValueError): execute(context,'update_trip',{**args,'quote':'six'},'wrong-source')
+
+
+def test_contact_policy_does_not_depend_on_output_language(context):
+    result=execute(context,'schedule_followup',{'purpose':'contact_invitation','due_at':'2027-01-01T10:00:00+08:00'})
+    assert result['reason']=='service_mode_disallows_proactive_contact'
+
+
+def test_new_message_invalidates_old_action(context):
+    factory,snapshot=context
+    with factory() as db:
+        session=db.get(Record,'session'); old=session.revision
+        session.revision+=1; db.commit()
+        result=CatalogExecutor(db,session,snapshot,old).execute('handoff',{'reason':'old'},'stale')
+        assert result['status']=='not_applicable'
+        assert not session.payload.get('handoff')
+
+
+def test_reads_parallel_without_database_or_session_side_effects(context):
+    factory,snapshot=context
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results=list(pool.map(lambda id:read_call(snapshot,'read_catalog',{'ids':[id]},date(2026,11,28)),['a','b']))
+    assert [r['items'][0]['id'] for r in results]==['a','b']
+    with factory() as db:
+        assert list(db.scalars(select(Record).where(Record.kind=='tool')))==[]
+        assert 'seen_materials' not in db.get(Record,'session').payload
