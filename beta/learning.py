@@ -114,7 +114,13 @@ def compile_improvement(base, proposal, annotation_id, candidate_id):
         if not proposal.route_ids or not set(proposal.route_ids) <= entities.keys():
             raise ValueError('Candidate requires explicit existing product scope')
         if proposal.change_type == 'case':
-            raise ValueError('Scoped case publication requires method storage; not a product fact')
+            if proposal.replaces_facts:
+                raise ValueError('Cases cannot replace facts')
+            snapshot['config'].setdefault('scoped_methods', {})['candidate_' + candidate_id] = {
+                'summary': proposal.title, 'instructions': proposal.proposed_text,
+                'entity_ids': proposal.route_ids, 'status': 'candidate',
+                'evidence': [{'source_id': annotation_id, 'source_kind': 'operator_review'}]}
+            return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
         for entity_id in proposal.route_ids:
             entity = entities[entity_id]
             replaced = set(proposal.replaces_facts.get(entity_id, []))

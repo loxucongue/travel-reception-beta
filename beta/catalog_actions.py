@@ -66,6 +66,7 @@ class UpdateTrip(Arguments):
 
 class Skill(Arguments):
     name: str
+    entity_ids: list[str] = Field(default_factory=list, max_length=12)
 
 
 class Reason(Arguments):
@@ -103,6 +104,14 @@ def read_call(snapshot, name, arguments, today=None):
     args = CONTRACTS[name][0].model_validate(arguments).model_dump()
     if name not in snapshot['config']['tools']: return {'status':'not_applicable','reason':'capability_disabled'}
     if name == 'load_skill':
+        method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
+        if method:
+            if method['status'] == 'retired' or (method['status'] != 'approved' and not snapshot['trial_only']):
+                return {'status':'not_applicable', 'reason':'method_not_available'}
+            if not args['entity_ids'] or not set(args['entity_ids']) <= set(method['entity_ids']):
+                return {'status':'not_applicable', 'reason':'method_scope', 'applicable_entity_ids':method['entity_ids']}
+            return {'status':'success', 'instructions':method['instructions'], 'entity_ids':method['entity_ids'],
+                    'evidence':method['evidence'], 'trial_candidate':method['status']=='candidate'}
         body = snapshot['config']['skills'].get(args['name'])
         return {'status':'success','instructions':body} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today)

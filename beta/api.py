@@ -164,14 +164,20 @@ def create_app(url=None):
         c = record(db, id, 'candidate')
         if not c.payload.get('trial_release_id'):
             raise HTTPException(409, 'Candidate has no trial version; development or conflict review required')
-        evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == c.payload['trial_release_id'])))
-        if not any(e.payload.get('eligible') for e in evaluations):
-            raise HTTPException(409, 'Trial evaluation and business review must pass first')
-        for item in db.scalars(select(Record).where(Record.kind=='knowledge',Record.payload['candidate_id'].as_string()==id)):
-            if item.payload.get('status')!='candidate':continue
-            put(db,'document_history',{'document_id':item.id,'revision':item.revision,'data':item.payload},owner=item.owner)
-            item.payload={**item.payload,'status':'approved','reviewer':actor.id}
-            item.revision+=1
+        trial = record(db, c.payload['trial_release_id'], 'release')
+        evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == trial.id)))
+        if not any(e.payload.get('eligible') and e.payload.get('digest') == trial.payload['digest'] for e in evaluations):
+            raise HTTPException(409, 'Exact trial evaluation and business review must pass first')
+        config = json.loads(json.dumps(trial.payload['config']))
+        for method in config.get('scoped_methods', {}).values():
+            if method['status'] == 'candidate':
+                method['status'] = 'approved'
+        try:
+            compiled = compile_catalog_release(config, trial.payload['catalog'])
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+        approved = put(db, 'release', {**compiled, 'candidate_id': id, 'approved_from_trial': trial.id}, owner=actor.id)
+        c.payload = {**c.payload, 'approved_release_id': approved.id}
         c.payload = {**c.payload, 'status':'approved', 'reviewer':actor.id}
         put(db, 'audit', {'action':'candidate_approved','target':id},owner=actor.id)
         db.commit()

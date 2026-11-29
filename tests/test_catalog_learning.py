@@ -42,3 +42,19 @@ def test_method_changes_skill_not_product():
     result=compile_improvement(source,proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={}), 'a','c')
     assert result['catalog']==source['catalog']
     assert 'candidate_c' in result['config']['skills']
+
+
+def test_scoped_case_loads_only_for_selected_entities_and_cannot_publish():
+    from beta.catalog_actions import read_call
+    source=base()
+    result=compile_improvement(source,proposal(change_type='case',replaces_facts={},category='communication'),'a','c')
+    assert result['catalog']==source['catalog']
+    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['r']})['status']=='success'
+    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['other']})['status']=='not_applicable'
+    assert read_call(result,'load_skill',{'name':'candidate_c'})['status']=='not_applicable'
+    with pytest.raises(ValueError,match='Unreviewed method'):
+        compile_catalog_release(result['config'],result['catalog'])
+    cfg=copy.deepcopy(result['config']);cfg['tools'].remove('load_skill')
+    disabled=compile_catalog_release(cfg,result['catalog'],trial=True)
+    assert disabled['config']['scoped_methods']=={}
+    assert read_call(disabled,'load_skill',{'name':'candidate_c','entity_ids':['r']})['status']=='not_applicable'

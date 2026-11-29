@@ -5,6 +5,17 @@ from beta.catalog import Catalog, compile_rules
 from beta.catalog_actions import CONTRACTS
 from beta.config import Mode, Policy, digest
 from beta.providers import public_profile
+from beta.domain import Evidence
+from typing import Literal
+
+
+class ScopedMethod(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    summary: str
+    instructions: str
+    entity_ids: list[str] = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['candidate', 'approved', 'retired'] = 'candidate'
 
 
 class ReceptionConfiguration(BaseModel):
@@ -14,6 +25,7 @@ class ReceptionConfiguration(BaseModel):
     catalog_id: str
     modes: dict[str,Mode]
     skills: dict[str,str] = Field(default_factory=dict)
+    scoped_methods: dict[str,ScopedMethod] = Field(default_factory=dict)
     skill_requirements: dict[str,list[str]] = Field(default_factory=dict)
     tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
     policy: Policy = Field(default_factory=Policy)
@@ -31,6 +43,14 @@ class ReceptionConfiguration(BaseModel):
 def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg=ReceptionConfiguration.model_validate(configuration).model_dump(mode='json')
     graph=Catalog.model_validate(catalog)
+    entity_ids = {e.id for e in graph.entities}
+    for name, method in cfg['scoped_methods'].items():
+        if name in cfg['skills'] or not set(method['entity_ids']) <= entity_ids:
+            raise ValueError('Method name conflict or unknown entity scope')
+        if not trial and method['status'] == 'candidate':
+            raise ValueError('Unreviewed method cannot be published')
+    if 'load_skill' not in cfg['tools']:
+        cfg['scoped_methods'] = {}
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     if not trial:
