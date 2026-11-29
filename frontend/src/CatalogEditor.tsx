@@ -4,16 +4,17 @@ async function api(path:string,method='GET',data?:unknown){
  const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b;
 }
 export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void}){
- const [catalogs,setCatalogs]=useState<any[]>([]),[selected,setSelected]=useState<any>(null),[entityId,setEntityId]=useState(''),[busy,setBusy]=useState(false);
+ const [catalogs,setCatalogs]=useState<any[]>([]),[selected,setSelected]=useState<any>(null),[entityId,setEntityId]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[reviewNote,setReviewNote]=useState('');
  const writable=role==='admin'||role==='reviewer';
  useEffect(()=>{api('/domain/catalog').then(setCatalogs).catch(e=>error(String(e)))},[]);
  const entity=selected?.data.entities.find((e:any)=>e.id===entityId);
- function change(patch:any){setSelected({...selected,data:{...selected.data,entities:selected.data.entities.map((e:any)=>e.id===entityId?{...e,...patch,status:'imported'}:e)}})}
+ function change(patch:any){setDirty(true);setSelected({...selected,data:{...selected.data,entities:selected.data.entities.map((e:any)=>e.id===entityId?{...e,...patch,status:'imported'}:e)}})}
  function factChange(index:number,patch:any){change({facts:entity.facts.map((f:any,i:number)=>i===index?{...f,...patch,status:'imported'}:f)})}
- async function save(){setBusy(true);try{const result=await api('/domain/catalog/'+selected.id,'PUT',{revision:selected.revision,data:selected.data});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}catch(e){error(String(e))}finally{setBusy(false)}}
+ async function save(){setBusy(true);try{const result=await api('/domain/catalog/'+selected.id,'PUT',{revision:selected.revision,data:selected.data});setSelected(result);setDirty(false);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}catch(e){error(String(e))}finally{setBusy(false)}}
+ async function review(decision:string,factId?:string){if(dirty){error('请先保存修改，再审核保存后的版本。');return}if(!reviewNote.trim()){error('请填写审核依据或处理原因。');return}setBusy(true);try{const result=await api('/domain/catalog/'+selected.id+'/review','POST',{revision:selected.revision,entity_id:entityId,fact_id:factId||null,decision,note:reviewNote.trim()});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c));setReviewNote('')}catch(e){error(String(e))}finally{setBusy(false)}}
  return <section className="panel"><h2>统一产品资料</h2><p>目的地、体验、行程模块与线路共用一个目录。修改保存为待审核，不改变已编译版本。产品事实与接待方法分别维护。</p>
- <label>资料目录<select value={selected?.id||''} onChange={e=>{setSelected(structuredClone(catalogs.find(c=>c.id===e.target.value)));setEntityId('')}}><option value="">请选择</option>{catalogs.map(c=><option key={c.id} value={c.id}>{c.id.slice(0,8)} · {c.data.entities.length}项 · 修订{c.revision}</option>)}</select></label>
- {selected&&<><label>资料条目<select value={entityId} onChange={e=>setEntityId(e.target.value)}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {e.kind} · {e.status}</option>)}</select></label>
+ <label>资料目录<select value={selected?.id||''} onChange={e=>{if(dirty){error('请先保存当前目录的修改。');return}setSelected(structuredClone(catalogs.find(c=>c.id===e.target.value)));setEntityId('');setDirty(false);setReviewNote('')}}><option value="">请选择</option>{catalogs.map(c=><option key={c.id} value={c.id}>{c.id.slice(0,8)} · {c.data.entities.length}项 · 修订{c.revision}</option>)}</select></label>
+ {selected&&<><label>资料条目<select value={entityId} onChange={e=>{setEntityId(e.target.value);setReviewNote('')}}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {e.kind} · {e.status}</option>)}</select></label>
  <p>价格方案 {selected.data.prices.length}；素材 {selected.data.materials.length}。报价与图片仍须分别审核。</p></>}
  {entity&&<fieldset disabled={!writable||busy}><legend>{entity.kind} · {entity.status}</legend>
  <label>中文名称<input value={entity.names.zh||''} onChange={e=>change({names:{...entity.names,zh:e.target.value}})}/></label>
@@ -21,12 +22,15 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <label>一句话介绍<textarea value={entity.summary} onChange={e=>change({summary:e.target.value})}/></label>
  <label>别名（逗号分隔）<input value={entity.aliases.join('，')} onChange={e=>change({aliases:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
  <label>体验方向（逗号分隔）<input value={entity.themes.join('，')} onChange={e=>change({themes:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
+ <label>审核依据／处理原因<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} placeholder="核对了哪份资料，适用条件是什么；有冲突请说明"/></label>
+ <p>先保存修改，再逐条审核事实，最后审核条目。批准资料不会自动发布接待版本。</p>
  {entity.facts.map((f:any,i:number)=><fieldset key={f.id}><legend>{f.key} · {f.status}</legend>
  {typeof f.value==='string'?<label>产品事实<textarea value={f.value} onChange={e=>factChange(i,{value:e.target.value})}/></label>:<p>结构化条件：{JSON.stringify(f.value)}（由专用条件编辑器维护）</p>}
  <label>适用起日<input type="date" value={f.valid_from||''} onChange={e=>factChange(i,{valid_from:e.target.value||null})}/></label>
  <label>适用止日<input type="date" value={f.valid_until||''} onChange={e=>factChange(i,{valid_until:e.target.value||null})}/></label>
- <details><summary>来源依据</summary>{f.evidence.map((v:any,n:number)=><p key={n}>{v.source_id} {v.pointer}</p>)}</details></fieldset>)}
- <button type="button" onClick={()=>void save()}>保存待审核修订</button></fieldset>}
+ <details><summary>来源依据</summary>{f.evidence.map((v:any,n:number)=><div key={n}><p>{v.source_id} {v.pointer}</p><blockquote>{v.quote||'未提供摘录，审核前请核对原件'}</blockquote><small>SHA256：{v.sha256||'未记录'}</small></div>)}</details>
+ <div><button type="button" disabled={dirty||!reviewNote.trim()||f.status==='conflict'||f.status==='retired'} onClick={()=>void review('approved',f.id)}>批准这条事实</button><button type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void review('conflict',f.id)}>标记冲突</button><button type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void review('retired',f.id)}>停用这条事实</button></div></fieldset>)}
+ <button type="button" onClick={()=>void save()}>保存待审核修订</button><button type="button" disabled={dirty||!reviewNote.trim()||entity.facts.some((f:any)=>!['approved','retired'].includes(f.status))} onClick={()=>void review('approved')}>批准条目</button></fieldset>}
  {!catalogs.length&&<p>暂无目录。先新建配置草稿或导入候选资料。</p>}
  </section>
 }

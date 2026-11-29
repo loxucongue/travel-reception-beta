@@ -1,6 +1,8 @@
 """Typed, role-scoped editing surfaces shared by every configuration page."""
 from fastapi import Depends,HTTPException
-from pydantic import BaseModel,ConfigDict
+from pydantic import BaseModel,ConfigDict,Field
+from typing import Literal
+from copy import deepcopy
 from sqlalchemy import select
 from beta.db import Record,put,public
 from beta.domain import DOCUMENT_TYPES as LEGACY_DOCUMENT_TYPES
@@ -12,6 +14,15 @@ class EditDocument(BaseModel):
     model_config=ConfigDict(extra='forbid')
     data: dict
     revision: int|None=None
+
+
+class CatalogReview(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    revision: int
+    entity_id: str
+    fact_id: str | None = None
+    decision: Literal['approved','conflict','retired']
+    note: str = Field(min_length=1,max_length=2000)
 
 
 def install(app,user,db_session):
@@ -146,6 +157,34 @@ def install(app,user,db_session):
         r.payload=value;r.revision+=1
         put(db,'audit',{'action':'domain_update','kind':kind,'target':r.id,'revision':r.revision},owner=actor.id)
         db.commit();return public(r)
+
+    @app.post('/api/domain/catalog/{id}/review')
+    def review_catalog(id:str,body:CatalogReview,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
+        if not record:raise HTTPException(404)
+        if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload before review')
+        value=deepcopy(record.payload)
+        entity=next((e for e in value['entities'] if e['id']==body.entity_id),None)
+        if not entity:raise HTTPException(404,'Entity not found')
+        target=entity if body.fact_id is None else next((f for f in entity['facts'] if f['id']==body.fact_id),None)
+        if target is None:raise HTTPException(404,'Fact not found in this entity')
+        if body.decision=='approved':
+            if target['status'] in ('conflict','retired'):
+                raise HTTPException(409,'Edit and resolve the disputed content before approval')
+            if body.fact_id is None and any(f['status'] not in ('approved','retired') for f in entity['facts']):
+                raise HTTPException(409,'Review each active fact before approving the entity')
+        before=target['status']
+        target['status']=body.decision
+        if body.fact_id is not None:
+            entity['status']='imported'
+        value=Catalog.model_validate(value).model_dump(mode='json')
+        put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
+        record.payload=value;record.revision+=1
+        put(db,'audit',{'action':'catalog_review','target':record.id,'entity_id':body.entity_id,
+            'fact_id':body.fact_id,'before':before,'decision':body.decision,'note':body.note,
+            'revision':record.revision},owner=actor.id)
+        db.commit();return public(record)
 
     @app.post('/api/domain/route/{id}/review')
     def review(id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
