@@ -135,10 +135,21 @@ def compile_improvement(base, proposal, annotation_id, candidate_id):
             keys = {f['key'] for f in entity['facts'] if f['id'] in replaced}
             if len(keys) > 1:
                 raise ValueError('A correction spanning multiple fact dimensions requires separate candidates')
+            originals=[f for f in entity['facts'] if f['id'] in replaced]
+            if any(f['audience']!='customer' or f['status']!='approved' for f in originals):
+                raise ValueError('Internal or unreviewed facts require explicit data review, not automatic replacement')
+            boundaries=[{k:f.get(k) for k in ('scope','valid_from','valid_until')} for f in originals]
+            if boundaries and any(b!=boundaries[0] for b in boundaries[1:]):
+                raise ValueError('Corrections with different applicability require separate candidates')
+            boundary=json.loads(json.dumps(boundaries[0])) if boundaries else {}
+            scope=boundary.get('scope') or {}
+            if scope.get('product_ids') and entity_id not in scope['product_ids']:
+                raise ValueError('Replacement is outside the original product applicability')
+            boundary['scope']={**scope,'product_ids':[entity_id]}
             entity['facts'] = [f for f in entity['facts'] if f['id'] not in replaced]
             entity['facts'].append({'id': candidate_id + ':' + entity_id, 'key': next(iter(keys), proposal.title),
                 'value': proposal.proposed_text, 'audience': 'customer', 'status': 'approved',
-                'scope': {'product_ids': [entity_id]}, 'evidence': [{'source_id': annotation_id,
+                **boundary, 'evidence': [{'source_id': annotation_id,
                     'source_kind': 'operator_review', 'quote': proposal.proposed_text}]})
     else:
         raise ValueError('Developer tasks cannot compile reception data')

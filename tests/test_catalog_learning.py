@@ -44,6 +44,41 @@ def test_method_changes_skill_not_product():
     assert 'candidate_c' in result['config']['skills']
 
 
+def test_learning_preserves_dates_and_service_scope():
+    from beta.catalog_service import CatalogService
+    from datetime import date
+    source=base();f=source['catalog']['entities'][0]['facts'][0]
+    f.update(valid_from='2027-03-01',valid_until='2027-04-30')
+    f['scope']['service_modes']=['sales']
+    before=copy.deepcopy(source)
+    result=compile_improvement(source,proposal(),'a','c')
+    corrected=result['catalog']['entities'][0]['facts'][0]
+    assert corrected['valid_from']=='2027-03-01' and corrected['valid_until']=='2027-04-30'
+    assert corrected['scope']['service_modes']==['sales']
+    assert source==before
+    assert CatalogService(result['catalog'],date(2027,3,15),mode='sales').read(['r'])['items'][0]['facts'][0]['value']=='Corrected hotel'
+    assert not CatalogService(result['catalog'],date(2027,5,1),mode='sales').read(['r'])['items'][0]['facts']
+    assert not CatalogService(result['catalog'],date(2027,3,15),mode='platform').read(['r'])['items'][0]['facts']
+
+
+@pytest.mark.parametrize('field,value',[('audience','internal'),('status','imported'),('status','retired')])
+def test_learning_does_not_turn_nonpublic_fact_into_public_candidate(field,value):
+    source=base();source['catalog']['entities'][0]['facts'][0][field]=value
+    before=copy.deepcopy(source)
+    with pytest.raises(ValueError,match='explicit data review'):
+        compile_improvement(source,proposal(),'a','c')
+    assert source==before
+
+
+def test_learning_does_not_merge_distinct_seasonal_conditions():
+    source=base();facts=source['catalog']['entities'][0]['facts']
+    facts[0]['valid_until']='2027-04-30'
+    second=copy.deepcopy(facts[0]);second.update(id='f2',valid_until='2027-10-31')
+    facts.append(second)
+    with pytest.raises(ValueError,match='different applicability'):
+        compile_improvement(source,proposal(replaces_facts={'r':['f','f2']}),'a','c')
+
+
 def test_scoped_case_loads_only_for_selected_entities_and_cannot_publish():
     from beta.catalog_actions import read_call
     source=base()
