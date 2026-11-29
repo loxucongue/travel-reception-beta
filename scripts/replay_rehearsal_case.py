@@ -13,10 +13,32 @@ from scripts.rehearsal_environment import environment
 import beta.evaluation as evaluation
 
 
+def diagnostic_cases(case_id, scenario_file=None):
+    suite = (json.loads(Path(scenario_file).read_text(encoding='utf8'))['cases']
+             if scenario_file else evaluation.load_suite())
+    cases = [c for c in suite if c['id'] == case_id]
+    if len(cases) != 1:
+        raise ValueError('Choose exactly one scenario ID')
+    if scenario_file:
+        from beta.evaluation_fixtures import ScenarioFixture
+        case = dict(cases[0])
+        if case.get('mode') not in ('sales','platform') or case.get('language') not in ('zh','en'):
+            raise ValueError('Supplementary case needs an explicit mode and validated language')
+        if not case.get('turns') or not all(isinstance(t,str) and t.strip() for t in case['turns']):
+            raise ValueError('Supplementary case needs nonempty customer turns')
+        if not isinstance(case.get('rubric'),str) or not case['rubric'].strip():
+            raise ValueError('Supplementary case needs an acceptance rubric')
+        case['fixture'] = ScenarioFixture.model_validate(case.get('fixture',{})).model_dump(mode='json')
+        case['held_out'] = False  # Newly developed diagnostics are never holdout evidence.
+        cases = [case]
+    return cases
+
+
 async def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--source-job',required=True)
     parser.add_argument('--case',required=True)
+    parser.add_argument('--scenario-file',type=Path,help='Supplementary diagnostic cases, never part of the frozen full-suite result')
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
     parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
@@ -27,8 +49,7 @@ async def main():
         parser.error('Model overrides require --current-candidate; frozen releases are immutable')
     if args.reasoning_effort and args.thinking!='enabled':
         parser.error('--reasoning-effort requires --thinking enabled')
-    cases=[c for c in evaluation.load_suite() if c['id']==args.case]
-    if len(cases)!=1:raise ValueError('Choose one frozen scenario ID')
+    cases=diagnostic_cases(args.case,args.scenario_file)
     if not args.run:
         print(json.dumps({'case':args.case,'paid_calls':False}));return
     sessions=environment()

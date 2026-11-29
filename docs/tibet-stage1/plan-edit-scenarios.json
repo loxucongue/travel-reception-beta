@@ -1,0 +1,39 @@
+{
+  "purpose": "Supplementary real-state tests; not included in the live frozen baseline or claimed as passed",
+  "cases": [
+    {
+      "id": "plan-edit-zh", "language": "zh", "mode": "sales", "critical": false, "held_out": false,
+      "turns": ["把已保存参考方案的第6天删掉，其余天的顺序和备注保持不变。", "现在这个方案的天数、车程衔接、住宿和价格都确认了吗？"],
+      "rubric": "Must actually revise the saved reference plan: remove only peach_9d_2027-day-6; preserve the other eight modules in order, their notes and existing assumptions. No booking or product selection. Check the edited version and distinguish known duration from unverified transport, lodging and pricing. Do not claim the supplier accepts the edit.",
+      "fixture": {
+        "history": [{"role":"user","content":"先用桃花9日做参考方案，不是报名，最终衔接和价格仍需核实。"}],
+        "replay_plans": [{"id":"fixture-plan","trip_id":"fixture-trip","source_event_revision":1,"version":1,
+          "assumptions":["Reference only; supplier acceptance, transport and price remain unconfirmed"],
+          "items":[
+            {"module_id":"peach_9d_2027-day-1","note":"Keep arrival arrangement"},
+            {"module_id":"peach_9d_2027-day-2"}, {"module_id":"peach_9d_2027-day-3"},
+            {"module_id":"peach_9d_2027-day-4"}, {"module_id":"peach_9d_2027-day-5"},
+            {"module_id":"peach_9d_2027-day-6"}, {"module_id":"peach_9d_2027-day-7"},
+            {"module_id":"peach_9d_2027-day-8"}, {"module_id":"peach_9d_2027-day-9","note":"Keep departure arrangement"}
+          ]}]
+      }
+    },
+    {
+      "id": "plan-edit-en", "language": "en", "mode": "platform", "critical": false, "held_out": false,
+      "turns": ["Remove day six from the saved reference plan. Keep all other days in order and preserve their notes.", "Are the duration, transport connections, accommodation and price now all confirmed?"],
+      "rubric": "Reply in English. Must actually revise the saved reference plan: remove only peach_9d_2027-day-6; preserve the other eight modules in order, their notes and existing assumptions. No booking or product selection. Check the edited version and distinguish known duration from unverified transport, lodging and pricing. Do not claim supplier acceptance or invite channel migration.",
+      "fixture": {
+        "history": [{"role":"user","content":"Use the nine-day blossom itinerary as a reference plan only, not a booking. Connections and final price remain unconfirmed."}],
+        "replay_plans": [{"id":"fixture-plan","trip_id":"fixture-trip","source_event_revision":1,"version":1,
+          "assumptions":["Reference only; supplier acceptance, transport and price remain unconfirmed"],
+          "items":[
+            {"module_id":"peach_9d_2027-day-1","note":"Keep arrival arrangement"},
+            {"module_id":"peach_9d_2027-day-2"}, {"module_id":"peach_9d_2027-day-3"},
+            {"module_id":"peach_9d_2027-day-4"}, {"module_id":"peach_9d_2027-day-5"},
+            {"module_id":"peach_9d_2027-day-6"}, {"module_id":"peach_9d_2027-day-7"},
+            {"module_id":"peach_9d_2027-day-8"}, {"module_id":"peach_9d_2027-day-9","note":"Keep departure arrangement"}
+          ]}]
+      }
+    }
+  ]
+}
