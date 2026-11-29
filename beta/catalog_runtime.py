@@ -92,6 +92,16 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     db.rollback();job,session=current(db,job_id)
                                     result={'status':'technical_failure','reason':str(exc)}
                             if first_effective is None and result.get('status')=='success': first_effective=time.monotonic()-started
+                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (followup and call['name'] == 'wait')):
+                                # These are completed decisions, not prompts to generate a customer message.
+                                job.status = 'completed'
+                                job.result = {'action': call['name'], 'reason': result.get('reason', ''),
+                                              'sent': False, 'usage': usages, 'tool_calls': call_count,
+                                              'total_seconds': time.monotonic()-started}
+                                if call['name'] == 'wait':
+                                    session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
+                                db.commit()
+                                return
                             db.commit()
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(result,ensure_ascii=False)})
                     index=end
@@ -104,6 +114,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 job.status='completed';job.result={'message_id':result.id,'first_visible_seconds':first,
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,
                     'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages}
+                if followup:
+                    from beta.db import now
+                    session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
+                                       'last_followup_at': now().isoformat()}
                 db.commit()
             return
     raise ValueError('Tool round limit reached; task incomplete')
