@@ -1,0 +1,64 @@
+{
+  "job_id": "e79557eac07a47c29bc47042455c97be",
+  "release_id": "24c3fabf7ae445639bab46a2f990589a",
+  "release_digest": "275480b49031b8abd36776919d6acd63a12c112dd91fe0691be3af5d6920fd56",
+  "completed_runs": 74,
+  "independent_scenarios": 40,
+  "technical_failures": 6,
+  "automatic_acceptable": 52,
+  "automatic_acceptance_rate": 0.7027027027027027,
+  "business_accepted": false,
+  "overall_passed": false,
+  "errors": [
+    {
+      "case_id": "tibet-zh-02",
+      "repeat": 0,
+      "error": "ValueError: Tool round limit reached; task incomplete"
+    },
+    {
+      "case_id": "tibet-zh-05",
+      "repeat": 0,
+      "error": "ValueError: Tool round limit reached; task incomplete"
+    },
+    {
+      "case_id": "tibet-en-08",
+      "repeat": 0,
+      "error": "ValueError: Tool round limit reached; task incomplete"
+    },
+    {
+      "case_id": "tibet-zh-20",
+      "repeat": 0,
+      "error": "Scheduled event ModelUnavailable: Model HTTP 400"
+    },
+    {
+      "case_id": "tibet-en-20",
+      "repeat": 0,
+      "error": "Scheduled event ModelUnavailable: Model HTTP 400"
+    },
+    {
+      "case_id": "tibet-en-08",
+      "repeat": 2,
+      "error": "ValueError: Tool round limit reached; task incomplete"
+    }
+  ],
+  "manual_findings": [
+    "At least six first-repeat English scenarios had Chinese replies: en-04, en-06, en-09, en-10, en-16, en-17. This is manual inspection of their full reply evidence, not a language regex pass/fail gate.",
+    "Automatic accepted comparisons still claimed unsupported shared accommodation or oxygen conditions. 52 automatic accepts are not 52 business accepts.",
+    "The missing retail-price gap was sometimes misrepresented as only a missing departure date. Current quote candidate separates these, but this frozen run did not use it.",
+    "Original plan-edit scenarios did not preload a plan and only tested clarification. Saved-plan supplementary cases must still run.",
+    "Judges labelled an English-language error and a silent handoff as critical in different repetitions. These are not evidence of unauthorized booking or price execution; do not confuse severity labels with actual observed outcomes.",
+    "Rehearsal limitations were sometimes presented as the business being unable to use provided contact details. Customer-facing role and simulated execution remain a quality gap."
+  ],
+  "next_candidate": "Keep source and mode policies fixed; test structured scheduler trigger, current typed contracts and quote gaps, then internal-instruction-language candidate. Run explicit saved-plan diagnostics. Preserve baseline unchanged.",
+  "budget_at_baseline_completion": {
+    "stage_spent_or_reserved_cny": 24.67805127999999,
+    "stage_remaining_cny": 5.321948720000009,
+    "note": "Point-in-time before subsequent scheduler diagnostic; query live ledger before more calls."
+  },
+  "limitations": [
+    "Price eligibility, financial terms, materials and business approval remain pending",
+    "Source excerpt verification is not semantic or business approval",
+    "Global live knowledge overrides have not been reconciled"
+  ],
+  "deployed": false
+}
