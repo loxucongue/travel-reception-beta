@@ -71,7 +71,7 @@ async def run(args):
     auth=next(a for a in budget['authorizations'] if a['id']=='catalog-v2-20261128-additional-30')
     if budget['reserved_cny']+1>auth['spent_at_start']+auth['additional_cny']:
         raise ValueError('This stage budget cannot reserve another request')
-    from scripts.real_acceptance import environment
+    from scripts.rehearsal_environment import environment
     sessions=environment()
     profiles=json.loads(os.environ['MODEL_PROFILES']);profiles['flash']['thinking']='enabled'
     profiles['judge']={**profiles['flash'],'thinking':'disabled'}

@@ -2,7 +2,7 @@
 import asyncio,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts.real_acceptance import environment
+from scripts.rehearsal_environment import environment
 from beta.config import seed_config,compile_release
 from beta.db import Record,Job,put,public,uid
 from beta.learning import learn,check_candidate

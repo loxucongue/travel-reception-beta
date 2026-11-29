@@ -1,0 +1,374 @@
+{
+  "source_file": "seed/legacy/global-knowledge-20261129.json",
+  "sha256": "7df8ce2c985534a331507760e4377b04a8c12eb5b11d118e0512a148adba0abe",
+  "source_id": 1,
+  "revision_id": 4,
+  "collected_at": "2026-11-29T03:58:03.604487+00:00",
+  "items": [
+    {
+      "id": "brand_and_identity:0",
+      "module": "品牌與服務身份",
+      "value": "官網聯絡頁列出的公司為國旅環球（北京）國際旅行社有限公司上海分公司，地址為上海市靜安區中興路1509號金融街一期A棟1202室；官網為 https://china2go.com/ ，聯絡頁為 https://china2go.com/contact-cits/ 。這份資料不能用來判定其他地區是否另設窗口。",
+      "source_pointer": "/modules/0/facts/0",
+      "source_url": "https://china2go.com/contact-cits/",
+      "verified_at_in_source": "2026-09-15",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "brand_and_identity:1",
+      "module": "品牌與服務身份",
+      "value": "CITS 中國國旅成立於 1954 年；China2Go 是其入境服務體系中，面向外籍、港澳台及全球旅客的旅遊服務部門。",
+      "source_pointer": "/modules/0/facts/1",
+      "source_url": "https://china2go.com/cits-china2go/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "brand_and_identity:2",
+      "module": "品牌與服務身份",
+      "value": "China2Go 以西藏高原旅行及全中國入境小團服務為主要方向，提供行程規劃與旅遊顧問服務。",
+      "source_pointer": "/modules/0/facts/2",
+      "source_url": "https://china2go.com/cits-china2go/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "traveler_and_service_scope:0",
+      "module": "旅客服務範圍",
+      "value": "服務對象包含台灣、香港、澳門、馬來西亞、新加坡、其他海外華人與外籍旅客。",
+      "source_pointer": "/modules/1/facts/0",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "traveler_and_service_scope:1",
+      "module": "旅客服務範圍",
+      "value": "可承接散客小團、半自助行程、私人訂製、企業與會議獎勵旅遊；實際可行方案需依目的地、日期與人數確認。",
+      "source_pointer": "/modules/1/facts/1",
+      "source_url": "https://china2go.com/cits-china2go/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "traveler_and_service_scope:2",
+      "module": "旅客服務範圍",
+      "value": "官網列出的主要服務目的地涵蓋西藏、新疆、雲南、四川、北京、上海、張家界、重慶等中國旅遊地區。",
+      "source_pointer": "/modules/1/facts/2",
+      "source_url": "https://china2go.com/cits-china2go/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "advisor_and_trip_planning:0",
+      "module": "顧問與行程規劃",
+      "value": "旅遊顧問可協助行程規劃、玩法說明、交通銜接與需求整理。",
+      "source_pointer": "/modules/2/facts/0",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "advisor_and_trip_planning:1",
+      "module": "顧問與行程規劃",
+      "value": "單人旅客也可以提出需求；能否直接報名、協助併房或需補單房差，須以所選產品與當期團況確認。",
+      "source_pointer": "/modules/2/facts/1",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "advisor_and_trip_planning:2",
+      "module": "顧問與行程規劃",
+      "value": "多人、家庭或企業團體可以由顧問依人數與需求另行規劃。",
+      "source_pointer": "/modules/2/facts/2",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "no_shopping_and_meals:0",
+      "module": "無購物與用餐方式",
+      "value": "China2Go 官網主打不進購物店的純玩安排；景區自營商店不屬於旅行社安排的購物站，最終仍以各產品頁與合約為準。",
+      "source_pointer": "/modules/3/facts/0",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "no_shopping_and_meals:1",
+      "module": "無購物與用餐方式",
+      "value": "多數產品採不含午、晚餐的半自助方式，讓旅客依口味與預算自行選擇；是否含餐以個別行程說明為準。",
+      "source_pointer": "/modules/3/facts/1",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "no_shopping_and_meals:2",
+      "module": "無購物與用餐方式",
+      "value": "素食、清真或其他忌口需求可在報名時提出，由顧問依目的地與餐廳條件協助確認。",
+      "source_pointer": "/modules/3/facts/2",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "transport_and_transfers:0",
+      "module": "機票、火車與接送",
+      "value": "顧問可依需求提供航班、火車與青藏鐵路建議，也可協助代訂；是否包含票款以個別報價或產品說明為準。",
+      "source_pointer": "/modules/4/facts/0",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "transport_and_transfers:1",
+      "module": "機票、火車與接送",
+      "value": "行程中的當地交通會依人數與路線安排合規車輛。",
+      "source_pointer": "/modules/4/facts/1",
+      "source_url": "https://china2go.com/faq-china/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "transport_and_transfers:2",
+      "module": "機票、火車與接送",
+      "value": "機場或車站接送是否包含，以產品頁和行程標示為準；未包含的區段可另行詢問顧問。",
+      "source_pointer": "/modules/4/facts/2",
+      "source_url": "https://china2go.com/faq-china/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "booking_payment_and_changes:0",
+      "module": "報名、付款與異動",
+      "value": "可使用的付款方式可能包含信用卡、匯款或電子支付；幣別、手續費與實際方式以正式報價單或付款通知為準。",
+      "source_pointer": "/modules/5/facts/0",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "booking_payment_and_changes:1",
+      "module": "報名、付款與異動",
+      "value": "訂金金額、成團門檻、最晚通知日與退改規則會因產品及預付資源不同，必須以該次報價單與旅行合約為準。",
+      "source_pointer": "/modules/5/facts/1",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "booking_payment_and_changes:2",
+      "module": "報名、付款與異動",
+      "value": "即時團況、名額、價格與出發日期需要由顧問依當期資料確認，不能只用官網歷史內容直接承諾。",
+      "source_pointer": "/modules/5/facts/2",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "tibet_permit:0",
+      "module": "入藏函與入藏方式",
+      "value": "台灣及外籍旅客前往西藏，需要透過具資格的旅行社安排行程並申辦入藏函，不能以一般自由行方式自行進藏。",
+      "source_pointer": "/modules/6/facts/0",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "tibet_permit:1",
+      "module": "入藏函與入藏方式",
+      "value": "申辦資料通常涉及護照或台胞證，以及適用情況下的中國簽證；邊境或特定地區可能需要其他批件，應由顧問依旅客身分與路線逐案確認。",
+      "source_pointer": "/modules/6/facts/1",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "tibet_permit:2",
+      "module": "入藏函與入藏方式",
+      "value": "入藏文件的辦理時間會受旅客身分、路線與當期審批影響，應提早準備並由顧問確認，不承諾固定天數或百分之百成功。",
+      "source_pointer": "/modules/6/facts/2",
+      "source_url": "https://china2go.com/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "accommodation_oxygen_and_health:0",
+      "module": "住宿、供氧與高原健康邊界",
+      "value": "官網針對前往5000公尺以上景點的供氧安排，說明車上備有氧氣鋼瓶，並提供每人一支隨身氧氣瓶；有額外需求可詢問租用便攜氧氣機。這項說明不代表所有路線與所有區段均適用，具體供應及租用費用需依行程確認，也不構成醫療效果保證。目前未確認各產品每個下車活動區段的隨身氧氣供應，因此不能判定旅客一律無需自備；需由顧問核對所問區段的實際供應與自備需求。",
+      "source_pointer": "/modules/7/facts/0",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-15",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "accommodation_oxygen_and_health:1",
+      "module": "住宿、供氧與高原健康邊界",
+      "value": "住宿等級與房型以個別線路及合約為準；偏遠地區的住宿條件通常比城市簡樸。",
+      "source_pointer": "/modules/7/facts/1",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "accommodation_oxygen_and_health:2",
+      "module": "住宿、供氧與高原健康邊界",
+      "value": "部分西藏線路的飯店或車輛配置氧氣設備，但配置須看具體線路；有氧氣設備不代表可以避免高原反應，也不能延伸為醫療或安全保證。",
+      "source_pointer": "/modules/7/facts/2",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "accommodation_oxygen_and_health:3",
+      "module": "住宿、供氧與高原健康邊界",
+      "value": "是否適合前往高原需要依個人健康狀況由專業醫療人員評估；顧問不能替客戶作個人醫療判斷。",
+      "source_pointer": "/modules/7/facts/3",
+      "source_url": "https://china2go.com/faq-tibet/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "travel_preparation:0",
+      "module": "中國旅遊行前準備",
+      "value": "中國各地氣候差異大，建議依目的地與季節採分層穿著；高原地區需留意日夜溫差、防風與防曬。",
+      "source_pointer": "/modules/8/facts/0",
+      "source_url": "https://china2go.com/faq-china/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "travel_preparation:1",
+      "module": "中國旅遊行前準備",
+      "value": "支付寶與微信支付在多數城市較普及，國際信用卡可依平台規則綁定；仍建議準備少量現金，以因應小店或偏遠地區。",
+      "source_pointer": "/modules/8/facts/1",
+      "source_url": "https://china2go.com/faq-china/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "travel_preparation:2",
+      "module": "中國旅遊行前準備",
+      "value": "若需要使用 LINE、WhatsApp 或 Google 等服務，應自行準備適合的境外漫遊、eSIM 或實體網卡方案。",
+      "source_pointer": "/modules/8/facts/2",
+      "source_url": "https://china2go.com/faq-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "travel_preparation:3",
+      "module": "中國旅遊行前準備",
+      "value": "一般不建議直接飲用自來水，可使用瓶裝水或煮沸後飲用。",
+      "source_pointer": "/modules/8/facts/3",
+      "source_url": "https://china2go.com/faq-china/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "official_contact:0",
+      "module": "官方聯絡方式",
+      "value": "可透過 Facebook 的 China2Go-CITS國旅環球、LINE 官方帳號 @315xvpvi 或官網表單聯絡旅遊顧問。",
+      "source_pointer": "/modules/9/facts/0",
+      "source_url": "https://china2go.com/contact-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    },
+    {
+      "id": "official_contact:1",
+      "module": "官方聯絡方式",
+      "value": "官網表單送出後會在上班時間處理；如需即時確認，應以官網聯絡頁當下顯示的方式為準。",
+      "source_pointer": "/modules/9/facts/1",
+      "source_url": "https://china2go.com/contact-cits/",
+      "verified_at_in_source": "2026-09-10",
+      "status": "pending_review",
+      "scope": "unresolved",
+      "notes": "Source publication is evidence, not current approval. Product applicability must be resolved."
+    }
+  ],
+  "not_imported": [
+    "answer_requirements",
+    "topics used as fixed triggers",
+    "old contact turn thresholds",
+    "old automatic handoff threshold"
+  ],
+  "conflicts": [
+    {
+      "topic": "permit_lead_time",
+      "source": "global:variable processing time vs route:30 days",
+      "decision": "pending_business_review; no automatic month-to-handoff rule"
+    },
+    {
+      "topic": "group_handoff",
+      "source": "live common config:8; previous product scripts:7",
+      "decision": "preserve evidence; do not silently choose threshold"
+    },
+    {
+      "topic": "contact_timing",
+      "source": "legacy consultation_turn_threshold=3",
+      "decision": "superseded by constitution: model selects timing within service mode"
+    }
+  ],
+  "published_to_beta": false
+}

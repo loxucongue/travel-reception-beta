@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from real_acceptance import environment
+from scripts.rehearsal_environment import environment
 from beta.db import Record
 from beta.providers import Provider
 

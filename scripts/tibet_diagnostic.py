@@ -45,7 +45,7 @@ async def run(model='flash',thinking='disabled'):
     import sqlite3
     with sqlite3.connect('file:'+str(ROOT/'private/real-acceptance.db')+'?mode=ro',uri=True) as c:
         assert c.execute("select count(*) from records where id='model-budget'").fetchone()[0]==1
-    from scripts.real_acceptance import environment
+    from scripts.rehearsal_environment import environment
     sessions=environment()
     profiles=json.loads(os.environ['MODEL_PROFILES'])
     profiles[model]['thinking']=thinking

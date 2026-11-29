@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts.real_acceptance import environment
+from scripts.rehearsal_environment import environment
 from beta.db import Job
 from sqlalchemy import select
 s=environment()

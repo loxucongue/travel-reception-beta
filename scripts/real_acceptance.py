@@ -10,34 +10,10 @@ from sqlalchemy import select
 from beta.db import factory,initialize,put,Record,Job,uid,public
 from beta.config import seed_config,compile_release
 from beta.evaluation import evaluate
+from scripts.rehearsal_environment import environment
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def environment():
-    data={}
-    for line in Path('E:/ai_code/travel_ai_Chatwoot/backend/.env').read_text(encoding='utf-8-sig').splitlines():
-        if '=' in line and not line.startswith('#'):
-            k,v=line.split('=',1);data[k]=v.strip().strip('"').strip("'")
-    os.environ['BETA_TEST_MODEL_KEY']=data['DEEPSEEK_API_KEY']
-    os.environ['DATABASE_URL']='sqlite:///'+str(ROOT/'private/real-acceptance.db').replace('\\','/')
-    os.environ['PAID_MODELS_ENABLED']='true'
-    profiles={}
-    for name,model,inp,out,cache in [('flash','deepseek-flash',2,8,.04),('pro','deepseek-v4-pro',9,27,.3)]:
-        profiles[name]={'model':model,'protocol':'openai','base_url':data['DEEPSEEK_BASE_URL'],
-            'key_env':'BETA_TEST_MODEL_KEY','max_request_cny':1,'thinking':'disabled',
-            'prices_cny_million':{'input':inp,'output':out,'cached':cache},
-            'price_source':'https://api-docs.deepseek.com/zh-cn/quick_start/pricing/ (2026-11-25 peak upper bound)'}
-    os.environ['MODEL_PROFILES']=json.dumps(profiles)
-    e,s=factory();initialize(e)
-    with e.begin() as d:
-        from sqlalchemy import text
-        d.execute(text('PRAGMA journal_mode=WAL'))
-    with s() as db:
-        if not db.get(Record,'model-budget'):
-            put(db,'budget',{'approved':True,'limit_cny':30,'reserved_cny':0,
-                'authorization':'User: 30元预算吧，请你先开始完成，2026-11-25'},id='model-budget')
-            db.commit()
-    return s
 
 def knowledge():
     source=ROOT/'seed/legacy/0/route-releases/20261113-beijing/source.txt'

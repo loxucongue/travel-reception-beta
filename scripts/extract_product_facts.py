@@ -2,7 +2,7 @@
 import asyncio,json,sys,os,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from real_acceptance import environment
+from scripts.rehearsal_environment import environment
 from beta.providers import Provider
 
 SYSTEM='''你负责旧资料迁移，不是接待客户。将输入拆成可引用的产品事实片段。

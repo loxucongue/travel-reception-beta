@@ -1,0 +1,31 @@
+{
+  "source_hostname": "iZt4n729nx7wezpcx0v6z1Z",
+  "collected_at": "2026-11-29T03:58:03.604487+00:00",
+  "sha256": "58795128a40a6accd834bdcb523d074b13b48e8e220d05f5d77fa7a7f41b3591",
+  "bytes": 55629,
+  "config_sections": [
+    "schema_version",
+    "reply",
+    "intake",
+    "lead_capture",
+    "routing",
+    "handoff",
+    "silence",
+    "common_scripts",
+    "material_rules"
+  ],
+  "published_sources": [
+    {
+      "source_id": 1,
+      "name": "China2Go 官網全局知識",
+      "revision_id": 4,
+      "runtime_scope": "live",
+      "status": "active",
+      "ai_enabled": 1,
+      "content_hash": "7df8ce2c985534a331507760e4377b04a8c12eb5b11d118e0512a148adba0abe",
+      "characters": 7909
+    }
+  ],
+  "imported_into_beta": false,
+  "business_review": "pending"
+}

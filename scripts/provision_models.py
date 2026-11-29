@@ -3,7 +3,7 @@ import json,os,subprocess,shlex
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from scripts.real_acceptance import environment
+from scripts.rehearsal_environment import environment
 from scripts.test_host import connect
 from beta.db import Record
 
