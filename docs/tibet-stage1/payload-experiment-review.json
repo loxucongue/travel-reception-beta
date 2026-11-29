@@ -1,0 +1,27 @@
+{
+  "status": "rejected_for_default_runtime",
+  "experiment": "Exact repeated JSON objects referenced via a shared table; raw records and UI results unchanged",
+  "mechanical_validation": {
+    "full_regression_during_trial": "345 passed in 94.49 seconds",
+    "targeted_final_encoding": "10 passed",
+    "real_tool_result_round_trips": 13,
+    "read_character_reduction_percent": 15.5,
+    "presentation_character_reduction_percent": 20.5,
+    "local_mean_encode_ms_100_iterations": 19.042,
+    "limits": "Character count is not token cost or latency; reversibility does not establish model comprehension"
+  },
+  "real_model": {
+    "job_id": "47659be9c9a8454fba980f24b9227590",
+    "scenario": "English experience discovery, two turns",
+    "first_turn": "Completed, but unsupported ease/acclimatisation claims and excessive route details remain",
+    "second_turn": "Tool round limit reached; task incomplete",
+    "accepted": false,
+    "causality": "Single stochastic run; cannot assign failure to representation alone",
+    "paid_cost_and_reservations_cny": 0.14148784,
+    "remaining_stage_cny": 3.48434392
+  },
+  "disposition": "Removed runtime integration. Utility retained under scripts/model_payload_experiment.py for offline evidence only. No live compatibility branch or default encoder change remains.",
+  "next": "Prefer narrower model-selected catalogue reads and presentation receipts only where they preserve accessible facts; verify with complete multi-turn reception before adoption",
+  "deployed": false,
+  "goal_complete": false
+}

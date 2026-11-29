@@ -1,0 +1,98 @@
+{
+  "source_report": "docs\\tibet-stage1\\targeted-replay-6f3aec699df145a099d57ea46e836f53.json",
+  "representation_only": true,
+  "stored_results_unchanged": true,
+  "checks": [
+    {
+      "turn": 1,
+      "tool": "load_skill",
+      "original_compact_characters": 535,
+      "wire_characters": 535,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 1,
+      "tool": "search_catalog",
+      "original_compact_characters": 7327,
+      "wire_characters": 7327,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 1,
+      "tool": "read_catalog",
+      "original_compact_characters": 37488,
+      "wire_characters": 31663,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 1,
+      "tool": "present",
+      "original_compact_characters": 21335,
+      "wire_characters": 16967,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "load_skill",
+      "original_compact_characters": 535,
+      "wire_characters": 535,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "search_catalog",
+      "original_compact_characters": 7327,
+      "wire_characters": 7327,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "read_catalog",
+      "original_compact_characters": 37488,
+      "wire_characters": 31663,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "present",
+      "original_compact_characters": 21335,
+      "wire_characters": 16967,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "read_catalog",
+      "original_compact_characters": 35277,
+      "wire_characters": 30009,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "search_catalog",
+      "original_compact_characters": 9271,
+      "wire_characters": 7539,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "update_trip",
+      "original_compact_characters": 282,
+      "wire_characters": 282,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "update_trip",
+      "original_compact_characters": 284,
+      "wire_characters": 284,
+      "exact_round_trip": true
+    },
+    {
+      "turn": 2,
+      "tool": "update_communication",
+      "original_compact_characters": 300,
+      "wire_characters": 300,
+      "exact_round_trip": true
+    }
+  ]
+}
