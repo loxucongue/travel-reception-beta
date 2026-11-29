@@ -39,3 +39,43 @@ def test_conflict_cannot_be_approved_without_edit_and_annotator_cannot_review(en
     edited=c.put('/api/domain/catalog/'+doc['id'],json={'revision':conflict['revision'],'data':changed}).json()
     assert edited['data']['entities'][0]['facts'][0]['status']=='imported'
     assert c.post(path,json={**body,'revision':edited['revision'],'decision':'approved'}).status_code==200
+
+
+def test_generic_save_cannot_grant_approval(env):
+    c=client(env);doc=create(c)
+    data=doc['data'];data['entities'][0]['status']='approved';data['entities'][0]['facts'][0]['status']='approved'
+    updated=c.put('/api/domain/catalog/'+doc['id'],json={'revision':doc['revision'],'data':data}).json()
+    assert updated['data']['entities'][0]['status']=='imported'
+    assert updated['data']['entities'][0]['facts'][0]['status']=='imported'
+    created=c.post('/api/domain/catalog',json={'data':data}).json()
+    assert created['data']['entities'][0]['status']=='imported'
+
+
+def test_price_review_is_versioned_and_amount_edit_revokes_it(env):
+    from test_catalog_v2 import price, entity
+    c=client(env,'reviewer')
+    data={'entities':[entity().model_dump(mode='json')],'prices':[price().model_dump(mode='json')]}
+    doc=c.post('/api/domain/catalog',json={'data':data}).json()
+    assert doc['data']['prices'][0]['status']=='imported'
+    path='/api/domain/catalog/'+doc['id']+'/prices/retail/review'
+    body={'revision':doc['revision'],'decision':'approved','note':'Confirmed dated retail source and conditions'}
+    assert client(env,'annotator').post(path,json=body).status_code==403
+    assert c.post(path,json={**body,'note':'  '}).status_code==422
+    approved=c.post(path,json=body)
+    assert approved.status_code==200
+    assert approved.json()['data']['prices'][0]['status']=='approved'
+    assert c.post(path,json=body).status_code==409
+    changed=approved.json();changed['data']['prices'][0]['amount']='110'
+    updated=c.put('/api/domain/catalog/'+doc['id'],json={'revision':changed['revision'],'data':changed['data']}).json()
+    assert updated['data']['prices'][0]['status']=='imported'
+
+
+def test_unknown_location_material_cannot_be_approved(env):
+    c=client(env);doc=create(c)
+    doc['data']['materials']=[{'id':'image','sha256':'a'*64,'blob_path':'ignored','mime_type':'image/jpeg',
+        'entity_ids':['route'],'evidence':[{'source_id':'doc','source_kind':'business_document'}]}]
+    doc=c.put('/api/domain/catalog/'+doc['id'],json={'revision':doc['revision'],'data':doc['data']}).json()
+    result=c.post('/api/domain/catalog/'+doc['id']+'/materials/image/review',json={
+        'revision':doc['revision'],'decision':'approved','note':'test'})
+    assert result.status_code==409
+    assert 'location' in result.json()['detail']

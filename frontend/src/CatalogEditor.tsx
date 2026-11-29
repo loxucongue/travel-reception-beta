@@ -8,6 +8,8 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  const writable=role==='admin'||role==='reviewer';
  useEffect(()=>{api('/domain/catalog').then(setCatalogs).catch(e=>error(String(e)))},[]);
  const entity=selected?.data.entities.find((e:any)=>e.id===entityId);
+ function assetChange(collection:string,id:string,patch:any){setDirty(true);setSelected({...selected,data:{...selected.data,[collection]:selected.data[collection].map((item:any)=>item.id===id?{...item,...patch}:item)}})}
+ async function assetReview(collection:string,id:string,decision:string){if(dirty||!reviewNote.trim()){error('请先保存修改并填写审核依据。');return}setBusy(true);try{const result=await api('/domain/catalog/'+selected.id+'/'+collection+'/'+id+'/review','POST',{revision:selected.revision,decision,note:reviewNote.trim()});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c));setReviewNote('')}catch(e){error(String(e))}finally{setBusy(false)}}
  function change(patch:any){setDirty(true);setSelected({...selected,data:{...selected.data,entities:selected.data.entities.map((e:any)=>e.id===entityId?{...e,...patch,status:'imported'}:e)}})}
  function factChange(index:number,patch:any){change({facts:entity.facts.map((f:any,i:number)=>i===index?{...f,...patch,status:'imported'}:f)})}
  async function save(){setBusy(true);try{const result=await api('/domain/catalog/'+selected.id,'PUT',{revision:selected.revision,data:selected.data});setSelected(result);setDirty(false);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}catch(e){error(String(e))}finally{setBusy(false)}}
@@ -30,6 +32,16 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <label>适用止日<input type="date" value={f.valid_until||''} onChange={e=>factChange(i,{valid_until:e.target.value||null})}/></label>
  <details><summary>来源依据</summary>{f.evidence.map((v:any,n:number)=><div key={n}><p>{v.source_id} {v.pointer}</p><blockquote>{v.quote||'未提供摘录，审核前请核对原件'}</blockquote><small>SHA256：{v.sha256||'未记录'}</small></div>)}</details>
  <div><button type="button" disabled={dirty||!reviewNote.trim()||f.status==='conflict'||f.status==='retired'} onClick={()=>void review('approved',f.id)}>批准这条事实</button><button type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void review('conflict',f.id)}>标记冲突</button><button type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void review('retired',f.id)}>停用这条事实</button></div></fieldset>)}
+ {(['prices','materials'] as const).map(collection=><details key={collection}><summary>{collection==='prices'?'关联价格方案':'关联素材'}</summary>{selected.data[collection].filter((item:any)=>collection==='prices'?item.product_id===entityId:item.entity_ids.includes(entityId)).map((item:any)=><fieldset key={item.id}><legend>{item.id} · {item.status}</legend>
+ {collection==='prices'?<><p>{item.audience==='internal'?'内部价格（不对客）':'对客价格'} · {item.currency} / {item.unit} · {item.party_min}–{item.party_max}人 · {item.group_type}</p>
+ <label>最终单价<input value={item.amount} onChange={e=>assetChange(collection,item.id,{amount:e.target.value})}/></label>
+ <label>有效起日<input type="date" value={item.valid_from||''} onChange={e=>assetChange(collection,item.id,{valid_from:e.target.value||null})}/></label><label>有效止日<input type="date" value={item.valid_until||''} onChange={e=>assetChange(collection,item.id,{valid_until:e.target.value||null})}/></label>
+ {item.calculation&&<p>计算依据：原价 {item.calculation.base_amount}；调整 {item.calculation.adjustments.map((a:any)=>a.label+' '+a.amount).join('；')}。最终金额须与计算一致。</p>}
+ {item.eligibility&&<pre>{JSON.stringify(item.eligibility,null,2)}</pre>}{item.conditions.map((f:any)=><p key={f.id}>{f.key}：{typeof f.value==='string'?f.value:JSON.stringify(f.value)} · {f.status}</p>)}
+ <p>批准整条方案同时确认上述计算与适用条件，不代表实时库存可用。</p></>:<><label>图片说明<textarea value={item.caption} onChange={e=>assetChange(collection,item.id,{caption:e.target.value})}/></label><p>地点：{JSON.stringify(item.location.value)} · {item.location.state}；季节：{JSON.stringify(item.season.value)} · {item.season.state}</p><p>文件哈希：{item.sha256}</p></>}
+ <details><summary>原始依据</summary>{item.evidence.map((v:any,i:number)=><blockquote key={i}>{v.source_id} {v.pointer}<br/>{v.quote}</blockquote>)}</details>
+ {['approved','conflict','retired'].map(decision=><button key={decision} type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void assetReview(collection,item.id,decision)}>{decision==='approved'?'批准':decision==='conflict'?'标记冲突':'停用'}</button>)}
+ </fieldset>)}</details>)}
  <button type="button" onClick={()=>void save()}>保存待审核修订</button><button type="button" disabled={dirty||!reviewNote.trim()||entity.facts.some((f:any)=>!['approved','retired'].includes(f.status))} onClick={()=>void review('approved')}>批准条目</button></fieldset>}
  {!catalogs.length&&<p>暂无目录。先新建配置草稿或导入候选资料。</p>}
  </section>

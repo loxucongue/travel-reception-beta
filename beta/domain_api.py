@@ -25,6 +25,30 @@ class CatalogReview(BaseModel):
     note: str = Field(min_length=1,max_length=2000)
 
 
+class CatalogAssetReview(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    revision: int
+    decision: Literal['approved','conflict','retired']
+    note: str = Field(min_length=1,max_length=2000)
+
+
+def preserve_review_status(previous, updated):
+    """Only the review endpoint grants approval, including nested price conditions."""
+    if isinstance(updated, dict):
+        previous=previous if isinstance(previous,dict) else {}
+        if 'status' in updated:
+            content=lambda obj:{k:v for k,v in obj.items() if k!='status'}
+            updated['status']=previous.get('status','imported') if content(previous)==content(updated) else 'imported'
+        for key,item in updated.items():
+            preserve_review_status(previous.get(key),item)
+    elif isinstance(updated,list):
+        previous=previous if isinstance(previous,list) else []
+        old={x['id']:x for x in previous if isinstance(x,dict) and 'id' in x}
+        for index,item in enumerate(updated):
+            prior=old.get(item['id']) if isinstance(item,dict) and 'id' in item else (previous[index] if index<len(previous) else None)
+            preserve_review_status(prior,item)
+
+
 def install(app,user,db_session):
     private={'customer','trip'}
 
@@ -120,6 +144,7 @@ def install(app,user,db_session):
     def create(kind:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
         permission(actor,kind)
         value=validated(db,actor,kind,body.data)
+        if kind=='catalog':preserve_review_status(None,value)
         if value.get('id') and db.scalar(select(Record.id).where(Record.kind==kind,Record.payload['id'].as_string()==value['id']).limit(1)):
             raise HTTPException(409,'Canonical ID already exists; edit its version instead')
         r=put(db,kind,value,owner=actor.id)
@@ -135,22 +160,7 @@ def install(app,user,db_session):
         if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
         value=validated(db,actor,kind,body.data)
         if kind == 'catalog':
-            # Content edits revoke approval even when a client sends approved.
-            # Status-only approval remains an explicit reviewer action.
-            def revoke(previous, updated):
-                if isinstance(updated, dict) and isinstance(previous, dict):
-                    if 'status' in updated and {k:v for k,v in updated.items() if k!='status'} != {k:v for k,v in previous.items() if k!='status'}:
-                        updated['status'] = 'imported'
-                    for key, item in updated.items():
-                        revoke(previous.get(key), item)
-                elif isinstance(updated, list) and isinstance(previous, list):
-                    old = {x['id']: x for x in previous if isinstance(x, dict) and 'id' in x}
-                    for item in updated:
-                        if isinstance(item, dict) and 'id' in item:
-                            if item['id'] not in old and 'status' in item:
-                                item['status'] = 'imported'
-                            revoke(old.get(item['id']), item)
-            revoke(r.payload, value)
+            preserve_review_status(r.payload,value)
         if r.payload.get('id') and value.get('id')!=r.payload['id']:
             raise HTTPException(409,'Canonical identity is immutable')
         put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
@@ -184,6 +194,35 @@ def install(app,user,db_session):
         put(db,'audit',{'action':'catalog_review','target':record.id,'entity_id':body.entity_id,
             'fact_id':body.fact_id,'before':before,'decision':body.decision,'note':body.note,
             'revision':record.revision},owner=actor.id)
+        db.commit();return public(record)
+
+    @app.post('/api/domain/catalog/{id}/{collection}/{item_id}/review')
+    def review_asset(id:str,collection:str,item_id:str,body:CatalogAssetReview,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        if collection not in ('prices','materials','rules'):raise HTTPException(404)
+        if not body.note.strip():raise HTTPException(422,'Review basis required')
+        record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
+        if not record:raise HTTPException(404)
+        if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload before review')
+        value=deepcopy(record.payload)
+        target=next((item for item in value[collection] if item['id']==item_id),None)
+        if target is None:raise HTTPException(404)
+        if body.decision=='approved':
+            nested=[target]+target.get('conditions',[])+[target[k] for k in ('eligibility','calculation') if target.get(k)]
+            if any(item['status'] in ('conflict','retired') for item in nested):
+                raise HTTPException(409,'Resolve disputed content before approval')
+            if collection=='materials':
+                if target['location']['state']!='known':raise HTTPException(409,'Verify material location first')
+                # Validate bytes before approving; draft preview uses the same integrity check.
+                material_response({**target,'status':'approved'},catalog=True)
+            for item in nested:item['status']='approved'
+        before=deepcopy(next(item for item in record.payload[collection] if item['id']==item_id))
+        target['status']=body.decision
+        value=Catalog.model_validate(value).model_dump(mode='json')
+        put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
+        record.payload=value;record.revision+=1
+        put(db,'audit',{'action':'catalog_asset_review','target':id,'collection':collection,'item_id':item_id,
+            'before':before,'decision':body.decision,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
         db.commit();return public(record)
 
     @app.post('/api/domain/route/{id}/review')
