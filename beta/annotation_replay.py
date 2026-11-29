@@ -22,29 +22,35 @@ def annotated_case(annotation):
     prefix = events[:start]
     history = [e for e in prefix if e['kind'] == 'message' and e['data']['role'] in ('user', 'assistant')]
     indices = {e['id']: i for i, e in enumerate(history)}
+    event_order = {e['id']: i for i,e in enumerate(prefix)}
     claims = {}
     plans = {}
+    plan_sources = {}
+
+    def customer_sources(claim, before):
+        sources=[]
+        for evidence in claim['evidence']:
+            index=indices.get(evidence['source_id'])
+            if (index is None or event_order[evidence['source_id']]>=event_order[before]
+                    or history[index]['data']['role']!='user'
+                    or evidence['source_kind']!='customer_event'
+                    or not evidence['quote'] or evidence['quote'] not in history[index]['data']['content']):
+                raise ValueError('Replay claim has missing or invalid customer evidence')
+            sources.append({'history_index':index,'quote':evidence['quote']})
+        return sources
     for event in prefix:
         if event['kind']=='tool' and event['data'].get('name')=='revise_plan':
             result=event['data'].get('result',{})
             if result.get('status')=='success':
                 from beta.catalog import TravelPlan
                 plan=TravelPlan.model_validate(result['plan']).model_dump(mode='json')
-                if plan['constraints']:
-                    raise ValueError('Plan constraint provenance requires explicit replay support')
+                plan_sources[plan['id']]={key:customer_sources(claim,event['id']) for key,claim in plan['constraints'].items()}
                 plans[plan['id']]=plan
         if event['kind'] not in ('need_change', 'communication_change'):
             continue
         data = event['data']
         claim = deepcopy(data['after'])
-        sources = []
-        for evidence in claim['evidence']:
-            index = indices.get(evidence['source_id'])
-            if (index is None or history[index]['data']['role'] != 'user'
-                    or evidence['source_kind'] != 'customer_event'
-                    or not evidence['quote'] or evidence['quote'] not in history[index]['data']['content']):
-                raise ValueError('Replay claim has missing or invalid customer evidence')
-            sources.append({'history_index': index, 'quote': evidence['quote']})
+        sources = customer_sources(claim,event['id'])
         domain = 'trip' if event['kind'] == 'need_change' else 'communication'
         topic = data.get('topic', '')
         claims[(domain, data['field'], topic)] = {
@@ -56,7 +62,8 @@ def annotated_case(annotation):
         'rubric': annotation['reason'] + '\n' + annotation['expected'],
         'critical': True, 'held_out': False,
         'fixture': {'history': [{'role':e['data']['role'], 'content':e['data']['content']} for e in history],
-                    'replay_claims': list(claims.values()), 'replay_plans':list(plans.values())},
+                    'replay_claims': list(claims.values()), 'replay_plans':list(plans.values()),
+                    'plan_constraint_sources':plan_sources},
         'replay_scope': {'target_message_id': annotation['message_id'],
                          'source_message_id': events[start]['id'],
                          'state': 'customer claims reconstructed before the triggering message',

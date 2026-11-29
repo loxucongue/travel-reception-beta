@@ -129,3 +129,71 @@ def test_plan_replay_uses_pre_turn_version_and_fresh_isolated_identifiers(env):
             generated.append(plan.id)
         assert generated[0]!=generated[1]
         assert db.get(Record,'original-plan') is None
+
+
+def constrained_annotation():
+    data=annotation()
+    plan={'id':'original-plan','trip_id':'original-trip','source_event_revision':2,
+          'items':[{'module_id':'a'}], 'constraints':{
+              'party_size':{'value':2,'state':'known','evidence':[
+                  {'source_id':'u1','source_kind':'customer_event','quote':'Two people'}]},
+              'duration':{'state':'unknown'}}}
+    data['snapshot']['events'].insert(3,{'id':'plan','kind':'tool','data':{
+        'name':'revise_plan','result':{'status':'success','plan':plan}}})
+    return data
+
+
+def test_plan_conditions_replay_preserves_state_and_rebinds_sources(env):
+    from sqlalchemy import select
+    data=constrained_annotation();before=deepcopy(data)
+    case=annotated_case(data)
+    assert case['fixture']['plan_constraint_sources']['original-plan']['party_size']==[
+        {'history_index':0,'quote':'Two people'}]
+    with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'trip_id':trip.id})
+        install_fixture(db,session,case['fixture'])
+        plan=db.scalar(select(Record).where(Record.kind=='travel_plan',Record.owner==session.id))
+        claim=plan.payload['constraints']['party_size']
+        source=db.get(Record,claim['evidence'][0]['source_id'])
+        assert claim['value']==2 and source.id!='u1' and source.owner==session.id
+        assert source.payload['content']=='Two people, stay on this platform'
+        assert plan.payload['constraints']['duration']['state']=='unknown'
+        assert claim['updated_event_revision']==session.revision
+    assert data==before
+
+
+@pytest.mark.parametrize('corruption',['assistant','later','wrong_quote','after_plan'])
+def test_plan_conditions_cannot_replay_invented_or_future_evidence(corruption):
+    data=constrained_annotation();events=data['snapshot']['events']
+    ref=events[3]['data']['result']['plan']['constraints']['party_size']['evidence'][0]
+    if corruption=='assistant':ref.update(source_id='a1',quote='slower pace')
+    elif corruption=='later':ref.update(source_id='future',quote='four people')
+    elif corruption=='wrong_quote':ref['quote']='Five people'
+    else:
+        events.insert(4,message('between','user','Two people'))
+        ref['source_id']='between'
+    with pytest.raises(ValueError,match='customer evidence'):annotated_case(data)
+
+
+def test_fixture_requires_complete_plan_source_mapping(env):
+    fixture=annotated_case(constrained_annotation())['fixture']
+    del fixture['plan_constraint_sources']
+    with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'trip_id':trip.id})
+        with pytest.raises(ValueError,match='source mapping'):install_fixture(db,session,fixture)
+
+
+@pytest.mark.parametrize('reference',[
+    {'history_index':99,'quote':'Two people'},
+    {'history_index':1,'quote':'slower pace'},
+    {'history_index':0,'quote':'Five people'},
+])
+def test_fixture_does_not_trust_a_corrupted_plan_source_mapping(env,reference):
+    fixture=annotated_case(constrained_annotation())['fixture']
+    fixture['plan_constraint_sources']['original-plan']['party_size']=[reference]
+    with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'trip_id':trip.id})
+        with pytest.raises(ValueError,match='Plan evidence'):install_fixture(db,session,fixture)

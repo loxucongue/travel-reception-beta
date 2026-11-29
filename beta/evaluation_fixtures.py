@@ -54,6 +54,7 @@ class ScenarioFixture(BaseModel):
     events: list[DueEvent] = Field(default_factory=list)
     replay_claims: list[ReplayClaim] = Field(default_factory=list)
     replay_plans: list[TravelPlan] = Field(default_factory=list)
+    plan_constraint_sources: dict[str, dict[str, list[ReplaySource]]] = Field(default_factory=dict)
 
 
 def install_fixture(db, session, data):
@@ -96,13 +97,28 @@ def install_fixture(db, session, data):
     if trip:
         trip.payload = needs
     for original in fixture.replay_plans:
-        if original.constraints:
-            raise ValueError('Plan constraint provenance requires explicit replay support')
+        refs=fixture.plan_constraint_sources.get(original.id,{})
+        if set(refs)!=set(original.constraints):
+            raise ValueError('Every replay plan constraint needs an explicit source mapping')
         plan=original.model_copy(deep=True)
+        for field, claim in plan.constraints.items():
+            evidence=[]
+            for ref in refs[field]:
+                if ref.history_index>=len(messages):
+                    raise ValueError('Plan evidence is outside history')
+                source=messages[ref.history_index]
+                if source.payload['role']!='user' or ref.quote not in source.payload['content']:
+                    raise ValueError('Plan evidence must match a customer message')
+                evidence.append(Evidence(source_id=source.id,source_kind='customer_event',quote=ref.quote))
+            # Validate anew: an assignment must not bypass Claim's evidence requirement.
+            plan.constraints[field]=Claim(value=claim.value,state=claim.state,evidence=evidence,
+                                          updated_event_revision=session.revision)
         plan.id=uid()
         plan.trip_id=session.payload['trip_id']
         plan.source_event_revision=session.revision
         put(db,'travel_plan',plan.model_dump(mode='json'),owner=session.id,id=plan.id)
+    if set(fixture.plan_constraint_sources)-{p.id for p in fixture.replay_plans}:
+        raise ValueError('Constraint source mapping references an absent replay plan')
     session.payload = {**session.payload, 'communication':state}
     return fixture.model_dump(mode='json')
 

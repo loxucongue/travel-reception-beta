@@ -1,0 +1,22 @@
+{
+  "purpose": "让带客户条件的参考方案能够进入原场景与候选版本的真实回放比较，而非因为有条件就拒绝回放。",
+  "implementation": [
+    "冻结目标回复之前最后一个方案版本，保留条件值、已知/未知等状态。",
+    "将客户来源转换为历史位置及原文片段；安装演练时重新绑定本次会话的消息ID。",
+    "校验来源是条件产生前的客户原话，拒绝助手、后续消息、缺失来源及错误摘录。",
+    "演练快照不覆盖原会话或原方案，不生成新的业务事实。"
+  ],
+  "review": [
+    "这属于来源与评测能力，不新增接待语义分支。",
+    "移除了方案只要带条件就拒绝回放的旧限制。",
+    "无条件方案仍是正常数据，非旧接口兼容分支。",
+    "主动跟进标注回放仍需单独实现，未伪装成客户主动咨询。"
+  ],
+  "validation": {
+    "related_tests_passed": 40,
+    "paid_calls": 0,
+    "code_diff_check": "passed"
+  },
+  "deployment": "not_deployed",
+  "goal_status": "incomplete; model quality and end-to-end learning acceptance remain pending"
+}
