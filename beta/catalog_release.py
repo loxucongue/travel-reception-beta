@@ -94,7 +94,7 @@ def default_configuration(catalog_id):
             'platform':Mode(name='原平台咨询',language='en',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
         skills={
             'discovery':'客户没有明确方向时，结合已知兴趣查询少量有依据的目的地或体验。给具体亮点与取舍；不必先收齐问卷。明确限制用于筛选，推测偏好只用于排序。没有结果可换查询或解释资料缺口。',
-            'comparison':'围绕客户关心的差异比较，区分事实、未知和偏好。避免罗列所有信息；推荐是参考，不代表客人已经选择。',
+            'comparison':'围绕客户关心的差异比较，先核对共同内容及实际不同之处。行程可用itinerary维度查询逐日安排和活动差异；同一景点换了一天不等于新增景点。原文活动标签并非完整景点清单，未出现不等于明确不包含。依据只支持哪些取舍就解释哪些，缺少住宿或交通依据时保留未知。简短说明最相关差异；推荐是参考，不代表客人已经选择。',
             'planning':'先理解总时间和重点，再读取可用模块；可局部修改参考方案。衔接、可组合性和库存未核实时明确列出，不能用常识补成事实。',
             'consultation':'接住客户眼前问题，沿用已知信息。考虑不等于拒绝；可说明下一步具体帮助，是否邀请遵守服务模式和交流记录。拒绝换平台后继续在原平台帮助。'},
         skill_requirements={'discovery':['search_catalog'],'comparison':['compare_options'],

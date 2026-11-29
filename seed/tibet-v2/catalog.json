@@ -114,6 +114,35 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-1-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "林芝接机及嘎拉桃花村"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "林芝接机及嘎拉桃花村",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -204,6 +233,37 @@
           "id": "peach_11d_2027-day-2-activities",
           "key": "activities",
           "value": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-2-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "四季拉山口",
+            "南迦巴瓦峰",
+            "鲁朗林海"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -336,6 +396,39 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-3-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "波堆桃花谷",
+            "波密桃花沟",
+            "嘎朗湖",
+            "嘎朗王宫",
+            "鲁朗"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -426,6 +519,37 @@
           "id": "peach_11d_2027-day-4-activities",
           "key": "activities",
           "value": "秀巴古堡、巴松措、拉萨",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "秀巴古堡、巴松措、拉萨",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-4-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "秀巴古堡",
+            "巴松措",
+            "拉萨"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -558,6 +682,37 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-5-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "布达拉宫",
+            "八廓街",
+            "大昭寺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "布达拉宫、八廓街、大昭寺",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -648,6 +803,37 @@
           "id": "peach_11d_2027-day-6-activities",
           "key": "activities",
           "value": "扎基寺、色拉寺、拉萨桃花秘境",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "扎基寺、色拉寺、拉萨桃花秘境",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-6-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎基寺",
+            "色拉寺",
+            "拉萨桃花秘境"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -780,6 +966,38 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-7-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "羊卓雍湖",
+            "卡若拉冰川",
+            "白居寺",
+            "日喀则"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -870,6 +1088,37 @@
           "id": "peach_11d_2027-day-8-activities",
           "key": "activities",
           "value": "乌拉山口、绒布寺、珠峰大本营",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "乌拉山口、绒布寺、珠峰大本营",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-8-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "乌拉山口",
+            "绒布寺",
+            "珠峰大本营"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -1002,6 +1251,37 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-9-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "嘉措拉山口",
+            "萨迦寺",
+            "日喀则"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "嘉措拉山口、萨迦寺、日喀则",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -1113,6 +1393,36 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-10-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎什伦布寺",
+            "从日喀则乘拉日铁路返回拉萨"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "扎什伦布寺、从日喀则乘拉日铁路返回拉萨",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -1203,6 +1513,35 @@
           "id": "peach_11d_2027-day-11-activities",
           "key": "activities",
           "value": "拉萨送机或送火车",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "拉萨送机或送火车",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027-day-11-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉萨送机或送火车"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -2948,6 +3287,35 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-1-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "林芝接机及嘎拉桃花村"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "林芝接机及嘎拉桃花村",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -3038,6 +3406,37 @@
           "id": "peach_9d_2027-day-2-activities",
           "key": "activities",
           "value": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-2-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "四季拉山口",
+            "南迦巴瓦峰",
+            "鲁朗林海"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -3170,6 +3569,39 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-3-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "波堆桃花谷",
+            "波密桃花沟",
+            "嘎朗湖",
+            "嘎朗王宫",
+            "鲁朗"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -3260,6 +3692,37 @@
           "id": "peach_9d_2027-day-4-activities",
           "key": "activities",
           "value": "秀巴古堡、巴松措、拉萨",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "秀巴古堡、巴松措、拉萨",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-4-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "秀巴古堡",
+            "巴松措",
+            "拉萨"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -3392,6 +3855,37 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-5-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "布达拉宫",
+            "八廓街",
+            "大昭寺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "布达拉宫、八廓街、大昭寺",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -3482,6 +3976,37 @@
           "id": "peach_9d_2027-day-6-activities",
           "key": "activities",
           "value": "扎基寺、色拉寺、拉萨桃花秘境",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "扎基寺、色拉寺、拉萨桃花秘境",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-6-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎基寺",
+            "色拉寺",
+            "拉萨桃花秘境"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -3614,6 +4139,38 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-7-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "羊卓雍湖",
+            "卡若拉冰川",
+            "白居寺",
+            "日喀则"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -3725,6 +4282,36 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-8-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎什伦布寺",
+            "从日喀则乘拉日铁路返回拉萨"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "扎什伦布寺、从日喀则乘拉日铁路返回拉萨",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -3815,6 +4402,35 @@
           "id": "peach_9d_2027-day-9-activities",
           "key": "activities",
           "value": "拉萨送机或送火车",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/4",
+              "quote": "拉萨送机或送火车",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027-day-9-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉萨送机或送火车"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -6574,6 +7190,35 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-1-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "林芝接機"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "林芝接機",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -6664,6 +7309,37 @@
           "id": "tibet_linzhi_8d-day-2-activities",
           "key": "activities",
           "value": "色季拉山遠眺南迦巴瓦峰、魯朗林海、扎西崗村及魯朗騎馬射箭",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "色季拉山遠眺南迦巴瓦峰、魯朗林海、扎西崗村及魯朗騎馬射箭",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-2-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "色季拉山遠眺南迦巴瓦峰",
+            "魯朗林海",
+            "扎西崗村及魯朗騎馬射箭"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -6796,6 +7472,37 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-3-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "秀巴古堡",
+            "巴松措湖心島",
+            "前往拉薩"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "秀巴古堡、巴松措湖心島、前往拉薩",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -6886,6 +7593,36 @@
           "id": "tibet_linzhi_8d-day-4-activities",
           "key": "activities",
           "value": "扎基寺、色拉寺",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "扎基寺、色拉寺",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-4-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎基寺",
+            "色拉寺"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -7018,6 +7755,38 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-5-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "布達拉宮",
+            "大昭寺",
+            "八廓街",
+            "景觀下午茶"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "布達拉宮、大昭寺、八廓街、景觀下午茶",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -7108,6 +7877,38 @@
           "id": "tibet_linzhi_8d-day-6-activities",
           "key": "activities",
           "value": "羊卓雍措、卡若拉冰川、白居寺、日喀則",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "羊卓雍措、卡若拉冰川、白居寺、日喀則",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-6-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "羊卓雍措",
+            "卡若拉冰川",
+            "白居寺",
+            "日喀則"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -7240,6 +8041,36 @@
           "status": "imported",
           "valid_from": null,
           "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-7-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎什倫布寺",
+            "拉日鐵路回拉薩"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "扎什倫布寺、拉日鐵路回拉薩",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
         }
       ],
       "evidence": [
@@ -7330,6 +8161,35 @@
           "id": "tibet_linzhi_8d-day-8-activities",
           "key": "activities",
           "value": "拉薩送機或送火車",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/1",
+              "quote": "拉薩送機或送火車",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d-day-8-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉薩送機或送火車"
+          ],
           "evidence": [
             {
               "schema_version": 1,
@@ -18728,6 +19588,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -18759,6 +19627,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -18804,6 +19680,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -18835,6 +19719,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -18880,6 +19772,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -18911,6 +19811,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -18956,6 +19864,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -18987,6 +19903,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19032,6 +19956,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19063,6 +19995,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19108,6 +20048,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19139,6 +20087,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19184,6 +20140,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19215,6 +20179,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19260,6 +20232,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19291,6 +20271,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19336,6 +20324,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19367,6 +20363,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19412,6 +20416,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19443,6 +20455,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19488,6 +20508,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19519,6 +20547,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19565,6 +20601,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19597,6 +20641,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19643,6 +20695,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19681,6 +20741,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19712,6 +20780,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19758,6 +20834,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19790,6 +20874,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19841,6 +20933,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19880,6 +20980,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19911,6 +21019,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -19958,6 +21074,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -19996,6 +21120,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20027,6 +21159,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20073,6 +21213,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20105,6 +21253,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20151,6 +21307,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20183,6 +21347,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20229,6 +21401,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20268,6 +21448,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20299,6 +21487,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20345,6 +21541,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20377,6 +21581,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20423,6 +21635,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20462,6 +21682,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20493,6 +21721,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20540,6 +21776,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20573,6 +21817,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20623,6 +21875,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20666,6 +21926,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20701,6 +21969,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20751,6 +22027,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20787,6 +22071,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20832,6 +22124,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20863,6 +22163,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20908,6 +22216,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -20939,6 +22255,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -20984,6 +22308,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21015,6 +22347,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21060,6 +22400,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21091,6 +22439,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21136,6 +22492,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21167,6 +22531,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21212,6 +22584,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21243,6 +22623,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21288,6 +22676,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21319,6 +22715,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21364,6 +22768,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21395,6 +22807,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21440,6 +22860,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21471,6 +22899,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21516,6 +22952,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21547,6 +22991,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21592,6 +23044,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21623,6 +23083,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21668,6 +23136,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21699,6 +23175,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21744,6 +23228,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21775,6 +23267,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21820,6 +23320,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21851,6 +23359,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21896,6 +23412,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -21927,6 +23451,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -21972,6 +23504,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22003,6 +23543,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22048,6 +23596,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22079,6 +23635,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22124,6 +23688,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22155,6 +23727,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22200,6 +23780,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22231,6 +23819,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22276,6 +23872,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22307,6 +23911,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22352,6 +23964,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22383,6 +24003,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22428,6 +24056,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22459,6 +24095,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22504,6 +24148,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22535,6 +24187,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22580,6 +24240,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22611,6 +24279,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22656,6 +24332,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22687,6 +24371,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22732,6 +24424,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22763,6 +24463,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22808,6 +24516,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22839,6 +24555,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22884,6 +24608,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22915,6 +24647,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -22960,6 +24700,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -22991,6 +24739,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23036,6 +24792,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23067,6 +24831,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23112,6 +24884,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23143,6 +24923,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23188,6 +24976,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23219,6 +25015,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23264,6 +25068,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23295,6 +25107,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23340,6 +25160,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23371,6 +25199,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",
@@ -23416,6 +25252,14 @@
         "updated_event_revision": 0,
         "supersedes": null
       },
+      "usage_permission": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
       "evidence": [
         {
           "schema_version": 1,
@@ -23447,6 +25291,14 @@
         "supersedes": null
       },
       "season": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "usage_permission": {
         "schema_version": 1,
         "value": null,
         "state": "unknown",

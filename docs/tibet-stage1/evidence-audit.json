@@ -1,13 +1,28 @@
 {
   "scope": "Tibet extracted fact excerpts only",
   "business_approval": false,
-  "facts": 331,
-  "verified": 331,
+  "facts": 359,
+  "verified": 359,
   "rows": [
     {
       "entity_id": "peach_11d_2027-day-1",
       "fact_id": "peach_11d_2027-day-1-activities",
       "value": "林芝接机及嘎拉桃花村",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-1",
+      "fact_id": "peach_11d_2027-day-1-activity-labels",
+      "value": [
+        "林芝接机及嘎拉桃花村"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -31,9 +46,45 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027-day-2",
+      "fact_id": "peach_11d_2027-day-2-activity-labels",
+      "value": [
+        "四季拉山口",
+        "南迦巴瓦峰",
+        "鲁朗林海"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_11d_2027-day-3",
       "fact_id": "peach_11d_2027-day-3-activities",
       "value": "波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-3",
+      "fact_id": "peach_11d_2027-day-3-activity-labels",
+      "value": [
+        "波堆桃花谷",
+        "波密桃花沟",
+        "嘎朗湖",
+        "嘎朗王宫",
+        "鲁朗"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -57,9 +108,43 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027-day-4",
+      "fact_id": "peach_11d_2027-day-4-activity-labels",
+      "value": [
+        "秀巴古堡",
+        "巴松措",
+        "拉萨"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_11d_2027-day-5",
       "fact_id": "peach_11d_2027-day-5-activities",
       "value": "布达拉宫、八廓街、大昭寺",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-5",
+      "fact_id": "peach_11d_2027-day-5-activity-labels",
+      "value": [
+        "布达拉宫",
+        "八廓街",
+        "大昭寺"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -83,9 +168,44 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027-day-6",
+      "fact_id": "peach_11d_2027-day-6-activity-labels",
+      "value": [
+        "扎基寺",
+        "色拉寺",
+        "拉萨桃花秘境"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_11d_2027-day-7",
       "fact_id": "peach_11d_2027-day-7-activities",
       "value": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-7",
+      "fact_id": "peach_11d_2027-day-7-activity-labels",
+      "value": [
+        "羊卓雍湖",
+        "卡若拉冰川",
+        "白居寺",
+        "日喀则"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -109,9 +229,43 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027-day-8",
+      "fact_id": "peach_11d_2027-day-8-activity-labels",
+      "value": [
+        "乌拉山口",
+        "绒布寺",
+        "珠峰大本营"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_11d_2027-day-9",
       "fact_id": "peach_11d_2027-day-9-activities",
       "value": "嘉措拉山口、萨迦寺、日喀则",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-9",
+      "fact_id": "peach_11d_2027-day-9-activity-labels",
+      "value": [
+        "嘉措拉山口",
+        "萨迦寺",
+        "日喀则"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -135,9 +289,40 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027-day-10",
+      "fact_id": "peach_11d_2027-day-10-activity-labels",
+      "value": [
+        "扎什伦布寺",
+        "从日喀则乘拉日铁路返回拉萨"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_11d_2027-day-11",
       "fact_id": "peach_11d_2027-day-11-activities",
       "value": "拉萨送机或送火车",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027-day-11",
+      "fact_id": "peach_11d_2027-day-11-activity-labels",
+      "value": [
+        "拉萨送机或送火车"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -824,9 +1009,41 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027-day-1",
+      "fact_id": "peach_9d_2027-day-1-activity-labels",
+      "value": [
+        "林芝接机及嘎拉桃花村"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-2",
       "fact_id": "peach_9d_2027-day-2-activities",
       "value": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027-day-2",
+      "fact_id": "peach_9d_2027-day-2-activity-labels",
+      "value": [
+        "四季拉山口",
+        "南迦巴瓦峰",
+        "鲁朗林海"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -850,9 +1067,45 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027-day-3",
+      "fact_id": "peach_9d_2027-day-3-activity-labels",
+      "value": [
+        "波堆桃花谷",
+        "波密桃花沟",
+        "嘎朗湖",
+        "嘎朗王宫",
+        "鲁朗"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-4",
       "fact_id": "peach_9d_2027-day-4-activities",
       "value": "秀巴古堡、巴松措、拉萨",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027-day-4",
+      "fact_id": "peach_9d_2027-day-4-activity-labels",
+      "value": [
+        "秀巴古堡",
+        "巴松措",
+        "拉萨"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -876,9 +1129,43 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027-day-5",
+      "fact_id": "peach_9d_2027-day-5-activity-labels",
+      "value": [
+        "布达拉宫",
+        "八廓街",
+        "大昭寺"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-6",
       "fact_id": "peach_9d_2027-day-6-activities",
       "value": "扎基寺、色拉寺、拉萨桃花秘境",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027-day-6",
+      "fact_id": "peach_9d_2027-day-6-activity-labels",
+      "value": [
+        "扎基寺",
+        "色拉寺",
+        "拉萨桃花秘境"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -902,6 +1189,24 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027-day-7",
+      "fact_id": "peach_9d_2027-day-7-activity-labels",
+      "value": [
+        "羊卓雍湖",
+        "卡若拉冰川",
+        "白居寺",
+        "日喀则"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-8",
       "fact_id": "peach_9d_2027-day-8-activities",
       "value": "扎什伦布寺、从日喀则乘拉日铁路返回拉萨",
@@ -915,9 +1220,40 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027-day-8",
+      "fact_id": "peach_9d_2027-day-8-activity-labels",
+      "value": [
+        "扎什伦布寺",
+        "从日喀则乘拉日铁路返回拉萨"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-9",
       "fact_id": "peach_9d_2027-day-9-activities",
       "value": "拉萨送机或送火车",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027-day-9",
+      "fact_id": "peach_9d_2027-day-9-activity-labels",
+      "value": [
+        "拉萨送机或送火车"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -2007,9 +2343,41 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_linzhi_8d-day-1",
+      "fact_id": "tibet_linzhi_8d-day-1-activity-labels",
+      "value": [
+        "林芝接機"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_linzhi_8d-day-2",
       "fact_id": "tibet_linzhi_8d-day-2-activities",
       "value": "色季拉山遠眺南迦巴瓦峰、魯朗林海、扎西崗村及魯朗騎馬射箭",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d-day-2",
+      "fact_id": "tibet_linzhi_8d-day-2-activity-labels",
+      "value": [
+        "色季拉山遠眺南迦巴瓦峰",
+        "魯朗林海",
+        "扎西崗村及魯朗騎馬射箭"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -2033,9 +2401,42 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_linzhi_8d-day-3",
+      "fact_id": "tibet_linzhi_8d-day-3-activity-labels",
+      "value": [
+        "秀巴古堡",
+        "巴松措湖心島",
+        "前往拉薩"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_linzhi_8d-day-4",
       "fact_id": "tibet_linzhi_8d-day-4-activities",
       "value": "扎基寺、色拉寺",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d-day-4",
+      "fact_id": "tibet_linzhi_8d-day-4-activity-labels",
+      "value": [
+        "扎基寺",
+        "色拉寺"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -2059,9 +2460,45 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_linzhi_8d-day-5",
+      "fact_id": "tibet_linzhi_8d-day-5-activity-labels",
+      "value": [
+        "布達拉宮",
+        "大昭寺",
+        "八廓街",
+        "景觀下午茶"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_linzhi_8d-day-6",
       "fact_id": "tibet_linzhi_8d-day-6-activities",
       "value": "羊卓雍措、卡若拉冰川、白居寺、日喀則",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d-day-6",
+      "fact_id": "tibet_linzhi_8d-day-6-activity-labels",
+      "value": [
+        "羊卓雍措",
+        "卡若拉冰川",
+        "白居寺",
+        "日喀則"
+      ],
       "evidence": [
         {
           "status": "source_verified",
@@ -2085,9 +2522,40 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_linzhi_8d-day-7",
+      "fact_id": "tibet_linzhi_8d-day-7-activity-labels",
+      "value": [
+        "扎什倫布寺",
+        "拉日鐵路回拉薩"
+      ],
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_linzhi_8d-day-8",
       "fact_id": "tibet_linzhi_8d-day-8-activities",
       "value": "拉薩送機或送火車",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/1"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d-day-8",
+      "fact_id": "tibet_linzhi_8d-day-8-activity-labels",
+      "value": [
+        "拉薩送機或送火車"
+      ],
       "evidence": [
         {
           "status": "source_verified",

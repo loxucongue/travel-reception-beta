@@ -11,8 +11,10 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'} alt={name(card.names,card.id)+'参考素材'}/>)}
  </section>)}
  {tool==='compare_options'&&r?.options&&<div style={{overflowX:'auto'}}><table><thead><tr><th>比较项目</th>{r.options.map((o:any)=><th key={o.id}>{name(o.names,o.id)}</th>)}</tr></thead><tbody>
- {Object.keys(r.options[0]?.dimensions||{}).map(key=><tr key={key}><th>{key}</th>{r.options.map((o:any)=><td key={o.id}>{value(o.dimensions[key])}</td>)}</tr>)}
+ {Object.keys(r.options[0]?.dimensions||{}).filter(key=>key!=='itinerary').map(key=><tr key={key}><th>{key}</th>{r.options.map((o:any)=><td key={o.id}>{value(o.dimensions[key])}</td>)}</tr>)}
+ {r.itinerary_comparison&&[...r.itinerary_comparison.shared,...r.itinerary_comparison.differences].map((row:any)=><tr key={row.label}><th>{row.label}</th>{r.options.map((o:any)=><td key={o.id}>{row.occurrences[o.id]?.length?row.occurrences[o.id].map((v:any)=>'第'+v.day+'天').join('、'):'未列入已核对活动；不等于确定不含'}</td>)}</tr>)}
  </tbody></table></div>}
+ {r?.itinerary_comparison&&<p>以上按原文活动逐项比较；没有交通和住宿依据时不推测车程、住宿地点或海拔。完整逐日原文见执行记录。</p>}
  {tool==='quote'&&<><p>报价依据 · 不代表预订确认</p>{r?.offers?.map((o:any)=><p key={o.offer_id}>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；合计 {o.currency} {o.total} · {o.departure} · {o.party_size}人</p>)}
  {!!r?.missing?.length&&<p>尚缺：{r.missing.join('、')}</p>}</>}
  {tool==='check_plan'&&<p>已知行程时长 {r?.known_days} 天 / 可用 {r?.holiday_days} 天；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>}

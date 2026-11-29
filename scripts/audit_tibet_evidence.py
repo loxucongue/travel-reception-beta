@@ -43,7 +43,8 @@ def verify(evidence, source_root, excerpt):
         located = pointer(json.loads(raw.decode('utf-8-sig')), evidence.get('pointer',''))
     except (ValueError, KeyError, IndexError, TypeError):
         return {'status':'pointer_unresolved'}
-    if not isinstance(excerpt,str) or not excerpt.strip() or not any(excerpt in text for text in strings(located)):
+    excerpts=excerpt if isinstance(excerpt,list) else [excerpt]
+    if not excerpts or any(not isinstance(item,str) or not item.strip() or not any(item in text for text in strings(located)) for item in excerpts):
         return {'status':'excerpt_not_found'}
     return {'status':'source_verified','sha256':sha,'pointer':evidence.get('pointer','')}
 

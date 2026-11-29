@@ -2,6 +2,7 @@
 import asyncio,json,sys,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+OUTPUT=ROOT/'docs/tibet-stage1'/('model-diagnostic-'+__import__('datetime').datetime.now().strftime('%Y%m%d-%H%M%S')+'.json')
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'scripts'))
 from sqlalchemy import select
 from beta.db import Record,Job,put,uid
@@ -19,7 +20,14 @@ def diagnostic_catalog():
         'peach_11d_2027.followup_20261019_tea-0','peach_11d_2027.followup_20261019_tea-1'},
         'peach_9d_2027':{'route.9.scope-0','route.9.scope-1','route.9.applicability-0','route.9.overview-0','route.9.overview-1','route.9.overview-2','route.9.days-0'}}
     entities=[]
+    module_ids={mid for item in raw['entities'] if item['id'] in selected for mid in item['module_ids']}
     for item in raw['entities']:
+        if item['id'] in module_ids:
+            for fact in item['facts']:
+                assert all(verify(e,ROOT/'seed/legacy',fact['value'])['status']=='source_verified' for e in fact['evidence'])
+                fact['status']='approved'
+            entities.append({**item,'status':'approved','destination_ids':[]})
+            continue
         if item['id'] not in selected:continue
         facts=[f for f in item['facts'] if f['id'] in selected[item['id']]]
         assert {f['id'] for f in facts}==selected[item['id']]
@@ -27,7 +35,7 @@ def diagnostic_catalog():
             assert all(verify(e,ROOT/'seed/legacy',fact['value'])['status']=='source_verified' for e in fact['evidence'])
             fact.update(status='approved',audience='customer')
         entities.append({**item,'facts':facts,'status':'approved','destination_ids':[],
-            'module_ids':[],'experience_ids':[],'offer_ids':[],'material_ids':[],
+            'experience_ids':[],'offer_ids':[],'material_ids':[],
             'summary':'桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。'})
     return Catalog(entities=entities)
 
@@ -71,11 +79,11 @@ async def run():
             with sessions() as db:
                 row['tools']=[r.payload for r in db.scalars(select(Record).where(Record.owner==sid,Record.kind=='tool').order_by(Record.created_at))]
             report['cases'].append(row)
-            (ROOT/'docs/tibet-stage1/model-diagnostic.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+            OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     with sessions() as db:after=db.get(Record,'model-budget').payload['reserved_cny']
     report['cost_or_reserved_cny']=after-before
-    (ROOT/'docs/tibet-stage1/model-diagnostic.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
-    print(json.dumps({'cases':len(report['cases']),'cost_or_reserved_cny':after-before,'errors':[r.get('error') for r in report['cases']]}))
+    OUTPUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({'report':str(OUTPUT),'cases':len(report['cases']),'cost_or_reserved_cny':after-before,'errors':[r.get('error') for r in report['cases']]}))
 
 
 if __name__=='__main__':asyncio.run(run())

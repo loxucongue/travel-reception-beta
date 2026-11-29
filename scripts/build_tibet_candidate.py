@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.migrate_catalog_v2 import convert
+from beta.catalog import CatalogFact
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,6 +43,15 @@ def build():
     materials = [{**m, 'route_ids': [r for r in m['route_ids'] if r in ids]}
                  for m in materials if ids.intersection(m['route_ids'])]
     graph, reviews = convert({'routes': routes, 'offers': offers}, materials)
+    # Source uses the explicit Chinese enumeration separator. Preserve each literal
+    # segment; no synonym matching, stop inference or customer-language rules.
+    for module in graph.entities:
+        if module.kind!='module':continue
+        activities=next((f for f in module.facts if f.key=='activities' and isinstance(f.value,str)),None)
+        if activities:
+            labels=[s.strip() for s in activities.value.split('、') if s.strip()]
+            module.facts.append(CatalogFact(id=module.id+'-activity-labels',key='activity_labels',value=labels,
+                evidence=activities.evidence,audience='customer',status=activities.status))
     for route in routes:
         if not route.get('itinerary_days'):
             reviews.append({'route_id': route['id'], 'reason': 'daily itinerary not extracted; do not invent modules'})

@@ -59,7 +59,7 @@ class CatalogService:
             lexical = sum(token in searchable for token in query_terms)
             preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
-                            'available_dimensions':sorted(facts), 'ambiguous_constraints':ambiguous,
+                            'available_dimensions':sorted(set(facts)|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
@@ -69,8 +69,35 @@ class CatalogService:
     def read(self, ids):
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
         return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',
-                'items': [self.entities[i] for i in ids if i in self.entities],
+                'items': [{**self.entities[i],'itinerary':self.itinerary(i)} for i in ids if i in self.entities],
                 'unavailable_ids': [i for i in ids if i not in self.entities]}
+
+    def itinerary(self, id):
+        original=next(e for e in self.catalog.entities if e.id==id)
+        days=[]
+        for day,module_id in enumerate(original.module_ids,1):
+            module=self.entities.get(module_id)
+            days.append({'day':day,'module_id':module_id,'state':'documented' if module else 'unknown',
+                'activities':grouped_facts(module).get('activities',[]) if module else [],
+                'activity_labels':grouped_facts(module).get('activity_labels',[]) if module else [],
+                'overnight':module['overnight'] if module else {'state':'unknown'},
+                'transport':module['transport'] if module else {'state':'unknown'}})
+        return {'state':'documented' if days else 'unknown','days':days}
+
+    def compare_itineraries(self,ids):
+        schedules={id:self.itinerary(id) for id in ids}
+        indexed={id:{} for id in ids}
+        for id,schedule in schedules.items():
+            for day in schedule['days']:
+                for fact in day['activity_labels']:
+                    if not isinstance(fact['value'],list) or not all(isinstance(v,str) for v in fact['value']):continue
+                    for label in fact['value']:
+                        indexed[id].setdefault(label,[]).append({'day':day['day'],'evidence':fact['evidence']})
+        labels=sorted(set().union(*(set(items) for items in indexed.values())))
+        return {'schedules':schedules,'comparison_basis':'exact source activity labels, not inferred equivalence',
+            'coverage':'Only documented labels compared; absence is not proof of exclusion.',
+            'shared':[{'label':label,'occurrences':{id:indexed[id][label] for id in ids}} for label in labels if all(label in indexed[id] for id in ids)],
+            'differences':[{'label':label,'occurrences':{id:indexed[id].get(label,[]) for id in ids}} for label in labels if not all(label in indexed[id] for id in ids)]}
 
     def compare(self, ids, dimensions):
         if not 2 <= len(ids) <= 6 or len(set(ids)) != len(ids): raise ValueError('Compare 2..6 distinct options')
@@ -84,7 +111,8 @@ class CatalogService:
             result.append({'id': id, 'names': entity['names'], 'available_dimensions':sorted(facts),
                            'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
-        return {'status': 'success', 'options': result}
+        return {'status': 'success', 'options': result,
+                'itinerary_comparison':self.compare_itineraries(ids) if 'itinerary' in dimensions else None}
 
     def quote(self, product_id, departure, party_size, children, group_type):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
