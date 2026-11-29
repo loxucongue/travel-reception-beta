@@ -18,6 +18,26 @@ from beta.memory import summarize
 import beta.worker as scheduler
 
 
+def observation_store(output, postgres_url=None):
+    """Only a deliberately named local test DB; each run has its own schema."""
+    if not postgres_url:
+        engine,sessions=factory('sqlite:///'+str(output/'observation.db').replace('\\','/'))
+        return engine,sessions,{'type':'SQLite','isolated':True}
+    from sqlalchemy.engine import make_url
+    from sqlalchemy.schema import CreateSchema
+    url=make_url(postgres_url)
+    if (url.drivername!='postgresql+psycopg' or url.host not in ('127.0.0.1','localhost')
+        or url.database!='beta_observation' or url.query):
+        raise ValueError('Observation requires local postgresql+psycopg beta_observation without URL options')
+    schema='beta_observation_'+uuid4().hex
+    admin,_=factory(url.render_as_string(hide_password=False))
+    with admin.begin() as connection:connection.execute(CreateSchema(schema))
+    scoped=url.update_query_dict({'options':'-csearch_path='+schema})
+    engine,sessions=factory(scoped.render_as_string(hide_password=False))
+    return engine,sessions,{'type':'PostgreSQL','database':url.database,'schema':schema,
+                            'isolated':True,'retained_for_review':True}
+
+
 class SyntheticProvider:
     def __init__(self,_):self.round=0
     async def stream(self,system,messages,*args):
@@ -37,12 +57,12 @@ class SyntheticProvider:
             yield {'type':'text','text':'Synthetic observation: two calendar days.'}
 
 
-async def observe(seconds,output):
+async def observe(seconds,output,postgres_url=None):
     import psutil
     output=output.resolve()
     output.mkdir(parents=True,exist_ok=False)
     os.environ['PAID_MODELS_ENABLED']='false'
-    engine,sessions=factory('sqlite:///'+str(output/'observation.db').replace('\\','/'))
+    engine,sessions,database=observation_store(output,postgres_url)
     Base.metadata.create_all(engine)
     with sessions() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('empty-observation'),{}))
@@ -63,9 +83,10 @@ async def observe(seconds,output):
     stop=asyncio.Event();started=time.monotonic();deadline=started+seconds
     samples=[];latencies=[];errors=[];submitted=[];process=psutil.Process()
     process.cpu_percent()
-    report={'synthetic_provider':True,'database':'isolated SQLite','seconds_requested':seconds,
+    report={'synthetic_provider':True,'database':database,'seconds_requested':seconds,
         'source_commit':__import__('subprocess').check_output(['git','rev-parse','HEAD'],text=True).strip(),
-        'complete':False,'pid':os.getpid(),'limitations':['Not real model quality or latency','Not PostgreSQL concurrency','Not public HTTP/SSE acceptance']}
+        'complete':False,'pid':os.getpid(),'limitations':['Not real model quality or latency','Not public HTTP/SSE acceptance',
+            *(['Not PostgreSQL concurrency'] if not postgres_url else ['Local isolated PostgreSQL, not target server resource acceptance'])]}
     def save():
         report.update(elapsed_seconds=time.monotonic()-started,samples=samples,latencies=latencies,errors=errors,submitted=len(submitted))
         temp=output/'report.tmp';temp.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8');temp.replace(output/'report.json')
@@ -142,6 +163,9 @@ async def observe(seconds,output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--seconds',type=int,default=1800);parser.add_argument('--output',type=Path)
+    parser.add_argument('--postgres-url-env',help='Environment variable containing a local isolated beta_observation PostgreSQL URL')
     args=parser.parse_args()
     if args.seconds<10:parser.error('At least 10 seconds required')
-    asyncio.run(observe(args.seconds,args.output or Path('private')/('scheduler-observation-'+uuid4().hex)))
+    postgres_url=os.environ.get(args.postgres_url_env) if args.postgres_url_env else None
+    if args.postgres_url_env and not postgres_url:parser.error('Named PostgreSQL URL variable is empty')
+    asyncio.run(observe(args.seconds,args.output or Path('private')/('scheduler-observation-'+uuid4().hex),postgres_url))

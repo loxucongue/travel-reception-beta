@@ -1,0 +1,13 @@
+{
+  "purpose": "Verify two interactive sessions plus background work against PostgreSQL rather than treating earlier SQLite evidence as equivalent",
+  "implementation": "observe_scheduler accepts a named environment variable for an isolated local PostgreSQL URL. Requires postgresql+psycopg, localhost and database beta_observation with no caller-specified URL options. Every run creates a distinct schema; no existing schema is dropped or reused. Passwords are not written to reports.",
+  "checks": "5 free tests passed: remote host, application DB, injected connection options and wrong driver rejected before connection; separate runs get separate schemas with intact credentials and credential-free report metadata",
+  "environment": "Docker Desktop was started using a hidden process. Docker daemon did not answer a bounded 12-second health query. No container or PostgreSQL database was created by this attempt.",
+  "thirty_minute_postgres_run": "not_started",
+  "limitations": [
+    "Even when local PostgreSQL synthetic observation passes it will not establish target-server resource or public HTTP/SSE acceptance",
+    "Synthetic latency is not real model latency",
+    "Paid model baseline continues independently; no competing paid jobs started"
+  ],
+  "deployed": false
+}
