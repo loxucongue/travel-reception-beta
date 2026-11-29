@@ -89,6 +89,8 @@ class CatalogService:
             if p.conditions:
                 # Conditional prices require a typed executable price rule; free prose is not arithmetic authority.
                 missing.add('conditional_price_confirmation'); continue
+            if p.calculation and p.calculation.status != 'approved':
+                missing.add('approved_price_calculation'); continue
             eligibility = p.eligibility
             if eligibility:
                 if eligibility.status != 'approved':
@@ -108,6 +110,8 @@ class CatalogService:
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
             offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
                            'total': str(total), 'departure': departure, 'party_size': party_size,
+                           'calculation': p.calculation.model_dump(mode='json') if p.calculation else None,
+                           'adjustments_already_included': True,
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
                 'missing': sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price'])),

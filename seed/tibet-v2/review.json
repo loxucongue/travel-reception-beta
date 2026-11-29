@@ -1,67 +1,259 @@
 [
   {
     "offer_id": "peach_11d_2027:shared-2027-0-1",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:shared-2027-0-2",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:shared-2027-0-3",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:shared-2027-0-4",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:private-2027-0-4",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true,
+      "private_supplement_cny": 400
+    }
   },
   {
     "offer_id": "peach_11d_2027:shared-2027-0-5",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:shared-2027-0-6",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 400,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_11d_2027:private-2027-0-6",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 400,
+      "no_extra_discount": true,
+      "private_supplement_cny": 0
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-1",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-2",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-3",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 0,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-4",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:private-2027-0-4",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true,
+      "private_supplement_cny": 400
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-5",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 200,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:shared-2027-0-6",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [
+        4,
+        5,
+        6,
+        0
+      ],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 400,
+      "no_extra_discount": true
+    }
   },
   {
     "offer_id": "peach_9d_2027:private-2027-0-6",
-    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+    "reason": "verified source formula migrated; business approval still required",
+    "classification": "price_calculation",
+    "original_conditions": {
+      "weekdays": [],
+      "minimum_notice_days": 30,
+      "private_departure_min_party_size": 4,
+      "discount_applied_cny": 400,
+      "no_extra_discount": true,
+      "private_supplement_cny": 0
+    }
   },
   {
     "offer_id": "tibet_essence_8d:band-0-2027-0-0",

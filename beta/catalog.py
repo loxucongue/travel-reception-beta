@@ -71,6 +71,23 @@ class PriceEligibility(Document):
         return self
 
 
+class PriceAdjustment(Document):
+    label: str = Field(min_length=1)
+    amount: Decimal = Field(allow_inf_nan=False)
+
+
+class PriceCalculation(Document):
+    """Explains the final unit price; adjustments are already included, never applied twice."""
+    base_amount: Decimal = Field(ge=0, allow_inf_nan=False)
+    adjustments: list[PriceAdjustment] = Field(default_factory=list)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
+
+    @property
+    def final_amount(self):
+        return self.base_amount + sum((a.amount for a in self.adjustments), Decimal(0))
+
+
 class CatalogPrice(Document):
     schema_version: Literal[2] = 2
     id: str
@@ -89,6 +106,7 @@ class CatalogPrice(Document):
     children: Literal['included', 'separate_quote', 'unknown'] = 'unknown'
     conditions: list[CatalogFact] = Field(default_factory=list)
     eligibility: PriceEligibility | None = None
+    calculation: PriceCalculation | None = None
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
 
@@ -98,6 +116,8 @@ class CatalogPrice(Document):
             raise ValueError('Invalid party interval')
         if self.valid_from and self.valid_until and self.valid_from > self.valid_until:
             raise ValueError('Invalid validity interval')
+        if self.calculation and (self.amount is None or self.calculation.final_amount != self.amount or self.calculation.final_amount < 0):
+            raise ValueError('Price calculation must equal final unit amount')
         if self.audience == 'customer' and self.kind == 'settlement':
             raise ValueError('Settlement prices must remain internal')
         return self

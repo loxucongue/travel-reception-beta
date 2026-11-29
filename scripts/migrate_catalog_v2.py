@@ -1,5 +1,6 @@
 """One-time conversion, not a runtime compatibility path. Approval is never inferred."""
 import hashlib
+from decimal import Decimal
 import json
 from pathlib import Path
 import sys
@@ -10,6 +11,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def stable(value): return hashlib.sha256(value.encode()).hexdigest()[:20]
+
+
+def verified_calculation(offer):
+    """Convert only a structurally explicit source formula; never interpret free text."""
+    conditions = offer['conditions']
+    keys = {'weekdays','minimum_notice_days','private_departure_min_party_size',
+            'discount_applied_cny','no_extra_discount','private_supplement_cny'}
+    if set(conditions)-keys or conditions.get('no_extra_discount') is not True or offer['currency']!='CNY':
+        return None
+    if offer['party_min'] != offer['party_max']:
+        return None
+    source = offer['evidence'][0]
+    root = (ROOT/'seed/legacy').resolve()
+    path = (root/source['source_id']).resolve()
+    if not path.is_relative_to(root) or not path.is_file(): return None
+    if hashlib.sha256(path.read_bytes()).hexdigest() != source.get('sha256'): return None
+    from scripts.audit_tibet_evidence import pointer
+    raw = pointer(json.loads(path.read_text(encoding='utf-8-sig')),source['pointer'])
+    if not isinstance(raw,dict) or 'base_price_cny' not in raw or 'discount_progression' not in raw: return None
+    rule=raw['discount_progression']; people=offer['party_min']
+    if set(rule)!={'starts_at','party_size_step','amount_step_cny'} or rule['party_size_step']<=0: return None
+    discount=Decimal(str(rule['amount_step_cny'])) * max(0,(people-rule['starts_at'])//rule['party_size_step']+1)
+    if discount != Decimal(str(conditions.get('discount_applied_cny',-1))): return None
+    supplement=Decimal(0)
+    if offer['service_mode']=='private':
+        if people < conditions.get('private_departure_min_party_size',people+1): return None
+        value=raw.get('private_supplements_per_person',{}).get(str(people))
+        if value is None or Decimal(str(value)) != Decimal(str(conditions.get('private_supplement_cny',-1))): return None
+        supplement=Decimal(str(value))
+    elif offer['service_mode']!='shared': return None
+    base=Decimal(str(raw['base_price_cny']))
+    if base+supplement-discount!=Decimal(str(offer['per_person'])): return None
+    return {'base_amount':str(base),'adjustments':[
+        {'label':'独立成团加价','amount':str(supplement)},
+        {'label':'人数优惠（已计入）','amount':str(-discount)}],
+        'evidence':offer['evidence'],'status':'imported'}
 
 
 def convert(legacy, materials):
@@ -55,6 +92,12 @@ def convert(legacy, materials):
             duration_days={'state':'known','value':route['days'],'evidence':[evidence]} if route.get('days') else {}))
     for offer in legacy['offers']:
         raw_conditions = dict(offer['conditions'])
+        calculation = verified_calculation(offer)
+        if calculation:
+            for key in ('private_departure_min_party_size','discount_applied_cny','no_extra_discount','private_supplement_cny'):
+                raw_conditions.pop(key,None)
+            reviews.append({'offer_id':offer['id'],'reason':'verified source formula migrated; business approval still required',
+                            'classification':'price_calculation','original_conditions':offer['conditions']})
         eligibility = None
         date_conditions = {k: raw_conditions.pop(k) for k in ('weekdays', 'minimum_notice_days') if k in raw_conditions}
         if date_conditions:
@@ -64,7 +107,7 @@ def convert(legacy, materials):
         prices.append(CatalogPrice(id=offer['id'],product_id=offer['route_id'],supplier_id='legacy-operator',audience='customer',
             kind='retail',amount=offer['per_person'],currency=offer['currency'],unit='person',valid_from=offer['valid_from'],
             valid_until=offer['valid_until'],party_min=offer['party_min'],party_max=offer['party_max'],group_type=offer['service_mode'],
-            evidence=offer['evidence'],status=offer['status'],conditions=conditions,eligibility=eligibility))
+            evidence=offer['evidence'],status=offer['status'],conditions=conditions,eligibility=eligibility,calculation=calculation))
         if conditions or offer.get('pricing_basis') == 'current_reference':
             reviews.append({'offer_id':offer['id'],'reason':'existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped'})
     for material in materials:

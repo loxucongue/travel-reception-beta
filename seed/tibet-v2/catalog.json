@@ -14132,39 +14132,7 @@
       "party_max": 1,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-1-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14175,6 +14143,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14215,39 +14210,7 @@
       "party_max": 2,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-2-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14258,6 +14221,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14298,39 +14288,7 @@
       "party_max": 3,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-3-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14341,6 +14299,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14381,39 +14366,7 @@
       "party_max": 4,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-4-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14424,6 +14377,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14464,45 +14444,39 @@
       "party_max": 4,
       "group_type": "private",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:private-2027-0-4-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true,
-            "private_supplement_cny": 400
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "400"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14543,39 +14517,7 @@
       "party_max": 5,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-5-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14586,6 +14528,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14626,39 +14595,7 @@
       "party_max": 6,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:shared-2027-0-6-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 400,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14669,6 +14606,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-400"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14709,45 +14673,39 @@
       "party_max": 6,
       "group_type": "private",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027:private-2027-0-6-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 400,
-            "no_extra_discount": true,
-            "private_supplement_cny": 0
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_11d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "12780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-400"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14788,39 +14746,7 @@
       "party_max": 1,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-1-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14831,6 +14757,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14871,39 +14824,7 @@
       "party_max": 2,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-2-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14914,6 +14835,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -14954,39 +14902,7 @@
       "party_max": 3,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-3-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 0,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -14997,6 +14913,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "0"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15037,39 +14980,7 @@
       "party_max": 4,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-4-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -15080,6 +14991,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15120,45 +15058,39 @@
       "party_max": 4,
       "group_type": "private",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:private-2027-0-4-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true,
-            "private_supplement_cny": 400
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "400"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15199,39 +15131,7 @@
       "party_max": 5,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-5-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 200,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -15242,6 +15142,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-200"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15282,39 +15209,7 @@
       "party_max": 6,
       "group_type": "shared",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:shared-2027-0-6-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 400,
-            "no_extra_discount": true
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [
@@ -15325,6 +15220,33 @@
         ],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-400"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15365,45 +15287,39 @@
       "party_max": 6,
       "group_type": "private",
       "children": "unknown",
-      "conditions": [
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027:private-2027-0-6-conditions",
-          "key": "pricing_conditions",
-          "value": {
-            "private_departure_min_party_size": 4,
-            "discount_applied_cny": 400,
-            "no_extra_discount": true,
-            "private_supplement_cny": 0
-          },
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/party_pricing",
-              "quote": "",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        }
-      ],
+      "conditions": [],
       "eligibility": {
         "schema_version": 1,
         "weekdays": [],
         "minimum_notice_days": 30,
         "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/peach_9d_2027/route-package.json",
+            "pointer": "/party_pricing",
+            "quote": "",
+            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "imported"
+      },
+      "calculation": {
+        "schema_version": 1,
+        "base_amount": "10780",
+        "adjustments": [
+          {
+            "schema_version": 1,
+            "label": "独立成团加价",
+            "amount": "0"
+          },
+          {
+            "schema_version": 1,
+            "label": "人数优惠（已计入）",
+            "amount": "-400"
+          }
+        ],
         "evidence": [
           {
             "schema_version": 1,
@@ -15520,6 +15436,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -15624,6 +15541,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -15728,6 +15646,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -15832,6 +15751,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -15936,6 +15856,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16014,6 +15935,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16120,6 +16042,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16226,6 +16149,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16332,6 +16256,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16438,6 +16363,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16564,6 +16490,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16689,6 +16616,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16814,6 +16742,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -16940,6 +16869,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17065,6 +16995,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17190,6 +17121,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17316,6 +17248,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17441,6 +17374,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17566,6 +17500,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17692,6 +17627,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17817,6 +17753,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -17942,6 +17879,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18020,6 +17958,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18107,6 +18046,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18194,6 +18134,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18272,6 +18213,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18350,6 +18292,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18428,6 +18371,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18506,6 +18450,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18584,6 +18529,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18662,6 +18608,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,
@@ -18740,6 +18687,7 @@
         ],
         "status": "imported"
       },
+      "calculation": null,
       "evidence": [
         {
           "schema_version": 1,

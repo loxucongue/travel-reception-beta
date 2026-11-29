@@ -14,7 +14,8 @@ def test_tibet_graph_is_isolated_unapproved_and_price_conditions_preserved():
     assert len(graph.prices)==48
     for price in graph.prices:
         original=originals[price.id]
-        restored={}
+        migrated=next((r for r in reviews if r.get('offer_id')==price.id and r.get('classification')=='price_calculation'),None)
+        restored=dict(migrated['original_conditions']) if migrated else {}
         for condition in price.conditions:
             restored.update(condition.value)
         for key in ('weekdays','minimum_notice_days'):
