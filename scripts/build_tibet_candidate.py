@@ -45,6 +45,19 @@ def build():
     for route in routes:
         if not route.get('itinerary_days'):
             reviews.append({'route_id': route['id'], 'reason': 'daily itinerary not extracted; do not invent modules'})
+    decision_file = ROOT/'seed/tibet-v2/separation-review.json'
+    if decision_file.exists():
+        for decision in json.loads(decision_file.read_text(encoding='utf8'))['decisions']:
+            entity = next(e for e in graph.entities if e.id == decision['entity_id'])
+            fact = next(f for f in entity.facts if f.id == decision['fact_id'])
+            if fact.value != decision['expected_value'] or fact.evidence[0].sha256 != decision['source_sha256']:
+                raise ValueError('Separation review is stale; review the changed source')
+            if decision['classification'] != 'method_candidate':
+                raise ValueError('Unknown separation classification')
+            entity.facts = [f for f in entity.facts if f.id != fact.id]
+            reviews.append({'entity_id':entity.id, 'fact_id':fact.id, 'reason':decision['reason'],
+                            'classification':'method_candidate', 'original':fact.model_dump(mode='json'),
+                            'status':'pending_review'})
     return graph, reviews
 
 

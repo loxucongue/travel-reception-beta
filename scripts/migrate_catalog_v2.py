@@ -38,7 +38,7 @@ def convert(legacy, materials):
                                     'reason': 'extracted quote is not an exact source span',
                                     'candidate': quote})
                     continue
-                facts.append(CatalogFact(id=fact['id']+f'-{index}',key=fact['topic'],value=quote,evidence=fact['evidence'],
+                facts.append(CatalogFact(id=fact['id']+f'-{index}',key=fact['topic'],value=quote,evidence=[{**item, 'quote':quote} for item in fact['evidence']],
                     audience='customer',status=fact['status'],scope={'product_ids':[route['id']]}))
         modules = []
         for day in route.get('itinerary_days', []):

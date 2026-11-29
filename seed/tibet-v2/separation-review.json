@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "business_approval": false,
+  "decisions": [
+    {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "route.shared.potala_culture-0",
+      "expected_value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+      "source_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "route.shared.barkhor_culture-0",
+      "expected_value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+      "source_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "peach_11d_2027.basum_tsozong-2",
+      "expected_value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+      "source_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "peach_11d_2027.basum_tsozong-3",
+      "expected_value": "即時開放時間、法會或其他未確認安排另核實。",
+      "source_sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.shared.potala_culture-0",
+      "expected_value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+      "source_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.shared.barkhor_culture-0",
+      "expected_value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+      "source_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "peach_9d_2027.basum_tsozong-2",
+      "expected_value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+      "source_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "peach_9d_2027.basum_tsozong-3",
+      "expected_value": "即時開放時間、法會或其他未確認安排另核實。",
+      "source_sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "classification": "method_candidate",
+      "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实"
+    }
+  ]
+}

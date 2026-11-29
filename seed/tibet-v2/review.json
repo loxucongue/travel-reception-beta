@@ -202,5 +202,293 @@
   {
     "route_id": "tibet_winter_8d",
     "reason": "daily itinerary not extracted; do not invent modules"
+  },
+  {
+    "entity_id": "peach_11d_2027",
+    "fact_id": "route.shared.potala_culture-0",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "route.shared.potala_culture-0",
+      "key": "potala_culture",
+      "value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_11d_2027/route-package.json",
+          "pointer": "/knowledge_facts/16",
+          "quote": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_11d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_11d_2027",
+    "fact_id": "route.shared.barkhor_culture-0",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "route.shared.barkhor_culture-0",
+      "key": "barkhor_culture",
+      "value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_11d_2027/route-package.json",
+          "pointer": "/knowledge_facts/17",
+          "quote": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_11d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_11d_2027",
+    "fact_id": "peach_11d_2027.basum_tsozong-2",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "peach_11d_2027.basum_tsozong-2",
+      "key": "basum_tsozong",
+      "value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_11d_2027/route-package.json",
+          "pointer": "/knowledge_facts/20",
+          "quote": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_11d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_11d_2027",
+    "fact_id": "peach_11d_2027.basum_tsozong-3",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "peach_11d_2027.basum_tsozong-3",
+      "key": "basum_tsozong",
+      "value": "即時開放時間、法會或其他未確認安排另核實。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_11d_2027/route-package.json",
+          "pointer": "/knowledge_facts/20",
+          "quote": "即時開放時間、法會或其他未確認安排另核實。",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_11d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_9d_2027",
+    "fact_id": "route.shared.potala_culture-0",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "route.shared.potala_culture-0",
+      "key": "potala_culture",
+      "value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_9d_2027/route-package.json",
+          "pointer": "/knowledge_facts/15",
+          "quote": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_9d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_9d_2027",
+    "fact_id": "route.shared.barkhor_culture-0",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "route.shared.barkhor_culture-0",
+      "key": "barkhor_culture",
+      "value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_9d_2027/route-package.json",
+          "pointer": "/knowledge_facts/16",
+          "quote": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_9d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_9d_2027",
+    "fact_id": "peach_9d_2027.basum_tsozong-2",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "peach_9d_2027.basum_tsozong-2",
+      "key": "basum_tsozong",
+      "value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_9d_2027/route-package.json",
+          "pointer": "/knowledge_facts/19",
+          "quote": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_9d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
+  },
+  {
+    "entity_id": "peach_9d_2027",
+    "fact_id": "peach_9d_2027.basum_tsozong-3",
+    "reason": "接待边界或回答方法，不是景点自身事实；保留待审，不注入有效产品事实",
+    "classification": "method_candidate",
+    "original": {
+      "schema_version": 1,
+      "id": "peach_9d_2027.basum_tsozong-3",
+      "key": "basum_tsozong",
+      "value": "即時開放時間、法會或其他未確認安排另核實。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/peach_9d_2027/route-package.json",
+          "pointer": "/knowledge_facts/19",
+          "quote": "即時開放時間、法會或其他未確認安排另核實。",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "scope": {
+        "schema_version": 1,
+        "supplier_ids": [],
+        "destination_ids": [],
+        "product_ids": [
+          "peach_9d_2027"
+        ],
+        "service_modes": []
+      },
+      "audience": "customer",
+      "status": "imported",
+      "valid_from": null,
+      "valid_until": null
+    },
+    "status": "pending_review"
   }
 ]

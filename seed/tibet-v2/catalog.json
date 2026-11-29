@@ -1329,7 +1329,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "business-feedback-AI-20260911#tips",
+              "quote": "我们建议导游司机，每人每天30元人民币。团费不包含小费。未明确导游与司机分别还是合计计费，不据此计算整趟总额。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1358,7 +1358,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "business-feedback-AI-20260911#route-11-scope",
+              "quote": "這條11日行程沒有安排納木錯，重點是桃花秘境與珠峰大本營。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1387,7 +1387,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "business-feedback-AI-20260911#route-11-scope",
+              "quote": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。其他未列景点不能推测包含。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1416,7 +1416,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "route.11.departure",
+              "quote": "2027桃花线路出发区间为3月20日至4月10日。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1445,7 +1445,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "從林芝低海拔入藏",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1474,7 +1474,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則以及珠峰大本營】",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1503,7 +1503,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route.11.days",
+              "quote": "11日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8乌拉山口、绒布寺、珠峰大本营；D9嘉措拉山口、萨迦寺、日喀则；D10扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D11拉萨送机或送火车。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1532,7 +1532,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "這是絨布旅館的住宿環境，有獨立廁所以及供氧，不過真的是限量喔！！！！",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1561,7 +1561,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "route.11.departure",
+              "quote": "11日线路出发区间为3月20日至4月10日，每周五、六、日、一出发。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1590,7 +1590,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A37:C39;A41（包含项沿用既有线路资料）",
+              "quote": "出發時間：3/20-4/10（每週五、六、日、一發團）",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1619,7 +1619,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A37:C39;A41（包含项沿用既有线路资料）",
+              "quote": "標準6人小團：人民幣12,780元/人（兩人一房，一個人住一間須補單房差人民幣3,200元）",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1648,7 +1648,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A37:C39;A41（包含项沿用既有线路资料）",
+              "quote": "4人獨立成團每人加400元；6人獨立成團按原價。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1677,7 +1677,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A37:C39;A41（包含项沿用既有线路资料）",
+              "quote": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1706,7 +1706,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A37:C39;A41（包含项沿用既有线路资料）",
+              "quote": "不含：機票、正餐、小費",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1735,7 +1735,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "除了波密和珠峰地區以外，其他住宿安排都升級為國際品牌希爾頓飯店",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1764,7 +1764,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "因為桃花節不加價升級6小團！",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1793,7 +1793,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "車型則是2025年最新車，用VIP航空座椅車，每個人都有自己的大座位，並且有自帶製氧機",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1822,7 +1822,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "這台車除了前面有緊急醫療氧氣鋼瓶！還特別裝了大家都可以吸的彌散式氧氣",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1851,7 +1851,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
+              "quote": "我們的拼團升級為滿2人發團、6人滿團~",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1880,7 +1880,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41",
+              "quote": "標準6人團報價；4人獨立成團每人加400元，6人獨立成團按原價。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1909,65 +1909,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "website-7693-full/01-peach-everest-11d/content.md",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_11d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "route.shared.potala_culture-0",
-          "key": "potala_culture",
-          "value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/knowledge_facts/16",
-              "quote": "https://whc.unesco.org/en/list/707",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_11d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "route.shared.barkhor_culture-0",
-          "key": "barkhor_culture",
-          "value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/knowledge_facts/17",
-              "quote": "https://china2go.com/barkhor-street/",
+              "quote": "親自帶大家去財神廟-扎基寺參觀！",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -1996,7 +1938,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "春節、勞動節、十一團期價格另外計算。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2025,7 +1967,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "一般日期按原價與已確認人數計算最終每人價：1–3人無多人優惠，4–5人每人減200元，6–7人每人減400元，8–9人每人減600元，10–11人每人減800元；之後每增加2人，每人優惠再增加200元。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2054,7 +1996,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "4人獨團原價每人加400元，6人獨團按原價，再套上述人數優惠。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2083,7 +2025,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "不另扣早鳥、不從舊活動價再次折減；可依本線已配置的每人優惠簡短解釋價差，最終價已含優惠，不重複扣減；不展示早鳥或截止日。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2112,7 +2054,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "本規則僅作本線依據，其他線路須查其自己的報價政策。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2141,7 +2083,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "5人拼團適用4人優惠檔，不因奇數人數交接。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2170,7 +2112,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "獨團加價與多人優惠是不同規則，不能把4人獨團加價推到5人；7人以上仍需顧問安排。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2199,7 +2141,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "已發且仍有效的舊拼團低價承諾保留，不疊加折扣。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2228,7 +2170,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "business-feedback-20261011#quotation-exclusions",
+              "quote": "团费范围：不含機票、午晚餐、小費、個人花費。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2257,7 +2199,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "措宗寺（也常寫錯宗寺、错宗寺）位於巴松錯／巴松措湖心島。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2286,65 +2228,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_11d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027.basum_tsozong-2",
-          "key": "basum_tsozong",
-          "value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/knowledge_facts/20",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
-              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_11d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "peach_11d_2027.basum_tsozong-3",
-          "key": "basum_tsozong",
-          "value": "即時開放時間、法會或其他未確認安排另核實。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_11d_2027/route-package.json",
-              "pointer": "/knowledge_facts/20",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "本線含巴松措，會逛湖心島；寺廟開放時導遊會帶大家逛，冬季較多時間關閉。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2373,7 +2257,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/21",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2402,7 +2286,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/21",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2431,7 +2315,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "實際觀星需視當天天氣而定。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2460,7 +2344,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "拍攝日期未核實，不稱這幾天、今天或近期實拍；不保證每次出發有星空或一定可觀星；不承諾本次行程夜宿珠峰大本營；不向不含珠峰的桃花9日、冬遊冰川8日推薦此景為本線內容",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2489,7 +2373,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們堅持0購物、0隱藏消費，不安排氧氣店、高反「醫生」打針、藏藥、天珠唐卡等購物點。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2518,7 +2402,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "承諾會白紙黑字寫進正規旅遊合同裡，讓您玩得安心、放心！",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2547,7 +2431,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "0隱藏消費不代表費用全包；明列不含項目仍依本線報價及合同。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2576,7 +2460,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2605,7 +2489,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2634,7 +2518,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2663,7 +2547,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "仍須核對本線開放日期。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2692,7 +2576,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2721,7 +2605,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/25",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2750,7 +2634,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/25",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2779,7 +2663,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/25",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2808,7 +2692,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/25",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2837,7 +2721,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/26",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "桃花節期間可看秀巴古堡、桃花與雪山；這條11天還會上珠峰。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2866,7 +2750,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/26",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團的日期、天數與景點可以和顧問討論。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -2895,7 +2779,7 @@
               "schema_version": 1,
               "source_id": "1/peach_11d_2027/route-package.json",
               "pointer": "/knowledge_facts/26",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
               "source_kind": "legacy_release"
             }
@@ -4054,7 +3938,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "business-feedback-AI-20260911#tips",
+              "quote": "我们建议导游司机，每人每天30元人民币。团费不包含小费。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4083,7 +3967,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "business-feedback-AI-20260911#tips",
+              "quote": "未明确导游与司机分别还是合计计费，不据此计算整趟总额。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4112,7 +3996,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "business-feedback-AI-20260911#route-9-scope",
+              "quote": "這條9日行程不安排納木錯，也不去珠峰，重點是桃花秘境和西藏經典景點。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4141,7 +4025,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "business-feedback-AI-20260911#route-9-scope",
+              "quote": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4170,7 +4054,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "business-feedback-AI-20260911#route-9-scope",
+              "quote": "其他未列景点不能推测包含。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4199,7 +4083,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "route.9.departure",
+              "quote": "2027桃花线路出发区间为3月20日至4月10日。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4228,7 +4112,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "9日的桃花節行程",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4257,7 +4141,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "從林芝低海拔入藏",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4286,7 +4170,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則】",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4315,7 +4199,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route.9.days",
+              "quote": "9日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D9拉萨送机或送火车。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4344,7 +4228,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "route.9.departure",
+              "quote": "9日线路出发区间为3月20日至4月10日，每周五、六、日、一出发。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4373,7 +4257,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A33:C35;A41（包含项沿用既有线路资料）",
+              "quote": "【西藏桃花節9日遊（不上珠峰）】\n\n出發時間：3/20-4/10（每週五、六、日、一發團）\n標準6人小團：人民幣10,780元/人（兩人一房，一個人住一間須補單房差人民幣2,700元）\n4人獨立成團每人加400元；6人獨立成團按原價。\n包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票\n不含：機票、正餐、小費",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4402,7 +4286,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "route.shared.peach_highlights",
+              "quote": "桃花线路页面介绍包括嘎拉桃花村、波密桃花沟、帕邦喀寺、秀巴古堡等桃花及沿线景点。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4431,7 +4315,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "除了波密地區以外，其他住宿安排都升級為國際品牌希爾頓飯店喔！",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4460,7 +4344,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "12小時提供85-90%濃度的氧氣",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4489,7 +4373,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "因為桃花節不加價升級6小團！",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4518,7 +4402,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "車型則是2025年最新車，用VIP航空座椅車，每個人都有自己的大座位，並且有自帶製氧機",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4547,7 +4431,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "這台車除了前面有緊急醫療氧氣鋼瓶！還特別裝了大家都可以吸的彌散式氧氣",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4576,7 +4460,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "route.shared.landmarks",
+              "quote": "桃花线路资料包括布达拉宫、大昭寺、八廓街及扎基寺等拉萨景点。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4605,7 +4489,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "website-7693-full/02-peach-9d/content.md",
+              "quote": "我們的拼團升級為滿2人發團、6人滿團~",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4634,7 +4518,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41",
+              "quote": "標準6人團報價；4人獨立成團每人加400元，6人獨立成團按原價。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4663,65 +4547,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "website-7693-full/02-peach-9d/content.md",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_9d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "route.shared.potala_culture-0",
-          "key": "potala_culture",
-          "value": "這是背景介紹，不是保證每個展廳都開放或行程增設參觀項目。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/knowledge_facts/15",
-              "quote": "https://whc.unesco.org/en/list/707",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_9d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "route.shared.barkhor_culture-0",
-          "key": "barkhor_culture",
-          "value": "介紹文化與老城生活，不承諾購物安排或宗教效果。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/knowledge_facts/16",
-              "quote": "https://china2go.com/barkhor-street/",
+              "quote": "以及我們家因為走的是純玩小團之深度行程，所以是親自帶大家去財神廟-扎基寺參觀！",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4750,7 +4576,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "春節、勞動節、十一團期價格另外計算。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4779,7 +4605,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "一般日期按原價與已確認人數計算最終每人價：1–3人無多人優惠，4–5人每人減200元，6–7人每人減400元，8–9人每人減600元，10–11人每人減800元；之後每增加2人，每人優惠再增加200元。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4808,7 +4634,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "4人獨團原價每人加400元，6人獨團按原價，再套上述人數優惠。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4837,7 +4663,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "不另扣早鳥、不從舊活動價再次折減；",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4866,7 +4692,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "最終價已含優惠，不重複扣減；",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4895,7 +4721,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "本規則僅作本線依據，其他線路須查其自己的報價政策。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4924,7 +4750,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "5人拼團適用4人優惠檔，不因奇數人數交接。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4953,7 +4779,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "獨團加價與多人優惠是不同規則，不能把4人獨團加價推到5人；7人以上仍需顧問安排。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -4982,7 +4808,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "2027-售價表總表-1002.xlsx#西藏!A41；2026-10-25用戶確認多人優惠按每人扣減；麗麗2026-10-24報價格式；2026-10-26用戶確認奇數人數使用已達到的優惠檔位，按每人扣減並以此類推",
+              "quote": "已發且仍有效的舊拼團低價承諾保留，不疊加折扣。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5011,7 +4837,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "business-feedback-20261011#quotation-exclusions",
+              "quote": "团费范围：不含機票、午晚餐、小費、個人花費。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5040,7 +4866,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "措宗寺（也常寫錯宗寺、错宗寺）位於巴松錯／巴松措湖心島。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5069,65 +4895,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_9d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027.basum_tsozong-2",
-          "key": "basum_tsozong",
-          "value": "不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/knowledge_facts/19",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
-              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "peach_9d_2027"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
-          "id": "peach_9d_2027.basum_tsozong-3",
-          "key": "basum_tsozong",
-          "value": "即時開放時間、法會或其他未確認安排另核實。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/peach_9d_2027/route-package.json",
-              "pointer": "/knowledge_facts/19",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "本線含巴松措，會逛湖心島；寺廟開放時導遊會帶大家逛，冬季較多時間關閉。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5156,7 +4924,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5185,7 +4953,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5214,7 +4982,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/21",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們堅持0購物、0隱藏消費，不安排氧氣店、高反「醫生」打針、藏藥、天珠唐卡等購物點。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5243,7 +5011,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/21",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "0隱藏消費不代表費用全包；明列不含項目仍依本線報價及合同。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5272,7 +5040,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5301,7 +5069,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5330,7 +5098,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5359,7 +5127,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "仍須核對本線開放日期。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5388,7 +5156,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/22",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5417,7 +5185,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5446,7 +5214,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5475,7 +5243,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5504,7 +5272,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5533,7 +5301,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "這條桃花9天不上珠峰，一樣能看秀巴古堡、桃花與沿途雪山。獨團可以和顧問討論步調及安排。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5562,7 +5330,7 @@
               "schema_version": 1,
               "source_id": "1/peach_9d_2027/route-package.json",
               "pointer": "/knowledge_facts/24",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
               "source_kind": "legacy_release"
             }
@@ -5721,7 +5489,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "user-zip-20261014/圖B-2・西藏8天精華地圖.png",
+              "quote": "這條西藏精華8日從拉薩進出，安排拉薩、日喀則及珠峰大本營，回程體驗拉日鐵路。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5750,7 +5518,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "user-zip-20261014/圖B-2・西藏8天精華地圖.png",
+              "quote": "行程圖列出的希爾頓住宿有珠峰例外：珠峰安排供氧絨布旅館。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5779,7 +5547,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "拉薩安排布達拉宮、大昭寺、八廓街、扎基寺和色拉寺；羊卓雍措、卡若拉冰川、白居寺、珠峰大本營、絨布寺（依政策）、薩迦寺、扎什倫布寺及拉日鐵路。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5808,7 +5576,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "包含入藏函等旅行證件辦理、門票及觀光車、回程拉日鐵路票、車、司機、中文導遊、接送、住宿及酒店早餐（珠峰簡易早）、旅行社責任險/車輛座位險/高原保障險50萬人民幣；醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5837,7 +5605,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。司機與導遊小費建議每人每天各人民幣30元，合計60元。此標準只適用本常規線，不能借桃花線的小費標準。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5866,7 +5634,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "滿2人發團，拼團最多6人，9座VIP車，2人一間；4人独立成团原價每人加400，6人独团原價",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5895,7 +5663,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "希爾頓系列供氧酒店，非冬季珠峰為供氧絨布旅館、獨立衛浴；12–2月絨布旅館關閉，改住山下珠峰小鎮。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5924,7 +5692,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "小鎮酒店名稱、房型及是否獨立衛浴尚未確認，不推斷與絨布相同或不同；",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5953,7 +5721,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "頁面將12小時與85-90%氧氣濃度列為待確認，不作保證；林芝分店以確認結果為準。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -5982,7 +5750,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "本表是2027年價格，其他年份需確認。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6011,7 +5779,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "入藏函按業務要求至少提前30天辦理；",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6040,7 +5808,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "65歲以上按行程要求提供醫師評估/健康報告；",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6069,7 +5837,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "75歲以上、5歲以下由顧問確認適合的替代線路",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6098,7 +5866,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "無購物寫入合約，有購物行為賠償5000元。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6127,7 +5895,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "Business feedback 2026-10-16 21:26 and 22:41-22:46",
+              "quote": "已確認春節指定拼團：2027-02-06出發，人民幣11,480元/人，兩人一間；僅限該日期，不代表庫存。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6156,7 +5924,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6185,7 +5953,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "不憑照片增加茶點規格、攝影張數或服裝套數",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6214,7 +5982,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "實際觀星需視當天天氣而定。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6243,7 +6011,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "不保證每次出發有星空或一定可觀星；不承諾本次行程夜宿珠峰大本營；不向不含珠峰的桃花9日、冬遊冰川8日推薦此景為本線內容",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6272,7 +6040,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們堅持0購物、0隱藏消費，不安排氧氣店、高反「醫生」打針、藏藥、天珠唐卡等購物點。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6301,7 +6069,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "承諾會白紙黑字寫進正規旅遊合同裡",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6330,7 +6098,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "使用邊界：圖片僅用於精華8日，不將圖中住宿、車型及天數承諾套用其他線路；0隱藏消費不是費用全包；明列不含的機票、午晚餐、小費等仍依報價及合同",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6359,7 +6127,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6388,7 +6156,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6417,7 +6185,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6446,7 +6214,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "仍須核對本線開放日期。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6475,7 +6243,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6504,7 +6272,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6533,7 +6301,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6562,7 +6330,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6591,7 +6359,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6620,7 +6388,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "這條8天包含拉薩與珠峰；你們自己一團，景點停留與住宿可以和顧問核對。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -6649,7 +6417,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -7687,7 +7455,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "林芝入藏、不上珠峰8日是獨立產品，不是拉薩進出且含珠峰的西藏精華8天，也不是冬遊冰川8天或桃花9日。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7716,7 +7484,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "林芝進、拉薩出。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7745,7 +7513,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D1林芝接機；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7774,7 +7542,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D2色季拉山遠眺南迦巴瓦峰、魯朗林海、扎西崗村及魯朗騎馬射箭；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7803,7 +7571,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D3秀巴古堡、巴松措湖心島、前往拉薩；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7832,7 +7600,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D4扎基寺、色拉寺；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7861,7 +7629,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D5布達拉宮、大昭寺、八廓街、景觀下午茶；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7890,7 +7658,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D6羊卓雍措、卡若拉冰川、白居寺、日喀則；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7919,7 +7687,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D7扎什倫布寺、拉日鐵路回拉薩；",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7948,7 +7716,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "D8拉薩送機或送火車。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -7977,7 +7745,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "林芝希爾頓系列、拉薩希爾頓惠庭、日喀則希爾頓，所有酒店有供氧，日喀則升級一晚五星。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8006,7 +7774,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "不上珠峰，不住絨布旅館。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8035,7 +7803,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "不能保證氧氣濃度或供氧時數。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8064,7 +7832,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "林芝入藏、先住林芝；不去珠峰但仍經色季拉山和卡若拉冰川，並非全程低海拔。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8093,7 +7861,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "供氧及不上珠峰都不保證不會高反；適合與否需個別評估。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8122,7 +7890,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "卡若拉最高海拔數字在業務頁標為待確認，不報5600米或其他猜測值。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8151,7 +7919,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "不作醫療適宜性判定或用藥指導。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8180,7 +7948,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "拼團滿2人發團、最多6人，9座VIP車。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8209,7 +7977,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "4位以上可獨立成團自選日期，仍受季節和長假條件限制；4位獨團每人加400元，6位獨團原價，5位加價未給不能推算。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8238,7 +8006,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "7位以上由顧問安排。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8267,7 +8035,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "獨行不等於單住。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8296,7 +8064,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "包含入藏函等旅行文件、行程內門票及觀光車、拉日鐵路票、車、司機、中文導遊、接送、住宿及每日酒店早餐、責任險/座位險及高原保障險50萬人民幣。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8325,7 +8093,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "隨車醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8354,7 +8122,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "包含布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡及魯朗騎馬射箭；體驗遇天氣/管制可能調整，藏曆新年騎馬射箭暫停。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8383,7 +8151,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人消費及行程外項目。司機和導遊小費建議每人每天各人民幣30元，共60元。石鍋雞可請導遊協助安排，不包含在團費內，不承諾特殊餐食一定可安排。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8412,7 +8180,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "價格表為2027年、人民幣每人、拼團兩人一間。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8441,7 +8209,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "入藏函按業務要求至少提前30天；不足30天由顧問確認。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8470,7 +8238,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "3/11–4/30本線不售；春節、五一、十一另計。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8499,7 +8267,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "1/2/12月先推薦已公布冬遊，堅持本線則顧問確認",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8528,7 +8296,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "route-releases/20261020-linzhi8/source/business-page.txt",
+              "quote": "純玩無購物，無購物約定寫入合約，違約依約賠償人民幣5000元。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8557,7 +8325,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8586,7 +8354,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。仍須核對本線開放日期。4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8615,7 +8383,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8644,7 +8412,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8673,7 +8441,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8702,7 +8470,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8731,7 +8499,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "這是巴松措湖心島。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8760,7 +8528,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "林芝8天從較低海拔進藏、不上珠峰，適合想把步調放慢的客人；仍須依身體狀況評估高原旅行。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8789,7 +8557,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_linzhi_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
               "source_kind": "legacy_release"
             }
@@ -8949,7 +8717,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "user-zip-20261014/圖A-2・10天林芝希爾頓行程.png",
+              "quote": "這條西藏全覽10日從林芝進、拉薩出，安排林芝、拉薩、日喀則及珠峰大本營，回程體驗拉日鐵路。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -8978,7 +8746,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "user-zip-20261014/圖A-2・10天林芝希爾頓行程.png",
+              "quote": "行程圖列出的希爾頓住宿有珠峰例外：珠峰安排供氧絨布旅館。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9007,7 +8775,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "拉薩安排布達拉宮、大昭寺、八廓街、扎基寺和色拉寺；羊卓雍措、卡若拉冰川、白居寺、珠峰大本營、絨布寺（依政策）、薩迦寺、扎什倫布寺及拉日鐵路。林芝另安排魯朗林海、秀巴古堡及巴松措。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9036,7 +8804,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "包含入藏函等旅行證件辦理、門票及觀光車、回程拉日鐵路票、車、司機、中文導遊、接送、住宿及酒店早餐（珠峰簡易早）、旅行社責任險/車輛座位險/高原保障險50萬人民幣；醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9065,7 +8833,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。司機與導遊小費建議每人每天各人民幣30元，合計60元。此標準只適用本常規線，不能借桃花線的小費標準。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9094,7 +8862,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "麗麗2026-11-08多人優惠及獨立成團確認；現行成團門檻配置",
+              "quote": "拼團滿2人發團、車輛容量最多6人，使用9座VIP車、兩人一房。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9123,7 +8891,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "麗麗2026-11-08多人優惠及獨立成團確認；現行成團門檻配置",
+              "quote": "車輛容量不是報名團型：本線6位一起報名按獨立成團安排、不拼其他旅客，可另選出發日期；4位可比較拼團與獨團。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9152,7 +8920,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "麗麗2026-11-08多人優惠及獨立成團確認；現行成團門檻配置",
+              "quote": "多人優惠與獨團加價均按group_pricing及日期由核價工具計算，不能把6位說成未折扣的普通拼團，也不能把季節基準價當最終價。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9181,7 +8949,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "麗麗2026-11-08多人優惠及獨立成團確認；現行成團門檻配置",
+              "quote": "5位獨團及7位以上的完整成本尚未配置，交顧問核價，不借4位或6位價格代答。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9210,7 +8978,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "希爾頓系列供氧酒店，非冬季珠峰為供氧絨布旅館、獨立衛浴；12–2月絨布旅館關閉，改住山下珠峰小鎮。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9239,7 +9007,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "小鎮酒店名稱、房型及是否獨立衛浴尚未確認",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9268,7 +9036,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "12小時與85-90%氧氣濃度列為待確認，不作保證；林芝分店以確認結果為準。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9297,7 +9065,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "本表是2027年價格，其他年份需確認。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9326,7 +9094,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "入藏函按業務要求至少提前30天辦理",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9355,7 +9123,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "65歲以上按行程要求提供醫師評估/健康報告；75歲以上、5歲以下由顧問確認適合的替代線路",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9384,7 +9152,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "website-1013-20261014/content.txt",
+              "quote": "無購物寫入合約，有購物行為賠償5000元。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9413,7 +9181,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "Business feedback 2026-10-16 21:26 and 22:41-22:46",
+              "quote": "已確認春節指定拼團：2027-02-10出發，人民幣12,980元/人，兩人一間；僅限該日期，不代表庫存。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9442,7 +9210,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "措宗寺（也常寫錯宗寺、错宗寺）位於巴松錯／巴松措湖心島。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9471,7 +9239,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "本線含巴松措，會逛湖心島；寺廟開放時導遊會帶大家逛，冬季較多時間關閉。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9500,7 +9268,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "不能保證某日開門、冬季一定關閉或全年開放。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9529,7 +9297,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9558,7 +9326,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "實際觀星需視當天天氣而定。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9587,7 +9355,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "不保證每次出發有星空或一定可觀星；不承諾本次行程夜宿珠峰大本營；不向不含珠峰的桃花9日、冬遊冰川8日推薦此景為本線內容",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9616,7 +9384,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們堅持0購物、0隱藏消費，不安排氧氣店、高反「醫生」打針、藏藥、天珠唐卡等購物點。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9645,7 +9413,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "0隱藏消費不代表費用全包；明列不含項目仍依本線報價及合同。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9674,7 +9442,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9703,7 +9471,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9732,7 +9500,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9761,7 +9529,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "仍須核對本線開放日期。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9790,7 +9558,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9819,7 +9587,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9848,7 +9616,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9877,7 +9645,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9906,7 +9674,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9935,7 +9703,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/16",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "10天從林芝進藏，一路到拉薩、珠峰，獨團可以討論日期、天數和想加的景點。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9964,7 +9732,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "既有tibet_overview_10d.included與excluded交通範圍摘錄",
+              "quote": "交通包含：9座VIP車、司機、接送機及回程拉日鐵路票。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -9993,7 +9761,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_overview_10d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "既有tibet_overview_10d.included與excluded交通範圍摘錄",
+              "quote": "不含往返西藏的機票或火車票。",
               "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
               "source_kind": "legacy_release"
             }
@@ -10150,7 +9918,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "Linger 2026-11-25 19:55 業務確認",
+              "quote": "林芝接機；色季拉山、南迦巴瓦峰、魯朗林海；然烏湖、仁龍巴冰川；噶朗湖、噶朗村、噶朗王宮、雪山牧場；秀巴古堡、巴松措；布達拉宮、大昭寺、八廓街；羊卓雍措、卡若拉冰川、恰央措；拉薩送機/送火車。不含珠峰或拉日鐵路。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10179,7 +9947,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "行程圖：林芝希爾頓花園、波密山水供氧酒店、拉薩希爾頓惠庭。雙人一間。冰川線不住絨布或珠峰小鎮；具體房型以安排確認為準。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10208,7 +9976,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。已確認普通團4人獨立成團每人加400、6人原價；春節及其他未核實組合不套用。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10237,7 +10005,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "包含入藏函、車、司機、導遊、保險、住宿、門票、酒店早餐；不含機票、午晚餐、小費。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10266,7 +10034,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "普通團單人房差1500元",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10295,7 +10063,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "車上配備供氧設備、緊急氧氣鋼瓶和葡萄糖。設備不是醫療效果保證；不承諾氧氣濃度或供應時數。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10324,7 +10092,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "已確認出發期間2026-12-15至2027-02-28，普通每週四9280元/人，兩人一間；指定特別日期以special_departures為準。入藏函至少提前30天。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10353,7 +10121,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "website-1013-20261014/content.txt#winter; supplied winter ZIP 2026-10-17",
+              "quote": "無購物寫入合約，有購物行為依約賠償人民幣5000元。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10382,7 +10150,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "Business feedback 2026-10-16 21:26 and 22:41-22:46",
+              "quote": "已確認春節指定拼團：2027-02-05出發，人民幣10,980元/人，兩人一間；僅限該日期，不代表庫存。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10411,7 +10179,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "麗麗 2026-10-18 13:59 業務補充（措宗寺）",
+              "quote": "措宗寺（也常寫錯宗寺、错宗寺）位於巴松錯／巴松措湖心島。本線含巴松措，會逛湖心島；寺廟開放時導遊會帶大家逛，冬季較多時間關閉。不能因行程沒有單獨列寺名就否認包含；不能保證某日開門、冬季一定關閉或全年開放。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10440,7 +10208,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗喔！",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10469,7 +10237,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "我們堅持0購物、0隱藏消費，不安排氧氣店、高反「醫生」打針、藏藥、天珠唐卡等購物點。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10498,7 +10266,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "承諾會白紙黑字寫進正規旅遊合同裡",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10527,7 +10295,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "business-followup-20261019（業務提供2026-10-14話術截圖、1.jpg、3.jpg、5.png）",
+              "quote": "0隱藏消費不代表費用全包；明列不含項目仍依本線報價及合同。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10556,7 +10324,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "普通拼團升級為滿2人發團、6人滿團",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10585,7 +10353,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "1位可報名拼團，不是1位即可發團，也不是2位獨享整台車。這是成團門檻，並非已報名人數、即時餘位或某日已確認出團。仍須核對本線開放日期。4位及以上可獨立成團自選日期的既有條件不變，拼團滿2人不等於2位可獨團。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10614,7 +10382,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "部分路段車程較長，具體時長依實際路線與路況。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10643,7 +10411,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "拼團行程與景點停留時間不能由單個客人隨意更改；導遊和司機會沿途找合適地點安排上廁所、休息。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10672,7 +10440,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "車輛座椅及供氧按本線已確認設備介紹。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10701,7 +10469,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "麗麗 2026-10-24 11:22、19:18 業務補充",
+              "quote": "靈活指照顧客人與合適的休息安排，不是隨叫隨停或任意延長景點停留，也不保證不疲勞或不高反。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10730,7 +10498,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "這是冬遊會去的恰央措",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10759,7 +10527,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "實際能否上冰要依現場安全及天氣安排，不保證特定冰況。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -10788,7 +10556,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }
@@ -12615,7 +12383,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/0",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "【阿里北線＋中線15天】：轉神山、轉阿里、繞三大聖湖，還會住進文布南村",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12644,7 +12412,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "一路走訪羊卓雍措、瑪旁雍措和納木措三大聖湖。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12673,7 +12441,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/1",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "這條安排車行走訪，不是徒步繞完三座湖。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12702,7 +12470,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/2",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "轉山安排兩天精華徒步，前後有接駁車：第一天約13公里到止熱寺；第二天約11公里，翻越海拔5,630米的卓瑪拉山口後接回塔欽。仍需要體能準備，不能把有接駁車理解成輕鬆無風險。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12731,7 +12499,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/3",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "經幡廣場是轉山起點，抬頭能看到神山。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12760,7 +12528,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/4",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "導遊會照顧團員的行進狀況；每個人的體能不同，途中身體不適應及時告知。需要背夫或馬匹可由顧問協助了解，費用另計，也不能保證全段可騎馬。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12789,7 +12557,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/5",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "轉山之後會去札達土林、古格王朝遺址，看高原上的古城和土林地貌。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12818,7 +12586,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/6",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "物瑪措是高原鹽湖",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12847,7 +12615,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/7",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "藏北高原人煙稀少，從改則一路到色林措，常常可以看到藏羚羊、藏野驢、野牦牛，運氣好還會遇到黑頸鶴",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12876,7 +12644,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/8",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "大地之樹是河流在荒原留下的紋理，接著經色林措、藏北，再走納木措回拉薩。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12905,7 +12673,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "行程安排供氧酒店，日喀則升級一晚希爾頓",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12934,7 +12702,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "珠峰安排有獨立衛浴與供氧的絨布旅館，房源須確認",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12963,7 +12731,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "轉山D7住止熱寺多人間，這一晚沒有供氧",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -12992,7 +12760,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/9",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "並非全程單間或全程供氧",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13021,7 +12789,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/10",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "拼團4人成團、最多6人，安排9座VIP制氧車和司機、導遊；車上有供氧設備。獨立包團的車型由顧問依實際人數核對。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13050,7 +12818,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/11",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "高原徒步每個人速度不同，行程仍要依身體狀況、天氣及當地安排調整。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13079,7 +12847,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/12",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "我們接待港澳台及海外旅客，純玩無購物，無購物約定及違規賠償人民幣5,000元會寫在合約裡。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13108,7 +12876,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/13",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "D1\n拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）\nD2\n布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭\nD3\n雅江河谷觀景台、羊卓雍措、卡若拉冰川、白居寺 → 日喀則\n日喀則希爾頓五星（彌散式供氧）\nD4\n加烏拉山口、絨布寺（依政策）、珠峰大本營\n珠峰絨布旅館（獨立衛浴、供氧）；訂不到改帳篷退¥200/人，帳篷拆除改山腳四星\nD5\n希夏邦馬保護區、佩古措（遠觀）→ 薩嘎\n薩嘎木林森酒店（彌散式供氧）\nD6\n五彩沙漠、瑪旁雍措（遠觀納木那尼）、拉昂措（遠觀岡仁波齊）→ 塔欽\n塔欽Kailas萬豪國際酒店（彌散式供氧）\nD7\n轉山D1：接駁車到經幡廣場 → 曲古寺 → 止熱寺，徒步約13公里、坡度和緩\n止熱寺多人間（無供氧）\nD8\n轉山D2：神山北壁日出、天葬台、卓瑪拉山口5,630米 → 不動地丁，徒步約11公里，接駁車回塔欽\n塔欽Kailas萬豪國際酒店\nD9\n札達土林、古格王朝遺址\n札達崗嘎底斯酒店（彌散式供氧）\nD10\n皮央・東嘎遺址、霞義溝 → 獅泉河\n獅泉河維也納國際酒店（房內製氧機）\nD11\n物瑪措（下車停留）；聶爾措、別若則措、達繞措遠觀；藏北沿路可能看到野生動物 → 改則\n改則全季（三鑽、彌散式供氧，當地條件有限）\nD12\n洞措（下車親水）；當穹措、當惹雍措遠觀 → 文布南村（象雄古村）\n那倉卓姆莊園（文布南村，藏式莊園，彌散式供氧）\nD13\n尼瑪 → 達則措（遠觀）→ 大地之樹 → 恰規措 → 吳如措（遠觀）→ 色林措（親水）→ 班戈，藏北星空\n班戈星際星空酒店（彌散式供氧）\nD14\n納木措・扎西半島 → 拉薩\n拉薩希爾頓惠庭\nD15\n拉薩送機或送火車\n—\n",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13137,7 +12905,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/14",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13166,7 +12934,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/15",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13195,7 +12963,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/16",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "一人可報名且可申請拼房；未拼成仍須補房差，不能保證配房。5/10、6/10房差5,100元，7/10至10/10房差6,000元；D7止熱寺是無供氧多人間，不保證加房差能改單間。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13224,7 +12992,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "兩天徒步共約24公里、最高5,630米。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13253,7 +13021,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "個人高原適宜性需醫師評估。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13282,7 +13050,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "不承諾騎馬或氧氣可保證安全。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13311,7 +13079,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/17",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "65歲以上台胞證旅客依公司報名流程核對健康資料；75歲以上交顧問確認證件及可接待安排",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13340,7 +13108,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "2027已公布5/10、6/10、7/10、8/10、9/10、10/10。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13369,7 +13137,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "五月初可能下雪封山",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13398,7 +13166,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "5/10先確認至少4位",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13427,7 +13195,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "1–3位建議了解6/10",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13456,7 +13224,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/18",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "但不能未經同意改客人日期或保證成團。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13485,7 +13253,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "可介紹10–20L登山背包、保暖防風衣物、羽絨外套、登山杖、墨鏡、防曬、保溫瓶及高熱量零食。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13514,7 +13282,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "完整裝備清單檔案尚未作為附件提供",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13543,7 +13311,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/19",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "不能宣稱已發檔或編下載連結。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13572,7 +13340,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "15天已包含北線＋中線及文布南村；不是未發布的13天中線。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13601,7 +13369,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "12天、不轉山版及13天完整腳本仍未發布。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13630,7 +13398,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/20",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "不套15天拼團價。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13659,7 +13427,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/23",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "古格王朝遺址保留的壁畫",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13688,7 +13456,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/25",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "走阿里北線跟中線",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13717,7 +13485,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/26",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "第一次轉山，衣物、背包和體能準備都可以提早了解",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13746,7 +13514,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/27",
-              "quote": "https://china2go.com/0808-2/ (2026-10-26 business version)",
+              "quote": "如果這次時間或體力還在考慮，也可以先了解西藏全覽10天。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13775,7 +13543,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/28",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "這是阿里北線的物瑪措湖中公路。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13804,7 +13572,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/28",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "阿里15天把轉山、三大聖湖與藏北串起來",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13833,7 +13601,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/28",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團細節由阿里顧問依你們的需求規劃。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13862,7 +13630,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/28",
-              "quote": "https://china2go.com/8425-2/ (2026-10-27; explicit private scope confirmed 2026-11-01)",
+              "quote": "獨團車型、報價與日期由顧問核對。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13891,7 +13659,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/29",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "從拉薩出發，經過珠峰一路往西到神山岡仁波齊，再把阿里北線跟中線一次走完繞回來～南進北出，完全不走回頭路",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13920,7 +13688,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/30",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "我們這條是【北線＋中線一次走完】",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13949,7 +13717,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/30",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "而且還會住進文布南村喔～",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -13978,7 +13746,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/31",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "文布南村這晚我們住的是【那倉卓姆莊園】，都是有供應氧氣的",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14007,7 +13775,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/32",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "傍晚在莊園前面就能看著夕陽慢慢落在當惹雍措的湖面上，對岸就是達果雪山",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14036,7 +13804,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/33",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "【轉山＋三大聖湖＋阿里北線＋中線】",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14065,7 +13833,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/34",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "我們會到苯教第一神湖當惹雍措，晚上就住在湖邊的文布南村！",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14094,7 +13862,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/35",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "文布南村是當惹雍措旁的【象雄古村】，村裡還留著很多石頭砌的老房子",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14123,7 +13891,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/36",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "野生動物不能保證，但藏北這段遇到藏羚羊、藏野驢的機會很高，司機看到都會幫大家停下來拍。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14152,7 +13920,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/37",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "不安排購物店、不進套路店，也沒有自費項目！如果有違約，我們賠您人民幣5,000元～。此處指無安排自費遊覽項目；馬匹、背夫、個人消費等仍按不含費用清單，不代表所有個人服務免費。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14181,7 +13949,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/38",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "4–5人：我們的拼團是4-6人",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
@@ -14210,7 +13978,7 @@
               "schema_version": 1,
               "source_id": "1/tibet_ali_15d/route-package.json",
               "pointer": "/knowledge_facts/38",
-              "quote": "阿里轉山線_AI腳本修改清單（北線＋中線）.docx / 2026-11-05",
+              "quote": "不是不滿4位就拒絕。",
               "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
               "source_kind": "legacy_release"
             }
