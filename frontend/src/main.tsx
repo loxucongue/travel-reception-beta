@@ -14,10 +14,10 @@ async function api(path:string,method='GET',data?:unknown){
 function App(){
  const [me,setMe]=useState<any>(null),[tab,setTab]=useState('演练'),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [username,setUsername]=useState(''),[password,setPassword]=useState('');
- const [releases,setReleases]=useState<Doc[]>([]),[release,setRelease]=useState(''),[mode,setMode]=useState('zh_sales');
+ const [releases,setReleases]=useState<Doc[]>([]),[release,setRelease]=useState(''),[mode,setMode]=useState('sales');
  const [sessions,setSessions]=useState<Doc[]>([]),[session,setSession]=useState(''),[events,setEvents]=useState<Doc[]>([]),[text,setText]=useState('');
  const [job,setJob]=useState(''),[progress,setProgress]=useState<any>(null),[docs,setDocs]=useState<Doc[]>([]),[edit,setEdit]=useState<Doc|null>(null),[json,setJson]=useState('');
- const [mark,setMark]=useState<Doc|null>(null),[reason,setReason]=useState(''),[expected,setExpected]=useState(''),[rating,setRating]=useState('problem'),[scope,setScope]=useState('北京');
+ const [mark,setMark]=useState<Doc|null>(null),[reason,setReason]=useState(''),[expected,setExpected]=useState(''),[rating,setRating]=useState('problem'),[scope,setScope]=useState('西藏');
  const [annotationRoutes,setAnnotationRoutes]=useState<string[]>([]);
  async function act(fn:()=>Promise<void>){setError('');setBusy(true);try{await fn()}catch(e){setError(String(e))}finally{setBusy(false)}}
  async function refresh(){const [r,s]=await Promise.all([api('/records/release'),api('/records/session')]);setReleases(r);setSessions(s);if(!release&&r.length)setRelease(r[0].id)}

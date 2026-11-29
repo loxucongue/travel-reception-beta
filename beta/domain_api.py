@@ -4,7 +4,7 @@ from pydantic import BaseModel,ConfigDict
 from sqlalchemy import select
 from beta.db import Record,put,public
 from beta.domain import DOCUMENT_TYPES as LEGACY_DOCUMENT_TYPES
-from beta.catalog import Catalog
+from beta.catalog import Catalog, CatalogMaterial
 DOCUMENT_TYPES = {**LEGACY_DOCUMENT_TYPES, "catalog": Catalog}
 
 
@@ -64,17 +64,19 @@ def install(app,user,db_session):
     def schemas(actor=Depends(user)):
         return {kind:model.model_json_schema() for kind,model in DOCUMENT_TYPES.items()}
 
-    def material_response(payload):
+    def material_response(payload, *, catalog=False):
         import os,hashlib
         from pathlib import Path
         from fastapi.responses import FileResponse
-        data=DOCUMENT_TYPES['material'].model_validate(payload)
-        if not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
+        data=(CatalogMaterial if catalog else DOCUMENT_TYPES['material']).model_validate(payload)
+        if catalog:
+            if data.status != 'approved':raise HTTPException(409,'Material not approved')
+        elif not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
         root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
         # Ignore user-editable filesystem paths; the object key is always its hash.
         path=(root/data.sha256).resolve()
         if not path.is_relative_to(root) or not path.is_file():raise HTTPException(404,'Material file missing')
-        if path.stat().st_size!=data.bytes or hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
+        if (not catalog and path.stat().st_size!=data.bytes) or hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
             raise HTTPException(409,'Material integrity mismatch')
         allowed={'image/png','image/jpeg','image/webp','image/gif','application/pdf','video/mp4'}
         mime=data.mime_type if data.mime_type in allowed else 'application/octet-stream'
@@ -91,9 +93,9 @@ def install(app,user,db_session):
     def frozen_material_content(release_id:str,id:str,actor=Depends(user),db=Depends(db_session)):
         release=db.get(Record,release_id)
         if not release or release.kind!='release':raise HTTPException(404)
-        material=next((m for m in release.payload.get('materials',[]) if m['id']==id),None)
+        material=next((m for m in release.payload['catalog']['materials'] if m['id']==id),None)
         if not material:raise HTTPException(404)
-        return material_response(material['data'])
+        return material_response(material,catalog=True)
 
     @app.get('/api/domain/{kind}')
     def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
