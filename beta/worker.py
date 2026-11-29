@@ -6,7 +6,7 @@ from datetime import timedelta
 from sqlalchemy import select, update, func, text
 
 from beta.db import Job, Record, factory, now, put
-from beta.runtime import Superseded
+from beta.execution_guard import Superseded
 from beta.catalog_runtime import reception
 
 
@@ -70,7 +70,12 @@ async def _run_job(sessions, id):
         else:
             raise ValueError("Unsupported job kind")
     except Superseded:
-        pass
+        with sessions() as db:
+            job = db.get(Job, id)
+            if job and job.status == "running":
+                job.status = "cancelled"
+                job.result = {"sent": False, "reason": "conversation_superseded_or_handed_off"}
+                db.commit()
     except Exception as exc:
         with sessions() as db:
             job = db.get(Job, id)

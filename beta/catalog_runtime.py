@@ -7,7 +7,7 @@ from beta.catalog_actions import PURE_READS, read_call, schemas
 from beta.catalog_execution import CatalogExecutor
 from beta.db import Job, Record, put
 from beta.providers import Provider, public_profile, ModelUnavailable
-from beta.runtime import current
+from beta.execution_guard import current
 
 
 def prompt(snapshot, mode):

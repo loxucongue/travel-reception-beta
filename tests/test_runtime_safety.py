@@ -7,7 +7,11 @@ from sqlalchemy import select
 
 from beta.config import compile_release, seed_config
 from beta.db import Base, Job, Record, factory, now, put
-from beta.runtime import Superseded, reception
+from beta.execution_guard import Superseded
+from beta.catalog_runtime import reception
+from beta.catalog_release import compile_catalog_release, default_configuration
+from beta.catalog import Catalog
+from beta.domain import TripNeeds
 from beta.tools import Tools
 
 
@@ -20,8 +24,9 @@ def store(tmp_path):
 
 def setup(store):
     with store() as db:
-        r=put(db,'release',compile_release(seed_config(),[]))
-        s=put(db,'session',{'mode':'zh_sales','release_id':r.id})
+        r=put(db,'release',compile_catalog_release(default_configuration('catalog'),Catalog().model_dump(mode='json'),trial=True))
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        s=put(db,'session',{'mode':'sales','release_id':r.id,'trip_id':trip.id})
         m=put(db,'message',{'role':'user','content':'hello'},owner=s.id)
         j=Job(kind='reception',dedup_key='one',owner=s.id,status='running',payload={'revision':s.revision,'message_id':m.id})
         db.add(j);db.commit()
@@ -105,3 +110,38 @@ def test_suite_meets_declared_size_and_unicode():
     assert sum(len(c['turns'])>1 for c in suite)>=12
     assert suite[0]['name']=='广告容量'
     assert any(c['held_out'] for c in suite)
+
+
+@pytest.mark.parametrize('change', ['handoff', 'cancel', 'delete_session'])
+def test_execution_change_during_generation_prevents_answer(store, change):
+    sid, jid = setup(store)
+    class Provider:
+        def __init__(self, _): pass
+        async def stream(self, *args):
+            yield {'type': 'text', 'text': 'draft'}
+            with store() as db:
+                session = db.get(Record, sid)
+                if change == 'handoff':
+                    session.payload = {**session.payload, 'handoff': 'operator took over'}
+                elif change == 'cancel':
+                    db.get(Job, jid).status = 'cancelled'
+                else:
+                    db.delete(session)
+                db.commit()
+            yield {'type': 'text', 'text': 'must not commit'}
+    with pytest.raises(Superseded):
+        asyncio.run(reception(store, jid, Provider))
+    with store() as db:
+        assert not any(r.payload.get('role') == 'assistant' for r in db.scalars(select(Record).where(Record.owner == sid)))
+
+
+def test_worker_closes_superseded_job(store, monkeypatch):
+    from beta import worker
+    sid, jid = setup(store)
+    async def obsolete(*args):
+        raise Superseded()
+    monkeypatch.setattr(worker, 'reception', obsolete)
+    asyncio.run(worker._run_job(store, jid))
+    with store() as db:
+        assert db.get(Job, jid).status == 'cancelled'
+        assert db.get(Job, jid).result['sent'] is False
