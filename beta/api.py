@@ -400,9 +400,9 @@ def create_app(url=None):
         if m.owner != s.id or m.payload["role"] != "assistant":
             raise HTTPException(422, "Choose an assistant response")
         release = record(db, s.payload["release_id"], "release")
-        if not set(body.route_ids)<={r['data']['id'] for r in release.payload.get('routes',[])}:
+        if not set(body.route_ids)<={e['id'] for e in release.payload['catalog']['entities']}:
             raise HTTPException(422,'Annotation route is outside this conversation release')
-        if not set(body.scope)<=set(release.payload['config']['destinations']):
+        if not set(body.scope)<={name for e in release.payload['catalog']['entities'] if e['kind']=='destination' for name in e['names'].values()}:
             raise HTTPException(422,'Annotation destination is outside this release')
         frozen = [public(r) for r in db.scalars(select(Record).where(Record.owner == s.id, Record.kind.in_(["message", "tool", "need_change"])).order_by(Record.created_at,Record.id))]
         trip=db.get(Record,s.payload['trip_id']) if s.payload.get('trip_id') else None

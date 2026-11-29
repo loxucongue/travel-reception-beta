@@ -66,7 +66,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
     allowed = {e["id"] for e in frozen["events"]}
     def validate(improvement):
-        routes={r['data']['id']:r['data'] for r in frozen['release']['data'].get('routes',[])}
+        routes={e['id']:e for e in frozen['release']['data']['catalog']['entities']}
         if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
             raise ValueError('Only a factual knowledge correction can replace product facts')
         for rid,ids in improvement.replaces_facts.items():
@@ -76,7 +76,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
             raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
         if not set(improvement.route_ids)<=set(data.get('route_ids',[])):
             raise ValueError('route_ids must stay inside the operator selected products')
-        if frozen['release']['data'].get('routes') and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
+        if frozen['release']['data']['catalog']['entities'] and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
             raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
         if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
             raise ValueError('Global skills are only for route-independent communication; scoped changes must be knowledge or cases')
@@ -99,6 +99,40 @@ async def learn(sessions, job_id, provider_factory=Provider):
         db.commit()
 
 
+def compile_improvement(base, proposal, annotation_id, candidate_id):
+    """Apply only to an isolated trial snapshot; never mutate approved records."""
+    from beta.catalog_release import compile_catalog_release
+    snapshot = json.loads(json.dumps(base))
+    if proposal.uncertainties:
+        raise ValueError('Resolve candidate uncertainties before constructing an executable trial')
+    entities = {e['id']: e for e in snapshot['catalog']['entities']}
+    if proposal.change_type == 'skill':
+        if proposal.category != 'communication' or proposal.route_ids:
+            raise ValueError('Only unscoped communication methods may change a global skill')
+        snapshot['config']['skills']['candidate_' + candidate_id] = proposal.proposed_text
+    elif proposal.change_type in ('knowledge', 'case'):
+        if not proposal.route_ids or not set(proposal.route_ids) <= entities.keys():
+            raise ValueError('Candidate requires explicit existing product scope')
+        if proposal.change_type == 'case':
+            raise ValueError('Scoped case publication requires method storage; not a product fact')
+        for entity_id in proposal.route_ids:
+            entity = entities[entity_id]
+            replaced = set(proposal.replaces_facts.get(entity_id, []))
+            if not replaced <= {f['id'] for f in entity['facts']}:
+                raise ValueError('Replacement fact outside frozen entity')
+            keys = {f['key'] for f in entity['facts'] if f['id'] in replaced}
+            if len(keys) > 1:
+                raise ValueError('A correction spanning multiple fact dimensions requires separate candidates')
+            entity['facts'] = [f for f in entity['facts'] if f['id'] not in replaced]
+            entity['facts'].append({'id': candidate_id + ':' + entity_id, 'key': next(iter(keys), proposal.title),
+                'value': proposal.proposed_text, 'audience': 'customer', 'status': 'approved',
+                'scope': {'product_ids': [entity_id]}, 'evidence': [{'source_id': annotation_id,
+                    'source_kind': 'operator_review', 'quote': proposal.proposed_text}]})
+    else:
+        raise ValueError('Developer tasks cannot compile reception data')
+    return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
+
+
 def check_candidate(sessions, job_id):
     """Free structural check is deliberately separate from business-effect evaluation."""
     with sessions() as db:
@@ -109,25 +143,15 @@ def check_candidate(sessions, job_id):
                   "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"}
         candidate.payload = {**candidate.payload, "status": "review_required" if proposal.change_type == "developer_task" else "evaluation_required", "checks": result}
         if proposal.change_type != 'developer_task':
-            from beta.config import compile_release
             annotation = db.get(Record, candidate.owner)
             original = annotation.payload['snapshot']['release']
-            snapshot = json.loads(json.dumps(original['data']))
-            if proposal.change_type == 'skill':
-                snapshot['config']['skills']['candidate_' + candidate.id[:8]] = proposal.proposed_text
-            else:
-                # Trial-only source; approval remains a separate human action.
-                item = put(db, 'knowledge', {'title':proposal.title, 'content':proposal.proposed_text,
-                    'type':'case' if proposal.change_type == 'case' else 'fact', 'status':'candidate',
-                    'source':'annotation:' + annotation.id, 'destinations':proposal.scope,
-                    'route_ids':proposal.route_ids,
-                    'replaces_facts':proposal.replaces_facts,
-                    'uncertainties':proposal.uncertainties, 'candidate_id':candidate.id})
-                trial_data = {**item.payload, 'status':'approved', 'trial_unreviewed':True}
-                snapshot['knowledge'].append({'id':item.id, 'data':trial_data})
-                snapshot['config']['knowledge_ids'].append(item.id)
-            compiled = compile_release(snapshot['config'], snapshot['knowledge'], snapshot.get('routes',[]),
-                materials=snapshot.get('materials',[]),offers=snapshot.get('offers',[]),trial=True)
+            try:
+                compiled = compile_improvement(original['data'], proposal, annotation.id, candidate.id)
+            except ValueError as exc:
+                candidate.payload = {**candidate.payload, 'status': 'review_required', 'review_reason': str(exc)}
+                job.status, job.result = 'completed', {**result, 'reason': str(exc)}
+                db.commit()
+                return
             trial = put(db, 'release', {**compiled, 'candidate_id':candidate.id, 'trial_only':True}, owner='learning')
             candidate.payload = {**candidate.payload, 'trial_release_id':trial.id, 'base_release_id':original['id']}
             for rid in (original['id'], trial.id):
