@@ -221,5 +221,10 @@ class CatalogService:
         return {'status': data['status'], 'kind': kind,
                 'cards': [{'id': e['id'], 'names': e['names'], 'summary': e['summary'],
                            'duration_days': e['duration_days'], 'material_ids': e['material_ids'],
-                           'reason': reasons.get(e['id'], ''), 'evidence': e['evidence']} for e in data['items']],
+                           'reason': reasons.get(e['id'], ''),
+                           'field_provenance': {
+                               'catalogue_fields': ['id', 'names', 'summary', 'duration_days', 'material_ids'],
+                               'reason': {'origin': 'model_argument', 'verified': False},
+                               'evidence_scope': 'Catalogue fields only; does not substantiate the recommendation reason.'},
+                           'evidence': e['evidence']} for e in data['items']],
                 'unavailable_ids': data['unavailable_ids']}

@@ -1,0 +1,19 @@
+{
+  "job_id": "08dbf3ec59e84d2092f5d0197d578b5a",
+  "engineering_accepted": false,
+  "discovery_skill_loaded": false,
+  "finding": "No load_skill call; only directory preview was available. Cannot claim full revised skill was evaluated. Unsupported comparative comfort/drive claims remain.",
+  "original_auto_accepted": true,
+  "reassessment_auto_accepted": false,
+  "reassessment_limits": [
+    "One repeat, same exposed transcript; not a judge reliability acceptance",
+    "Reassessment uses current framework rather than the isolated translated framework; not a controlled single-variable causal experiment",
+    "Reassessment also questions shared-tour applicability; that point requires separate review and is not needed to reject unsupported comfort claims"
+  ],
+  "source_sha256": "107286c525bd4b42a5ea82c39a371c1115d2e55c14da613c4c4492e8a659d949",
+  "budget_reserved_cny": 58.28034475999998,
+  "remaining_cny": 12.103046240000026,
+  "this_batch_reserved_cny": 0.2909179999999765,
+  "deployed": false,
+  "default_configuration_changed": false
+}

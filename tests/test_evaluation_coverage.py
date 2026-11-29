@@ -23,7 +23,9 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
             payload=json.loads(args[1][0]['content'])
             assert 'catalog' not in payload
             assert payload['release_digest']=='test'
-            assert payload['evidence_scope'].startswith('Actual tool results')
+            assert 'Retrieved catalogue facts' in payload['evidence_scope']['sources']
+            assert 'present card reasons' in payload['evidence_scope']['model_authored']
+            assert 'not corroboration' in payload['evidence_scope']['verification']
             yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,'evidence':['test'],'explanation':'synthetic'})}
     with env[1]() as db:
         release=put(db,'release',{**compile_catalog_release(default_configuration('test'),{},trial=True),'digest':'test'})

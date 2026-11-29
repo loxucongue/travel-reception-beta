@@ -42,7 +42,10 @@ async def assess_case(provider_factory,profile,case,fixture,outputs,snapshot):
              "communication_expectation":{"scenario_language":case.get('language'),
                  "service_mode":case.get('mode'),
                  "principle":"Reply in the language requested or used by the customer; service mode does not set language. Evaluate language switches from actual turns."},
-             "evidence_scope":"Actual tool results and customer events only; not business approval",
+             "evidence_scope":{
+                 "sources":"Retrieved catalogue facts, computed results and customer source events; not business approval",
+                 "model_authored":"Tool arguments, present card reasons and plan assumptions remain model-authored claims. A successful tool operation does not verify their meaning.",
+                 "verification":"Check model-authored claims against independently retrieved facts for the same product. Repetition in a tool result is not corroboration."},
              "release_digest":snapshot["digest"]}
     return (await generate(provider_factory(profile),ASSESSMENT_PROMPT,payload,
                            Verdict.model_json_schema(),Verdict,1800)).model_dump()
