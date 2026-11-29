@@ -22,6 +22,8 @@ def test_conditions_are_discoverable_readable_and_comparable():
         compared = s.compare(['allowed', 'not_allowed', 'unknown'], [key])['options']
         assert [x['dimensions'][key]['value'] for x in compared] == ['allowed', 'not_allowed', None]
         assert compared[-1]['dimensions'][key] == read['structural_dimensions'][key]
+        cards = s.present(['allowed', 'not_allowed', 'unknown'], {}, 'comparison', [key])['cards']
+        assert [c['details'][key] for c in cards] == [x['dimensions'][key] for x in compared]
 
 
 def test_exact_filters_keep_unknown_conditions_without_treating_them_as_allowed():
@@ -43,3 +45,5 @@ def test_comparison_preserves_source_qualifications_with_structural_state():
     assert condition['value'] == 'allowed'
     assert condition['items'][0]['fact_id'] == 'qualification'
     assert condition['items'][0]['evidence'][0]['source_id'] == 'source'
+    card = CatalogService(graph).present(['allowed'], {}, 'recommendation', ['independent_sale'])['cards'][0]
+    assert card['details']['independent_sale'] == condition

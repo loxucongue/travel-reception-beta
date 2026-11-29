@@ -301,7 +301,8 @@ class CatalogService:
             fields = {key: {'state': 'documented', 'items': [
                 {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence']}
                 for fact in facts]} for key, facts in grouped_facts(entity).items()}
-            fields['duration_days'] = entity['duration_days']
+            for key, value in structural_dimensions(entity).items():
+                fields[key] = {**value, **({'items': fields[key]['items']} if key in fields else {})}
             if 'itinerary' in entity:
                 fields['itinerary'] = entity['itinerary']
             return {key: fields.get(key, {'state': 'unknown', 'value': None}) for key in dimensions}

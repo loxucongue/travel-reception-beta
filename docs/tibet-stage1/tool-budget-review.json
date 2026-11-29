@@ -1,0 +1,28 @@
+{
+  "evidence_job": "47659be9c9a8454fba980f24b9227590",
+  "finding": "Second turn successfully executed search/read, customer-need updates and a final presentation. Runtime exhausted its five model iterations immediately after those tools; it offered no bounded final response opportunity.",
+  "distinction": "Earlier tool_evidence entries in the exported second turn include preceding-turn evidence, not repeated executions. Current-turn calls must be identified by record/job IDs before diagnosing duplicate work.",
+  "scope": "A generic execution-budget issue, independent of Tibet, customer wording or response language",
+  "proposed_change": {
+    "loop": "Allow at most one tool-free closing response after the configured tool-round budget, using already completed results",
+    "bounds": "Existing whole-job timeout and cumulative paid budget remain mandatory; final call needs its own reservation and cannot bypass exhaustion",
+    "permissions": "No new tools in the closing pass; provider-returned calls must not prefetch or execute even if protocol violates the advertised empty tools list",
+    "truthfulness": "Expose budget-limited completion separately from ordinary completion. Explain remaining work without claiming a fully checked plan or confirmed service",
+    "races": "Recheck current revision, cancellation and human takeover before accepting the final response",
+    "publication": "Require a freshly compiled release so changed budget semantics are explicit; do not silently reinterpret frozen evaluations"
+  },
+  "required_tests": [
+    "Successful last tool can be explained without executing another tool",
+    "Provider ignores disabled tools: no read prefetch or state write",
+    "Budget insufficient or whole-job timeout: preserve evidence and incomplete outcome",
+    "Customer correction/cancellation/human takeover during final generation: discard obsolete response",
+    "Evaluation and UI distinguish bounded partial answer from fully completed acceptance",
+    "Real multi-turn replay verifies no new fabricated completion claims"
+  ],
+  "related_fix_completed": "Presentation cards now use the same structural sale/combination states as search/read/compare, preserving sourced qualifications",
+  "validation": "19 structural-condition and execution tests passed",
+  "loop_change_implemented": false,
+  "paid_calls_this_step": 0,
+  "deployed": false,
+  "goal_complete": false
+}
