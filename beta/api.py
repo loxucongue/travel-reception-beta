@@ -52,6 +52,13 @@ def create_app(url=None):
             raise HTTPException(404, "Not found")
         return r
 
+    def current_contract(release):
+        from beta.catalog_release import release_tool_contracts
+        try:
+            release_tool_contracts(release.payload)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+
     @app.get("/api/health")
     def health(db=Depends(db_session)):
         db.execute(select(Record.id).limit(1))
@@ -145,6 +152,7 @@ def create_app(url=None):
     def publish(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         release = record(db, id, "release")
+        current_contract(release)
         if release.payload.get('schema_version') != 2 or release.payload.get('trial_only'):
             raise HTTPException(409, 'Publish requires a reviewed, recompiled catalogue release')
         if release.payload.get('candidate_id'):
@@ -207,6 +215,7 @@ def create_app(url=None):
         if not c.payload.get('trial_release_id'):
             raise HTTPException(409, 'Candidate has no trial version; development or conflict review required')
         trial = record(db, c.payload['trial_release_id'], 'release')
+        current_contract(trial)
         evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == trial.id)))
         if not any(e.payload.get('eligible') and e.payload.get('digest') == trial.payload['digest']
                    and e.payload.get('candidate_id') == id for e in evaluations):
@@ -229,7 +238,7 @@ def create_app(url=None):
     @app.post("/api/releases/{id}/evaluate")
     def start_evaluation(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
-        record(db, id, "release")
+        current_contract(record(db, id, "release"))
         from beta.providers import Provider, ModelUnavailable
         try:
             Provider(record(db, id, "release").payload["config"]["provider"])
@@ -320,6 +329,7 @@ def create_app(url=None):
     @app.post("/api/sessions")
     def new_session(body: NewSession, actor=Depends(user), db=Depends(db_session)):
         release = record(db, body.release_id, "release")
+        current_contract(release)
         if body.mode not in release.payload["config"]["modes"]:
             raise HTTPException(422, "Unknown mode")
         from beta.domain import Customer,TripNeeds
@@ -353,6 +363,7 @@ def create_app(url=None):
         previous = db.scalar(select(Job).where(Job.dedup_key == key))
         if previous:
             return {"job_id": previous.id}
+        current_contract(record(db, s.payload['release_id'], 'release'))
         for job in db.scalars(select(Job).where(Job.owner == id, Job.status.in_(["queued", "running", "scheduled"]))):
             job.status = "cancelled"
         s.revision += 1

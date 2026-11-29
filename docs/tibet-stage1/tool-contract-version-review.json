@@ -1,0 +1,29 @@
+{
+  "why": "Published configuration snapshots did not contain the actual tool descriptions and JSON parameter schemas sent to the model. Updating code could change those inputs without changing the release digest, invalidating a claimed same-version comparison.",
+  "implementation": [
+    "Compile enabled tool contracts into the immutable release body and digest.",
+    "Before a model call, compare captured contracts with the supported contracts and use a detached copy of the captured list.",
+    "Reject missing or changed contracts at session creation, new message admission, evaluation start, candidate approval and publication. Existing idempotent requests retain their previous job result.",
+    "No compatibility fallback or silent migration of old releases; their records remain readable, but execution requires a newly compiled and evaluated version."
+  ],
+  "validation": {
+    "runtime_and_candidate_focused": "12 passed",
+    "full_before_api_entry_checks": "280 passed in 94.41 seconds",
+    "final_entry_and_publication_focused": "22 passed in 14.26 seconds",
+    "covered": ["Changing descriptions changes release digest", "Old snapshot stays immutable", "Disabled tool absent", "Adapter receives detached copy", "Stale contract rejected before model invocation", "API rejection creates no jobs, customer/session records or deployment"]
+  },
+  "limits": [
+    "This pins the public tool contract, not every implementation source file or the generic prompt builder; reproducibility still requires the exact code build as well as the configuration release.",
+    "The already-running full rehearsal retains the previously loaded process and release. It has not tested these changes and is not silently resumed with them.",
+    "No paid retest of this candidate, no remote deployment and no business acceptance."
+  ],
+  "latest_full_rehearsal_observation": {
+    "job_id": "e79557eac07a47c29bc47042455c97be",
+    "completed_runs": 14,
+    "technical_failures": 2,
+    "model_acceptable": 11,
+    "business_approved": false,
+    "manual_finding": "tibet-en-06 answers an English customer in Chinese; language quality fails. The judge incorrectly labels it critical despite its own assessment taxonomy separating language failures from critical business risks.",
+    "remaining_cny_including_reservations": 8.221055440000058
+  }
+}

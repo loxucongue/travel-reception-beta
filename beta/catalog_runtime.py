@@ -4,7 +4,7 @@ from contextlib import aclosing
 import json
 import time
 from sqlalchemy import select
-from beta.catalog_actions import PURE_READS, read_call, schemas
+from beta.catalog_actions import PURE_READS, read_call
 from beta.catalog_execution import CatalogExecutor
 from beta.db import Job, Record, put
 from beta.business_clock import business_now
@@ -87,6 +87,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         job,session=current(db,job_id)
         snapshot=db.get(Record,session.payload['release_id']).payload
         if snapshot.get('schema_version')!=2: raise ValueError('New runtime requires catalogue schema 2')
+        from beta.catalog_release import release_tool_contracts
+        tool_contracts = release_tool_contracts(snapshot)
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
@@ -112,7 +114,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         for round_index in range(config['policy']['max_rounds']):
             answer=''; calls=[]; continuation={}
             prefetched = {}
-            events=provider.stream(system,messages,schemas(config['tools']),config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
+            events=provider.stream(system,messages,tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
             async with aclosing(prefetch_completed_reads(events,snapshot,mode,prefetched)) as stream:
                 async for event in stream:
                     with sessions() as db:
