@@ -1,0 +1,29 @@
+{
+  "environment": "localhost:8024 isolated SQLite fixture; production untouched; no model credentials or worker",
+  "fixture": "approval-browser-fixture, synthetic data only",
+  "verified": [
+    "Login through actual built JS/CSS and API",
+    "Stale displayed revision 1 rejected with 409 after second reviewer wrote revision 2",
+    "Reload shows second review; UI sends revision 2 to save correction",
+    "Approval posts revision 3 and returns revision 4",
+    "Current record and list refresh to approved; repeat approval disabled",
+    "Saved human checkbox state restored after reload; approved checkboxes disabled",
+    "Final page has no visible error alert"
+  ],
+  "changes": [
+    "Refresh current review document, not only release list",
+    "Add explicit reload action",
+    "Show evaluation approval status instead of draft",
+    "Reflect stored human verdict and lock approved controls"
+  ],
+  "build": "TypeScript and Vite passed; final asset index-6rX3p4gF.js",
+  "screenshot": "output\\playwright\\approval-browser-final.png",
+  "screenshot_sha256": "54fb78c05eb0d3c4758a61b095d765caabe9b9266a304f9c31a5e62857411c23",
+  "incident": "Initial local fixture mounted API with incorrect prefix and returned 404. Corrected before all successful checks; no public changes.",
+  "limitations": [
+    "Local browser acceptance only, not public deployment.",
+    "Full model and business acceptance still incomplete."
+  ],
+  "paid_calls": 0,
+  "deployed": false
+}
