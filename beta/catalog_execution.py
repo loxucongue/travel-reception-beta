@@ -28,8 +28,17 @@ class CatalogExecutor:
         if name not in self.snapshot['config']['tools']:
             return {'status':'not_applicable','reason':'capability_disabled'}
         args = CONTRACTS[name][0].model_validate(arguments).model_dump()
-        if name in PURE_READS:
-            result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args)
+        from beta.scoped_rules import permission_denied
+        ids=args.get('ids',args.get('entity_ids',args.get('module_ids',[]))) or ([args['product_id']] if args.get('product_id') else [])
+        if args.get('plan_id'):
+            plan=db.get(Record,args['plan_id'])
+            if not plan or plan.kind!='travel_plan' or plan.owner!=session.id:
+                raise ValueError('Plan outside conversation or missing')
+            ids=[*ids,*(item['module_id'] for item in plan.payload['items'])]
+        if permission_denied(self.snapshot,name,ids,session.payload['mode']):
+            result={'status':'not_applicable','reason':'tool_permission_denied'}
+        elif name in PURE_READS:
+            result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:
             result = self._write(name, args)
         put(db, 'tool', {'name':name,'arguments':arguments,'result':result,'release_digest':self.snapshot['digest']},owner=session.id,id=call_id)
@@ -37,7 +46,7 @@ class CatalogExecutor:
 
     def _write(self, name, args):
         db, session = self.db, self.session
-        service = CatalogService(self.snapshot['catalog'])
+        service = CatalogService(self.snapshot['catalog'],mode=session.payload['mode'])
         if name == 'update_trip':
             trip = db.scalar(select(Record).where(Record.id == session.payload['trip_id'], Record.kind == 'trip').with_for_update())
             if not trip: raise ValueError('Missing trip')

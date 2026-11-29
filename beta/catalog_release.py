@@ -44,6 +44,20 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg=ReceptionConfiguration.model_validate(configuration).model_dump(mode='json')
     graph=Catalog.model_validate(catalog)
     entity_ids = {e.id for e in graph.entities}
+    for rule in graph.rules:
+        if rule.kind=='permission' and (rule.key not in {'tool:'+name for name in CONTRACTS} or type(rule.value) is not bool):
+            raise ValueError('Permission rules must name an existing tool and use a boolean')
+        if set(rule.scope.service_modes)-cfg['modes'].keys():
+            raise ValueError('Rule references unknown service mode')
+        if set(rule.scope.product_ids)-entity_ids:
+            raise ValueError('Rule references unknown product')
+        if set(rule.scope.destination_ids)-{e.id for e in graph.entities if e.kind=='destination'}:
+            raise ValueError('Rule references unknown destination')
+        if set(rule.scope.supplier_ids)-{e.supplier_id for e in graph.entities if e.supplier_id}:
+            raise ValueError('Rule references unknown supplier')
+        if rule.kind=='permission' and (rule.scope.product_ids or rule.scope.destination_ids or rule.scope.supplier_ids):
+            if rule.key.removeprefix('tool:') not in {'read_catalog','compare_options','quote','present','revise_plan','check_plan','load_skill'}:
+                raise ValueError('This tool has no product scope; use a global or service-mode permission')
     for name, method in cfg['scoped_methods'].items():
         if name in cfg['skills'] or not set(method['entity_ids']) <= entity_ids:
             raise ValueError('Method name conflict or unknown entity scope')
@@ -54,7 +68,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     if not trial:
-        reviewable = [*graph.entities, *graph.prices, *graph.materials,
+        reviewable = [*graph.entities, *graph.prices, *graph.materials, *graph.rules,
                       *(f for e in graph.entities for f in e.facts),
                       *(f for p in graph.prices for f in p.conditions)]
         pending = [item.id for item in reviewable if item.status in ('imported', 'conflict')]

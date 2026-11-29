@@ -109,9 +109,12 @@ def schemas(enabled):
              'parameters':CONTRACTS[name][0].model_json_schema()}} for name in enabled]
 
 
-def read_call(snapshot, name, arguments, today=None):
+def read_call(snapshot, name, arguments, today=None, mode=None):
     args = CONTRACTS[name][0].model_validate(arguments).model_dump()
     if name not in snapshot['config']['tools']: return {'status':'not_applicable','reason':'capability_disabled'}
+    from beta.scoped_rules import permission_denied
+    ids=args.get('ids',args.get('entity_ids',[])) or ([args['product_id']] if args.get('product_id') else [])
+    if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
         return {'status':'success', 'days':(args['end']-args['start']).days,
                 'start':args['start'].isoformat(), 'end':args['end'].isoformat()}
@@ -126,7 +129,7 @@ def read_call(snapshot, name, arguments, today=None):
                     'evidence':method['evidence'], 'trial_candidate':method['status']=='candidate'}
         body = snapshot['config']['skills'].get(args['name'])
         return {'status':'success','instructions':body} if body else {'status':'insufficient_data','missing':['skill']}
-    service = CatalogService(snapshot['catalog'], today=today)
+    service = CatalogService(snapshot['catalog'], today=today, mode=mode)
     if name == 'search_catalog': return service.search(**args)
     if name == 'read_catalog': return service.read(**args)
     if name == 'compare_options': return service.compare(**args)

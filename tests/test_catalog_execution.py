@@ -49,6 +49,18 @@ def test_local_plan_replacement_keeps_other_days_and_survives_reopen(context):
     assert again==revised
 
 
+def test_saved_plan_permission_is_checked_and_denial_is_recorded(context):
+    from beta.catalog import ScopedRule
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b']},'create')['plan']
+    factory,snapshot=context
+    snapshot['rules']=[ScopedRule(id='deny',key='tool:check_plan',value=False,kind='permission',
+        scope={'product_ids':['b']},evidence=[E],status='approved').model_dump(mode='json')]
+    result=execute(context,'check_plan',{'plan_id':plan['id'],'holiday_days':10},'denied')
+    assert result['reason']=='tool_permission_denied'
+    with factory() as db:
+        assert db.get(Record,'denied').payload['result']==result
+
+
 def test_typed_needs_and_source_evidence(context):
     args={'field':'party_size','value':3,'state':'known','source_id':'message','quote':'3 adults'}
     assert execute(context,'update_trip',args)['claim']['value']==3

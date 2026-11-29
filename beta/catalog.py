@@ -145,6 +145,8 @@ class ScopedRule(Document):
     kind: Literal['fact', 'permission', 'method']
     evidence: list[Evidence] = Field(min_length=1)
     replaces: list[str] = Field(default_factory=list)
+    status: Literal['imported','approved','conflict','retired'] = 'imported'
+    audience: Literal['customer', 'internal'] = 'customer'
 
 
 class PlanItem(Document):
@@ -178,7 +180,7 @@ def compile_rules(rules: list[ScopedRule]):
     for rule in rules:
         for old_id in rule.replaces:
             old = by_id.get(old_id)
-            if not old or old.key != rule.key or old.kind == 'permission':
+            if not old or old.key != rule.key or old.kind != rule.kind or old.kind == 'permission':
                 raise ValueError('Invalid exception or permission override')
             for key in ('supplier_ids', 'destination_ids', 'product_ids', 'service_modes'):
                 parent, child = set(getattr(old.scope, key)), set(getattr(rule.scope, key))
@@ -188,10 +190,12 @@ def compile_rules(rules: list[ScopedRule]):
         if id in ancestors: raise ValueError('Cyclic rule exceptions')
         for parent in by_id[id].replaces: visit(parent, ancestors | {id})
     for id in by_id: visit(id, set())
+    def ancestors(rule):
+        return set(rule.replaces).union(*(ancestors(by_id[id]) for id in rule.replaces))
     for i, a in enumerate(rules):
         for b in rules[i+1:]:
             if a.key == b.key and a.value != b.value and scopes_overlap(a.scope, b.scope):
-                if a.id not in b.replaces and b.id not in a.replaces:
+                if a.id not in ancestors(b) and b.id not in ancestors(a):
                     raise ValueError(f'Unresolved rule conflict: {a.id}, {b.id}')
                 if a.id in b.replaces and b.id in a.replaces:
                     raise ValueError('Cyclic rule exceptions')
@@ -227,7 +231,7 @@ class Catalog(Document):
         return self
 
 
-def customer_catalog(catalog: Catalog, today: date):
+def customer_catalog(catalog: Catalog, today: date, mode=None):
     """Positive projection: raw documents, internal values, paths never leave here."""
     entities = []
     visible_ids = {e.id for e in catalog.entities if e.status == 'approved'}
@@ -243,7 +247,7 @@ def customer_catalog(catalog: Catalog, today: date):
                           and (not f.scope.supplier_ids or entity.supplier_id in f.scope.supplier_ids)
                           and (not f.scope.product_ids or entity.id in f.scope.product_ids)
                           and (not f.scope.destination_ids or bool(set(entity.destination_ids) & set(f.scope.destination_ids)))
-                          and not f.scope.service_modes]
+                          and (not f.scope.service_modes or mode in f.scope.service_modes)]
         value['offer_ids'] = [i for i in entity.offer_ids if i in public_prices]
         value['material_ids'] = [i for i in entity.material_ids if i in public_materials]
         for key in ('module_ids', 'experience_ids', 'destination_ids'):

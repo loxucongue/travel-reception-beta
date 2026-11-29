@@ -29,10 +29,14 @@ def same_value(left, right):
 
 
 class CatalogService:
-    def __init__(self, catalog, today=None):
+    def __init__(self, catalog, today=None, mode=None):
         self.catalog = Catalog.model_validate(catalog)
         self.today = today or business_now().date()
-        self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today)}
+        self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today, mode)}
+        from beta.scoped_rules import resolve_rules
+        raw=[r.model_dump(mode='json') for r in self.catalog.rules]
+        for entity in self.entities.values():
+            entity['applicable_rules']=resolve_rules(raw,entity,mode)
 
     def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):
         if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
@@ -54,7 +58,7 @@ class CatalogService:
             searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], {key:[f['value'] for f in items] for key,items in facts.items()}], ensure_ascii=False).casefold()
             lexical = sum(token in searchable for token in query_terms)
             preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
-            matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days')},
+            matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'available_dimensions':sorted(facts), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
@@ -78,6 +82,7 @@ class CatalogService:
                      for key,items in grouped_facts(entity).items()}
             facts['duration_days'] = entity['duration_days']
             result.append({'id': id, 'names': entity['names'], 'available_dimensions':sorted(facts),
+                           'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
         return {'status': 'success', 'options': result}
 

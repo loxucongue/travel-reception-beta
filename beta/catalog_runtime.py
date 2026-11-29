@@ -13,6 +13,7 @@ from beta.execution_guard import current
 
 def prompt(snapshot, mode):
     cfg=snapshot['config']
+    from beta.scoped_rules import resolve_rules
     return '\n'.join([
         cfg['identity'],
         '这是旅游咨询演练。你可以查资料、发现候选、比较、提供参考方案和说明下一步帮助；不具备真实发送、预订、锁房或付款能力。',
@@ -22,6 +23,7 @@ def prompt(snapshot, mode):
         json.dumps({'service_mode':cfg['modes'][mode],'skills':[{'name':k,'summary':v[:140]} for k,v in cfg['skills'].items()],
                     'scoped_methods':[{'name':k,'summary':v['summary'],'entity_ids':v['entity_ids']}
                                       for k,v in cfg.get('scoped_methods',{}).items() if v['status']!='retired'],
+                    'applicable_rules':resolve_rules(snapshot.get('rules',[]),mode=mode),
                     'enabled_tools':cfg['tools']},ensure_ascii=False)])
 
 
@@ -79,7 +81,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     if end>index:
                         async def read_one(i):
                             if i in prepared:return
-                            try: prepared[i]=await asyncio.to_thread(read_call,snapshot,calls[i]['name'],parsed[i])
+                            try: prepared[i]=await asyncio.to_thread(read_call,snapshot,calls[i]['name'],parsed[i],mode=mode)
                             except (ValueError,KeyError,TypeError) as exc: prepared[i]={'status':'technical_failure','reason':str(exc)}
                         await asyncio.gather(*(read_one(i) for i in range(index,end)))
                     else: end=index+1
