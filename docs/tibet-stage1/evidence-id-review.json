@@ -1,0 +1,13 @@
+{
+  "source_report": "claim-audit-a43175244a0b4ba09ac8f9029f1fa8ee-dc12ae7d3fa143b586e38c4349bfc002.json",
+  "sha256": "e954a4760bd7e6d22a8d67430d5d394bfa402497662698cf1cfb5eba254d12af",
+  "status": "not_accepted",
+  "tests": "11 relevant tests passed",
+  "invalid_source_ids": [],
+  "finding": "Program resolves evidence IDs to complete returned product objects and original positions. Model cites the right peach9 object but wrongly supports its exclusion of Basum Tso, then supports inclusion later. Another claim quotation omits Markdown and fails exact-answer validation. Source integrity is not semantic accuracy.",
+  "scope": "Offline experimental tool only; not wired into runtime or release approval. No default model/prompt change.",
+  "next": "Stop further paid tuning of this judge; prioritize catalogue-derived factual presentation and reception correctness. Keep manual business review.",
+  "budget_reserved_cny": 59.617628919999966,
+  "remaining_cny": 10.765762080000037,
+  "turn_reserved_cny": 0.10227087999996343
+}

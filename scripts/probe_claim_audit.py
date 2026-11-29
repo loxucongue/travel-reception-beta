@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from beta.claim_audit import audit_claims
+from beta.claim_audit import audit_claims, indexed_evidence
 from beta.db import uid
 from beta.providers import Provider, public_profile
 from scripts.rehearsal_environment import environment
@@ -30,7 +30,8 @@ async def main():
               'profile': public_profile(args.provider), 'offline_only': True,
               'business_approval': False, 'cases': []}
     for case in report['cases']:
-        row = {'case_id': case['case_id'], 'repeat': case['repeat']}
+        row = {'case_id': case['case_id'], 'repeat': case['repeat'],
+               'evidence_sources': indexed_evidence(case['dialogue'])['evidence_sources']}
         responses = []
         class RecordedProvider:
             async def stream(self, *a, **kw):
