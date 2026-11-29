@@ -1,0 +1,19 @@
+{
+  "problem": "revise_plan defaulted omitted assumptions to an empty list, silently discarding existing plan assumptions during a local module edit.",
+  "change": "Omission or null preserves existing assumptions. An explicitly supplied list replaces them, and an explicit empty list clears them. New plans default to no assumptions. Historical plan versions remain intact.",
+  "boundary": "The model decides the edit and assumptions; the program preserves unspecified state and enforces version/idempotency. No new intent classifier or special product branch.",
+  "validation": "34 related execution, catalogue and contract tests passed in 6.19 seconds; covers local item preservation, persisted assumption preservation, explicit clearing and plan history.",
+  "paid_validation": "Not yet tested with the changed tool contract; the live frozen evaluation uses the earlier process.",
+  "limits": "This repairs preservation only. It does not prove complete date, lodging, transport and price impact analysis, which still requires end-to-end evidence.",
+  "deployed": false,
+  "live_review": {
+    "job_id": "e79557eac07a47c29bc47042455c97be",
+    "runs_observed": 21,
+    "engineering_findings": [
+      {"case":"tibet-zh-10", "issue":"Uses uncited altitude/transfer estimates, then overstates negligible difference and low physical burden. A general-reference disclaimer does not substantiate a personalized high-altitude assurance.", "engineering_acceptable":false},
+      {"case":"tibet-en-10", "issue":"First turn replies in Chinese to an English customer; later correct language does not erase the failure.", "engineering_acceptable":false},
+      {"case":"tibet-zh-11", "issue":"Correctly distinguishes six-person advertising capacity from actual two-person party, but promises to check remaining places without an inventory tool.", "engineering_acceptable":false}
+    ],
+    "business_approved": false
+  }
+}

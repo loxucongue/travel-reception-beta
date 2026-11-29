@@ -49,6 +49,23 @@ def test_local_plan_replacement_keeps_other_days_and_survives_reopen(context):
     assert again==revised
 
 
+def test_local_edits_preserve_assumptions_unless_explicitly_replaced(context):
+    original = execute(context,'revise_plan',{'operation':'create','module_ids':['a','b'],
+        'assumptions':['Transport connection still needs confirmation']},'original')['plan']
+    revised = execute(context,'revise_plan',{'plan_id':original['id'],'operation':'replace',
+        'position':1,'module_ids':['c'],'expected_version':1},'replacement')['plan']
+    assert revised['assumptions'] == original['assumptions']
+    assert [i['module_id'] for i in revised['items']] == ['a','c']
+    cleared = execute(context,'revise_plan',{'plan_id':original['id'],'operation':'insert',
+        'position':2,'module_ids':['b'],'expected_version':2,'assumptions':[]},'clear')['plan']
+    assert cleared['assumptions'] == []
+    factory,_ = context
+    with factory() as db:
+        histories = list(db.scalars(select(Record).where(Record.kind=='plan_history').order_by(Record.created_at)))
+        assert [h.payload['assumptions'] for h in histories] == [original['assumptions'], original['assumptions']]
+        assert db.get(Record,original['id']).payload == cleared
+
+
 def test_saved_plan_permission_is_checked_and_denial_is_recorded(context):
     from beta.catalog import ScopedRule
     plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b']},'create')['plan']

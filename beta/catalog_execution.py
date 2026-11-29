@@ -133,8 +133,11 @@ class CatalogExecutor:
                 items[position:position+1] = replacement
             if not items: raise ValueError('Reference plan must contain at least one module')
             id = plan.id if plan else uid()
+            assumptions = args['assumptions']
+            if assumptions is None:
+                assumptions = list(plan.payload['assumptions']) if plan else []
             value = TravelPlan(id=id,trip_id=session.payload['trip_id'],version=version+1,source_event_revision=session.revision,
-                               items=items,assumptions=args['assumptions'],unconfirmed=['inventory and final price not confirmed']).model_dump(mode='json')
+                               items=items,assumptions=assumptions,unconfirmed=['inventory and final price not confirmed']).model_dump(mode='json')
             if plan:
                 put(db,'plan_history',plan.payload,owner=session.id)
                 plan.payload=value; plan.revision+=1

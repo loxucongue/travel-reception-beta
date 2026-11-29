@@ -57,7 +57,8 @@ class RevisePlan(Arguments):
     operation: Literal['create', 'insert', 'replace', 'remove']
     position: int = Field(0, ge=0)
     module_ids: list[str] = []
-    assumptions: list[str] = []
+    assumptions: list[str] | None = Field(None,
+        description='Complete replacement of reference-plan assumptions only when intentionally changed. Omit or use null to preserve existing assumptions during a local edit; [] explicitly clears them. New plans default to no assumptions.')
 
 
 class CheckPlan(Arguments):
