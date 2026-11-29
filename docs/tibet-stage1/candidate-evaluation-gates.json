@@ -1,0 +1,22 @@
+{
+  "change": "Candidate provenance persists through evaluation, promotion, re-evaluation and publication",
+  "gates": [
+    "Exact candidate ID and release digest required for candidate promotion and publish",
+    "Candidate original and generated variants must each have all three repeats and acceptable effective verdicts",
+    "Overall 90 percent cannot hide a failed candidate-specific example",
+    "Candidate approval requires complete baseline for the same candidate, source digest, suite digest, business clock and judge profile",
+    "Baseline may fail: it is comparison evidence, not the candidate success condition"
+  ],
+  "tests": [
+    "11 related passed in 5.68s",
+    "11 final related passed in 5.74s including missing repeat and persisted candidate linkage",
+    "Full suite 219 passed in 66.32s; extra linkage and missing-repeat assertions separately passed"
+  ],
+  "limits": [
+    "Model verdicts still require reviewer judgement; no claim that model scoring equals business approval",
+    "No automatic zero-regression criterion across every noncritical general case; full suite thresholds and human comparison still apply",
+    "No real paid learning loop or UI acceptance performed in this batch"
+  ],
+  "paid_calls": 0,
+  "deployed": false
+}

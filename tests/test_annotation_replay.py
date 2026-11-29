@@ -97,6 +97,8 @@ def test_candidate_evaluation_uses_original_assistant_context_once(env, monkeypa
         assert result['failure'] is None
         assert result['replay_scope']['target_message_id']=='target'
         assert result['replay_scope']['later_events_excluded']==2
+        final=db.scalar(select(Record).where(Record.kind=='evaluation',Record.owner==release.id))
+        assert final.payload['candidate_id']==candidate.id
 
 
 def test_plan_replay_uses_pre_turn_version_and_fresh_isolated_identifiers(env):

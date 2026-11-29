@@ -245,7 +245,7 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
         j = db.get(Job, job_id)
         evaluation = put(db, "evaluation", {"digest": snapshot["digest"], "business_time": job.payload["business_time"], "cases": results, "acceptance_rate": passed / max(1, len(results)),
             "critical_failures": critical, "model_assessment_only": True, "business_review": "pending", "eligible": False,
-            "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": covered["complete"], "suite_digest":suite_digest, "coverage":covered,
+            "candidate_id":job.payload.get("candidate_id"), "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": covered["complete"], "suite_digest":suite_digest, "coverage":covered,
             'fixture_validation': 'verified' if covered['complete'] else 'incomplete',
             "independent_scenarios": covered["independent_scenarios"], "held_out_completed": covered["held_out_completed"]}, owner=release_id)
         j.status, j.result = "completed", {"evaluation_id": evaluation.id}

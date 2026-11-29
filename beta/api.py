@@ -152,7 +152,8 @@ def create_app(url=None):
             if candidate.payload.get('status') != 'approved':
                 raise HTTPException(409, 'Learning candidate has not been reviewed')
         results = list(db.scalars(select(Record).where(Record.kind == "evaluation", Record.owner == id)))
-        if not any(r.payload.get("eligible") is True and r.payload.get("digest") == release.payload["digest"] for r in results):
+        if not any(r.payload.get("eligible") is True and r.payload.get("digest") == release.payload["digest"]
+                   and r.payload.get("candidate_id") == release.payload.get("candidate_id") for r in results):
             raise HTTPException(409, "No passing evaluation for this exact release")
         r = put(db, "deployment", {"release_id": id, "digest": release.payload["digest"], "reviewer": actor.id}, owner=actor.id)
         db.commit()
@@ -166,7 +167,8 @@ def create_app(url=None):
             raise HTTPException(409, 'Candidate has no trial version; development or conflict review required')
         trial = record(db, c.payload['trial_release_id'], 'release')
         evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == trial.id)))
-        if not any(e.payload.get('eligible') and e.payload.get('digest') == trial.payload['digest'] for e in evaluations):
+        if not any(e.payload.get('eligible') and e.payload.get('digest') == trial.payload['digest']
+                   and e.payload.get('candidate_id') == id for e in evaluations):
             raise HTTPException(409, 'Exact trial evaluation and business review must pass first')
         config = json.loads(json.dumps(trial.payload['config']))
         for method in config.get('scoped_methods', {}).values():
@@ -193,7 +195,11 @@ def create_app(url=None):
         except ModelUnavailable as exc:
             raise HTTPException(409, str(exc))
         from beta.db import uid
-        j = Job(kind="evaluation", dedup_key="eval:" + uid(), owner=actor.id, payload={"release_id": id})
+        release=record(db,id,'release')
+        candidate_id=release.payload.get('candidate_id')
+        payload={'release_id':id}
+        if candidate_id: payload['candidate_id']=candidate_id
+        j = Job(kind="evaluation", dedup_key="eval:" + uid(), owner=actor.id, payload=payload)
         db.add(j)
         db.commit()
         return {"job_id": j.id}
@@ -239,6 +245,28 @@ def create_app(url=None):
         p = r.payload
         if not p.get("complete_suite") or not p.get("held_out_completed") or p.get("critical_failures", 1) or p.get("acceptance_rate", 0) < 0.9:
             raise HTTPException(409, "Evaluation does not meet release threshold")
+        if p.get('candidate_id'):
+            candidate=record(db,p['candidate_id'],'candidate')
+            variants=candidate.payload['proposal'].get('validation_variants',[])
+            ids={'annotated-original',*(f'candidate-{v["kind"]}-{i}' for i,v in enumerate(variants))}
+            required={(case_id,repeat) for case_id in ids for repeat in range(3)}
+            cases=[c for c in p.get('cases',[]) if c['case_id'] in ids]
+            actual={(c['case_id'],c['repeat']) for c in cases}
+            if actual!=required or len(cases)!=len(required):
+                raise HTTPException(409,'Candidate original and variant coverage is incomplete')
+            for case in cases:
+                verdict=case.get('human_assessment') or case.get('model_assessment') or {}
+                if case.get('failure') or not verdict.get('acceptable') or verdict.get('critical_failure'):
+                    raise HTTPException(409,'Candidate original or variant still fails')
+            base_id=candidate.payload.get('base_release_id')
+            if r.owner!=base_id:
+                base=record(db,base_id,'release')
+                baselines=db.scalars(select(Record).where(Record.kind=='evaluation',Record.owner==base_id))
+                if not any(b.payload.get('candidate_id')==candidate.id and b.payload.get('digest')==base.payload['digest']
+                           and b.payload.get('complete_suite') and b.payload.get('suite_digest')==p.get('suite_digest')
+                           and b.payload.get('business_time')==p.get('business_time')
+                           and b.payload.get('judge_provider')==p.get('judge_provider') for b in baselines):
+                    raise HTTPException(409,'Matching complete baseline comparison required')
         r.payload = {**p, "eligible": True, "business_review": "approved", "reviewer": actor.id}
         db.commit()
         return public(r)
