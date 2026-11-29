@@ -14,10 +14,11 @@ class Mode(BaseModel):
 
 class Policy(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    max_rounds: int = Field(5, ge=1, le=8, description='Maximum tool-enabled model rounds. Customer replies may have one additional tool-free, budget-limited closing response within the same timeout and cost budget; proactive followups do not.')
+    max_rounds: int = Field(8, ge=1, le=8, description='Maximum tool-enabled model rounds within the same timeout and cost budget. Customer replies may have one additional tool-free, budget-limited closing response only when that experimental option is enabled; proactive followups do not.')
     budget_closing_response: bool = Field(False, description='Experimental tool-free closing; disabled until the selected provider passes protocol and conversation acceptance.')
     timeout_seconds: int = Field(90, ge=10, le=180)
-    max_output_tokens: int = Field(1800, ge=100, le=4096)
+    max_output_tokens: int = Field(4096, ge=100, le=16384,
+        description='Provider completion budget; reasoning-enabled models may spend this on reasoning as well as visible text. This is not a desired reply length.')
     daily_followups: int = Field(1, ge=0, le=1)
     timezone: str = "Asia/Taipei"
     quiet_start: int = Field(1, ge=0, le=23)

@@ -1,5 +1,5 @@
 {
-  "status": "requires_business_rule_review; no behavior changed",
+  "status": "implemented_for_rehearsal_after_20261129_user_delegation",
   "evidence": {
     "job_id": "e79557eac07a47c29bc47042455c97be",
     "case_id": "tibet-zh-19",
@@ -13,5 +13,10 @@
   "proposal": "Distinguish substantive consultation from a generic transfer announcement. Allow a model-chosen explanation of unresolved booking conditions and next-step help before simulated handoff; do not impose a canned transfer phrase. Persist the explanation and handoff outcome with normal cancellation and idempotency checks.",
   "not_approved": "Whether the previous no-transition rule applies to Beta, and whether substantive pre-handoff explanations are permitted. Do not silently change this business policy.",
   "evaluation_note": "The model judge labelled missing reply critical. This is not evidence of an unauthorized reservation; report the concrete empty-reply defect separately from price/permission risks.",
-  "deployed": false
+  "deployed": false,
+  "development_resolution": {
+    "authorization": "2026-11-29 user permits developer judgment for test configuration; no real customer use",
+    "implementation": "Optional handoff.customer_message is committed atomically with the simulated handoff; no canned phrase or real send",
+    "production_business_approval": false
+  }
 }

@@ -120,6 +120,11 @@ class Reason(Arguments):
     reason: str = Field(min_length=1)
 
 
+class Handoff(Reason):
+    customer_message: str = Field('', max_length=6000,
+        description='Optional complete reply for the customer, in their language: explain useful answers and what remains to be checked. This is committed with the rehearsal handoff. No fixed transfer phrase is required; do not claim a booking or external contact happened.')
+
+
 class Followup(Arguments):
     purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
     due_at: str
@@ -138,7 +143,7 @@ CONTRACTS = {
     'update_trip': (UpdateTrip, 'Save typed travel needs or corrections with customer message evidence. Separate undecided, declined and inferred. Advertisement capacity is not party size.'),
     'load_skill': (Skill, 'Load a relevant consultation method on demand. Methods can be restricted to the current service mode and selected entities; both scopes apply. Skills contain methods, never product facts or permissions.'),
     'schedule_followup': (Followup, 'Schedule rehearsal evaluation subject to service mode, contact policy and time windows. No real channel sends.'),
-    'handoff': (Reason, 'Record a rehearsal handoff reason; no messages to real advisors.'),
+    'handoff': (Handoff, 'Record a rehearsal handoff with an optional substantive customer reply; no messages to real advisors. Missing catalogue details alone do not require ending the consultation.'),
     'wait': (Reason, 'For proactive tasks only: wait when there is no useful new contribution.'),
 }
 PURE_READS = {'search_catalog', 'read_catalog', 'compare_options', 'quote', 'load_skill', 'calculate_dates'}

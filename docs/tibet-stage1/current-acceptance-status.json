@@ -54,7 +54,7 @@
     }
   ],
   "phase_exit_status": {
-    "data": "Source-linked candidates exist; visual modules, price/service conflicts and business approval remain incomplete. Imported is not approved.",
+    "data": "Explicit development-only facts and price review selected under user authorization. Original sources unchanged; no production approval.",
     "runtime": "Core runtime and deterministic guards implemented. Experimental bounded closing remains disabled after three thinking-mode failures. Minimal protocol probes pass, one full-context non-thinking sample closes, causal diagnosis and complete conversation acceptance remain incomplete.",
     "consultation_and_planning": "Selected customer needs are bound with sources; local edits preserve unrelated modules; check results expose unknowns separately. Narrow two-turn diagnostic bc99 passed functional review; preceding e24 overclaimed continuity. Overall grounded quality remains unaccepted.",
     "model_acceptance": "Frozen baseline: 74 runs, 6 technical failures, 52 automatic accepts; final candidate full and held-out acceptance NOT completed. Narrow diagnostic successes do not supersede baseline or manual quality failures.",
@@ -71,18 +71,20 @@
   ],
   "updated_at": "2026-11-29T10:55:18.205153+00:00",
   "latest_validation": {
-    "full_regression": "360 passed at 1c9469d; later changes were browser state and diagnostics",
-    "postgres": "Real API concurrency: both orderings observed row locks and rejected stale operation; 07e564d",
-    "browser": "Built frontend login/review/reload/approval state verified with synthetic fixture; 2d8fa39",
-    "last_model_job": "a4303e83eb51485db08a82f11fb4b908",
-    "last_model_result": "Pro returned Chinese to English customer; unacceptable",
-    "stage_remaining_cny": 2.47158228,
+    "full_regression": "363 passed; final runtime changes included",
+    "latest_model_job": "6476029eecb340428034533add39eca9",
+    "last_model_result": "Configured exclusion answered; no booking commitment. Manual review flags unsupported uniqueness and length.",
+    "additional_budget_cny": 30,
+    "remaining_total_cny": 28.05171864,
     "business_acceptance": false,
     "deployed": false
   },
-  "required_business_decisions": [
+  "required_business_decisions": [],
+  "production_business_questions": [
     "Photography entitlement applicability and permit lead-time interpretation (questions pending)",
     "Substantive reply before handoff versus legacy silence requirement (question pending)",
     "Updated winter Renlongba daily source unavailable; cannot reconstruct from retired Laigu itinerary"
-  ]
+  ],
+  "development_data_status": "User authorized developer-selected test facts on 2026-11-29; not a development blocker. Production review remains separate.",
+  "latest_report": "../framework-20261129/results.json"
 }

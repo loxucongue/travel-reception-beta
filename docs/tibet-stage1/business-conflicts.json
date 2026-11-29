@@ -61,5 +61,13 @@
       "question": "Confirm applicable product benefit before approving this old claim",
       "interim": "Excluded from the next trial pending review"
     }
-  ]
+  ],
+  "development_resolution": {
+    "blocked": false,
+    "authorization": "2026-11-29 user permits developer judgment for rehearsal facts",
+    "configuration": "seed/tibet-v2/development-assumptions.json",
+    "builder": "scripts/development_catalog.py",
+    "production_approval": false,
+    "note": "Original conflict evidence remains unchanged; test-only replacements are source-labelled."
+  }
 }

@@ -14,9 +14,10 @@ def test_actions_never_become_independent_retrieved_evidence():
     view = assessment_view(original)
     assert original == before
     assert [t['result_origin'] for t in view['tool_records']] == [
-        'catalogue_retrieval', 'model_requested_action', 'model_requested_action', 'model_requested_action']
+        'catalogue_retrieval', 'rehearsal_presentation', 'model_requested_action', 'model_requested_action']
     assert view['tool_records'][1]['result']['reason'] == 'Least tiring'
     assert 'tool_evidence' not in view['dialogue'][0]
+    assert 'reasons remain model-authored' in view['provenance_guide']['rehearsal_presentation']
 
 
 def test_cumulative_tools_deduplicate_without_backdating_later_evidence():

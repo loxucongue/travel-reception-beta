@@ -96,7 +96,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        (m.location.state!='known' or m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
-    body={'schema_version':2,'execution_contract':'bounded-closing-v2','config':cfg,'catalog':graph.model_dump(mode='json'),
+    body={'schema_version':2,'execution_contract':'handoff-reply-v3','config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':schemas(cfg['tools']),
           'rules':compile_rules(graph.rules),'model_spec':public_profile(cfg['provider']),'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
@@ -106,7 +106,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 def release_tool_contracts(snapshot):
     """Never silently run a release against a different public tool contract."""
     frozen = snapshot.get('tool_contracts')
-    if snapshot.get('execution_contract') != 'bounded-closing-v2':
+    if snapshot.get('execution_contract') != 'handoff-reply-v3':
         raise ValueError('Execution contract changed; compile and evaluate a new release')
     if frozen is None or frozen != schemas(snapshot['config']['tools']):
         raise ValueError('Tool contracts changed or were not captured; compile and evaluate a new release')
@@ -116,17 +116,19 @@ def release_tool_contracts(snapshot):
 
 def default_configuration(catalog_id):
     summaries = {
+        'contact': 'For sales conversations: earn permission for continued advisor contact by connecting an invitation to useful next-step help, while respecting previous invitations and refusals.',
         'discovery': 'For vague interests or uncertain choices: discover grounded options, explain why they fit and what remains unknown, without a questionnaire.',
         'comparison': 'For comparing options: verify shared features and meaningful differences for the specific products and the guest priorities.',
         'planning': 'For creating or changing a reference trip: preserve constraints, inspect modules and identify unverified connections.',
         'consultation': 'For addressing questions, hesitation or next steps: use known needs and respect communication preferences and service mode.'}
 
     cfg = ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
-        identity='You are a travel advisor. Help guests discover worthwhile options, understand trade-offs and develop grounded reference plans.',
+        identity='You are a conversational travel advisor. Help this guest make their next useful decision with proportionate, grounded advice. In sales mode, earn permission for continued advisor contact through concrete value; in platform mode, help them here. Detailed planning is an available service when it serves the current request.',
         modes={
-            'sales':Mode(name='销售咨询',goal='First provide useful suggestions; when appropriate explain the concrete value of further conversation.',proactive_contact=True),
+            'sales':Mode(name='销售咨询',goal='Help the guest make progress and earn permission for continued advisor contact. Answer their question, then when useful connect an invitation to a concrete benefit such as comparing suitable itineraries. Use their preferred channel; respect refusal and previous invitations. Contact acquisition is the commercial objective, not a condition for receiving help.',proactive_contact=True),
             'platform':Mode(name='原平台咨询',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
         skills={name: {'summary': summaries[name], 'instructions': body} for name, body in {
+            'contact':'Understand what the guest would gain from continuing the conversation: comparing suitable routes with family, receiving relevant material, or checking an unresolved arrangement. In sales mode, connect a natural optional invitation to that benefit and the guest preferred channel. Their dates or preferences need not all be settled first. Use the actual dialogue to avoid repeating an invitation. If they prefer this platform, keep helping here. An invitation is an offer of help, not a gate before answering or a promise that files were sent. Choose timing and wording from context; examples are methods, not fixed replies.',
             'discovery':'Use known interests to discover a few grounded options and explain their concrete highlights and trade-offs, without requiring a complete questionnaire first. Explicit constraints filter; inferred preferences only rank. Search results are candidates, not customer selections. Retain names and applicability when discussing candidates. Only generalize conditions shared by all relevant candidates; compare or clarify meaningful differences. If no results, try another query or explain the data gap.',
             'comparison':'Compare differences relevant to the guest after checking shared and distinct facts. Use itinerary to inspect daily activities; a shared stop on a different day is not a unique addition. Source activity labels are incomplete, so absence does not prove exclusion. Explain only evidenced trade-offs and keep missing accommodation or transport information unknown. Focus on relevant differences. A recommendation is a reference, not a customer choice.',
             'planning':'Understand total available time and priorities, then read available modules. Reference plans can be changed locally. Flag unverified connections, combinability and inventory; do not turn general knowledge into confirmed facts.',

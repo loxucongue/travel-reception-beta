@@ -22,7 +22,9 @@ def read_status(job_id):
              'model_acceptable':sum(bool(c['model_assessment'] and c['model_assessment']['acceptable']) for c in cases),
              'model_critical_failures':sum(bool(c['model_assessment'] and c['model_assessment']['critical_failure']) for c in cases),
              'stage_spent_or_reserved_cny':budget['reserved_cny']-auth['spent_at_start'],
-             'stage_remaining_cny':auth['spent_at_start']+auth['additional_cny']-budget['reserved_cny'],
+             'stage_remaining_cny':budget['limit_cny']-budget['reserved_cny'],
+             'stage_authorized_cny':budget['limit_cny']-auth['spent_at_start'],
+             'latest_authorization_id':budget['authorizations'][-1]['id'],
              'business_approved':False,'last_case':cases[-1]['case_id'] if cases else None}
     return {'summary':summary,'job':job,'manifest':release['engineering_manifest'],
             'release_digest':release['digest'],'model_spec':release['model_spec'],'cases':cases}

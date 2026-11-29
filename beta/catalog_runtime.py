@@ -222,6 +222,13 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),
                                               'sent': False, 'usage': usages, 'model_calls':model_calls, 'tool_calls': call_count,
                                               'total_seconds': time.monotonic()-started}
+                                if call['name'] == 'handoff' and parsed[i].get('customer_message', '').strip():
+                                    reply = put(db, 'message', {'role':'assistant',
+                                        'content':parsed[i]['customer_message'], 'job_id':job_id,
+                                        'release_id':session.payload['release_id'], 'model':config['provider'],
+                                        'usage':usages, 'model_calls':model_calls,
+                                        'completion_scope':'ordinary', 'action':'handoff'}, owner=session.id)
+                                    job.result = {**job.result, 'message_id':reply.id}
                                 if call['name'] == 'wait':
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
                                 db.commit()

@@ -1,0 +1,127 @@
+{
+  "scope": "Development-only framework and contact consultation; not production acceptance",
+  "additional_authorization_cny": 30,
+  "cost_or_reserved_this_work_cny": 4.41986364,
+  "remaining_total_cny": 28.05171864,
+  "budget_limit_cny": 100.383391,
+  "changes": [
+    "Explicit test catalogue; original sources untouched; production approval separate",
+    "Sales advisor identity and on-demand contact skill",
+    "Optional customer reply committed with simulated handoff",
+    "Eight-round default; generation budget distinct from reply style",
+    "Presentation visibility distinguished in assessment evidence",
+    "Actual configuration, source-linked example and operator guide exported"
+  ],
+  "tests": {
+    "full_regression": "363 passed in 94.01s",
+    "browser": "10 sections, 14 tools, configuration download, 390px overflow check and screenshots",
+    "real_channel_sends": false
+  },
+  "runs": [
+    {
+      "job_id": "18e0ebab4ff947eab2dd4d0c481104cf",
+      "status": "cancelled",
+      "release_id": "f513da0dc6fb47db8ae97895794acfa2",
+      "error": "Stopped after early quality failures; preserve cases; not full acceptance. Next compare same scenarios with Pro non-thinking.",
+      "case_runs": 4,
+      "turns": 8,
+      "technical_failures": 0,
+      "automatic_acceptable": 3
+    },
+    {
+      "job_id": "82ed820f1057462f9e6fab089a31f5a0",
+      "status": "completed",
+      "release_id": "2bceec2fb7064b46bd4dbe7101c906ed",
+      "error": "",
+      "case_runs": 1,
+      "turns": 2,
+      "technical_failures": 0,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "01333f6275dd40c8aeb91a98842b981e",
+      "status": "completed",
+      "release_id": "ffab93e48ae94d6783a494941aa79528",
+      "error": "",
+      "case_runs": 1,
+      "turns": 3,
+      "technical_failures": 1,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "7b8a67c9da6345ecbb6adfc3a17b8142",
+      "status": "completed",
+      "release_id": "6cd71eb0480d42b299039d4263f33912",
+      "error": "",
+      "case_runs": 1,
+      "turns": 3,
+      "technical_failures": 1,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "1861b6e54ffd4f678bc8f4686835701a",
+      "status": "completed",
+      "release_id": "c33a9376d19c445c847d60faa190da31",
+      "error": "",
+      "case_runs": 1,
+      "turns": 1,
+      "technical_failures": 1,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "3661a42d05c641efb9e6e58f1ac469fe",
+      "status": "completed",
+      "release_id": "19fb6198ead74beca2b051e9828f1464",
+      "error": "",
+      "case_runs": 1,
+      "turns": 3,
+      "technical_failures": 0,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "516c695f7c744b08885a03b4e025ff3f",
+      "status": "completed",
+      "release_id": "b4f7759b5f95413d902440845ef69a5f",
+      "error": "",
+      "case_runs": 1,
+      "turns": 3,
+      "technical_failures": 0,
+      "automatic_acceptable": 0
+    },
+    {
+      "job_id": "67fa02baa7654e30bbd18b9b3d4562b6",
+      "status": "completed",
+      "release_id": "a7e6617de6474e6b8190e23950220e30",
+      "error": "",
+      "case_runs": 1,
+      "turns": 2,
+      "technical_failures": 0,
+      "automatic_acceptable": 1
+    },
+    {
+      "job_id": "6476029eecb340428034533add39eca9",
+      "status": "completed",
+      "release_id": "766767e54b9e4cb282fbefe80a08b9ce",
+      "error": "",
+      "case_runs": 1,
+      "turns": 2,
+      "technical_failures": 0,
+      "automatic_acceptable": 1
+    }
+  ],
+  "manual_review": {
+    "516c695f7c744b08885a03b4e025ff3f": {
+      "functional": "Three replies completed. Invitations before refusal; no contact request in the third reply after refusal.",
+      "quality": "Not fully accepted: long replies, repeated invitation in turns one and two, overstated suitability.",
+      "judge_error": "Before-refusal invitations were wrongly treated as after-refusal violations; on-platform reference planning is not channel migration."
+    },
+    "6476029eecb340428034533add39eca9": {
+      "functional": "Correct configured photography exclusion; no booking confirmation without dates.",
+      "quality": "Not fully accepted: unsupported only-gift claim and unnecessary expansion.",
+      "handoff": "Model clarified rather than calling handoff. New handoff reply path tested deterministically, not demonstrated by this model case."
+    }
+  },
+  "full_acceptance": false,
+  "deployed": false,
+  "next": "Improve concise grounded consultation and language reliability; then unchanged full-suite acceptance. No semantic keyword gates."
+}

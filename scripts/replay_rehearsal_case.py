@@ -42,13 +42,15 @@ async def main():
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
     parser.add_argument('--experience-candidates',action='store_true',help='Include source-checked experience views in an isolated current candidate; not business approval')
+    parser.add_argument('--development-assumptions',action='store_true')
+    parser.add_argument('--max-output-tokens',type=int,help='Completion budget, including provider reasoning where applicable; not desired response length')
     parser.add_argument('--max-tool-rounds',type=int,choices=range(1,9),help='Diagnostic-only tool budget in a freshly compiled candidate')
     parser.add_argument('--budget-closing-trial',action='store_true',help='Explicitly enable unaccepted closing experiment in this isolated trial')
     parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
     parser.add_argument('--thinking',choices=['enabled','disabled'],help='Compare native provider thinking settings on a new candidate snapshot')
     parser.add_argument('--reasoning-effort',choices=['low','high','max'],help='Native provider effort for an explicitly enabled-thinking diagnostic')
     args=parser.parse_args()
-    if (args.provider or args.thinking or args.reasoning_effort or args.experience_candidates or args.max_tool_rounds or args.budget_closing_trial) and not args.current_candidate:
+    if (args.provider or args.thinking or args.reasoning_effort or args.experience_candidates or args.development_assumptions or args.max_output_tokens or args.max_tool_rounds or args.budget_closing_trial) and not args.current_candidate:
         parser.error('Model overrides require --current-candidate; frozen releases are immutable')
     if args.reasoning_effort and args.thinking!='enabled':
         parser.error('--reasoning-effort requires --thinking enabled')
@@ -78,11 +80,16 @@ async def main():
             from beta.catalog_release import default_configuration, compile_catalog_release
             from beta.db import put
             graph,manifest=rehearsal_catalog(experience_candidates=args.experience_candidates)
+            if args.development_assumptions:
+                from scripts.development_catalog import development_catalog
+                graph,manifest=development_catalog()
             config=default_configuration('targeted-current-candidate')
             config['provider']=profile
             config['policy']=release.payload['config']['policy']
             if args.max_tool_rounds:
                 config['policy']={**config['policy'],'max_rounds':args.max_tool_rounds}
+            if args.max_output_tokens:
+                config['policy']={**config['policy'],'max_output_tokens':args.max_output_tokens}
             config['policy']={**config['policy'],'budget_closing_response':args.budget_closing_trial}
             release=put(db,'release',{**compile_catalog_release(config,graph,trial=True),
                                       'engineering_manifest':manifest},owner='targeted-replay')
