@@ -1,0 +1,45 @@
+{
+  "scope": "Tibet-first Tourism Reception 2.0; full goal remains unchanged",
+  "goal_complete": false,
+  "observation": {
+    "job_id": "e79557eac07a47c29bc47042455c97be",
+    "release_id": "24c3fabf7ae445639bab46a2f990589a",
+    "completed_runs": 25,
+    "planned_runs": 74,
+    "status": "running",
+    "technical_failures": 3,
+    "model_acceptable": 20,
+    "business_acceptable_count": null,
+    "remaining_budget_including_reservations_cny": 7.10664624000006,
+    "note": "Point-in-time observation. Check the live job and cumulative ledger before continuing; this file is not a live process handle."
+  },
+  "confirmed_quality_gaps": [
+    "English customers sometimes receive Chinese replies. Later recovery does not cancel the first-turn failure.",
+    "Some comparisons infer pace, accommodation or service differences beyond the retrieved source evidence.",
+    "Some conversations reach the five-round tool limit without a final answer.",
+    "Automatic evaluator acceptance and severity are not reliable substitutes for business review."
+  ],
+  "candidate_fixes_after_frozen_run_started": [
+    {"commit":"beb3a54","change":"Failed-turn evidence preservation and typed need argument documentation"},
+    {"commit":"8cc3f46","change":"Structured duration participates in catalogue filtering and preferences"},
+    {"commit":"623fbf5","change":"Tool contracts are bound to compiled releases; stale contracts require recompile and reevaluation"},
+    {"commit":"e6b19de","change":"Quote separates missing date from missing approved retail price"},
+    {"commit":"bb539f2","change":"Local plan edits preserve unspecified assumptions"},
+    {"commit":"6b041fa","change":"Empty plan and unavailable-segment adjacency checks; explicit check coverage"}
+  ],
+  "phase_exit_status": {
+    "data": "Source-linked candidates exist; visual modules, price/service conflicts and business approval remain incomplete. Imported is not approved.",
+    "runtime": "Core loop and interfaces implemented with deterministic regressions; final candidate model regression remains incomplete.",
+    "consultation_and_planning": "Local editing and comparison exist; grounded quality, date/lodging/transport/price linkage not fully accepted.",
+    "model_acceptance": "Running baseline only. Required whole-scenario quality, critical-risk repetitions and held-out review not passed.",
+    "learning": "Review and version chain exists; actual generated corrections and methods showed unsafe or lossy changes. Not accepted.",
+    "stability": "Target PostgreSQL two-session plus background 30-minute acceptance remains unverified.",
+    "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required."
+  },
+  "next_order": [
+    "Finish or budget-pause the existing live frozen run without restarting or changing its version.",
+    "Review full dialogues, actual tool results and state. Separate source gaps, contract/execution faults and model quality; preserve failed attempts.",
+    "Build one consolidated candidate and test affected cases plus held-out cases within the remaining authorized budget. No individual keyword patches or forced response wording.",
+    "Proceed with business approvals, learning validation, target stability and deployment gates only with evidence for their own scope."
+  ]
+}
