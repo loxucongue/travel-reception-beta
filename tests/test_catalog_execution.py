@@ -78,6 +78,32 @@ def test_saved_plan_permission_is_checked_and_denial_is_recorded(context):
         assert db.get(Record,'denied').payload['result']==result
 
 
+def test_local_edit_preserves_constraints_and_unresolved_items(context):
+    from beta.domain import Claim
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b']},'new-plan')['plan']
+    factory,_=context
+    constraint=Claim(value='Keep departure flight',state='known',
+        evidence=[{'source_id':'message','source_kind':'customer_event','quote':'Please replace day two.'}]).model_dump(mode='json')
+    with factory() as db:
+        row=db.get(Record,plan['id'])
+        row.payload={**row.payload,'constraints':{'departure':constraint},'unconfirmed':['Operator must confirm connection']}
+        db.commit()
+    revised=execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'remove',
+        'position':1,'expected_version':1},'local-remove')['plan']
+    assert revised['constraints']=={'departure':constraint}
+    assert 'Operator must confirm connection' in revised['unconfirmed']
+    assert [i['module_id'] for i in revised['items']]==['a']
+
+
+def test_missing_edit_position_never_silently_removes_first_day(context):
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b']},'new-plan')['plan']
+    with pytest.raises(ValueError,match='explicit zero-based position'):
+        execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'remove','expected_version':1},'missing-position')
+    factory,_=context
+    with factory() as db:
+        assert db.get(Record,plan['id']).payload==plan
+
+
 def test_typed_needs_and_source_evidence(context):
     args={'field':'party_size','value':3,'state':'known','source_id':'message','quote':'3 adults'}
     assert execute(context,'update_trip',args)['claim']['value']==3

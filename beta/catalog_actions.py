@@ -55,10 +55,18 @@ class RevisePlan(Arguments):
     plan_id: str = ''
     expected_version: int = Field(0, ge=0)
     operation: Literal['create', 'insert', 'replace', 'remove']
-    position: int = Field(0, ge=0)
-    module_ids: list[str] = []
+    position: int | None = Field(None, ge=0,
+        description='Required for insert/replace/remove: zero-based position in the currently saved items (sixth item = 5), not the original module day label. Omit for create.')
+    module_ids: list[str] = Field(default_factory=list,
+        description='New modules for create/insert/replace only, in order. For remove leave empty: the target is identified by position, not by this list.')
     assumptions: list[str] | None = Field(None,
         description='Complete replacement of reference-plan assumptions only when intentionally changed. Omit or use null to preserve existing assumptions during a local edit; [] explicitly clears them. New plans default to no assumptions.')
+
+    @model_validator(mode='after')
+    def explicit_edit_target(self):
+        if self.operation!='create' and self.position is None:
+            raise ValueError('A local edit requires an explicit zero-based position in the saved plan')
+        return self
 
 
 class CheckPlan(Arguments):

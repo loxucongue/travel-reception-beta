@@ -136,8 +136,12 @@ class CatalogExecutor:
             assumptions = args['assumptions']
             if assumptions is None:
                 assumptions = list(plan.payload['assumptions']) if plan else []
+            constraints = plan.payload['constraints'] if plan else {}
+            unconfirmed = list(plan.payload['unconfirmed']) if plan else []
+            unconfirmed = list(dict.fromkeys([*unconfirmed,'inventory and final price not confirmed']))
             value = TravelPlan(id=id,trip_id=session.payload['trip_id'],version=version+1,source_event_revision=session.revision,
-                               items=items,assumptions=assumptions,unconfirmed=['inventory and final price not confirmed']).model_dump(mode='json')
+                               items=items,constraints=constraints,assumptions=assumptions,
+                               unconfirmed=unconfirmed).model_dump(mode='json')
             if plan:
                 put(db,'plan_history',plan.payload,owner=session.id)
                 plan.payload=value; plan.revision+=1
