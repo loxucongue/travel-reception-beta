@@ -28,6 +28,18 @@ def same_value(left, right):
     return type(left) is type(right) and left == right
 
 
+def structural_dimensions(entity):
+    """Expose stored conditions consistently; unknown is neither yes nor no."""
+    result = {'duration_days': entity['duration_days']}
+    for key in ('independent_sale', 'combination'):
+        value = entity[key]
+        result[key] = {'state': 'unknown' if value == 'unknown' else 'documented',
+                       'value': None if value == 'unknown' else value,
+                       'recorded_value': value,
+                       'scope': 'Catalogue condition, not live availability or a booking confirmation.'}
+    return result
+
+
 class CatalogService:
     def __init__(self, catalog, today=None, mode=None):
         self.catalog = Catalog.model_validate(catalog)
@@ -60,6 +72,8 @@ class CatalogService:
             duration = entity['duration_days']
             filter_values['duration_days'] = ([duration['value']]
                 if duration['state'] == 'known' else [])
+            for key in ('independent_sale', 'combination'):
+                filter_values[key] = [] if entity[key] == 'unknown' else [entity[key]]
             unknown, conflicts, ambiguous = [], [], []
             for key, expected in constraints.items():
                 values = filter_values.get(key, [])
@@ -74,7 +88,7 @@ class CatalogService:
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
                             'related_routes':self.related_routes(entity['id']),
-                            'available_dimensions':sorted(set(facts)|{'duration_days'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
+                            'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         eligible_count=len(matches)
@@ -98,8 +112,10 @@ class CatalogService:
         for id in ids:
             if id not in self.entities: continue
             entity=self.entities[id]
-            available=sorted(set(grouped_facts(entity)) | {'duration_days'} | ({'itinerary'} if entity['kind']=='route' else set()))
+            structural = structural_dimensions(entity)
+            available=sorted(set(grouped_facts(entity)) | set(structural) | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
+                  'structural_dimensions':{k:v for k,v in structural.items() if not dimensions or k in dimensions},
                   'related_routes':self.related_routes(entity['id']),
                   'requested_dimensions':dimensions,
                   'unknown_dimensions':[d for d in dimensions if d not in available]}
@@ -148,7 +164,9 @@ class CatalogService:
             if not entity: return {'status': 'insufficient_data', 'missing': [id]}
             facts = {key:{'state':'documented', 'items':[{'fact_id':f['id'],'value':f['value'],'evidence':f['evidence']} for f in items]}
                      for key,items in grouped_facts(entity).items()}
-            facts['duration_days'] = entity['duration_days']
+            for key, value in structural_dimensions(entity).items():
+                # Preserve any separately sourced prose rather than silently overwriting it.
+                facts[key] = {**value, **({'items': facts[key]['items']} if key in facts else {})}
             available=sorted(set(facts) | ({'itinerary'} if entity['kind']=='route' else set()))
             if 'itinerary' in dimensions and entity['kind']=='route':
                 facts['itinerary']=self.itinerary(id)

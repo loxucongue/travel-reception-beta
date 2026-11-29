@@ -1,0 +1,31 @@
+{
+  "change": "Discover, read, filter and compare duration, independent sale and combination using consistent structural fields",
+  "reason": "Previously independent_sale existed at entity level but was omitted from available_dimensions and reported as an unknown field when explicitly requested; comparison ignored the stored condition",
+  "semantics": "Unknown has null value and an explicit unknown state; it is neither allowed nor disallowed. Exact filters retain unknown candidates and label missing conditions. Sourced qualifications are preserved alongside structural state.",
+  "validation": {
+    "full_regression": "341 passed in 96.21 seconds; final source-qualification addition covered by subsequent 3-test structural run",
+    "targeted_tests": "26 passed; final additional source-qualification test included in 3 structural tests passed",
+    "model_job": "8ddfe935b10344a79fc389d86ea92788",
+    "scenario": "Two-turn English platform consultation, same diagnostic as previous experience test",
+    "technical_failure": false,
+    "automatic_acceptable": true,
+    "manual_acceptable": false,
+    "improved_observation": "The answer now explicitly says independent sale and duration are unknown and cannot confirm or price a standalone day trip",
+    "remaining_failures": [
+      "Still adds unsupported travel-time and relative day-trip feasibility claims after correctly reporting unknown catalogue conditions",
+      "Overlong five-route opening and unnecessary catalogue-internal discussion",
+      "Automatic grader again accepts a response with unsupported claims; not a reliable publication gate alone"
+    ],
+    "causality_limit": "Single stochastic rerun; cannot attribute the changed answer solely to this code fix",
+    "paid_cost_and_reservations_cny": 0.26603632,
+    "remaining_stage_cny": 3.62583176,
+    "deployed": false
+  },
+  "payload_observation": {
+    "source_job": "6f3aec699df145a099d57ea46e836f53",
+    "first_turn_read_json_characters": 40335,
+    "first_turn_present_json_characters": 22963,
+    "note": "Uncompressed JSON character counts, not token counts. Read and presentation repeat itinerary data; no payload pruning implemented in this change."
+  },
+  "goal_complete": false
+}
