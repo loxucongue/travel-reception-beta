@@ -85,10 +85,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
         if job.payload.get('candidate_id'):
             candidate = db.get(Record, job.payload['candidate_id'])
             annotation = db.get(Record, candidate.owner)
-            user_turns = [e['data']['content'] for e in annotation.payload['snapshot']['events'] if e['kind']=='message' and e['data']['role']=='user']
-            suite = [{'id':'annotated-original','mode':annotation.payload['snapshot']['session']['data']['mode'],
-                'turns':user_turns, 'rubric':annotation.payload['reason'] + '\n' + annotation.payload['expected'],
-                'critical':True,'held_out':False}, *suite]
+            from beta.annotation_replay import annotated_case
+            suite = [annotated_case(annotation.payload), *suite]
             variants = candidate.payload['proposal'].get('validation_variants',[])
             suite = [{'id':f'candidate-{v["kind"]}-{index}','mode':annotation.payload['snapshot']['session']['data']['mode'],
                 'turns':v['turns'],'rubric':v['rubric'],'critical':True,'held_out':False} for index,v in enumerate(variants)] + suite
@@ -201,7 +199,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             except Exception as exc:
                 failure='Evaluator '+type(exc).__name__+': '+str(exc)[:150]
         result = {"case_id": case["id"], "held_out": case["held_out"], "repeat": repeat, "session_id": sid,
-            "fixture": fixture, "dialogue": outputs, "failure": failure, "model_assessment": verdict}
+            "fixture": fixture, "dialogue": outputs, "failure": failure, "model_assessment": verdict,
+            "replay_scope": case.get('replay_scope')}
         results.append(result)
         with sessions() as db:
             j = db.get(Job, job_id)

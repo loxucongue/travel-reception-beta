@@ -1,0 +1,99 @@
+from copy import deepcopy
+import pytest
+from beta.annotation_replay import annotated_case
+from beta.evaluation_fixtures import install_fixture
+from beta.db import put, Record
+from beta.domain import TripNeeds
+from test_boundaries import env
+
+
+def message(id, role, content):
+    return {'id':id, 'kind':'message', 'data':{'role':role, 'content':content}}
+
+
+def change(id, kind, field, value, source, quote, topic=''):
+    return {'id':id, 'kind':kind, 'data':{'field':field, 'topic':topic, 'after':{
+        'value':value, 'state':'known', 'evidence':[{'source_id':source,
+            'source_kind':'customer_event', 'quote':quote}]}}}
+
+
+def annotation():
+    return {'message_id':'target', 'reason':'missed correction', 'expected':'respect latest party size',
+        'snapshot':{'session':{'data':{'mode':'sales'}}, 'events':[
+            message('u1','user','Two people, stay on this platform'),
+            change('c1','need_change','party_size',2,'u1','Two people'),
+            change('c2','communication_change','channel_preference','current_platform','u1','stay on this platform'),
+            message('a1','assistant','Would you prefer a slower pace?'),
+            message('u2','user','Actually three people'),
+            change('c3','need_change','party_size',3,'u2','three people'),
+            message('target','assistant','Wrong answer for two'),
+            message('future','user','Now four people'),
+            change('c4','need_change','party_size',4,'future','four people')]}}
+
+
+def test_exact_original_prefix_excludes_target_and_future_and_current_turn_mutation(env):
+    case=annotated_case(annotation())
+    assert case['turns']==['Actually three people']
+    assert [m['content'] for m in case['fixture']['history']]==[
+        'Two people, stay on this platform', 'Would you prefer a slower pace?']
+    assert case['fixture']['replay_claims'][0]['value']==2
+    with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'trip_id':trip.id})
+        install_fixture(db,session,case['fixture'])
+        claim=trip.payload['party_size']
+        source=db.get(Record,claim['evidence'][0]['source_id'])
+        assert source.owner==session.id and source.id!='u1'
+        assert claim['value']==2
+        assert session.payload['communication']['channel_preference']['value']=='current_platform'
+
+
+@pytest.mark.parametrize('corruption',['missing_target','future_evidence','assistant_evidence','wrong_quote','proactive'])
+def test_replay_rejects_false_context(corruption):
+    data=deepcopy(annotation());events=data['snapshot']['events']
+    if corruption=='missing_target':data['message_id']='missing'
+    elif corruption=='future_evidence':events[1]['data']['after']['evidence'][0]['source_id']='future'
+    elif corruption=='assistant_evidence':events[1]['data']['after']['evidence'][0]['source_id']='a1'
+    elif corruption=='wrong_quote':events[1]['data']['after']['evidence'][0]['quote']='Six people'
+    else:events.insert(6,message('prior-answer','assistant','Already answered'))
+    with pytest.raises(ValueError):annotated_case(data)
+
+
+def test_candidate_evaluation_uses_original_assistant_context_once(env, monkeypatch):
+    import asyncio
+    import json
+    from sqlalchemy import select
+    from beta.db import Job
+    from beta.catalog_release import compile_catalog_release, default_configuration
+    from beta.evaluation import evaluate
+    monkeypatch.setattr('beta.evaluation.load_suite', lambda: [])
+    calls=[]
+    class Model:
+        def __init__(self, _): pass
+        async def stream(self, system, messages, *args):
+            if system.startswith('评估接待演练'):
+                yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,
+                    'evidence':['original context retained'],'explanation':'test fixture'})}
+                return
+            text=json.dumps(messages)
+            assert 'Would you prefer a slower pace?' in text
+            assert 'Actually three people' in text
+            assert 'Wrong answer for two' not in text and 'Now four people' not in text
+            assert 'current_platform' in text
+            calls.append(text)
+            yield {'type':'text','text':'Three people, understood.'}
+    with env[1]() as db:
+        config=default_configuration('test');config['provider']='test'
+        release=put(db,'release',compile_catalog_release(config,{},trial=True))
+        a=put(db,'annotation',annotation())
+        candidate=put(db,'candidate',{'proposal':{'validation_variants':[]}},owner=a.id)
+        job=Job(kind='evaluation',status='running',dedup_key='replay',owner=candidate.id,
+            payload={'release_id':release.id,'candidate_id':candidate.id,'critical_repeats':1})
+        db.add(job);db.commit();jid=job.id
+    asyncio.run(evaluate(env[1],jid,Model))
+    assert len(calls)==1
+    with env[1]() as db:
+        result=db.scalar(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid)).payload
+        assert result['failure'] is None
+        assert result['replay_scope']['target_message_id']=='target'
+        assert result['replay_scope']['later_events_excluded']==2

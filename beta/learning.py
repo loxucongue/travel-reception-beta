@@ -152,6 +152,8 @@ def check_candidate(sessions, job_id):
             annotation = db.get(Record, candidate.owner)
             original = annotation.payload['snapshot']['release']
             try:
+                from beta.annotation_replay import annotated_case
+                replay = annotated_case(annotation.payload)
                 compiled = compile_improvement(original['data'], proposal, annotation.id, candidate.id)
             except ValueError as exc:
                 candidate.payload = {**candidate.payload, 'status': 'review_required', 'review_reason': str(exc)}
@@ -159,7 +161,8 @@ def check_candidate(sessions, job_id):
                 db.commit()
                 return
             trial = put(db, 'release', {**compiled, 'candidate_id':candidate.id, 'trial_only':True}, owner='learning')
-            candidate.payload = {**candidate.payload, 'trial_release_id':trial.id, 'base_release_id':original['id']}
+            candidate.payload = {**candidate.payload, 'trial_release_id':trial.id, 'base_release_id':original['id'],
+                                 'replay_scope':replay['replay_scope']}
             for rid in (original['id'], trial.id):
                 db.add(Job(kind='evaluation', dedup_key='candidate-eval:' + candidate.id + ':' + rid,
                     owner=candidate.id, payload={'release_id':rid, 'candidate_id':candidate.id}))

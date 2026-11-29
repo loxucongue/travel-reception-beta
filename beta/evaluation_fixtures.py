@@ -1,8 +1,9 @@
 """Explicit test preconditions; never classify a live customer's words."""
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
-from beta.db import put
-from beta.domain import Claim, Evidence
+from beta.db import put, Record
+from beta.domain import Claim, Evidence, TripNeeds
+from typing import Any
 from beta.communication import CommunicationState, CommunicationUpdate
 
 
@@ -29,11 +30,28 @@ class DueEvent(BaseModel):
     expected_status: Literal['cancelled','evaluation_pending'] | None = None
 
 
+class ReplaySource(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    history_index: int = Field(ge=0)
+    quote: str = Field(min_length=1)
+
+
+class ReplayClaim(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    domain: Literal['trip', 'communication']
+    field: str
+    topic: str = ''
+    value: Any = None
+    state: Literal['unknown','known','undecided','declined','inferred','superseded']
+    sources: list[ReplaySource] = Field(min_length=1)
+
+
 class ScenarioFixture(BaseModel):
     model_config = ConfigDict(extra='forbid')
     history: list[HistoryMessage] = Field(default_factory=list)
     communication: list[CommunicationFixture] = Field(default_factory=list)
     events: list[DueEvent] = Field(default_factory=list)
+    replay_claims: list[ReplayClaim] = Field(default_factory=list)
 
 
 def install_fixture(db, session, data):
@@ -47,6 +65,34 @@ def install_fixture(db, session, data):
         update = CommunicationUpdate(field=item.field,value=item.value,source_id=source.id,quote=source.payload['content'])
         state[item.field] = Claim(value=update.value,state='known',evidence=[Evidence(source_id=source.id,
             quote=update.quote,source_kind='customer_event')],updated_event_revision=session.revision).model_dump(mode='json')
+    trip = db.get(Record, session.payload['trip_id']) if fixture.replay_claims else None
+    needs = dict(trip.payload) if trip else {}
+    for item in fixture.replay_claims:
+        evidence = []
+        for ref in item.sources:
+            if ref.history_index >= len(messages):
+                raise ValueError('Replay evidence is outside history')
+            source = messages[ref.history_index]
+            if source.payload['role'] != 'user' or ref.quote not in source.payload['content']:
+                raise ValueError('Replay evidence must match a customer message')
+            evidence.append(Evidence(source_id=source.id, source_kind='customer_event', quote=ref.quote))
+        claim = Claim(value=item.value, state=item.state, evidence=evidence,
+                      updated_event_revision=session.revision).model_dump(mode='json')
+        if item.domain == 'communication':
+            if item.topic or item.field not in CommunicationState.model_fields:
+                raise ValueError('Invalid replay communication field')
+            CommunicationUpdate(field=item.field, value=item.value, source_id=evidence[0].source_id, quote=evidence[0].quote)
+            state[item.field] = claim
+        else:
+            if not trip:
+                raise ValueError('Replay requires a trip')
+            grouped = item.field in ('interests', 'concerns')
+            if bool(item.topic) != grouped or item.field not in TripNeeds.model_fields:
+                raise ValueError('Invalid replay trip field')
+            needs[item.field] = ({**needs.get(item.field, {}), item.topic: claim} if grouped else claim)
+            TripNeeds.model_validate(needs)
+    if trip:
+        trip.payload = needs
     session.payload = {**session.payload, 'communication':state}
     return fixture.model_dump(mode='json')
 

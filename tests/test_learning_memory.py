@@ -22,8 +22,9 @@ def test_learning_routes_to_reviewable_changes(store,category,change):
         release=put(db,'release',compile_catalog_release(default_configuration('c'),{'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},'evidence':[{'source_id':'source','source_kind':'business_document'}],'source_version':'v1','status':'approved'}]}))
         session=put(db,'session',{'mode':'zh_sales','release_id':release.id})
         message=put(db,'message',{'role':'user','content':'这里是否含早餐？'},owner=session.id)
-        a=put(db,'annotation',{'message_id':'answer','rating':'problem','reason':'missing evidence','expected':'explain source','scope':['西藏'],'route_ids':['r'],
-            'snapshot':{'release':public(release),'session':public(session),'events':[public(message)]}})
+        answer=put(db,'message',{'role':'assistant','content':'Unverified breakfast answer'},owner=session.id)
+        a=put(db,'annotation',{'message_id':answer.id,'rating':'problem','reason':'missing evidence','expected':'explain source','scope':['西藏'],'route_ids':['r'],
+            'snapshot':{'release':public(release),'session':public(session),'events':[public(message),public(answer)]}})
         j=Job(kind='learning',dedup_key='learn',owner=a.id,status='running',payload={});db.add(j);db.commit();jid=j.id;mid=message.id
     class Fake:
         def __init__(self,_):pass
