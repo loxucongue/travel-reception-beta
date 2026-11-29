@@ -82,7 +82,11 @@ def test_full_loop_uses_history_then_due_event_without_new_customer_message(env,
                 return
             text=system+json.dumps(messages,ensure_ascii=False)
             assert 'example_test_only' in text and 'provided' in text
-            scheduled='Scheduled rehearsal evaluation' in text
+            try:
+                trigger=json.loads(messages[-1]['content'])
+            except (ValueError,TypeError):
+                trigger={}
+            scheduled=isinstance(trigger,dict) and trigger.get('origin')=='system_scheduler'
             seen.append(scheduled)
             if scheduled:
                 assert '2026-11-28T12:10:00+08:00' in text

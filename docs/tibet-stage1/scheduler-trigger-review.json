@@ -1,0 +1,22 @@
+{
+  "scope": "Tibet 2.0 runtime trigger construction; candidate only",
+  "why": "A due task must start a new model decision after the previous assistant reply, without inventing customer speech or consent.",
+  "observed": "Frozen run e79557eac07a47c29bc47042455c97be produced Model HTTP 400 on both Chinese and English due-event cases. The prior implementation ended messages at an assistant reply and included the timer only in system context. Provider error body was not recorded; exact remote cause remains unconfirmed.",
+  "change": "Append a transient structured system_scheduler event in the provider user-input role. It explicitly declares no customer message, identifies the task and lets the model choose useful follow-up or wait. It is not stored as a chat message and has no customer event source ID.",
+  "boundary": "Existing source validation rejects timer task IDs as customer need evidence. No semantic keyword rule, fixed follow-up wording or forced send was added. Cancellation, contact policy and version checks remain unchanged.",
+  "verification": {
+    "focused_before_final_assertion": "38 passed: followup, lifecycle, runtime safety, provider protocol",
+    "full_run": "290 passed, 1 failed: a synthetic evaluation provider detected scheduled events by the removed English string rather than the structured event",
+    "correction": "Synthetic test now reads event origin; it still verifies complete evaluation, task cancellation and wait behavior",
+    "final_affected_tests": "14 passed: evaluation fixtures and followup, including a model attempt to save timer evidence as customer party size",
+    "real_provider_retest": "pending; do not compete with the active fixed-version paid evaluation"
+  },
+  "protocol_references": [
+    "https://api-docs.deepseek.com/guides/chat_prefix_completion/",
+    "https://api-docs.deepseek.com/guides/thinking_mode/"
+  ],
+  "review": "The input transport role is not the business speaker identity. Actual customer messages retain their event IDs; scheduler events are transient and cannot pass the database evidence boundary. The main model still controls whether and how to respond.",
+  "paid_calls_for_this_change": 0,
+  "deployed": false,
+  "acceptance": "Program behavior verified; HTTP 400 recovery and natural follow-up quality not yet verified with the provider. Overall 2.0 goal remains incomplete."
+}

@@ -1,4 +1,5 @@
 import asyncio
+import json
 from datetime import timedelta
 from beta.catalog_release import compile_catalog_release,default_configuration
 from beta.catalog import Catalog
@@ -6,6 +7,7 @@ from beta.domain import TripNeeds
 from beta.db import factory,initialize,put,Job,Record,now
 from beta.catalog_runtime import reception
 from beta.worker import _run_job
+from sqlalchemy import select
 
 def setup(tmp_path,mode='sales'):
     e,s=factory('sqlite:///'+str(tmp_path/'f.db'));initialize(e)
@@ -23,13 +25,47 @@ def test_followup_can_wait_without_committing_message(tmp_path):
     class Fake:
         def __init__(self,_):pass
         async def stream(self,system,messages,*_):
-            assert 'No new customer message' in system
-            assert messages[-1]['role']=='user' and '我再考虑一下' in messages[-1]['content']
+            event=json.loads(messages[-1]['content'])
+            assert messages[-1]['role']=='user'
+            assert event['origin']=='system_scheduler' and event['customer_message'] is False
+            assert event['task_id']==jid
+            assert '我再考虑一下' in messages[-2]['content']
             yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"近期已邀请，无新资料"}'}
     asyncio.run(reception(s,jid,Fake))
     with s() as db:
         assert db.get(Job,jid).result['sent'] is False
         assert db.get(Record,sid).payload['followup']['status']=='waiting'
+        assert len(list(db.scalars(select(Record).where(Record.owner==sid,Record.kind=='message'))))==1
+
+
+def test_due_event_after_assistant_reply_is_not_customer_memory(tmp_path):
+    s,jid,sid=setup(tmp_path)
+    with s() as db:
+        put(db,'message',{'role':'assistant','content':'您慢慢考虑'},owner=sid)
+        db.commit()
+    class Fake:
+        def __init__(self,_):pass
+        async def stream(self,system,messages,*_):
+            assert [m['role'] for m in messages]==['user','assistant','user']
+            assert messages[-2]['content']=='您慢慢考虑'
+            assert '[event_id=' not in messages[-1]['content']
+            assert json.loads(messages[-1]['content'])['customer_message'] is False
+            # Even if the model mistakes the timer for consent, the ordinary
+            # source boundary must reject it, without semantic keyword rules.
+            yield {'type':'tool','id':'bad','name':'update_trip','arguments':json.dumps({
+                'field':'party_size','value':2,'state':'known',
+                'source_id':jid,'quote':'contact_invitation'})}
+            yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"Nothing new to add"}'}
+    asyncio.run(reception(s,jid,Fake))
+    with s() as db:
+        messages=list(db.scalars(select(Record).where(Record.owner==sid,Record.kind=='message')))
+        assert len(messages)==2
+        assert all('system_scheduler' not in m.payload['content'] for m in messages)
+        session=db.get(Record,sid)
+        assert db.get(Record,session.payload['trip_id']).payload['party_size']['state']=='unknown'
+        trace=db.get(Record,f'{jid}:0:0').payload
+        assert trace['result']['status']=='technical_failure'
+        assert 'customer message' in trace['result']['reason']
 
 def test_english_mode_rechecks_policy_at_execution(tmp_path):
     s,jid,_=setup(tmp_path,'platform')
