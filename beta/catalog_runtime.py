@@ -35,6 +35,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
         messages.append({'role':'user','content':'System business time (not a customer message): '+business_now().isoformat()})
+        messages.append({'role':'user','content':'Sourced communication state (not a new message): '+json.dumps(session.payload.get('communication', {}),ensure_ascii=False)})
         trip=db.get(Record,session.payload['trip_id'])
         messages.append({'role':'user','content':'System context: sourced trip needs, not a new customer message: '+json.dumps(trip.payload,ensure_ascii=False)})
         prior=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='tool').order_by(Record.created_at.desc()).limit(20)))

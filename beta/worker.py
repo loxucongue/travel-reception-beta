@@ -8,6 +8,7 @@ from sqlalchemy import select, update, func, text
 from beta.db import Job, Record, factory, now, put
 from beta.execution_guard import Superseded
 from beta.business_clock import business_now
+from beta.communication import followup_block_reason
 from beta.catalog_runtime import reception
 
 
@@ -60,7 +61,10 @@ async def _run_job(sessions, id):
                     quiet=(start<=local.hour<end) if start<end else (local.hour>=start or local.hour<end) if start!=end else False
                     last=s.payload.get('last_followup_at')
                     same_day=last and datetime.fromisoformat(last).astimezone(local.tzinfo).date()==local.date()
-                    if quiet:
+                    blocked = followup_block_reason(s.payload, job.payload['purpose'])
+                    if blocked:
+                        job.status='cancelled';job.result={'sent':False,'reason':blocked}
+                    elif quiet:
                         job.status='scheduled';job.available_at=now()+timedelta(minutes=30);job.lease_until=None
                     elif same_day or not policy['daily_followups'] or (job.payload['purpose']=='contact_invitation' and not config['modes'][s.payload['mode']]['proactive_contact']):
                         job.status='cancelled';job.result={'sent':False,'reason':'current_policy'}

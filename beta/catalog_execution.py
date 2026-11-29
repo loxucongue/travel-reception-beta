@@ -7,6 +7,7 @@ from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
 from beta.business_clock import business_now
 from beta.domain import Claim, Evidence, TripNeeds
+from beta.communication import CommunicationState, followup_block_reason
 
 
 class CatalogExecutor:
@@ -67,6 +68,32 @@ class CatalogExecutor:
             put(db,'need_change',{'trip_id':trip.id,'field':args['field'],'topic':args['topic'],'before':old,'after':claim},owner=session.id)
             trip.payload=updated; trip.revision+=1
             return {'status':'success','claim':claim}
+        if name == 'update_communication':
+            source = db.get(Record, args['source_id'])
+            if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
+                raise ValueError('Source must be a customer message in this conversation')
+            if args['quote'] not in source.payload['content']:
+                raise ValueError('Source excerpt does not match')
+            state = CommunicationState.model_validate(session.payload.get('communication', {})).model_dump(mode='json')
+            old = state[args['field']]
+            for evidence in old['evidence']:
+                old_source = db.get(Record, evidence['source_id'])
+                if old_source and old_source.created_at > source.created_at:
+                    raise ValueError('Older evidence cannot overwrite newer communication state')
+            claim = Claim(value=args['value'], state='known', evidence=[Evidence(source_id=source.id,
+                source_kind='customer_event', quote=args['quote'])], updated_event_revision=session.revision).model_dump(mode='json')
+            state[args['field']] = claim
+            session.payload = {**session.payload, 'communication': state}
+            put(db, 'communication_change', {'field':args['field'], 'before':old, 'after':claim}, owner=session.id)
+            for pending in db.scalars(select(Job).where(Job.owner == session.id, Job.kind == 'followup',
+                                                        Job.status.in_(['scheduled', 'queued']))):
+                reason = followup_block_reason(session.payload, pending.payload['purpose'])
+                if reason:
+                    pending.status = 'cancelled'
+                    pending.result = {'sent':False, 'reason':reason}
+                    if (session.payload.get('followup') or {}).get('purpose') == pending.payload['purpose']:
+                        session.payload = {**session.payload, 'followup':None}
+            return {'status':'success', 'claim':claim}
         if name == 'present':
             result = service.present(**args)
             put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
@@ -109,6 +136,8 @@ class CatalogExecutor:
             mode = config['modes'][session.payload['mode']]
             if args['purpose']=='contact_invitation' and not mode['proactive_contact']:
                 return {'status':'not_applicable','reason':'service_mode_disallows_proactive_contact'}
+            reason = followup_block_reason(session.payload, args['purpose'])
+            if reason: return {'status':'not_applicable','reason':reason}
             when = datetime.fromisoformat(args['due_at'])
             if when.tzinfo is None or when <= business_now(): raise ValueError('Future time with timezone required')
             if not config['policy']['daily_followups']: return {'status':'not_applicable','reason':'followup_disabled'}

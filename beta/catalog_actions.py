@@ -3,6 +3,7 @@ from typing import Any, Literal
 from datetime import date
 from pydantic import BaseModel, ConfigDict, Field
 from beta.catalog_service import CatalogService
+from beta.communication import CommunicationUpdate
 
 
 class Arguments(BaseModel):
@@ -93,6 +94,7 @@ CONTRACTS = {
     'present': (Present, 'Render sourced recommendation/comparison/itinerary cards. Choose IDs and explain relevance; factual fields come from the catalogue.'),
     'revise_plan': (RevisePlan, 'Create or locally change a reference plan. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
+    'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),
     'update_trip': (UpdateTrip, 'Save typed travel needs or corrections with customer message evidence. Separate undecided, declined and inferred. Advertisement capacity is not party size.'),
     'load_skill': (Skill, 'Load a relevant consultation method on demand. Skills contain methods, never product facts or permissions.'),
     'schedule_followup': (Followup, 'Schedule rehearsal evaluation subject to service mode, contact policy and time windows. No real channel sends.'),
