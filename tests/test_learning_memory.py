@@ -4,7 +4,6 @@ import json
 import pytest
 from sqlalchemy import select
 
-from beta.config import compile_release,seed_config
 from beta.db import Base,Job,Record,factory,public,put
 from beta.learning import learn,check_candidate
 from beta.catalog_release import compile_catalog_release, default_configuration
@@ -20,7 +19,7 @@ def store(tmp_path):
 def test_learning_routes_to_reviewable_changes(store,category,change):
     with store() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('c'),{'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},'evidence':[{'source_id':'source','source_kind':'business_document'}],'source_version':'v1','status':'approved'}]}))
-        session=put(db,'session',{'mode':'zh_sales','release_id':release.id})
+        session=put(db,'session',{'mode':'sales','release_id':release.id})
         message=put(db,'message',{'role':'user','content':'这里是否含早餐？'},owner=session.id)
         answer=put(db,'message',{'role':'assistant','content':'Unverified breakfast answer'},owner=session.id)
         a=put(db,'annotation',{'message_id':answer.id,'rating':'problem','reason':'missing evidence','expected':'explain source','scope':['西藏'],'route_ids':['r'],
@@ -55,8 +54,8 @@ def test_learning_routes_to_reviewable_changes(store,category,change):
 
 def test_late_summary_cannot_overwrite_correction(store):
     with store() as db:
-        release=put(db,'release',compile_release(seed_config(),[]))
-        session=put(db,'session',{'release_id':release.id,'mode':'zh_sales','needs':{'party':2}})
+        release=put(db,'release',compile_catalog_release(default_configuration('catalog'), {}))
+        session=put(db,'session',{'release_id':release.id,'mode':'sales','needs':{'party':2}})
         message=put(db,'message',{'role':'user','content':'two people'},owner=session.id)
         j=Job(kind='summary',dedup_key='summary',owner=session.id,status='running',payload={'revision':session.revision});db.add(j);db.commit()
         jid,sid,mid=j.id,session.id,message.id
@@ -75,7 +74,7 @@ def test_late_summary_cannot_overwrite_correction(store):
 
 def test_summary_repairs_invalid_source_once(store):
     with store() as db:
-        release=put(db,'release',compile_release(seed_config(),[]))
+        release=put(db,'release',compile_catalog_release(default_configuration('catalog'), {}))
         session=put(db,'session',{'release_id':release.id,'needs':{}})
         message=put(db,'message',{'role':'user','content':'two people'},owner=session.id)
         job=Job(kind='summary',dedup_key='source-repair',owner=session.id,status='running',payload={'revision':session.revision})

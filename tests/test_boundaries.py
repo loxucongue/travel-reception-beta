@@ -7,10 +7,11 @@ from fastapi.testclient import TestClient
 
 from beta.api import create_app
 from beta.auth import password_hash
-from beta.config import compile_release, seed_config
+from beta.catalog_release import compile_catalog_release, default_configuration
+from beta.domain import TripNeeds
 from beta.db import Base, Job, Record, factory, put
 from beta.catalog_runtime import reception
-from beta.tools import Tools
+from beta.catalog_execution import CatalogExecutor
 
 
 @pytest.fixture
@@ -85,33 +86,40 @@ def test_cross_user_session_hidden(env):
     assert other.get(f"/api/sessions/{s['id']}/events").status_code == 403
 
 
-def test_knowledge_source_approval_and_snapshot_copy():
-    cfg = seed_config()
-    cfg["knowledge_ids"] = ["k"]
-    knowledge = [{"id": "k", "data": {"status": "candidate", "source": "s"}}]
+def test_catalog_approval_source_and_snapshot_copy():
+    cfg=default_configuration('catalog')
+    entity={'id':'r','kind':'route','names':{'en':'Tibet'},'source_version':'v1',
+            'status':'imported','evidence':[{'source_id':'s','source_kind':'business_document'}]}
+    with pytest.raises(ValueError,match='Unreviewed'):
+        compile_catalog_release(cfg,{'entities':[entity]})
+    entity['status']='approved'
+    snapshot=compile_catalog_release(cfg,{'entities':[entity]})
+    entity['evidence'][0]['source_id']='changed'
+    assert snapshot['catalog']['entities'][0]['evidence'][0]['source_id']=='s'
+    entity['evidence']=[]
     with pytest.raises(ValueError):
-        compile_release(cfg, knowledge)
-    knowledge[0]["data"]["status"] = "approved"
-    snapshot = compile_release(cfg, knowledge)
-    knowledge[0]["data"]["source"] = "changed"
-    assert snapshot["knowledge"][0]["data"]["source"] == "s"
+        compile_catalog_release(cfg,{'entities':[entity]})
 
 
-def test_tools_source_idempotency_and_english_scope(env):
+def test_tools_source_idempotency_and_service_mode_scope(env):
     with env[1]() as db:
-        cfg = seed_config()
-        s = put(db, "session", {"mode": "en_consultative"})
-        message = put(db, "message", {"role": "user", "content": "We are two people"}, owner=s.id)
-        t = Tools(db, s, compile_release(cfg, []))
-        args = {"key": "party_size", "value": "2", "status": "known", "source_id": message.id, "quote": "two people"}
-        assert t.execute("remember_need", args, "call1")["status"] == "ok"
-        assert t.execute("remember_need", args, "call1")["status"] == "ok"
-        assert t.execute("remember_need", {**args, "value": "6"}, "call1")["status"] == "blocked"
-        assert t.execute("remember_need", {**args, "quote": "six people"}, "call2")["status"] == "blocked"
-        assert t.execute("schedule_followup", {"purpose": "contact_invitation", "due_at": "2030-01-01T00:00:00+08:00"}, "call3")["status"] == "blocked"
-        cfg["tools"].remove("remember_need")
-        disabled = Tools(db, s, compile_release(cfg, []))
-        assert disabled.execute("remember_need", args, "call4")["status"] == "blocked"
+        cfg=default_configuration('catalog')
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'mode':'platform','trip_id':trip.id})
+        message=put(db,'message',{'role':'user','content':'We are two people'},owner=session.id)
+        t=CatalogExecutor(db,session,compile_catalog_release(cfg,{}),session.revision)
+        args={'field':'party_size','value':2,'state':'known','source_id':message.id,'quote':'two people'}
+        first=t.execute('update_trip',args,'call1')
+        assert first['status']=='success'
+        assert t.execute('update_trip',args,'call1')==first
+        with pytest.raises(ValueError,match='Idempotency'):
+            t.execute('update_trip',{**args,'value':6},'call1')
+        with pytest.raises(ValueError,match='excerpt'):
+            t.execute('update_trip',{**args,'quote':'six people'},'call2')
+        assert t.execute('schedule_followup',{'purpose':'contact_invitation','due_at':'2030-01-01T00:00:00+08:00'},'call3')['reason']=='service_mode_disallows_proactive_contact'
+        cfg['tools'].remove('update_trip')
+        disabled=CatalogExecutor(db,session,compile_catalog_release(cfg,{}),session.revision)
+        assert disabled.execute('update_trip',args,'call4')['reason']=='capability_disabled'
 
 
 def test_real_provider_disabled_before_request(env):
@@ -153,15 +161,16 @@ def test_full_runtime_tools_and_committed_response(env):
 
 def test_unknown_tool_does_not_execute(env):
     with env[1]() as db:
-        s = put(db, "session", {"mode": "zh_sales"})
-        t = Tools(db, s, compile_release(seed_config(), []))
-        assert t.execute("send_message_to_customer", {}, "x")["status"] == "blocked"
+        session=put(db,'session',{'mode':'sales'})
+        t=CatalogExecutor(db,session,compile_catalog_release(default_configuration('catalog'),{}),session.revision)
+        assert t.execute('send_message_to_customer',{},'x')['reason']=='capability_disabled'
+        assert db.get(Record,'x') is None
 
 
 def test_disabled_capability_removes_dependent_skill():
-    cfg=seed_config()
-    cfg['tools'].remove('plan_itinerary')
-    snapshot=compile_release(cfg,[])
+    cfg=default_configuration('catalog')
+    cfg['tools'].remove('revise_plan')
+    snapshot=compile_catalog_release(cfg,{})
     assert 'planning' not in snapshot['config']['skills']
     assert 'planning' in cfg['skills']
 
@@ -173,7 +182,9 @@ def test_removed_knowledge_endpoints_are_not_available(env):
     assert c.get('/api/records/knowledge').status_code==404
 
 
-def test_cross_product_knowledge_cannot_enter_release():
-    cfg=seed_config();cfg['knowledge_ids']=['other']
-    with pytest.raises(ValueError,match='scope'):
-        compile_release(cfg,[{'id':'other','data':{'status':'approved','source':'s','destinations':['西藏']}}])
+def test_unknown_product_rule_cannot_enter_release():
+    cfg=default_configuration('catalog')
+    rule={'id':'r','key':'consultation','kind':'method','value':'example',
+        'scope':{'product_ids':['absent']},'evidence':[{'source_id':'s','source_kind':'business_document'}]}
+    with pytest.raises(ValueError,match='unknown product'):
+        compile_catalog_release(cfg,{'rules':[rule]})

@@ -1,0 +1,35 @@
+{
+  "scope": "Migrate boundary tests to current catalogue executor before deleting legacy tools",
+  "changed": [
+    "tests/test_boundaries.py",
+    "tests/test_runtime_safety.py",
+    "tests/test_learning_memory.py",
+    "beta/catalog_actions.py"
+  ],
+  "finding": "Quote argument coercion converted booleans into integer counts before downstream validation; use strict integer parameters. No semantic keyword gate added.",
+  "verification": {
+    "related": "40 passed in 12.37s",
+    "full": "213 passed in 57.70s before final extra valid-price control case",
+    "final_runtime_safety": "21 passed in 4.24s including valid 2-person price total 2000"
+  },
+  "coverage_mapping": {
+    "legacy_source_and_idempotency": "current update_trip provenance and key conflict; current service mode follows platform policy",
+    "legacy_compile": "current imported approval gate, frozen source copy, missing evidence and unknown product scope",
+    "legacy_expiry": "tests/test_catalog_v2.py::test_expired_and_undated_prices_not_executable",
+    "summary_and_conflicting_annotations": "current compiled catalogue releases"
+  },
+  "remaining_legacy_users": [
+    "tests/test_domain_catalog.py",
+    "tests/test_product_evidence.py",
+    "tests/test_route_prices.py",
+    "scripts/enable_rehearsal_models.py",
+    "scripts/full_route_acceptance.py",
+    "scripts/real_learning.py",
+    "scripts/real_acceptance.py",
+    "scripts/replay_summary_failure.py",
+    "scripts/scoped_learning_acceptance.py"
+  ],
+  "paid_calls": 0,
+  "deployment": "none",
+  "stage_complete": false
+}

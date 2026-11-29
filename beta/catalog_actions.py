@@ -36,8 +36,8 @@ class Compare(Arguments):
 class Quote(Arguments):
     product_id: str
     departure: str = ''
-    party_size: int = Field(ge=1, le=99)
-    children: int = Field(ge=0, le=99)
+    party_size: int = Field(ge=1, le=99, strict=True)
+    children: int = Field(ge=0, le=99, strict=True)
     group_type: Literal['shared', 'private', 'custom']
 
 

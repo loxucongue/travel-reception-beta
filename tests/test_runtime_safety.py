@@ -5,14 +5,13 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import select
 
-from beta.config import compile_release, seed_config
 from beta.db import Base, Job, Record, factory, now, put
 from beta.execution_guard import Superseded
 from beta.catalog_runtime import reception
 from beta.catalog_release import compile_catalog_release, default_configuration
 from beta.catalog import Catalog
 from beta.domain import TripNeeds
-from beta.tools import Tools
+from beta.catalog_execution import CatalogExecutor
 
 
 @pytest.fixture
@@ -48,51 +47,61 @@ def test_new_turn_during_generation_discards_answer(store):
         assert not any(m.payload.get('role')=='assistant' for m in db.scalars(select(Record).where(Record.owner==sid)))
 
 
-@pytest.mark.parametrize('party,group,date_value',[(1,'private','2027-01-01'),(3,'shared','2027-01-01'),(3,'private','2028-01-01')])
-def test_quote_rejects_inapplicable_data(store,party,group,date_value):
-    with store() as db:
-        cfg=seed_config();cfg['knowledge_ids']=['price']
-        k={'id':'price','data':{'title':'北京标准团价','destinations':['北京'],'status':'approved','source':'approved table',
-             'price':{'group_type':'private','min_people':2,'max_people':6,'valid_from':'2027-01-01','valid_until':'2027-12-31','currency':'CNY','amount':1000}}}
-        s=put(db,'session',{'mode':'zh_sales','seen_knowledge':['price'],'read_knowledge':['price']})
-        t=Tools(db,s,compile_release(cfg,[k]))
-        assert t.execute('quote',{'id':'price','party_size':party,'group_type':group,'date':date_value},'q')['status']=='blocked'
+def executor(db, session, catalog=None):
+    snapshot=compile_catalog_release(default_configuration('catalog'), catalog or {})
+    return CatalogExecutor(db,session,snapshot,session.revision)
 
 
-def test_quote_requires_read_and_boolean_is_not_person_count(store):
+@pytest.mark.parametrize('party,group,date_value,expected_total',[(1,'private','2027-01-01',None),(3,'shared','2027-01-01',None),(3,'private','2028-01-01',None),(2,'private','2027-01-01','2000')])
+def test_quote_only_returns_applicable_data(store,party,group,date_value,expected_total):
+    evidence=[{'source_id':'approved-table','source_kind':'business_document'}]
+    catalog={'entities':[{'id':'route','kind':'route','names':{'zh':'西藏测试线路'},'source_version':'v1','supplier_id':'supplier',
+        'evidence':evidence,'status':'approved'}],
+        'prices':[{'id':'price','product_id':'route','supplier_id':'supplier','audience':'customer','kind':'retail','status':'approved',
+        'group_type':'private','party_min':2,'party_max':6,'valid_from':'2027-01-01','valid_until':'2027-12-31',
+        'currency':'CNY','unit':'person','amount':'1000','evidence':evidence}]}
     with store() as db:
-        s=put(db,'session',{'mode':'zh_sales'})
-        t=Tools(db,s,compile_release(seed_config(),[]))
-        assert t.execute('quote',{'id':'x','party_size':True,'group_type':'private','date':'2027-01-01'},'q')['status']=='error'
+        session=put(db,'session',{'mode':'sales'})
+        result=executor(db,session,catalog).execute('quote',{'product_id':'route','party_size':party,
+            'children':0,'group_type':group,'departure':date_value},'q')
+        assert [offer['total'] for offer in result['offers']]==([expected_total] if expected_total else [])
+
+
+@pytest.mark.parametrize('field,value',[('party_size',True),('party_size','2'),('children',False),('children',1.5)])
+def test_quote_count_arguments_do_not_coerce_invalid_types(store,field,value):
+    with store() as db:
+        session=put(db,'session',{'mode':'sales'})
+        args={'product_id':'x','party_size':2,'children':0,'group_type':'private','departure':'2027-01-01'}
+        with pytest.raises(ValueError):
+            executor(db,session).execute('quote',{**args,field:value},'q')
+        assert db.get(Record,'q') is None
 
 
 def test_untrusted_other_session_evidence_rejected(store):
     with store() as db:
-        a=put(db,'session',{'mode':'zh_sales'});b=put(db,'session',{'mode':'zh_sales'})
-        m=put(db,'message',{'role':'user','content':'two'},owner=b.id)
-        result=Tools(db,a,compile_release(seed_config(),[])).execute('remember_need',{'key':'party','value':'2','status':'known','source_id':m.id,'quote':'two'},'call')
-        assert result['status']=='blocked' and not a.payload.get('needs')
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        a=put(db,'session',{'mode':'sales','trip_id':trip.id});b=put(db,'session',{'mode':'sales'})
+        message=put(db,'message',{'role':'user','content':'two'},owner=b.id)
+        with pytest.raises(ValueError,match='customer message in this conversation'):
+            executor(db,a).execute('update_trip',{'field':'party_size','value':2,'state':'known',
+                'source_id':message.id,'quote':'two'},'call')
+        assert trip.payload['party_size']['state']=='unknown'
 
 
 @pytest.mark.parametrize('due',['2020-01-01T00:00:00+08:00','2030-01-01T00:00:00'])
 def test_followup_invalid_time(store,due):
     with store() as db:
-        s=put(db,'session',{'mode':'zh_sales'})
-        result=Tools(db,s,compile_release(seed_config(),[])).execute('schedule_followup',{'purpose':'value_followup','due_at':due},'call')
-        assert result['status']=='blocked'
-
-
-def test_expired_knowledge_cannot_compile():
-    cfg=seed_config();cfg['knowledge_ids']=['old']
-    with pytest.raises(ValueError):
-        compile_release(cfg,[{'id':'old','data':{'status':'approved','source':'historical','valid_until':'2000-01-01'}}])
+        session=put(db,'session',{'mode':'sales'})
+        with pytest.raises(ValueError,match='Future time with timezone required'):
+            executor(db,session).execute('schedule_followup',{'purpose':'value_followup','due_at':due},'call')
+        assert not list(db.scalars(select(Job)))
 
 
 def test_learning_conflict_blocks_model(store):
     from beta.learning import learn
     with store() as db:
-        r=put(db,'release',compile_release(seed_config(),[]))
-        base={'message_id':'same','scope':['北京'],'snapshot':{'release':{'data':r.payload}},'rating':'problem','expected':'A'}
+        r=put(db,'release',compile_catalog_release(default_configuration('catalog'), {}))
+        base={'message_id':'same','scope':['西藏'],'snapshot':{'release':{'data':r.payload}},'rating':'problem','expected':'A'}
         a=put(db,'annotation',base)
         put(db,'annotation',{**base,'expected':'B'})
         j=Job(kind='learning',dedup_key='learn',owner=a.id,status='running',payload={});db.add(j);db.commit();id=j.id
