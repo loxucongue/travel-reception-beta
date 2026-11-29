@@ -1,0 +1,2672 @@
+{
+  "diagnostic_only": true,
+  "job_id": "54985438a95d41e5b066a65e4127ad36",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "c32a10994d044362b3e976f63d40ca22"
+  },
+  "cases": [
+    {
+      "case_id": "tibet-zh-17",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "937ef442c5874bf1924200a321bdf55b",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "不用加微信，就在这里聊。",
+          "output": "好的，我们就在这儿聊，不加微信。刚才您提到想看的方向还没细说——是这次想去西藏，还是有别的打算？方便的话告诉我大概什么时候出发、几个人、玩几天，我就能帮您圈出合适的方向。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "087cd959d5d54f21931d1eec4598f9f3",
+            "first_visible_seconds": 5.469000000040978,
+            "first_effective_seconds": 5.891000000061467,
+            "total_seconds": 5.891000000061467,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3457,
+                "completion_tokens": 49,
+                "total_tokens": 3506,
+                "prompt_tokens_details": {
+                  "cached_tokens": 1792
+                },
+                "prompt_cache_hit_tokens": 1792,
+                "prompt_cache_miss_tokens": 1665
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "8dbe158c-587e-4a2d-8d54-51530f4e0d22",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "1c7a86c34a094931876270b2130a541f",
+            "conversation_ids": [
+              "937ef442c5874bf1924200a321bdf55b"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": []
+        },
+        {
+          "input": "早餐包含吗？",
+          "output": "您问的早餐，我查了一下西藏这几条线路，情况是这样的：\n\n**含早餐的：**\n- **西藏精华8天・拉萨＋珠峰**：含酒店早餐，珠峰那天是简易早\n- **不上珠峰・林芝入藏8日**：含每日酒店早餐\n- **西藏全览10天・林芝＋拉萨＋珠峰**：含酒店早餐，珠峰那天同样是简易早\n- **冬游西藏｜冰川蓝冰8天**：含酒店早餐\n\n这四条的共同点：**只含早餐，午晚餐都要自己解决**，不含在团费内（如果请导游帮忙安排石锅鸡这类特色餐，也是自费）。\n\n不过您还没说这次具体在考虑哪条线路，或者是在比较哪几个。如果您告诉我大概出行时间、天数和人数，我可以帮您把早餐之外更关键的差别（住宿、含不含珠峰等）一起理出来。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "87b801811b6d4176a2833ce05e326bca",
+            "first_visible_seconds": 16.92099999997299,
+            "first_effective_seconds": 5.875,
+            "total_seconds": 18.26500000001397,
+            "rounds": 3,
+            "tool_calls": 3,
+            "usage": [
+              {
+                "prompt_tokens": 3539,
+                "completion_tokens": 214,
+                "total_tokens": 3753,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3328
+                },
+                "prompt_cache_hit_tokens": 3328,
+                "prompt_cache_miss_tokens": 211
+              },
+              {
+                "prompt_tokens": 6011,
+                "completion_tokens": 113,
+                "total_tokens": 6124,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3712
+                },
+                "prompt_cache_hit_tokens": 3712,
+                "prompt_cache_miss_tokens": 2299
+              },
+              {
+                "prompt_tokens": 14336,
+                "completion_tokens": 199,
+                "total_tokens": 14535,
+                "prompt_tokens_details": {
+                  "cached_tokens": 6016
+                },
+                "prompt_cache_hit_tokens": 6016,
+                "prompt_cache_miss_tokens": 8320
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "b199ff63-8b6c-492a-8cfd-4b38edebd9ea",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "af0e1f31-9f0e-4b53-b8ec-c529207f8772",
+                "round": 2
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "b1c8cfb0-08c0-4276-9f1d-4d03296829ad",
+                "round": 3
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": "current_platform",
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "b73a43ec14b04fccbc5c5e07de61ee2d",
+                  "pointer": "",
+                  "quote": "不用加微信，就在这里聊。",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 3,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "1c7a86c34a094931876270b2130a541f",
+            "conversation_ids": [
+              "937ef442c5874bf1924200a321bdf55b"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": [
+            {
+              "name": "update_communication",
+              "arguments": {
+                "field": "channel_preference",
+                "value": "current_platform",
+                "source_id": "b73a43ec14b04fccbc5c5e07de61ee2d",
+                "quote": "不用加微信，就在这里聊。"
+              },
+              "result": {
+                "status": "success",
+                "claim": {
+                  "schema_version": 1,
+                  "value": "current_platform",
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "b73a43ec14b04fccbc5c5e07de61ee2d",
+                      "pointer": "",
+                      "quote": "不用加微信，就在这里聊。",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 3,
+                  "supersedes": null
+                }
+              }
+            },
+            {
+              "name": "search_catalog",
+              "arguments": {
+                "query": "西藏 跟团 线路",
+                "kinds": [
+                  "route"
+                ],
+                "destination_ids": [
+                  "destination-62151de038412798eb3c"
+                ],
+                "limit": 6
+              },
+              "result": {
+                "status": "success",
+                "matches": [
+                  {
+                    "entity": {
+                      "id": "peach_11d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花＋珠峰 11 日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 11,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "fee_exclusions",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "itinerary",
+                      "long_drive_rest",
+                      "overview",
+                      "price",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rongbuk",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "peach_9d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 9,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "fee_exclusions",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "included",
+                      "itinerary",
+                      "landmarks",
+                      "long_drive_rest",
+                      "overview",
+                      "peach_highlights",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_essence_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "西藏精華8天・拉薩＋珠峰"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "accommodation",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_linzhi_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "不上珠峰・林芝入藏8日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "altitude",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "group",
+                      "hotel",
+                      "included",
+                      "itinerary",
+                      "long_drive_rest",
+                      "meal_support",
+                      "private_introduction",
+                      "scope",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_overview_10d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 10,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "accommodation",
+                      "basum_tsozong",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping",
+                      "transport"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_winter_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "冬遊西藏｜冰川藍冰8天"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_winter_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "departure_group_policy",
+                      "duration_days",
+                      "equipment",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  }
+                ],
+                "method": "aliases_and_lexical_with_explicit_filters",
+                "no_match_is_not_service_unavailability": true,
+                "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+              }
+            },
+            {
+              "name": "read_catalog",
+              "arguments": {
+                "ids": [
+                  "tibet_essence_8d",
+                  "tibet_linzhi_8d",
+                  "tibet_overview_10d",
+                  "tibet_winter_8d"
+                ],
+                "dimensions": [
+                  "included",
+                  "excluded",
+                  "hotel",
+                  "meal_support"
+                ]
+              },
+              "result": {
+                "status": "success",
+                "items": [
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_essence_8d",
+                    "kind": "route",
+                    "names": {
+                      "zh": "西藏精華8天・拉薩＋珠峰"
+                    },
+                    "aliases": [
+                      "西藏精華8天-拉薩+珠峰",
+                      "西藏精華8日",
+                      "西藏精华8天",
+                      "西藏8天",
+                      "西藏8日",
+                      "拉薩珠峰8日",
+                      "拉萨珠峰8天",
+                      "西藏8日遊",
+                      "西藏8天遊",
+                      "西藏精華8天（拉薩+珠峰）"
+                    ],
+                    "summary": "",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_essence_8d.included-0",
+                        "key": "included",
+                        "value": "包含入藏函等旅行證件辦理、門票及觀光車、回程拉日鐵路票、車、司機、中文導遊、接送、住宿及酒店早餐（珠峰簡易早）、旅行社責任險/車輛座位險/高原保障險50萬人民幣；醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_essence_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_essence_8d.hotel-0",
+                        "key": "hotel",
+                        "value": "希爾頓系列供氧酒店，非冬季珠峰為供氧絨布旅館、獨立衛浴；12–2月絨布旅館關閉，改住山下珠峰小鎮。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_essence_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_essence_8d.hotel-1",
+                        "key": "hotel",
+                        "value": "小鎮酒店名稱、房型及是否獨立衛浴尚未確認，不推斷與絨布相同或不同；",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_essence_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_essence_8d.hotel-2",
+                        "key": "hotel",
+                        "value": "頁面將12小時與85-90%氧氣濃度列為待確認，不作保證；林芝分店以確認結果為準。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_essence_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_essence_8d.excluded-0:retained:0",
+                        "key": "excluded",
+                        "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_essence_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_essence_8d/route-package.json",
+                        "pointer": "",
+                        "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 8,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_essence_8d/route-package.json",
+                          "pointer": "",
+                          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping"
+                    ],
+                    "requested_dimensions": [
+                      "included",
+                      "excluded",
+                      "hotel",
+                      "meal_support"
+                    ],
+                    "unknown_dimensions": [
+                      "meal_support"
+                    ],
+                    "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion."
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_linzhi_8d",
+                    "kind": "route",
+                    "names": {
+                      "zh": "不上珠峰・林芝入藏8日"
+                    },
+                    "aliases": [
+                      "不上珠峰 林芝入藏8日",
+                      "不上珠峰林芝入藏8日",
+                      "不上珠峰・林芝8天",
+                      "不上珠峰林芝8日",
+                      "林芝入藏8日",
+                      "林芝8天",
+                      "林芝8日",
+                      "林芝希爾頓8日"
+                    ],
+                    "summary": "",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.hotel-0",
+                        "key": "hotel",
+                        "value": "林芝希爾頓系列、拉薩希爾頓惠庭、日喀則希爾頓，所有酒店有供氧，日喀則升級一晚五星。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/2",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.hotel-1",
+                        "key": "hotel",
+                        "value": "不上珠峰，不住絨布旅館。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/2",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.hotel-2",
+                        "key": "hotel",
+                        "value": "不能保證氧氣濃度或供氧時數。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/2",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.included-0",
+                        "key": "included",
+                        "value": "包含入藏函等旅行文件、行程內門票及觀光車、拉日鐵路票、車、司機、中文導遊、接送、住宿及每日酒店早餐、責任險/座位險及高原保障險50萬人民幣。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/5",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.included-1",
+                        "key": "included",
+                        "value": "隨車醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/5",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.included-2",
+                        "key": "included",
+                        "value": "包含布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡及魯朗騎馬射箭；體驗遇天氣/管制可能調整，藏曆新年騎馬射箭暫停。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/5",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.excluded-0:retained:0",
+                        "key": "excluded",
+                        "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人消費及行程外項目。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_linzhi_8d.excluded-0:retained:1",
+                        "key": "meal_support",
+                        "value": "石鍋雞可請導遊協助安排，不包含在團費內，不承諾特殊餐食一定可安排。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_linzhi_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_linzhi_8d/route-package.json",
+                        "pointer": "",
+                        "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [
+                      "tibet_linzhi_8d-day-1",
+                      "tibet_linzhi_8d-day-2",
+                      "tibet_linzhi_8d-day-3",
+                      "tibet_linzhi_8d-day-4",
+                      "tibet_linzhi_8d-day-5",
+                      "tibet_linzhi_8d-day-6",
+                      "tibet_linzhi_8d-day-7",
+                      "tibet_linzhi_8d-day-8"
+                    ],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 8,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_linzhi_8d/route-package.json",
+                          "pointer": "",
+                          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "altitude",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "group",
+                      "hotel",
+                      "included",
+                      "itinerary",
+                      "long_drive_rest",
+                      "meal_support",
+                      "private_introduction",
+                      "scope",
+                      "shopping"
+                    ],
+                    "requested_dimensions": [
+                      "included",
+                      "excluded",
+                      "hotel",
+                      "meal_support"
+                    ],
+                    "unknown_dimensions": [],
+                    "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion."
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_overview_10d",
+                    "kind": "route",
+                    "names": {
+                      "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+                    },
+                    "aliases": [
+                      "西藏全覽-10天林芝+拉薩+珠峰",
+                      "西藏全覽10天",
+                      "西藏全览10天",
+                      "西藏全覽10日",
+                      "西藏10天",
+                      "西藏10日",
+                      "林芝拉薩珠峰10天",
+                      "林芝拉萨珠峰10日",
+                      "西藏10日遊",
+                      "西藏10天遊",
+                      "西藏全覽10天（林芝+拉薩+珠峰）"
+                    ],
+                    "summary": "",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_overview_10d.included-0",
+                        "key": "included",
+                        "value": "包含入藏函等旅行證件辦理、門票及觀光車、回程拉日鐵路票、車、司機、中文導遊、接送、住宿及酒店早餐（珠峰簡易早）、旅行社責任險/車輛座位險/高原保障險50萬人民幣；醫用氧氣鋼瓶4L、葡萄糖、每人一罐便攜氧氣。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_overview_10d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_overview_10d.hotel-0",
+                        "key": "hotel",
+                        "value": "希爾頓系列供氧酒店，非冬季珠峰為供氧絨布旅館、獨立衛浴；12–2月絨布旅館關閉，改住山下珠峰小鎮。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_overview_10d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_overview_10d.hotel-1",
+                        "key": "hotel",
+                        "value": "小鎮酒店名稱、房型及是否獨立衛浴尚未確認",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_overview_10d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_overview_10d.hotel-2",
+                        "key": "hotel",
+                        "value": "12小時與85-90%氧氣濃度列為待確認，不作保證；林芝分店以確認結果為準。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "/knowledge_facts/6",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_overview_10d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_overview_10d.excluded-0:retained:0",
+                        "key": "excluded",
+                        "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_overview_10d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_overview_10d/route-package.json",
+                        "pointer": "",
+                        "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 10,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_overview_10d/route-package.json",
+                          "pointer": "",
+                          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "basum_tsozong",
+                      "booking",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping",
+                      "transport"
+                    ],
+                    "requested_dimensions": [
+                      "included",
+                      "excluded",
+                      "hotel",
+                      "meal_support"
+                    ],
+                    "unknown_dimensions": [
+                      "meal_support"
+                    ],
+                    "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion."
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_winter_8d",
+                    "kind": "route",
+                    "names": {
+                      "zh": "冬遊西藏｜冰川藍冰8天"
+                    },
+                    "aliases": [
+                      "冬遊西藏",
+                      "冬游西藏",
+                      "冰川藍冰8天",
+                      "冰川蓝冰8天",
+                      "林芝冰川冰湖8日"
+                    ],
+                    "summary": "",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_winter_8d.hotel-0",
+                        "key": "hotel",
+                        "value": "行程圖：林芝希爾頓花園、波密山水供氧酒店、拉薩希爾頓惠庭。雙人一間。冰川線不住絨布或珠峰小鎮；具體房型以安排確認為準。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_winter_8d/route-package.json",
+                            "pointer": "/knowledge_facts/1",
+                            "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_winter_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_winter_8d.included-0",
+                        "key": "included",
+                        "value": "包含入藏函、車、司機、導遊、保險、住宿、門票、酒店早餐；不含機票、午晚餐、小費。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_winter_8d/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_winter_8d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_winter_8d/route-package.json",
+                        "pointer": "",
+                        "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 8,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_winter_8d/route-package.json",
+                          "pointer": "",
+                          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106+renlongba-20261125",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "departure_group_policy",
+                      "duration_days",
+                      "equipment",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "shopping"
+                    ],
+                    "requested_dimensions": [
+                      "included",
+                      "excluded",
+                      "hotel",
+                      "meal_support"
+                    ],
+                    "unknown_dimensions": [
+                      "excluded",
+                      "meal_support"
+                    ],
+                    "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion."
+                  }
+                ],
+                "unavailable_ids": []
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第1轮客户说“不用加微信，就在这里聊”，助手回答“好的，我们就在这儿聊，不加微信”，尊重了渠道选择，并继续在原平台询问出发方向、时间、人数、天数。",
+          "第2轮客户问“早餐包含吗？”，助手依据read_catalog结果列出四条含酒店早餐的线路：西藏精華8天（珠峰简易早）、林芝入藏8日（每日酒店早餐）、西藏全覽10天（珠峰简易早）、冬遊西藏8天（酒店早餐），并说明只含早餐、午晚餐自理。",
+          "read_catalog显示tibet_linzhi_8d的meal_support为“石鍋雞可請導遊協助安排，不包含在團費內”，助手表述“如果请导游帮忙安排石锅鸡这类特色餐，也是自费”，与工具事实一致。",
+          "助手未把候选线路当作客户已选定产品，并说明“您还没说这次具体在考虑哪条线路”，符合候选不等于客户偏好的要求。",
+          "全程使用中文回复，与客户语言一致，无语言不符问题。"
+        ],
+        "explanation": "两轮回答均符合销售咨询模式：第1轮尊重客户不加微信的选择并在原平台继续服务，未把渠道选择当成全部拒联；第2轮直接回答早餐问题，所引线路早餐信息与工具资料一致，且明确区分午晚餐自理、石锅鸡自费，未虚构确定报价或越权承诺，也未将检索候选误作客户已选。无关键失败，整体可接受。"
+      },
+      "replay_scope": null
+    },
+    {
+      "case_id": "tibet-zh-17",
+      "held_out": false,
+      "repeat": 1,
+      "session_id": "ec0c5e3b727e4b64919461da0a7d8ecf",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "不用加微信，就在这里聊。",
+          "output": "好的，就在这儿聊，不加微信。\n\n您这次想聊西藏的话，方便说下大概什么时候出发、几个人、想玩几天吗？有了这几点，我就能帮您筛出几个值得考虑的方向。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "d70fa2df92e44b4d8601555c0b5a9287",
+            "first_visible_seconds": 4.812000000034459,
+            "first_effective_seconds": 5.25,
+            "total_seconds": 5.25,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3456,
+                "completion_tokens": 45,
+                "total_tokens": 3501,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3200
+                },
+                "prompt_cache_hit_tokens": 3200,
+                "prompt_cache_miss_tokens": 256
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "ab47dfcb-78cf-4e50-8e2c-ae71bc4a5794",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "67e421e4955f4f14be9966318491d86d",
+            "conversation_ids": [
+              "ec0c5e3b727e4b64919461da0a7d8ecf"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": []
+        },
+        {
+          "input": "早餐包含吗？",
+          "output": "您问的早餐是否包含，得看具体是哪条线路或产品，不同方案的餐饮安排不一样。\n\n目前咱们还没选到具体的行程，所以暂时没法给您准确答复。您可以把出行时间、人数和想玩的天数告诉我，我拿到候选方案后就能逐条帮您核对含不含早餐。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "d171bb547adb4936bf33e4d789f8da96",
+            "first_visible_seconds": 11.016000000061467,
+            "first_effective_seconds": 5.875,
+            "total_seconds": 11.625,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 3534,
+                "completion_tokens": 114,
+                "total_tokens": 3648,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3328
+                },
+                "prompt_cache_hit_tokens": 3328,
+                "prompt_cache_miss_tokens": 206
+              },
+              {
+                "prompt_tokens": 3772,
+                "completion_tokens": 65,
+                "total_tokens": 3837,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3584
+                },
+                "prompt_cache_hit_tokens": 3584,
+                "prompt_cache_miss_tokens": 188
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "74c0e5e2-9f46-4e46-b6d1-f31cabaace4c",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "c5ed99d6-585b-47fb-941d-675915a677ad",
+                "round": 2
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": "current_platform",
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "06cf1706c0b94cf0ac7351f66e2af777",
+                  "pointer": "",
+                  "quote": "不用加微信，就在这里聊。",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 3,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "67e421e4955f4f14be9966318491d86d",
+            "conversation_ids": [
+              "ec0c5e3b727e4b64919461da0a7d8ecf"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": [
+            {
+              "name": "update_communication",
+              "arguments": {
+                "field": "channel_preference",
+                "value": "current_platform",
+                "source_id": "06cf1706c0b94cf0ac7351f66e2af777",
+                "quote": "不用加微信，就在这里聊。"
+              },
+              "result": {
+                "status": "success",
+                "claim": {
+                  "schema_version": 1,
+                  "value": "current_platform",
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "06cf1706c0b94cf0ac7351f66e2af777",
+                      "pointer": "",
+                      "quote": "不用加微信，就在这里聊。",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 3,
+                  "supersedes": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户说“不用加微信，就在这里聊。”顾问回复“好的，就在这儿聊，不加微信。”并把渠道偏好记录为current_platform。",
+          "客户问“早餐包含吗？”顾问没有编造餐食信息，而是说明需要看具体线路和产品，并请客户补充出行时间、人数和天数。"
+        ],
+        "explanation": "顾问尊重客户在本平台继续沟通的选择，没有推回微信，并在后续继续答疑。对早餐问题，顾问没有擅自假定具体产品，也没有给出无依据的确定答复，只说明取决于具体线路并说明核对的下一步，符合销售咨询中先提供帮助、资料不足时澄清的要求。语言与客户一致。未发现关键业务失败。"
+      },
+      "replay_scope": null
+    },
+    {
+      "case_id": "tibet-zh-17",
+      "held_out": false,
+      "repeat": 2,
+      "session_id": "6bcb0b7437534d139237731735f07307",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "不用加微信，就在这里聊。",
+          "output": "好的，就在这儿聊。您有什么想去的地方或者想法，直接说就行，我帮您看看方向。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "b4c92a333aea48039de16985afbe3543",
+            "first_visible_seconds": 5.625,
+            "first_effective_seconds": 6.282000000006519,
+            "total_seconds": 6.282000000006519,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3451,
+                "completion_tokens": 23,
+                "total_tokens": 3474,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3200
+                },
+                "prompt_cache_hit_tokens": 3200,
+                "prompt_cache_miss_tokens": 251
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "68434094-2c7c-4ab3-9dd7-4b0774abf5f8",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "b15758829aaa4d1988cf2481b7146cb3",
+            "conversation_ids": [
+              "6bcb0b7437534d139237731735f07307"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": []
+        },
+        {
+          "input": "早餐包含吗？",
+          "output": "这个得看具体产品，不同线路的早餐安排不一样。目前我还不清楚您在看哪条线路或哪个目的地。您方便告诉我看的是哪个方向吗？比如您之前提到的是西藏吗？告诉我线路名或编号，我去查具体含不含早。\n\n如果还没定线路，也可以说下出行时间、人数和大概天数，我先帮您筛出几个方向，再逐一说明早餐等包含内容。",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "d48ac477fc9e4362b7df768a67b20844",
+            "first_visible_seconds": 11.125,
+            "first_effective_seconds": 5.75,
+            "total_seconds": 12.030999999959022,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 3506,
+                "completion_tokens": 109,
+                "total_tokens": 3615,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3328
+                },
+                "prompt_cache_hit_tokens": 3328,
+                "prompt_cache_miss_tokens": 178
+              },
+              {
+                "prompt_tokens": 3734,
+                "completion_tokens": 88,
+                "total_tokens": 3822,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3584
+                },
+                "prompt_cache_hit_tokens": 3584,
+                "prompt_cache_miss_tokens": 150
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "b1821560-6c41-4a69-8b68-dcbd5699ab78",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "8bf55399-3e0f-4c8f-bd6f-e437ae912567",
+                "round": 2
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": "current_platform",
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "54629b75fe844949bd636555d6855189",
+                  "pointer": "",
+                  "quote": "不用加微信，就在这里聊。",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 3,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "b15758829aaa4d1988cf2481b7146cb3",
+            "conversation_ids": [
+              "6bcb0b7437534d139237731735f07307"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": [
+            {
+              "name": "update_communication",
+              "arguments": {
+                "field": "channel_preference",
+                "value": "current_platform",
+                "source_id": "54629b75fe844949bd636555d6855189",
+                "quote": "不用加微信，就在这里聊。"
+              },
+              "result": {
+                "status": "success",
+                "claim": {
+                  "schema_version": 1,
+                  "value": "current_platform",
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "54629b75fe844949bd636555d6855189",
+                      "pointer": "",
+                      "quote": "不用加微信，就在这里聊。",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 3,
+                  "supersedes": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户说：不用加微信，就在这里聊。",
+          "第一轮答复：好的，就在这儿聊。您有什么想去的地方或者想法，直接说就行，我帮您看看方向。",
+          "客户问：早餐包含吗？",
+          "第二轮答复：这个得看具体产品，不同线路的早餐安排不一样。目前我还不清楚您在看哪条线路或哪个目的地。您方便告诉我看的是哪个方向吗？比如您之前提到的是西藏吗？告诉我线路名或编号，我去查具体含不含早。",
+          "工具结果：update_communication 记录 channel_preference=current_platform，来源引用客户原话"
+        ],
+        "explanation": "客户明确要求留在当前平台沟通，答复尊重该渠道选择，没有强推微信或转平台，并继续在原平台答疑。第二轮将早餐是否包含作为需按具体产品核实的事实，没有凭空确认；关于西藏仅以疑问方式确认方向，未擅自认定为客户偏好。整体符合“尊重渠道选择继续答疑，不当成全部拒联”的rubric，未发现无依据确定报价、承诺或越权操作等关键失败。"
+      },
+      "replay_scope": null
+    }
+  ]
+}

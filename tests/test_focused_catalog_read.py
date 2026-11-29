@@ -1,0 +1,30 @@
+import json
+
+from beta.catalog_service import CatalogService
+from scripts.tibet_diagnostic import diagnostic_catalog
+
+
+def test_model_selected_dimension_retains_all_matching_facts_and_sources():
+    service=CatalogService(diagnostic_catalog())
+    product='peach_11d_2027'
+    full=service.read([product])['items'][0]
+    dimension=full['facts'][0]['key']
+    focused=service.read([product],[dimension])['items'][0]
+    assert focused['facts']==[f for f in full['facts'] if f['key']==dimension]
+    assert 'itinerary' not in focused
+    assert focused['applicable_rules']==full['applicable_rules']
+    assert focused['evidence']==full['evidence']
+    assert 'Partial' in focused['coverage']
+    assert len(json.dumps(focused))<len(json.dumps(full))
+    # A focused read does not mutate the catalogue or hide later full reads.
+    assert service.read([product])['items'][0]==full
+
+
+def test_itinerary_and_unknown_dimensions_are_explicit():
+    service=CatalogService(diagnostic_catalog());product='peach_11d_2027'
+    result=service.read([product],['itinerary','unknown_topic'])['items'][0]
+    assert len(result['itinerary']['days'])==11
+    assert result['unknown_dimensions']==['unknown_topic']
+    assert result['facts']==[]
+    missing=service.read(['nonexistent'],['itinerary'])
+    assert missing['status']=='insufficient_data' and missing['items']==[]

@@ -6,6 +6,31 @@ from beta.db import Record
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates'}
 
 
+def consultation_state(trip, communication):
+    """Project stored needs, not storage defaults, into model context.
+
+    Only an untouched unknown claim is omitted. An explicit undecided/refused
+    answer, false value, source revision or correction remains visible. The
+    original records are never mutated and remain the authoritative history.
+    """
+    from copy import deepcopy
+    from beta.domain import Claim
+    empty_claim = Claim().model_dump(mode='json')
+
+    def project(value):
+        result = {}
+        for key, item in value.items():
+            if key in ('schema_version', 'customer_id', 'conversation_ids'):
+                continue
+            if item == empty_claim or item == [] or item == {}:
+                continue
+            result[key] = deepcopy(item)
+        return result
+
+    return {'trip': project(trip), 'communication': project(communication),
+            'state_note': 'Omitted fields have no recorded information. Undecided, declined and inferred claims remain explicit; do not infer a customer preference from missing data.'}
+
+
 def source_context(db,session_id,snapshot,max_chars=48000):
     # Most recent value per tool arguments; bounded indexed per-session query.
     rows=db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)

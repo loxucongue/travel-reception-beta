@@ -1,0 +1,38 @@
+{
+  "scope": "Compact recorded needs and model-selected catalogue dimensions",
+  "free_verification": {
+    "initial_context_tests": "35 passed in 6.42s",
+    "focused_catalog_tests": "22 passed in 2.37s",
+    "final_full": "233 passed in 65.15s",
+    "initial_state_chars": {
+      "before": 2151,
+      "after": 206
+    },
+    "seven_route_chars": {
+      "full": 230194,
+      "included_dimension": 21580
+    }
+  },
+  "real_runs": [
+    {
+      "job_id": "96067c0c147d433f94c0ab2dff031068",
+      "case": "tibet-en-17",
+      "repeats": 3,
+      "manual_result": "Failed: all six answers still Chinese. Empty-state projection is an efficiency change, not a language fix."
+    },
+    {
+      "job_id": "54985438a95d41e5b066a65e4127ad36",
+      "case": "tibet-zh-17",
+      "repeats": 3,
+      "automatic_acceptance": 3,
+      "manual_result": "Channel choice respected. First repeat autonomously selected included/excluded/hotel/meal_support. Not accepted as complete sales-quality evidence: excessive expansion in repeat 0, unnecessary intake before simple breakfast inquiry in repeat 1, invented prior Tibet reference in repeat 2. Automated grades are not business approval."
+    }
+  ],
+  "paid_cost_or_reserved_cny": 0.44040471999999653,
+  "remaining_cny": 13.50779244000001,
+  "limitations": [
+    "Dimensions are chosen by model; full reads remain available and may still be large",
+    "Character counts are static payload sizes, not real latency measurements",
+    "No deployment, business approval or full quality acceptance"
+  ]
+}

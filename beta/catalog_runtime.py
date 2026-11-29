@@ -10,7 +10,7 @@ from beta.db import Job, Record, put
 from beta.business_clock import business_now
 from beta.providers import Provider, public_profile, ModelUnavailable
 from beta.execution_guard import current
-from beta.context import source_context
+from beta.context import source_context, consultation_state
 
 
 async def prefetch_completed_reads(events, snapshot, mode, prepared):
@@ -90,10 +90,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
-        runtime_context={'business_time':business_now().isoformat(),
-                         'communication':session.payload.get('communication', {})}
+        runtime_context={'business_time':business_now().isoformat()}
         trip=db.get(Record,session.payload['trip_id'])
-        runtime_context['trip']=trip.payload
+        runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
         plans=[r.payload for r in db.scalars(select(Record).where(
             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
         if plans: runtime_context['reference_plans']=plans

@@ -60,7 +60,7 @@ class CatalogService:
             preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
-                            'available_dimensions':sorted(set(facts)|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
+                            'available_dimensions':sorted(set(facts)|{'duration_days'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
@@ -68,10 +68,27 @@ class CatalogService:
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
                 'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions.'}
 
-    def read(self, ids):
+    def read(self, ids, dimensions=None):
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
+        dimensions = dimensions or []
+        if len(dimensions) > 12 or any(not isinstance(d,str) or not d for d in dimensions):
+            raise ValueError('Read up to 12 nonempty dimension keys')
+        items=[]
+        for id in ids:
+            if id not in self.entities: continue
+            entity=self.entities[id]
+            available=sorted(set(grouped_facts(entity)) | {'duration_days'} | ({'itinerary'} if entity['kind']=='route' else set()))
+            item={**entity,'available_dimensions':available,
+                  'requested_dimensions':dimensions,
+                  'unknown_dimensions':[d for d in dimensions if d not in available]}
+            if dimensions:
+                item['facts']=[f for f in entity['facts'] if f['key'] in dimensions]
+                item['coverage']='Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.'
+            if not dimensions or 'itinerary' in dimensions:
+                item['itinerary']=self.itinerary(id)
+            items.append(item)
         return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',
-                'items': [{**self.entities[i],'itinerary':self.itinerary(i)} for i in ids if i in self.entities],
+                'items': items,
                 'unavailable_ids': [i for i in ids if i not in self.entities]}
 
     def itinerary(self, id):
