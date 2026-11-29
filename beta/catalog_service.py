@@ -17,6 +17,17 @@ def terms(text):
     return words
 
 
+def grouped_facts(entity):
+    grouped = {}
+    for fact in entity['facts']:
+        grouped.setdefault(fact['key'], []).append(fact)
+    return grouped
+
+
+def same_value(left, right):
+    return type(left) is type(right) and left == right
+
+
 class CatalogService:
     def __init__(self, catalog, today=None):
         self.catalog = Catalog.model_validate(catalog)
@@ -31,17 +42,20 @@ class CatalogService:
         for entity in self.entities.values():
             if kinds and entity['kind'] not in kinds: continue
             if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})): continue
-            facts = {f['key']: f['value'] for f in entity['facts']}
-            unknown, conflicts = [], []
+            facts = grouped_facts(entity)
+            unknown, conflicts, ambiguous = [], [], []
             for key, expected in constraints.items():
-                actual = facts.get(key)
-                if actual is None: unknown.append(key)
-                elif actual != expected: conflicts.append(key)
+                values = [f['value'] for f in facts.get(key, [])]
+                if not values or any(v is None for v in values): unknown.append(key)
+                elif any(not same_value(v,values[0]) for v in values[1:]):
+                    unknown.append(key); ambiguous.append(key)
+                elif not same_value(values[0],expected): conflicts.append(key)
             if conflicts: continue
-            searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], facts], ensure_ascii=False).casefold()
+            searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], {key:[f['value'] for f in items] for key,items in facts.items()}], ensure_ascii=False).casefold()
             lexical = sum(token in searchable for token in query_terms)
-            preference_score = sum(facts.get(key) == value for key, value in preferences.items())
+            preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days')},
+                            'available_dimensions':sorted(facts), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
@@ -60,9 +74,10 @@ class CatalogService:
         for id in ids:
             entity = self.entities.get(id)
             if not entity: return {'status': 'insufficient_data', 'missing': [id]}
-            facts = {f['key']: {'value': f['value'], 'evidence': f['evidence']} for f in entity['facts']}
+            facts = {key:{'state':'documented', 'items':[{'fact_id':f['id'],'value':f['value'],'evidence':f['evidence']} for f in items]}
+                     for key,items in grouped_facts(entity).items()}
             facts['duration_days'] = entity['duration_days']
-            result.append({'id': id, 'names': entity['names'],
+            result.append({'id': id, 'names': entity['names'], 'available_dimensions':sorted(facts),
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
         return {'status': 'success', 'options': result}
 

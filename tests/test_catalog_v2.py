@@ -90,3 +90,39 @@ def test_read_search_compare_have_no_mutations():
     c.search('grassland', [], [], {}, {})
     c.read(['route'])
     assert c.catalog.model_dump_json() == before
+
+
+def test_multiple_facts_remain_searchable_and_comparable_without_overwrite():
+    a=entity('a',facts=[CatalogFact(id='hotel',key='accommodation',value='Hilton in Lhasa',evidence=[E],audience='customer',status='approved'),
+        CatalogFact(id='oxygen',key='accommodation',value='One night without oxygen',evidence=[E],audience='customer',status='approved'),
+        CatalogFact(id='private',key='accommodation',value='Supplier settlement confidential',evidence=[E],audience='internal',status='approved')])
+    c=CatalogService(Catalog(entities=[a,entity('b')]))
+    found=c.search('Hilton',[],[],{}, {})
+    assert [m['entity']['id'] for m in found['matches']]==['a']
+    assert 'accommodation' in found['matches'][0]['available_dimensions']
+    result=c.compare(['a','b'],['accommodation'])
+    items=result['options'][0]['dimensions']['accommodation']['items']
+    assert [f['fact_id'] for f in items]==['hotel','oxygen']
+    assert all(f['evidence'] for f in items)
+    assert result['options'][1]['dimensions']['accommodation']['state']=='unknown'
+    assert 'settlement confidential' not in json.dumps(result)
+
+
+def test_ambiguous_fact_filter_retains_candidate_for_model_review():
+    a=entity('a',facts=[CatalogFact(id='one',key='english_guide',value=True,evidence=[E],audience='customer',status='approved'),
+        CatalogFact(id='two',key='english_guide',value=False,evidence=[E],audience='customer',status='approved')])
+    c=CatalogService(Catalog(entities=[a]))
+    found=c.search('',[],[],{'english_guide':True},{})
+    assert found['matches'][0]['ambiguous_constraints']==['english_guide']
+    assert found['matches'][0]['unknown_constraints']==['english_guide']
+    # Reordering source facts cannot change eligibility.
+    a.facts.reverse()
+    c2=CatalogService(Catalog(entities=[a]))
+    assert c2.search('',[],[],{'english_guide':True},{})['matches']==found['matches']
+
+
+def test_structured_boolean_is_not_numeric_one():
+    a=entity(facts=[CatalogFact(id='f',key='english_guide',value=True,evidence=[E],audience='customer',status='approved')])
+    c=CatalogService(Catalog(entities=[a]))
+    assert not c.search('',[],[],{'english_guide':1},{})['matches']
+    assert c.search('',[],[],{'english_guide':True},{})['matches']
