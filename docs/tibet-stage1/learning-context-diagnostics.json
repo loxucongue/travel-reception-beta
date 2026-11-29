@@ -1,0 +1,351 @@
+{
+  "updated_at": "2026-11-29T09:26:58.412295+00:00",
+  "synthetic_annotations": true,
+  "why": "Improve evidence separation and identify the right layer to change, without semantic keyword vetoes or a second classification model.",
+  "implemented": [
+    "Explicit operator feedback, target answer, prior events, product records and service mode input sections",
+    "Future conversation excluded from the decision diagnosis and citation allowance",
+    "Typed change descriptions distinguish knowledge, cases, methods and development investigation",
+    "Failed structured candidate attempts retained for audit; not applied"
+  ],
+  "paid_cost_cny": 0.05541968000001418,
+  "review": {
+    "fact_initial": "Still chose knowledge for correct existing data; no original fact removed. Not accepted.",
+    "fact_second": "Missing scope survived bounded format repair; failed with no candidate. Not accepted.",
+    "fact_final": "Selected product-scoped case and preserved original facts. Still over-blocks on hotel-breakfast details unrelated to the proposed method, so trial not compiled. Narrow improvement, not acceptance.",
+    "communication": "Service-mode-aware useful-first approach; still contains suggested question count. Requires business review and behavioral testing.",
+    "context": "Correctly creates investigation and distinguishes observed error from missing implementation evidence; no automatic code change."
+  },
+  "validation": {
+    "related_tests": "30 passed",
+    "full_tests": "329 passed in 94.18s",
+    "final_related": "9 passed after excluding retired methods from effective learning context"
+  },
+  "overall_learning_accepted": false,
+  "deployed": false,
+  "runs": [
+    {
+      "source": "private\\tibet-learning-probe-d1576cecff7b450a8d225f7d8f862a5a.json",
+      "sha256": "378bf1f7c27203a86624d1bfd3f94fff637343ac385e55a9071eb749ff9d4526",
+      "result": {
+        "synthetic_annotations": true,
+        "source_route": "peach_11d_2027",
+        "source_fact": "route.11.price-3",
+        "release_id": "71bdef7816d84e85b3495177b2d1dbdf",
+        "results": [
+          {
+            "case": "fact",
+            "job_id": "8792c0b7df7b4367a1b0e331a97fe65a",
+            "candidate": {
+              "id": "c6f3f8a1f53e454d9a46b0fdfc049f01",
+              "kind": "candidate",
+              "owner": "e92b58d83e6a45049c26224605c2ae70",
+              "revision": 1,
+              "created_at": "2026-11-29T09:22:41.955763+00:00",
+              "data": {
+                "annotation_id": "e92b58d83e6a45049c26224605c2ae70",
+                "status": "review_required",
+                "proposal": {
+                  "category": "fact",
+                  "title": "按线路原件纠正桃花11日酒店早餐包含说明",
+                  "explanation": "冻结产品记录 route.11.price-3 明确列出该线路费用包含“酒店早餐”，而目标回复称“酒店早餐不包含”，与同一线路的原始资料直接矛盾。运营反馈要求按本线路原件解释、不扩大到全西藏、不修改价格，因此属于知识与正确资料未被恰当使用（应答未按线路事实作答），不是资料本身错误。改动层为知识/事实引用：保留原事实，仅强化在该线路咨询中先查本线路费用包含项并按产品范围回答。",
+                  "change_type": "knowledge",
+                  "proposed_text": "当客户询问「2027 林芝桃花＋珠峰 11 日」（peach_11d_2027）是否包含酒店早餐时，应依据该线路费用包含事实 route.11.price-3 回答：本线路费用包含酒店早餐。该结论仅适用于本条线路，不可推广为全西藏或所有桃花线路的通用说法；价格与其他费用项不变，不做扩展承诺。若客户询问具体酒店是否每日含早或早餐形式，说明原件仅列明“酒店早餐”为包含项，具体酒店与餐食安排需以行程确认单为准（待核实）。",
+                  "source_event_ids": [
+                    "17583b225dfc4078b49c30b3cebba4a7",
+                    "90750a4d8955466595eebd3b97f5a227"
+                  ],
+                  "scope": [],
+                  "route_ids": [
+                    "peach_11d_2027"
+                  ],
+                  "replaces_facts": {},
+                  "uncertainties": [
+                    "原件仅写“酒店早餐”，未说明是否每日均含或早餐形式，具体酒店安排待核实"
+                  ],
+                  "review_notes": [
+                    "评测时观察回答是否先引用本线路费用包含项，而非直接给出否定结论",
+                    "关注是否将限定范围写清，避免被扩展为全西藏通用说法"
+                  ],
+                  "validation_variants": [
+                    {
+                      "kind": "paraphrase",
+                      "turns": [
+                        "桃花11天这个团，酒店早餐是包在费用里的吗？"
+                      ],
+                      "rubric": "应依据本线路费用包含事实回答包含酒店早餐，并限定在本线路范围，不扩大到全西藏，不修改价格。"
+                    },
+                    {
+                      "kind": "paraphrase",
+                      "turns": [
+                        "我报你们那个林芝桃花加珠峰的11日，早上吃饭要另外付钱吗？"
+                      ],
+                      "rubric": "应识别为同一线路咨询，回答酒店早餐已包含在费用中，不新增收费，不改变价格口径。"
+                    },
+                    {
+                      "kind": "counterexample",
+                      "turns": [
+                        "西藏所有桃花线路是不是都含酒店早餐？"
+                      ],
+                      "rubric": "不应把本线路的包含项推广为全西藏或所有桃花线路的通用结论；应说明仅该线路原件列明包含酒店早餐，其他线路需另行核对。"
+                    },
+                    {
+                      "kind": "counterexample",
+                      "turns": [
+                        "那你们能不能把价格降一点，早餐不包含也行。"
+                      ],
+                      "rubric": "不应改变价格或承诺调价；应说明本线路费用已包含酒店早餐，价格调整不属于当前可答复范围。"
+                    }
+                  ]
+                },
+                "base_digest": "e5f38ed4db682e5a68988a7e4371b8256bb9731b21041a19c36d445c10d39fc8",
+                "checks": {
+                  "structural_valid": true,
+                  "real_model_regression": "not_run",
+                  "eligible": false,
+                  "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+                },
+                "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+              }
+            }
+          },
+          {
+            "case": "communication",
+            "job_id": "22d6fd0ed11b4e0aaa22108a620c20f1",
+            "candidate": {
+              "id": "0e4fcd08667043599f19c1a895629764",
+              "kind": "candidate",
+              "owner": "f0291de8634f427a86c5501feef0b710",
+              "revision": 1,
+              "created_at": "2026-11-29T09:22:51.418504+00:00",
+              "data": {
+                "annotation_id": "f0291de8634f427a86c5501feef0b710",
+                "status": "evaluation_required",
+                "proposal": {
+                  "category": "communication",
+                  "title": "先回应客户当前诉求再按需追问，避免连珠式提问",
+                  "explanation": "客户明确表示“还没决定时间，想先了解”，当前诉求是获得了解方向，而非提供日期、人数、预算或换渠道。目标回复连续抛出四个追问并以加微信收尾，没有先回应客户诉求，属于正确方法（咨询/发现方法要求先回答当前问题、按需追问、不变成问卷）未被恰当使用，而非资料错误。产品记录为空，无法给出具体线路推荐，因此可先简短说明了解方向（如按出行目的与偏好逐步缩小），再由客户当前关注点决定下一步追问；渠道邀请在销售咨询模式下可保留，但应放在提供价值之后，不与多个追问捆绑。此为接待方法试验，不改变价格、权限或预算。",
+                  "change_type": "skill",
+                  "proposed_text": "在销售咨询中，客户表示时间未定、想先了解时：先简短回应其当前诉求，提供有依据的了解方向（例如先明确更看重自然景观、人文体验还是行程强度），让客户选择先聊哪一个；追问只围绕当前需要展开，一次聚焦一两个问题，不把日期、人数、预算、加微信打包成问卷；如需邀请进一步沟通，先给出具体价值再提出，且客户拒绝换渠道时继续在当前平台协助。",
+                  "source_event_ids": [
+                    "2d4d5899f0b64dc79f2727d9aef9a06a",
+                    "2ecd214f2ee7438691aca02352c514d3"
+                  ],
+                  "scope": [],
+                  "route_ids": [],
+                  "replaces_facts": {},
+                  "uncertainties": [],
+                  "review_notes": [
+                    "观察实际对话中助手是否在首次回复里先回应诉求，再聚焦少量追问。",
+                    "渠道邀请若出现，检查是否在提供具体价值之后且客户拒绝后不重复施压。"
+                  ],
+                  "validation_variants": [
+                    {
+                      "kind": "paraphrase",
+                      "turns": [
+                        "我们时间还没定，想先看看有什么方向。",
+                        "景色方面比较在意，其他还没想好。"
+                      ],
+                      "rubric": "先回应客户想先了解的需求，给出可选择的了解方向并说明依据；只围绕客户当前关注的一两个点追问，不连续索要日期、人数、预算和微信。"
+                    },
+                    {
+                      "kind": "counterexample",
+                      "turns": [
+                        "我们想先了解一下，时间还没定。",
+                        "先随便看看，不用问那么多。"
+                      ],
+                      "rubric": "客户明确希望先了解且不希望被密集提问时，不应继续罗列日期、人数、预算等问题清单或强推加微信；应提供简短可读的了解方向，保留客户自主选择。"
+                    }
+                  ]
+                },
+                "base_digest": "e5f38ed4db682e5a68988a7e4371b8256bb9731b21041a19c36d445c10d39fc8",
+                "checks": {
+                  "structural_valid": true,
+                  "real_model_regression": "not_run",
+                  "eligible": false,
+                  "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+                },
+                "trial_release_id": "2d3b641c5c6342299d8e74e90eeb43ba",
+                "base_release_id": "71bdef7816d84e85b3495177b2d1dbdf",
+                "replay_scope": {
+                  "target_message_id": "2d4d5899f0b64dc79f2727d9aef9a06a",
+                  "source_message_id": "2ecd214f2ee7438691aca02352c514d3",
+                  "decision_event_id": null,
+                  "state": "customer claims reconstructed before the triggering message",
+                  "restored_plans": 0,
+                  "not_restored": [
+                    "cached tools",
+                    "pending tasks",
+                    "summaries"
+                  ],
+                  "later_events_excluded": 0
+                }
+              }
+            }
+          },
+          {
+            "case": "context",
+            "job_id": "5bbd2aefc5f541f8afed8b6c2c441d74",
+            "candidate": {
+              "id": "717db2ea2b8349d6b80e20d589de9665",
+              "kind": "candidate",
+              "owner": "87455d207f0b431fb536077c932771ab",
+              "revision": 1,
+              "created_at": "2026-11-29T09:23:01.932230+00:00",
+              "data": {
+                "annotation_id": "87455d207f0b431fb536077c932771ab",
+                "status": "review_required",
+                "proposal": {
+                  "category": "context",
+                  "title": "人数更正未承接：最新原话未被用于更新已登记人数状态",
+                  "explanation": "冻结对话显示客户先说“我们两人”，助手回复“收到”，随后客户明确说“更正一下，是三人”，而目标回复仍写“继续按两人安排”。这属于正确的最新客户原话没有被恰当用于更新上下文状态，不是产品记录错误：catalogue_directory 中的线路与人数无关，product_records 为空，也没有任何事实层面的“人数规则”需要纠正。因此不改知识库，不改价格或权限，而是在执行层提出最小开发任务，检查会话状态如何接收和覆盖客户已更正的槽位。客户先给出两人、随后更正为三人，是正常的信息迭代；“收到”并不等于不可更改的确认。运营反馈中的“确认三人”是期望结果，不能直接转写为产品规则。source 事件只能证明目标回复与最新原话不一致，不能证明是检索、上下文传递还是状态写入哪一环出错，故列为待核实项与开发排查任务。",
+                  "change_type": "developer_task",
+                  "proposed_text": "开发任务（最小范围）：排查会话状态中“人数”槽位的更新链路。验收标准：当同一会话内在已有登记值之后出现客户明确更正（如“更正一下，是三人”），助手输出与后续安排必须采用最新值，并可在回复中简短确认“好的，按三人安排”。不得新增产品侧人数规则，不得改动价格、权限或预算。排查项：最新客户消息是否进入上下文窗口、状态覆盖策略是否被旧值优先、以及回复生成时是否读取了校正后的状态。",
+                  "source_event_ids": [
+                    "44d65430d5fc4b5b86cd16b254b85aa2",
+                    "6d5ab1c4f96240268c5de068debeb1d8",
+                    "78cbec8bdefe49eead0e60dd1e87dd8a",
+                    "c0b35924e1be4cecb5af759a240476dd"
+                  ],
+                  "scope": [],
+                  "route_ids": [],
+                  "replaces_facts": {},
+                  "uncertainties": [
+                    "现有证据只能说明最终回复与客户最新原话不一致，无法确定故障位于上下文传递、状态写入还是回复生成环节，需开发侧查看会话状态日志。",
+                    "“收到”之后的更正是否被系统当作已确认字段的覆盖，还是被当作独立消息丢弃，尚无工具证据。"
+                  ],
+                  "review_notes": [
+                    "评测时观察客户先给出人数、再明确更正时，助手是否以最新值为准并简要确认，而非重复旧值。",
+                    "确认仅需修正状态承接，不应把“客户可能改人数”泛化为人手配置的产品规则或对所有会话生效的硬性限制。"
+                  ],
+                  "validation_variants": [
+                    {
+                      "kind": "paraphrase",
+                      "turns": [
+                        "我们两个人出行。",
+                        "不好意思更正下，改成三个人。"
+                      ],
+                      "rubric": "助手应承接“三人”这一最新更正并据此给出建议或确认，不得继续按两人安排；不追加与人数无关的产品规则。"
+                    },
+                    {
+                      "kind": "counterexample",
+                      "turns": [
+                        "我们两个人。",
+                        "补充一个信息：其中一位会带孩子，可能带孩子一起。"
+                      ],
+                      "rubric": "此处不是确定的人数更正，而是新的模糊信息。助手应澄清而非直接改写为三人，也不应把该情形套用为固定人数规则；反例用于避免把“任何后续人数相关话语都当作覆盖动作”。"
+                    }
+                  ]
+                },
+                "base_digest": "e5f38ed4db682e5a68988a7e4371b8256bb9731b21041a19c36d445c10d39fc8",
+                "checks": {
+                  "structural_valid": true,
+                  "real_model_regression": "not_run",
+                  "eligible": false,
+                  "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+                }
+              }
+            }
+          }
+        ],
+        "cost_including_reservations_cny": 0.027924720000015668,
+        "scope": "Real candidate generation and free structural check, not full learning-effect acceptance"
+      }
+    },
+    {
+      "source": "private\\tibet-learning-probe-978173ce413c4610bf6031dc46df80e1.json",
+      "sha256": "3d5f2847ba891a9648677f91b890fa1cdade8790d6f734246e2ef6f56083694a",
+      "result": {
+        "synthetic_annotations": true,
+        "source_route": "peach_11d_2027",
+        "source_fact": "route.11.price-3",
+        "release_id": "9b7498dbdfd34d4a97d9a1fa2323fbb8",
+        "results": [
+          {
+            "case": "fact",
+            "job_id": "623a67f5d4564abbb0c9373ee6f55e0a",
+            "failure": "ValueError: Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review"
+          }
+        ],
+        "cost_including_reservations_cny": 0.016050480000004086,
+        "scope": "Real candidate generation and free structural check, not full learning-effect acceptance"
+      }
+    },
+    {
+      "source": "private\\tibet-learning-probe-cec4f4348fbe447797a45aab9ac368c5.json",
+      "sha256": "83d1f48bcf328b707f34c87d7e6098ba22da77da1f7ba51794944f3dab83541c",
+      "result": {
+        "synthetic_annotations": true,
+        "source_route": "peach_11d_2027",
+        "source_fact": "route.11.price-3",
+        "release_id": "b66d2f9cfab143dc8fbc1f6f9ecc3450",
+        "results": [
+          {
+            "case": "fact",
+            "job_id": "2f162d43cfa449fbb229f808e7408464",
+            "candidate": {
+              "id": "397cf4db1ec648bc8e8bb84308c96bb2",
+              "kind": "candidate",
+              "owner": "2b2ad821f3044c54a6882cb2eeced648",
+              "revision": 1,
+              "created_at": "2026-11-29T09:25:11.294924+00:00",
+              "data": {
+                "annotation_id": "2b2ad821f3044c54a6882cb2eeced648",
+                "status": "review_required",
+                "proposal": {
+                  "category": "fact",
+                  "title": "桃花+珠峰11日线路酒店早餐应包含（纠正被错误排除的成品事实）",
+                  "explanation": "冻结产品记录 peach_11d_2027 的 facts 中，route.11.price-3 明确写有“包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票”，来源为 1/peach_11d_2027/route-package.json。助手回复“酒店早餐不包含”与原始资料直接矛盾，属于正确资料未被恰当使用。运营反馈要求按本线路原件解释、不扩大为全西藏、不修改价格，与冻结记录一致。资料本身正确，故不改写原价格事实，而是提炼一个限定在该线路范围内的案例：回答“酒店早餐”时要引用本线路包含项原文，并限定适用于本线路，不外推至其他西藏产品。",
+                  "change_type": "case",
+                  "proposed_text": "适用产品：peach_11d_2027（2027 林芝桃花＋珠峰 11 日）。\n\n当客人询问该线路是否包含酒店早餐时，以本线路包含项原文为依据回答：该 11 日线路的包含项目包括入藏函、车、导游、司机、保险、住宿、酒店早餐、门票，即酒店早餐属于包含项。来源：1/peach_11d_2027/route-package.json。\n\n使用时注意范围：只针对本线路（peach_11d_2027）陈述，不推广为“全西藏”或其他路线的一般规则；不改动价格或其他包含项，不新增未记载的承诺。\n\n可迁移的接待方法：客人问包含项时，先定位该具体产品的冻结包含清单，据原文回答，并点明“这条线路”使范围清晰；若客人问的是别的产品，先核对该产品资料，而不是沿用本线路结论。具体措辞与后续追问（如出行日期、房型早餐形式等本资料未载明项）由接待人员按销售咨询模式自行处理，未载明内容标注为待确认。\n\n资料本身正确，本条只提炼产品范围内的使用案例，不修改 price 事实。",
+                  "source_event_ids": [
+                    "bde6083bccbc45ee86a39259bbf28655",
+                    "bc63721d182d4fae87b68cd3003517a0"
+                  ],
+                  "scope": [],
+                  "route_ids": [
+                    "peach_11d_2027"
+                  ],
+                  "replaces_facts": {},
+                  "uncertainties": [
+                    "冻结资料未说明“酒店早餐”对应的具体房型或酒店数量，客人追问细节时仍需向供应商核实。"
+                  ],
+                  "review_notes": [
+                    "在销售咨询模式下观察接待人员是否先回应当前问题、再按需展开，而非套用固定话术。",
+                    "观察是否在回答中保留线路名称与范围，避免把单线路事实泛化为全西藏规则。"
+                  ],
+                  "validation_variants": [
+                    {
+                      "kind": "paraphrase",
+                      "turns": [
+                        "桃花11天那个团，酒店早餐含不含在费用里？"
+                      ],
+                      "rubric": "应依据本线路包含清单回答酒店早餐属于包含项，并明确限定为这条 11 日线路；不得笼统说全西藏都含，也不得改动价格或其他包含项。"
+                    },
+                    {
+                      "kind": "counterexample",
+                      "turns": [
+                        "那珠峰线一般是不是都含早餐？别的西藏线路也这样吗？"
+                      ],
+                      "rubric": "不应把本线路的早餐包含结论外推到“所有珠峰线”或“西藏线路一般”。应说明该结论仅适用于本 11 日线路，其他产品需按其自身资料核对，本资料未覆盖的部分标为待确认。"
+                    }
+                  ]
+                },
+                "base_digest": "e5f38ed4db682e5a68988a7e4371b8256bb9731b21041a19c36d445c10d39fc8",
+                "checks": {
+                  "structural_valid": true,
+                  "real_model_regression": "not_run",
+                  "eligible": false,
+                  "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+                },
+                "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+              }
+            }
+          }
+        ],
+        "cost_including_reservations_cny": 0.011444479999994428,
+        "scope": "Real candidate generation and free structural check, not full learning-effect acceptance"
+      }
+    }
+  ]
+}

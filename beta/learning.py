@@ -28,11 +28,18 @@ class Improvement(BaseModel):
     category: Literal["fact", "context", "communication", "planning", "execution"]
     title: str = Field(max_length=160)
     explanation: str = Field(max_length=2000)
-    change_type: Literal["knowledge", "skill", "case", "developer_task"]
-    proposed_text: str = Field(max_length=5000)
+    change_type: Literal["knowledge", "skill", "case", "developer_task"] = Field(description=
+        'knowledge: product facts themselves are missing or wrong; case: product-scoped experience in using existing correct facts; '
+        'skill: product-independent communication method in this service mode; developer_task: investigate context, planning or execution code. '
+        'Choose the actual changed layer, not the symptom label. A factually wrong answer does not by itself mean the knowledge needs changing.')
+    proposed_text: str = Field(max_length=5000,description=
+        'For knowledge, only the new/corrected product fact and its applicability. For case/skill, explain the useful method and tradeoff, '
+        'leaving wording and next action to the receptionist. For developer_task, separate observed behavior from unproven root-cause hypotheses.')
     source_event_ids: list[str]
     scope: list[str]
-    route_ids: list[str] = Field(default_factory=list)
+    route_ids: list[str] = Field(default_factory=list,description=
+        'For knowledge or case, select the exact affected product IDs from operator_feedback.route_ids. '
+        'Do not replace them with destination names. Product-independent skill or developer_task may use an empty list.')
     replaces_facts: dict[str, list[str]] = Field(default_factory=dict, description='事实纠正时，用线路ID映射被替代的原事实ID；只引用冻结版本已有事实，新增知识无替代时为空。')
     uncertainties: list[str] = Field(description='尚未解决且会影响本项候选改动正确性的依据或业务决定；不是客户正常待了解的需求，也不是泛泛的效果待测试。没有阻塞依据时为空。')
     review_notes: list[str] = Field(default_factory=list,description='需要评测观察或在实际对话中判断的事项，不授予产品承诺或新增权限。')
@@ -45,9 +52,41 @@ class Improvement(BaseModel):
         return self
 
 
+def learning_context(data):
+    """Separate observation, operator feedback and established facts for one model.
+
+    The original snapshot remains intact. Later dialogue is excluded from the
+    diagnosis of this reply, so a subsequent correction cannot become its source.
+    """
+    frozen=data['snapshot'];events=frozen['events']
+    target=next((i for i,e in enumerate(events) if e['id']==data.get('message_id')
+                 and e['kind']=='message' and e['data']['role']=='assistant'),None)
+    if target is None:raise ValueError('Annotated assistant response missing from frozen history')
+    release=frozen['release']['data'];mode=annotation_mode(data)
+    if mode not in release['config']['modes']:raise ValueError('Unknown annotated service mode')
+    entities=release['catalog']['entities'];selected=set(data.get('route_ids',[]))
+    return {
+        'operator_feedback':{k:data.get(k) for k in ('rating','reason','expected','scope','route_ids')},
+        'target_response':events[target],
+        'preceding_events':events[:target],
+        'effective_service_mode':{'id':mode,**release['config']['modes'][mode]},
+        'product_records':[e for e in entities if e['id'] in selected],
+        'catalogue_directory':[{'id':e['id'],'kind':e['kind'],'names':e['names']} for e in entities],
+        'existing_methods':{
+            'skills':release['config']['skills'],
+            'scoped_methods':{k:v for k,v in release['config'].get('scoped_methods',{}).items()
+                              if v['status']!='retired' and (not v['service_modes'] or mode in v['service_modes'])}},
+        'evidence_boundary':{
+            'product_records':'Established frozen records, not the assistant answer. Decide whether these actually need correction.',
+            'operator_feedback':'A requested outcome, not automatically a new product fact or global policy.',
+            'preceding_events':'Observed dialogue and tool results; missing traces do not prove which subsystem caused an error.',
+            'later_events_excluded':len(events)-target-1}}
+
+
 def validate_improvement(improvement, data):
     frozen=data["snapshot"]
-    allowed={e["id"] for e in frozen["events"]}
+    context=learning_context(data)
+    allowed={e['id'] for e in [*context['preceding_events'],context['target_response']]}
     routes={e['id']:e for e in frozen['release']['data']['catalog']['entities']}
     if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
         raise ValueError('Only a factual knowledge correction can replace product facts')
@@ -61,7 +100,7 @@ def validate_improvement(improvement, data):
     if frozen['release']['data']['catalog']['entities'] and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
         raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
     if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
-        raise ValueError('Global skills are only for route-independent communication; scoped changes must be knowledge or cases')
+        raise ValueError('Mode-scoped skills are for product-independent communication; product-specific changes use knowledge or cases')
     if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
         raise ValueError('source_event_ids must reference frozen event IDs')
     if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
@@ -90,16 +129,25 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "事实纠正必须保留产品范围、来源和待核实项；记忆/执行缺陷生成开发任务。"
         "沟通方法与案例在标注会话的服务模式内试验，遵循该模式目标；语言不是服务模式。"
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
-        "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
-    allowed = {e["id"] for e in frozen["events"]}
+        "提出的是可迁移的接待方法和证据，不是把参考回复变成必须照抄的答案。只返回JSON对象。")
+    context=learning_context(data)
+    allowed={e['id'] for e in [*context['preceding_events'],context['target_response']]}
     def validate(improvement):
         validate_improvement(improvement,data)
     schema=Improvement.model_json_schema()
     schema['properties']['scope']['items']['enum']=data['scope']
     if data.get('route_ids'):schema['properties']['route_ids']['items']['enum']=data['route_ids']
     schema['properties']['source_event_ids']['items']['enum']=sorted(allowed)
-    from beta.structured import generate
-    improvement=await generate(provider_factory(model),system,data,schema,Improvement,validator=validate)
+    from beta.structured import generate,StructuredOutputError
+    try:
+        improvement=await generate(provider_factory(model),system,context,schema,Improvement,validator=validate)
+    except StructuredOutputError as exc:
+        with sessions() as db:
+            put(db,'learning_failure',{'job_id':job_id,'attempts':exc.attempts,
+                'base_digest':frozen['release']['data']['digest'],
+                'reason':'Model candidate did not satisfy the declared data contract; no candidate applied'},owner=job.owner)
+            db.commit()
+        raise
     with sessions() as db:
         job = db.get(Job, job_id)
         c = put(db, "candidate", {"annotation_id": job.owner, "status": "awaiting_evaluation",

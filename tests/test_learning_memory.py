@@ -102,6 +102,54 @@ def test_learning_test_variants_cannot_contain_scripted_answers():
         Variant(kind='paraphrase',turns=['User: hello\nAssistant: approved answer'],rubric='check independently')
 
 
+def test_learning_context_distinguishes_source_answer_and_future():
+    from copy import deepcopy
+    from beta.learning import learning_context,validate_improvement,Improvement
+    config=default_configuration('c')
+    base=compile_catalog_release(config,{'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},
+        'evidence':[{'source_id':'doc','source_kind':'business_document'}],'source_version':'v1','status':'approved'}]})
+    events=[{'id':'u','kind':'message','data':{'role':'user','content':'Breakfast?'}},
+            {'id':'a','kind':'message','data':{'role':'assistant','content':'No breakfast'}},
+            {'id':'future','kind':'message','data':{'role':'user','content':'Later correction'}}]
+    data={'message_id':'a','rating':'problem','reason':'Wrong answer','expected':'Use existing record',
+          'scope':[],'route_ids':['r'],'snapshot':{'release':{'data':base},
+              'session':{'data':{'mode':'platform'}},'events':events}}
+    original=deepcopy(data);context=learning_context(data)
+    assert context['target_response']['id']=='a'
+    assert [e['id'] for e in context['preceding_events']]==['u']
+    assert context['product_records'][0]['id']=='r'
+    assert context['effective_service_mode']['proactive_contact'] is False
+    assert context['evidence_boundary']['later_events_excluded']==1
+    assert data==original
+    proposal=Improvement(category='fact',title='case',explanation='source already correct',
+        change_type='case',proposed_text='Read the applicable inclusion record',source_event_ids=['future'],
+        scope=[],route_ids=['r'],uncertainties=[],validation_variants=[
+            {'kind':'paraphrase','turns':['Meals?'],'rubric':'check source'},
+            {'kind':'counterexample','turns':['Other route?'],'rubric':'respect scope'}])
+    with pytest.raises(ValueError,match='source_event_ids'):validate_improvement(proposal,data)
+
+
+def test_failed_learning_preserves_model_attempts_without_applying_candidate(store):
+    from beta.structured import StructuredOutputError
+    with store() as db:
+        release=put(db,'release',compile_catalog_release(default_configuration('c'),{}))
+        a=put(db,'annotation',{'message_id':'a','rating':'problem','reason':'test','expected':'test',
+            'scope':[],'route_ids':[],'snapshot':{'release':public(release),'session':{'data':{'mode':'sales'}},
+                'events':[{'id':'a','kind':'message','data':{'role':'assistant','content':'answer'}}]}})
+        job=Job(kind='learning',owner=a.id,status='running',dedup_key='invalid-learning',payload={})
+        db.add(job);db.commit();jid=job.id;aid=a.id
+    class Fake:
+        def __init__(self,_):pass
+        async def stream(self,*_):yield {'type':'text','text':'{"not_a_candidate":true}'}
+    with pytest.raises(StructuredOutputError):asyncio.run(learn(store,jid,Fake))
+    with store() as db:
+        failure=db.scalar(select(Record).where(Record.kind=='learning_failure',Record.owner==aid))
+        assert len(failure.payload['attempts'])==2
+        assert failure.payload['attempts'][0]['output']=='{"not_a_candidate":true}'
+        assert not db.scalar(select(Record).where(Record.kind=='candidate'))
+        assert not db.scalar(select(Job).where(Job.kind=='candidate_check'))
+
+
 def test_summary_scheduling_is_bounded_deduplicated_and_evaluation_isolated(store):
     from beta.memory import queue_summary
     with store() as db:

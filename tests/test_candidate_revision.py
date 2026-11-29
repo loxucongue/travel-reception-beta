@@ -9,8 +9,9 @@ from test_catalog_learning import proposal
 def fixture(env):
     with env[1]() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('c'),{}))
-        annotation=put(db,'annotation',{'scope':[],'route_ids':[],
-            'snapshot':{'release':{'data':release.payload},'session':{'data':{'mode':'sales'}},'events':[{'id':'m'}]}})
+        annotation=put(db,'annotation',{'message_id':'m','scope':[],'route_ids':[],
+            'snapshot':{'release':{'data':release.payload},'session':{'data':{'mode':'sales'}},
+                        'events':[{'id':'m','kind':'message','data':{'role':'assistant','content':'A response to review'}}]}})
         data=proposal(category='communication',change_type='skill',scope=[],route_ids=[],replaces_facts={}).model_dump()
         candidate=put(db,'candidate',{'proposal':data,'status':'review_required','trial_release_id':'old-trial'},owner=annotation.id)
         db.commit();return candidate.id,candidate.revision,data

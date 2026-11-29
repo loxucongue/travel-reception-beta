@@ -10,8 +10,8 @@
     "technical_failures": 6,
     "model_acceptable": 52,
     "business_acceptable_count": null,
-    "remaining_budget_including_reservations_cny": 4.704314159999967,
-    "note": "Frozen baseline, not accepted. Remaining budget snapshot after plan-needs diagnostics; consult cumulative ledger before paid calls."
+    "remaining_budget_including_reservations_cny": 4.648894479999953,
+    "note": "Frozen baseline remains unaccepted. Budget snapshot after learning context diagnostics; use cumulative ledger before further paid calls."
   },
   "confirmed_quality_gaps": [
     "English customers sometimes receive Chinese replies. Later recovery does not cancel the first-turn failure.",
@@ -54,7 +54,7 @@
     "runtime": "Core loop and interfaces implemented with deterministic regressions; final candidate model regression remains incomplete.",
     "consultation_and_planning": "Selected customer needs are bound with sources; local edits preserve unrelated modules; check results expose unknowns separately. Narrow two-turn diagnostic bc99 passed functional review; preceding e24 overclaimed continuity. Overall grounded quality remains unaccepted.",
     "model_acceptance": "74/74 frozen baseline complete; 6 technical failures, 52 automatic accepts. Manual quality gaps remain. Candidate scheduled-event bilingual replay succeeds; overall candidate and held-out acceptance incomplete.",
-    "learning": "Communication methods scoped to frozen mode. Proactive annotations now replay sourced decision-start markers at recorded time, preserving prior history; full tool/state evidence retained. 326 regressions pass. Actual generated knowledge/method quality still unaccepted; no paid revalidation of this change.",
+    "learning": "Mode-scoped methods and timer replay implemented. Learning input now separates prior evidence, target answer, effective mode and operator feedback; future evidence excluded. Final fact diagnostic preserved correct knowledge and proposed a scoped case, but unnecessarily blocked its trial on unrelated missing detail. One scope-contract failure retained. Overall learning quality and end-to-end candidate evaluation not accepted.",
     "stability": "Local isolated PostgreSQL 30-minute synthetic scheduler observation passed at source 4bb6783. 1078 submitted +447 automatic summaries, 1079 complete/446 superseded cancelled, no lost tasks or duplicate replies. Not target-server/public HTTP/SSE or model performance acceptance.",
     "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required.",
     "browser": "Isolated local fixture: login/logout, plan conditions, mode clarity, source review, pending draft persistence, unevaluated approval rejection, 390px width checked. No paid calls. Not deployed UI or actual model stream acceptance."
