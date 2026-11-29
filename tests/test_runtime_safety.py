@@ -145,3 +145,35 @@ def test_worker_closes_superseded_job(store, monkeypatch):
     with store() as db:
         assert db.get(Job, jid).status == 'cancelled'
         assert db.get(Job, jid).result['sent'] is False
+
+
+@pytest.mark.parametrize('ending', ['cancel', 'handoff', 'limit'])
+def test_tool_progress_never_becomes_customer_reply_on_incomplete_turn(store, ending):
+    sid,jid=setup(store)
+    with store() as db:
+        session=db.get(Record,sid)
+        release=db.get(Record,session.payload['release_id'])
+        payload=json.loads(json.dumps(release.payload))
+        payload['config']['policy']['max_rounds']=1 if ending=='limit' else 2
+        release.payload=payload;db.commit()
+    class Provider:
+        def __init__(self,_):self.round=0
+        async def stream(self,*args):
+            self.round+=1
+            if self.round==1:
+                yield {'type':'text','text':'Checking available records.'}
+                yield {'type':'tool','id':'search','name':'search_catalog','arguments':'{"query":"Tibet"}'}
+            else:
+                with store() as db:
+                    if ending=='cancel':db.get(Job,jid).status='cancelled'
+                    else:
+                        session=db.get(Record,sid)
+                        session.payload={**session.payload,'handoff':'operator'}
+                    db.commit()
+                yield {'type':'text','text':'Obsolete final answer'}
+    with pytest.raises(ValueError if ending=='limit' else Superseded):
+        asyncio.run(reception(store,jid,Provider))
+    with store() as db:
+        records=list(db.scalars(select(Record).where(Record.owner==sid)))
+        assert not any(r.kind=='message' and r.payload.get('role')=='assistant' for r in records)
+        assert [r.payload['content'] for r in records if r.kind=='progress']==['Checking available records.']

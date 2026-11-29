@@ -51,7 +51,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
     provider=provider_factory(config['provider'])
     if snapshot.get('model_spec') and hasattr(provider,'cfg') and snapshot['model_spec']!=public_profile(config['provider']):
         raise ModelUnavailable('Model profile changed; compile a new version')
-    visible=[]; usages=[]; call_count=0
+    usages=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
         for round_index in range(config['policy']['max_rounds']):
             answer=''; calls=[]; continuation={}
@@ -61,16 +61,23 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     if event['type']=='text':
                         if first is None: first=time.monotonic()-started
                         answer+=event['text']
-                        job.result={'draft':'\n\n'.join([*visible,answer]),'first_visible_seconds':first,'round':round_index+1}
+                        job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
                     elif event['type']=='tool':
                         # Provider emits complete calls only. No speculative JSON parsing.
                         calls.append(event)
-                        job.result={'draft':'\n\n'.join([*visible,answer]),'activity':{'name':event['name'],'status':'requested'}}
+                        job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
                     elif event['type']=='usage': usages.append(event['usage'])
                     elif event['type']=='continuation': continuation=event['data']
                     db.commit()
             if calls:
-                if answer.strip(): visible.append(answer)
+                # Tool-bearing rounds are progress, not a completed customer reply.
+                # Preserve them verbatim for audit and model continuation.
+                if answer.strip():
+                    with sessions() as db:
+                        job,session=current(db,job_id)
+                        put(db,'progress',{'content':answer,'job_id':job_id,'round':round_index+1,
+                            'release_id':session.payload['release_id'],'purpose':'tool_progress'},owner=session.id)
+                        db.commit()
                 messages.append({'role':'assistant','content':answer,**continuation,'tool_calls':[
                     {'id':c['id'],'type':'function','function':{'name':c['name'],'arguments':c['arguments']}} for c in calls]})
                 parsed={}; prepared={}
@@ -120,7 +127,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             if not answer.strip(): raise ValueError('No completed response')
             with sessions() as db:
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)
-                result=put(db,'message',{'role':'assistant','content':'\n\n'.join([*visible,answer]),'job_id':job_id,
+                result=put(db,'message',{'role':'assistant','content':answer,'job_id':job_id,
                     'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages},owner=session.id)
                 job.status='completed';job.result={'message_id':result.id,'first_visible_seconds':first,
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,

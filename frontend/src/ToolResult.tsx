@@ -2,6 +2,7 @@ import React from 'react';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认');
 export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
+ if(event.kind==='progress') return <details className="panel"><summary>查询进度 · 非正式回复</summary><p>{event.data.content}</p></details>;
  const {name:tool,result:r}=event.data;
  return <article className="panel"><small>工具结果 · {tool} · {r?.status}</small>
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>

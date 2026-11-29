@@ -35,15 +35,22 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
             assert 'remember_need' not in {t['function']['name'] for t in tools}
             self.round+=1
             if self.round==1:
+                yield {'type':'text','text':'Let me check the available options.'}
                 yield {'type':'tool','id':'a','name':'search_catalog','arguments':json.dumps({'query':'grassland'})}
                 yield {'type':'tool','id':'b','name':'read_catalog','arguments':json.dumps({'ids':['grassland']})}
-            else: yield {'type':'text','text':'We can explore this grassland option.'}
+            else:
+                assert any(m.get('content')=='Let me check the available options.' and m.get('tool_calls') for m in messages)
+                yield {'type':'text','text':'We can explore this grassland option.'}
     asyncio.run(reception(sessions,'job',Model))
     with sessions() as db:
         job=db.get(Job,'job')
         assert job.status=='completed'
         assert job.result['tool_calls']==2
         assert len(list(db.scalars(select(Record).where(Record.kind=='tool'))))==2
+        assert db.get(Record,job.result['message_id']).payload['content']=='We can explore this grassland option.'
+        progress=db.scalar(select(Record).where(Record.kind=='progress'))
+        assert progress.payload['content']=='Let me check the available options.'
+        assert progress.payload['job_id']=='job'
         assert 'seen_knowledge' not in db.get(Record,'session').payload
 
 

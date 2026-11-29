@@ -1,5 +1,5 @@
 """Small paid diagnostic, explicitly not full acceptance or business approval."""
-import asyncio,json,sys,hashlib
+import asyncio,json,sys,hashlib,argparse,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'docs/tibet-stage1'/('model-diagnostic-'+__import__('datetime').datetime.now().strftime('%Y%m%d-%H%M%S')+'.json')
@@ -40,19 +40,23 @@ def diagnostic_catalog():
     return Catalog(entities=entities)
 
 
-async def run():
+async def run(model='flash',thinking='disabled'):
     # Existing environment loader uses the cumulative ledger; never initialize a new budget.
     import sqlite3
     with sqlite3.connect('file:'+str(ROOT/'private/real-acceptance.db')+'?mode=ro',uri=True) as c:
         assert c.execute("select count(*) from records where id='model-budget'").fetchone()[0]==1
     from scripts.real_acceptance import environment
     sessions=environment()
+    profiles=json.loads(os.environ['MODEL_PROFILES'])
+    profiles[model]['thinking']=thinking
+    os.environ['MODEL_PROFILES']=json.dumps(profiles)
     with sessions() as db:before=db.get(Record,'model-budget').payload['reserved_cny']
-    cfg=default_configuration('diagnostic-only');cfg['provider']='flash';cfg['policy'].update(max_rounds=5,max_output_tokens=1200)
+    cfg=default_configuration('diagnostic-only');cfg['provider']=model;cfg['policy'].update(max_rounds=5,max_output_tokens=1200)
     snapshot=compile_catalog_release(cfg,diagnostic_catalog(),trial=True)
     cases=[('zh','sales',['想看桃花，但还没决定玩几天。','9天和11天，去珠峰有什么不同？']),
            ('en','platform',['I want to see Tibetan spring blossoms but have not chosen a tour.','Does the nine-day trip include Everest? Please keep chatting here.'])]
-    report={'kind':'diagnostic_only','business_approved':False,'complete_suite':False,'release_digest':snapshot['digest'],'cases':[]}
+    report={'kind':'diagnostic_only','business_approved':False,'complete_suite':False,'release_digest':snapshot['digest'],
+            'model_spec':snapshot['model_spec'],'catalog_digest':hashlib.sha256(json.dumps(snapshot['catalog'],sort_keys=True).encode()).hexdigest(),'cases':[]}
     with frozen_business_time('2026-11-28T12:00:00+08:00'):
         for language,mode,turns in cases:
             with sessions() as db:
@@ -86,4 +90,9 @@ async def run():
     print(json.dumps({'report':str(OUTPUT),'cases':len(report['cases']),'cost_or_reserved_cny':after-before,'errors':[r.get('error') for r in report['cases']]}))
 
 
-if __name__=='__main__':asyncio.run(run())
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--model',choices=['flash','pro'],default='flash')
+    parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
+    args=parser.parse_args()
+    asyncio.run(run(args.model,args.thinking))

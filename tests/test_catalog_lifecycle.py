@@ -59,7 +59,9 @@ def test_reasoning_continuation_is_ephemeral_not_persisted(env):
     with env[1]() as db:
         assert db.get(Job,response['job_id']).status=='completed'
         answer=db.get(Record,db.get(Job,response['job_id']).result['message_id']).payload['content']
-        assert answer=='Here is the initial explanation.\n\nTwo days apart.'
+        assert answer=='Two days apart.'
+        progress=db.scalar(select(Record).where(Record.owner==s['id'],Record.kind=='progress'))
+        assert progress.payload['content']=='Here is the initial explanation.'
         assert all('PRIVATE_CONTINUATION_MARKER' not in json.dumps(r.payload) for r in db.scalars(select(Record)))
         assert all('PRIVATE_CONTINUATION_MARKER' not in json.dumps(j.result) for j in db.scalars(select(Job)))
 
