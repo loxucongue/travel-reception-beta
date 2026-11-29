@@ -273,6 +273,7 @@ def install(app,user,db_session):
     @app.post('/api/domain/catalog/{id}/review')
     def review_catalog(id:str,body:CatalogReview,actor=Depends(user),db=Depends(db_session)):
         permission(actor,'catalog')
+        if not body.note.strip():raise HTTPException(422,'Review basis required')
         record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
         if not record:raise HTTPException(404)
         if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload before review')
