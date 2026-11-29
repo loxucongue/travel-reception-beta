@@ -147,7 +147,14 @@ class CatalogService:
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
         if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')
-        if not departure: return {'status': 'insufficient_data', 'missing': ['departure_date'], 'offers': []}
+        if not departure:
+            missing = ['departure_date']
+            if not any(p.product_id == product_id and p.audience == 'customer'
+                       and p.kind == 'retail' and p.status == 'approved'
+                       for p in self.catalog.prices):
+                missing.append('approved_retail_price')
+            return {'status': 'insufficient_data', 'missing': missing, 'offers': [],
+                    'scope':'Missing customer input and missing approved price data are distinct; supplying a date alone does not guarantee an applicable offer.'}
         day = date.fromisoformat(departure)
         if day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
         offers, missing, inapplicable = [], set(), []

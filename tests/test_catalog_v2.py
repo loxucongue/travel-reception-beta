@@ -54,6 +54,20 @@ def test_child_unknown_not_adult_multiplication():
     assert c.quote('route', '2026-12-01', 2, 0, 'shared')['offers'][0]['total'] == '200'
 
 
+@pytest.mark.parametrize('prices', [[], [price(status='imported')],
+    [price(audience='internal', kind='settlement')]])
+def test_undecided_date_does_not_hide_missing_approved_customer_price(prices):
+    result = service(prices=prices).quote('route', '', 2, 0, 'shared')
+    assert set(result['missing']) == {'departure_date', 'approved_retail_price'}
+    assert result['offers'] == [] and result['status'] == 'insufficient_data'
+
+
+def test_undecided_date_with_approved_price_still_requires_applicability_check():
+    result = service(prices=[price()]).quote('route', '', 2, 0, 'shared')
+    assert result['missing'] == ['departure_date']
+    assert result['offers'] == []
+
+
 def test_compare_unknown_is_visible():
     c = CatalogService(Catalog(entities=[entity('a'), entity('b')]))
     result = c.compare(['a', 'b'], ['hotel'])

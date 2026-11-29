@@ -1,0 +1,31 @@
+{
+  "problem": "With no departure date, quote returned only departure_date as missing even when no approved customer retail price existed. This made a data gap look like a customer-information gap.",
+  "change": "Report both departure_date and approved_retail_price when appropriate. Internal settlement and imported prices do not count as available customer pricing. Even when an approved price exists, applicability remains unconfirmed until checked against the supplied date and conditions.",
+  "scope": "Generic quote result accuracy; no customer-wording classification, forced follow-up or automatic handoff.",
+  "tests": {
+    "focused": "22 catalogue/runtime tests passed",
+    "price_regression": "37 passed in 6.37 seconds"
+  },
+  "real_model_retest": false,
+  "deployed": false,
+  "review_findings": [
+    {
+      "case": "tibet-zh-05",
+      "issue": "An answer asks for a date as if it alone enables a quote, and incorrectly introduces certificate costs without product evidence; subsequent turn reaches the tool limit."
+    },
+    {
+      "case": "tibet-en-05",
+      "issue": "Promises to price immediately when a date is provided, although price records are not approved in this rehearsal."
+    },
+    {
+      "case": "tibet-zh-09",
+      "issue": "Unnecessarily questions whether two small beds means one room or two; then overgeneralizes that nobody can guarantee availability before ordering. No keyword fix added."
+    },
+    {
+      "case": "tibet-en-09",
+      "issue": "First English turn receives a Chinese answer. Later recovery does not erase the earlier language failure."
+    }
+  ],
+  "evaluation_job": "e79557eac07a47c29bc47042455c97be",
+  "note": "The ongoing frozen run uses the previous implementation; these observations do not validate the candidate fix. Model-assessed acceptance is not business acceptance."
+}
