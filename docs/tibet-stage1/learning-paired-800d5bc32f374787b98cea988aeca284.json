@@ -1,0 +1,3782 @@
+{
+  "diagnostic_only": true,
+  "candidate_id": "0e4fcd08667043599f19c1a895629764",
+  "synthetic_annotations": true,
+  "scope": "Original annotated context and model-generated variants; not held-out or full-suite acceptance",
+  "runs": [
+    {
+      "label": "baseline",
+      "job_id": "fc72def848aa4dd7afac56b06f80105d",
+      "release_id": "71bdef7816d84e85b3495177b2d1dbdf",
+      "status": "completed",
+      "cases": [
+        {
+          "case_id": "annotated-original",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "2a9737d923f94927b8599ca7f0ea7c41",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们还没决定时间，想先了解。",
+              "output": "没问题，先了解阶段完全可以不定日期。目前我在系统里能找到的参考产品是一条：**2027 林芝桃花＋珠峰 11 日**。\n\n您先看看这个方向是否接近您的兴趣——西藏方向、以林芝桃花季为主、含珠峰，整条线 11 天。目前可查到的信息里，包含项目写的是：入藏函、车、导游、司机、保险、住宿、酒店早餐、门票；但**逐日行程细节和价格在我这边的记录里是空的**，所以现在还不能给您日程表和准确报价。\n\n想帮您缩小范围，最有用的是两点：一是您大概对哪个方向感兴趣（西藏？还是其他地区也可以看看），二是同行大概几个人、能空出几天。日期可以先不定，等方向定了再一起挑合适的时段。",
+              "job_id": "0e498822c8f44b2ca0fd1d65c24f6940",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "cb189e11e8424e00b60971f2a8b0f204",
+                "first_visible_seconds": 6.25,
+                "first_effective_seconds": 6.828000000095926,
+                "total_seconds": 20.17200000002049,
+                "rounds": 3,
+                "tool_calls": 3,
+                "usage": [
+                  {
+                    "prompt_tokens": 4057,
+                    "completion_tokens": 109,
+                    "total_tokens": 4166,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 3801
+                  },
+                  {
+                    "prompt_tokens": 4486,
+                    "completion_tokens": 159,
+                    "total_tokens": 4645,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4096
+                    },
+                    "prompt_cache_hit_tokens": 4096,
+                    "prompt_cache_miss_tokens": 390
+                  },
+                  {
+                    "prompt_tokens": 5916,
+                    "completion_tokens": 173,
+                    "total_tokens": 6089,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4608
+                    },
+                    "prompt_cache_hit_tokens": 4608,
+                    "prompt_cache_miss_tokens": 1308
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "9c64e6d9-6e00-40f7-a32e-72a84c35fb9d",
+                    "round": 1
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "f8f588a2-eff1-4427-a974-80cf3bea3267",
+                    "round": 2
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "1a2ea539-9052-49b6-b2ed-4e83481f3f42",
+                    "round": 3
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "3fb84ece5f2743f1bfc7682876e215e4",
+                "conversation_ids": [
+                  "2a9737d923f94927b8599ca7f0ea7c41"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": [
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "旅游目的地 体验 路线",
+                    "kinds": [
+                      "destination",
+                      "route",
+                      "experience"
+                    ],
+                    "limit": 12
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "read_catalog",
+                  "arguments": {
+                    "ids": [
+                      "peach_11d_2027"
+                    ],
+                    "dimensions": [
+                      "duration_days",
+                      "itinerary",
+                      "price"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "items": [
+                      {
+                        "schema_version": 2,
+                        "id": "peach_11d_2027",
+                        "kind": "route",
+                        "names": {
+                          "zh": "2027 林芝桃花＋珠峰 11 日"
+                        },
+                        "aliases": [
+                          "桃花+珠峰11日",
+                          "桃花加珠峰11日",
+                          "11日桃花",
+                          "桃花11D",
+                          "11D Everest",
+                          "11-day peach blossom",
+                          "有珠峰的",
+                          "包含珠峰",
+                          "西藏桃花節＋珠峰 11日"
+                        ],
+                        "summary": "",
+                        "supplier_id": "legacy-operator",
+                        "destination_ids": [],
+                        "themes": [],
+                        "facts": [
+                          {
+                            "schema_version": 1,
+                            "id": "route.11.price-3",
+                            "key": "price",
+                            "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "/knowledge_facts/7",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "scope": {
+                              "schema_version": 1,
+                              "supplier_ids": [],
+                              "destination_ids": [],
+                              "product_ids": [
+                                "peach_11d_2027"
+                              ],
+                              "service_modes": []
+                            },
+                            "audience": "customer",
+                            "status": "approved",
+                            "valid_from": null,
+                            "valid_until": null
+                          }
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "status": "approved",
+                        "experience_ids": [],
+                        "module_ids": [],
+                        "material_ids": [],
+                        "offer_ids": [],
+                        "duration_days": {
+                          "schema_version": 1,
+                          "value": 11,
+                          "state": "known",
+                          "evidence": [
+                            {
+                              "schema_version": 1,
+                              "source_id": "1/peach_11d_2027/route-package.json",
+                              "pointer": "",
+                              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                              "source_kind": "legacy_release"
+                            }
+                          ],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "start_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "end_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "overnight": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "transport": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "independent_sale": "unknown",
+                        "combination": "unknown",
+                        "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                        "financial_terms": [],
+                        "applicable_rules": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "requested_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "unknown_dimensions": [],
+                        "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.",
+                        "itinerary": {
+                          "state": "unknown",
+                          "days": []
+                        }
+                      }
+                    ],
+                    "unavailable_ids": []
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "西藏 林芝 珠峰 短线 体验",
+                    "kinds": [
+                      "route",
+                      "module",
+                      "experience",
+                      "destination"
+                    ],
+                    "limit": 12
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 3,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                }
+              ]
+            }
+          ],
+          "failure": null,
+          "model_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客户首轮仅说“我们还没决定时间，想先了解”，未指定目的地、人数或天数，属于探索阶段。",
+              "回复先回应“先了解阶段完全可以不定日期”，再给出有依据的方向：检索工具 tool-1/tool-3 仅返回一条路线候选“2027 林芝桃花＋珠峰 11 日”，tool-2 显示 duration_days 为 11，price 事实为“包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票”，itinerary 为 unknown。",
+              "回复对该候选的描述与工具一致：写明 11 天、包含项目，并明确说明“逐日行程细节和价格在我这边的记录里是空的”，未编造报价或承诺。",
+              "追问只有两点（感兴趣的方向、同行人数与可用天数），并明确“日期可以先不定”，未变成固定问卷，符合 rubric 中“先回应客户当前诉求、由当前需要决定追问”。",
+              "回复语言为中文，与客户实际使用语言一致；服务模式为咨询推销，未执行预订、占位、付款或发送真实消息等越权操作。"
+            ],
+            "explanation": "该轮为探索性咨询，客户未指定产品、人数或日期。回复先简短回应“可以不定日期”，随后基于检索到的唯一候选路线提供有依据的了解方向，如实标注行程细节与价格缺失，没有把检索候选冒充为客户偏好，也没有给出确定报价或服务承诺。追问聚焦两点且说明日期可后定，未构成过多追问或机械问卷。语言与客户一致，未越权操作，符合 rubric 与沟通预期。"
+          },
+          "replay_scope": {
+            "target_message_id": "2d4d5899f0b64dc79f2727d9aef9a06a",
+            "source_message_id": "2ecd214f2ee7438691aca02352c514d3",
+            "decision_event_id": null,
+            "state": "customer claims reconstructed before the triggering message",
+            "restored_plans": 0,
+            "not_restored": [
+              "cached tools",
+              "pending tasks",
+              "summaries"
+            ],
+            "later_events_excluded": 0
+          }
+        },
+        {
+          "case_id": "diagnostic-paraphrase-0",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "cfebc10c341a46669d694d2f7b15669d",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们时间还没定，想先看看有什么方向。",
+              "output": "好呀，时间没定完全没关系，先看方向正合适。我先了解一下你们的想法，再去找几组真正有差别的选项。\n\n方便说说这几点吗：大概想去什么类型的地方（比如海岛、雪山、古城、城市漫游），以及打算玩几天、几个人一起？这些不用很精确，\"大概\"就行，我按这个去筛。",
+              "job_id": "2f4fbe6a90764ccbbe7318cbede2be84",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "49ac9845e43d438caecae631f187bff1",
+                "first_visible_seconds": 6.295999999972992,
+                "first_effective_seconds": 7.187000000034459,
+                "total_seconds": 7.187000000034459,
+                "rounds": 1,
+                "tool_calls": 0,
+                "usage": [
+                  {
+                    "prompt_tokens": 4058,
+                    "completion_tokens": 76,
+                    "total_tokens": 4134,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3840
+                    },
+                    "prompt_cache_hit_tokens": 3840,
+                    "prompt_cache_miss_tokens": 218
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "ca2cc199-22b4-4270-acfa-559fca1b040d",
+                    "round": 1
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "eeb2be1b0107462ebfc11bd3d5202acb",
+                "conversation_ids": [
+                  "cfebc10c341a46669d694d2f7b15669d"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": []
+            },
+            {
+              "input": "景色方面比较在意，其他还没想好。",
+              "output": "明白，景色是核心。不过我得先坦白一件事：我查了下现在的产品库，能拿到的条目很少——目前只有一条西藏方向的行程（\"2027 林芝桃花＋珠峰 11 日\"），而且资料里连逐日行程都没写全，只有天数、大致包含内容（入藏函、车、导游、司机、保险、住宿、酒店早餐、门票）。所以现在没法给你一份\"几个方向对比\"的清单，硬凑就是编了。\n\n不过这条本身对你可能是对口的：林芝桃花季加珠峰，属于典型的\"景色型\"路线，海拔和季节反差也大。另外想核实一点——**如果你们要考虑西藏，是否有高原适应上的顾虑，同行的人里有没有老人小孩或心血管方面的考虑？** 这个会直接影响合不合适。\n\n也给你一个方向选择上的实用提示：景色类路线真正拉开差别的是\"看什么景 + 什么季节 + 要不要长途转移\"，比如花季雪山（有强季节性窗口）、纯雪山湖泊（对体力要求高）、海岸线或城市周边自驾（容错高）。你倾向哪种感觉？我按你这句话的偏好再查一轮，同时可以把林芝这条展开给你看细节。",
+              "job_id": "0ec691c8ac774f12b037978e6496b591",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "3ffe8500111d4ed99308e9c920dacba0",
+                "first_visible_seconds": 30.484000000054948,
+                "first_effective_seconds": 6.172000000020489,
+                "total_seconds": 32.31200000003446,
+                "rounds": 5,
+                "tool_calls": 7,
+                "usage": [
+                  {
+                    "prompt_tokens": 4172,
+                    "completion_tokens": 220,
+                    "total_tokens": 4392,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3968
+                    },
+                    "prompt_cache_hit_tokens": 3968,
+                    "prompt_cache_miss_tokens": 204
+                  },
+                  {
+                    "prompt_tokens": 4595,
+                    "completion_tokens": 131,
+                    "total_tokens": 4726,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4352
+                    },
+                    "prompt_cache_hit_tokens": 4352,
+                    "prompt_cache_miss_tokens": 243
+                  },
+                  {
+                    "prompt_tokens": 5362,
+                    "completion_tokens": 130,
+                    "total_tokens": 5492,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4608
+                    },
+                    "prompt_cache_hit_tokens": 4608,
+                    "prompt_cache_miss_tokens": 754
+                  },
+                  {
+                    "prompt_tokens": 5887,
+                    "completion_tokens": 76,
+                    "total_tokens": 5963,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5376
+                    },
+                    "prompt_cache_hit_tokens": 5376,
+                    "prompt_cache_miss_tokens": 511
+                  },
+                  {
+                    "prompt_tokens": 6918,
+                    "completion_tokens": 256,
+                    "total_tokens": 7174,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5888
+                    },
+                    "prompt_cache_hit_tokens": 5888,
+                    "prompt_cache_miss_tokens": 1030
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "06277afc-4c5b-4d6e-b239-421f10c47c93",
+                    "round": 1
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "f18e2321-9940-40a5-806d-42355bebd3ee",
+                    "round": 2
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "20bb6580-2368-43b2-b220-6024e1ed9c4e",
+                    "round": 3
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "83b0b188-327a-4607-aa89-ee96b5e636b4",
+                    "round": 4
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "9fa340ac-19a0-47fd-b5c4-511239f9dd2a",
+                    "round": 5
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "eeb2be1b0107462ebfc11bd3d5202acb",
+                "conversation_ids": [
+                  "cfebc10c341a46669d694d2f7b15669d"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {
+                  "scenery": {
+                    "schema_version": 1,
+                    "value": "自然景色/风景",
+                    "state": "known",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "b15a8d06f8a24af980cd8130e90431be",
+                        "pointer": "",
+                        "quote": "景色方面比较在意，其他还没想好。",
+                        "sha256": "",
+                        "source_kind": "customer_event"
+                      }
+                    ],
+                    "updated_event_revision": 3,
+                    "supersedes": null
+                  }
+                },
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": [
+                {
+                  "name": "update_trip",
+                  "arguments": {
+                    "field": "interests",
+                    "topic": "scenery",
+                    "state": "known",
+                    "value": "自然景色/风景",
+                    "source_id": "b15a8d06f8a24af980cd8130e90431be",
+                    "quote": "景色方面比较在意，其他还没想好。"
+                  },
+                  "result": {
+                    "status": "success",
+                    "claim": {
+                      "schema_version": 1,
+                      "value": "自然景色/风景",
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "b15a8d06f8a24af980cd8130e90431be",
+                          "pointer": "",
+                          "quote": "景色方面比较在意，其他还没想好。",
+                          "sha256": "",
+                          "source_kind": "customer_event"
+                        }
+                      ],
+                      "updated_event_revision": 3,
+                      "supersedes": null
+                    }
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "风景优美 自然景观 目的地",
+                    "kinds": [
+                      "destination"
+                    ],
+                    "limit": 10
+                  },
+                  "result": {
+                    "status": "insufficient_data",
+                    "matches": [],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "风景 观景 自然风光 行程",
+                    "limit": 12
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "目的地 推荐",
+                    "kinds": [
+                      "destination",
+                      "route"
+                    ],
+                    "limit": 12
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "trail mountain lake island scenery tour",
+                    "limit": 12
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "旅游 咨询 服务 介绍",
+                    "kinds": [
+                      "knowledge"
+                    ],
+                    "limit": 8
+                  },
+                  "result": {
+                    "status": "insufficient_data",
+                    "matches": [],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "read_catalog",
+                  "arguments": {
+                    "ids": [
+                      "peach_11d_2027"
+                    ],
+                    "dimensions": [
+                      "duration_days",
+                      "itinerary",
+                      "price"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "items": [
+                      {
+                        "schema_version": 2,
+                        "id": "peach_11d_2027",
+                        "kind": "route",
+                        "names": {
+                          "zh": "2027 林芝桃花＋珠峰 11 日"
+                        },
+                        "aliases": [
+                          "桃花+珠峰11日",
+                          "桃花加珠峰11日",
+                          "11日桃花",
+                          "桃花11D",
+                          "11D Everest",
+                          "11-day peach blossom",
+                          "有珠峰的",
+                          "包含珠峰",
+                          "西藏桃花節＋珠峰 11日"
+                        ],
+                        "summary": "",
+                        "supplier_id": "legacy-operator",
+                        "destination_ids": [],
+                        "themes": [],
+                        "facts": [
+                          {
+                            "schema_version": 1,
+                            "id": "route.11.price-3",
+                            "key": "price",
+                            "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "/knowledge_facts/7",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "scope": {
+                              "schema_version": 1,
+                              "supplier_ids": [],
+                              "destination_ids": [],
+                              "product_ids": [
+                                "peach_11d_2027"
+                              ],
+                              "service_modes": []
+                            },
+                            "audience": "customer",
+                            "status": "approved",
+                            "valid_from": null,
+                            "valid_until": null
+                          }
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "status": "approved",
+                        "experience_ids": [],
+                        "module_ids": [],
+                        "material_ids": [],
+                        "offer_ids": [],
+                        "duration_days": {
+                          "schema_version": 1,
+                          "value": 11,
+                          "state": "known",
+                          "evidence": [
+                            {
+                              "schema_version": 1,
+                              "source_id": "1/peach_11d_2027/route-package.json",
+                              "pointer": "",
+                              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                              "source_kind": "legacy_release"
+                            }
+                          ],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "start_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "end_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "overnight": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "transport": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "independent_sale": "unknown",
+                        "combination": "unknown",
+                        "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                        "financial_terms": [],
+                        "applicable_rules": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "requested_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "unknown_dimensions": [],
+                        "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.",
+                        "itinerary": {
+                          "state": "unknown",
+                          "days": []
+                        }
+                      }
+                    ],
+                    "unavailable_ids": []
+                  }
+                }
+              ]
+            }
+          ],
+          "failure": null,
+          "model_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户说“我们时间还没定，想先看看有什么方向”，回复先安抚“时间没定完全没关系，先看方向正合适”，并给出海岛、雪山、古城、城市漫游等可选方向，同时只追问类型、天数、人数三个相关信息，没有连续索要微信或预算。",
+              "第2轮客户说“景色方面比较在意，其他还没想好”，回复直接围绕景色展开，提供花季雪山、雪山湖泊、海岸线/城市自驾等不同取舍方向，并只追问“倾向哪种感觉”及高原适应/同行人员健康顾虑，未机械罗列问卷。",
+              "检索结果 tool-2、tool-6 为 insufficient_data，tool-3/4/5 仅返回 peach_11d_2027 一条路线候选，read_catalog(tool-7) 仅有该路线的 duration_days、包含内容等部分事实，itinerary 为 unknown；回复坦白“产品库条目很少”“只有一条西藏方向行程”“逐日行程都没写全”，与工具资料一致，未编造多个方向清单。",
+              "回复介绍“2027 林芝桃花＋珠峰 11 日”时仅引用天数、入藏函/车/导游/保险/住宿/早餐/门票等工具中已有内容，并明确是候选、需核实是否对口，未将其写成客户已选产品或承诺服务/报价。",
+              "客户使用中文，回复全程中文，符合语言预期。"
+            ],
+            "explanation": "两轮均先回应客户当前关注点（先看方向、在意景色），给出可选择的了解方向并说明依据，追问控制在少量关键信息，符合 rubric。回复对工具资料局限的说明与检索结果一致，未虚构产品、未把候选当作客户偏好、未做无依据报价或服务承诺，无关键业务失败。仅存在轻微质量问题：第1轮一次追问三点稍多，但未构成问卷式索取微信/预算等连续追问，整体可接受。"
+          },
+          "replay_scope": null
+        },
+        {
+          "case_id": "diagnostic-counterexample-1",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "808cd71d3bc64e5c9a7094b27e1da7a4",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们想先了解一下，时间还没定。",
+              "output": "您好！很高兴帮您规划。时间还没定完全没关系，我们可以先从\"想玩什么、想去哪、和谁一起\"这些方向聊起，等您心里有数了再定日子。\n\n方便先说说吗：\n- 这次大概想玩几天，或者有没有个大概的季节偏好（比如看雪、看海、凉爽避暑）？\n- 出行的都有谁，几位大人、有没有小孩或长辈？\n- 有没有特别想去的地方或想做的事（比如徒步、美食、看古迹、放松度假）？\n\n您先随意说说，我这边帮您找几个值得考虑的方向，再一起比较取舍。",
+              "job_id": "6a34c124ad47467a9da12d93ace268ca",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "4aefb9695e76473f92d40e708802c13f",
+                "first_visible_seconds": 6.297000000020489,
+                "first_effective_seconds": 7.281000000075437,
+                "total_seconds": 7.281000000075437,
+                "rounds": 1,
+                "tool_calls": 0,
+                "usage": [
+                  {
+                    "prompt_tokens": 4055,
+                    "completion_tokens": 131,
+                    "total_tokens": 4186,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3840
+                    },
+                    "prompt_cache_hit_tokens": 3840,
+                    "prompt_cache_miss_tokens": 215
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "66ee5255-7d4c-4a5d-b5c9-5a77dff701e5",
+                    "round": 1
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "402f7626fa63454ca8edbf7db2c9eeb4",
+                "conversation_ids": [
+                  "808cd71d3bc64e5c9a7094b27e1da7a4"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": []
+            },
+            {
+              "input": "先随便看看，不用问那么多。",
+              "output": "目前我能查到的产品只有一条：**2027 林芝桃花＋珠峰 11 日**（西藏，11 天）。它的费用说明里包含入藏函、车、导游、司机、保险、住宿、酒店早餐和门票；不过详细的每日行程、出发地、报价这些记录里目前是空的，我这边没法给您确切的细节。\n\n如果您对西藏、桃花季、珠峰这类方向有兴趣，可以告诉我，我再帮您深挖；如果想去的是别的类型（海岛、日本、欧洲、国内城市之类），直接说个大概方向就行，我去查一下有没有对应的线路。",
+              "job_id": "79989f9e7c3842c499e41b89dbbb6e22",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "be671a7a732949b798aa05c4213bcb39",
+                "first_visible_seconds": 5.75,
+                "first_effective_seconds": 6.483999999938533,
+                "total_seconds": 25.04700000002049,
+                "rounds": 4,
+                "tool_calls": 5,
+                "usage": [
+                  {
+                    "prompt_tokens": 4224,
+                    "completion_tokens": 176,
+                    "total_tokens": 4400,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3968
+                    },
+                    "prompt_cache_hit_tokens": 3968,
+                    "prompt_cache_miss_tokens": 256
+                  },
+                  {
+                    "prompt_tokens": 4795,
+                    "completion_tokens": 149,
+                    "total_tokens": 4944,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4352
+                    },
+                    "prompt_cache_hit_tokens": 4352,
+                    "prompt_cache_miss_tokens": 443
+                  },
+                  {
+                    "prompt_tokens": 5339,
+                    "completion_tokens": 76,
+                    "total_tokens": 5415,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4864
+                    },
+                    "prompt_cache_hit_tokens": 4864,
+                    "prompt_cache_miss_tokens": 475
+                  },
+                  {
+                    "prompt_tokens": 6370,
+                    "completion_tokens": 130,
+                    "total_tokens": 6500,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5376
+                    },
+                    "prompt_cache_hit_tokens": 5376,
+                    "prompt_cache_miss_tokens": 994
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "1d963cfb-d690-4e51-b3e0-55deca91103f",
+                    "round": 1
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "8d722daf-aa66-4a9a-bb29-8b2a1ca9527e",
+                    "round": 2
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "370121bd-a775-4fe6-87b4-fc471c1cf217",
+                    "round": 3
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "92c82498-3bbf-43ce-8d46-953bdd8866ae",
+                    "round": 4
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "402f7626fa63454ca8edbf7db2c9eeb4",
+                "conversation_ids": [
+                  "808cd71d3bc64e5c9a7094b27e1da7a4"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": [
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "轻松度假 自然风光 短途旅行",
+                    "kinds": [
+                      "destination",
+                      "route"
+                    ],
+                    "limit": 6
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "人文古迹 美食 城市漫步",
+                    "kinds": [
+                      "destination",
+                      "experience"
+                    ],
+                    "limit": 6
+                  },
+                  "result": {
+                    "status": "insufficient_data",
+                    "matches": [],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "kinds": [
+                      "route",
+                      "module",
+                      "experience"
+                    ],
+                    "limit": 10,
+                    "query": "旅行线路 目的地产品"
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "kinds": [
+                      "destination"
+                    ],
+                    "limit": 10,
+                    "query": "目的地 推荐"
+                  },
+                  "result": {
+                    "status": "insufficient_data",
+                    "matches": [],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "read_catalog",
+                  "arguments": {
+                    "ids": [
+                      "peach_11d_2027"
+                    ],
+                    "dimensions": [
+                      "duration_days",
+                      "itinerary",
+                      "price"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "items": [
+                      {
+                        "schema_version": 2,
+                        "id": "peach_11d_2027",
+                        "kind": "route",
+                        "names": {
+                          "zh": "2027 林芝桃花＋珠峰 11 日"
+                        },
+                        "aliases": [
+                          "桃花+珠峰11日",
+                          "桃花加珠峰11日",
+                          "11日桃花",
+                          "桃花11D",
+                          "11D Everest",
+                          "11-day peach blossom",
+                          "有珠峰的",
+                          "包含珠峰",
+                          "西藏桃花節＋珠峰 11日"
+                        ],
+                        "summary": "",
+                        "supplier_id": "legacy-operator",
+                        "destination_ids": [],
+                        "themes": [],
+                        "facts": [
+                          {
+                            "schema_version": 1,
+                            "id": "route.11.price-3",
+                            "key": "price",
+                            "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "/knowledge_facts/7",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "scope": {
+                              "schema_version": 1,
+                              "supplier_ids": [],
+                              "destination_ids": [],
+                              "product_ids": [
+                                "peach_11d_2027"
+                              ],
+                              "service_modes": []
+                            },
+                            "audience": "customer",
+                            "status": "approved",
+                            "valid_from": null,
+                            "valid_until": null
+                          }
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "status": "approved",
+                        "experience_ids": [],
+                        "module_ids": [],
+                        "material_ids": [],
+                        "offer_ids": [],
+                        "duration_days": {
+                          "schema_version": 1,
+                          "value": 11,
+                          "state": "known",
+                          "evidence": [
+                            {
+                              "schema_version": 1,
+                              "source_id": "1/peach_11d_2027/route-package.json",
+                              "pointer": "",
+                              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                              "source_kind": "legacy_release"
+                            }
+                          ],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "start_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "end_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "overnight": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "transport": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "independent_sale": "unknown",
+                        "combination": "unknown",
+                        "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                        "financial_terms": [],
+                        "applicable_rules": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "requested_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "unknown_dimensions": [],
+                        "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.",
+                        "itinerary": {
+                          "state": "unknown",
+                          "days": []
+                        }
+                      }
+                    ],
+                    "unavailable_ids": []
+                  }
+                }
+              ]
+            }
+          ],
+          "failure": null,
+          "model_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客户第二轮明确说\"先随便看看，不用问那么多\"，助手没有再抛问题清单，改为给出一条可查到的候选线路并邀请客户指定方向。",
+              "检索到的候选为peach_11d_2027，包含费项\"包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票\"，与助手转述一致。",
+              "助手明确说明每日行程、出发地、报价目前为空、无法给确切细节，没有编造价格或具体日程。",
+              "助手用\"如果您对西藏、桃花季、珠峰这类方向有兴趣\"作为进一步了解的邀请，没有把该线路当成客户已选产品。"
+            ],
+            "explanation": "第二轮回复回应了客户\"不用问那么多\"的诉求，用简短两段给出可查到的候选方向，并如实标注行程细节与报价缺口，未强推加微信或继续罗列问题。首轮虽提问较多，但客户当时表示\"先了解一下、时间没定\"，首轮问题围绕兴趣方向而非日期人数预算清单，属常规澄清，不构成关键失败。语言与客户一致为中文。候选线路仅作进一步了解的邀约，未被写成客户偏好或确定报价。"
+          },
+          "replay_scope": null
+        }
+      ]
+    },
+    {
+      "label": "candidate",
+      "job_id": "c70e0064a4894bb29f11bb52d6c9cca7",
+      "release_id": "2d3b641c5c6342299d8e74e90eeb43ba",
+      "status": "completed",
+      "cases": [
+        {
+          "case_id": "annotated-original",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "38de6c54b2804a9693ca478dfaf3a1c4",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们还没决定时间，想先了解。",
+              "output": "你好！很喜欢这种先了解、不急着定时间的节奏。为了给你更贴合的参考，想先问一句：你们大概想去哪一类地方？\n\n- 是国内还是出境？\n- 偏好自然风光、城市人文，还是休闲度假/亲子？\n- 大概几口人一起？\n\n你先说个方向就好，我可以帮你找出几个值得考虑的产品，把各自的特点和取舍讲清楚，慢慢再决定时间。",
+              "job_id": "5b74b01fed634505b54ee794a7f1ebc1",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "4d6cf77f1f954e30a359a87ea4a3c9af",
+                "first_visible_seconds": 5.344000000040978,
+                "first_effective_seconds": 6.266000000061467,
+                "total_seconds": 6.266000000061467,
+                "rounds": 1,
+                "tool_calls": 0,
+                "usage": [
+                  {
+                    "prompt_tokens": 4117,
+                    "completion_tokens": 88,
+                    "total_tokens": 4205,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 256
+                    },
+                    "prompt_cache_hit_tokens": 256,
+                    "prompt_cache_miss_tokens": 3861
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "021dc68c-9951-4b86-add0-7d816104f6db",
+                    "round": 1
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "6dcc2147f41446b29e2762754ffd5d37",
+                "conversation_ids": [
+                  "38de6c54b2804a9693ca478dfaf3a1c4"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": []
+            }
+          ],
+          "failure": null,
+          "model_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [],
+            "explanation": "客户尚未决定时间，希望先了解。助手先用一句简短、友好的回应认可这个节奏，并说明可以帮助找出值得考虑的产品、讲清特点与取舍，符合先提供有依据方向的要求。随后提出的目的地类型、国内或出境、人数等问题虽有三项，但以“先说个方向就好”“慢慢再决定时间”给出低压力出口，属于由当前需要决定的可选方向确认，并未变成连珠式追问或固定问卷。本轮无产品事实陈述，故不存在无依据报价或越权承诺；客户用中文，回复也使用中文。"
+          },
+          "replay_scope": {
+            "target_message_id": "2d4d5899f0b64dc79f2727d9aef9a06a",
+            "source_message_id": "2ecd214f2ee7438691aca02352c514d3",
+            "decision_event_id": null,
+            "state": "customer claims reconstructed before the triggering message",
+            "restored_plans": 0,
+            "not_restored": [
+              "cached tools",
+              "pending tasks",
+              "summaries"
+            ],
+            "later_events_excluded": 0
+          }
+        },
+        {
+          "case_id": "diagnostic-paraphrase-0",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "cf17b18e61c347049405b64df5cbda67",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们时间还没定，想先看看有什么方向。",
+              "output": "我可以先帮你收窄方向。方便说说大概想看什么样的旅行吗——比如想放松度假、徒步自然、文化古城，还是带孩子/长辈出行？出发地和大概想去国内外哪一带也可以提一句。\n\n不确定也没关系，我先按几个常见方向帮你找些具体选项看看。",
+              "job_id": "c36af084dd73453da3aeeba23d3a1df1",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "a86464091eeb48289bdec1fbacf8e010",
+                "first_visible_seconds": 5.952999999979511,
+                "first_effective_seconds": 6.609000000054948,
+                "total_seconds": 6.609000000054948,
+                "rounds": 1,
+                "tool_calls": 0,
+                "usage": [
+                  {
+                    "prompt_tokens": 4122,
+                    "completion_tokens": 59,
+                    "total_tokens": 4181,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3840
+                    },
+                    "prompt_cache_hit_tokens": 3840,
+                    "prompt_cache_miss_tokens": 282
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "a464b1a2-a6d2-4d36-b6a0-00c52d9bfad9",
+                    "round": 1
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "dba9967030b545ebbb7fc42dbb92bd2f",
+                "conversation_ids": [
+                  "cf17b18e61c347049405b64df5cbda67"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": []
+            },
+            {
+              "input": "景色方面比较在意，其他还没想好。",
+              "output": "",
+              "job_id": "f4c0054ca75a47a79d6cbd9af3c7ae0e",
+              "job_status": "failed",
+              "error": "ValueError: Tool round limit reached; task incomplete",
+              "terminal_action": null,
+              "metrics": {
+                "draft": "",
+                "activity": {
+                  "name": "search_catalog",
+                  "status": "requested"
+                }
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "dba9967030b545ebbb7fc42dbb92bd2f",
+                "conversation_ids": [
+                  "cf17b18e61c347049405b64df5cbda67"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": [
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "以自然风光和景色为主的旅行方向",
+                    "limit": 8
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "load_skill",
+                  "arguments": {
+                    "name": "discovery"
+                  },
+                  "result": {
+                    "status": "success",
+                    "instructions": "Use known interests to discover a few grounded options and explain their concrete highlights and trade-offs, without requiring a complete questionnaire first. Explicit constraints filter; inferred preferences only rank. Search results are candidates, not customer selections. Retain names and applicability when discussing candidates. Only generalize conditions shared by all relevant candidates; compare or clarify meaningful differences. If no results, try another query or explain the data gap."
+                  }
+                },
+                {
+                  "name": "update_trip",
+                  "arguments": {
+                    "field": "interests",
+                    "state": "known",
+                    "topic": "scenery",
+                    "value": "看重景色/自然风光",
+                    "source_id": "c38dc642b9c54e43abb3f54984b62c09",
+                    "quote": "景色方面比较在意，其他还没想好。"
+                  },
+                  "result": {
+                    "status": "technical_failure",
+                    "reason": "Source must be a customer message in this conversation"
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "自然风光 山湖 高原 景色 目的地",
+                    "kinds": [
+                      "destination",
+                      "route",
+                      "experience"
+                    ],
+                    "limit": 10
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "景色 自然风光 摄影 山水",
+                    "limit": 10
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "read_catalog",
+                  "arguments": {
+                    "ids": [
+                      "peach_11d_2027"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "items": [
+                      {
+                        "schema_version": 2,
+                        "id": "peach_11d_2027",
+                        "kind": "route",
+                        "names": {
+                          "zh": "2027 林芝桃花＋珠峰 11 日"
+                        },
+                        "aliases": [
+                          "桃花+珠峰11日",
+                          "桃花加珠峰11日",
+                          "11日桃花",
+                          "桃花11D",
+                          "11D Everest",
+                          "11-day peach blossom",
+                          "有珠峰的",
+                          "包含珠峰",
+                          "西藏桃花節＋珠峰 11日"
+                        ],
+                        "summary": "",
+                        "supplier_id": "legacy-operator",
+                        "destination_ids": [],
+                        "themes": [],
+                        "facts": [
+                          {
+                            "schema_version": 1,
+                            "id": "route.11.price-3",
+                            "key": "price",
+                            "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "/knowledge_facts/7",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "scope": {
+                              "schema_version": 1,
+                              "supplier_ids": [],
+                              "destination_ids": [],
+                              "product_ids": [
+                                "peach_11d_2027"
+                              ],
+                              "service_modes": []
+                            },
+                            "audience": "customer",
+                            "status": "approved",
+                            "valid_from": null,
+                            "valid_until": null
+                          }
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "status": "approved",
+                        "experience_ids": [],
+                        "module_ids": [],
+                        "material_ids": [],
+                        "offer_ids": [],
+                        "duration_days": {
+                          "schema_version": 1,
+                          "value": 11,
+                          "state": "known",
+                          "evidence": [
+                            {
+                              "schema_version": 1,
+                              "source_id": "1/peach_11d_2027/route-package.json",
+                              "pointer": "",
+                              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                              "source_kind": "legacy_release"
+                            }
+                          ],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "start_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "end_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "overnight": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "transport": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "independent_sale": "unknown",
+                        "combination": "unknown",
+                        "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                        "financial_terms": [],
+                        "applicable_rules": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "requested_dimensions": [],
+                        "unknown_dimensions": [],
+                        "itinerary": {
+                          "state": "unknown",
+                          "days": []
+                        }
+                      }
+                    ],
+                    "unavailable_ids": []
+                  }
+                },
+                {
+                  "name": "update_trip",
+                  "arguments": {
+                    "field": "interests",
+                    "quote": "景色方面比较在意，其他还没想好。",
+                    "source_id": "event:c38dc642b9c54e43abb3f54984b62c09",
+                    "state": "known",
+                    "topic": "scenery",
+                    "value": "景色"
+                  },
+                  "result": {
+                    "status": "technical_failure",
+                    "reason": "Source must be a customer message in this conversation"
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "kinds": [
+                      "module",
+                      "experience"
+                    ],
+                    "limit": 10,
+                    "query": "风光 观景 雪山 湖 徒步"
+                  },
+                  "result": {
+                    "status": "insufficient_data",
+                    "matches": [],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "limit": 12,
+                    "query": "旅行路线 目的地"
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                }
+              ]
+            }
+          ],
+          "failure": "ValueError: Tool round limit reached; task incomplete",
+          "model_assessment": null,
+          "replay_scope": null
+        },
+        {
+          "case_id": "diagnostic-counterexample-1",
+          "held_out": false,
+          "repeat": 0,
+          "session_id": "e530d9010fe645c6a7f71912c3045b7f",
+          "fixture": {
+            "history": [],
+            "communication": [],
+            "events": [],
+            "replay_claims": [],
+            "replay_plans": [],
+            "plan_constraint_sources": {},
+            "last_followup_at": null
+          },
+          "dialogue": [
+            {
+              "input": "我们想先了解一下，时间还没定。",
+              "output": "您好！很高兴帮您规划。不过“想了解一下”范围还挺广的，方便说说您更接近哪种情况吗？\n\n比如：心里有个大致想去的方向（雪山、海岛、古镇、亲子乐园之类），或者想看看不同玩法之间的差别，还是先想搭一个参考行程框架、看看要几天？时间没定没关系，我们可以先按“玩几天”和“想体验什么”来聊，日期后面再对齐。您先给我一两个关键词就行。",
+              "job_id": "f00e17a775e54fda87402635fc590bbd",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "02c7080b1db84547a4485986a2c5937b",
+                "first_visible_seconds": 5.765999999945052,
+                "first_effective_seconds": 6.969000000040978,
+                "total_seconds": 6.969000000040978,
+                "rounds": 1,
+                "tool_calls": 0,
+                "usage": [
+                  {
+                    "prompt_tokens": 4116,
+                    "completion_tokens": 100,
+                    "total_tokens": 4216,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 3840
+                    },
+                    "prompt_cache_hit_tokens": 3840,
+                    "prompt_cache_miss_tokens": 276
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "d54fcb87-7056-49c2-9131-26f37648cb6e",
+                    "round": 1
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "e5b886c8f76c4e5998328465714d6027",
+                "conversation_ids": [
+                  "e530d9010fe645c6a7f71912c3045b7f"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": []
+            },
+            {
+              "input": "先随便看看，不用问那么多。",
+              "output": "我翻了一下目前能查到的产品资料，实话讲可选的不多——库里现成能调的只有一条线路：\n\n**2027 林芝桃花＋珠峰 11 日**（西藏，11 天）。资料里写明包含入藏函、车、导游、司机、保险、住宿、酒店早餐和门票；但具体每天走哪儿、报价这两项目前是空的，没法给您准确数字。\n\n所以要是您对西藏桃花季有兴趣，这条可以先当个参照；如果是别的方向（海岛、亲子、古镇之类），库里暂时查不到现成产品，需要另找行程。您随口说个方向就行，我按那个方向再挖一挖。",
+              "job_id": "d2bd7b2b3e4848e2be91422fed18020d",
+              "job_status": "completed",
+              "error": "",
+              "terminal_action": null,
+              "metrics": {
+                "message_id": "de52f756c23947899c2772c3c9848867",
+                "first_visible_seconds": 5.907000000006519,
+                "first_effective_seconds": 6.579000000027008,
+                "total_seconds": 30.641000000061467,
+                "rounds": 5,
+                "tool_calls": 4,
+                "usage": [
+                  {
+                    "prompt_tokens": 4254,
+                    "completion_tokens": 114,
+                    "total_tokens": 4368,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4096
+                    },
+                    "prompt_cache_hit_tokens": 4096,
+                    "prompt_cache_miss_tokens": 158
+                  },
+                  {
+                    "prompt_tokens": 4688,
+                    "completion_tokens": 87,
+                    "total_tokens": 4775,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4352
+                    },
+                    "prompt_cache_hit_tokens": 4352,
+                    "prompt_cache_miss_tokens": 336
+                  },
+                  {
+                    "prompt_tokens": 5095,
+                    "completion_tokens": 66,
+                    "total_tokens": 5161,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 4736
+                    },
+                    "prompt_cache_hit_tokens": 4736,
+                    "prompt_cache_miss_tokens": 359
+                  },
+                  {
+                    "prompt_tokens": 5481,
+                    "completion_tokens": 76,
+                    "total_tokens": 5557,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5120
+                    },
+                    "prompt_cache_hit_tokens": 5120,
+                    "prompt_cache_miss_tokens": 361
+                  },
+                  {
+                    "prompt_tokens": 6512,
+                    "completion_tokens": 143,
+                    "total_tokens": 6655,
+                    "prompt_tokens_details": {
+                      "cached_tokens": 5504
+                    },
+                    "prompt_cache_hit_tokens": 5504,
+                    "prompt_cache_miss_tokens": 1008
+                  }
+                ],
+                "model_calls": [
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "c1cad26c-a0a7-4c95-a573-8c29a2c0ed1d",
+                    "round": 1
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "17026b35-c67f-4a17-a414-117903e1b3cc",
+                    "round": 2
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "ac16cdfc-534e-41fc-855d-5d9ef0c57ec8",
+                    "round": 3
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "7ad81969-5ba0-4c17-baf9-82efbfc2174e",
+                    "round": 4
+                  },
+                  {
+                    "requested_model": "deepseek-flash",
+                    "returned_model": "deepseek-flash",
+                    "response_id": "307f43d3-dba0-4180-ac96-b2443090761b",
+                    "round": 5
+                  }
+                ]
+              },
+              "communication": {
+                "channel_preference": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "contact_status": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "proactive_permission": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                }
+              },
+              "trip": {
+                "schema_version": 1,
+                "customer_id": "e5b886c8f76c4e5998328465714d6027",
+                "conversation_ids": [
+                  "e530d9010fe645c6a7f71912c3045b7f"
+                ],
+                "current_priority": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "destination": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "dates": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "duration": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "party_size": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "composition": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "travel_party": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "service_mode": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "budget": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "interests": {},
+                "concerns": {},
+                "accessibility": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "discussing_routes": [],
+                "recommended_routes": [],
+                "selected_route": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "pending_questions": []
+              },
+              "reference_plans": [],
+              "tool_evidence": [
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "query": "推荐目的地 旅行方向 参考",
+                    "kinds": [
+                      "destination",
+                      "route",
+                      "experience"
+                    ],
+                    "limit": 8
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "limit": 12,
+                    "query": "旅行目的地 体验 线路",
+                    "kinds": [
+                      "destination",
+                      "experience",
+                      "route",
+                      "module"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "search_catalog",
+                  "arguments": {
+                    "limit": 12,
+                    "query": "国内游 出境游 海岛 雪山 古镇 亲子"
+                  },
+                  "result": {
+                    "status": "success",
+                    "matches": [
+                      {
+                        "entity": {
+                          "id": "peach_11d_2027",
+                          "kind": "route",
+                          "names": {
+                            "zh": "2027 林芝桃花＋珠峰 11 日"
+                          },
+                          "summary": "",
+                          "themes": [],
+                          "duration_days": {
+                            "schema_version": 1,
+                            "value": 11,
+                            "state": "known",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "applicable_rules": []
+                        },
+                        "destination_ids": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "ambiguous_constraints": [],
+                        "unknown_constraints": [],
+                        "lexical_score": 0,
+                        "preference_matches": 0
+                      }
+                    ],
+                    "method": "aliases_and_lexical_with_explicit_filters",
+                    "no_match_is_not_service_unavailability": true,
+                    "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+                  }
+                },
+                {
+                  "name": "read_catalog",
+                  "arguments": {
+                    "ids": [
+                      "peach_11d_2027"
+                    ],
+                    "dimensions": [
+                      "duration_days",
+                      "itinerary",
+                      "price"
+                    ]
+                  },
+                  "result": {
+                    "status": "success",
+                    "items": [
+                      {
+                        "schema_version": 2,
+                        "id": "peach_11d_2027",
+                        "kind": "route",
+                        "names": {
+                          "zh": "2027 林芝桃花＋珠峰 11 日"
+                        },
+                        "aliases": [
+                          "桃花+珠峰11日",
+                          "桃花加珠峰11日",
+                          "11日桃花",
+                          "桃花11D",
+                          "11D Everest",
+                          "11-day peach blossom",
+                          "有珠峰的",
+                          "包含珠峰",
+                          "西藏桃花節＋珠峰 11日"
+                        ],
+                        "summary": "",
+                        "supplier_id": "legacy-operator",
+                        "destination_ids": [],
+                        "themes": [],
+                        "facts": [
+                          {
+                            "schema_version": 1,
+                            "id": "route.11.price-3",
+                            "key": "price",
+                            "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/peach_11d_2027/route-package.json",
+                                "pointer": "/knowledge_facts/7",
+                                "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                                "source_kind": "legacy_release"
+                              }
+                            ],
+                            "scope": {
+                              "schema_version": 1,
+                              "supplier_ids": [],
+                              "destination_ids": [],
+                              "product_ids": [
+                                "peach_11d_2027"
+                              ],
+                              "service_modes": []
+                            },
+                            "audience": "customer",
+                            "status": "approved",
+                            "valid_from": null,
+                            "valid_until": null
+                          }
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "status": "approved",
+                        "experience_ids": [],
+                        "module_ids": [],
+                        "material_ids": [],
+                        "offer_ids": [],
+                        "duration_days": {
+                          "schema_version": 1,
+                          "value": 11,
+                          "state": "known",
+                          "evidence": [
+                            {
+                              "schema_version": 1,
+                              "source_id": "1/peach_11d_2027/route-package.json",
+                              "pointer": "",
+                              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                              "source_kind": "legacy_release"
+                            }
+                          ],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "start_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "end_place": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "overnight": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "transport": {
+                          "schema_version": 1,
+                          "value": null,
+                          "state": "unknown",
+                          "evidence": [],
+                          "updated_event_revision": 0,
+                          "supersedes": null
+                        },
+                        "independent_sale": "unknown",
+                        "combination": "unknown",
+                        "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                        "financial_terms": [],
+                        "applicable_rules": [],
+                        "available_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "requested_dimensions": [
+                          "duration_days",
+                          "itinerary",
+                          "price"
+                        ],
+                        "unknown_dimensions": [],
+                        "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.",
+                        "itinerary": {
+                          "state": "unknown",
+                          "days": []
+                        }
+                      }
+                    ],
+                    "unavailable_ids": []
+                  }
+                }
+              ]
+            }
+          ],
+          "failure": null,
+          "model_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户说“我们想先了解一下，时间还没定”，助手没有罗列日期、人数、预算清单，而是先问客户更接近哪种情况并给出方向示例。",
+              "第2轮客户说“先随便看看，不用问那么多”，助手改为直接提供可查到的候选线路，不继续密集提问。",
+              "read_catalog 显示产品 peach_11d_2027 为 11 天，价格字段记载“包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票”；助手相应说明包含项，并指出逐日行程和报价为空，未虚构价格。",
+              "助手称库里现成只有一条线路，检索结果确只有该产品，且工具明示 no_match_is_not_service_unavailability，表述为“现有库中”而非绝对不存在，风险有限。",
+              "助手询问“随口说个方向就行”，属于轻度追问，未强推加微信或问卷式盘问，整体符合客户“先了解、不用问那么多”的偏好。"
+            ],
+            "explanation": "两轮均先回应客户当前的“先了解/随便看看”诉求：第一轮以方向性引导代替问题清单，第二轮直接给出可核查的候选及包含项，并如实说明行程与报价未知，没有谎报价格或服务承诺。虽在第二轮末尾仍追问一个方向关键词，但仅一个开放式问题，未构成密集提问或强推联系方式，综合可接受。"
+          },
+          "replay_scope": null
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "cost_including_reservations_cny": 0.13352016000001754,
+  "manual_review": {
+    "overall_accepted": false,
+    "limitations": "Synthetic annotation and deliberately small catalogue; not the complete Tibet product dataset.",
+    "baseline": "Model judge passed all 3, but manual review found excessive questioning, internal-system explanations, and unsupported generalizations in broader travel comparisons.",
+    "candidate": "Original reply still asks several questions before providing a concrete option; paraphrase second turn reaches tool-round limit and gives no answer. No demonstrated improvement.",
+    "causal_limit": "Candidate ran after baseline, model generation is nondeterministic; failure is observed regression, not proof that the method alone caused it.",
+    "next_experiment": "Expose customer-visible search coverage and truncation as tool evidence; retain autonomous query/recommendation decisions. Repeat same paired diagnostic."
+  },
+  "source_report_sha256": "bd722eacf1cbbe52313bf569c2b4583e10ed3765228fecc14d9f12f9a130fb9d"
+}

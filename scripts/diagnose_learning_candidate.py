@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import json
+import hashlib
 import sys
 from pathlib import Path
 
@@ -47,6 +48,8 @@ async def main():
     path=ROOT/'private'/('learning-paired-'+run_id+'.json')
     report={'diagnostic_only':True,'candidate_id':args.candidate,'synthetic_annotations':synthetic,
             'scope':'Original annotated context and model-generated variants; not held-out or full-suite acceptance',
+            'runtime_sha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in
+                ['beta/catalog_runtime.py','beta/catalog_service.py','beta/evaluation.py','beta/evaluation_coverage.py']},
             'runs':[],'complete':False}
     def save():
         with sessions() as db:
