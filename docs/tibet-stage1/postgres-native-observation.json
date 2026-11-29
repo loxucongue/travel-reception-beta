@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T08:42:52.062406+00:00",
+  "checked_at": "2026-11-29T09:10:07.414817+00:00",
   "runtime": "Local PostgreSQL 16.14, loopback port 55439; isolated beta_observation database",
   "short_test": {
     "synthetic_provider": true,
@@ -40,15 +40,47 @@
     "passed": true
   },
   "full_observation": {
-    "pid": 22008,
+    "synthetic_provider": true,
+    "database": {
+      "type": "PostgreSQL",
+      "database": "beta_observation",
+      "schema": "beta_observation_adb4438f620e466eaefb4522bbac8631",
+      "isolated": true,
+      "retained_for_review": true
+    },
+    "seconds_requested": 1800,
     "source_commit": "4bb678371323b200eb0c12182088ee0daa4bb8b9",
-    "elapsed_seconds": 343.7179999999935,
-    "submitted": 207,
+    "complete": true,
+    "pid": 22008,
+    "limitations": [
+      "Not real model quality or latency",
+      "Not public HTTP/SSE acceptance",
+      "Local isolated PostgreSQL, not target server resource acceptance"
+    ],
+    "elapsed_seconds": 1804.765000000014,
     "errors": [],
-    "complete": false
+    "submitted": 1078,
+    "terminal_counts": {
+      "cancelled": 446,
+      "completed": 1079
+    },
+    "automatic_summary_jobs": 447,
+    "no_lost_tasks": true,
+    "duplicate_replies": false,
+    "max_running_reception": 2,
+    "max_running_background": 1,
+    "observed_two_plus_background": true,
+    "peak_rss_bytes": 130035712,
+    "synthetic_latency_seconds": {
+      "50": 1.875,
+      "95": 2.39000000001397,
+      "99": 2.5459999999729916
+    },
+    "passed": true
   },
-  "active_tool_session": 60741,
   "report_path": "private/postgres-observation-full-20261129/report.json",
   "scope": "Synthetic scheduling only; not model quality or target-server/public-entry acceptance",
-  "paid_calls": 0
+  "paid_calls": 0,
+  "report_sha256": "5b8036a9c52a6a542a0cf9328b0fe00617af1013b73b03fdd1eeea77aaa94796",
+  "note": "1078 submitted jobs plus 447 automatically created summaries; 446 superseded summaries cancelled, 1079 jobs completed. Not a claim that all tasks were answered."
 }

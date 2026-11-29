@@ -2,6 +2,8 @@ import React,{useEffect,useState} from 'react';
 import {MaterialReview} from './MaterialReview';
 import {PriceTermsEditor} from './PriceTermsEditor';
 import {ModuleDetails} from './ModuleDetails';
+const kindName=(value:string)=>({destination:'目的地',experience:'景点／体验',module:'行程模块',route:'标准线路',knowledge:'服务知识'} as Record<string,string>)[value]||value;
+const statusName=(value:string)=>({imported:'待审核',approved:'已批准',conflict:'有冲突',retired:'已停用'} as Record<string,string>)[value]||value;
 async function api(path:string,method='GET',data?:unknown){
  const r=await fetch('/__reception_beta/api'+path,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
  const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b;
@@ -19,9 +21,9 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  async function review(decision:string,factId?:string){if(dirty){error('请先保存修改，再审核保存后的版本。');return}if(!reviewNote.trim()){error('请填写审核依据或处理原因。');return}setBusy(true);try{const result=await api('/domain/catalog/'+selected.id+'/review','POST',{revision:selected.revision,entity_id:entityId,fact_id:factId||null,decision,note:reviewNote.trim()});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c));setReviewNote('')}catch(e){error(String(e))}finally{setBusy(false)}}
  return <section className="panel"><h2>产品与服务知识</h2><p>目的地、体验、行程模块、线路与服务知识共用一个目录。修改保存为待审核，不改变已编译版本。产品事实与接待方法分别维护。</p>
  <label>资料目录<select value={selected?.id||''} onChange={e=>{if(dirty){error('请先保存当前目录的修改。');return}setSelected(structuredClone(catalogs.find(c=>c.id===e.target.value)));setEntityId('');setDirty(false);setReviewNote('')}}><option value="">请选择</option>{catalogs.map(c=><option key={c.id} value={c.id}>{c.id.slice(0,8)} · {c.data.entities.length}项 · 修订{c.revision}</option>)}</select></label>
- {selected&&<><label>资料条目<select value={entityId} onChange={e=>{setEntityId(e.target.value);setReviewNote('')}}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {e.kind} · {e.status}</option>)}</select></label>
+ {selected&&<><label>资料条目<select value={entityId} onChange={e=>{setEntityId(e.target.value);setReviewNote('')}}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {kindName(e.kind)} · {statusName(e.status)}</option>)}</select></label>
  <p>价格方案 {selected.data.prices.length}；素材 {selected.data.materials.length}。报价与图片仍须分别审核。</p></>}
- {entity&&<fieldset disabled={!writable||busy}><legend>{entity.kind} · {entity.status}</legend>
+ {entity&&<fieldset disabled={!writable||busy}><legend>{kindName(entity.kind)} · {statusName(entity.status)}</legend>
  <label>中文名称<input value={entity.names.zh||''} onChange={e=>change({names:{...entity.names,zh:e.target.value}})}/></label>
  <label>英文名称<input value={entity.names.en||''} onChange={e=>change({names:{...entity.names,en:e.target.value}})}/></label>
  <label>一句话介绍<textarea value={entity.summary} onChange={e=>change({summary:e.target.value})}/></label>
@@ -30,7 +32,7 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <label>体验方向（逗号分隔）<input value={entity.themes.join('，')} onChange={e=>change({themes:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
  <label>审核依据／处理原因<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} placeholder="核对了哪份资料，适用条件是什么；有冲突请说明"/></label>
  <p>先保存修改，再逐条审核事实，最后审核条目。批准资料不会自动发布接待版本。</p>
- {entity.facts.map((f:any,i:number)=><fieldset key={f.id}><legend>{f.key} · {f.status}</legend>
+ {entity.facts.map((f:any,i:number)=><fieldset key={f.id}><legend>{f.key==='service_information'?'服务事实':f.key} · {statusName(f.status)}</legend>
  {typeof f.value==='string'?<label>事实内容<textarea value={f.value} onChange={e=>factChange(i,{value:e.target.value})}/></label>:<p>结构化条件：{JSON.stringify(f.value)}（由专用条件编辑器维护）</p>}
  <label>适用起日<input type="date" value={f.valid_from||''} onChange={e=>factChange(i,{valid_from:e.target.value||null})}/></label>
  <label>适用止日<input type="date" value={f.valid_until||''} onChange={e=>factChange(i,{valid_until:e.target.value||null})}/></label>

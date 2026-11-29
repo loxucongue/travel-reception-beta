@@ -10,8 +10,8 @@
     "technical_failures": 6,
     "model_acceptable": 52,
     "business_acceptable_count": null,
-    "remaining_budget_including_reservations_cny": 5.293785919999991,
-    "note": "Completed frozen baseline, not accepted. Budget is a later snapshot after two scheduler diagnostics; consult cumulative ledger before further calls."
+    "remaining_budget_including_reservations_cny": 4.704314159999967,
+    "note": "Frozen baseline, not accepted. Remaining budget snapshot after plan-needs diagnostics; consult cumulative ledger before paid calls."
   },
   "confirmed_quality_gaps": [
     "English customers sometimes receive Chinese replies. Later recovery does not cancel the first-turn failure.",
@@ -52,16 +52,18 @@
   "phase_exit_status": {
     "data": "Source-linked candidates exist; visual modules, price/service conflicts and business approval remain incomplete. Imported is not approved.",
     "runtime": "Core loop and interfaces implemented with deterministic regressions; final candidate model regression remains incomplete.",
-    "consultation_and_planning": "Local editing and comparison exist; grounded quality, date/lodging/transport/price linkage not fully accepted.",
+    "consultation_and_planning": "Selected customer needs are bound with sources; local edits preserve unrelated modules; check results expose unknowns separately. Narrow two-turn diagnostic bc99 passed functional review; preceding e24 overclaimed continuity. Overall grounded quality remains unaccepted.",
     "model_acceptance": "74/74 frozen baseline complete; 6 technical failures, 52 automatic accepts. Manual quality gaps remain. Candidate scheduled-event bilingual replay succeeds; overall candidate and held-out acceptance incomplete.",
-    "learning": "Review and version chain exists; actual generated corrections and methods showed unsafe or lossy changes. Not accepted.",
-    "stability": "Local PostgreSQL isolation harness prepared and five boundary tests pass. Docker health did not become ready; PostgreSQL 30-minute observation not started. Target-server/public-entry stability still required.",
-    "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required."
+    "learning": "Communication methods scoped to frozen service mode; proposal/evaluation/approval chain exists. Real generated corrections remain lossy or overly restrictive; quality not accepted.",
+    "stability": "Local isolated PostgreSQL 30-minute synthetic scheduler observation passed at source 4bb6783. 1078 submitted +447 automatic summaries, 1079 complete/446 superseded cancelled, no lost tasks or duplicate replies. Not target-server/public HTTP/SSE or model performance acceptance.",
+    "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required.",
+    "browser": "Isolated local fixture: login/logout, plan conditions, mode clarity, source review, pending draft persistence, unevaluated approval rejection, 390px width checked. No paid calls. Not deployed UI or actual model stream acceptance."
   },
   "next_order": [
-    "Clarify external-channel invitation permission in model context; preserve actual service-mode policy and autonomous follow-up choice.",
-    "Build consolidated instruction-language candidate using previous comparison evidence; test affected bilingual cases and explicit saved-plan edits within remaining budget.",
-    "Keep original failed baseline immutable, do not count new diagnostics as held-out evidence.",
-    "Complete required source/business review, learning quality, PostgreSQL and target-server stability, then actual deployment/neighbor-entry gates. No gate is replaced by a narrower diagnostic."
-  ]
+    "Review model and learning quality gaps with frozen evidence; avoid global prohibitions or semantic keyword vetoes.",
+    "Address missing source/business decisions without treating imported data as approved.",
+    "Run final bilingual and held-out acceptance within cumulative remaining budget; preserve previous failures.",
+    "Only after quality gates pass, deploy fixed commit and validate real public entries/neighbors and target-server stability."
+  ],
+  "updated_at": "2026-11-29T09:11:52.956767+00:00"
 }

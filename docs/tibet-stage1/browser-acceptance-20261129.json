@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29T09:11:52.958395+00:00",
+  "scope": "Local isolated browser acceptance, no paid calls or real channels",
+  "source_base": "944f28d",
+  "fixtures": "scripts/current_ui_fixture.py; isolated SQLite; no provider or worker",
+  "checks": [
+    "Login and authenticated reload",
+    "check_plan displays 4 adults and unknown holiday duration; no inventory claims",
+    "Current platform mode distinct from new-session sales selector",
+    "Learning method scoped to platform mode",
+    "Unevaluated candidate approval rejected HTTP409",
+    "31 knowledge candidates remain pending; evidence expandable",
+    "Draft save revision1 to2 and persistence after reload",
+    "Desktop 1280px and mobile390px; no horizontal overflow",
+    "Logout returns login"
+  ],
+  "validation": {
+    "pytest": "318 passed",
+    "frontend": "TypeScript and Vite build passed"
+  },
+  "expected_console_http_errors": [
+    401,
+    409
+  ],
+  "screenshots": {
+    "output\\playwright\\candidate-mode-review.png": "6c95e324f0b15dbea64201ed064e08637268b695a5e7a4cc648746cfa7f3538c",
+    "output\\playwright\\current-mode-mobile.png": "1f053175a47d76e5a26d2f32b09d504def74687fbb129e4f8a986dd817eb9ecb",
+    "output\\playwright\\knowledge-review-desktop.png": "f2f25691fb5892a02b209d830bc35dd62f68e2ea0a6b227dd700ca053219443f",
+    "output\\playwright\\plan-conditions-desktop.png": "5cffd810755543345773c65167866b9abc8c85292148d23a54ab34b012301189"
+  },
+  "limitations": [
+    "Fixture replay is not fresh model invocation",
+    "No actual SSE/target deployment acceptance",
+    "Knowledge and candidate not business approved",
+    "Model quality remains below acceptance gate"
+  ]
+}
