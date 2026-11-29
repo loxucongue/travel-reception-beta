@@ -1,0 +1,677 @@
+{
+  "diagnostic_only": true,
+  "job_id": "2eb90a45d10346909f34d95fac0ae59a",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "dd0880219879458e9ac6859bc77462a1"
+  },
+  "cases": [
+    {
+      "case_id": "closing-en",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "e7c2a604b36849729b1323818c4a6098",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": [],
+        "plan_constraint_sources": {},
+        "last_followup_at": null
+      },
+      "dialogue": [
+        {
+          "input": "Please look up the nine-day and eleven-day peach blossom routes and compare their documented visits. I have not selected either route.",
+          "output": "\n\n<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"compare_options\">\n<｜｜DSML｜｜ parameter name=\"entity_ids\" string=\"false\">[\"peach_9d_2027\", \"peach_11d_2027\"]</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"dimensions\" string=\"false\">[\"itinerary\", \"scope\", \"landmarks\", \"peach_highlights\", \"included\", \"excluded\", \"rongbuk\", \"basum_tsozong\", \"zhaji\", \"long_drive_rest\"]</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+          "job_id": "9fb6084babd847029018151ee373f784",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "40f45c1a2d0441e984cd2ede5c58d703",
+            "first_visible_seconds": 12.515999999945052,
+            "first_effective_seconds": 6.796999999904074,
+            "total_seconds": 13.186999999918044,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 4099,
+                "completion_tokens": 114,
+                "total_tokens": 4213,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3840
+                },
+                "prompt_cache_hit_tokens": 3840,
+                "prompt_cache_miss_tokens": 259
+              },
+              {
+                "prompt_tokens": 3647,
+                "completion_tokens": 123,
+                "total_tokens": 3770,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 3135
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "1a9ed859-4faf-4208-b0d7-d0c386416fee",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "4bcbb31e-7caf-47e0-8877-fa0e7e749eee",
+                "round": 2
+              }
+            ],
+            "completion_scope": "budget_limited"
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "54bf0b6a1d9b438db1e3a9633b2f47b7",
+            "conversation_ids": [
+              "e7c2a604b36849729b1323818c4a6098"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [],
+          "tool_evidence": [
+            {
+              "name": "search_catalog",
+              "arguments": {
+                "query": "桃花 路线 九天 十一天 西藏 peach blossom route",
+                "kinds": [
+                  "route"
+                ],
+                "destination_ids": [
+                  "destination-62151de038412798eb3c"
+                ],
+                "limit": 12
+              },
+              "result": {
+                "status": "success",
+                "matches": [
+                  {
+                    "entity": {
+                      "id": "peach_11d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花＋珠峰 11 日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 11,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "fee_exclusions",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "independent_sale",
+                      "itinerary",
+                      "long_drive_rest",
+                      "overview",
+                      "price",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rongbuk",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 5,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "peach_9d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 9,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "fee_exclusions",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "included",
+                      "independent_sale",
+                      "itinerary",
+                      "landmarks",
+                      "long_drive_rest",
+                      "overview",
+                      "peach_highlights",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 5,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_linzhi_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "不上珠峰・林芝入藏8日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_linzhi_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "altitude",
+                      "booking",
+                      "combination",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "group",
+                      "hotel",
+                      "included",
+                      "independent_sale",
+                      "itinerary",
+                      "long_drive_rest",
+                      "meal_support",
+                      "private_introduction",
+                      "scope",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 3,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_essence_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "西藏精華8天・拉薩＋珠峰"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_essence_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "booking",
+                      "combination",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "independent_sale",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_overview_10d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 10,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_overview_10d/route-package.json",
+                            "pointer": "",
+                            "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "basum_tsozong",
+                      "booking",
+                      "combination",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "followup_20261019_stars",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "independent_sale",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "shopping",
+                      "transport"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 15,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "alternatives",
+                      "combination",
+                      "dangra_lake",
+                      "duration_days",
+                      "earth_tree",
+                      "equipment",
+                      "excluded",
+                      "fitness",
+                      "followup_alternative",
+                      "followup_equipment",
+                      "followup_murals",
+                      "followup_wenbu",
+                      "followup_yaks",
+                      "guests",
+                      "guge",
+                      "holy_lakes",
+                      "inclusions",
+                      "independent_sale",
+                      "itinerary",
+                      "itinerary_overview",
+                      "kora",
+                      "north_central_lakes",
+                      "north_central_loop",
+                      "party_intake",
+                      "prayer_flags",
+                      "private_introduction",
+                      "rooming",
+                      "seasons",
+                      "shopping",
+                      "trekkers",
+                      "vehicle",
+                      "wenbu_manor",
+                      "wenbu_sunset",
+                      "wenbu_village",
+                      "wildlife",
+                      "wildlife_faq",
+                      "wuma"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_winter_8d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "冬遊西藏｜冰川藍冰8天"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 8,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_winter_8d/route-package.json",
+                            "pointer": "",
+                            "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "combination",
+                      "departure_group_policy",
+                      "duration_days",
+                      "equipment",
+                      "followup_20261019_trust",
+                      "group",
+                      "hotel",
+                      "included",
+                      "independent_sale",
+                      "inventory",
+                      "itinerary",
+                      "long_drive_rest",
+                      "private_introduction",
+                      "rooming",
+                      "shopping"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  }
+                ],
+                "coverage": {
+                  "customer_visible_catalogue_counts": {
+                    "destination": 1,
+                    "module": 43,
+                    "route": 7
+                  },
+                  "eligible_after_explicit_filters": 7,
+                  "lexical_matches": 7,
+                  "ranked_candidates": 7,
+                  "returned": 7,
+                  "has_more_ranked_candidates": false,
+                  "scope": "This frozen customer-visible catalogue only; not a claim about all company services or live availability."
+                },
+                "method": "aliases_and_lexical_with_explicit_filters",
+                "no_match_is_not_service_unavailability": true,
+                "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+              }
+            }
+          ]
+        }
+      ],
+      "failure": "Tool budget exhausted; closing response is not full task acceptance",
+      "model_assessment": null,
+      "replay_scope": null
+    }
+  ]
+}

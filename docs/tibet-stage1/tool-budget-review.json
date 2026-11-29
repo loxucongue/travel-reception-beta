@@ -29,16 +29,32 @@
     "real_model_job": "3c928c3482294ff6a1dbf75e3615efbe",
     "real_model_result": "Both turns completed ordinarily in 4 and 3 rounds; closing branch not exercised. Quality failed due to mistranslated landmark and unsupported geography/travel time.",
     "paid_cost_cny": 0.24938232,
-    "remaining_stage_cny": 3.2349616
+    "remaining_stage_cny": 3.21609944,
+    "forced_runs": [
+      "6bd207c0e2254eb6932f9fd2850fdcce",
+      "2eb90a45d10346909f34d95fac0ae59a"
+    ],
+    "forced_result": "No extra tools executed; partial acceptance gate held. Both answers contained internal tool markup, including after explicit tool_choice none. Default closing disabled.",
+    "latest_tests": "43 passed",
+    "paid_this_step_cny": 0.01886216,
+    "provider_reference": "https://api-docs.deepseek.com/api/create-chat-completion/",
+    "browser": {
+      "environment": "Local no-model fixture only; existing API8018 and Vite5173",
+      "notice": "Visible after scrolling; screenshot inspected",
+      "screenshot": "output\\playwright\\budget-limited-notice-visible.png",
+      "sha256": "a28ac4c5b8307f66a12650f64dec4f67f835949e824dd6e382e5cfdb99c736dd",
+      "public_deployment": false
+    }
   },
   "loop_change_implemented": true,
   "paid_calls_this_step": "Two-turn diagnostic plus evaluator; charged in cumulative ledger",
   "deployed": false,
   "goal_complete": false,
   "implementation": {
-    "contract": "bounded-closing-v1; old snapshots rejected for recompile",
+    "contract": "bounded-closing-v2; default disabled; isolated trial opt-in",
     "scope": "Customer replies only; proactive followup still fails on exhaustion rather than creating a forced touch",
     "closing": "One tool-free attempt inside existing whole-job timeout and provider budget reservation",
-    "completion": "budget_limited on message and job; visible UI notice; deterministic evaluation exclusion"
+    "completion": "budget_limited on message and job; visible UI notice; deterministic evaluation exclusion",
+    "status": "Not accepted: provider emitted DSML as text in both forced closing runs"
   }
 }

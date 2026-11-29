@@ -135,7 +135,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         raise ModelUnavailable('Model profile changed; compile a new version')
     usages=[]; model_calls=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
-        for round_index in range(config['policy']['max_rounds'] + (0 if followup else 1)):
+        closing_enabled = config['policy']['budget_closing_response'] and not followup
+        for round_index in range(config['policy']['max_rounds'] + int(closing_enabled)):
             closing = round_index == config['policy']['max_rounds']
             answer=''; calls=[]; continuation={}
             prefetched = {}

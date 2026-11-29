@@ -197,6 +197,7 @@ def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
     with store() as db:
         s = db.get(Record, sid); r = db.get(Record, s.payload['release_id'])
         body = json.loads(json.dumps(r.payload)); body['config']['policy']['max_rounds'] = 1
+        body['config']['policy']['budget_closing_response'] = True
         if ending == 'timeout': body['config']['policy']['timeout_seconds'] = 1
         r.payload = body; db.commit()
     reads = []

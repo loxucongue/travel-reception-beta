@@ -35,6 +35,14 @@ async def collect():
     return [e async for e in Provider('test').stream('role',[{'role':'user','content':'hi'}],[],100,10)]
 
 
+def test_tool_free_request_explicitly_disables_tool_choice(configured, monkeypatch):
+    requests = install(monkeypatch, 'openai', [
+        {'choices':[{'delta':{'content':'No further tools.'},'finish_reason':'stop'}]}, '[DONE]'])
+    asyncio.run(collect())
+    body = json.loads(requests[0].content)
+    assert body['tool_choice'] == 'none' and 'tools' not in body
+
+
 def test_openai_tool_fragments_and_usage(configured,monkeypatch):
     requests=install(monkeypatch,'openai',[
         {'choices':[{'delta':{'tool_calls':[{'index':0,'id':'call','function':{'name':'calculate_dates','arguments':'{"start":'}}]}}]},

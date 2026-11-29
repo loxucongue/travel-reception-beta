@@ -65,6 +65,8 @@ class Provider:
                     "stream_options": {"include_usage": True}, "messages": [{"role": "system", "content": system}, *messages]}
             if tools:
                 body["tools"] = tools
+            else:
+                body['tool_choice'] = 'none'
             if c.get('thinking') in ('disabled','enabled'):
                 body['thinking'] = {'type':c['thinking']}
             if c.get('thinking')=='enabled':body['reasoning_effort']=c.get('reasoning_effort','low')
