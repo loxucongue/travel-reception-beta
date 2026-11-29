@@ -1,0 +1,10 @@
+{
+  "status": "pending_business_review",
+  "note": "Editorial discovery labels and translations are candidates. Facts are generated from references; route inclusion does not establish independent sale or current availability.",
+  "selections": [
+    {"id": "experience-peach9-blossoms", "route_id": "peach_9d_2027", "names": {"zh": "桃花与沿线景点", "en": "Peach blossoms and sights along the route"}, "aliases": ["桃花", "peach blossoms"], "fact_ids": ["route.shared.peach_highlights-0"]},
+    {"id": "experience-peach11-basum", "route_id": "peach_11d_2027", "names": {"zh": "巴松措湖心岛与措宗寺", "en": "Basum Tso island and Tsozong Monastery"}, "aliases": ["湖泊", "寺庙", "lake", "monastery"], "fact_ids": ["peach_11d_2027.basum_tsozong-0", "peach_11d_2027.basum_tsozong-1"]},
+    {"id": "experience-ali15-lakes", "route_id": "tibet_ali_15d", "names": {"zh": "三大圣湖车行走访", "en": "Visits to three sacred lakes by vehicle"}, "aliases": ["湖泊", "lakes"], "fact_ids": ["tibet_ali_15d.holy_lakes-0", "tibet_ali_15d.holy_lakes-1"]},
+    {"id": "experience-ali15-guge", "route_id": "tibet_ali_15d", "names": {"zh": "札达土林与古格王朝遗址", "en": "Zanda earth forest and Guge ruins"}, "aliases": ["历史", "地貌", "history", "landscape", "ruins"], "fact_ids": ["tibet_ali_15d.guge-0"]}
+  ]
+}

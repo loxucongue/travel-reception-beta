@@ -1,0 +1,31 @@
+{
+  "goal": "Ground inspiration-level reception in specific experiences without requiring the customer to choose a full route first",
+  "implementation": {
+    "manifest": "seed/tibet-v2/experience-selections.json",
+    "builder": "scripts/build_experience_candidates.py",
+    "generated_snapshot": "private/catalog-with-experience-candidates.json",
+    "facts": "Six referenced source excerpts across four experience candidates; values, evidence, versions and conditions are copied at build time rather than separately edited",
+    "retrieval": "Generic search_catalog and read_catalog expose reverse links to customer-visible related routes",
+    "choice": "The main Agent chooses whether to discover an experience, inspect its route, compare or ask a relevant question; no new intent branch or compulsory sequence",
+    "scope": "Each experience retains its originating supplier, destination and route linkage. Separate source routes are not automatically merged."
+  },
+  "review": {
+    "candidates": ["Peach blossom sights", "Basum Tso island and monastery", "Three sacred lakes by vehicle", "Zanda earth forest and Guge ruins"],
+    "source_checks": "All selected values resolve to preserved source hashes and pointers; no selected fact occurs in the current external business-conflict list",
+    "editorial_review_pending": "Chinese/English discovery labels and aliases; accuracy and current business applicability of source descriptions",
+    "unknown": "Independent sale, combinability, duration, price, current availability and suitability remain unknown",
+    "restrictions_retained": "Monastery visit conditional on opening; lake visits by vehicle rather than hiking around lakes",
+    "no_business_approval": true,
+    "original_catalogue_changed": false,
+    "published_release_changed": false
+  },
+  "validation": {
+    "full_regression": "338 passed in 98.10 seconds; targeted tests repeated after adding Chinese retrieval assertion",
+    "targeted": "5 tests passed: source trace, no input mutation, pending visibility, bilingual discovery, related-route privacy, internal/conflict/changed-source/wrong-product rejection",
+    "real_model": "Not run for these candidates; retrieval success is not evidence of better conversation",
+    "paid_cost_cny": 0,
+    "deployed": false
+  },
+  "next": "Use a clearly marked engineering trial to compare complete Tibet conversations with these sourced views; preserve the original baseline and held-out acceptance gates",
+  "goal_complete": false
+}

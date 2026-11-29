@@ -38,6 +38,10 @@ class CatalogService:
         for entity in self.entities.values():
             entity['applicable_rules']=resolve_rules(raw,entity,mode)
 
+    def related_routes(self, entity_id):
+        return [{'id': e['id'], 'names': e['names']} for e in self.entities.values()
+                if e['kind'] == 'route' and entity_id in e['experience_ids']]
+
     def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):
         if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
         if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
@@ -69,6 +73,7 @@ class CatalogService:
             preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
+                            'related_routes':self.related_routes(entity['id']),
                             'available_dimensions':sorted(set(facts)|{'duration_days'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
@@ -95,6 +100,7 @@ class CatalogService:
             entity=self.entities[id]
             available=sorted(set(grouped_facts(entity)) | {'duration_days'} | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
+                  'related_routes':self.related_routes(entity['id']),
                   'requested_dimensions':dimensions,
                   'unknown_dimensions':[d for d in dimensions if d not in available]}
             if dimensions:
