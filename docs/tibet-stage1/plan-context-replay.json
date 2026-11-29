@@ -1,0 +1,23 @@
+{
+  "purpose": "Preserve plan state across customer turns and candidate evaluation",
+  "implementation": [
+    "Owned travel_plan records enter runtime context only when present",
+    "Annotation replay reconstructs the latest successful revise_plan result before the triggering customer message",
+    "Replay allocates independent plan IDs and trip IDs, preserves plan versions and modules, remaps source revision to the evaluation session"
+  ],
+  "verification": [
+    "30 related tests passed in 6.80s",
+    "Restart-style test reads saved plan, replaces only second module, increments version and excludes another session plan",
+    "Replay test excludes later edit and isolates two independent installations",
+    "Conditional omission of empty plan context: targeted test passed in 1.23s",
+    "Full suite 217 passed in 58.81s; final conditional empty-context adjustment separately tested"
+  ],
+  "limits": [
+    "No real model quality conclusion from these deterministic tests",
+    "Plan constraints with embedded claim provenance require explicit support; replay rejects rather than retaining stale source IDs",
+    "Cached tools, summaries and pending tasks not reconstructed; proactive annotations still require a supported scheduled-event replay",
+    "All owned plans currently included; large-session plan retrieval/pagination not yet implemented"
+  ],
+  "paid_calls": 0,
+  "deployment": false
+}

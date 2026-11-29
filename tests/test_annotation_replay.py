@@ -97,3 +97,33 @@ def test_candidate_evaluation_uses_original_assistant_context_once(env, monkeypa
         assert result['failure'] is None
         assert result['replay_scope']['target_message_id']=='target'
         assert result['replay_scope']['later_events_excluded']==2
+
+
+def test_plan_replay_uses_pre_turn_version_and_fresh_isolated_identifiers(env):
+    from sqlalchemy import select
+    data=annotation()
+    original={'id':'original-plan','trip_id':'original-trip','version':1,'source_event_revision':2,
+              'items':[{'module_id':'a'},{'module_id':'b'}]}
+    tool={'id':'create-plan','kind':'tool','data':{'name':'revise_plan',
+        'result':{'status':'success','plan':original}}}
+    data['snapshot']['events'].insert(3,tool)
+    later=deepcopy(tool);later['id']='later-edit';later['data']['result']['plan']['version']=2
+    later['data']['result']['plan']['items']=[{'module_id':'c'}]
+    data['snapshot']['events'].insert(-2,later)
+    case=annotated_case(data)
+    assert case['replay_scope']['restored_plans']==1
+    assert case['fixture']['replay_plans'][0]['version']==1
+    with env[1]() as db:
+        generated=[]
+        for _ in range(2):
+            trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+            session=put(db,'session',{'trip_id':trip.id})
+            install_fixture(db,session,case['fixture'])
+            plan=db.scalar(select(Record).where(Record.kind=='travel_plan',Record.owner==session.id))
+            assert plan.payload['trip_id']==trip.id
+            assert [i['module_id'] for i in plan.payload['items']]==['a','b']
+            assert plan.payload['source_event_revision']==session.revision
+            assert plan.payload['version']==1 and plan.id!='original-plan'
+            generated.append(plan.id)
+        assert generated[0]!=generated[1]
+        assert db.get(Record,'original-plan') is None

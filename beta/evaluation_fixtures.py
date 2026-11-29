@@ -1,7 +1,8 @@
 """Explicit test preconditions; never classify a live customer's words."""
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
-from beta.db import put, Record
+from beta.db import put, Record, uid
+from beta.catalog import TravelPlan
 from beta.domain import Claim, Evidence, TripNeeds
 from typing import Any
 from beta.communication import CommunicationState, CommunicationUpdate
@@ -52,6 +53,7 @@ class ScenarioFixture(BaseModel):
     communication: list[CommunicationFixture] = Field(default_factory=list)
     events: list[DueEvent] = Field(default_factory=list)
     replay_claims: list[ReplayClaim] = Field(default_factory=list)
+    replay_plans: list[TravelPlan] = Field(default_factory=list)
 
 
 def install_fixture(db, session, data):
@@ -93,6 +95,14 @@ def install_fixture(db, session, data):
             TripNeeds.model_validate(needs)
     if trip:
         trip.payload = needs
+    for original in fixture.replay_plans:
+        if original.constraints:
+            raise ValueError('Plan constraint provenance requires explicit replay support')
+        plan=original.model_copy(deep=True)
+        plan.id=uid()
+        plan.trip_id=session.payload['trip_id']
+        plan.source_event_revision=session.revision
+        put(db,'travel_plan',plan.model_dump(mode='json'),owner=session.id,id=plan.id)
     session.payload = {**session.payload, 'communication':state}
     return fixture.model_dump(mode='json')
 

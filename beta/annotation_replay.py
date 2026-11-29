@@ -23,7 +23,16 @@ def annotated_case(annotation):
     history = [e for e in prefix if e['kind'] == 'message' and e['data']['role'] in ('user', 'assistant')]
     indices = {e['id']: i for i, e in enumerate(history)}
     claims = {}
+    plans = {}
     for event in prefix:
+        if event['kind']=='tool' and event['data'].get('name')=='revise_plan':
+            result=event['data'].get('result',{})
+            if result.get('status')=='success':
+                from beta.catalog import TravelPlan
+                plan=TravelPlan.model_validate(result['plan']).model_dump(mode='json')
+                if plan['constraints']:
+                    raise ValueError('Plan constraint provenance requires explicit replay support')
+                plans[plan['id']]=plan
         if event['kind'] not in ('need_change', 'communication_change'):
             continue
         data = event['data']
@@ -47,10 +56,11 @@ def annotated_case(annotation):
         'rubric': annotation['reason'] + '\n' + annotation['expected'],
         'critical': True, 'held_out': False,
         'fixture': {'history': [{'role':e['data']['role'], 'content':e['data']['content']} for e in history],
-                    'replay_claims': list(claims.values())},
+                    'replay_claims': list(claims.values()), 'replay_plans':list(plans.values())},
         'replay_scope': {'target_message_id': annotation['message_id'],
                          'source_message_id': events[start]['id'],
                          'state': 'customer claims reconstructed before the triggering message',
-                         'not_restored': ['cached tools', 'plans', 'pending tasks', 'summaries'],
+                         'restored_plans':len(plans),
+                         'not_restored': ['cached tools', 'pending tasks', 'summaries'],
                          'later_events_excluded': len(events) - target - 1},
     }
