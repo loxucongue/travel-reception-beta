@@ -8,7 +8,7 @@ from sqlalchemy import select
 
 from beta.db import Job, Record, now, put, uid
 from beta.providers import Provider
-from beta.runtime import reception
+from beta.catalog_runtime import reception
 from beta.budget import BudgetExhausted
 
 

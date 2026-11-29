@@ -6,7 +6,8 @@ from datetime import timedelta
 from sqlalchemy import select, update, func, text
 
 from beta.db import Job, Record, factory, now, put
-from beta.runtime import Superseded, reception
+from beta.runtime import Superseded
+from beta.catalog_runtime import reception
 
 
 async def run_job(sessions, id):

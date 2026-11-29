@@ -11,7 +11,8 @@ from pydantic import BaseModel, Field, ConfigDict, model_validator
 from sqlalchemy import select, func
 
 from beta.auth import issue, verify
-from beta.config import compile_release, seed_config
+from beta.catalog_release import compile_catalog_release, default_configuration, ReceptionConfiguration
+from beta.catalog import Catalog
 from beta.db import Base, Job, Record, factory, now, public, put
 from beta.providers import available
 
@@ -102,7 +103,8 @@ def create_app(url=None):
     @app.post("/api/drafts")
     def draft(actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
-        r = put(db, "draft", seed_config(), owner=actor.id)
+        catalog = put(db, "catalog", Catalog().model_dump(mode="json"), owner=actor.id)
+        r = put(db, "draft", default_configuration(catalog.id), owner=actor.id)
         db.commit()
         return public(r)
 
@@ -113,14 +115,13 @@ def create_app(url=None):
     @app.put("/api/drafts/{id}")
     def edit(id: str, body: Edit, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
-        from beta.config import Release
         r = db.scalar(select(Record).where(Record.id == id, Record.kind == "draft").with_for_update())
         if not r:
             raise HTTPException(404)
         if r.revision != body.revision:
             raise HTTPException(409, "Draft changed; reload before saving")
         try:
-            r.payload = Release.model_validate(body.data).model_dump()
+            r.payload = ReceptionConfiguration.model_validate(body.data).model_dump(mode="json")
         except ValueError as exc:
             raise HTTPException(422, str(exc))
         r.revision += 1
@@ -131,15 +132,9 @@ def create_app(url=None):
     def compile(id: str, trial:bool=False, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         draft = record(db, id, "draft")
-        knowledge = [public(record(db, k, "knowledge")) for k in draft.payload["knowledge_ids"]]
-        routes=[public(record(db,k,'route')) for k in draft.payload.get('route_ids',[])]
-        material_ids={k for r in routes for k in r['data']['material_ids']}
-        offer_ids={k for r in routes for k in r['data']['offer_ids']}
-        scenario_ids={k for r in routes for k in r['data'].get('scenario_ids',[])}
-        children={kind:[public(r) for r in db.scalars(select(Record).where(Record.kind==kind)) if r.payload['id'] in ids]
-                  for kind,ids in [('material',material_ids),('offer',offer_ids),('scenario',scenario_ids)]}
+        catalog = record(db, draft.payload["catalog_id"], "catalog")
         try:
-              snapshot = compile_release(draft.payload, knowledge,routes,materials=children['material'],offers=children['offer'],scenarios=children['scenario'],trial=trial)
+            snapshot = compile_catalog_release(draft.payload, catalog.payload, trial=trial)
         except ValueError as exc:
             raise HTTPException(422, str(exc))
         r = put(db, "release", snapshot, owner=actor.id)
@@ -150,12 +145,8 @@ def create_app(url=None):
     def publish(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         release = record(db, id, "release")
-        # Trial inspection must never bypass source/route approval just because
-        # an evaluator liked its answers.
-        if any(r['data'].get('status')!='reviewed' for r in release.payload.get('routes',[])):
-            raise HTTPException(409,'Trial route data must be reviewed and recompiled before publication')
-        if any(o['data'].get('status')!='approved' for o in release.payload.get('offers',[])):
-            raise HTTPException(409,'Trial prices must be reviewed and recompiled before publication')
+        if release.payload.get('schema_version') != 2 or release.payload.get('trial_only'):
+            raise HTTPException(409, 'Publish requires a reviewed, recompiled catalogue release')
         if release.payload.get('candidate_id'):
             candidate = record(db, release.payload['candidate_id'], 'candidate')
             if candidate.payload.get('status') != 'approved':

@@ -3,7 +3,9 @@ from fastapi import Depends,HTTPException
 from pydantic import BaseModel,ConfigDict
 from sqlalchemy import select
 from beta.db import Record,put,public
-from beta.domain import DOCUMENT_TYPES
+from beta.domain import DOCUMENT_TYPES as LEGACY_DOCUMENT_TYPES
+from beta.catalog import Catalog
+DOCUMENT_TYPES = {**LEGACY_DOCUMENT_TYPES, "catalog": Catalog}
 
 
 class EditDocument(BaseModel):
