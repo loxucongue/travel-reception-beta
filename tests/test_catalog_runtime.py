@@ -29,8 +29,9 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
     class Model:
         def __init__(self,profile):self.round=0
         async def stream(self,system,messages,tools,*args):
-            assert any('Earlier interest: relaxed travel' in m.get('content','') for m in messages)
-            assert any('newer customer messages and sourced needs take precedence' in m.get('content','') for m in messages)
+            assert 'Earlier interest: relaxed travel' in system
+            assert 'newer customer messages and sourced needs take precedence' in system
+            assert all('Show me grasslands' in m['content'] for m in messages if m['role']=='user')
             assert 'search_catalog' in {t['function']['name'] for t in tools}
             assert 'remember_need' not in {t['function']['name'] for t in tools}
             self.round+=1

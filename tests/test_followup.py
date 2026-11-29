@@ -23,7 +23,8 @@ def test_followup_can_wait_without_committing_message(tmp_path):
     class Fake:
         def __init__(self,_):pass
         async def stream(self,system,messages,*_):
-            assert 'No new customer message' in messages[-1]['content']
+            assert 'No new customer message' in system
+            assert messages[-1]['role']=='user' and '我再考虑一下' in messages[-1]['content']
             yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"近期已邀请，无新资料"}'}
     asyncio.run(reception(s,jid,Fake))
     with s() as db:

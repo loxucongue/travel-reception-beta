@@ -75,7 +75,7 @@ def test_candidate_evaluation_uses_original_assistant_context_once(env, monkeypa
                 yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,
                     'evidence':['original context retained'],'explanation':'test fixture'})}
                 return
-            text=json.dumps(messages)
+            text=system+json.dumps(messages)
             assert 'Would you prefer a slower pace?' in text
             assert 'Actually three people' in text
             assert 'Wrong answer for two' not in text and 'Now four people' not in text

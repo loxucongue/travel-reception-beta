@@ -49,7 +49,7 @@ def test_full_loop_uses_history_then_due_event_without_new_customer_message(env,
             if system.startswith('评估接待演练'):
                 yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,'evidence':['wait'],'explanation':'fixture test'})}
                 return
-            text=json.dumps(messages,ensure_ascii=False)
+            text=system+json.dumps(messages,ensure_ascii=False)
             assert 'example_test_only' in text and 'provided' in text
             scheduled='Scheduled rehearsal evaluation' in text
             seen.append(scheduled)
