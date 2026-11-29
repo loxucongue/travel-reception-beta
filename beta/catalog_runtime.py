@@ -9,6 +9,7 @@ from beta.db import Job, Record, put
 from beta.business_clock import business_now
 from beta.providers import Provider, public_profile, ModelUnavailable
 from beta.execution_guard import current
+from beta.context import source_context
 
 
 def prompt(snapshot, mode):
@@ -40,9 +41,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
         messages.append({'role':'user','content':'Sourced communication state (not a new message): '+json.dumps(session.payload.get('communication', {}),ensure_ascii=False)})
         trip=db.get(Record,session.payload['trip_id'])
         messages.append({'role':'user','content':'System context: sourced trip needs, not a new customer message: '+json.dumps(trip.payload,ensure_ascii=False)})
-        prior=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='tool').order_by(Record.created_at.desc()).limit(20)))
-        source_results=[{'name':r.payload['name'],'result':r.payload['result']} for r in reversed(prior) if r.payload['name'] in PURE_READS]
-        if source_results: messages.append({'role':'user','content':'Previously retrieved evidence, fixed release: '+json.dumps(source_results,ensure_ascii=False)[:40000]})
+        summary=session.payload.get('summary')
+        if summary and summary.get('release_id')==session.payload['release_id'] and summary.get('source_revision',0)<=session.revision:
+            messages.append({'role':'user','content':'Earlier conversation summary, secondary evidence only; newer customer messages and sourced needs take precedence: '+json.dumps(summary,ensure_ascii=False)})
+        source_results=source_context(db,session.id,snapshot,max_chars=40000)
+        if source_results['sources'] or source_results['omitted_reload_if_needed']:
+            messages.append({'role':'user','content':'Previously retrieved evidence, fixed release; omitted results may be queried again: '+json.dumps(source_results,ensure_ascii=False)})
         if followup: messages.append({'role':'user','content':'Scheduled rehearsal evaluation: '+job.payload['purpose']+'. No new customer message. Wait if no useful new contribution.'})
     provider=provider_factory(config['provider'])
     if snapshot.get('model_spec') and hasattr(provider,'cfg') and snapshot['model_spec']!=public_profile(config['provider']):
@@ -124,6 +128,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 if followup:
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
                                        'last_followup_at': business_now().isoformat()}
+                from beta.memory import queue_summary
+                queue_summary(db,session)
                 db.commit()
             return
     raise ValueError('Tool round limit reached; task incomplete')

@@ -22,11 +22,15 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
         put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'),id='trip')
         s=put(db,'session',{'release_id':'release','mode':'platform','trip_id':'trip'},id='session')
         put(db,'message',{'role':'user','content':'Show me grasslands'},owner=s.id)
+        s.payload={**s.payload,'summary':{'summary':'Earlier interest: relaxed travel','event_ids':[],
+            'source_revision':s.revision,'release_id':'release','message_count':0}}
         db.add(Job(id='job',kind='reply',owner=s.id,status='running',payload={'revision':s.revision},dedup_key='job'))
         db.commit()
     class Model:
         def __init__(self,profile):self.round=0
         async def stream(self,system,messages,tools,*args):
+            assert any('Earlier interest: relaxed travel' in m.get('content','') for m in messages)
+            assert any('newer customer messages and sourced needs take precedence' in m.get('content','') for m in messages)
             assert 'search_catalog' in {t['function']['name'] for t in tools}
             assert 'remember_need' not in {t['function']['name'] for t in tools}
             self.round+=1

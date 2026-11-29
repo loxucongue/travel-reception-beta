@@ -100,3 +100,20 @@ def test_learning_test_variants_cannot_contain_scripted_answers():
     from beta.learning import Variant
     with pytest.raises(ValueError):
         Variant(kind='paraphrase',turns=['User: hello\nAssistant: approved answer'],rubric='check independently')
+
+
+def test_summary_scheduling_is_bounded_deduplicated_and_evaluation_isolated(store):
+    from beta.memory import queue_summary
+    with store() as db:
+        s=put(db,'session',{'evaluation':'evaluation-test'})
+        for i in range(39):put(db,'message',{'role':'user','content':str(i)},owner=s.id)
+        queue_summary(db,s)
+        assert not list(db.scalars(select(Job).where(Job.kind=='summary')))
+        put(db,'message',{'role':'assistant','content':'response'},owner=s.id)
+        queue_summary(db,s);db.flush();queue_summary(db,s);db.flush()
+        jobs=list(db.scalars(select(Job).where(Job.kind=='summary')))
+        assert len(jobs)==1 and jobs[0].status=='evaluation_pending'
+        jobs[0].status='completed'
+        s.payload={**s.payload,'summary':{'message_count':40}};s.revision+=1
+        queue_summary(db,s)
+        assert len(list(db.scalars(select(Job).where(Job.kind=='summary'))))==1
