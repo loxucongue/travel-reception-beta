@@ -1,0 +1,13 @@
+{
+  "scope": "Generic catalogue discovery; no destination or customer-phrase special cases",
+  "problem": "search_catalog advertised duration_days in available_dimensions, but filtering and preferences only read grouped fact records. Structured Entity.duration_days was ignored, so an explicit duration constraint incorrectly remained unknown.",
+  "change": "Use the sourced structural duration for exact-value constraints and soft preferences; retain unknown and inferred durations as candidates requiring review. Describe supported keys and value types in the tool contract.",
+  "unchanged": "The model chooses queries, constraints and preferences. No automatic product selection, range interpretation, customer intent classification or post-generation editing.",
+  "tests": {
+    "focused": "18 passed in 1.84 seconds",
+    "coverage": ["Known nonmatching duration excluded", "Unknown and inferred duration retained", "Soft preference does not exclude", "Source catalogue remains unchanged", "Existing boolean and ambiguity filtering"]
+  },
+  "real_model_validation": "Pending. Running frozen job e79557eac07a47c29bc47042455c97be uses the pre-change process and is not evidence for this change.",
+  "business_accepted": false,
+  "deployed": false
+}

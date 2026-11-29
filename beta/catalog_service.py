@@ -47,9 +47,15 @@ class CatalogService:
             if kinds and entity['kind'] not in kinds: continue
             if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})): continue
             facts = grouped_facts(entity)
+            # Structural fields advertised by discovery must be filterable too.
+            # Unknown or inferred duration remains unknown, never a rejection.
+            filter_values = {key: [f['value'] for f in items] for key, items in facts.items()}
+            duration = entity['duration_days']
+            filter_values['duration_days'] = ([duration['value']]
+                if duration['state'] == 'known' else [])
             unknown, conflicts, ambiguous = [], [], []
             for key, expected in constraints.items():
-                values = [f['value'] for f in facts.get(key, [])]
+                values = filter_values.get(key, [])
                 if not values or any(v is None for v in values): unknown.append(key)
                 elif any(not same_value(v,values[0]) for v in values[1:]):
                     unknown.append(key); ambiguous.append(key)
@@ -57,7 +63,7 @@ class CatalogService:
             if conflicts: continue
             searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], {key:[f['value'] for f in items] for key,items in facts.items()}], ensure_ascii=False).casefold()
             lexical = sum(token in searchable for token in query_terms)
-            preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
+            preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
                             'available_dimensions':sorted(set(facts)|{'duration_days'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,

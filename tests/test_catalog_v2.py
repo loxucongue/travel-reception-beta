@@ -126,3 +126,23 @@ def test_structured_boolean_is_not_numeric_one():
     c=CatalogService(Catalog(entities=[a]))
     assert not c.search('',[],[],{'english_guide':1},{})['matches']
     assert c.search('',[],[],{'english_guide':True},{})['matches']
+
+
+def test_structural_duration_filters_and_preferences_preserve_unknowns():
+    c = CatalogService(Catalog(entities=[
+        entity('eight', duration_days={'state':'known','value':8,'evidence':[E]}),
+        entity('nine', duration_days={'state':'known','value':9,'evidence':[E]}),
+        entity('unknown'),
+        entity('inferred', duration_days={'state':'inferred','value':8,'evidence':[E]}),
+    ]))
+    before = c.catalog.model_dump_json()
+    result = c.search('', ['route'], [], {'duration_days':9}, {})
+    by_id = {m['entity']['id']:m for m in result['matches']}
+    assert set(by_id) == {'nine', 'unknown', 'inferred'}
+    assert by_id['nine']['unknown_constraints'] == []
+    assert by_id['unknown']['unknown_constraints'] == ['duration_days']
+    assert by_id['inferred']['unknown_constraints'] == ['duration_days']
+    preferred = c.search('', ['route'], [], {}, {'duration_days':9})['matches']
+    assert len(preferred) == 4 and preferred[0]['entity']['id'] == 'nine'
+    assert preferred[0]['preference_matches'] == 1
+    assert c.catalog.model_dump_json() == before

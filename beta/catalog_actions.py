@@ -19,8 +19,8 @@ class Search(Arguments):
     query: str
     kinds: list[Literal['destination', 'experience', 'module', 'route']] = []
     destination_ids: list[str] = []
-    constraints: dict[str, Any] = {}
-    preferences: dict[str, Any] = {}
+    constraints: dict[str, Any] = Field(default_factory=dict, description='Explicit exact-value filters using catalogue dimension keys. duration_days uses integer days, e.g. {"duration_days":9}; other keys use the documented fact value and type. Not a free-text requirement or range expression. Unknown values remain candidates to check.')
+    preferences: dict[str, Any] = Field(default_factory=dict, description='Soft exact-value preferences using the same catalogue keys/types as constraints; never exclude candidates. Put qualitative needs in query when no structured fact key is known.')
     limit: int = Field(6, ge=1, le=12)
 
 
