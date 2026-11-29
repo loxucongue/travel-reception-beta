@@ -1,6 +1,7 @@
 import copy
 import pytest
 from beta.learning import Improvement, compile_improvement
+from beta.learning import improvement_review
 from beta.catalog_release import compile_catalog_release, default_configuration
 
 
@@ -49,6 +50,17 @@ def test_nonblocking_observations_do_not_replace_unresolved_evidence():
     assert compile_improvement(base(),p,'a','c')['trial_only']
     with pytest.raises(ValueError,match='uncertainties'):
         compile_improvement(base(),proposal(review_notes=p.review_notes,uncertainties=['Supplier has not confirmed the corrected hotel']),'a','c')
+
+
+def test_review_shows_whole_replacement_not_only_claimed_improvement():
+    source=base();fact=source['catalog']['entities'][0]['facts'][0]
+    fact['value']='Hotel A; breakfast; transfers; admission tickets'
+    before=copy.deepcopy(source)
+    view=improvement_review(source,proposal(proposed_text='Hotel B'))
+    assert view['products'][0]['replaced_facts'][0]['value']==fact['value']
+    assert view['proposed_text']=='Hotel B'
+    assert view['operation']=='replace_selected_facts'
+    assert source==before
 
 
 def test_learning_preserves_dates_and_service_scope():

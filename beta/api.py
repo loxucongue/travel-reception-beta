@@ -161,6 +161,18 @@ def create_app(url=None):
 
     from beta.learning import Improvement
 
+    @app.get('/api/candidates/{id}/comparison')
+    def candidate_comparison(id:str,actor=Depends(user),db=Depends(db_session)):
+        require(actor,{'admin','reviewer'})
+        candidate=record(db,id,'candidate')
+        annotation=record(db,candidate.owner,'annotation')
+        from beta.learning import improvement_review
+        if not candidate.payload.get('proposal'):raise HTTPException(409,'Candidate has no proposed change')
+        try:
+            view=improvement_review(annotation.payload['snapshot']['release']['data'],Improvement.model_validate(candidate.payload['proposal']))
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        return {'candidate_id':id,'revision':candidate.revision,**view}
+
     class CandidateRevision(BaseModel):
         model_config=ConfigDict(extra='forbid')
         revision: int

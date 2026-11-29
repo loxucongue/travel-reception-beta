@@ -108,6 +108,27 @@ async def learn(sessions, job_id, provider_factory=Provider):
         db.commit()
 
 
+def improvement_review(base, proposal):
+    """Exact frozen inputs for human review; no semantic approval or execution."""
+    entities={e['id']:e for e in base['catalog']['entities']}
+    products=[]
+    for id in proposal.route_ids:
+        entity=entities.get(id)
+        if entity is None:raise ValueError('Candidate product missing from frozen source')
+        replaced=set(proposal.replaces_facts.get(id,[]))
+        products.append({'id':id,'names':entity['names'],
+            'replaced_facts':[f for f in entity['facts'] if f['id'] in replaced],
+            'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced]})
+    return {'base_digest':base['digest'],'change_type':proposal.change_type,
+        'proposed_text':proposal.proposed_text,'products':products,
+        'service_modes':base['config']['modes'],
+        'existing_skills':base['config']['skills'] if proposal.change_type=='skill' else {},
+        'operation':{'knowledge':'replace_selected_facts' if proposal.replaces_facts else 'add_fact',
+                     'skill':'add_global_skill','case':'add_scoped_method','developer_task':'investigation_only'}[proposal.change_type],
+        'uncertainties':proposal.uncertainties,'review_notes':proposal.review_notes,
+        'semantic_review':'pending; compare whole source content and policy, not only the corrected phrase'}
+
+
 def compile_improvement(base, proposal, annotation_id, candidate_id):
     """Apply only to an isolated trial snapshot; never mutate approved records."""
     from beta.catalog_release import compile_catalog_release

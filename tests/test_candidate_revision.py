@@ -61,3 +61,24 @@ def test_queued_old_check_cannot_reactivate_superseded_candidate(env):
         assert db.get(Job,jid).status=='cancelled'
         assert db.get(Record,cid).payload['status']=='superseded'
         assert not list(db.scalars(select(Job).where(Job.kind=='evaluation')))
+
+
+def test_review_comparison_uses_frozen_source_and_is_read_only(env):
+    cid,revision,data=fixture(env)
+    path='/api/candidates/'+cid+'/comparison'
+    assert client(env,'annotator').get(path).status_code==403
+    reviewer=client(env,'reviewer')
+    with env[1]() as db:
+        before=list(db.scalars(select(Record)))
+        count=len(before)
+    r=reviewer.get(path)
+    assert r.status_code==200
+    view=r.json()
+    assert view['operation']=='add_global_skill'
+    assert view['service_modes']['sales']['proactive_contact'] is True
+    assert view['service_modes']['platform']['proactive_contact'] is False
+    assert view['existing_skills']['discovery']['instructions']
+    assert view['proposed_text']==data['proposed_text']
+    with env[1]() as db:
+        assert len(list(db.scalars(select(Record))))==count
+        assert db.get(Record,cid).revision==revision
