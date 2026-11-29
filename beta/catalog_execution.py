@@ -2,12 +2,35 @@
 from datetime import datetime
 from sqlalchemy import select
 from beta.catalog import PlanItem, TravelPlan
-from beta.catalog_actions import CONTRACTS, PURE_READS, read_call
+from beta.catalog_actions import CONTRACTS, PURE_READS, NeedReference, read_call
 from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
 from beta.business_clock import business_now
 from beta.domain import Claim, Evidence, TripNeeds
 from beta.communication import CommunicationState, followup_block_reason
+
+
+def recorded_need(trip, ref):
+    value=getattr(TripNeeds.model_validate(trip.payload), ref['field'])
+    return value.get(ref['topic'],Claim()) if ref['topic'] else value
+
+
+def plan_need_changes(plan, trip):
+    changes=[]
+    for key, before in plan['constraints'].items():
+        field, _, topic=key.partition(':')
+        try:
+            ref=NeedReference(field=field,topic=topic).model_dump()
+        except ValueError:
+            changes.append({'field':key,'status':'unmapped','saved':before})
+            continue
+        current=recorded_need(trip,ref).model_dump(mode='json')
+        # Exact data comparison, not a judgment about whether an itinerary satisfies a preference.
+        same=(type(before['value']) is type(current['value']) and before['value']==current['value']
+              and before['state']==current['state'])
+        changes.append({'field':key,'status':'unchanged' if same else 'changed',
+                        'saved':before,'current':current})
+    return changes
 
 
 class CatalogExecutor:
@@ -108,12 +131,18 @@ class CatalogExecutor:
             put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
             return result
         if name in ('revise_plan','check_plan'):
+            trip=db.get(Record,session.payload['trip_id'])
+            if not trip or trip.kind!='trip':raise ValueError('Missing trip')
             plan = db.get(Record,args['plan_id']) if args['plan_id'] else None
             if plan and (plan.kind != 'travel_plan' or plan.owner != session.id): raise ValueError('Plan outside conversation')
             if args['plan_id'] and not plan: raise ValueError('Unknown plan')
             if name == 'check_plan':
                 if not plan: return {'status':'insufficient_data','missing':['plan']}
-                return service.check_plan(plan.payload,args['holiday_days'])
+                result=service.check_plan(plan.payload,args['holiday_days'])
+                changes=plan_need_changes(plan.payload,trip)
+                return {**result,'customer_conditions':changes,
+                        'needs_reassessment':any(c['status']!='unchanged' for c in changes),
+                        'condition_coverage':'Only explicitly bound needs compared. Unchanged data does not verify itinerary suitability.'}
             if plan: db.refresh(plan,with_for_update=True)
             version = plan.payload['version'] if plan else 0
             if version != args['expected_version']: raise ValueError('Plan version changed')
@@ -136,7 +165,19 @@ class CatalogExecutor:
             assumptions = args['assumptions']
             if assumptions is None:
                 assumptions = list(plan.payload['assumptions']) if plan else []
-            constraints = plan.payload['constraints'] if plan else {}
+            constraints = dict(plan.payload['constraints']) if plan else {}
+            for ref in args['bind_needs']:
+                claim=recorded_need(trip,ref)
+                key=ref['field']+(':'+ref['topic'] if ref['topic'] else '')
+                if not claim.evidence:
+                    return {'status':'insufficient_data','missing':['recorded_need:'+key]}
+                for evidence in claim.evidence:
+                    source=db.get(Record,evidence.source_id)
+                    if (evidence.source_kind!='customer_event' or not source or source.kind!='message'
+                            or source.owner!=session.id or source.payload.get('role')!='user'
+                            or not evidence.quote or evidence.quote not in source.payload['content']):
+                        raise ValueError('Plan needs require customer evidence from this conversation')
+                constraints[key]=claim.model_dump(mode='json')
             unconfirmed = list(plan.payload['unconfirmed']) if plan else []
             unconfirmed = list(dict.fromkeys([*unconfirmed,'inventory and final price not confirmed']))
             value = TravelPlan(id=id,trip_id=session.payload['trip_id'],version=version+1,source_event_revision=session.revision,

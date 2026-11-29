@@ -31,7 +31,8 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {r?.itinerary_comparison&&<p>以上按原文活动逐项比较；没有交通和住宿依据时不推测车程、住宿地点或海拔。完整逐日原文见执行记录。</p>}
  {tool==='quote'&&<><p>报价依据 · 不代表预订确认</p>{r?.offers?.map((o:any)=><p key={o.offer_id}>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；团费合计 {o.currency} {o.total} · {o.departure} · {o.party_size}人</p>)}
  {r?.financial_terms_pending&&<p>附加费用或合同条件仍待审核，团费合计不代表全部旅行支出。</p>}{!!r?.missing?.length&&<p>尚缺：{r.missing.join('、')}</p>}</>}
- {tool==='check_plan'&&<p>已知行程时长 {r?.known_days} 天 / 可用 {r?.holiday_days} 天；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>}
+ {tool==='check_plan'&&<><p>已知行程时长 {r?.known_days} 天 / 客户可用时间 {r?.holiday_days==null?'未确认':r.holiday_days+' 天'}；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>
+ {!!r?.customer_conditions?.length?<section><h4>方案关联的客户条件</h4>{r.customer_conditions.map((c:any)=><p key={c.field}>{({party_size:'同行人数',duration:'可用天数',dates:'日期',budget:'预算',accessibility:'无障碍需求'} as Record<string,string>)[c.field]||c.field}：{c.status==='changed'?'已发生变化，需要重新评估':c.status==='unchanged'?'与当前记录一致':'尚不能对应当前需求记录'}<br/>方案记录：{value(c.saved)}；当前记录：{value(c.current)}</p>)}<p>这里只核对已关联条件是否变化，不代表住宿、交通、价格或方案适合度已确认。</p></section>:<p>此方案尚未关联客户条件，不能据此判断已满足需求。</p>}</>}
  <details><summary>查看原始依据与执行记录</summary><pre>{JSON.stringify(event.data,null,2)}</pre></details>
  </article>
 }

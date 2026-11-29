@@ -51,21 +51,42 @@ class Present(Arguments):
         description='Exact catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
 
 
+TripField = Literal['current_priority', 'destination', 'dates', 'duration', 'party_size', 'composition',
+                   'travel_party', 'service_mode', 'budget', 'accessibility', 'selected_route', 'interests', 'concerns']
+
+
+class NeedReference(Arguments):
+    field: TripField
+    topic: str = ''
+
+    @model_validator(mode='after')
+    def grouped_topic(self):
+        if bool(self.topic) != (self.field in ('interests','concerns')):
+            raise ValueError('Topic is required only for interests and concerns')
+        return self
+
+
 class RevisePlan(Arguments):
     plan_id: str = ''
     expected_version: int = Field(0, ge=0)
-    operation: Literal['create', 'insert', 'replace', 'remove']
+    operation: Literal['create', 'insert', 'replace', 'remove', 'update_constraints']
     position: int | None = Field(None, ge=0,
         description='Required for insert/replace/remove: zero-based position in the currently saved items (sixth item = 5), not the original module day label. Omit for create.')
     module_ids: list[str] = Field(default_factory=list,
         description='New modules for create/insert/replace only, in order. For remove leave empty: the target is identified by position, not by this list.')
     assumptions: list[str] | None = Field(None,
         description='Complete replacement of reference-plan assumptions only when intentionally changed. Omit or use null to preserve existing assumptions during a local edit; [] explicitly clears them. New plans default to no assumptions.')
+    bind_needs: list[NeedReference] = Field(default_factory=list,
+        description='Choose relevant already-recorded trip needs to associate with this plan. The tool copies their current value, state and customer evidence; it does not invent or interpret constraints. Existing associations remain unless explicitly refreshed by selecting the same field/topic. Use update_trip first when customer needs have changed.')
 
     @model_validator(mode='after')
     def explicit_edit_target(self):
-        if self.operation!='create' and self.position is None:
+        if self.operation in ('insert','replace','remove') and self.position is None:
             raise ValueError('A local edit requires an explicit zero-based position in the saved plan')
+        if self.operation=='update_constraints' and (not self.bind_needs or self.module_ids or self.position is not None):
+            raise ValueError('Constraint update needs selected trip fields and no itinerary edit')
+        if len({(r.field,r.topic) for r in self.bind_needs}) != len(self.bind_needs):
+            raise ValueError('Duplicate plan need reference')
         return self
 
 
@@ -76,8 +97,7 @@ class CheckPlan(Arguments):
 
 
 class UpdateTrip(Arguments):
-    field: Literal['current_priority', 'destination', 'dates', 'duration', 'party_size', 'composition',
-                   'travel_party', 'service_mode', 'budget', 'accessibility', 'selected_route', 'interests', 'concerns']
+    field: TripField
     topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
     value: Any = Field(None, description='For known duration use integer days (9, not "9 days"); known party_size uses an integer person count, both 1–365. Known budget is {amount, currency, unit}; selected_route is a catalogue route ID. Other fields retain the sourced value. Known/inferred require a non-null value; undecided/declined may be null.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
@@ -112,7 +132,7 @@ CONTRACTS = {
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use dimension itinerary for day-by-day schedules and shared/different documented activities. Each dimension retains all sourced entries; missing values remain unknown. Interpret source evidence, not assumptions about overnight altitude or travel time.'),
     'quote': (Quote, 'Calculate only applicable approved retail fares. Returned total is fare only, not all trip expenditure. Financial terms are separately reviewed information, not automatically added charges or discounts. No date or unknown child pricing returns missing information; never substitute an adult total.'),
     'present': (Present, 'Render recommendation/comparison/itinerary cards. Choose product IDs and relevant dimensions; the program fills factual details directly from approved records. Explain relevance in reasons separately; these are model recommendations, not verified product facts.'),
-    'revise_plan': (RevisePlan, 'Create or locally change a reference plan. This never books inventory or changes the selected route.'),
+    'revise_plan': (RevisePlan, 'Create or locally change a reference plan. Bind relevant recorded customer needs; update_constraints refreshes selected needs without altering itinerary items. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),
     'update_trip': (UpdateTrip, 'Save typed travel needs or corrections with customer message evidence. Separate undecided, declined and inferred. Advertisement capacity is not party size.'),

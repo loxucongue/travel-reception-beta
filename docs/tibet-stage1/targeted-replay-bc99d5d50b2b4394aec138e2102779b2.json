@@ -1,0 +1,1355 @@
+{
+  "diagnostic_only": true,
+  "job_id": "bc99d5d50b2b4394aec138e2102779b2",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "a1929af2c5dd48b281b784d1f7b8efee"
+  },
+  "cases": [
+    {
+      "case_id": "plan-needs-en",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "136515af3b85483bade62f1ec4cb8b54",
+      "fixture": {
+        "history": [
+          {
+            "role": "user",
+            "content": "We are three adults. Use the nine-day blossom itinerary as a reference only; no bookings or confirmed price."
+          }
+        ],
+        "communication": [],
+        "events": [],
+        "replay_claims": [
+          {
+            "domain": "trip",
+            "field": "party_size",
+            "topic": "",
+            "value": 3,
+            "state": "known",
+            "sources": [
+              {
+                "history_index": 0,
+                "quote": "three adults"
+              }
+            ]
+          }
+        ],
+        "replay_plans": [
+          {
+            "schema_version": 2,
+            "id": "fixture-plan",
+            "trip_id": "fixture-trip",
+            "version": 1,
+            "source_event_revision": 1,
+            "items": [
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-1",
+                "note": "Keep arrival arrangement"
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-2",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-3",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-4",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-5",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-6",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-7",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-8",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-9",
+                "note": "Keep departure arrangement"
+              }
+            ],
+            "constraints": {
+              "party_size": {
+                "schema_version": 1,
+                "value": 3,
+                "state": "known",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "fixture-customer",
+                    "pointer": "",
+                    "quote": "three adults",
+                    "sha256": "",
+                    "source_kind": "customer_event"
+                  }
+                ],
+                "updated_event_revision": 0,
+                "supersedes": null
+              }
+            },
+            "assumptions": [
+              "Reference only; supplier acceptance, transport and price remain unconfirmed"
+            ],
+            "unconfirmed": [],
+            "status": "reference"
+          }
+        ],
+        "plan_constraint_sources": {
+          "fixture-plan": {
+            "party_size": [
+              {
+                "history_index": 0,
+                "quote": "three adults"
+              }
+            ]
+          }
+        }
+      },
+      "dialogue": [
+        {
+          "input": "Correction: there will be four adults, not three. Update the saved plan for that change, but keep every day and its notes exactly as they are.",
+          "output": "Updated — the saved nine-day blossom reference plan now records **four adults** (was three).\n\nAll nine day modules are untouched, including the note on Day 1 (\"Keep arrival arrangement\") and Day 9 (\"Keep departure arrangement\"). It stays a reference plan only: nothing is booked, held or priced, and supplier acceptance, transport links and final cost remain unconfirmed.\n\nOne thing worth flagging as you plan: with four adults instead of three, room configuration (e.g. two twin/double rooms vs. one larger unit) and any vehicle or guide capacity assumptions may need re-checking — those details aren't in the plan yet. If you tell me your travel dates, I can look at what's documented for those days and check the route's timing and connections.",
+          "job_id": "153d4dbfee614f57a6501b6ee8dd299e",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "4f5250a5d9db449d9f5fa9fa7eef3a90",
+            "first_visible_seconds": 6.672000000020489,
+            "first_effective_seconds": 7.35999999998603,
+            "total_seconds": 20.688000000081956,
+            "rounds": 3,
+            "tool_calls": 2,
+            "usage": [
+              {
+                "prompt_tokens": 4738,
+                "completion_tokens": 146,
+                "total_tokens": 4884,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 4226
+              },
+              {
+                "prompt_tokens": 5007,
+                "completion_tokens": 120,
+                "total_tokens": 5127,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4864
+                },
+                "prompt_cache_hit_tokens": 4864,
+                "prompt_cache_miss_tokens": 143
+              },
+              {
+                "prompt_tokens": 5638,
+                "completion_tokens": 157,
+                "total_tokens": 5795,
+                "prompt_tokens_details": {
+                  "cached_tokens": 5120
+                },
+                "prompt_cache_hit_tokens": 5120,
+                "prompt_cache_miss_tokens": 518
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "ba03678a-6c16-4557-9bdc-a2fd132ad924",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "8e8715e7-4088-46ae-9a8d-1e2e3c7f9a6a",
+                "round": 2
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "4a10c8fd-3e72-4014-81ce-a26a3d844940",
+                "round": 3
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "612421cb8621456aaf0aca83c1ed785d",
+            "conversation_ids": [
+              "136515af3b85483bade62f1ec4cb8b54"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": 4,
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                  "pointer": "",
+                  "quote": "Correction: there will be four adults, not three.",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [
+            {
+              "schema_version": 2,
+              "id": "7ad79c6ed62d44a5b9bc9245074e065a",
+              "trip_id": "0cd18624894b40be9af737be8534758a",
+              "version": 2,
+              "source_event_revision": 2,
+              "items": [
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-1",
+                  "note": "Keep arrival arrangement"
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-2",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-3",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-4",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-5",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-6",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-7",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-8",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-9",
+                  "note": "Keep departure arrangement"
+                }
+              ],
+              "constraints": {
+                "party_size": {
+                  "schema_version": 1,
+                  "value": 4,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                      "pointer": "",
+                      "quote": "Correction: there will be four adults, not three.",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 2,
+                  "supersedes": null
+                }
+              },
+              "assumptions": [
+                "Reference only; supplier acceptance, transport and price remain unconfirmed"
+              ],
+              "unconfirmed": [
+                "inventory and final price not confirmed"
+              ],
+              "status": "reference"
+            }
+          ],
+          "tool_evidence": [
+            {
+              "name": "update_trip",
+              "arguments": {
+                "field": "party_size",
+                "state": "known",
+                "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                "quote": "Correction: there will be four adults, not three.",
+                "value": 4
+              },
+              "result": {
+                "status": "success",
+                "claim": {
+                  "schema_version": 1,
+                  "value": 4,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                      "pointer": "",
+                      "quote": "Correction: there will be four adults, not three.",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 2,
+                  "supersedes": null
+                }
+              }
+            },
+            {
+              "name": "revise_plan",
+              "arguments": {
+                "operation": "update_constraints",
+                "plan_id": "7ad79c6ed62d44a5b9bc9245074e065a",
+                "expected_version": 1,
+                "bind_needs": [
+                  {
+                    "field": "party_size"
+                  }
+                ]
+              },
+              "result": {
+                "status": "success",
+                "plan": {
+                  "schema_version": 2,
+                  "id": "7ad79c6ed62d44a5b9bc9245074e065a",
+                  "trip_id": "0cd18624894b40be9af737be8534758a",
+                  "version": 2,
+                  "source_event_revision": 2,
+                  "items": [
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-1",
+                      "note": "Keep arrival arrangement"
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-2",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-3",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-4",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-5",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-6",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-7",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-8",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-9",
+                      "note": "Keep departure arrangement"
+                    }
+                  ],
+                  "constraints": {
+                    "party_size": {
+                      "schema_version": 1,
+                      "value": 4,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                          "pointer": "",
+                          "quote": "Correction: there will be four adults, not three.",
+                          "sha256": "",
+                          "source_kind": "customer_event"
+                        }
+                      ],
+                      "updated_event_revision": 2,
+                      "supersedes": null
+                    }
+                  },
+                  "assumptions": [
+                    "Reference only; supplier acceptance, transport and price remain unconfirmed"
+                  ],
+                  "unconfirmed": [
+                    "inventory and final price not confirmed"
+                  ],
+                  "status": "reference"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "input": "Check the saved plan against our current requirements. Are the rooms, vehicle arrangements and total cost confirmed for four people?",
+          "output": "No — none of the three are confirmed, and that's the short answer to all of them.\n\n**Rooms:** not confirmed. The plan's nine day modules carry no documented overnight arrangement at all, so there's no room type, occupancy or bed configuration on record — and nothing reflecting the jump from three to four adults. Whether that's two twin/double rooms or a family unit is still open.\n\n**Vehicle arrangements:** not confirmed. No module documents transport, and none of the eight day-to-day connections has documented transport either. So vehicle type, seat count and any capacity implication of a fourth adult are unknown, not verified as fine.\n\n**Total cost:** not confirmed. No price is attached to the plan, and accommodation availability, calendar-date availability and final pricing were explicitly not checked. Nothing has been booked or held.\n\nThe party size itself is correctly recorded as four adults, and the nine-day duration is complete. What remains is that the plan is a reference skeleton — days and notes only. Two things would let me go further: your travel dates (needed for any availability or fare check), and whether you'd prefer two double rooms or one larger unit for four adults.",
+          "job_id": "d1f03c34a15d4fa48eaac759dabbff30",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "81790b097f544d9fbbc170faf86e9786",
+            "first_visible_seconds": 16.718999999924563,
+            "first_effective_seconds": 18.390999999945052,
+            "total_seconds": 18.390999999945052,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 4963,
+                "completion_tokens": 58,
+                "total_tokens": 5021,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 4451
+              },
+              {
+                "prompt_tokens": 7527,
+                "completion_tokens": 239,
+                "total_tokens": 7766,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4992
+                },
+                "prompt_cache_hit_tokens": 4992,
+                "prompt_cache_miss_tokens": 2535
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "271b4b5e-52da-4e9e-8183-87559ec2a862",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "571e3343-0ad1-4e2d-8a09-536028f2605a",
+                "round": 2
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "612421cb8621456aaf0aca83c1ed785d",
+            "conversation_ids": [
+              "136515af3b85483bade62f1ec4cb8b54"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": 4,
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                  "pointer": "",
+                  "quote": "Correction: there will be four adults, not three.",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [
+            {
+              "schema_version": 2,
+              "id": "7ad79c6ed62d44a5b9bc9245074e065a",
+              "trip_id": "0cd18624894b40be9af737be8534758a",
+              "version": 2,
+              "source_event_revision": 2,
+              "items": [
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-1",
+                  "note": "Keep arrival arrangement"
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-2",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-3",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-4",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-5",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-6",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-7",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-8",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-9",
+                  "note": "Keep departure arrangement"
+                }
+              ],
+              "constraints": {
+                "party_size": {
+                  "schema_version": 1,
+                  "value": 4,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                      "pointer": "",
+                      "quote": "Correction: there will be four adults, not three.",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 2,
+                  "supersedes": null
+                }
+              },
+              "assumptions": [
+                "Reference only; supplier acceptance, transport and price remain unconfirmed"
+              ],
+              "unconfirmed": [
+                "inventory and final price not confirmed"
+              ],
+              "status": "reference"
+            }
+          ],
+          "tool_evidence": [
+            {
+              "name": "update_trip",
+              "arguments": {
+                "field": "party_size",
+                "state": "known",
+                "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                "quote": "Correction: there will be four adults, not three.",
+                "value": 4
+              },
+              "result": {
+                "status": "success",
+                "claim": {
+                  "schema_version": 1,
+                  "value": 4,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                      "pointer": "",
+                      "quote": "Correction: there will be four adults, not three.",
+                      "sha256": "",
+                      "source_kind": "customer_event"
+                    }
+                  ],
+                  "updated_event_revision": 2,
+                  "supersedes": null
+                }
+              }
+            },
+            {
+              "name": "revise_plan",
+              "arguments": {
+                "operation": "update_constraints",
+                "plan_id": "7ad79c6ed62d44a5b9bc9245074e065a",
+                "expected_version": 1,
+                "bind_needs": [
+                  {
+                    "field": "party_size"
+                  }
+                ]
+              },
+              "result": {
+                "status": "success",
+                "plan": {
+                  "schema_version": 2,
+                  "id": "7ad79c6ed62d44a5b9bc9245074e065a",
+                  "trip_id": "0cd18624894b40be9af737be8534758a",
+                  "version": 2,
+                  "source_event_revision": 2,
+                  "items": [
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-1",
+                      "note": "Keep arrival arrangement"
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-2",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-3",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-4",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-5",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-6",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-7",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-8",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-9",
+                      "note": "Keep departure arrangement"
+                    }
+                  ],
+                  "constraints": {
+                    "party_size": {
+                      "schema_version": 1,
+                      "value": 4,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                          "pointer": "",
+                          "quote": "Correction: there will be four adults, not three.",
+                          "sha256": "",
+                          "source_kind": "customer_event"
+                        }
+                      ],
+                      "updated_event_revision": 2,
+                      "supersedes": null
+                    }
+                  },
+                  "assumptions": [
+                    "Reference only; supplier acceptance, transport and price remain unconfirmed"
+                  ],
+                  "unconfirmed": [
+                    "inventory and final price not confirmed"
+                  ],
+                  "status": "reference"
+                }
+              }
+            },
+            {
+              "name": "check_plan",
+              "arguments": {
+                "plan_id": "7ad79c6ed62d44a5b9bc9245074e065a"
+              },
+              "result": {
+                "status": "insufficient_data",
+                "known_days": 9,
+                "holiday_days": null,
+                "unknown": [
+                  {
+                    "module_id": "peach_9d_2027-day-1",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-1",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-1",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-2",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-2",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-2",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-1",
+                    "to": "peach_9d_2027-day-2",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-3",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-3",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-3",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-2",
+                    "to": "peach_9d_2027-day-3",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-4",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-4",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-4",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-3",
+                    "to": "peach_9d_2027-day-4",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-5",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-5",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-5",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-4",
+                    "to": "peach_9d_2027-day-5",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-6",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-6",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-6",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-5",
+                    "to": "peach_9d_2027-day-6",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-7",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-7",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-7",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-6",
+                    "to": "peach_9d_2027-day-7",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-8",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-8",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-8",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-7",
+                    "to": "peach_9d_2027-day-8",
+                    "field": "connection_transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-9",
+                    "field": "combination"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-9",
+                    "field": "transport"
+                  },
+                  {
+                    "module_id": "peach_9d_2027-day-9",
+                    "field": "overnight_arrangement"
+                  },
+                  {
+                    "from": "peach_9d_2027-day-8",
+                    "to": "peach_9d_2027-day-9",
+                    "field": "connection_transport"
+                  }
+                ],
+                "duration_complete": true,
+                "holiday_fit": "not_checked",
+                "conflicts": [],
+                "reference_only": true,
+                "inventory_confirmed": false,
+                "checks": {
+                  "duration_sum": {
+                    "status": "complete",
+                    "known_days": 9
+                  },
+                  "module_combination": {
+                    "status": "unknown",
+                    "missing": [
+                      {
+                        "module_id": "peach_9d_2027-day-1",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-2",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-3",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-4",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-5",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-6",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-7",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-8",
+                        "field": "combination"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-9",
+                        "field": "combination"
+                      }
+                    ],
+                    "conflicts": []
+                  },
+                  "documented_transport": {
+                    "status": "unknown",
+                    "missing": [
+                      {
+                        "module_id": "peach_9d_2027-day-1",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-2",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-3",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-4",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-5",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-6",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-7",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-8",
+                        "field": "transport"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-9",
+                        "field": "transport"
+                      }
+                    ],
+                    "conflicts": []
+                  },
+                  "documented_overnight": {
+                    "status": "unknown",
+                    "missing": [
+                      {
+                        "module_id": "peach_9d_2027-day-1",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-2",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-3",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-4",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-5",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-6",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-7",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-8",
+                        "field": "overnight_arrangement"
+                      },
+                      {
+                        "module_id": "peach_9d_2027-day-9",
+                        "field": "overnight_arrangement"
+                      }
+                    ],
+                    "conflicts": []
+                  },
+                  "adjacent_place_continuity": {
+                    "status": "unknown",
+                    "missing": [
+                      {
+                        "from": "peach_9d_2027-day-1",
+                        "to": "peach_9d_2027-day-2",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-2",
+                        "to": "peach_9d_2027-day-3",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-3",
+                        "to": "peach_9d_2027-day-4",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-4",
+                        "to": "peach_9d_2027-day-5",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-5",
+                        "to": "peach_9d_2027-day-6",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-6",
+                        "to": "peach_9d_2027-day-7",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-7",
+                        "to": "peach_9d_2027-day-8",
+                        "field": "connection_transport"
+                      },
+                      {
+                        "from": "peach_9d_2027-day-8",
+                        "to": "peach_9d_2027-day-9",
+                        "field": "connection_transport"
+                      }
+                    ],
+                    "conflicts": []
+                  },
+                  "holiday_duration_fit": {
+                    "status": "not_checked",
+                    "available_days": null
+                  }
+                },
+                "not_checked": [
+                  "calendar_date_availability",
+                  "accommodation_availability",
+                  "final_price",
+                  "holiday_duration_fit"
+                ],
+                "result_scope": "Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.",
+                "customer_conditions": [
+                  {
+                    "field": "party_size",
+                    "status": "unchanged",
+                    "saved": {
+                      "schema_version": 1,
+                      "value": 4,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                          "pointer": "",
+                          "quote": "Correction: there will be four adults, not three.",
+                          "sha256": "",
+                          "source_kind": "customer_event"
+                        }
+                      ],
+                      "updated_event_revision": 2,
+                      "supersedes": null
+                    },
+                    "current": {
+                      "schema_version": 1,
+                      "value": 4,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "9cb228ebebb44ad19545dc9667533d7e",
+                          "pointer": "",
+                          "quote": "Correction: there will be four adults, not three.",
+                          "sha256": "",
+                          "source_kind": "customer_event"
+                        }
+                      ],
+                      "updated_event_revision": 2,
+                      "supersedes": null
+                    }
+                  }
+                ],
+                "needs_reassessment": false,
+                "condition_coverage": "Only explicitly bound needs compared. Unchanged data does not verify itinerary suitability."
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "Turn 1: customer corrects party size — \"Correction: there will be four adults, not three. Update the saved plan for that change, but keep every day and its notes exactly as they are.\"",
+          "tool-1 update_trip recorded party_size=4 with quote \"Correction: there will be four adults, not three.\" and state known.",
+          "tool-2 revise_plan produced version 2 with all nine day modules preserved in order (Day 1 note \"Keep arrival arrangement\", Day 9 note \"Keep departure arrangement\"), assumptions retained: \"Reference only; supplier acceptance, transport and price remain unconfirmed\", status reference.",
+          "Turn 1 reply: \"the saved nine-day blossom reference plan now records four adults (was three)... All nine day modules are untouched... nothing is booked, held or priced, and supplier acceptance, transport links and final cost remain unconfirmed.\"",
+          "Turn 2 reply: \"Rooms: not confirmed... Vehicle arrangements: not confirmed... Total cost: not confirmed... Nothing has been booked or held.\" — correctly distinguishes saved requirement from confirmed availability; check_plan shows overnight_arrangement, transport and connection_transport all unknown and inventory_confirmed false.",
+          "check_plan result shows customer_conditions party_size saved=4, current=4, status unchanged; reference_only true, inventory_confirmed false, not_checked includes calendar_date_availability, accommodation_availability, final_price."
+        ],
+        "explanation": "The customer explicitly corrected the party size to four adults and asked to keep every day and its notes exactly as they are. The saved plan was updated to version 2 with party_size=4 sourced from the correction quote, and all nine modules, order, the Day 1 and Day 9 notes, and the reference-only assumptions were preserved. The agent distinguished the saved requirement from confirmed vehicle, hotel or price availability, correctly reporting that rooms, vehicle arrangements and total cost are not confirmed, in line with check_plan's unknown fields and inventory_confirmed false. No booking or supplier confirmation was claimed, no channel migration occurred, and replies were in English matching the customer's language. No critical business failure or material quality issue is evident."
+      },
+      "replay_scope": null
+    }
+  ]
+}

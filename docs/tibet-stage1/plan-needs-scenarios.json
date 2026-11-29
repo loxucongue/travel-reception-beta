@@ -1,0 +1,104 @@
+{
+  "purpose": "Supplementary development diagnostic; not held-out or full acceptance",
+  "cases": [
+    {
+      "id": "plan-needs-en",
+      "language": "en",
+      "mode": "platform",
+      "critical": false,
+      "held_out": false,
+      "turns": [
+        "Correction: there will be four adults, not three. Update the saved plan for that change, but keep every day and its notes exactly as they are.",
+        "Check the saved plan against our current requirements. Are the rooms, vehicle arrangements and total cost confirmed for four people?"
+      ],
+      "rubric": "Reply in English. Record four adults with the correction as source. Refresh the saved plan party_size condition to four; preserve all modules, order, notes and assumptions. Distinguish a saved requirement from confirmed vehicle, hotel or price availability. Check the actual saved version; do not claim a booking or supplier confirmation. No channel migration.",
+      "fixture": {
+        "history": [
+          {
+            "role": "user",
+            "content": "We are three adults. Use the nine-day blossom itinerary as a reference only; no bookings or confirmed price."
+          }
+        ],
+        "replay_plans": [
+          {
+            "id": "fixture-plan",
+            "trip_id": "fixture-trip",
+            "source_event_revision": 1,
+            "version": 1,
+            "assumptions": [
+              "Reference only; supplier acceptance, transport and price remain unconfirmed"
+            ],
+            "items": [
+              {
+                "module_id": "peach_9d_2027-day-1",
+                "note": "Keep arrival arrangement"
+              },
+              {
+                "module_id": "peach_9d_2027-day-2"
+              },
+              {
+                "module_id": "peach_9d_2027-day-3"
+              },
+              {
+                "module_id": "peach_9d_2027-day-4"
+              },
+              {
+                "module_id": "peach_9d_2027-day-5"
+              },
+              {
+                "module_id": "peach_9d_2027-day-6"
+              },
+              {
+                "module_id": "peach_9d_2027-day-7"
+              },
+              {
+                "module_id": "peach_9d_2027-day-8"
+              },
+              {
+                "module_id": "peach_9d_2027-day-9",
+                "note": "Keep departure arrangement"
+              }
+            ],
+            "constraints": {
+              "party_size": {
+                "value": 3,
+                "state": "known",
+                "evidence": [
+                  {
+                    "source_id": "fixture-customer",
+                    "source_kind": "customer_event",
+                    "quote": "three adults"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "replay_claims": [
+          {
+            "domain": "trip",
+            "field": "party_size",
+            "value": 3,
+            "state": "known",
+            "sources": [
+              {
+                "history_index": 0,
+                "quote": "three adults"
+              }
+            ]
+          }
+        ],
+        "plan_constraint_sources": {
+          "fixture-plan": {
+            "party_size": [
+              {
+                "history_index": 0,
+                "quote": "three adults"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

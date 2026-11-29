@@ -111,6 +111,59 @@ def test_typed_needs_and_source_evidence(context):
     with pytest.raises(ValueError): execute(context,'update_trip',{**args,'quote':'six'},'wrong-source')
 
 
+def test_plan_binds_selected_customer_needs_and_reports_later_changes(context):
+    execute(context,'update_trip',{'field':'party_size','value':3,'state':'known',
+        'source_id':'message','quote':'3 adults'},'record-three')
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b'],
+        'bind_needs':[{'field':'party_size'}]},'plan-three')['plan']
+    assert list(plan['constraints'])==['party_size']
+    assert plan['constraints']['party_size']['value']==3
+    assert plan['constraints']['party_size']['evidence'][0]['source_id']=='message'
+    factory,_=context
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'Actually four adults.'},owner='session',id='correction')
+        db.commit()
+    execute(context,'update_trip',{'field':'party_size','value':4,'state':'known',
+        'source_id':'correction','quote':'four adults'},'record-four')
+    check=execute(context,'check_plan',{'plan_id':plan['id']},'check-old')
+    assert check['checks']['adjacent_place_continuity']['status']=='unknown'
+    assert check['checks']['module_combination']['status']=='unknown'
+    assert check['checks']['documented_overnight']['status']=='unknown'
+    assert check['checks']['holiday_duration_fit']['status']=='not_checked'
+    assert check['needs_reassessment']
+    assert check['customer_conditions'][0]['status']=='changed'
+    assert check['customer_conditions'][0]['saved']['value']==3
+    assert check['customer_conditions'][0]['current']['value']==4
+    with factory() as db:assert db.get(Record,plan['id']).payload==plan
+    refreshed=execute(context,'revise_plan',{'operation':'update_constraints','plan_id':plan['id'],
+        'expected_version':1,'bind_needs':[{'field':'party_size'}]},'refresh')['plan']
+    assert refreshed['items']==plan['items'] and refreshed['version']==2
+    assert refreshed['constraints']['party_size']['value']==4
+    assert not execute(context,'check_plan',{'plan_id':plan['id']},'check-current')['needs_reassessment']
+
+
+def test_missing_need_does_not_create_a_plan_or_invent_a_customer_condition(context):
+    result=execute(context,'revise_plan',{'operation':'create','module_ids':['a'],
+        'bind_needs':[{'field':'duration'}]},'missing-duration')
+    assert result=={'status':'insufficient_data','missing':['recorded_need:duration']}
+    factory,_=context
+    with factory() as db:
+        assert not list(db.scalars(select(Record).where(Record.kind=='travel_plan')))
+
+
+def test_plan_does_not_promote_inferred_preference_to_hard_customer_fact(context):
+    execute(context,'update_trip',{'field':'interests','topic':'pace','state':'inferred',
+        'value':'slow','source_id':'message','quote':'3 adults'},'inferred-example')
+    # Whether this inference is sensible is judged by model/quality review, not by this storage test.
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a'],
+        'bind_needs':[{'field':'interests','topic':'pace'}]},'soft-plan')['plan']
+    assert plan['constraints']['interests:pace']['state']=='inferred'
+    assert plan['constraints']['interests:pace']['evidence'][0]['quote']=='3 adults'
+    with pytest.raises(ValueError,match='no itinerary edit'):
+        execute(context,'revise_plan',{'operation':'update_constraints','plan_id':plan['id'],
+            'expected_version':1,'position':0,'bind_needs':[{'field':'interests','topic':'pace'}]},'bad-refresh')
+
+
 def test_contact_policy_does_not_depend_on_output_language(context):
     result=execute(context,'schedule_followup',{'purpose':'contact_invitation','due_at':'2027-01-01T10:00:00+08:00'})
     assert result['reason']=='service_mode_disallows_proactive_contact'

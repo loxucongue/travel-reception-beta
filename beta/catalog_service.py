@@ -237,15 +237,27 @@ class CatalogService:
             if known_days > holiday_days:
                 holiday_fit='exceeds_available_days'
                 conflicts.append({'field': 'holiday_days', 'minimum_known_days': known_days})
+        def check_result(fields):
+            missing=[item for item in unknown if item['field'] in fields or item['field']=='approved_module']
+            failed=[item for item in conflicts if item['field'] in fields]
+            return {'status':'conflict' if failed else 'unknown' if missing else 'supported_by_available_records',
+                    'missing':missing,'conflicts':failed}
+        checks={
+            'duration_sum':{'status':'complete' if duration_complete else 'partial','known_days':known_days},
+            'module_combination':check_result({'combination'}),
+            'documented_transport':check_result({'transport'}),
+            'documented_overnight':check_result({'overnight_arrangement'}),
+            'adjacent_place_continuity':check_result({'connection_transport'}),
+            'holiday_duration_fit':{'status':holiday_fit,'available_days':holiday_days},
+        }
         return {'status': 'not_applicable' if conflicts else ('insufficient_data' if unknown else 'success'),
                 'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
                 'duration_complete':duration_complete,'holiday_fit':holiday_fit,
                 'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False,
-                'checked_scope':['duration_sum', 'module_combination', 'documented_transport', 'documented_overnight', 'adjacent_place_continuity',
-                    *(['holiday_duration_fit'] if holiday_days is not None else [])],
+                'checks':checks,
                 'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price',
                     *(['holiday_duration_fit'] if holiday_days is None else [])],
-                'result_scope':'Status covers only checked_scope, not booking readiness or all customer requirements.'}
+                'result_scope':'Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.'}
 
     def present(self, ids, reasons, kind, dimensions=None):
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
