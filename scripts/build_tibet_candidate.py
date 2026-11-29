@@ -1,5 +1,6 @@
 """Tibet-only new-schema artifact. Source archive/review pack remain intact."""
 import json
+import re
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -8,9 +9,33 @@ from scripts.migrate_catalog_v2 import convert
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def explicit_daily_blocks(text, expected_days, evidence):
+    """Parse standalone D1/D2 source headings only; do not infer daily boundaries."""
+    headings = list(re.finditer(r'^D([1-9][0-9]*)\s*$', text, re.MULTILINE))
+    if [int(m[1]) for m in headings] != list(range(1, expected_days + 1)):
+        return []
+    days = []
+    for index, match in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        raw = text[match.end():end].strip()
+        if not raw:
+            return []
+        days.append({'day': index + 1, 'activities': raw, 'raw_day_text': True,
+                     'evidence': evidence})
+    return days
+
+
 def build():
     raw = json.loads((ROOT/'seed/catalog-separated.json').read_text(encoding='utf8'))
     routes = [r for r in raw['routes'] if r['destinations'] == ['西藏']]
+    for route in routes:
+        if route.get('itinerary_days'):
+            continue
+        candidates = [explicit_daily_blocks(f['text'], route['days'], f['evidence'])
+                      for f in route['facts']]
+        candidates = [c for c in candidates if c]
+        if len(candidates) == 1:
+            route['itinerary_days'] = candidates[0]
     ids = {r['id'] for r in routes}
     offers = [p for p in raw['offers'] if p['route_id'] in ids]
     materials = json.loads((ROOT/'seed/materials.json').read_text(encoding='utf8'))

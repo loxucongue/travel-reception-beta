@@ -47,7 +47,7 @@ def convert(legacy, materials):
                 summary=day['activities'],supplier_id='legacy-operator',destination_ids=dest_ids,evidence=day['evidence'],
                 source_version=route['source_version'],status='approved' if route.get('itinerary_status')=='reviewed' else 'imported',
                 duration_days={'state':'known','value':1,'evidence':day['evidence']},overnight=day.get('overnight_city',{}),
-                transport=day.get('transport_duration',{}),facts=[CatalogFact(id=id+'-activities',key='activities',value=day['activities'],
+                transport=day.get('transport_duration',{}),facts=[CatalogFact(id=id+'-activities',key='raw_day_text' if day.get('raw_day_text') else 'activities',value=day['activities'],
                     evidence=day['evidence'],audience='customer',status='approved' if route.get('itinerary_status')=='reviewed' else 'imported')]))
         entities.append(Entity(id=route['id'],kind='route',names={'zh':route['name']},aliases=route['aliases'],
             supplier_id='legacy-operator',destination_ids=dest_ids,evidence=[evidence],source_version=route['source_version'],

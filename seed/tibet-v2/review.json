@@ -202,9 +202,5 @@
   {
     "route_id": "tibet_winter_8d",
     "reason": "daily itinerary not extracted; do not invent modules"
-  },
-  {
-    "route_id": "tibet_ali_15d",
-    "reason": "daily itinerary not extracted; do not invent modules"
   }
 ]

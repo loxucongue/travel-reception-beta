@@ -1,5 +1,5 @@
 import json
-from scripts.build_tibet_candidate import build, ROOT
+from scripts.build_tibet_candidate import build, ROOT, explicit_daily_blocks
 from beta.catalog import customer_catalog
 from datetime import date
 
@@ -24,7 +24,7 @@ def test_tibet_graph_is_isolated_unapproved_and_price_conditions_preserved():
         assert str(price.amount)==original['per_person']
         assert price.status=='imported'
         assert price.eligibility.status=='imported'
-    assert sum(r['reason'].startswith('daily itinerary') for r in reviews)==4
+    assert sum(r['reason'].startswith('daily itinerary') for r in reviews)==3
     assert all(e.combination=='unknown' for e in graph.entities if e.kind=='module')
 
 
@@ -38,3 +38,18 @@ def test_fact_candidates_are_exact_spans_of_original_text():
             pointer=fact.evidence[0].pointer
             index=int(pointer.split('/')[-1])
             assert fact.value in originals[entity.id]['facts'][index]['text']
+
+
+def test_explicit_day_parser_does_not_invent_boundaries_or_accommodation():
+    evidence=[{'source_id':'original','source_kind':'business_document'}]
+    assert not explicit_daily_blocks('D1\nArrival\nD3\nDeparture',3,evidence)
+    assert not explicit_daily_blocks('Visit D1 mountain, then a lake',2,evidence)
+    assert not explicit_daily_blocks('D1\nA\nD2\n',2,evidence)
+    days=explicit_daily_blocks('D1\nArrival\nHotel TBD\nD2\nDeparture',2,evidence)
+    assert days[0]['activities']=='Arrival\nHotel TBD'
+    assert 'overnight_city' not in days[0]
+    graph,_=build()
+    modules=[e for e in graph.entities if e.id.startswith('tibet_ali_15d-day-')]
+    assert len(modules)==15
+    assert all(e.overnight.state=='unknown' and e.transport.state=='unknown' for e in modules)
+    assert all(e.facts[0].key=='raw_day_text' for e in modules)
