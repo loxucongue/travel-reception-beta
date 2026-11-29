@@ -1,0 +1,31 @@
+{
+  "database": "isolated local PostgreSQL 16",
+  "schema": "approval_probe_0971d3c4000a434d83d920d226891a26",
+  "cases": [
+    {
+      "first": "review",
+      "lock_wait_observed": true,
+      "statuses": [
+        200,
+        409
+      ],
+      "final_revision": 2,
+      "eligible": false,
+      "approval_audits": 0
+    },
+    {
+      "first": "approve",
+      "lock_wait_observed": true,
+      "statuses": [
+        200,
+        409
+      ],
+      "final_revision": 2,
+      "eligible": true,
+      "approval_audits": 1
+    }
+  ],
+  "real_model_calls": 0,
+  "production_touched": false,
+  "public_deployment": false
+}

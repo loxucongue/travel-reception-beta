@@ -10,10 +10,10 @@
   "tests": {
     "targeted": "5 passed",
     "full": "360 passed in 113.76s",
-    "frontend": "TypeScript and Vite build passed"
+    "frontend": "TypeScript and Vite build passed",
+    "postgres_concurrency": "Two real API races on isolated PostgreSQL: review-first and approval-first; observed lock waiting; both stale operations rejected with 409; no duplicate audit"
   },
   "limits": [
-    "SQLite test verifies stale-page rejection and persisted audit, not live PostgreSQL simultaneous request scheduling.",
     "No browser or public deployment validation in this change yet.",
     "Existing model quality failures still prevent overall acceptance."
   ],
