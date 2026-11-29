@@ -1,33 +1,5 @@
-import React,{useEffect,useState} from 'react';
-type Doc={id:string;revision:number;data:any};
-const statuses:Record<string,string>={imported:'已导入 · 待审核',reviewed:'已审核',approved:'已批准',candidate:'候选 · 待审核',conflict:'存在冲突',retired:'已停用'};
-const statusLabel=(value:string)=>statuses[value]||value||'已保存';
-const labels:Record<string,string>={route:'线路',material:'素材',offer:'价格',scenario:'场景案例',customer:'客户',trip:'旅行需求'};
-async function api(path:string,method='GET',data?:unknown){const r=await fetch('/__reception_beta/api'+path,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b}
-export function MaterialPreview({data,url}:{data:any,url:string}){
- if(!data?.available||!url.startsWith('/__reception_beta/api/'))return null;
- return <figure>{['image/png','image/jpeg','image/webp','image/gif'].includes(data.mime_type)?<img style={{maxWidth:'100%',maxHeight:400,objectFit:'contain'}} src={url} alt={data.title} loading="lazy"/>:<a href={url} target="_blank" rel="noreferrer">查看{data.title}</a>}<figcaption>{data.title} · 演练素材</figcaption></figure>
-}
+import React from 'react';
 export function RouteAnnotationScope({routes,ids,onChange}:{routes:any[],ids:string[],onChange:(ids:string[])=>void}){
  if(!routes.length)return null;
  return <fieldset><legend>这次标注适用的产品或模块</legend><p>产品事实请明确选择适用对象；通用沟通方法可不选，系统不会据此自动修改所有产品事实。</p>{routes.map(r=><label className="check" key={r.id}><input type="checkbox" checked={ids.includes(r.id)} onChange={e=>onChange(e.target.checked?[...ids,r.id]:ids.filter(id=>id!==r.id))}/>{r.names.zh||r.names.en||r.id}</label>)}</fieldset>
-}
-export function RouteBinding({ids,onChange}:{ids:string[],onChange:(ids:string[])=>void}){
- const [routes,setRoutes]=useState<Doc[]>([]),[error,setError]=useState('');
- useEffect(()=>{api('/domain/route?limit=200').then(setRoutes).catch(e=>setError(String(e)))},[]);
- return <fieldset><legend>本版本绑定的线路</legend><p>待审核线路只能编译为演练候选；正式版本需完成资料审核。每次编译固定所选资料版本。</p>{error&&<p role="alert">{error}</p>}{routes.map(r=><label className="check" key={r.id}><input type="checkbox" checked={ids.includes(r.id)} onChange={e=>onChange(e.target.checked?[...ids,r.id]:ids.filter(id=>id!==r.id))}/>{r.data.name} · {statusLabel(r.data.status)}</label>)}{!routes.some(r=>r.data.status==='reviewed')&&<p>尚无审核完成的线路。</p>}</fieldset>
-}
-function ApprovalButton({kind,item,busy,onApproved}:{kind:string,item:Doc,busy:boolean,onApproved:(item:Doc)=>Promise<void>}){
- if(!['offer','scenario'].includes(kind))return null;
- return <button disabled={busy||['approved','conflict','retired'].includes(item.data.status)} onClick={()=>void onApproved(item)}>审核通过{labels[kind]}</button>
-}
-export function DomainEditor({role,error}:{role:string,error:(s:string)=>void}){
- const [kind,setKind]=useState('route'),[items,setItems]=useState<Doc[]>([]),[selected,setSelected]=useState<Doc|null>(null),[draft,setDraft]=useState(''),[schemas,setSchemas]=useState<any>({}),[busy,setBusy]=useState(false),[offset,setOffset]=useState(0);
- const canEdit=role!=='annotator'||['customer','trip'].includes(kind);
- async function run(fn:()=>Promise<void>){setBusy(true);try{await fn()}catch(e){error(String(e))}finally{setBusy(false)}}
- async function refresh(){setItems(await api(`/domain/${kind}?offset=${offset}&limit=50`))}
- useEffect(()=>{let active=true;api('/domain/schemas').then(x=>{if(active)setSchemas(x)}).catch(e=>error(String(e)));return()=>{active=false}},[]);
- useEffect(()=>{let active=true;setSelected(null);setDraft('');api(`/domain/${kind}?offset=${offset}&limit=50`).then(x=>{if(active)setItems(x)}).catch(e=>error(String(e)));return()=>{active=false}},[kind,offset]);
- function select(item:Doc){setSelected(item);setDraft(JSON.stringify(item.data,null,2))}
- return <section className="panel"><p>客户与旅行需求分开维护；事实、素材、案例和价格分别保存。修改形成草稿，已编译接待版本不会随之改变。</p><div className="controls"><label>数据类别<select aria-label="数据类别" value={kind} onChange={e=>{setKind(e.target.value);setOffset(0)}}>{Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>{canEdit&&<button disabled={busy} onClick={()=>{setSelected(null);setDraft('{}')}}>新建{labels[kind]}</button>}<button disabled={busy} onClick={()=>void run(refresh)}>刷新</button></div><div className="cards">{items.map(item=><article key={item.id}><h3>{item.data.name||item.data.title||item.data.display_name||item.data.id||item.id.slice(0,8)}</h3><p>{statusLabel(item.data.status)} · 版本 {item.revision}</p>{kind==='route'&&<p>{item.data.days}天 · {item.data.facts?.length||0}条事实 · {item.data.modules?.length||0}个介绍模块 · {item.data.unresolved?.length||0}项待核对</p>}{kind==='material'&&<p>{item.data.available?'文件已校验':'文件未就绪'} · {item.data.route_ids?.join(' / ')}</p>}<button onClick={()=>select(item)}>查看{canEdit?' / 编辑':''}</button></article>)}</div>{!items.length&&<p>此类别暂无资料。</p>}<div className="controls"><button disabled={!offset} onClick={()=>setOffset(Math.max(0,offset-50))}>上一页</button><span>第 {offset/50+1} 页</span><button disabled={items.length<50} onClick={()=>setOffset(offset+50)}>下一页</button></div>{draft&&<div className="editor">{kind==='material'&&selected&&<MaterialPreview data={selected.data} url={'/__reception_beta/api/materials/'+selected.id+'/content'}/>}<h3>{labels[kind]} · {selected?'版本 '+selected.revision:'新建草稿'}</h3>{kind==='trip'&&<p>每项已知需求需要客户原话依据。未定、拒答与未知分别记录；原话属于所关联的会话。</p>}{kind==='route'&&selected?.data.unresolved?.length>0&&<div className="notice">仍有待核对项，不可直接审核发布。请逐项解决来源冲突，不能仅删除提示。</div>}{canEdit?<textarea aria-label="业务数据JSON" rows={24} value={draft} onChange={e=>setDraft(e.target.value)}/>:<pre>{draft}</pre>}{canEdit&&<button disabled={busy} onClick={()=>void run(async()=>{const item=await api('/domain/'+kind+(selected?'/'+selected.id:''),selected?'PUT':'POST',{data:JSON.parse(draft),...(selected?{revision:selected.revision}:{})});select(item);await refresh()})}>保存草稿</button>}{kind==='route'&&selected&&canEdit&&<button disabled={busy||!!selected.data.unresolved?.length} onClick={()=>void run(async()=>{const item=await api(`/domain/route/${selected.id}/review`,'POST',{revision:selected.revision,data:{}});select(item);await refresh()})}>审核线路资料</button>}{selected&&canEdit&&<ApprovalButton kind={kind} item={selected} busy={busy} onApproved={async()=>{await run(async()=>{const item=await api('/domain/'+kind+'/'+selected.id+'/approve','POST',{revision:selected.revision,data:{}});select(item);await refresh()})}}/>}<details><summary>字段与来源要求</summary><pre>{JSON.stringify(schemas[kind],null,2)}</pre></details></div>}</section>
 }

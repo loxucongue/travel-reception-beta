@@ -166,16 +166,11 @@ def test_disabled_capability_removes_dependent_skill():
     assert 'planning' in cfg['skills']
 
 
-def test_structured_price_and_module_validation(env):
+def test_removed_knowledge_endpoints_are_not_available(env):
     c=client(env)
-    base={'title':'Test knowledge','content':'test conditions','type':'price','source':'approved source','destinations':['北京']}
-    assert c.post('/api/knowledge',json=base).status_code==422
-    price={'amount':1000,'currency':'CNY','group_type':'private','min_people':2,'max_people':6,'valid_from':'2027-01-01','valid_until':'2027-12-31','conditions':'adults only; holidays require confirmation'}
-    r=c.post('/api/knowledge',json={**base,'price':price})
-    assert r.status_code==200 and r.json()['data']['status']=='candidate'
-    assert c.post('/api/knowledge',json={**base,'price':{**price,'min_people':9}}).status_code==422
-    assert c.post('/api/knowledge',json={**base,'type':'itinerary_module'}).status_code==422
-    assert c.post('/api/knowledge',json={**base,'type':'itinerary_module','days':2}).status_code==200
+    assert c.post('/api/knowledge',json={}).status_code==404
+    assert c.post('/api/knowledge/old/approve').status_code==404
+    assert c.get('/api/records/knowledge').status_code==404
 
 
 def test_cross_product_knowledge_cannot_enter_release():
