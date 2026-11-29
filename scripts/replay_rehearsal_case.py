@@ -18,6 +18,7 @@ async def main():
     parser.add_argument('--source-job',required=True)
     parser.add_argument('--case',required=True)
     parser.add_argument('--run',action='store_true')
+    parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
     args=parser.parse_args()
     cases=[c for c in evaluation.load_suite() if c['id']==args.case]
     if len(cases)!=1:raise ValueError('Choose one frozen scenario ID')
@@ -37,10 +38,20 @@ async def main():
             else:profiles[profile].pop(field,None)
         profiles['judge']={**profiles[profile],'thinking':'disabled'}
         os.environ['MODEL_PROFILES']=json.dumps(profiles)
+        if args.current_candidate:
+            from scripts.tibet_acceptance import rehearsal_catalog
+            from beta.catalog_release import default_configuration, compile_catalog_release
+            from beta.db import put
+            graph,manifest=rehearsal_catalog()
+            config=default_configuration('targeted-current-candidate')
+            config['provider']=profile
+            config['policy']=release.payload['config']['policy']
+            release=put(db,'release',{**compile_catalog_release(config,graph,trial=True),
+                                      'engineering_manifest':manifest},owner='targeted-replay')
         job=Job(kind='evaluation',dedup_key=uid(),owner='targeted-replay',status='running',payload={
             'release_id':release.id,'judge_provider':'judge','critical_repeats':3,
             'business_time':source.payload['business_time'],'diagnostic_only':True,
-            'source_job':source.id,'source_case':args.case})
+            'source_job':source.id,'source_case':args.case,'current_candidate':args.current_candidate})
         db.add(job);db.commit();jid=job.id
     # Use the same input fixture and immutable release, a fresh isolated session,
     # and new runtime code. The original failure remains intact.

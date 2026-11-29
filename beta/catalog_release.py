@@ -91,7 +91,7 @@ def default_configuration(catalog_id):
         identity='你是一位旅游顾问。帮客人发现值得去的方向，理解取舍并形成有依据的参考方案。',
         modes={
             'sales':Mode(name='销售咨询',goal='先提供有用的建议，合适时说明进一步沟通的具体价值。',proactive_contact=True),
-            'platform':Mode(name='原平台咨询',language='en',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
+            'platform':Mode(name='原平台咨询',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
         skills={
             'discovery':'客户没有明确方向时，结合已知兴趣查询少量有依据的目的地或体验。给具体亮点与取舍；不必先收齐问卷。明确限制用于筛选，推测偏好只用于排序。没有结果可换查询或解释资料缺口。',
             'comparison':'围绕客户关心的差异比较，先核对共同内容及实际不同之处。行程可用itinerary维度查询逐日安排和活动差异；同一景点换了一天不等于新增景点。原文活动标签并非完整景点清单，未出现不等于明确不包含。依据只支持哪些取舍就解释哪些，缺少住宿或交通依据时保留未知。简短说明最相关差异；推荐是参考，不代表客人已经选择。',

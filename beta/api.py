@@ -258,7 +258,7 @@ def create_app(url=None):
             trip=record(db,body.trip_id,'trip')
             if trip.owner!=actor.id and actor.payload['role']=='annotator':raise HTTPException(403)
         else:
-            customer=put(db,'customer',Customer(language=release.payload['config']['modes'][body.mode]['language']).model_dump(mode='json'),owner=actor.id)
+            customer=put(db,'customer',Customer().model_dump(mode='json'),owner=actor.id)
             trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner=actor.id)
             customer.payload={**customer.payload,'trip_ids':[trip.id]}
         r = put(db, "session", {"release_id": release.id, "mode": body.mode, "needs": {},'trip_id':trip.id}, owner=actor.id)

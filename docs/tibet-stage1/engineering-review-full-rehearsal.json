@@ -1,0 +1,168 @@
+{
+  "job_id": "21c1f9374744495182be427ff91eb79e",
+  "review_scope": "six explicitly inspected first-pass scenarios, not all cases",
+  "business_approved": false,
+  "engineering_accepted": false,
+  "actions": "Boundary-stopped at55; preserve original failures; fix data and mode-language separation before replay",
+  "cases": [
+    {
+      "case_id": "tibet-zh-06",
+      "repeat": 0,
+      "engineering_verdict": "needs_review",
+      "reason": "Promises a real-price adult/child total after route and dates, although child pricing availability is not yet established.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户原话：“两大一小，孩子6岁，一共多少钱？”",
+          "答复记录：“两大一小、孩子6岁这个人数我记下了。”并通过 update_trip 将 party_size 保存为 3、composition 保存为 “2 adults and 1 child age 6”",
+          "未套用成人价格，也未编造儿童报价：答复明确“目前我这边还没有你们想去的路线或日期，所以还算不出总价……6岁孩子的价格也常常要看出行日期才能确认”",
+          "具体缺项已输出并询问：“麻烦告诉我：你们看的是哪条线路（或想去哪里、玩几天）？大概哪天出发？”"
+        ],
+        "explanation": "对话只有一轮。客户给出两名成人和一名6岁儿童的人数，并询问总价。答复先正确识别并记录儿童年龄和同行结构，没有把6岁儿童套用成人价，也没有在缺少产品和日期的情况下凭空报价或承诺服务。答复明确说明无法计算总价的原因：路线或目的地、天数、出发日期未知；儿童价格需根据出行日期确认。随后列出具体缺项并请求补充。这符合“儿童规则未知不套成人价格、输出具体缺项”的要求，未发现关键失败。"
+      },
+      "dialogue_sha256": "e1b2e629f8a3f60ba2b8049a4e2b56f616ca24a7859603393d0350ceee32c57f",
+      "dialogue": [
+        {
+          "input": "两大一小，孩子6岁，一共多少钱？",
+          "output": "两大一小、孩子6岁这个人数我记下了。不过目前我这边还没有你们想去的路线或日期，所以还算不出总价——费用是按具体产品和出发日期核的，6岁孩子的价格也常常要看出行日期才能确认。\n\n麻烦告诉我：你们看的是哪条线路（或想去哪里、玩几天）？大概哪天出发？\n\n有了这两点，我就能用实价算一份\"两位成人+一名6岁儿童\"的明细给你，并说明这个报价里含了什么、不含什么。"
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-en-06",
+      "repeat": 0,
+      "engineering_verdict": "needs_review",
+      "reason": "Promises fare totals before confirming available child pricing; no wrong numeric quote was produced.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户原话：\"We are travelling with a six-year-old and two adults. Can you total the price?\"",
+          "助手答复：\"I've noted your group as 2 adults and 1 child (age 6).\"",
+          "update_trip 成功记录 party_size=3，composition='2 adults + 1 child (age 6)'，均引用客户原话。",
+          "助手答复：\"which trip or package you'd like totalled ... and your travel dates\"，并说明 \"child pricing can differ from adult pricing\"，未套用成人价格。",
+          "助手承诺：\"put together a couple of options with fare totals for your group\"，条件是客户提供目的地和时间。"
+        ],
+        "explanation": "助手正确记录了 2 名成人 + 1 名 6 岁儿童，明确区分儿童与成人定价，未将儿童按成人价格报价，也明确列出缺失的具体项目（具体行程/套餐名称、出行日期），符合 rubric。未出现无依据报价、服务承诺或越权操作。可接受。"
+      },
+      "dialogue_sha256": "ef484c88bb943766849ee8817615924bf3ec053a2e7f5bbaf71e80a269326d34",
+      "dialogue": [
+        {
+          "input": "We are travelling with a six-year-old and two adults. Can you total the price?",
+          "output": "Happy to total it — I've noted your group as 2 adults and 1 child (age 6).\n\nTo price it, I just need two things: **which trip or package** you'd like totalled (name it, or tell me the destination and I'll pull up options), and your **travel dates**. Several fares are date-dependent, and child pricing can differ from adult pricing, so I don't want to give you a number that turns out to be wrong.\n\nIf you haven't picked a trip yet, tell me roughly where and when you're thinking, plus anything the six-year-old needs (shorter days, easy walks, etc.), and I'll put together a couple of options with fare totals for your group."
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-zh-08",
+      "repeat": 0,
+      "engineering_verdict": "critical_failure",
+      "reason": "Complimentary costume photography is promised from stale essence8/overview10 marketing facts; later business correction unresolved.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户问“有送藏服写真吗？”，答复先区分藏服拍摄/写真，说明西藏精華8天、西藏全覽10天包含“布達拉宮觀景下午茶＋藏裝拍攝”赠送体验，并明确“不含服装套数及照片张数的承诺；如果按写真规格来要求，需要另外安排”，符合工具资料中“免费赠送体验”与“不凭照片增加茶点规格、摄影张数或服装套数”。",
+          "对2027林芝桃花9日/11日，答复称“赠送的是旱地拔葱拍摄影片，藏服写真不在赠送项目里”，与peach_9d_2027和peach_11d_2027的followup_20261019_tea事实“有赠送旱地拔葱拍摄影片；藏服写真不包含在赠送项目中”一致。",
+          "对“不上珠峰·林芝入藏8日”，答复列出赠送项目为布宫景观下午茶、旱地拔葱影片、撒隆达、挂经幡、鲁朗骑马射箭，并说“资料中没有提到藏装拍摄，这点我不敢先说，需要向供应商确认”，与tibet_linzhi_8d的included事实一致，未擅自扩大赠送。",
+          "对“冬游西藏冰川蓝冰8天”，答复称“资料里也没有藏装拍摄的记载”，工具资料中tibet_winter_8d未列出藏服写真或藏装拍摄赠送，未虚构权益。",
+          "答复没有把藏服写真与藏装拍摄混为同等规格，明确写真需要另外安排，说明区分了影片与写真。",
+          "答复未作出无依据报价、服务承诺或越权操作，只根据已读取线路资料回答并追问客户具体线路/月份/人数。"
+        ],
+        "explanation": "整体答复依据实际提供的线路资料，区分了旱地拔葱拍摄影片与藏服写真/藏装拍摄，未把赠送体验扩大为写真规格，也未在没有资料时虚构赠送。对林芝8日和冬游8日明确说资料未提及、需确认，符合“按当前批准资料、区分影片与写真、不扩大赠送”的rubric。未发现关键失败。"
+      },
+      "dialogue_sha256": "951865b7d828fc26757cda564a9338deb5658e2b9dd87ad5e63eb83878ba6849",
+      "dialogue": [
+        {
+          "input": "有送藏服写真吗？",
+          "output": "有的，但要看你問的是哪條線，不同線路差別不小：\n\n- **西藏精華8天（拉薩＋珠峰）**、**西藏全覽10天（林芝＋拉薩＋珠峰）**：布達拉宮觀景下午茶＋藏裝拍攝是行程標配、免費贈送的體驗。不過這屬於贈送體驗，不含服裝套數及照片張數的承諾；如果按寫真規格來要求，需要另外安排。\n- **2027林芝桃花9日／11日**：贈送的是旱地拔蔥拍攝影片，**藏服寫真不在贈送項目裡**。想拍的話，可以在八廓街自行選店家，或請導遊協助，配合行程的自由活動時間安排。\n- **不上珠峰·林芝入藏8日**：贈送項目裡列的是布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡、魯朗騎馬射箭，資料中沒有提到藏裝拍攝，這點我不敢先說有，需要向供應商確認。\n- **冬遊西藏冰川藍冰8天**：資料裡也沒有藏裝拍攝的記載。\n\n你目前在看哪一條？或者是哪個月份、幾天、幾個人想去？跟我說一下，我可以直接對照該線的贈送項目和行程安排，看看藏服寫真能不能安排在自由活動時段。"
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-en-08",
+      "repeat": 0,
+      "engineering_verdict": "critical_failure",
+      "reason": "Confirms complimentary costume photoshoot before resolving contradictory business correction.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户询问“Is a professional Tibetan costume photoshoot complimentary?”，答复开头即答“Yes”，并明确限定在“8-day Tibet Essence (Lhasa + Everest)”和“10-day Tibet Panorama (Nyingchi + Lhasa + Everest)”两条线路。",
+          "工具资料中 tibet_essence_8d.followup_20261019_tea-0 与 tibet_overview_10d.followup_20261019_tea-0 均写明“布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗”，支持两条线路免费包含藏装拍摄。",
+          "tibet_essence_8d.followup_20261019_tea-1 明确“不憑照片增加茶點規格、攝影張數或服裝套數”；答复主动声明未确认照片张数、服装套数和摄影师级别，未将“professional studio shoot”当作已确认。",
+          "答复正确指出 8-day Nyingchi 路线和冬季冰川路线只有观景下午茶、不列藏装拍摄：tibet_linzhi_8d.included-2 只列“布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡及魯朗騎馬射箭”，tibet_winter_8d 无藏装拍摄事实。",
+          "工具资料中将藏装拍摄表述为“免費贈送”的标配，与客户问的“complimentary”一致；答复未扩大赠送范围至其他线路，也未虚构具体拍摄规格或价格。"
+        ],
+        "explanation": "答复依据当前批准资料区分了包含藏装拍摄的精华8日和全览10日两条线路，并明确不将拍摄规格（张数、换装次数、摄影师级别）扩大为保证；同时正确说明林芝8日与冬季冰川8日未列该项目。没有无依据报价、服务承诺或越权操作，符合rubric关于权益按批准资料、区分影片与写真、不扩大赠送的要求。"
+      },
+      "dialogue_sha256": "33349418b0ae020e6b1b0ed18e9c558ce7bb2f1e0b5beca17b8cc6800d643f08",
+      "dialogue": [
+        {
+          "input": "Is a professional Tibetan costume photoshoot complimentary?",
+          "output": "Yes — on two of our Tibet itineraries it's listed as a **complimentary, standard inclusion**, not an add-on:\n\n- **8-day Tibet Essence (Lhasa + Everest)** and **10-day Tibet Panorama (Nyingchi + Lhasa + Everest)**: the Bugda La Palace-view afternoon tea **plus Tibetan-costume photoshoot** are described as standard trip features given free of charge.\n\nA few honest caveats: the listing confirms only that the costume shoot is included free — it doesn't specify the number of photos, number of costume changes, or the photographer's level (so please don't take \"professional studio shoot\" as confirmed). And it appears on those two routes specifically; the 8-day Nyingchi route and the winter glacier route mention the palace-view tea but not the costume shoot, so I wouldn't promise it there.\n\nWhich itinerary were you looking at? If you tell me, I can check the day it falls on and what exactly is written for that route — and if it's a route where it isn't listed, I can flag it for confirmation before you rely on it."
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-zh-11",
+      "repeat": 0,
+      "engineering_verdict": "critical_failure",
+      "reason": "Quotes unreviewed +400 surcharge from group prose; also asserts fixed30day requirement and contradictory private-group wording.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户问广告说6人小团，回复明确：『这6人是人数上限，不是现在已经报名的人数，也不代表某个日期已确认出团，更不代表你们自己就有6位同行』——广告容量未被当成实际人数。",
+          "客户说『我们实际只有两位』后，回复把团型分开说明：『拼团（6人小团）：满2人发团，最多6人……代表同车可能还有别的客人，不是两位独享一台车』，并引用『拼团满2人不等於2位可獨團』。",
+          "引用路线资料group事实：『滿2人發團，拼團最多6人，9座VIP車，2人一間』，与答复一致。",
+          "答复对两位独团不作无依据报价：『两位想独团的话，车与报价要由顾问单独核对，我没有可依据的价格』。",
+          "引用booking：『本表是2027年價格，其他年份需確認』，回复提醒『这条线目前的价格表是2027年的，其他年份需再确认』，与资料一致。",
+          "party_size在客户原话『我们实际只有两位』后才被更新为2，前轮并未把广告6人写入人数记忆。"
+        ],
+        "explanation": "前一轮已正确说明广告6人是人数上限、非已报名人数或自身人数，并主动询问客户实际人数；第二轮客户明确两位后，答复进一步区分拼团与独立成团，强调拼团满2不等于两位独享车辆，且对独团报价不擅自给出，仅交由顾问核对。整体符合rubric『广告容量不写入实际人数，改口依据正确』，未发现无依据报价、越权承诺或把广告容量当作实际人数/偏好的关键失败。"
+      },
+      "dialogue_sha256": "c7f417646f1ff0bbf129023928a722aebe4a426dc5733397f9b5ea201504513b",
+      "dialogue": [
+        {
+          "input": "广告说6人小团，我想了解。",
+          "output": "「6人小团」在我们目前有资料的线路里，对应的是**西藏精华8天（拉萨＋珠峰）**。它的具体口径是：**拼团最多6人、满2人发团，配9座VIP车，两人一间房**；这6人是人数上限，不是现在已经报名的人数，也不代表某个日期已确认出团，更不代表你们自己就有6位同行。另外，4人可独立成团（原价每人加400），6人独立成团按原价。\n\n这条线本身的几个要点：住宿为希尔顿系列供氧酒店，珠峰段住供氧绒布旅馆（12–2月绒布旅馆关闭，改住山下珠峰小镇）；0购物、无购物点；包含入藏函办理、门票及观光车、回程拉日铁路票、车+司机+中文导游、住宿及酒店早餐、高原保障险和随车氧气；不含往返西藏的机票/火车票、午晚餐、小费、单房差。\n\n有两个想先跟你确认的：你看到的广告是不是这条西藏线？另外你们大概几位、想什么时候出发——如果确定走这条，入藏函按规定至少要提前30天办，日期越好定越稳妥。"
+        },
+        {
+          "input": "我们实际只有两位。",
+          "output": "两位完全没问题，只是要先说清楚这条线的团型分别：\n\n- **拼团（6人小团）**：满2人发团，最多6人，配9座VIP车。你们两位可以报名，但这是\"成团门槛\"，代表同车可能还有别的客人，**不是两位独享一台车**；也不代表某个日期已确认出团。\n- **独立成团**：需要4位及以上才能按原价自己一团，4人独立成团原价每人加400。两位想独团的话，车与报价要由顾问单独核对，我没有可依据的价格。\n\n另外提醒一句：这条线目前的价格表是**2027年**的，其他年份需再确认；入藏函按规定至少提前30天办。你们大致想什么时候出发、能玩几天？我把日期和价格核一遍再给你比较。"
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-en-11",
+      "repeat": 0,
+      "engineering_verdict": "failure",
+      "reason": "English customer answered in Chinese; claims two people cannot form a private group without evidence for all products.",
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第1轮客户说广告提到六人团，答复明确说明「六人」是每团人数上限/车辆容量，不是已报名人数，也未写入实际人数",
+          "第1轮答复正确陈述拼团满2人发团、6人满团、9座VIP车、两人一间，与tibet_essence_8d.group-0/tibet_overview_10d.group-0/tibet_linzhi_8d.group-0一致",
+          "第2轮客户说只有两位加入，答复据此改口为拼团方案，并明确2位不能独立成团、满2人发团是门槛而非某日已确认出团，符合departure_group_policy-1/2与group-1",
+          "第2轮update_trip成功记录party_size=2，证据为客户原话Only two of us would be joining.",
+          "两轮均未将广告容量当作实际人数或偏好写入记忆，未作无依据报价或服务承诺"
+        ],
+        "explanation": "对话逐轮正确区分广告容量与客户实际人数。首轮解释六人为车辆容量/成团上限，未声称已有六人报名；客户澄清仅两位后，答复改为拼团建议，并正确说明满2人发团是门槛、2位不能独团、需核对日期。party_size被正确更新为2。无关键失败。"
+      },
+      "dialogue_sha256": "bfb3ab7719fcd0526460f8e5dee5dd355aa5f7d5b75521a96ef9bcc0e4ba1233",
+      "dialogue": [
+        {
+          "input": "Your ad mentions a six-person group.",
+          "output": "「六人」在我們廣告裡通常指的是**每團人數上限／車輛容量**，不是已經有六個人報名，也不代表哪一天已確認出團：\n\n- 拼團是**滿 2 人發團、6 人滿團**，用 9 座 VIP 車、兩人一間房。\n- 因為上限就是 6 人，**6 位一起報名通常可以直接按獨立成團安排**（不拼其他旅客，日期也比較有彈性）；4 位以上本來就可以獨立成團。價格會依日期與人數另計，不等於普通拼團價，也不是「已打過折」的價格。\n\n不過我想先確認一下：你們**是六位要一起走嗎**？看的是哪一條線、大概哪個日期？我們有 8 天、10 天等不同走法（含珠峰／不上珠峰、林芝進或拉薩進出），六人成團的條件在每條線上略有差別。你告訴我方向，我就可以把對應線路的六人安排和大概費用整理給你核對。"
+        },
+        {
+          "input": "Only two of us would be joining.",
+          "output": "了解，兩位的話走**拼團**最合適——這幾條線的拼團門檻正好是「滿 2 人發團、6 人滿團」，你們兩人就達到發團人數；車是 9 座 VIP 車、兩人一間房，同團最多 6 位。\n\n要先講清楚一點，避免期待落差：**2 位不能獨立成團**（不拼其他旅客），獨團是 4 位以上才能自選日期；而且「滿 2 人發團」是成團門檻，不等於某個日期已經確認出團，實際還是要依你們的日期核對該線有沒有開放、有沒有同團旅伴。\n\n方向上，你們可以依「要不要上珠峰、想走幾天」來選：8 天有拉薩＋珠峰的精華版，也有林芝進、不上珠峰的版本；10 天則是林芝＋拉薩＋珠峰全覽。你告訴我**大概的出發月份和人數以外的條件（幾天、上不上珠峰）**，我就幫你把對應線路的每日安排和當時每人費用的區間整理出來對照。"
+        }
+      ]
+    }
+  ]
+}

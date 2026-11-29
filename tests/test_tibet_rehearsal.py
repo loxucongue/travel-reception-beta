@@ -23,6 +23,13 @@ def test_full_rehearsal_is_source_checked_without_approving_originals():
     pending=set(map(tuple,report['pending_embedded_price_facts']))
     assert not pending
     assert graph.financial_terms and all(t.status=='imported' for t in graph.financial_terms)
+    for product in ('tibet_essence_8d','tibet_winter_8d'):
+        entity=next(e for e in graph.entities if e.id==product)
+        assert not any(f.id==product+'.group-0' for f in entity.facts)
+        assert entity.offer_ids
+    for product in ('tibet_essence_8d','tibet_overview_10d'):
+        fact=next(f for e in graph.entities if e.id==product for f in e.facts if f.id==product+'.followup_20261019_tea-0')
+        assert fact.status=='conflict'
     assert all(f.status!='approved' for e in graph.entities for f in e.facts if (e.id,f.id) in pending)
     cfg=default_configuration('test')
     snapshot=compile_catalog_release(cfg,graph,trial=True)

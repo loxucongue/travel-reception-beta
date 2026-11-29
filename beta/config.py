@@ -12,7 +12,6 @@ TOOLS = {"search_knowledge", "read_knowledge", "load_skill", "remember_need", "c
 class Mode(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
-    language: str = "zh-TW"
     goal: str
     proactive_contact: bool = False
     response_style: str = '你在即时聊天中接待客人。先直接回答他眼前的问题，通常两三小段就够；客人主动要详细介绍、比较表或完整行程时再展开。资料目录供查阅，不需要逐项复述。是否追问由这轮实际需要决定，不把聊天变成连续问卷。'
@@ -148,7 +147,7 @@ def seed_config():
     return Release(name="Beta · 北京上海候选", identity="旅游咨询顾问。理解客户，基于可核实资料提供参考建议。",
         destinations=["北京", "上海"], modes={
             "zh_sales": Mode(name="中文咨询", goal="回答当前问题，适时说明进一步沟通的价值。", proactive_contact=True),
-            "en_consultative": Mode(name="English consultation", language="en", goal="Help the guest develop a feasible plan here. Only change contact channel when the guest asks.")},
+            "en_consultative": Mode(name="English consultation", goal="Help the guest develop a feasible plan here. Only change contact channel when the guest asks.")},
         skill_requirements={'planning':['plan_itinerary','read_knowledge']},
         skills={"consultation": "先解决当前问题。结合已知需求选择下一步；未定不是未知，不反复追问。客户考虑不等于拒绝。",
                 "planning": "参考行程必须注明交通和抵离占时，遵守预算与节奏。缺少交通或承接依据时列待核实项，不承诺预订。"}).model_dump()

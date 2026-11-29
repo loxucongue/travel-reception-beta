@@ -6068,35 +6068,6 @@
         },
         {
           "schema_version": 1,
-          "id": "tibet_essence_8d.group-0",
-          "key": "group",
-          "value": "滿2人發團，拼團最多6人，9座VIP車，2人一間；4人独立成团原價每人加400，6人独团原價",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/tibet_essence_8d/route-package.json",
-              "pointer": "/knowledge_facts/5",
-              "quote": "滿2人發團，拼團最多6人，9座VIP車，2人一間；4人独立成团原價每人加400，6人独团原價",
-              "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "tibet_essence_8d"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
           "id": "tibet_essence_8d.hotel-0",
           "key": "hotel",
           "value": "希爾頓系列供氧酒店，非冬季珠峰為供氧絨布旅館、獨立衛浴；12–2月絨布旅館關閉，改住山下珠峰小鎮。",
@@ -6918,6 +6889,35 @@
               "source_id": "1/tibet_essence_8d/route-package.json",
               "pointer": "/knowledge_facts/9",
               "quote": "不代表庫存。",
+              "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_essence_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_essence_8d.group-0:retained:0",
+          "key": "group",
+          "value": "滿2人發團，拼團最多6人，9座VIP車，2人一間",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_essence_8d/route-package.json",
+              "pointer": "/knowledge_facts/5",
+              "quote": "滿2人發團，拼團最多6人，9座VIP車，2人一間",
               "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
               "source_kind": "legacy_release"
             }
@@ -10770,35 +10770,6 @@
         },
         {
           "schema_version": 1,
-          "id": "tibet_winter_8d.group-0",
-          "key": "group",
-          "value": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。已確認普通團4人獨立成團每人加400、6人原價；春節及其他未核實組合不套用。",
-          "evidence": [
-            {
-              "schema_version": 1,
-              "source_id": "1/tibet_winter_8d/route-package.json",
-              "pointer": "/knowledge_facts/2",
-              "quote": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。已確認普通團4人獨立成團每人加400、6人原價；春節及其他未核實組合不套用。",
-              "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
-              "source_kind": "legacy_release"
-            }
-          ],
-          "scope": {
-            "schema_version": 1,
-            "supplier_ids": [],
-            "destination_ids": [],
-            "product_ids": [
-              "tibet_winter_8d"
-            ],
-            "service_modes": []
-          },
-          "audience": "customer",
-          "status": "imported",
-          "valid_from": null,
-          "valid_until": null
-        },
-        {
-          "schema_version": 1,
           "id": "tibet_winter_8d.included-0",
           "key": "included",
           "value": "包含入藏函、車、司機、導遊、保險、住宿、門票、酒店早餐；不含機票、午晚餐、小費。",
@@ -11388,6 +11359,35 @@
               "source_id": "1/tibet_winter_8d/route-package.json",
               "pointer": "/knowledge_facts/7",
               "quote": "不代表庫存。",
+              "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_winter_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_winter_8d.group-0:retained:0",
+          "key": "group",
+          "value": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_winter_8d/route-package.json",
+              "pointer": "/knowledge_facts/2",
+              "quote": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。",
               "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
               "source_kind": "legacy_release"
             }

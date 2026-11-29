@@ -40,6 +40,26 @@
       "conflicting_instruction": "Published global knowledge revision 4: processing time varies by traveler, route and approval; do not promise fixed days.",
       "question": "30 days: recommended preparation or confirmed supplier acceptance deadline?",
       "interim": "Keep original evidence; exclude this uncertain fixed threshold from the next engineering trial until reviewed."
+    },
+    {
+      "id": "photography-benefit:tibet_essence_8d",
+      "status": "pending_business_review",
+      "product_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.followup_20261019_tea-0",
+      "source_claim": "布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗",
+      "conflicting_instruction": "2026-11-21业务纠正藏服写真不包含；旧营销资料仍写赠送",
+      "question": "Confirm applicable product benefit before approving this old claim",
+      "interim": "Excluded from the next trial pending review"
+    },
+    {
+      "id": "photography-benefit:tibet_overview_10d",
+      "status": "pending_business_review",
+      "product_id": "tibet_overview_10d",
+      "fact_id": "tibet_overview_10d.followup_20261019_tea-0",
+      "source_claim": "布達拉宮觀景下午茶＋藏裝拍攝，都是我們行程標配、免費贈送的體驗",
+      "conflicting_instruction": "2026-11-21业务纠正藏服写真不包含；旧营销资料仍写赠送",
+      "question": "Confirm applicable product benefit before approving this old claim",
+      "interim": "Excluded from the next trial pending review"
     }
   ]
 }

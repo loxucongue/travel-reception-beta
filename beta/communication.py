@@ -7,7 +7,11 @@ from beta.domain import Claim
 class CommunicationUpdate(BaseModel):
     model_config = ConfigDict(extra='forbid')
     field: Literal['channel_preference', 'contact_status', 'proactive_permission']
-    value: str
+    value: Literal['current_platform','alternate_channel','undecided',
+                   'not_provided','provided','customer_reports_added','unusable','allowed','declined'] = Field(
+        description='channel_preference: current_platform, alternate_channel, undecided; '
+                    'contact_status: not_provided, provided, customer_reports_added, unusable; '
+                    'proactive_permission: allowed, declined, undecided')
     source_id: str
     quote: str = Field(min_length=1)
 
@@ -19,7 +23,7 @@ class CommunicationUpdate(BaseModel):
             'proactive_permission': {'allowed', 'declined', 'undecided'},
         }
         if self.value not in allowed[self.field]:
-            raise ValueError('Value is not valid for communication field')
+            raise ValueError(f'For {self.field}, value must be one of: '+', '.join(sorted(allowed[self.field])))
         return self
 
 

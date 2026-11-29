@@ -76,3 +76,13 @@ def test_annotation_freezes_trip_without_customer_contacts(env):
     snapshot=result.json()['data']['snapshot']
     assert snapshot['trip_at_annotation']['id']==tid
     assert 'private-contact-marker' not in json.dumps(snapshot)
+
+
+def test_service_mode_does_not_assign_customer_language(env):
+    c=client(env);_,release,s=create_session(c)
+    assert all('language' not in mode for mode in release['data']['config']['modes'].values())
+    with env[1]() as db:
+        session=db.get(Record,s['id'])
+        trip=db.get(Record,session.payload['trip_id'])
+        customer=db.get(Record,trip.payload['customer_id'])
+        assert customer.payload['language']==''

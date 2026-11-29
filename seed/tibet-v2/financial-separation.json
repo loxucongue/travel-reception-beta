@@ -979,6 +979,58 @@
         }
       ],
       "price_reference": false
+    },
+    {
+      "entity_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.group-0",
+      "key": "group",
+      "value": "滿2人發團，拼團最多6人，9座VIP車，2人一間；4人独立成团原價每人加400，6人独团原價",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_essence_8d/route-package.json",
+          "pointer": "/knowledge_facts/5",
+          "quote": "滿2人發團，拼團最多6人，9座VIP車，2人一間；4人独立成团原價每人加400，6人独团原價",
+          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "migration_classified",
+      "retain": [
+        {
+          "key": "group",
+          "value": "滿2人發團，拼團最多6人，9座VIP車，2人一間"
+        }
+      ],
+      "terms": [],
+      "price_reference": true,
+      "policy_review": "Group surcharges and six-person original-price conditions must come from reviewed price schemes; not free prose."
+    },
+    {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.group-0",
+      "key": "group",
+      "value": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。已確認普通團4人獨立成團每人加400、6人原價；春節及其他未核實組合不套用。",
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_winter_8d/route-package.json",
+          "pointer": "/knowledge_facts/2",
+          "quote": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。已確認普通團4人獨立成團每人加400、6人原價；春節及其他未核實組合不套用。",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "migration_classified",
+      "retain": [
+        {
+          "key": "group",
+          "value": "滿2人發團、6人滿團的拼團，一人也可報名，VIP車。"
+        }
+      ],
+      "terms": [],
+      "price_reference": true,
+      "policy_review": "Group surcharges and six-person original-price conditions must come from reviewed price schemes; not free prose."
     }
   ],
   "shared_terms": [

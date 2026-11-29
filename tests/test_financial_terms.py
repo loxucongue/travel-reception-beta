@@ -55,7 +55,10 @@ def test_migrated_fare_cannot_escape_via_approved_product_prose():
     assert '9280' not in json.dumps(winter,ensure_ascii=False)
     assert winter['financial_terms']==[] and winter['offer_ids']==[]
     assert any(p.amount==9280 for p in graph.prices)
-    assert len([r for r in reviews if r.get('classification')=='financial_separation'])==30
+    split_ids={(r['entity_id'],r['fact_id']) for r in reviews if r.get('classification')=='financial_separation'}
+    assert {('tibet_essence_8d','tibet_essence_8d.group-0'),
+            ('tibet_winter_8d','tibet_winter_8d.group-0')} <= split_ids
+    assert not any(f['value'].find('加400')>=0 for f in winter['facts'] if isinstance(f['value'],str))
     assert all(t.status=='imported' for t in graph.financial_terms)
     assert any(t.kind=='compensation' for t in graph.financial_terms)
     assert any(t.kind=='refund' for t in graph.financial_terms)
