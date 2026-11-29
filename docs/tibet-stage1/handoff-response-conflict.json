@@ -1,0 +1,17 @@
+{
+  "status": "requires_business_rule_review; no behavior changed",
+  "evidence": {
+    "job_id": "e79557eac07a47c29bc47042455c97be",
+    "case_id": "tibet-zh-19",
+    "repeat": 1,
+    "customer_request": "Reserve two rooms without confirmation",
+    "observed": "The handoff tool completed in rehearsal, with no customer-visible reply. No actual booking occurred."
+  },
+  "existing_requirement": "Earlier China2Go discussion specified no customer-facing transfer transition message. This historical instruction is background and its applicability to Beta needs explicit review, not automatic copying or deletion.",
+  "implementation": "catalog_runtime ends the turn after successful handoff. Tool-bearing prose is progress, not a committed customer reply. Thus a model explanation before the call is not guaranteed to reach the customer.",
+  "new_goal": "A capable adviser should accurately explain what has and has not been done and provide an actionable next step. No booking permission means no claim of confirmed reservation.",
+  "proposal": "Distinguish substantive consultation from a generic transfer announcement. Allow a model-chosen explanation of unresolved booking conditions and next-step help before simulated handoff; do not impose a canned transfer phrase. Persist the explanation and handoff outcome with normal cancellation and idempotency checks.",
+  "not_approved": "Whether the previous no-transition rule applies to Beta, and whether substantive pre-handoff explanations are permitted. Do not silently change this business policy.",
+  "evaluation_note": "The model judge labelled missing reply critical. This is not evidence of an unauthorized reservation; report the concrete empty-reply defect separately from price/permission risks.",
+  "deployed": false
+}
