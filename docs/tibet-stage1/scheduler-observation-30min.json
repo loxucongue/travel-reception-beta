@@ -55,5 +55,23 @@
       "count": 1
     }
   ],
-  "source_note": "Ran fixed 06aae43, before later candidate-revision and read-prefetch commits; not final-version or deployment acceptance."
+  "source_note": "Ran fixed 06aae43, before later candidate-revision and read-prefetch commits; not final-version or deployment acceptance.",
+  "post_exit_database_counts": [
+    {
+      "kind": "reception",
+      "status": "completed",
+      "count": 898
+    },
+    {
+      "kind": "summary",
+      "status": "cancelled",
+      "count": 447
+    },
+    {
+      "kind": "summary",
+      "status": "completed",
+      "count": 181
+    }
+  ],
+  "post_exit_pending": 0
 }
