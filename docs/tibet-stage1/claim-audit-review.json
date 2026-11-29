@@ -1,0 +1,37 @@
+{
+  "tests": "247 full tests passed; after diagnostic error-message refinement, 7 claim-audit tests passed",
+  "paid_runs": [
+    {
+      "file": "claim-audit-a43175244a0b4ba09ac8f9029f1fa8ee-286fdc3cdbbd4dfa90408a99d04ed425.json",
+      "provider": "pro",
+      "status": "failed",
+      "reason": "non-verbatim assistant quotation after one repair; raw response not captured in this first run",
+      "sha256": "3c0c8ec6b8642ca7c5ff452d6e5c7ae1870da7af928df16770fd6480286a18c6"
+    },
+    {
+      "file": "claim-audit-a43175244a0b4ba09ac8f9029f1fa8ee-2a84facf2cf34e928caf583e0153b3e4.json",
+      "provider": "flash",
+      "status": "failed",
+      "reason": "source pointer/excerpt mismatch after repair; raw review responses retained",
+      "manual_inspection": {
+        "proposed_claims": 21,
+        "claims_with_quote_or_excerpt_integrity_errors": 7,
+        "claims_without_those_errors": 14,
+        "integrity_is_not_semantic_accuracy": true,
+        "confirmed_findings": [
+          "Turn1 falsely excludes Basum Tso from peach9; cited day4 activity evidence actually includes Basum Tso",
+          "Highest value-for-money claim lacks retrieved price comparison"
+        ],
+        "not_accepted": "Complete review, coverage and subjective/unsupported boundary remain unvalidated"
+      },
+      "sha256": "984375ad6b5f0d4780c2657be7f8eac92027e1d2a2503b724a5d3418fa86efe7"
+    }
+  ],
+  "online_runtime_changed": false,
+  "default_judge_changed": false,
+  "deployed": false,
+  "budget_reserved_cny": 59.51535803999997,
+  "remaining_cny": 10.868032960000036,
+  "turn_reserved_cny": 0.6422923999999668,
+  "next": "Do not automatically approve from this audit. Retain independent citations for human review; improve evidence-address ergonomics before more broad paid trials. Core reception still fails factual acceptance."
+}

@@ -1,0 +1,22 @@
+{
+  "source_job": "a43175244a0b4ba09ac8f9029f1fa8ee",
+  "source_sha256": "3ea3d16d721e35c9f3bcb172e918321c1dd2c0b578d6e9f228c1816d4be04562",
+  "profile": {
+    "profile": "pro",
+    "model": "deepseek-v4-pro",
+    "protocol": "openai",
+    "base_url": "https://api.deepseek.com",
+    "thinking": "disabled",
+    "reasoning_effort": null
+  },
+  "offline_only": true,
+  "business_approval": false,
+  "cases": [
+    {
+      "case_id": "tibet-zh-01",
+      "repeat": 0,
+      "status": "failed",
+      "error": "ValueError: Claim must quote the actual answer verbatim"
+    }
+  ]
+}
