@@ -184,7 +184,7 @@ class TravelPlan(Document):
     trip_id: str
     version: int = Field(1, ge=1)
     source_event_revision: int = Field(ge=0)
-    items: list[PlanItem]
+    items: list[PlanItem] = Field(min_length=1)
     constraints: dict[str, Claim] = Field(default_factory=dict)
     assumptions: list[str] = Field(default_factory=list)
     unconfirmed: list[str] = Field(default_factory=list)

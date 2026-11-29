@@ -98,6 +98,22 @@ def test_unknown_module_combinability_is_not_saleable_itinerary():
     assert {u['field'] for u in result['unknown']} == {'combination', 'transport'}
 
 
+def test_plan_cannot_be_empty_or_invent_connection_across_missing_module():
+    modules = [Entity(id=id,kind='module',names={'en':id},evidence=[E],status='approved',
+        source_version='1',duration_days={'state':'known','value':1,'evidence':[E]}) for id in ('a','c')]
+    c = CatalogService(Catalog(entities=modules))
+    base = {'id':'p','trip_id':'t','source_event_revision':1}
+    with pytest.raises(ValueError):
+        c.check_plan({**base,'items':[]},10)
+    result = c.check_plan({**base,'items':[{'module_id':id} for id in ('a','missing','c')]},10)
+    assert result['status'] == 'insufficient_data'
+    assert result['known_days'] == 2
+    assert {'module_id':'missing','field':'approved_module'} in result['unknown']
+    assert not any(x.get('from')=='a' and x.get('to')=='c' for x in result['unknown'])
+    assert 'final_price' in result['not_checked']
+    assert result['inventory_confirmed'] is False
+
+
 def test_read_search_compare_have_no_mutations():
     c = service()
     before = c.catalog.model_dump_json()

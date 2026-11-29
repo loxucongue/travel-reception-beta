@@ -213,7 +213,9 @@ class CatalogService:
         for item in plan.items:
             module = self.entities.get(item.module_id)
             if not module or module['kind'] != 'module':
-                unknown.append({'module_id': item.module_id, 'field': 'approved_module'}); continue
+                unknown.append({'module_id': item.module_id, 'field': 'approved_module'})
+                last = None  # Do not invent adjacency across an unavailable segment.
+                continue
             duration = module['duration_days']
             if duration['state'] == 'known' and type(duration['value']) in (int, float) and duration['value'] > 0:
                 known_days += duration['value']
@@ -229,7 +231,10 @@ class CatalogService:
         if known_days > holiday_days: conflicts.append({'field': 'holiday_days', 'minimum_known_days': known_days})
         return {'status': 'not_applicable' if conflicts else ('insufficient_data' if unknown else 'success'),
                 'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
-                'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False}
+                'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False,
+                'checked_scope':['duration_sum', 'module_combination', 'documented_transport', 'adjacent_place_continuity'],
+                'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price'],
+                'result_scope':'Status covers only checked_scope, not booking readiness or all customer requirements.'}
 
     def present(self, ids, reasons, kind, dimensions=None):
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')

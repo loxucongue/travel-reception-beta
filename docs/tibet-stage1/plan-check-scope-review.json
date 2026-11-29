@@ -1,0 +1,24 @@
+{
+  "scope": "Reference plan validation; no semantic intent rules",
+  "issues": [
+    "TravelPlan accepted an empty item list, allowing a vacuous successful duration check.",
+    "An unavailable middle module left the previous module as last, allowing a fictitious direct connection check across the missing segment.",
+    "A success status did not explicitly enumerate which checks were performed and which were absent."
+  ],
+  "changes": [
+    "Require at least one plan item.",
+    "Break adjacency tracking at an unavailable module, retaining the missing-module finding and known-duration lower bound.",
+    "Return checked_scope and not_checked so date availability, accommodation availability and final price cannot be mistaken for completed program checks."
+  ],
+  "tests": "36 catalogue, execution and product-evidence tests passed in 4.84 seconds",
+  "limits": "This corrects validation scope and adjacency; it does not implement missing calendar availability, accommodation availability or custom-plan pricing. Those remain unverified capability gaps, not passed checks.",
+  "model_retest": false,
+  "deployed": false,
+  "live_evaluation": {
+    "job_id": "e79557eac07a47c29bc47042455c97be",
+    "observed_completed_runs": 23,
+    "status": "running",
+    "business_approved": false,
+    "note": "Uses earlier frozen process, not this change."
+  }
+}
