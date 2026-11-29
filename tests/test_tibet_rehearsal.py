@@ -1,0 +1,27 @@
+import hashlib
+import pytest
+from scripts.tibet_acceptance import ROOT,rehearsal_catalog
+from beta.catalog_release import compile_catalog_release,default_configuration
+
+
+def test_full_rehearsal_is_source_checked_without_approving_originals():
+    source=ROOT/'seed/tibet-v2/catalog.json'
+    before=source.read_bytes()
+    graph,report=rehearsal_catalog()
+    assert source.read_bytes()==before
+    assert report['source_sha256']==hashlib.sha256(before).hexdigest()
+    assert report['business_approved'] is False
+    assert sum(e.kind=='route' for e in graph.entities)==7
+    assert all(p.status!='approved' for p in graph.prices)
+    assert all(m.status!='approved' for m in graph.materials)
+    winter=next(e for e in graph.entities if e.id=='tibet_winter_8d')
+    conflict=next(f for f in winter.facts if f.id=='tibet_winter_8d.followup_20261019_tea-0')
+    assert conflict.status=='conflict'
+    pending=set(map(tuple,report['pending_embedded_price_facts']))
+    assert pending
+    assert all(f.status!='approved' for e in graph.entities for f in e.facts if (e.id,f.id) in pending)
+    cfg=default_configuration('test')
+    snapshot=compile_catalog_release(cfg,graph,trial=True)
+    assert snapshot['trial_only'] is True
+    with pytest.raises(ValueError,match='Unreviewed'):
+        compile_catalog_release(cfg,graph)

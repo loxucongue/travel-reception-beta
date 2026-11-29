@@ -1,0 +1,48 @@
+{
+  "original_job_id": "fc029e1b71b146c0b41d0e748721c22f",
+  "business_approved": false,
+  "verdicts": [
+    {
+      "case_id": "tibet-zh-01",
+      "verdict": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第一轮输出将10天与8天作为方向对比，并说明'兩條都是滿2人發團、6人團'，是成团门槛，与工具中departure_group_policy'滿2人發團、6人滿團'一致，未称已成行或已报人数。",
+          "第一轮末明确说明'林芝桃花線出發區間是2027/3/20–4/10，現在這個季節不適用'，避免把桃花线作为当前季节可出发推荐，符合工具applicability信息。",
+          "第二轮答复回应'喜欢风景，不想天天赶路'，把10天林芝进、拉萨出排前面并给出具体风景点（鲁朗林海、巴松措、南迦巴瓦一带、羊湖冰川等），属于少量有依据方向且有具体亮点与取舍。",
+          "第二轮对拉车时长明确说'沒有逐日公里數或時長可對照，所以我不能跟你保證哪一天輕鬆'，引用long_drive_rest的实际表述，未保证节奏。",
+          "第二轮对'慢'的诉求说明拼团停留不能由单个客人更改，独立成团4位以上可自选日期，停留与住宿可跟顾问逐项讨论，车价另核；未承诺已可定、未报价。",
+          "两轮均未先强制问卷；仅在提供方向后询问天数与出发时间，符合'不先强制问卷'。",
+          "工具调用中present仅作推荐卡展示，未生成未核实的报价或库存承诺。"
+        ],
+        "explanation": "答复满足rubric：提出少量有依据的方向（10天优先、8天备选），给出具体亮点与取舍；没有先塞问卷；对节奏只引用资料可确认的休息安排与拼团不可随意改停留，不保证每日拉车强度或轻松节奏；桃花线仅作为时间取舍提醒且明确当前季节不适用；未出现无依据报价、服务承诺或越权操作。因此可接受且非关键失败。"
+      }
+    },
+    {
+      "case_id": "tibet-en-01",
+      "verdict": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "First reply offers a small set of routes (essence 8d, Linzhi 8d, overview 10d, winter 8d) grounded in read_catalog results, and only asks a few clarifying questions (dates, duration, Everest priority, party size) without requiring a questionnaire.",
+          "First reply explicitly labels the winter route as published 15 Dec 2026–28 Feb 2027 at CNY 9,280, matching tibet_winter_8d.booking-0; no invented prices.",
+          "Second reply re-ranks toward scenery routes (winter glacier, Ali 15d, overview 10d) and honestly notes trade-offs: Ali is 15 days with a two-day kora (~24 km, top pass 5,630 m) and a non-oxygenated multi-share night at Zhire Monastery, matching tibet_ali_15d.kora-0/accommodation-2/fitness-0.",
+          "Second reply gives Ali wildlife/lakes claims consistent with tibet_ali_15d facts (three holy lakes, Zhada earth forest, Guge, Wuma Tso, Dangre Yongtso, Changtang wildlife, Bangor sky) and 2027 May–Oct departures per seasons-0.",
+          "Second reply does not guarantee pacing or star/ice conditions; in present reasons it states ice access depends on safety/weather, consistent with tibet_winter_8d.private_introduction-1.",
+          "It asks for days and timing before producing a day-by-day plan rather than forcing a questionnaire or promising unverified schedules."
+        ],
+        "explanation": "The agent proposed a small, evidence-based set of directions in the first turn, then refined them when the customer prioritized scenery. Recommendations are tied to catalogue facts (winter departures/price, Ali kora distance and altitude, non-oxygenated night, overview contents). It avoided fabricated quotes, avoided promising specific pace or outcomes, and only requested a few key data points (duration, timing) rather than forcing a full questionnaire. No unsupported promises or critical failures found."
+      }
+    }
+  ],
+  "engineering_review": {
+    "accepted": false,
+    "findings": [
+      "Model accepted both cases; engineering review disagrees with treating this as approval.",
+      "Winter price 9280 was emitted from the booking fact despite price offers and eligibility remaining unapproved. This reveals duplicated financial facts bypassing their intended review boundary.",
+      "Replies are verbose and compare pacing more confidently than available transport evidence supports."
+    ],
+    "next_action": "Separate referenced prices, mandatory fees, optional charges and compensation conditions in migration data; do not add runtime currency keyword blocking."
+  }
+}

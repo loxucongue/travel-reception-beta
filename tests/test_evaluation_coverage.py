@@ -19,6 +19,10 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
     class Judge:
         def __init__(self,_):pass
         async def stream(self,*args):
+            payload=json.loads(args[1][0]['content'])
+            assert 'catalog' not in payload
+            assert payload['release_digest']=='test'
+            assert payload['evidence_scope'].startswith('Actual tool results')
             yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,'evidence':['test'],'explanation':'synthetic'})}
     with env[1]() as db:
         release=put(db,'release',{'digest':'test','schema_version':2,'catalog':{'entities':[]},'config':{'provider':'test'},'knowledge':[]})
