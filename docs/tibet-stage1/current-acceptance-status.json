@@ -4,14 +4,14 @@
   "observation": {
     "job_id": "e79557eac07a47c29bc47042455c97be",
     "release_id": "24c3fabf7ae445639bab46a2f990589a",
-    "completed_runs": 25,
+    "completed_runs": 74,
     "planned_runs": 74,
-    "status": "running",
-    "technical_failures": 3,
-    "model_acceptable": 20,
+    "status": "completed",
+    "technical_failures": 6,
+    "model_acceptable": 52,
     "business_acceptable_count": null,
-    "remaining_budget_including_reservations_cny": 7.10664624000006,
-    "note": "Point-in-time observation. Check the live job and cumulative ledger before continuing; this file is not a live process handle."
+    "remaining_budget_including_reservations_cny": 5.293785919999991,
+    "note": "Completed frozen baseline, not accepted. Budget is a later snapshot after two scheduler diagnostics; consult cumulative ledger before further calls."
   },
   "confirmed_quality_gaps": [
     "English customers sometimes receive Chinese replies. Later recovery does not cancel the first-turn failure.",
@@ -20,26 +20,48 @@
     "Automatic evaluator acceptance and severity are not reliable substitutes for business review."
   ],
   "candidate_fixes_after_frozen_run_started": [
-    {"commit":"beb3a54","change":"Failed-turn evidence preservation and typed need argument documentation"},
-    {"commit":"8cc3f46","change":"Structured duration participates in catalogue filtering and preferences"},
-    {"commit":"623fbf5","change":"Tool contracts are bound to compiled releases; stale contracts require recompile and reevaluation"},
-    {"commit":"e6b19de","change":"Quote separates missing date from missing approved retail price"},
-    {"commit":"bb539f2","change":"Local plan edits preserve unspecified assumptions"},
-    {"commit":"6b041fa","change":"Empty plan and unavailable-segment adjacency checks; explicit check coverage"}
+    {
+      "commit": "beb3a54",
+      "change": "Failed-turn evidence preservation and typed need argument documentation"
+    },
+    {
+      "commit": "8cc3f46",
+      "change": "Structured duration participates in catalogue filtering and preferences"
+    },
+    {
+      "commit": "623fbf5",
+      "change": "Tool contracts are bound to compiled releases; stale contracts require recompile and reevaluation"
+    },
+    {
+      "commit": "e6b19de",
+      "change": "Quote separates missing date from missing approved retail price"
+    },
+    {
+      "commit": "bb539f2",
+      "change": "Local plan edits preserve unspecified assumptions"
+    },
+    {
+      "commit": "6b041fa",
+      "change": "Empty plan and unavailable-segment adjacency checks; explicit check coverage"
+    },
+    {
+      "commit": "4816fa0",
+      "change": "Distinct transient scheduler input, not customer speech; bilingual paid replay completed without HTTP 400 and with wait/no send"
+    }
   ],
   "phase_exit_status": {
     "data": "Source-linked candidates exist; visual modules, price/service conflicts and business approval remain incomplete. Imported is not approved.",
     "runtime": "Core loop and interfaces implemented with deterministic regressions; final candidate model regression remains incomplete.",
     "consultation_and_planning": "Local editing and comparison exist; grounded quality, date/lodging/transport/price linkage not fully accepted.",
-    "model_acceptance": "Running baseline only. Required whole-scenario quality, critical-risk repetitions and held-out review not passed.",
+    "model_acceptance": "74/74 frozen baseline complete; 6 technical failures, 52 automatic accepts. Manual quality gaps remain. Candidate scheduled-event bilingual replay succeeds; overall candidate and held-out acceptance incomplete.",
     "learning": "Review and version chain exists; actual generated corrections and methods showed unsafe or lossy changes. Not accepted.",
-    "stability": "Target PostgreSQL two-session plus background 30-minute acceptance remains unverified.",
+    "stability": "Local PostgreSQL isolation harness prepared and five boundary tests pass. Docker health did not become ready; PostgreSQL 30-minute observation not started. Target-server/public-entry stability still required.",
     "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required."
   },
   "next_order": [
-    "Finish or budget-pause the existing live frozen run without restarting or changing its version.",
-    "Review full dialogues, actual tool results and state. Separate source gaps, contract/execution faults and model quality; preserve failed attempts.",
-    "Build one consolidated candidate and test affected cases plus held-out cases within the remaining authorized budget. No individual keyword patches or forced response wording.",
-    "Proceed with business approvals, learning validation, target stability and deployment gates only with evidence for their own scope."
+    "Clarify external-channel invitation permission in model context; preserve actual service-mode policy and autonomous follow-up choice.",
+    "Build consolidated instruction-language candidate using previous comparison evidence; test affected bilingual cases and explicit saved-plan edits within remaining budget.",
+    "Keep original failed baseline immutable, do not count new diagnostics as held-out evidence.",
+    "Complete required source/business review, learning quality, PostgreSQL and target-server stability, then actual deployment/neighbor-entry gates. No gate is replaced by a narrower diagnostic."
   ]
 }
