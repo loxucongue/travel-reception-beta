@@ -115,7 +115,7 @@ def compile_improvement(base, proposal, annotation_id, candidate_id):
     if proposal.change_type == 'skill':
         if proposal.category != 'communication' or proposal.route_ids:
             raise ValueError('Only unscoped communication methods may change a global skill')
-        snapshot['config']['skills']['candidate_' + candidate_id] = proposal.proposed_text
+        snapshot['config']['skills']['candidate_' + candidate_id] = {'summary': proposal.title, 'instructions': proposal.proposed_text}
     elif proposal.change_type in ('knowledge', 'case'):
         if not proposal.route_ids or not set(proposal.route_ids) <= entities.keys():
             raise ValueError('Candidate requires explicit existing product scope')

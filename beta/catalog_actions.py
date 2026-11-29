@@ -130,7 +130,7 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
             return {'status':'success', 'instructions':method['instructions'], 'entity_ids':method['entity_ids'],
                     'evidence':method['evidence'], 'trial_candidate':method['status']=='candidate'}
         body = snapshot['config']['skills'].get(args['name'])
-        return {'status':'success','instructions':body} if body else {'status':'insufficient_data','missing':['skill']}
+        return {'status':'success','instructions':body['instructions']} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today, mode=mode)
     if name == 'search_catalog': return service.search(**args)
     if name == 'read_catalog': return service.read(**args)

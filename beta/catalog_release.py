@@ -18,13 +18,19 @@ class ScopedMethod(BaseModel):
     status: Literal['candidate', 'approved', 'retired'] = 'candidate'
 
 
+class SkillDefinition(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    summary: str = Field(min_length=1, max_length=600)
+    instructions: str = Field(min_length=1)
+
+
 class ReceptionConfiguration(BaseModel):
     model_config=ConfigDict(extra='forbid')
     name: str
     identity: str
     catalog_id: str
     modes: dict[str,Mode]
-    skills: dict[str,str] = Field(default_factory=dict)
+    skills: dict[str,SkillDefinition] = Field(default_factory=dict)
     scoped_methods: dict[str,ScopedMethod] = Field(default_factory=dict)
     skill_requirements: dict[str,list[str]] = Field(default_factory=dict)
     tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
@@ -65,6 +71,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
             raise ValueError('Unreviewed method cannot be published')
     if 'load_skill' not in cfg['tools']:
         cfg['scoped_methods'] = {}
+        cfg['skills'] = {}
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     if not trial:
@@ -87,15 +94,22 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 
 
 def default_configuration(catalog_id):
-    return ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
+    summaries = {
+        'discovery': 'For vague interests or uncertain choices: discover grounded options, explain why they fit and what remains unknown, without a questionnaire.',
+        'comparison': 'For comparing options: verify shared features and meaningful differences for the specific products and the guest priorities.',
+        'planning': 'For creating or changing a reference trip: preserve constraints, inspect modules and identify unverified connections.',
+        'consultation': 'For addressing questions, hesitation or next steps: use known needs and respect communication preferences and service mode.'}
+
+    cfg = ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
         identity='你是一位旅游顾问。帮客人发现值得去的方向，理解取舍并形成有依据的参考方案。',
         modes={
             'sales':Mode(name='销售咨询',goal='先提供有用的建议，合适时说明进一步沟通的具体价值。',proactive_contact=True),
             'platform':Mode(name='原平台咨询',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
-        skills={
+        skills={name: {'summary': summaries[name], 'instructions': body} for name, body in {
             'discovery':'结合已知兴趣发现少量有依据的方向，给具体亮点与取舍，不必先收齐问卷。明确限制用于筛选，推测偏好只用于排序。查询得到的是候选，不是客户已经选定的产品；用候选说明可能性时保留产品名称与适用条件。多个候选共有的条件才适合概括，差异会影响回答时可以比较或自然确认。没有结果可换查询或解释资料缺口。',
             'comparison':'围绕客户关心的差异比较，先核对共同内容及实际不同之处。行程可用itinerary维度查询逐日安排和活动差异；同一景点换了一天不等于新增景点。原文活动标签并非完整景点清单，未出现不等于明确不包含。依据只支持哪些取舍就解释哪些，缺少住宿或交通依据时保留未知。简短说明最相关差异；推荐是参考，不代表客人已经选择。',
             'planning':'先理解总时间和重点，再读取可用模块；可局部修改参考方案。衔接、可组合性和库存未核实时明确列出，不能用常识补成事实。',
-            'consultation':'接住客户眼前问题，沿用已知信息。考虑不等于拒绝；可说明下一步具体帮助，是否邀请遵守服务模式和交流记录。拒绝换平台后继续在原平台帮助。'},
+            'consultation':'接住客户眼前问题，沿用已知信息。考虑不等于拒绝；可说明下一步具体帮助，是否邀请遵守服务模式和交流记录。拒绝换平台后继续在原平台帮助。'}.items()},
         skill_requirements={'discovery':['search_catalog'],'comparison':['compare_options'],
                             'planning':['revise_plan','check_plan','read_catalog']}).model_dump(mode='json')
+    return cfg

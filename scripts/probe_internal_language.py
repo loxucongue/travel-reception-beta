@@ -21,11 +21,12 @@ def translated_configuration(catalog_id):
     cfg['modes']['platform']['name']='On-platform consultation'
     for mode in cfg['modes'].values():
         mode['response_style']='You are advising a guest in instant messaging. Address the current question first, usually in two or three short paragraphs; expand when the guest requests detail, comparisons or a complete itinerary. The catalogue is reference material, not a list to recite. Ask follow-up questions according to the current need rather than turning the chat into a questionnaire.'
-    cfg['skills']={
+    summaries = {name: value['summary'] for name, value in cfg['skills'].items()}
+    cfg['skills']={name: {'summary': summaries[name], 'instructions': body} for name, body in {
         'discovery':'Use known interests to discover a few grounded options and explain their concrete highlights and trade-offs, without requiring a complete questionnaire first. Explicit constraints filter; inferred preferences only rank. Search results are candidates, not customer selections. Retain names and applicability when discussing candidates. Only generalize conditions shared by all relevant candidates; compare or clarify meaningful differences. If no results, try another query or explain the data gap.',
         'comparison':'Compare differences relevant to the guest after checking shared and distinct facts. Use itinerary to inspect daily activities; a shared stop on a different day is not a unique addition. Source activity labels are incomplete, so absence does not prove exclusion. Explain only evidenced trade-offs and keep missing accommodation or transport information unknown. Focus on relevant differences. A recommendation is a reference, not a customer choice.',
         'planning':'Understand total available time and priorities, then read available modules. Reference plans can be changed locally. Flag unverified connections, combinability and inventory; do not turn general knowledge into confirmed facts.',
-        'consultation':'Address the current question and reuse known information. Considering is not refusing. Explain concrete next-step help when useful; invitations depend on service mode and communication records. Continue helping on the current platform when the guest declines switching channels.'}
+        'consultation':'Address the current question and reuse known information. Considering is not refusing. Explain concrete next-step help when useful; invitations depend on service mode and communication records. Continue helping on the current platform when the guest declines switching channels.'}.items()}
     return cfg
 
 

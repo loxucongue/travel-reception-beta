@@ -12,7 +12,7 @@ language_configuration = experiment.translated_configuration
 
 def grounded_configuration(catalog_id):
     cfg = language_configuration(catalog_id)
-    cfg['skills']['discovery'] = (
+    cfg['skills']['discovery']['instructions'] = (
         'Help a guest turn a vague interest into a useful starting point, using catalogue evidence. '
         'Search from what the guest has already expressed and inspect the dimensions needed to explain fit. '
         'Choose a small useful set rather than reciting the catalogue. For each suggestion, connect a verified '

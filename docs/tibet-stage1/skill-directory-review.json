@@ -1,0 +1,17 @@
+{
+  "job_id": "7e799f3cad4742f78d8818fc92ce1b6e",
+  "tests": "237 passed in 62.94s",
+  "frontend_build": "passed",
+  "browser": "New isolated draft summary edited, saved, page reloaded and reopened; summary persisted, full instructions retained",
+  "browser_snapshot_sha256": "eb80b02910736e270a82e6b0e060d14bf48599bf9a6ff7b47acc4f0483a51151",
+  "engineering_accepted": false,
+  "skill_loaded": false,
+  "failure": "Inferred slow-pace preference becomes excluding Everest; unsupported most-relaxed/most-rushed rankings and broad factual claims remain.",
+  "auto_accepted": true,
+  "business_approval": false,
+  "deployed": false,
+  "budget_reserved_cny": 58.56282515999997,
+  "remaining_cny": 11.820565840000036,
+  "turn_reserved_cny": 0.28248039999996877,
+  "migration_boundary": "Old immutable snapshots retained as evidence, no runtime string compatibility. Test deployment requires clean new-version sessions/configuration or reviewed draft conversion; not deployed over old state."
+}
