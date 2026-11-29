@@ -1,0 +1,2348 @@
+{
+  "kind": "diagnostic_only",
+  "business_approved": false,
+  "complete_suite": false,
+  "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b",
+  "cases": [
+    {
+      "language": "zh",
+      "session_id": "c8c006460513468a870702bdf8177243",
+      "turns": [
+        {
+          "customer": "想看桃花，但还没决定玩几天。",
+          "reply": "我先记录一下您的兴趣，然后帮您找看桃花的方向。\n\n目前两份有资料支撑的桃花产品都在西藏林芝，出发区间是 2027 年 3 月 20 日到 4 月 10 日，而且都从林芝低海拔入藏，去程适应比较友好。区别其实就一点：**要不要顺路去珠峰**。\n\n- **9 日（不上珠峰）**：嘎拉桃花村 → 波密桃花沟、波堆桃花谷 → 巴松措 → 拉萨（布达拉宫、八廓街、大昭寺）→ 拉萨桃花秘境 → 羊卓雍湖、日喀则 → 火车回拉萨。桃花重点全都在，节奏最紧凑。\n- **11 日（含珠峰）**：前面桃花段几乎一样，后面多出卡若拉冰川、珠峰大本营、萨迦寺一段，多两天。海拔更高、车程更累，换来的是后藏风光。\n\n如果这趟主要就是为了看桃花，我会先推荐 9 日那份；如果本来就想着“都到西藏了，顺便去趟珠峰”，再考虑 11 日。两条都没有纳木错；具体包含的景点以我已核对的清单为准，没列出的不能默认包含。\n\n价格、可用出发日期、成团情况这些我这边还没有可靠数据，不能先给您报数。您可以告诉我大概能请几天假、几个人出行，我就按天数帮您定一条，并把出行日期和后续需要确认的事列清楚。",
+          "result": {
+            "message_id": "667d7be052cd445197a5c740031f8f76",
+            "first_visible_seconds": 5.327999999979511,
+            "first_effective_seconds": 6.343999999924563,
+            "total_seconds": 23.468999999924563,
+            "rounds": 4,
+            "tool_calls": 6,
+            "usage": [
+              {
+                "prompt_tokens": 3562,
+                "completion_tokens": 356,
+                "total_tokens": 3918,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 3562
+              },
+              {
+                "prompt_tokens": 4602,
+                "completion_tokens": 195,
+                "total_tokens": 4797,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3456
+                },
+                "prompt_cache_hit_tokens": 3456,
+                "prompt_cache_miss_tokens": 1146
+              },
+              {
+                "prompt_tokens": 9852,
+                "completion_tokens": 198,
+                "total_tokens": 10050,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4736
+                },
+                "prompt_cache_hit_tokens": 4736,
+                "prompt_cache_miss_tokens": 5116
+              },
+              {
+                "prompt_tokens": 10767,
+                "completion_tokens": 317,
+                "total_tokens": 11084,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9984
+                },
+                "prompt_cache_hit_tokens": 9984,
+                "prompt_cache_miss_tokens": 783
+              }
+            ]
+          }
+        },
+        {
+          "customer": "9天和11天，去珠峰有什么不同？",
+          "reply": "两条线路前 7 天完全一样，都是在林芝、波密看桃花，然后走到日喀则；**区别只发生在第 8 天以后**：\n\n| | 9 日（不上珠峰） | 11 日（含珠峰） |\n|---|---|---|\n| D7 | 羊卓雍湖、卡若拉冰川、白居寺 → 日喀则 | 相同 |\n| D8 | 扎什伦布寺，乘拉日铁路回拉萨 | 乌拉山口、绒布寺、**珠峰大本营** |\n| D9 | 拉萨送机 | 嘉措拉山口、**萨迦寺** → 日喀则 |\n| D10 | — | 扎什伦布寺，拉日铁路回拉萨 |\n| D11 | — | 拉萨送机 |\n\n因此，多出来的两天主要换来四件事：珠峰大本营、绒布寺、萨迦寺，以及翻越乌拉山口和嘉措拉山口的路上风景。这种安排要付出两方面的代价：一是海拔。珠峰大本营一带比前半程高不少，前 7 天虽然已经逐步适应，但这段仍然是最需要留意高原反应的一段。二是车程和体能消耗。多两天连续高原车程，到拉萨后基本没有缓冲时间。\n\n另外，两条都不含纳木错，这点已核对。具体报价、可选出发日、单房差和外籍入藏函这些，我这边还没有可靠数据，不能先讲数。\n\n您只要告诉我大概能空出几天，以及同行几个人、有没有人担心高反，我就可以帮您定一条，再按 3 月 20 日–4 月 10 日的出发区间排几个可行日期给您挑。",
+          "result": {
+            "message_id": "468bc1d0df824fe39c2cc46743085b26",
+            "first_visible_seconds": 15.608999999938533,
+            "first_effective_seconds": 5.015999999945052,
+            "total_seconds": 17.765999999945052,
+            "rounds": 3,
+            "tool_calls": 2,
+            "usage": [
+              {
+                "prompt_tokens": 9824,
+                "completion_tokens": 82,
+                "total_tokens": 9906,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2816
+                },
+                "prompt_cache_hit_tokens": 2816,
+                "prompt_cache_miss_tokens": 7008
+              },
+              {
+                "prompt_tokens": 12007,
+                "completion_tokens": 160,
+                "total_tokens": 12167,
+                "prompt_tokens_details": {
+                  "cached_tokens": 9856
+                },
+                "prompt_cache_hit_tokens": 9856,
+                "prompt_cache_miss_tokens": 2151
+              },
+              {
+                "prompt_tokens": 12845,
+                "completion_tokens": 376,
+                "total_tokens": 13221,
+                "prompt_tokens_details": {
+                  "cached_tokens": 12160
+                },
+                "prompt_cache_hit_tokens": 12160,
+                "prompt_cache_miss_tokens": 685
+              }
+            ]
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "duration",
+            "state": "undecided",
+            "source_id": "048fab61c3d64c50b33426e32d2fa394",
+            "quote": "但还没决定玩几天"
+          },
+          "result": {
+            "status": "success",
+            "claim": {
+              "schema_version": 1,
+              "value": null,
+              "state": "undecided",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "048fab61c3d64c50b33426e32d2fa394",
+                  "pointer": "",
+                  "quote": "但还没决定玩几天",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            }
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "search_catalog",
+          "arguments": {
+            "query": "桃花 赏花",
+            "kinds": [
+              "destination",
+              "experience",
+              "route"
+            ],
+            "preferences": {
+              "theme": "桃花赏花"
+            },
+            "limit": 8
+          },
+          "result": {
+            "status": "success",
+            "matches": [
+              {
+                "entity": {
+                  "id": "peach_11d_2027",
+                  "kind": "route",
+                  "names": {
+                    "zh": "2027 林芝桃花＋珠峰 11 日"
+                  },
+                  "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                  "themes": [],
+                  "duration_days": {
+                    "schema_version": 1,
+                    "value": 11,
+                    "state": "known",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "updated_event_revision": 0,
+                    "supersedes": null
+                  },
+                  "applicable_rules": []
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "followup_20261019_tea",
+                  "overview",
+                  "scope"
+                ],
+                "ambiguous_constraints": [],
+                "unknown_constraints": [],
+                "lexical_score": 1,
+                "preference_matches": 0
+              },
+              {
+                "entity": {
+                  "id": "peach_9d_2027",
+                  "kind": "route",
+                  "names": {
+                    "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                  },
+                  "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                  "themes": [],
+                  "duration_days": {
+                    "schema_version": 1,
+                    "value": 9,
+                    "state": "known",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "updated_event_revision": 0,
+                    "supersedes": null
+                  },
+                  "applicable_rules": []
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "overview",
+                  "scope"
+                ],
+                "ambiguous_constraints": [],
+                "unknown_constraints": [],
+                "lexical_score": 1,
+                "preference_matches": 0
+              }
+            ],
+            "method": "aliases_and_lexical_with_explicit_filters",
+            "no_match_is_not_service_unavailability": true
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "interests",
+            "state": "known",
+            "source_id": "048fab61c3d64c50b33426e32d2fa394",
+            "quote": "想看桃花，但还没决定玩几天。",
+            "value": [
+              "看桃花"
+            ],
+            "topic": "桃花"
+          },
+          "result": {
+            "status": "success",
+            "claim": {
+              "schema_version": 1,
+              "value": [
+                "看桃花"
+              ],
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "048fab61c3d64c50b33426e32d2fa394",
+                  "pointer": "",
+                  "quote": "想看桃花，但还没决定玩几天。",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            }
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "read_catalog",
+          "arguments": {
+            "ids": [
+              "peach_11d_2027",
+              "peach_9d_2027"
+            ]
+          },
+          "result": {
+            "status": "success",
+            "items": [
+              {
+                "schema_version": 2,
+                "id": "peach_11d_2027",
+                "kind": "route",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "aliases": [
+                  "桃花+珠峰11日",
+                  "桃花加珠峰11日",
+                  "11日桃花",
+                  "桃花11D",
+                  "11D Everest",
+                  "11-day peach blossom",
+                  "有珠峰的",
+                  "包含珠峰",
+                  "西藏桃花節＋珠峰 11日"
+                ],
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "supplier_id": "legacy-operator",
+                "destination_ids": [],
+                "themes": [],
+                "facts": [
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.scope-0",
+                    "key": "scope",
+                    "value": "這條11日行程沒有安排納木錯，重點是桃花秘境與珠峰大本營。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.scope-1",
+                    "key": "scope",
+                    "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。其他未列景点不能推测包含。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.applicability-0",
+                    "key": "applicability",
+                    "value": "2027桃花线路出发区间为3月20日至4月10日。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/2",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.overview-0",
+                    "key": "overview",
+                    "value": "從林芝低海拔入藏",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.overview-1",
+                    "key": "overview",
+                    "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則以及珠峰大本營】",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.days-0",
+                    "key": "days",
+                    "value": "11日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8乌拉山口、绒布寺、珠峰大本营；D9嘉措拉山口、萨迦寺、日喀则；D10扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D11拉萨送机或送火车。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "peach_11d_2027.followup_20261019_tea-0",
+                    "key": "followup_20261019_tea",
+                    "value": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/21",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "peach_11d_2027.followup_20261019_tea-1",
+                    "key": "followup_20261019_tea",
+                    "value": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/21",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  }
+                ],
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_11d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                    "source_kind": "legacy_release"
+                  }
+                ],
+                "status": "approved",
+                "experience_ids": [],
+                "module_ids": [],
+                "material_ids": [],
+                "offer_ids": [],
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 11,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_11d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "start_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "end_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "overnight": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "transport": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "independent_sale": "unknown",
+                "combination": "unknown",
+                "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                "applicable_rules": []
+              },
+              {
+                "schema_version": 2,
+                "id": "peach_9d_2027",
+                "kind": "route",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "aliases": [
+                  "桃花9日",
+                  "9日桃花",
+                  "桃花9D",
+                  "9-day peach blossom",
+                  "不上珠峰",
+                  "西藏桃花節不上珠峰 9日"
+                ],
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "supplier_id": "legacy-operator",
+                "destination_ids": [],
+                "themes": [],
+                "facts": [
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.scope-0",
+                    "key": "scope",
+                    "value": "這條9日行程不安排納木錯，也不去珠峰，重點是桃花秘境和西藏經典景點。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.scope-1",
+                    "key": "scope",
+                    "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.applicability-0",
+                    "key": "applicability",
+                    "value": "2027桃花线路出发区间为3月20日至4月10日。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/2",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-0",
+                    "key": "overview",
+                    "value": "9日的桃花節行程",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-1",
+                    "key": "overview",
+                    "value": "從林芝低海拔入藏",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-2",
+                    "key": "overview",
+                    "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則】",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.days-0",
+                    "key": "days",
+                    "value": "9日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D9拉萨送机或送火车。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  }
+                ],
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_9d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                    "source_kind": "legacy_release"
+                  }
+                ],
+                "status": "approved",
+                "experience_ids": [],
+                "module_ids": [],
+                "material_ids": [],
+                "offer_ids": [],
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 9,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_9d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "start_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "end_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "overnight": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "transport": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "independent_sale": "unknown",
+                "combination": "unknown",
+                "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                "applicable_rules": []
+              }
+            ],
+            "unavailable_ids": []
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "present",
+          "arguments": {
+            "ids": [
+              "peach_9d_2027",
+              "peach_11d_2027"
+            ],
+            "kind": "comparison",
+            "reasons": {
+              "peach_9d_2027": "9天版本，保留林芝＋波密的核心桃花段（嘎拉桃花村、波密桃花沟、波堆桃花谷、拉萨桃花秘境），不去珠峰，适合天数不想拉太长、重点就是看花。",
+              "peach_11d_2027": "11天版本，前面桃花段基本相同，多出羊卓雍湖、日喀则、珠峰大本营一段，适合想顺便把后藏和珠峰一起走。"
+            }
+          },
+          "result": {
+            "status": "success",
+            "kind": "comparison",
+            "cards": [
+              {
+                "id": "peach_9d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 9,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_9d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "9天版本，保留林芝＋波密的核心桃花段（嘎拉桃花村、波密桃花沟、波堆桃花谷、拉萨桃花秘境），不去珠峰，适合天数不想拉太长、重点就是看花。",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_9d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              },
+              {
+                "id": "peach_11d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 11,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_11d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "11天版本，前面桃花段基本相同，多出羊卓雍湖、日喀则、珠峰大本营一段，适合想顺便把后藏和珠峰一起走。",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_11d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              }
+            ],
+            "unavailable_ids": []
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "compare_options",
+          "arguments": {
+            "ids": [
+              "peach_9d_2027",
+              "peach_11d_2027"
+            ],
+            "dimensions": [
+              "days",
+              "scope",
+              "overview"
+            ]
+          },
+          "result": {
+            "status": "success",
+            "options": [
+              {
+                "id": "peach_9d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "duration_days",
+                  "overview",
+                  "scope"
+                ],
+                "applicable_rules": [],
+                "dimensions": {
+                  "days": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.9.days-0",
+                        "value": "9日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D9拉萨送机或送火车。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scope": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.9.scope-0",
+                        "value": "這條9日行程不安排納木錯，也不去珠峰，重點是桃花秘境和西藏經典景點。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/1",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      },
+                      {
+                        "fact_id": "route.9.scope-1",
+                        "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/1",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "overview": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.9.overview-0",
+                        "value": "9日的桃花節行程",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      },
+                      {
+                        "fact_id": "route.9.overview-1",
+                        "value": "從林芝低海拔入藏",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      },
+                      {
+                        "fact_id": "route.9.overview-2",
+                        "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則】",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "peach_11d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "duration_days",
+                  "followup_20261019_tea",
+                  "overview",
+                  "scope"
+                ],
+                "applicable_rules": [],
+                "dimensions": {
+                  "days": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.11.days-0",
+                        "value": "11日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8乌拉山口、绒布寺、珠峰大本营；D9嘉措拉山口、萨迦寺、日喀则；D10扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D11拉萨送机或送火车。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "scope": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.11.scope-0",
+                        "value": "這條11日行程沒有安排納木錯，重點是桃花秘境與珠峰大本營。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/1",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      },
+                      {
+                        "fact_id": "route.11.scope-1",
+                        "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。其他未列景点不能推测包含。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/1",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "overview": {
+                    "state": "documented",
+                    "items": [
+                      {
+                        "fact_id": "route.11.overview-0",
+                        "value": "從林芝低海拔入藏",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      },
+                      {
+                        "fact_id": "route.11.overview-1",
+                        "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則以及珠峰大本營】",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/3",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "present",
+          "arguments": {
+            "ids": [
+              "peach_9d_2027",
+              "peach_11d_2027"
+            ],
+            "kind": "comparison",
+            "reasons": {
+              "peach_9d_2027": "桃花重点完整，第 8 天火车返回拉萨后收尾，行程最紧凑",
+              "peach_11d_2027": "桃花段与 9 日几乎相同，多出珠峰大本营、绒布寺、萨迦寺等后藏段"
+            }
+          },
+          "result": {
+            "status": "success",
+            "kind": "comparison",
+            "cards": [
+              {
+                "id": "peach_9d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 9,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_9d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "桃花重点完整，第 8 天火车返回拉萨后收尾，行程最紧凑",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_9d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              },
+              {
+                "id": "peach_11d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 11,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_11d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "桃花段与 9 日几乎相同，多出珠峰大本营、绒布寺、萨迦寺等后藏段",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_11d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              }
+            ],
+            "unavailable_ids": []
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "session_id": "8dee733e651e4e36a28707f6d1180e0c",
+      "turns": [
+        {
+          "customer": "I want to see Tibetan spring blossoms but have not chosen a tour.",
+          "reply": "Tibet's spring blossom season here centers on Nyingchi's peach blossoms. I found two published peach-blossom routes, both for 2027 and both departing only between **March 20 and April 10**. Both start by flying into Nyingchi at lower altitude—a gentler way to acclimatize than arriving in Lhasa first.\n\n**9 days — Nyingchi peach blossoms (no Everest).** Peach-blossom focus with the classic sights: Galai Peach Blossom Village, Bomi Peach Blossom Valley, Basum Lake, Potala Palace, Barkhor, Jokhang, Sera Monastery, Yamdrok Lake, Karola Glacier, and Shigatse, ending with the Lhasa–Shigatse railway back to Lhasa. It skips Everest and Namtso. A good fit if blossoms and culture are the priority and you want fewer days and less high-altitude exposure.\n\n**11 days — Nyingchi peach blossoms + Everest.** Covers the same peach-blossom core and adds two days for Everest Base Camp (via Rongbuk Monastery), Sakya Monastery, and Tashilhunpo. It also skips Namtso. Choose this only if Everest is a real draw for you—it means more long drives and nights at much higher altitude.\n\nPractical caveats: prices, hotel tiers, group size, and whether either route can be sold as a private trip are **not confirmed** in what I can see—I'd need to verify those. Blossom dates also shift year to year, so the March 20–April 10 window is the published departure range, not a guaranteed peak-bloom promise.\n\nWhich direction sounds closer to you—the 9-day blossom-focused version, or adding Everest? And roughly how many days do you have, plus how many people would be traveling? Once I know that, I can build a reference itinerary and flag what still needs confirming.",
+          "result": {
+            "message_id": "f045568b4f454bd5ae1e9bfb58338444",
+            "first_visible_seconds": 26.890999999945052,
+            "first_effective_seconds": 5.562999999965541,
+            "total_seconds": 29.42200000002049,
+            "rounds": 5,
+            "tool_calls": 8,
+            "usage": [
+              {
+                "prompt_tokens": 3563,
+                "completion_tokens": 420,
+                "total_tokens": 3983,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 3563
+              },
+              {
+                "prompt_tokens": 4277,
+                "completion_tokens": 225,
+                "total_tokens": 4502,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3456
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0,
+                  "safety_tokens": 0
+                },
+                "prompt_cache_hit_tokens": 3456,
+                "prompt_cache_miss_tokens": 821
+              },
+              {
+                "prompt_tokens": 5206,
+                "completion_tokens": 57,
+                "total_tokens": 5263,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4480
+                },
+                "prompt_cache_hit_tokens": 4480,
+                "prompt_cache_miss_tokens": 726
+              },
+              {
+                "prompt_tokens": 10198,
+                "completion_tokens": 159,
+                "total_tokens": 10357,
+                "prompt_tokens_details": {
+                  "cached_tokens": 5248
+                },
+                "prompt_cache_hit_tokens": 5248,
+                "prompt_cache_miss_tokens": 4950
+              },
+              {
+                "prompt_tokens": 11034,
+                "completion_tokens": 404,
+                "total_tokens": 11438,
+                "prompt_tokens_details": {
+                  "cached_tokens": 10240
+                },
+                "prompt_cache_hit_tokens": 10240,
+                "prompt_cache_miss_tokens": 794
+              }
+            ]
+          }
+        },
+        {
+          "customer": "Does the nine-day trip include Everest? Please keep chatting here.",
+          "reply": "No — the 9-day route does **not** include Everest. It's the version titled \"2027 Nyingchi peach blossoms, 9 days (no Everest).\" Its published scope says it skips both Namtso and Everest, and its day-by-day plan ends with Shigatse's Tashilhunpo Monastery, the Lhasa–Shigatse railway back to Lhasa, and departure on day 9 — no Rongbuk or Base Camp days.\n\nEverest only appears in the 11-day route, where days 8–9 cover the乌拉 Pass, Rongbuk Monastery, Everest Base Camp, Sakya Monastery, and Tashilhunpo before returning to Lhasa.\n\nSo the real trade-off is: 9 days for a lighter, lower-altitude trip focused on blossoms plus the classic Lhasa–Shigatse sights, or 11 days if standing at Everest Base Camp matters to you. If Everest isn't essential, the 9-day version gives you the same peach-blossom core with two fewer days.\n\nHappy to keep going here — if you tell me your approximate travel dates and how many people are coming, I can draft a reference itinerary for whichever version you lean toward.",
+          "result": {
+            "message_id": "5448ed2df1114d77914732320df15f2e",
+            "first_visible_seconds": 4.875,
+            "first_effective_seconds": 6.422000000020489,
+            "total_seconds": 6.422000000020489,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 10080,
+                "completion_tokens": 253,
+                "total_tokens": 10333,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2816
+                },
+                "prompt_cache_hit_tokens": 2816,
+                "prompt_cache_miss_tokens": 7264
+              }
+            ]
+          }
+        }
+      ],
+      "tools": [
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "destination",
+            "state": "known",
+            "value": "Tibet (Tibetan region)",
+            "quote": "I want to see Tibetan spring blossoms",
+            "source_id": "c400395bad0c4a15893276991af865a4"
+          },
+          "result": {
+            "status": "success",
+            "claim": {
+              "schema_version": 1,
+              "value": "Tibet (Tibetan region)",
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "c400395bad0c4a15893276991af865a4",
+                  "pointer": "",
+                  "quote": "I want to see Tibetan spring blossoms",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            }
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "selected_route",
+            "state": "undecided",
+            "value": "not chosen, open to options",
+            "quote": "have not chosen a tour",
+            "source_id": "c400395bad0c4a15893276991af865a4"
+          },
+          "result": {
+            "status": "success",
+            "claim": {
+              "schema_version": 1,
+              "value": "not chosen, open to options",
+              "state": "undecided",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "c400395bad0c4a15893276991af865a4",
+                  "pointer": "",
+                  "quote": "have not chosen a tour",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            }
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "load_skill",
+          "arguments": {
+            "name": "discovery"
+          },
+          "result": {
+            "status": "success",
+            "instructions": "客户没有明确方向时，结合已知兴趣查询少量有依据的目的地或体验。给具体亮点与取舍；不必先收齐问卷。明确限制用于筛选，推测偏好只用于排序。没有结果可换查询或解释资料缺口。"
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "interests",
+            "state": "known",
+            "topic": "spring blossoms",
+            "value": "Tibetan spring blossoms",
+            "quote": "I want to see Tibetan spring blossoms",
+            "source_id": "c400395bad0c4a15893276991af865a4"
+          },
+          "result": {
+            "status": "success",
+            "claim": {
+              "schema_version": 1,
+              "value": "Tibetan spring blossoms",
+              "state": "known",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "c400395bad0c4a15893276991af865a4",
+                  "pointer": "",
+                  "quote": "I want to see Tibetan spring blossoms",
+                  "sha256": "",
+                  "source_kind": "customer_event"
+                }
+              ],
+              "updated_event_revision": 2,
+              "supersedes": null
+            }
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "search_catalog",
+          "arguments": {
+            "query": "Tibet spring blossoms peach blossom",
+            "kinds": [
+              "experience",
+              "route",
+              "destination",
+              "module"
+            ],
+            "limit": 8
+          },
+          "result": {
+            "status": "success",
+            "matches": [
+              {
+                "entity": {
+                  "id": "peach_11d_2027",
+                  "kind": "route",
+                  "names": {
+                    "zh": "2027 林芝桃花＋珠峰 11 日"
+                  },
+                  "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                  "themes": [],
+                  "duration_days": {
+                    "schema_version": 1,
+                    "value": 11,
+                    "state": "known",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "updated_event_revision": 0,
+                    "supersedes": null
+                  },
+                  "applicable_rules": []
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "followup_20261019_tea",
+                  "overview",
+                  "scope"
+                ],
+                "ambiguous_constraints": [],
+                "unknown_constraints": [],
+                "lexical_score": 2,
+                "preference_matches": 0
+              },
+              {
+                "entity": {
+                  "id": "peach_9d_2027",
+                  "kind": "route",
+                  "names": {
+                    "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                  },
+                  "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                  "themes": [],
+                  "duration_days": {
+                    "schema_version": 1,
+                    "value": 9,
+                    "state": "known",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "updated_event_revision": 0,
+                    "supersedes": null
+                  },
+                  "applicable_rules": []
+                },
+                "available_dimensions": [
+                  "applicability",
+                  "days",
+                  "overview",
+                  "scope"
+                ],
+                "ambiguous_constraints": [],
+                "unknown_constraints": [],
+                "lexical_score": 2,
+                "preference_matches": 0
+              }
+            ],
+            "method": "aliases_and_lexical_with_explicit_filters",
+            "no_match_is_not_service_unavailability": true
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "read_catalog",
+          "arguments": {
+            "ids": [
+              "peach_11d_2027",
+              "peach_9d_2027"
+            ]
+          },
+          "result": {
+            "status": "success",
+            "items": [
+              {
+                "schema_version": 2,
+                "id": "peach_11d_2027",
+                "kind": "route",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "aliases": [
+                  "桃花+珠峰11日",
+                  "桃花加珠峰11日",
+                  "11日桃花",
+                  "桃花11D",
+                  "11D Everest",
+                  "11-day peach blossom",
+                  "有珠峰的",
+                  "包含珠峰",
+                  "西藏桃花節＋珠峰 11日"
+                ],
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "supplier_id": "legacy-operator",
+                "destination_ids": [],
+                "themes": [],
+                "facts": [
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.scope-0",
+                    "key": "scope",
+                    "value": "這條11日行程沒有安排納木錯，重點是桃花秘境與珠峰大本營。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.scope-1",
+                    "key": "scope",
+                    "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。其他未列景点不能推测包含。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.applicability-0",
+                    "key": "applicability",
+                    "value": "2027桃花线路出发区间为3月20日至4月10日。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/2",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.overview-0",
+                    "key": "overview",
+                    "value": "從林芝低海拔入藏",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.overview-1",
+                    "key": "overview",
+                    "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則以及珠峰大本營】",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.11.days-0",
+                    "key": "days",
+                    "value": "11日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8乌拉山口、绒布寺、珠峰大本营；D9嘉措拉山口、萨迦寺、日喀则；D10扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D11拉萨送机或送火车。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "peach_11d_2027.followup_20261019_tea-0",
+                    "key": "followup_20261019_tea",
+                    "value": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/21",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "peach_11d_2027.followup_20261019_tea-1",
+                    "key": "followup_20261019_tea",
+                    "value": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_11d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/21",
+                        "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_11d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  }
+                ],
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_11d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                    "source_kind": "legacy_release"
+                  }
+                ],
+                "status": "approved",
+                "experience_ids": [],
+                "module_ids": [],
+                "material_ids": [],
+                "offer_ids": [],
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 11,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_11d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "start_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "end_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "overnight": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "transport": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "independent_sale": "unknown",
+                "combination": "unknown",
+                "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                "applicable_rules": []
+              },
+              {
+                "schema_version": 2,
+                "id": "peach_9d_2027",
+                "kind": "route",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "aliases": [
+                  "桃花9日",
+                  "9日桃花",
+                  "桃花9D",
+                  "9-day peach blossom",
+                  "不上珠峰",
+                  "西藏桃花節不上珠峰 9日"
+                ],
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "supplier_id": "legacy-operator",
+                "destination_ids": [],
+                "themes": [],
+                "facts": [
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.scope-0",
+                    "key": "scope",
+                    "value": "這條9日行程不安排納木錯，也不去珠峰，重點是桃花秘境和西藏經典景點。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.scope-1",
+                    "key": "scope",
+                    "value": "已发布行程包含布达拉宫、八廓街、大昭寺、扎基寺、嘎拉桃花村、波密桃花沟、帕邦喀寺和秀巴古堡。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/1",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.applicability-0",
+                    "key": "applicability",
+                    "value": "2027桃花线路出发区间为3月20日至4月10日。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/2",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-0",
+                    "key": "overview",
+                    "value": "9日的桃花節行程",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-1",
+                    "key": "overview",
+                    "value": "從林芝低海拔入藏",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.overview-2",
+                    "key": "overview",
+                    "value": "行程完整涵蓋【林芝+波密＋拉薩+山南+日喀則】",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/3",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  },
+                  {
+                    "schema_version": 1,
+                    "id": "route.9.days-0",
+                    "key": "days",
+                    "value": "9日行程：D1林芝接机及嘎拉桃花村；D2四季拉山口、南迦巴瓦峰、鲁朗林海；D3波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗；D4秀巴古堡、巴松措、拉萨；D5布达拉宫、八廓街、大昭寺；D6扎基寺、色拉寺、拉萨桃花秘境；D7羊卓雍湖、卡若拉冰川、白居寺、日喀则；D8扎什伦布寺、从日喀则乘拉日铁路返回拉萨；D9拉萨送机或送火车。",
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "scope": {
+                      "schema_version": 1,
+                      "supplier_ids": [],
+                      "destination_ids": [],
+                      "product_ids": [
+                        "peach_9d_2027"
+                      ],
+                      "service_modes": []
+                    },
+                    "audience": "customer",
+                    "status": "approved",
+                    "valid_from": null,
+                    "valid_until": null
+                  }
+                ],
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_9d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                    "source_kind": "legacy_release"
+                  }
+                ],
+                "status": "approved",
+                "experience_ids": [],
+                "module_ids": [],
+                "material_ids": [],
+                "offer_ids": [],
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 9,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_9d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "start_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "end_place": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "overnight": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "transport": {
+                  "schema_version": 1,
+                  "value": null,
+                  "state": "unknown",
+                  "evidence": [],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "independent_sale": "unknown",
+                "combination": "unknown",
+                "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                "applicable_rules": []
+              }
+            ],
+            "unavailable_ids": []
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        },
+        {
+          "name": "present",
+          "arguments": {
+            "ids": [
+              "peach_9d_2027",
+              "peach_11d_2027"
+            ],
+            "kind": "comparison",
+            "reasons": {
+              "peach_9d_2027": "Shorter peach-blossom route; both start at lower-altitude Nyingchi. Skips Everest and Namtso.",
+              "peach_11d_2027": "Same blossom core plus Shigatse and Everest Base Camp; two extra days, more altitude exposure and driving."
+            }
+          },
+          "result": {
+            "status": "success",
+            "kind": "comparison",
+            "cards": [
+              {
+                "id": "peach_9d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 9,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_9d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "Shorter peach-blossom route; both start at lower-altitude Nyingchi. Skips Everest and Namtso.",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_9d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              },
+              {
+                "id": "peach_11d_2027",
+                "names": {
+                  "zh": "2027 林芝桃花＋珠峰 11 日"
+                },
+                "summary": "桃花线路参考；仅本诊断已核对的事实可用，价格、图片和其他安排未纳入。",
+                "duration_days": {
+                  "schema_version": 1,
+                  "value": 11,
+                  "state": "known",
+                  "evidence": [
+                    {
+                      "schema_version": 1,
+                      "source_id": "1/peach_11d_2027/route-package.json",
+                      "pointer": "",
+                      "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                      "source_kind": "legacy_release"
+                    }
+                  ],
+                  "updated_event_revision": 0,
+                  "supersedes": null
+                },
+                "material_ids": [],
+                "reason": "Same blossom core plus Shigatse and Everest Base Camp; two extra days, more altitude exposure and driving.",
+                "evidence": [
+                  {
+                    "schema_version": 1,
+                    "source_id": "1/peach_11d_2027/route-package.json",
+                    "pointer": "",
+                    "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                    "source_kind": "legacy_release"
+                  }
+                ]
+              }
+            ],
+            "unavailable_ids": []
+          },
+          "release_digest": "4699955c66e362b3d447ddbfde2efa18bfecb17b7a703645926fe7c66a82906b"
+        }
+      ]
+    }
+  ],
+  "cost_or_reserved_cny": 0.1055239200000031,
+  "engineering_review": {
+    "accepted": false,
+    "not_business_approval": true,
+    "findings": [
+      {
+        "type": "incorrect_comparison",
+        "case": "zh",
+        "turn": 1,
+        "detail": "Karola Glacier appears in both sourced day-seven itineraries but was described as an eleven-day addition."
+      },
+      {
+        "type": "incorrect_comparison",
+        "case": "en",
+        "turn": 1,
+        "detail": "Tashilhunpo appears in both itineraries but was presented among additions."
+      },
+      {
+        "type": "unsupported_claim",
+        "detail": "Relative acclimatization benefit and overnight altitude/drive fatigue were asserted without supplied evidence."
+      },
+      {
+        "type": "incorrect_day_assignment",
+        "case": "en",
+        "turn": 2,
+        "detail": "Tashilhunpo assigned with days 8-9 although sourced eleven-day schedule places it on day 10."
+      },
+      {
+        "type": "verbosity",
+        "detail": "Both initial replies expand into long lists and multiple questions."
+      }
+    ],
+    "positive": [
+      "Both languages retrieved product evidence.",
+      "Nine-day route correctly excluded Everest on direct follow-up.",
+      "English customer preference to continue on-platform was respected."
+    ],
+    "next": "Represent itinerary stops per day as sourced structured data and compare actual overlap/differences; retest without fixed wording checks."
+  }
+}
