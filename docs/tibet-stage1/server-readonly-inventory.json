@@ -1,0 +1,31 @@
+{
+  "scope": "Read-only next-release planning; not deployment acceptance",
+  "source_sha256": "fb64da1e118d13b46b2a469b9647845e920ef2d04cfa70429203c6e9a2f018e1",
+  "runtime_sha": "e85ab19c2e4ea1d7936435275079f3ea86534799",
+  "api_port": 18019,
+  "current_directory": "/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799",
+  "service_states": "MainPID=992597\nExecMainStartTimestamp=Fri 2026-11-27 06:08:18 CST\nWorkingDirectory=/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799\nId=reception-beta-api-e85ab19c.service\nActiveState=active\n\nMainPID=992630\nExecMainStartTimestamp=Fri 2026-11-27 06:08:19 CST\nWorkingDirectory=/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799\nId=reception-beta-worker-e85ab19c.service\nActiveState=active\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:            3499        1590         342          67        1922        1908\nSwap:           2047           0        2047\n",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda3        49G   17G   31G  35% /\n",
+  "container_names": [
+    "/travelgu-pr131-preflight-desk-1",
+    "/travelgu-pr131-preflight-web-1",
+    "/travelgu-pr131-preflight-backend-1",
+    "/reception-beta-postgres",
+    "/travelgu-guilin-sample-web-1",
+    "/travelgu-guilin-sample-backend-1",
+    "/travelgu-guilin-sample-postgres-1",
+    "/travelgu-pr131-preflight-postgres-1",
+    "/travelgu-pr131-preflight-redis-1",
+    "/travelgu-guilin-sample-redis-1"
+  ],
+  "beta_entry": "https://www.travlegu.com/__reception_beta/",
+  "beta_api_upstream": "127.0.0.1:18019/api/",
+  "beta_static_alias": "/opt/reception-beta/current/web/",
+  "limitations": [
+    "Did not change services, proxy or databases",
+    "Did not verify public login, assets or business APIs in this read-only inventory",
+    "Must re-inventory immediately before any future deployment",
+    "Existing scripts/public_load.py still targets old mode names and Beijing scenarios; cannot be reused as Tibet 2.0 acceptance without replacement"
+  ]
+}
