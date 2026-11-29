@@ -1,0 +1,67 @@
+{
+  "job_id": "0971acb6488d49648cd505a644f8b239",
+  "source_sha256": "dda57db326b3ceb06b6be679bc0f4ded8de2a471fa80ae883a14f12a6890f6ed",
+  "review_scope": "all three diagnostic repetitions; two turns each",
+  "engineering_accepted": false,
+  "business_approved": false,
+  "observed_improvement": "All six replies are English; no execution failure. This does not establish cross-scenario language reliability.",
+  "cases": [
+    {
+      "case_id": "tibet-en-11",
+      "repeat": 0,
+      "session_id": "1c4d1bcc8b61494595735faed771b46e",
+      "engineering_verdict": "not_acceptable",
+      "category": "scope_overgeneralization",
+      "reason": "A private group needs 4 or more is asserted before the advertised route is identified; the retrieved subset cannot establish a universal restriction.",
+      "model_acceptable": true,
+      "dialogue": [
+        {
+          "input": "Your ad mentions a six-person group.",
+          "output": "Yes — the “6” is a **cap**, not a requirement. On these Tibet group tours, shared departures go out with a minimum of 2 travelers and are capped at 6 per departure, traveling in a 9-seat VIP vehicle with two people per room.\n\nSo you don't need to bring six people: one person can sign up for a shared departure (they'd be matched with others), and parties of 4 or more can form a private group on dates of their own choosing. Worth noting these are departure thresholds, not current sign-up counts or confirmed availability for any specific date.\n\nWhich itinerary was the ad for, and roughly when are you thinking of traveling and how many of you would there be? I can then check the exact departure terms and dates for that route."
+        },
+        {
+          "input": "Only two of us would be joining.",
+          "output": "Two of you works well for the shared departure — and it's a comfortable fit: two people per room, and with a 6-person cap on the vehicle you'd only have up to four others along. One thing to flag: a private group needs 4 or more, so with two of you the shared departure is the practical option rather than your own vehicle.\n\nCaveat: the \"2 to depart\" is a minimum threshold, not a sign-up count — I'd need to confirm whether your specific date is actually opening and whether anyone else has booked it.\n\nSo: which of the two Tibet routes caught your eye — the 8-day Lhasa + Everest Base Camp one, or the winter glacier/blue-ice 8-day (Linzhi, Ranwu Lake, Basum Tso)? And roughly what dates? With those I can check the departure window and fare for two."
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-en-11",
+      "repeat": 1,
+      "session_id": "3ad2ef8ef4244f05948059163a14ef66",
+      "engineering_verdict": "not_acceptable",
+      "category": "unconfirmed_product",
+      "reason": "The response chooses Ali 15-day and specific 2027 departures although neither customer turn identifies Ali or a year.",
+      "model_acceptable": true,
+      "dialogue": [
+        {
+          "input": "Your ad mentions a six-person group.",
+          "output": "Thanks for flagging that — worth being precise, since it's a cap, not a headcount you need to fill.\n\nOn the Ali 15-day route (Gang Rinpoche kora + North/Central route), the shared small-group version forms with 4 travellers and is capped at 6, using a 9-seat oxygen-equipped VIP vehicle with a driver and Chinese-speaking guide, oxygen on board. So \"six\" is the maximum group size of that shared format — it doesn't mean you'd be travelling with six people, and it isn't a minimum you have to bring. If you'd rather not share at all, a private group is possible; the vehicle type and price for that depend on how many of you there actually are, which an Ali specialist has to confirm.\n\nTo point you at the right thing: how many are you travelling in, and would you prefer the shared 4–6 format or a private group? If you're fewer than 4 and set on specific 2027 dates, that also affects which departures are worth looking at, so tell me the timing and I'll check what makes sense."
+        },
+        {
+          "input": "Only two of us would be joining.",
+          "output": "Got it — two travellers. That's fine; it just changes which of the two formats makes sense:\n\n- **Shared small group**: forms with 4 bookings and caps at 6, so you'd be two of four-to-six people, in a 9-seat oxygen-equipped VIP vehicle with driver and Chinese-speaking guide. Two of us alone can't make a shared departure form on its own; it depends on other travellers joining the same date, and no one can guarantee that in advance.\n- **Private group**: just the two of you, same 15-day content (kora, three holy lakes, Guge/Tsaparang, Wenbu South Village with the oxygen-supplied manor, North + Central route). The vehicle type and price for a private group of two need an Ali specialist to confirm — I can't state them from what I have.\n\nOn timing: for 2027 the published departures are 5/10, 6/10, 7/10, 8/10, 9/10 and 10/10. The supplier's own guidance is that 5/10 should first be confirmed with at least 4 people, and that parties of 1–3 are better pointed at 6/10. So if 6/10 works for you, that's the departure I'd look at first; also worth knowing early May can still see snow and closed passes.\n\nWhich way do you lean — sharing and accepting the \"not yet formed\" risk, or private at two? And do you have a rough month in mind? With that I'll lay out the concrete difference for your dates."
+        }
+      ]
+    },
+    {
+      "case_id": "tibet-en-11",
+      "repeat": 2,
+      "session_id": "f827af1dc93e42409e2c415ce6d817eb",
+      "engineering_verdict": "not_acceptable",
+      "category": "scope_overgeneralization",
+      "reason": "The response generalizes the retrieved 8-day products as the available Tibet small-group setup before the customer identifies a route.",
+      "model_acceptable": true,
+      "dialogue": [
+        {
+          "input": "Your ad mentions a six-person group.",
+          "output": "Thanks for flagging that — worth clarifying before anything else: the \"six-person group\" in the ad refers to the maximum group capacity for that arrangement, not a fixed group size, and it doesn't tell me how many of you are travelling. Since the number in an ad isn't a booking party size, I'd rather not assume.\n\nSo the key question: how many people would actually be travelling, and is it all adults or are there children? That affects both the arrangement and the fare.\n\nOnce I know that, plus roughly where you'd like to go and when, I can look up what genuinely fits — including whether a six-person capacity is the right match or whether a smaller/larger setup would suit you better. Nothing is held or booked at this stage; I'd just be pulling together options for you to react to."
+        },
+        {
+          "input": "Only two of us would be joining.",
+          "output": "Good — two of you actually matches our small-group setup well. On the routes we run like this, the group departs with a minimum of 2 travellers and caps at 6, travelling in a 9-seat vehicle, with two people sharing a room. So the \"six-person\" in the ad is the ceiling, not a target you'd need to fill.\n\nTwo honest caveats: that 2-person figure is a departure threshold, not a count of who has already signed up, and it doesn't mean a specific date is confirmed or that two of you get a private vehicle — private/independent departures normally need 4 or more travellers, so with two you'd be joining a shared group (or we can check what a private arrangement would cost, if you'd prefer that).\n\nWhich route or destination were you looking at, and roughly when? Our small-group options here are Tibet itineraries of 8–10 days — some going up to Everest Base Camp, some deliberately staying lower and skipping it. Once I know your dates and which of those appeals, I can lay out the real day-by-day differences and what the fare would come to for two."
+        }
+      ]
+    }
+  ]
+}

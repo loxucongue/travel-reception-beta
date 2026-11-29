@@ -88,7 +88,7 @@ async def run(args):
         verdicts=[]
         for row in copied:
             case=next(c for c in suite if c['id']==row['case_id'])
-            verdict=await assess_case(Provider,'judge',case,row['fixture'],row['dialogue'],release.payload['digest'])
+            verdict=await assess_case(Provider,'judge',case,row['fixture'],row['dialogue'],release.payload)
             verdicts.append({'case_id':row['case_id'],'verdict':verdict})
         target=ROOT/'docs/tibet-stage1/judge-check.json'
         target.write_text(json.dumps({'original_job_id':args.judge_check,'business_approved':False,'verdicts':verdicts},ensure_ascii=False,indent=2),encoding='utf8')

@@ -6,7 +6,7 @@ from beta.db import Base,Job,Record,put
 from beta.domain import TripNeeds
 from beta.catalog import Catalog,Entity
 from beta.catalog_release import default_configuration,compile_catalog_release
-from beta.catalog_runtime import reception
+from beta.catalog_runtime import reception, prompt
 
 
 def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
@@ -62,3 +62,17 @@ def test_disabled_skills_removed_and_release_snapshot_frozen():
     assert 'comparison' not in snapshot['config']['skills']
     cfg['identity']='changed'
     assert snapshot['config']['identity']!='changed'
+
+
+def test_initial_directory_contains_only_approved_destination_identity():
+    evidence={'source_id':'source','source_kind':'business_document'}
+    graph=Catalog(entities=[
+        Entity(id='tibet',kind='destination',names={'en':'Tibet'},evidence=[evidence],
+               status='approved',source_version='1',summary='Not part of the small directory'),
+        Entity(id='pending',kind='destination',names={'en':'Pending destination'},
+               evidence=[evidence],status='imported',source_version='1')])
+    snapshot=compile_catalog_release(default_configuration('catalog'),graph,trial=True)
+    data=json.loads(prompt(snapshot,'platform').splitlines()[-1])
+    assert data['catalogue_context']['destinations']==[{'id':'tibet','names':{'en':'Tibet'}}]
+    assert 'Pending destination' not in prompt(snapshot,'platform')
+    assert 'Not part of the small directory' not in prompt(snapshot,'platform')

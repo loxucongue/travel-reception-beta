@@ -19,7 +19,10 @@ async def main():
     parser.add_argument('--case',required=True)
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
+    parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
     args=parser.parse_args()
+    if args.provider and not args.current_candidate:
+        parser.error('--provider requires --current-candidate; frozen releases are immutable')
     cases=[c for c in evaluation.load_suite() if c['id']==args.case]
     if len(cases)!=1:raise ValueError('Choose one frozen scenario ID')
     if not args.run:
@@ -30,13 +33,15 @@ async def main():
         if running:raise ValueError('Another evaluation is still running; do not start competing paid batches')
         source=db.get(Job,args.source_job)
         release=db.get(Record,source.payload['release_id'])
-        profile=release.payload['config']['provider']
+        original_profile=release.payload['config']['provider']
+        profile=args.provider or original_profile
         spec=release.payload['model_spec']
         profiles=json.loads(os.environ['MODEL_PROFILES'])
         for field in ('thinking','reasoning_effort'):
             if spec.get(field) is not None:profiles[profile][field]=spec[field]
             else:profiles[profile].pop(field,None)
-        profiles['judge']={**profiles[profile],'thinking':'disabled'}
+        # Hold the judge profile constant when comparing reception models.
+        profiles['judge']={**profiles[original_profile],'thinking':'disabled'}
         os.environ['MODEL_PROFILES']=json.dumps(profiles)
         if args.current_candidate:
             from scripts.tibet_acceptance import rehearsal_catalog
@@ -51,7 +56,8 @@ async def main():
         job=Job(kind='evaluation',dedup_key=uid(),owner='targeted-replay',status='running',payload={
             'release_id':release.id,'judge_provider':'judge','critical_repeats':3,
             'business_time':source.payload['business_time'],'diagnostic_only':True,
-            'source_job':source.id,'source_case':args.case,'current_candidate':args.current_candidate})
+            'source_job':source.id,'source_case':args.case,'current_candidate':args.current_candidate,
+            'comparison_provider':args.provider})
         db.add(job);db.commit();jid=job.id
     # Use the same input fixture and immutable release, a fresh isolated session,
     # and new runtime code. The original failure remains intact.

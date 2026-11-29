@@ -59,12 +59,14 @@ class CatalogService:
             lexical = sum(token in searchable for token in query_terms)
             preference_score = sum(any(same_value(f['value'],value) for f in facts.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
+                            'destination_ids':entity['destination_ids'],
                             'available_dimensions':sorted(set(facts)|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
         return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
-                'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True}
+                'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
+                'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions.'}
 
     def read(self, ids):
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
