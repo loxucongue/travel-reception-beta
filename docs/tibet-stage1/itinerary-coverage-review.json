@@ -1,0 +1,132 @@
+{
+  "engineering_trial_only": true,
+  "business_approved": false,
+  "routes": [
+    {
+      "id": "peach_11d_2027",
+      "names": {
+        "zh": "2027 林芝桃花＋珠峰 11 日"
+      },
+      "scheduled_days": 11,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 11,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "partial"
+    },
+    {
+      "id": "peach_9d_2027",
+      "names": {
+        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+      },
+      "scheduled_days": 9,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 9,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "partial"
+    },
+    {
+      "id": "tibet_essence_8d",
+      "names": {
+        "zh": "西藏精華8天・拉薩＋珠峰"
+      },
+      "scheduled_days": 8,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 0,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d",
+      "names": {
+        "zh": "不上珠峰・林芝入藏8日"
+      },
+      "scheduled_days": 8,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 8,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "partial"
+    },
+    {
+      "id": "tibet_overview_10d",
+      "names": {
+        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+      },
+      "scheduled_days": 10,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 0,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d",
+      "names": {
+        "zh": "冬遊西藏｜冰川藍冰8天"
+      },
+      "scheduled_days": 0,
+      "documented_days_by_dimension": {
+        "source_text": 0,
+        "activities": 0,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "unknown"
+    },
+    {
+      "id": "tibet_ali_15d",
+      "names": {
+        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+      },
+      "scheduled_days": 15,
+      "documented_days_by_dimension": {
+        "source_text": 14,
+        "activities": 1,
+        "overnight": 0,
+        "transport": 0
+      },
+      "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.",
+      "state": "partial"
+    }
+  ],
+  "change": "Preserve sourced raw_day_text in itinerary views and distinguish per-dimension coverage from a complete itinerary. Read/compare/present share one projection. No semantic veto or product-specific branch.",
+  "tests": "13 targeted tests and 359 full tests passed (114.12s); diff check passed",
+  "model_acceptance": "Failed manual quality review despite automatic acceptance",
+  "deployed": false,
+  "real_model": {
+    "job": "3db5d408030442849f1e154c16a55e05",
+    "automatic_assessment": "acceptable",
+    "manual_review": "not acceptable",
+    "confirmed_improvement": "Read source notes for the first two Ali days and distinguished planned hotel from confirmed reservation.",
+    "remaining_failures": [
+      "Unsupported explanation that the itinerary has essentially no acclimatisation day and that this is how the route fits everything in.",
+      "Unverified English hotel brand translation (source supplies Chinese name only).",
+      "Long answer with unnecessary proposed extension after a specific factual question."
+    ],
+    "scope": "One diagnostic, not paired proof of general improvement or held-out acceptance",
+    "rounds": 5,
+    "tool_calls": 6,
+    "total_seconds": 40.984
+  },
+  "paid_this_turn_cny": 0.11426488,
+  "remaining_stage_cny": 3.05727352
+}

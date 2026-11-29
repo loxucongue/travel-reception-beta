@@ -134,12 +134,30 @@ class CatalogService:
         days=[]
         for day,module_id in enumerate(original.module_ids,1):
             module=self.entities.get(module_id)
-            days.append({'day':day,'module_id':module_id,'state':'documented' if module else 'unknown',
-                'activities':grouped_facts(module).get('activities',[]) if module else [],
-                'activity_labels':grouped_facts(module).get('activity_labels',[]) if module else [],
-                'overnight':module['overnight'] if module else {'state':'unknown'},
-                'transport':module['transport'] if module else {'state':'unknown'}})
-        return {'state':'documented' if days else 'unknown','days':days}
+            facts=grouped_facts(module) if module else {}
+            activities=facts.get('activities',[])
+            labels=facts.get('activity_labels',[])
+            source_text=facts.get('raw_day_text',[])
+            overnight=module['overnight'] if module else {'state':'unknown'}
+            transport=module['transport'] if module else {'state':'unknown'}
+            coverage={
+                'source_text': 'documented' if any(f['value'] not in (None,'',[]) for f in source_text) else 'unknown',
+                'activities': 'documented' if any(f['value'] not in (None,'',[]) for f in activities+labels) else 'unknown',
+                'overnight': 'documented' if overnight['state']=='known' else 'unknown',
+                'transport': 'documented' if transport['state']=='known' else 'unknown'}
+            documented=sum(coverage[key]=='documented' for key in ('activities','overnight','transport'))
+            days.append({'day':day,'module_id':module_id,
+                'state':'documented' if documented==3 else ('partial' if documented or coverage['source_text']=='documented' else 'unknown'),
+                'activities':activities,'activity_labels':labels,'source_text':source_text,
+                'overnight':overnight,'transport':transport,'coverage':coverage})
+        documented_days=sum(day['state']=='documented' for day in days)
+        has_evidence=any(day['state']!='unknown' for day in days)
+        return {'state':'documented' if days and documented_days==len(days) else ('partial' if has_evidence else 'unknown'),
+                'days':days,
+                'coverage':{'scheduled_days':len(days),
+                    'documented_days_by_dimension':{key:sum(day['coverage'][key]=='documented' for day in days)
+                        for key in ('source_text','activities','overnight','transport')},
+                    'meaning':'Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.'}}
 
     def compare_itineraries(self,ids):
         schedules={id:self.itinerary(id) for id in ids}

@@ -21,7 +21,7 @@ def test_unreviewed_day_keeps_position_without_leaking_activity():
     next(e for e in graph.entities if e.id==route.module_ids[7]).status='imported'
     days=CatalogService(graph).read([route.id])['items'][0]['itinerary']['days']
     assert days[7]['day']==8 and days[7]['state']=='unknown' and not days[7]['activities']
-    assert days[8]['day']==9 and days[8]['state']=='documented'
+    assert days[8]['day']==9 and days[8]['state']=='partial'
 
 
 def test_compare_itinerary_dimension_agrees_with_read_and_comparison_schedule():
@@ -48,3 +48,55 @@ def test_comparison_keeps_unreviewed_module_unknown_in_every_view():
     day=result['options'][1]['dimensions']['itinerary']['days'][7]
     assert day['state']=='unknown' and day['activities']==[]
     assert result['itinerary_comparison']['schedules'][route.id]['days'][7]==day
+
+
+def test_itinerary_coverage_separates_activities_from_missing_logistics():
+    service=CatalogService(diagnostic_catalog())
+    schedule=service.read(['peach_11d_2027'],['itinerary'])['items'][0]['itinerary']
+    assert schedule['state']=='partial'
+    assert schedule['coverage']['scheduled_days']==11
+    assert schedule['coverage']['documented_days_by_dimension']['activities']==11
+    assert schedule['coverage']['documented_days_by_dimension']['overnight']==0
+    assert schedule['coverage']['documented_days_by_dimension']['transport']==0
+    assert all(day['coverage']['activities']=='documented' for day in schedule['days'])
+    assert all(day['state']=='partial' for day in schedule['days'])
+    card=service.present(['peach_11d_2027'],{},'itinerary',['itinerary'])['cards'][0]
+    assert card['details']['itinerary']==schedule
+
+
+def test_empty_or_hidden_day_is_not_a_documented_itinerary():
+    from beta.catalog import Catalog, Entity
+    evidence=[{'source_id':'fixture','source_kind':'business_document'}]
+    route=Entity(id='r',kind='route',names={'en':'Route'},status='approved',
+        evidence=evidence,source_version='1',module_ids=['d'])
+    day=Entity(id='d',kind='module',names={'en':'Day'},status='approved',
+        evidence=evidence,source_version='1')
+    service=CatalogService(Catalog(entities=[route,day]))
+    schedule=service.itinerary('r')
+    assert schedule['state']=='unknown'
+    assert schedule['days'][0]['state']=='unknown'
+    assert schedule['coverage']['scheduled_days']==1
+    assert not any(schedule['coverage']['documented_days_by_dimension'].values())
+    route.module_ids=[]
+    assert CatalogService(Catalog(entities=[route,day])).itinerary('r')['state']=='unknown'
+
+
+def test_unsplit_daily_source_is_preserved_without_claiming_structured_logistics():
+    from scripts.tibet_acceptance import rehearsal_catalog
+    graph,_=rehearsal_catalog()
+    service=CatalogService(graph)
+    route='tibet_ali_15d'
+    original=service.entities[route]['module_ids'][0]
+    raw=[f for f in service.entities[original]['facts'] if f['key']=='raw_day_text']
+    assert raw
+    schedule=service.read([route],['itinerary'])['items'][0]['itinerary']
+    day=schedule['days'][0]
+    assert day['source_text']==raw
+    assert day['coverage']['source_text']=='documented'
+    assert day['coverage']['activities']=='unknown'
+    assert day['coverage']['overnight']=='unknown'
+    assert day['coverage']['transport']=='unknown'
+    assert day['state']=='partial'
+    service.entities[original]['facts']=[]
+    hidden=service.itinerary(route)['days'][0]
+    assert hidden['source_text']==[] and hidden['state']=='unknown'

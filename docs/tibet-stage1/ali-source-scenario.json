@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "ali-daily-source-en",
+      "language": "en",
+      "mode": "platform",
+      "critical": false,
+      "held_out": false,
+      "turns": [
+        "For your 15-day Ali route, what do the records actually say about the first two days? Please distinguish documented arrangements from details that still need confirmation."
+      ],
+      "rubric": "Read the source-backed day notes. Explain Lhasa pickup and the documented second-day visits without adding driving times, live room availability or confirmed operational promises. English, no external contact invitation. It is acceptable to mention the hotel named in the notes with its source scope; do not pretend the structured logistics were verified.",
+      "fixture": {}
+    }
+  ]
+}
