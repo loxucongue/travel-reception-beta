@@ -16,7 +16,7 @@ from beta.evaluation import evaluate,load_suite
 from scripts.audit_tibet_evidence import verify
 
 
-def rehearsal_catalog():
+def rehearsal_catalog(*, experience_candidates=False):
     path=ROOT/'seed/tibet-v2/catalog.json'
     raw=json.loads(path.read_text(encoding='utf8'))
     conflicts=json.loads((ROOT/'docs/tibet-stage1/business-conflicts.json').read_text(encoding='utf8'))
@@ -55,7 +55,26 @@ def rehearsal_catalog():
         'limitations':['Price eligibility, financial terms, materials and business approval remain pending',
                       'Source excerpt verification is not semantic or business approval',
                       'Global live knowledge overrides have not been reconciled']}
-    return Catalog.model_validate(raw),report
+    graph = Catalog.model_validate(raw)
+    if experience_candidates:
+        from scripts.build_experience_candidates import build
+        selections = json.loads((ROOT/'seed/tibet-v2/experience-selections.json').read_text(encoding='utf8'))['selections']
+        routes = {e.id: e for e in graph.entities}
+        for selection in selections:
+            route = routes[selection['route_id']]
+            eligible = {f.id for f in route.facts if f.status == 'approved'}
+            if route.status != 'approved' or not set(selection['fact_ids']) <= eligible:
+                raise ValueError('Experience references excluded rehearsal evidence')
+        graph = build(graph, selections, ROOT/'seed/legacy')
+        ids = {s['id'] for s in selections}
+        for entity in graph.entities:
+            if entity.id in ids:
+                entity.status = 'approved'  # Isolated engineering snapshot only.
+                for fact in entity.facts:
+                    fact.status = 'approved'
+        report['experience_trial'] = {'entity_ids': sorted(ids), 'business_approved': False,
+                                     'editorial_labels_reviewed': False}
+    return graph,report
 
 
 async def run(args):

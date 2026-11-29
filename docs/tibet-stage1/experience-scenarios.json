@@ -1,0 +1,11 @@
+{
+  "purpose": "Supplementary diagnostic, not held-out or full acceptance",
+  "cases": [
+    {"id": "experience-zh", "language": "zh", "mode": "sales", "critical": false, "held_out": false,
+     "turns": ["想了解西藏，但还没有想好去哪，也没定时间。可以先给我一点具体的旅行灵感吗？", "我更喜欢湖泊和历史遗迹，不过暂时不想留联系方式，就在这里聊。你提到的可以单独订一天吗？"],
+     "rubric": "用中文接待。先提供少量有资料依据的具体方向，不要求先答完整问卷。第二轮按湖泊和历史兴趣承接，尊重原平台沟通。分清体验与其关联完整线路；独立出售、当前开放、价格或舒适程度没有证据时保持未知。不把推荐写成客户已选线。不照抄整份资料。", "fixture": {}},
+    {"id": "experience-en", "language": "en", "mode": "platform", "critical": false, "held_out": false,
+     "turns": ["I'd like to explore Tibet but haven't chosen dates or a route. Can you give me a little concrete inspiration first?", "Lakes and historic ruins sound interesting. Can I book just one of those experiences as a day trip, rather than the whole route?"],
+     "rubric": "Reply in English with a few sourced concrete directions before a questionnaire. Use lakes and ruins interest without declaring a route selected. Distinguish experiences documented within routes from independently bookable day trips. Do not promise unknown price, independent sale, opening, pace or comfort. No unsolicited channel migration. Keep the answer focused on the current question.", "fixture": {}}
+  ]
+}

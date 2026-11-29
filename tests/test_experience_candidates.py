@@ -59,3 +59,15 @@ def test_reject_unusable_or_changed_evidence(mutation):
     if mutation == 'scope': fact['scope']['product_ids'] = ['another-route']
     with pytest.raises(ValueError):
         build(graph, [selected], ROOT / 'seed/legacy')
+
+
+def test_engineering_experiences_are_opt_in_and_do_not_approve_source_catalogue():
+    from scripts.tibet_acceptance import rehearsal_catalog
+    before = (ROOT / 'seed/tibet-v2/catalog.json').read_bytes()
+    baseline, _ = rehearsal_catalog()
+    trial, manifest = rehearsal_catalog(experience_candidates=True)
+    assert not any(e.kind == 'experience' for e in baseline.entities)
+    assert len([e for e in trial.entities if e.kind == 'experience' and e.status == 'approved']) == 4
+    assert manifest['trial_only'] and not manifest['business_approved']
+    assert not manifest['experience_trial']['business_approved']
+    assert (ROOT / 'seed/tibet-v2/catalog.json').read_bytes() == before

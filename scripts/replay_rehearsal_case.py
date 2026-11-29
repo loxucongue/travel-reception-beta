@@ -41,11 +41,12 @@ async def main():
     parser.add_argument('--scenario-file',type=Path,help='Supplementary diagnostic cases, never part of the frozen full-suite result')
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
+    parser.add_argument('--experience-candidates',action='store_true',help='Include source-checked experience views in an isolated current candidate; not business approval')
     parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
     parser.add_argument('--thinking',choices=['enabled','disabled'],help='Compare native provider thinking settings on a new candidate snapshot')
     parser.add_argument('--reasoning-effort',choices=['low','high','max'],help='Native provider effort for an explicitly enabled-thinking diagnostic')
     args=parser.parse_args()
-    if (args.provider or args.thinking or args.reasoning_effort) and not args.current_candidate:
+    if (args.provider or args.thinking or args.reasoning_effort or args.experience_candidates) and not args.current_candidate:
         parser.error('Model overrides require --current-candidate; frozen releases are immutable')
     if args.reasoning_effort and args.thinking!='enabled':
         parser.error('--reasoning-effort requires --thinking enabled')
@@ -74,7 +75,7 @@ async def main():
             from scripts.tibet_acceptance import rehearsal_catalog
             from beta.catalog_release import default_configuration, compile_catalog_release
             from beta.db import put
-            graph,manifest=rehearsal_catalog()
+            graph,manifest=rehearsal_catalog(experience_candidates=args.experience_candidates)
             config=default_configuration('targeted-current-candidate')
             config['provider']=profile
             config['policy']=release.payload['config']['policy']
@@ -84,6 +85,7 @@ async def main():
             'release_id':release.id,'judge_provider':'judge','critical_repeats':3,
             'business_time':source.payload['business_time'],'diagnostic_only':True,
             'source_job':source.id,'source_case':args.case,'current_candidate':args.current_candidate,
+            'experience_candidates':args.experience_candidates,
             'comparison_provider':args.provider,'comparison_thinking':args.thinking,
             'comparison_reasoning_effort':args.reasoning_effort})
         db.add(job);db.commit();jid=job.id

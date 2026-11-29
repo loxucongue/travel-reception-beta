@@ -1,0 +1,22 @@
+{
+  "diagnostic_only": true,
+  "business_approved": false,
+  "candidate_accepted": false,
+  "runs": [
+    {"job_id": "6f3aec699df145a099d57ea46e836f53", "language": "zh", "turns": 2, "technical_failure": false, "automatic_acceptable": true, "manual_acceptable": false,
+     "findings": ["Overlong four-route introduction rather than a small inspiration answer", "Unsupported comparative claims such as highest density of historic sites and gentler overall pace", "Customer declines contact sharing, but answer extrapolates to requirements for eventual travel", "New experiences were searchable, but model initially read and displayed complete routes"],
+     "last_first_turn_prompt_tokens": 31371},
+    {"job_id": "9ecb3a8da8374d8cb4f31f5bb4f33673", "language": "en", "turns": 2, "technical_failure": false, "automatic_acceptable": false, "manual_acceptable": false,
+     "findings": ["Experience records and related routes were actually read", "Unknown independent_sale became a definite claim that experiences are not separately sold", "Unsupported day-trip feasibility and travel-time assertions", "English maintained; no unsolicited channel migration"],
+     "turn_elapsed_seconds": [34.89, 27.078]}
+  ],
+  "conclusion": "Source-linked experience retrieval works, but data availability alone does not establish grounded, focused recommendation. Neither scenario passes manual acceptance. Do not add a mandatory experience-selection branch or claim an improvement without a matched baseline.",
+  "next_investigation": [
+    "Measure redundant itinerary/evidence payload in tool responses; reduce repeated representation without deleting facts, conditions or provenance",
+    "Check structural dimension discoverability: independent_sale and combination exist in records but are not advertised as readable dimensions",
+    "Keep unknown distinct from disallowed in tool contracts and evaluate full answers, not merely stored state",
+    "Preserve automatic-evaluator false acceptance as evidence; do not use model grading as business approval"
+  ],
+  "validation": {"experience_tests": "6 passed", "scenario_and_runtime_tests": "7 passed", "paid_cost_and_reservations_cny": 0.50449624, "stage_remaining_cny": 3.89186808, "deployed": false},
+  "goal_complete": false
+}
