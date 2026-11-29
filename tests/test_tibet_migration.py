@@ -25,7 +25,7 @@ def test_tibet_graph_is_isolated_unapproved_and_price_conditions_preserved():
         assert str(price.amount)==original['per_person']
         assert price.status=='imported'
         assert price.eligibility.status=='imported'
-    assert sum(r['reason'].startswith('daily itinerary') for r in reviews)==3
+    assert sum(r['reason'].startswith('daily itinerary') for r in reviews)==2
     assert all(e.combination=='unknown' for e in graph.entities if e.kind=='module')
 
 

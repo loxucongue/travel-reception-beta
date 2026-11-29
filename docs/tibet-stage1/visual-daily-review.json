@@ -1,0 +1,19 @@
+{
+  "route_id": "tibet_overview_10d",
+  "source_material": "tibet_overview_10d_itinerary",
+  "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+  "bytes": 2316527,
+  "hash_verified": true,
+  "method": "Direct visual reading of preserved business itinerary image; day heading and hotel panel transcribed separately",
+  "result": {"new_modules":10,"sourced_overnights":9,"transport_times":0,"business_approved":false},
+  "scope": "Candidate import only, no runtime trial release changed",
+  "review_required": [
+    "Image shows Rongbuk on day seven but has no seasonal validity. Existing winter exception must be reconciled before publication.",
+    "Hotel and oxygen labels are recorded as source statements, not independent verification.",
+    "Source image also contains marketing and price-inclusion text that was not imported as daily itinerary facts."
+  ],
+  "unknowns_preserved": ["travel duration", "distance", "day ten overnight", "independent sale", "combination eligibility"],
+  "provenance_limit": "Image-region pointers require visual verification; existing JSON-text excerpt auditor does not establish image transcription accuracy.",
+  "cost_cny":0,
+  "deployed":false
+}

@@ -25,8 +25,13 @@ def rehearsal_catalog():
     present={(e['id'],f['id']) for e in raw['entities'] for f in e['facts']}
     pending={(i['entity_id'],i['fact_id']):i for i in price_review['items'] if i['status']=='pending_semantic_review' and (i['entity_id'],i['fact_id']) in present}
     included=[]
+    pending_visual=[]
     for entity in raw['entities']:
         if entity['status'] in ('conflict','retired'):continue
+        if any(e.get('pointer','').startswith('image:') for e in entity['evidence']):
+            entity['status']='imported'
+            pending_visual.append(entity['id'])
+            continue
         entity['status']='approved'  # isolated trial snapshot only
         for fact in entity['facts']:
             review=pending.get((entity['id'],fact['id']))
@@ -46,6 +51,7 @@ def rehearsal_catalog():
     report={'business_approved':False,'trial_only':True,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
         'fact_ids':included,'excluded_conflicts':[list(x) for x in sorted(excluded)],
         'pending_embedded_price_facts':[list(x) for x in sorted(pending)],
+        'pending_visual_entities':pending_visual,
         'limitations':['Price eligibility, financial terms, materials and business approval remain pending',
                       'Source excerpt verification is not semantic or business approval',
                       'Global live knowledge overrides have not been reconciled']}

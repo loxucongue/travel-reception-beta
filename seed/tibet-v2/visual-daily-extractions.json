@@ -1,0 +1,22 @@
+{
+  "status": "pending_business_review",
+  "method": "Visual transcription of locally preserved source image; no inferred travel times or day-ten hotel",
+  "routes": [{
+    "route_id": "tibet_overview_10d",
+    "material_id": "tibet_overview_10d_itinerary",
+    "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+    "review_notes": ["Image has no explicit seasonal validity; winter Rongbuk exception must be resolved before approval.", "Hotel and oxygen labels are supplier claims, not independently verified guarantees.", "Travel times and distances are absent. Day ten shows departure only; no overnight inferred."],
+    "days": [
+      {"day":1,"activities":"林芝24小時接機","overnight":"宿林芝希爾頓花園供氧酒店"},
+      {"day":2,"activities":"色季拉山、遠眺南迦巴瓦峰、魯朗林海觀景臺","overnight":"宿林芝希爾頓花園供氧酒店"},
+      {"day":3,"activities":"秀巴古堡、巴松措、前往拉薩","overnight":"宿拉薩希爾頓惠庭供氧酒店"},
+      {"day":4,"activities":"拉薩一日：布達拉宮、大昭寺、八廓街","overnight":"宿拉薩希爾頓惠庭供氧酒店"},
+      {"day":5,"activities":"拉薩市區一日遊：扎基寺、色拉寺","overnight":"宿拉薩希爾頓惠庭供氧酒店"},
+      {"day":6,"activities":"羊卓雍措、卡若拉冰川、白居寺","overnight":"日喀則五星希爾頓供氧酒店"},
+      {"day":7,"activities":"加烏拉山口、絨布寺、珠峰大本營","overnight":"珠峰供氧絨布旅館"},
+      {"day":8,"activities":"嘉措拉山口觀景台－薩迦寺","overnight":"日喀則五星希爾頓供氧酒店"},
+      {"day":9,"activities":"扎什倫布寺－拉日鐵路","overnight":"宿拉薩希爾頓惠庭供氧酒店"},
+      {"day":10,"activities":"拉薩機場24小時送機、送火車"}
+    ]
+  }]
+}

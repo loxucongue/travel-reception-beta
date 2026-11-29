@@ -10595,7 +10595,18 @@
       ],
       "status": "imported",
       "experience_ids": [],
-      "module_ids": [],
+      "module_ids": [
+        "tibet_overview_10d-day-1",
+        "tibet_overview_10d-day-2",
+        "tibet_overview_10d-day-3",
+        "tibet_overview_10d-day-4",
+        "tibet_overview_10d-day-5",
+        "tibet_overview_10d-day-6",
+        "tibet_overview_10d-day-7",
+        "tibet_overview_10d-day-8",
+        "tibet_overview_10d-day-9",
+        "tibet_overview_10d-day-10"
+      ],
       "material_ids": [
         "private_everest_guests",
         "private_guests",
@@ -15083,6 +15094,1409 @@
       "independent_sale": "unknown",
       "combination": "unknown",
       "source_version": "20261106-ali-website-complete-v1"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-1",
+      "kind": "module",
+      "names": {
+        "zh": "第1天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-1-activities",
+          "key": "activities",
+          "value": "林芝24小時接機",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY01/activities",
+              "quote": "林芝24小時接機",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-1-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "林芝24小時接機"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY01/activities",
+              "quote": "林芝24小時接機",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY01/activities",
+          "quote": "林芝24小時接機",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿林芝希爾頓花園供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY01/overnight",
+            "quote": "宿林芝希爾頓花園供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-2",
+      "kind": "module",
+      "names": {
+        "zh": "第2天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-2-activities",
+          "key": "activities",
+          "value": "色季拉山、遠眺南迦巴瓦峰、魯朗林海觀景臺",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY02/activities",
+              "quote": "色季拉山、遠眺南迦巴瓦峰、魯朗林海觀景臺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-2-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "色季拉山",
+            "遠眺南迦巴瓦峰",
+            "魯朗林海觀景臺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY02/activities",
+              "quote": "色季拉山、遠眺南迦巴瓦峰、魯朗林海觀景臺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY02/activities",
+          "quote": "色季拉山、遠眺南迦巴瓦峰、魯朗林海觀景臺",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿林芝希爾頓花園供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY02/overnight",
+            "quote": "宿林芝希爾頓花園供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-3",
+      "kind": "module",
+      "names": {
+        "zh": "第3天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-3-activities",
+          "key": "activities",
+          "value": "秀巴古堡、巴松措、前往拉薩",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY03/activities",
+              "quote": "秀巴古堡、巴松措、前往拉薩",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-3-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "秀巴古堡",
+            "巴松措",
+            "前往拉薩"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY03/activities",
+              "quote": "秀巴古堡、巴松措、前往拉薩",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY03/activities",
+          "quote": "秀巴古堡、巴松措、前往拉薩",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿拉薩希爾頓惠庭供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY03/overnight",
+            "quote": "宿拉薩希爾頓惠庭供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-4",
+      "kind": "module",
+      "names": {
+        "zh": "第4天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-4-activities",
+          "key": "activities",
+          "value": "拉薩一日：布達拉宮、大昭寺、八廓街",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY04/activities",
+              "quote": "拉薩一日：布達拉宮、大昭寺、八廓街",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-4-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉薩一日：布達拉宮",
+            "大昭寺",
+            "八廓街"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY04/activities",
+              "quote": "拉薩一日：布達拉宮、大昭寺、八廓街",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY04/activities",
+          "quote": "拉薩一日：布達拉宮、大昭寺、八廓街",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿拉薩希爾頓惠庭供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY04/overnight",
+            "quote": "宿拉薩希爾頓惠庭供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-5",
+      "kind": "module",
+      "names": {
+        "zh": "第5天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-5-activities",
+          "key": "activities",
+          "value": "拉薩市區一日遊：扎基寺、色拉寺",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY05/activities",
+              "quote": "拉薩市區一日遊：扎基寺、色拉寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-5-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉薩市區一日遊：扎基寺",
+            "色拉寺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY05/activities",
+              "quote": "拉薩市區一日遊：扎基寺、色拉寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY05/activities",
+          "quote": "拉薩市區一日遊：扎基寺、色拉寺",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿拉薩希爾頓惠庭供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY05/overnight",
+            "quote": "宿拉薩希爾頓惠庭供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-6",
+      "kind": "module",
+      "names": {
+        "zh": "第6天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-6-activities",
+          "key": "activities",
+          "value": "羊卓雍措、卡若拉冰川、白居寺",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY06/activities",
+              "quote": "羊卓雍措、卡若拉冰川、白居寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-6-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "羊卓雍措",
+            "卡若拉冰川",
+            "白居寺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY06/activities",
+              "quote": "羊卓雍措、卡若拉冰川、白居寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY06/activities",
+          "quote": "羊卓雍措、卡若拉冰川、白居寺",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "日喀則五星希爾頓供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY06/overnight",
+            "quote": "日喀則五星希爾頓供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-7",
+      "kind": "module",
+      "names": {
+        "zh": "第7天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-7-activities",
+          "key": "activities",
+          "value": "加烏拉山口、絨布寺、珠峰大本營",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY07/activities",
+              "quote": "加烏拉山口、絨布寺、珠峰大本營",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-7-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "加烏拉山口",
+            "絨布寺",
+            "珠峰大本營"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY07/activities",
+              "quote": "加烏拉山口、絨布寺、珠峰大本營",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY07/activities",
+          "quote": "加烏拉山口、絨布寺、珠峰大本營",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "珠峰供氧絨布旅館",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY07/overnight",
+            "quote": "珠峰供氧絨布旅館",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-8",
+      "kind": "module",
+      "names": {
+        "zh": "第8天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-8-activities",
+          "key": "activities",
+          "value": "嘉措拉山口觀景台－薩迦寺",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY08/activities",
+              "quote": "嘉措拉山口觀景台－薩迦寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-8-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "嘉措拉山口觀景台－薩迦寺"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY08/activities",
+              "quote": "嘉措拉山口觀景台－薩迦寺",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY08/activities",
+          "quote": "嘉措拉山口觀景台－薩迦寺",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "日喀則五星希爾頓供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY08/overnight",
+            "quote": "日喀則五星希爾頓供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-9",
+      "kind": "module",
+      "names": {
+        "zh": "第9天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-9-activities",
+          "key": "activities",
+          "value": "扎什倫布寺－拉日鐵路",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY09/activities",
+              "quote": "扎什倫布寺－拉日鐵路",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-9-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "扎什倫布寺－拉日鐵路"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY09/activities",
+              "quote": "扎什倫布寺－拉日鐵路",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY09/activities",
+          "quote": "扎什倫布寺－拉日鐵路",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": "宿拉薩希爾頓惠庭供氧酒店",
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_overview_10d_itinerary",
+            "pointer": "image:DAY09/overnight",
+            "quote": "宿拉薩希爾頓惠庭供氧酒店",
+            "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
+    },
+    {
+      "schema_version": 2,
+      "id": "tibet_overview_10d-day-10",
+      "kind": "module",
+      "names": {
+        "zh": "第10天"
+      },
+      "aliases": [],
+      "summary": "",
+      "supplier_id": "legacy-operator",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "themes": [],
+      "facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-10-activities",
+          "key": "activities",
+          "value": "拉薩機場24小時送機、送火車",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY10/activities",
+              "quote": "拉薩機場24小時送機、送火車",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d-day-10-activity-labels",
+          "key": "activity_labels",
+          "value": [
+            "拉薩機場24小時送機",
+            "送火車"
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "tibet_overview_10d_itinerary",
+              "pointer": "image:DAY10/activities",
+              "quote": "拉薩機場24小時送機、送火車",
+              "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "tibet_overview_10d_itinerary",
+          "pointer": "image:DAY10/activities",
+          "quote": "拉薩機場24小時送機、送火車",
+          "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+          "source_kind": "business_document"
+        }
+      ],
+      "status": "imported",
+      "experience_ids": [],
+      "module_ids": [],
+      "material_ids": [],
+      "offer_ids": [],
+      "duration_days": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "start_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "end_place": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "overnight": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "transport": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "independent_sale": "unknown",
+      "combination": "unknown",
+      "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.visual-20261106.intro-copy-20261111"
     }
   ],
   "prices": [

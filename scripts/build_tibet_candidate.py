@@ -43,6 +43,10 @@ def build():
     materials = [{**m, 'route_ids': [r for r in m['route_ids'] if r in ids]}
                  for m in materials if ids.intersection(m['route_ids'])]
     graph, reviews = convert({'routes': routes, 'offers': offers}, materials)
+    visual_file=ROOT/'seed/tibet-v2/visual-daily-extractions.json'
+    if visual_file.exists():
+        from scripts.visual_daily_candidates import apply_visual_daily_candidates
+        reviews.extend(apply_visual_daily_candidates(graph,json.loads(visual_file.read_text(encoding='utf8')),materials))
     # Source uses the explicit Chinese enumeration separator. Preserve each literal
     # segment; no synonym matching, stop inference or customer-language rules.
     for module in graph.entities:
@@ -53,7 +57,7 @@ def build():
             module.facts.append(CatalogFact(id=module.id+'-activity-labels',key='activity_labels',value=labels,
                 evidence=activities.evidence,audience='customer',status=activities.status))
     for route in routes:
-        if not route.get('itinerary_days'):
+        if not next(e for e in graph.entities if e.id==route['id']).module_ids:
             reviews.append({'route_id': route['id'], 'reason': 'daily itinerary not extracted; do not invent modules'})
     decision_file = ROOT/'seed/tibet-v2/separation-review.json'
     if decision_file.exists():

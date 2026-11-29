@@ -29,6 +29,9 @@ def strings(value):
 
 
 def verify(evidence, source_root, excerpt):
+    if evidence.get('pointer','').startswith('image:'):
+        return {'status':'visual_review_required','sha256':evidence.get('sha256',''),
+                'pointer':evidence['pointer']}
     root = source_root.resolve()
     path = (root / evidence['source_id']).resolve()
     if not path.is_relative_to(root):

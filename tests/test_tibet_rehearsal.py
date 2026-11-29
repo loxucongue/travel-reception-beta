@@ -11,6 +11,8 @@ def test_full_rehearsal_is_source_checked_without_approving_originals():
     assert source.read_bytes()==before
     assert report['source_sha256']==hashlib.sha256(before).hexdigest()
     assert report['business_approved'] is False
+    assert len(report['pending_visual_entities'])==10
+    assert all(e.status=='imported' for e in graph.entities if e.id in report['pending_visual_entities'])
     assert sum(e.kind=='route' for e in graph.entities)==7
     assert all(p.status!='approved' for p in graph.prices)
     assert all(m.status!='approved' for m in graph.materials)

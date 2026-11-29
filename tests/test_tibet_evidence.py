@@ -27,7 +27,10 @@ def test_tibet_candidate_every_fact_resolves_but_is_not_approved():
     data=graph.model_dump(mode='json')
     root=Path(__file__).resolve().parents[1]
     report=audit(data,root/'seed/legacy')
-    assert report['facts']>300 and report['verified']==report['facts']
+    visual=[r for r in report['rows'] if all(e['status']=='visual_review_required' for e in r['evidence'])]
+    assert report['facts']>300 and report['verified']+len(visual)==report['facts']
+    assert len(visual)==20
+    assert all(not r['verified'] for r in visual)
     assert not report['business_approval']
     assert all(e.status=='imported' for e in graph.entities)
     for entity in graph.entities:

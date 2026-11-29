@@ -30,8 +30,8 @@
   {
     "id": "tibet_overview_10d",
     "status": "imported",
-    "day_modules": 0,
-    "known_overnights": 0,
+    "day_modules": 10,
+    "known_overnights": 9,
     "known_transport": 0
   },
   {
