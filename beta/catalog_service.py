@@ -40,7 +40,7 @@ class CatalogService:
 
     def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):
         if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
-        if set(kinds) - {'destination', 'experience', 'module', 'route'}: raise ValueError('Unknown catalogue kind')
+        if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
         query_terms = terms(query)
         matches = []
         for entity in self.entities.values():
@@ -90,7 +90,7 @@ class CatalogService:
             if dimensions:
                 item['facts']=[f for f in entity['facts'] if f['key'] in dimensions]
                 item['coverage']='Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.'
-            if not dimensions or 'itinerary' in dimensions:
+            if entity['kind']=='route' and (not dimensions or 'itinerary' in dimensions):
                 item['itinerary']=self.itinerary(id)
             items.append(item)
         return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',

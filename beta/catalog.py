@@ -29,7 +29,7 @@ class CatalogFact(Document):
 class Entity(Document):
     schema_version: Literal[2] = 2
     id: str
-    kind: Literal['destination', 'experience', 'module', 'route']
+    kind: Literal['destination', 'experience', 'module', 'route', 'knowledge']
     names: dict[str, str] = Field(min_length=1)
     aliases: list[str] = Field(default_factory=list)
     summary: str = ''

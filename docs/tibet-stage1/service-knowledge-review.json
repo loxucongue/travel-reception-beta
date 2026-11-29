@@ -1,0 +1,32 @@
+{
+  "purpose": "让主模型按需检索公共服务知识，不将资料全部塞入全局提示词，也不伪装为可销售线路。",
+  "implementation": [
+    "通用目录新增 knowledge 类型；复用 search_catalog/read_catalog、事实权限、有效期及版本审核。",
+    "31条原始事实逐条核对源文件哈希与JSON指针，生成独立待审核候选；不导入旧 answer_requirements 或话术拦截。",
+    "知识读取不再返回无关的空行程；地区筛选仍严格限定地区，公司级查询应不带地区筛选。"
+  ],
+  "review": [
+    "主接待循环未变化，无关键词语义判断；业务知识仍属于数据。",
+    "原始发布信息保留在来源中，候选未冒充当前业务批准。",
+    "知识适用范围仍需审核；未解决期限、权益等既有业务冲突。",
+    "工具契约改变，候选发布必须重新编译并评测，不继续使用旧工具快照。"
+  ],
+  "candidate_file": "seed/tibet-v2/service-knowledge-candidate.json",
+  "pending_items": 31,
+  "activated_items": 0,
+  "validation": {
+    "focused_tests": 38,
+    "frontend_build": "passed",
+    "full_tests": {
+      "passed": 303,
+      "seconds": 92.6
+    }
+  },
+  "paid_calls_this_change": 0,
+  "deployment": "not_deployed",
+  "limitations": [
+    "尚未写入运行数据库或发布版本。",
+    "未进行本次知识能力真实模型及浏览器验收。",
+    "全局项目质量门槛仍未通过，不能宣称2.0完成。"
+  ]
+}
