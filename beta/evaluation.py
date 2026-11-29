@@ -188,7 +188,7 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             from beta.business_clock import business_now, frozen_business_time
             from beta.followups import prepare_followup
             for event_index, event in enumerate(fixture['events']):
-                with frozen_business_time(business_now() + timedelta(minutes=event['advance_minutes'])):
+                with frozen_business_time(event.get('business_time') or business_now() + timedelta(minutes=event['advance_minutes'])):
                     if event_index < sum('event' in output for output in outputs):
                         continue
                     with sessions() as db:
@@ -207,9 +207,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                             await reception(sessions, due_id, provider_factory)
                         with sessions() as db:
                             due=db.get(Job,due_id)
-                            message=db.get(Record,due.result['message_id']) if due.result.get('message_id') else None
-                            outputs.append({'event':event,'business_time':business_now().isoformat(),
-                                'output':message.payload['content'] if message else '', 'job_status':due.status,'metrics':due.result})
+                            from beta.evaluation_checkpoint import collect_followup
+                            outputs.append(collect_followup(db,due_id,sid,event,business_now().isoformat()))
                             if event.get('expected_status') and due.status!=event['expected_status']:
                                 raise ValueError('Scheduled event did not produce expected execution state')
                             save(db, key, job_id, dialogue=outputs, pending=None)

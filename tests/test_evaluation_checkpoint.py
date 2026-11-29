@@ -120,7 +120,10 @@ def test_failed_turn_preserves_committed_tools_and_is_not_replayed(env, monkeypa
 @pytest.mark.parametrize('status',['completed','cancelled','evaluation_pending'])
 def test_terminal_followup_is_recovered_without_recreating_task(env,status):
     from beta.evaluation_checkpoint import save, recover_pending
+    from beta.domain import TripNeeds
     with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        put(db,'session',{'trip_id':trip.id},id='session')
         parent=Job(kind='evaluation',status='running',dedup_key='parent',owner='test',payload={})
         due=Job(kind='followup',status=status,dedup_key='due',owner='session',payload={},result={'sent':False})
         db.add_all([parent,due]);db.flush()

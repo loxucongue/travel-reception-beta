@@ -45,11 +45,8 @@ def recover_pending(db, key, parent_id):
         return True
     if (job and pending['kind'] == 'followup'
             and job.status in ('completed', 'cancelled', 'evaluation_pending')):
-        message = db.get(Record, job.result['message_id']) if job.result.get('message_id') else None
         event = pending['event']
-        output = {'event':event, 'business_time':pending['business_time'],
-                  'output':message.payload['content'] if message else '',
-                  'job_status':job.status, 'metrics':job.result}
+        output = collect_followup(db,job.id,row.payload['session_id'],event,pending['business_time'])
         failure = ('Scheduled event did not produce expected execution state'
                    if event.get('expected_status') and event['expected_status'] != job.status else None)
         save(db, key, parent_id, dialogue=[*row.payload['dialogue'], output], pending=None, failure=failure)
@@ -61,3 +58,9 @@ def recover_pending(db, key, parent_id):
     parent.result = {**parent.result, 'pause_reason':'interrupted_action_requires_review',
                      'checkpoint_id':key, 'action_job_id':pending['job_id']}
     return False
+
+
+def collect_followup(db,job_id,session_id,event,business_time):
+    output=collect_turn(db,job_id,session_id,'')
+    output.pop('input')
+    return {**output,'event':event,'business_time':business_time}

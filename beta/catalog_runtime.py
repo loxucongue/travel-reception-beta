@@ -88,6 +88,7 @@ def prompt(snapshot, mode):
 
 async def reception(sessions, job_id, provider_factory=Provider):
     started=time.monotonic(); first=None; first_effective=None
+    decision_start_id=None
     with sessions() as db:
         job,session=current(db,job_id)
         snapshot=db.get(Record,session.payload['release_id']).payload
@@ -98,6 +99,15 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat()}
+        # Persist the actual decision boundary before any model-authored changes.
+        # Operations learning must replay a timer as a timer, not as customer speech.
+        if followup:
+            marker=put(db,'decision_start',{'job_id':job_id,'kind':'followup',
+                'purpose':job.payload['purpose'],'business_time':runtime_context['business_time'],
+                'release_id':session.payload['release_id'],'revision':session.revision,
+                'last_followup_at':session.payload.get('last_followup_at')},owner=session.id)
+            decision_start_id=marker.id
+            db.commit()
         trip=db.get(Record,session.payload['trip_id'])
         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
         plans=[r.payload for r in db.scalars(select(Record).where(
@@ -217,7 +227,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
             with sessions() as db:
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)
                 result=put(db,'message',{'role':'assistant','content':answer,'job_id':job_id,
-                    'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages,'model_calls':model_calls},owner=session.id)
+                    'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages,'model_calls':model_calls,
+                    'decision_start_id':decision_start_id},owner=session.id)
                 job.status='completed';job.result={'message_id':result.id,'first_visible_seconds':first,
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,
                     'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages,'model_calls':model_calls}

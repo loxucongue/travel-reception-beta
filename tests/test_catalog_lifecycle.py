@@ -69,3 +69,23 @@ def test_service_mode_does_not_assign_customer_language(env):
         trip=db.get(Record,session.payload['trip_id'])
         customer=db.get(Record,trip.payload['customer_id'])
         assert customer.payload['language']==''
+
+
+def test_annotation_keeps_scheduled_decision_boundary(env):
+    c=client(env);_,release,s=create_session(c)
+    with env[1]() as db:
+        marker=put(db,'decision_start',{'kind':'followup','job_id':'test-due',
+            'purpose':'value_followup','business_time':'2026-11-29T14:00:00+08:00',
+            'release_id':release['id'],'revision':1},owner=s['id'])
+        reply=put(db,'message',{'role':'assistant','content':'Reference followup',
+            'job_id':'test-due','decision_start_id':marker.id},owner=s['id'])
+        db.commit();mid=reply.id;boundary=marker.id
+    result=c.post('/api/annotations',json={'session_id':s['id'],'message_id':mid,
+        'rating':'problem','reason':'Review relevance','expected':'Use useful new material',
+        'scope':[],'route_ids':[]})
+    assert result.status_code==200
+    events=result.json()['data']['snapshot']['events']
+    assert next(e for e in events if e['id']==boundary)['kind']=='decision_start'
+    from beta.annotation_replay import annotated_case
+    case=annotated_case(result.json()['data'])
+    assert case['turns']==[] and case['replay_scope']['decision_event_id']==boundary

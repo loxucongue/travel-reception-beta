@@ -78,3 +78,32 @@ def test_new_customer_revision_cancels_due_task(tmp_path):
         db.get(Record,sid).revision+=1;db.commit()
     asyncio.run(_run_job(s,jid))
     with s() as db:assert db.get(Job,jid).status=='cancelled'
+
+
+def test_followup_response_links_its_exact_decision_boundary(tmp_path):
+    from beta.db import public
+    from beta.business_clock import frozen_business_time
+    from beta.annotation_replay import annotated_case
+    s,jid,sid=setup(tmp_path)
+    with s() as db:
+        put(db,'message',{'role':'assistant','content':'Take your time.'},owner=sid)
+        db.commit()
+    class Fake:
+        def __init__(self,_):pass
+        async def stream(self,*_):
+            yield {'type':'text','text':'Here is a new reference.'}
+    with frozen_business_time('2026-11-29T15:07:00+08:00'):
+        asyncio.run(reception(s,jid,Fake))
+    with s() as db:
+        session=db.get(Record,sid);job=db.get(Job,jid)
+        answer=db.get(Record,job.result['message_id'])
+        marker=db.get(Record,answer.payload['decision_start_id'])
+        assert marker.kind=='decision_start' and marker.owner==sid
+        data={'message_id':answer.id,'reason':'review','expected':'use useful new evidence',
+            'snapshot':{'session':public(session),
+                'release':public(db.get(Record,session.payload['release_id'])),
+                'events':[public(r) for r in db.scalars(select(Record).where(Record.owner==sid).order_by(Record.created_at,Record.id))]}}
+        case=annotated_case(data)
+        assert case['turns']==[]
+        assert case['fixture']['events'][0]['business_time']=='2026-11-29T15:07:00+08:00'
+        assert len(case['fixture']['history'])==2

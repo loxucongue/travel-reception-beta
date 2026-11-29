@@ -1,6 +1,7 @@
 """Explicit test preconditions; never classify a live customer's words."""
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
+from datetime import datetime, timedelta
 from beta.db import put, Record, uid
 from beta.catalog import TravelPlan
 from beta.domain import Claim, Evidence, TripNeeds
@@ -26,6 +27,7 @@ class DueEvent(BaseModel):
     kind: Literal['followup']
     purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
     advance_minutes: int = Field(gt=0, le=10080)
+    business_time: datetime | None = None
     intervention: Literal['none','customer_message','handoff','declined','already_followed'] = 'none'
     content: str = ''
     expected_status: Literal['cancelled','evaluation_pending'] | None = None
@@ -55,11 +57,19 @@ class ScenarioFixture(BaseModel):
     replay_claims: list[ReplayClaim] = Field(default_factory=list)
     replay_plans: list[TravelPlan] = Field(default_factory=list)
     plan_constraint_sources: dict[str, dict[str, list[ReplaySource]]] = Field(default_factory=dict)
+    last_followup_at: datetime | None = None
 
 
 def install_fixture(db, session, data):
     fixture = ScenarioFixture.model_validate(data)
-    messages = [put(db,'message',m.model_dump(),owner=session.id) for m in fixture.history]
+    messages=[]
+    for m in fixture.history:
+        message=put(db,'message',m.model_dump(),owner=session.id)
+        # Some Windows clocks produce equal timestamps across rapid inserts.
+        # Replay order comes from the frozen history, never random UUID order.
+        if messages and message.created_at<=messages[-1].created_at:
+            message.created_at=messages[-1].created_at+timedelta(microseconds=1)
+        messages.append(message)
     state = CommunicationState().model_dump(mode='json')
     for item in fixture.communication:
         source = messages[item.history_index]
@@ -120,6 +130,8 @@ def install_fixture(db, session, data):
     if set(fixture.plan_constraint_sources)-{p.id for p in fixture.replay_plans}:
         raise ValueError('Constraint source mapping references an absent replay plan')
     session.payload = {**session.payload, 'communication':state}
+    if fixture.last_followup_at:
+        session.payload={**session.payload,'last_followup_at':fixture.last_followup_at.isoformat()}
     return fixture.model_dump(mode='json')
 
 

@@ -1,0 +1,26 @@
+{
+  "updated_at": "2026-11-29T09:18:50.795114+00:00",
+  "why": "Learning from proactive follow-up requires replaying a scheduled decision, not inventing a new customer message.",
+  "changes": [
+    "Persist per-attempt decision_start with source job, release, business time and prior follow-up timestamp; reply references that exact marker.",
+    "Freeze decision markers with operational annotations.",
+    "Reconstruct only the history, source-backed needs and saved plans preceding that marker.",
+    "Run an explicit timer event at the recorded business time through the existing eligibility path and main agent.",
+    "Collect tool, need, plan and communication evidence for normal and recovered scheduled evaluation.",
+    "Preserve frozen message order when isolated fixture inserts share a clock tick."
+  ],
+  "boundaries": [
+    "No added semantic classification or fixed reply rules",
+    "Task mismatch, missing marker, intervening customer input and missing timezone reject an invalid replay",
+    "A historical proactive reply with no trigger record remains unsupported; trigger is never guessed",
+    "Pending tasks, tool cache and summaries are not reconstructed; replay scope explicitly reports this"
+  ],
+  "validation": {
+    "related_tests": "35 passed before adding the equal-timestamp regression",
+    "full_suite": "326 passed in 93.47s; before final API marker-freeze test addition",
+    "final_api_tests": "5 passed including new decision boundary freeze test"
+  },
+  "paid_calls": 0,
+  "deployed": false,
+  "business_quality_accepted": false
+}

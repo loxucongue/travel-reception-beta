@@ -10,13 +10,32 @@ def annotated_case(annotation):
                    and e['data']['role'] == 'assistant'), None)
     if target is None:
         raise ValueError('Annotated response is absent from the frozen snapshot')
-    start = next((i for i in range(target - 1, -1, -1)
+    marker_id=events[target]['data'].get('decision_start_id')
+    trigger=None
+    if marker_id:
+        start=next((i for i,e in enumerate(events[:target]) if e['id']==marker_id and e['kind']=='decision_start'),None)
+        if start is None:
+            raise ValueError('Scheduled decision boundary is absent from the frozen snapshot')
+        trigger=events[start]['data']
+        if trigger.get('kind')!='followup' or trigger.get('job_id')!=events[target]['data'].get('job_id'):
+            raise ValueError('Scheduled decision boundary does not match the annotated response')
+        if any(e['kind']=='message' and e['data']['role']=='user' for e in events[start+1:target]):
+            raise ValueError('Customer message superseded the scheduled decision')
+        if snapshot.get('release') and trigger.get('release_id')!=snapshot['release']['id']:
+            raise ValueError('Scheduled decision release differs from frozen release')
+        from beta.evaluation_fixtures import DueEvent
+        due=DueEvent(kind='followup',purpose=trigger['purpose'],advance_minutes=1,
+                     business_time=trigger['business_time'])
+        if due.business_time is None or due.business_time.tzinfo is None:
+            raise ValueError('Scheduled replay requires an explicit timezone')
+    else:
+        start = next((i for i in range(target - 1, -1, -1)
                   if events[i]['kind'] == 'message' and events[i]['data']['role'] == 'user'), None)
     if start is None:
         raise ValueError('Proactive annotations need a scheduled-event replay; no customer turn to replay')
     # A proactive response following an already answered customer message is not
     # a second answer to that message. Do not silently misrepresent this case.
-    if any(e['kind'] == 'message' and e['data']['role'] == 'assistant'
+    if not trigger and any(e['kind'] == 'message' and e['data']['role'] == 'assistant'
            for e in events[start + 1:target]):
         raise ValueError('Annotated response has no new customer turn; scheduled-event replay required')
     prefix = events[:start]
@@ -58,15 +77,18 @@ def annotated_case(annotation):
             'value': claim['value'], 'state': claim['state'], 'sources': sources}
     return {
         'id': 'annotated-original', 'mode': snapshot['session']['data']['mode'],
-        'turns': [events[start]['data']['content']],
+        'turns': [] if trigger else [events[start]['data']['content']],
         'rubric': annotation['reason'] + '\n' + annotation['expected'],
         'critical': True, 'held_out': False,
         'fixture': {'history': [{'role':e['data']['role'], 'content':e['data']['content']} for e in history],
                     'replay_claims': list(claims.values()), 'replay_plans':list(plans.values()),
-                    'plan_constraint_sources':plan_sources},
+                    'plan_constraint_sources':plan_sources,
+                    **({'events':[due.model_dump(mode='json')],
+                        'last_followup_at':trigger.get('last_followup_at')} if trigger else {})},
         'replay_scope': {'target_message_id': annotation['message_id'],
-                         'source_message_id': events[start]['id'],
-                         'state': 'customer claims reconstructed before the triggering message',
+                         'source_message_id': None if trigger else events[start]['id'],
+                         'decision_event_id':events[start]['id'] if trigger else None,
+                         'state': 'claims reconstructed before the scheduled decision' if trigger else 'customer claims reconstructed before the triggering message',
                          'restored_plans':len(plans),
                          'not_restored': ['cached tools', 'pending tasks', 'summaries'],
                          'later_events_excluded': len(events) - target - 1},

@@ -48,6 +48,103 @@ def test_exact_original_prefix_excludes_target_and_future_and_current_turn_mutat
         assert session.payload['communication']['channel_preference']['value']=='current_platform'
 
 
+def scheduled_annotation():
+    data=annotation()
+    events=data['snapshot']['events']
+    events.insert(6,message('answered','assistant','Three people noted.'))
+    events.insert(7,{'id':'boundary','kind':'decision_start','data':{
+        'job_id':'due','kind':'followup','purpose':'value_followup',
+        'business_time':'2026-11-29T14:05:00+08:00','last_followup_at':None}})
+    target=next(e for e in events if e['id']=='target')
+    target['data'].update(job_id='due',decision_start_id='boundary')
+    return data
+
+
+def test_scheduled_annotation_preserves_answered_history_and_real_trigger():
+    case=annotated_case(scheduled_annotation())
+    assert case['turns']==[]
+    assert case['fixture']['history'][-1]['content']=='Three people noted.'
+    assert case['fixture']['replay_claims'][0]['value']==3
+    event=case['fixture']['events'][0]
+    assert event['purpose']=='value_followup'
+    assert event['business_time']=='2026-11-29T14:05:00+08:00'
+    assert case['replay_scope']['source_message_id'] is None
+    assert case['replay_scope']['decision_event_id']=='boundary'
+
+
+def test_frozen_history_order_survives_equal_clock_ticks(env,monkeypatch):
+    from datetime import datetime,timezone
+    from sqlalchemy import select
+    import beta.evaluation_fixtures as module
+    original=module.put
+    def same_tick(*args,**kwargs):
+        row=original(*args,**kwargs)
+        row.created_at=datetime(2026,11,29,tzinfo=timezone.utc)
+        return row
+    monkeypatch.setattr(module,'put',same_tick)
+    case=annotated_case(scheduled_annotation())
+    with env[1]() as db:
+        trip=put(db,'trip',TripNeeds(customer_id='test').model_dump(mode='json'))
+        session=put(db,'session',{'trip_id':trip.id})
+        install_fixture(db,session,case['fixture']);db.flush()
+        history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
+        assert [r.payload['content'] for r in history]==[m['content'] for m in case['fixture']['history']]
+        assert len({r.created_at for r in history})==len(history)
+
+
+@pytest.mark.parametrize('fault',['missing','other_job','customer_arrived','naive_time'])
+def test_invalid_scheduler_boundary_cannot_be_invented(fault):
+    data=scheduled_annotation();events=data['snapshot']['events']
+    trigger=next(e for e in events if e['id']=='boundary')
+    if fault=='missing':events.remove(trigger)
+    elif fault=='other_job':trigger['data']['job_id']='other'
+    elif fault=='naive_time':trigger['data']['business_time']='2026-11-29T14:05:00'
+    else:events.insert(8,message('new-input','user','Wait'))
+    with pytest.raises(ValueError):annotated_case(data)
+
+
+def test_candidate_evaluation_replays_timer_without_new_customer_message(env,monkeypatch):
+    import asyncio,json
+    from sqlalchemy import select
+    from beta.db import Job
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from beta.evaluation import evaluate
+    from beta.business_clock import business_now
+    monkeypatch.setattr('beta.evaluation.load_suite',lambda:[])
+    calls=[]
+    class Model:
+        def __init__(self,_):pass
+        async def stream(self,system,messages,*args):
+            if system.startswith('评估接待演练'):
+                yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,
+                    'evidence':['replayed scheduled event'],'explanation':'fixture'})}
+                return
+            assert business_now().isoformat()=='2026-11-29T14:05:00+08:00'
+            assert messages[-2]['content']=='Three people noted.'
+            assert json.loads(messages[-1]['content'])['origin']=='system_scheduler'
+            assert 'Wrong answer' not in str(messages) and 'Now four' not in str(messages)
+            calls.append(messages)
+            yield {'type':'tool','id':'wait','name':'wait','arguments':'{"reason":"No new value"}'}
+    with env[1]() as db:
+        cfg=default_configuration('test');cfg['provider']='test'
+        cfg['policy']['quiet_start']=cfg['policy']['quiet_end']=0
+        release=put(db,'release',compile_catalog_release(cfg,{},trial=True))
+        a=put(db,'annotation',scheduled_annotation())
+        candidate=put(db,'candidate',{'proposal':{'validation_variants':[]}},owner=a.id)
+        job=Job(kind='evaluation',status='running',dedup_key='timer-replay',owner=candidate.id,
+            payload={'release_id':release.id,'candidate_id':candidate.id,'critical_repeats':1})
+        db.add(job);db.commit();jid=job.id
+    asyncio.run(evaluate(env[1],jid,Model))
+    assert len(calls)==1
+    with env[1]() as db:
+        result=db.scalar(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid)).payload
+        assert result['failure'] is None
+        output=result['dialogue'][0]
+        assert 'input' not in output and output['terminal_action']=='wait'
+        assert output['trip']['party_size']['value']==3
+        assert output['tool_evidence'][0]['name']=='wait'
+
+
 @pytest.mark.parametrize('corruption',['missing_target','future_evidence','assistant_evidence','wrong_quote','proactive'])
 def test_replay_rejects_false_context(corruption):
     data=deepcopy(annotation());events=data['snapshot']['events']
