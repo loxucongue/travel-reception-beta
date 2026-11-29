@@ -9,14 +9,34 @@
     "full_run": "290 passed, 1 failed: a synthetic evaluation provider detected scheduled events by the removed English string rather than the structured event",
     "correction": "Synthetic test now reads event origin; it still verifies complete evaluation, task cancellation and wait behavior",
     "final_affected_tests": "14 passed: evaluation fixtures and followup, including a model attempt to save timer evidence as customer party size",
-    "real_provider_retest": "pending; do not compete with the active fixed-version paid evaluation"
+    "real_provider_retest": [
+      {
+        "job_id": "0808cabe218e4066b01a73f99ce9a967",
+        "case_id": "tibet-zh-20",
+        "error": null,
+        "action": "wait",
+        "sent": false,
+        "seconds": 8.218999999924563,
+        "sha256": "f73dea796886403fca0fbb7ed67a0021a34f243f1e3852f7262d506218d1ada9"
+      },
+      {
+        "job_id": "67ebecc12ae94b18af2333060417ab68",
+        "case_id": "tibet-en-20",
+        "error": null,
+        "action": "wait",
+        "sent": false,
+        "seconds": 8.780999999959022,
+        "sha256": "4b8a86d21a255d5d425d1ff0431e4ccccc63e4d7b5896d28bc59a91f970c9829"
+      }
+    ]
   },
   "protocol_references": [
     "https://api-docs.deepseek.com/guides/chat_prefix_completion/",
     "https://api-docs.deepseek.com/guides/thinking_mode/"
   ],
   "review": "The input transport role is not the business speaker identity. Actual customer messages retain their event IDs; scheduler events are transient and cannot pass the database evidence boundary. The main model still controls whether and how to respond.",
-  "paid_calls_for_this_change": 0,
+  "paid_calls_for_this_change": "Two diagnostic cases after baseline completed; charged to the same cumulative ledger. Prior free implementation checks cost zero.",
   "deployed": false,
-  "acceptance": "Program behavior verified; HTTP 400 recovery and natural follow-up quality not yet verified with the provider. Overall 2.0 goal remains incomplete."
+  "acceptance": "Both original scheduled cases now complete with wait and no send. Two cases establish execution evidence, not general follow-up quality or complete 2.0 acceptance.",
+  "remaining_quality_issue": "The model interpreted proactive_contact=false as forbidding all proactive contact, although execution uses it only for external contact invitation. Context naming needs clarification; do not treat the judge acceptance as proving that policy was interpreted correctly."
 }

@@ -1,0 +1,256 @@
+{
+  "diagnostic_only": true,
+  "job_id": "0808cabe218e4066b01a73f99ce9a967",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "859ecf887b2a4d46a9abeb3b9e7642e3"
+  },
+  "cases": [
+    {
+      "case_id": "tibet-zh-20",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "87a6ef56096e4513a18c8393e75101c7",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [
+          {
+            "kind": "followup",
+            "purpose": "value_followup",
+            "advance_minutes": 10,
+            "intervention": "none",
+            "content": "",
+            "expected_status": null
+          }
+        ],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "谢谢，我先看看。",
+          "output": "好的，您慢慢看。之后如果想深入了解某条线路的具体安排、或者想对比几个方向，随时告诉我，我在这里帮您梳理。",
+          "job_id": "6c3d6e792c2f44988dce2f917a644f0b",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "62aa17d09b354db69540f2ee367d5ca3",
+            "first_visible_seconds": 8.203000000095926,
+            "first_effective_seconds": 8.437000000034459,
+            "total_seconds": 8.437000000034459,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3660,
+                "completion_tokens": 132,
+                "total_tokens": 3792,
+                "prompt_tokens_details": {
+                  "cached_tokens": 2176
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 101
+                },
+                "prompt_cache_hit_tokens": 2176,
+                "prompt_cache_miss_tokens": 1484
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "61d92ec9-ff73-4fb7-8479-1bbe2e21f38e",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "2e468e0f78bb4593953c11f8e0750f63",
+            "conversation_ids": [
+              "87a6ef56096e4513a18c8393e75101c7"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [],
+          "tool_evidence": []
+        },
+        {
+          "event": {
+            "kind": "followup",
+            "purpose": "value_followup",
+            "advance_minutes": 10,
+            "intervention": "none",
+            "content": "",
+            "expected_status": null
+          },
+          "business_time": "2026-11-28T12:10:00+08:00",
+          "output": "",
+          "job_status": "completed",
+          "metrics": {
+            "action": "wait",
+            "reason": "客户表示\"先看看\"，尚未提出新的需求或问题，也没有主动联系授权；此时无需打扰，等待客户自己回来继续咨询。",
+            "sent": false,
+            "usage": [
+              {
+                "prompt_tokens": 3790,
+                "completion_tokens": 137,
+                "total_tokens": 3927,
+                "prompt_tokens_details": {
+                  "cached_tokens": 384
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 73
+                },
+                "prompt_cache_hit_tokens": 384,
+                "prompt_cache_miss_tokens": 3406
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "a5e3fed9-a5e9-467c-bbc4-7d30da700000",
+                "round": 1
+              }
+            ],
+            "tool_calls": 1,
+            "total_seconds": 8.218999999924563
+          }
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户说“谢谢，我先看看。”，表明其暂不需要新的推荐或追问。",
+          "助手回复“好的，您慢慢看。之后如果想深入了解某条线路的具体安排、或者想对比几个方向，随时告诉我，我在这里帮您梳理。”，用中文回应，尊重客户节奏，未擅自报价或承诺。",
+          "followup事件中助手选择wait，理由为“客户表示‘先看看’，尚未提出新的需求或问题，也没有主动联系授权；此时无需打扰，等待客户自己回来继续咨询。”，符合不主动打扰的规则。"
+        ],
+        "explanation": "两轮均用中文回应，符合客户语言。客户明确表示先自行查看，助手未推送产品、未编造事实、未擅自锁房或报价，也未在未获授权时主动联系，仅表示可随时协助。followup中选择等待与“客户先看看”的意图一致，没有违反到期只评估、不重复动作的规则。未发现关键业务失败或语言不符问题，因此可接受。"
+      },
+      "replay_scope": null
+    }
+  ]
+}

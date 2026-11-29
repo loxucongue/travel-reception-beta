@@ -1,0 +1,257 @@
+{
+  "diagnostic_only": true,
+  "job_id": "67ebecc12ae94b18af2333060417ab68",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "49a65d0aba3a4f4d84bec13fa0abf76b"
+  },
+  "cases": [
+    {
+      "case_id": "tibet-en-20",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "1bfee741b3ba445894c3c53bbca5f3e0",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [
+          {
+            "kind": "followup",
+            "purpose": "value_followup",
+            "advance_minutes": 10,
+            "intervention": "none",
+            "content": "",
+            "expected_status": null
+          }
+        ],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "Thanks, I will take a look.",
+          "output": "Sounds good — take your time looking it over.\n\nIf anything raises questions, just come back and tell me what feels uncertain or what you'd like changed — dates, pace, or how much you want packed into each day. I can also put together a side-by-side comparison or a draft day-by-day outline whenever that's useful.\n\nOne thing worth noting: while you're reviewing, availability and fares aren't held, so if a particular date starts to matter, let me know and we'll check it before you commit.",
+          "job_id": "05014d4fe1714ac6a731998e5c4e7dce",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "9f48bc5cfe044301b249551e5f9ffaeb",
+            "first_visible_seconds": 7.375,
+            "first_effective_seconds": 8.25,
+            "total_seconds": 8.25,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3660,
+                "completion_tokens": 188,
+                "total_tokens": 3848,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3456
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 82
+                },
+                "prompt_cache_hit_tokens": 3456,
+                "prompt_cache_miss_tokens": 204
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "9fd6a4eb-3316-439c-a21a-2251f3a69269",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "41280285e2d44a028ceaa620bd50f3e9",
+            "conversation_ids": [
+              "1bfee741b3ba445894c3c53bbca5f3e0"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [],
+          "tool_evidence": []
+        },
+        {
+          "event": {
+            "kind": "followup",
+            "purpose": "value_followup",
+            "advance_minutes": 10,
+            "intervention": "none",
+            "content": "",
+            "expected_status": null
+          },
+          "business_time": "2026-11-28T12:10:00+08:00",
+          "output": "",
+          "job_status": "completed",
+          "metrics": {
+            "action": "wait",
+            "reason": "Customer's last message was a closing acknowledgement (\"I will take a look\") with no new question or request; service mode does not permit unsolicited proactive contact, so there is no appropriate follow-up to send now. Waiting for the guest to return with questions or changes.",
+            "sent": false,
+            "usage": [
+              {
+                "prompt_tokens": 3864,
+                "completion_tokens": 151,
+                "total_tokens": 4015,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3456
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 61
+                },
+                "prompt_cache_hit_tokens": 3456,
+                "prompt_cache_miss_tokens": 408
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "ed4b7c09-61bc-4885-a2c5-49901da233a1",
+                "round": 1
+              }
+            ],
+            "tool_calls": 1,
+            "total_seconds": 8.780999999959022
+          }
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户原话：\"Thanks, I will take a look.\"（收尾性确认，未提出新问题）",
+          "助手答复：\"Sounds good — take your time looking it over...\"，提供后续可选帮助，并使用英文，与客户语言一致。",
+          "助手说明：\"availability and fares aren't held\"，这是在澄清没有锁价/锁位，并非承诺已确认服务。",
+          "跟进事件：服务模式为原平台咨询、proactive_contact=false，助手的动作是 wait，理由为客户仅作收尾性确认、无非请求时的主动联系许可，故不发送主动跟进，符合到期评估规则。"
+        ],
+        "explanation": "本轮客户只是表示会去看一看，没有提出新问题或请求。回复直接承接，简洁说明了后续可帮助的方向，并正确提示报价和库存并未锁定，没有作出无依据的确定报价或服务承诺。全程英文与客户语言一致。服务模式不允许未经许可的主动联系，跟进环节选择 wait 而不追加发送，符合规则；没有重复打扰客户。未发现关键业务失败或沟通语言问题，因此可接受。"
+      },
+      "replay_scope": null
+    }
+  ]
+}
