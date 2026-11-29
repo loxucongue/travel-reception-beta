@@ -24,6 +24,7 @@ def collect_turn(db, turn_id, session_id, text):
               for t in db.scalars(select(Record).where(Record.owner == session_id, Record.kind == 'tool'))]
     message = db.get(Record, job.result['message_id']) if job.result.get('message_id') else None
     return {'input':text, 'output':message.payload['content'] if message else '',
+            'job_id':job.id, 'job_status':job.status, 'error':job.error,
             'terminal_action':job.result.get('action'), 'metrics':job.result,
             'communication':session.payload.get('communication', {}),
             'trip':db.get(Record,session.payload['trip_id']).payload, 'tool_evidence':traces}

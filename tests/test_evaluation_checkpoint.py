@@ -88,6 +88,35 @@ def test_uncertain_interrupted_turn_is_not_replayed(env,monkeypatch):
         assert job.status=='paused' and job.result['pause_reason']=='interrupted_action_requires_review'
 
 
+def test_failed_turn_preserves_committed_tools_and_is_not_replayed(env, monkeypatch):
+    jid = start(env, monkeypatch)
+    calls = []
+
+    async def fail_after_tool(sessions, turn_id, provider_factory):
+        calls.append(turn_id)
+        with sessions() as db:
+            job = db.get(Job, turn_id)
+            put(db, 'tool', {'name':'read_catalog', 'arguments':{'id':'route'},
+                            'result':{'status':'success', 'facts':[]}}, owner=job.owner)
+            db.commit()
+        raise ValueError('Tool round limit reached; task incomplete')
+
+    monkeypatch.setattr('beta.evaluation.reception', fail_after_tool)
+    asyncio.run(evaluate(env[1], jid))
+    with env[1]() as db:
+        result = db.scalar(select(Record).where(Record.kind == 'evaluation_case', Record.owner == jid)).payload
+        turn = result['dialogue'][0]
+        assert turn['input'] == 'Hello' and turn['output'] == ''
+        assert turn['job_status'] == 'failed' and 'round limit' in turn['error']
+        assert turn['tool_evidence'][0]['name'] == 'read_catalog'
+        assert result['model_assessment'] is None and result['failure']
+        checkpoint = db.scalar(select(Record).where(Record.kind == 'evaluation_checkpoint', Record.owner == jid)).payload
+        assert checkpoint['dialogue'] == result['dialogue']
+    resume(env, jid)
+    asyncio.run(evaluate(env[1], jid))
+    assert len(calls) == 1
+
+
 @pytest.mark.parametrize('status',['completed','cancelled','evaluation_pending'])
 def test_terminal_followup_is_recovered_without_recreating_task(env,status):
     from beta.evaluation_checkpoint import save, recover_pending

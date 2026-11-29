@@ -175,7 +175,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 with sessions() as db:
                     j = db.get(Job, turn_id)
                     j.status, j.error = "failed", failure
-                    save(db, key, job_id, failure=failure, pending=None)
+                    outputs.append(collect_turn(db, turn_id, sid, turn))
+                    save(db, key, job_id, dialogue=outputs, failure=failure, pending=None)
                     db.commit()
                 break
             with sessions() as db:

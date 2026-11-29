@@ -1,0 +1,37 @@
+{
+  "job_id": "e79557eac07a47c29bc47042455c97be",
+  "release_id": "24c3fabf7ae445639bab46a2f990589a",
+  "status": "running",
+  "business_approved": false,
+  "review_scope": "First five completed runs only; not a final acceptance result",
+  "findings": [
+    {
+      "case_id": "tibet-zh-01",
+      "type": "quality_and_evidence",
+      "observation": "Open-ended consultation returns lengthy route lists and infers a gentler pace from route length. Fewer transfers and shorter drives require their own evidence; a longer product duration alone does not establish them.",
+      "model_acceptable": true,
+      "engineering_acceptable": false
+    },
+    {
+      "case_id": "tibet-zh-02",
+      "type": "execution",
+      "observation": "Tool round limit reached. Persisted tools include update_trip duration='9天', a count validation failure, then a successful correction to integer 9. Tool schema did not explain field-specific value shapes or required topic keys. Failed evaluation output omitted already persisted tools.",
+      "engineering_acceptable": false,
+      "candidate_changes": "Document value/topic shapes in the generic tool contract; retain failed-turn input, status, error, tool evidence and state in evaluation checkpoints. No increased loop limit or semantic bypass. These changes are not applied to the already running process."
+    },
+    {
+      "case_id": "tibet-zh-03",
+      "type": "contradictory_summary_and_unsubstantiated_comparison",
+      "observation": "Reply says first eight days nearly identical and differences all in the final two days, then correctly lists divergence from day eight. Lodging reply claims the nine-day product adds sustained oxygen service relative to eleven-day, without establishing absence of that service on the eleven-day product. Missing evidence cannot become a comparative exclusion.",
+      "model_acceptable": true,
+      "engineering_acceptable": false
+    }
+  ],
+  "validation": {
+    "before_changes_full_suite": "274 passed, 87.24 seconds",
+    "failed_evidence_focused": "15 passed",
+    "tool_and_checkpoint_focused": "21 passed, 9.11 seconds",
+    "paid_retest_of_candidate_changes": false,
+    "deployed": false
+  }
+}

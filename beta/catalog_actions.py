@@ -68,8 +68,8 @@ class CheckPlan(Arguments):
 class UpdateTrip(Arguments):
     field: Literal['current_priority', 'destination', 'dates', 'duration', 'party_size', 'composition',
                    'travel_party', 'service_mode', 'budget', 'accessibility', 'selected_route', 'interests', 'concerns']
-    topic: str = ''
-    value: Any = None
+    topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
+    value: Any = Field(None, description='For known duration use integer days (9, not "9 days"); known party_size uses an integer person count, both 1–365. Known budget is {amount, currency, unit}; selected_route is a catalogue route ID. Other fields retain the sourced value. Known/inferred require a non-null value; undecided/declined may be null.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str
     quote: str = Field(min_length=1)
