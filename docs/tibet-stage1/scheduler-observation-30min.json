@@ -1,0 +1,59 @@
+{
+  "synthetic_provider": true,
+  "database": "isolated SQLite",
+  "seconds_requested": 1800,
+  "source_commit": "06aae4347305915e438c00febb038a2d8f680b1e",
+  "complete": true,
+  "pid": 67704,
+  "limitations": [
+    "Not real model quality or latency",
+    "Not PostgreSQL concurrency",
+    "Not public HTTP/SSE acceptance"
+  ],
+  "elapsed_seconds": 1808.9529999999795,
+  "errors": [],
+  "submitted": 1078,
+  "terminal_counts": {
+    "completed": 1079,
+    "cancelled": 447
+  },
+  "automatic_summary_jobs": 448,
+  "no_lost_tasks": true,
+  "duplicate_replies": false,
+  "max_running_reception": 2,
+  "max_running_background": 1,
+  "observed_two_plus_background": true,
+  "peak_rss_bytes": 78917632,
+  "synthetic_latency_seconds": {
+    "50": 1.812000000034459,
+    "95": 2.312000000034459,
+    "99": 2.4070000000065193
+  },
+  "passed": true,
+  "raw_report_sha256": "85557d937f9e35a6b8cb30ef5326aa4c741059ac85e25676be6560c8dd140a19",
+  "raw_report_path": "private\\scheduler-observation-20261129-30min\\report.json",
+  "peak_queued": 4,
+  "last_sample_jobs": [
+    {
+      "kind": "reception",
+      "status": "completed",
+      "count": 898
+    },
+    {
+      "kind": "summary",
+      "status": "cancelled",
+      "count": 447
+    },
+    {
+      "kind": "summary",
+      "status": "completed",
+      "count": 180
+    },
+    {
+      "kind": "summary",
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "source_note": "Ran fixed 06aae43, before later candidate-revision and read-prefetch commits; not final-version or deployment acceptance."
+}
