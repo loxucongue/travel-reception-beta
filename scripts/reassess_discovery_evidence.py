@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from beta.db import Job, Record
+from beta.db import Job, Record, uid
 from beta.providers import Provider
 from beta.evaluation import assess_case, load_suite
 from scripts.rehearsal_environment import environment
@@ -33,7 +33,7 @@ async def main():
     output = {'source_job': args.job, 'transcript_changed': False,
               'original_verdict': row['model_assessment'], 'new_verdict': verdict,
               'business_approval': False}
-    path = ROOT / 'docs/tibet-stage1' / f'evidence-reassessment-{args.job}.json'
+    path = ROOT / 'docs/tibet-stage1' / f'evidence-reassessment-{args.job}-{uid()}.json'
     path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding='utf8')
     print(str(path))
 

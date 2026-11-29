@@ -1,0 +1,17 @@
+{
+  "job_id": "a43175244a0b4ba09ac8f9029f1fa8ee",
+  "engineering_accepted": false,
+  "auto_accepted": true,
+  "failure": "First reply claims peach9 lacks Basum Tso; second lists it. Unsupported value/comfort rankings remain despite explicit unknown daily driving times. Full core methods were included, so failure cannot be explained solely by not loading skill.",
+  "default_changed": false,
+  "deployed": false,
+  "evaluation_limits": "Paid reassessment and this experiment ran transient grader service_mode-only context. Final implementation restores original public reception_context; no claim that final grader has been validated by these calls.",
+  "tests": "Initial full 239 pass/1 context-preservation failure; restored public context then 18 focused tests pass.",
+  "reassessment_failed_to_catch": true,
+  "tool_records_before": 9,
+  "tool_records_after": 6,
+  "budget_reserved_cny": 58.873065639999965,
+  "remaining_cny": 11.510325360000039,
+  "turn_reserved_cny": 0.31024047999996185,
+  "source_sha256": "3ea3d16d721e35c9f3bcb172e918321c1dd2c0b578d6e9f228c1816d4be04562"
+}

@@ -1,0 +1,9 @@
+{
+  "experiment": "Translate internal instructions only; product source language, permissions, tools and customer messages unchanged",
+  "job_id": "a43175244a0b4ba09ac8f9029f1fa8ee",
+  "source_job": "21c1f9374744495182be427ff91eb79e",
+  "case": "tibet-zh-01",
+  "configuration_function": "def grounded_configuration(catalog_id):\n    cfg = language_configuration(catalog_id)\n    cfg['skills']['discovery']['instructions'] = (\n        'Help a guest turn a vague interest into a useful starting point, using catalogue evidence. '\n        'Search from what the guest has already expressed and inspect the dimensions needed to explain fit. '\n        'Choose a small useful set rather than reciting the catalogue. For each suggestion, connect a verified '\n        'feature of that specific option to the guest interest, explain the relevant trade-off, and distinguish '\n        'your recommendation from a confirmed product condition. Treat explicit constraints as requirements '\n        'and inferred preferences as tentative ranking signals. Practical suitability depends on evidence '\n        'about the relevant arrangements; where that evidence is incomplete, offer a provisional direction '\n        'and identify the remaining uncertainty. A route outline establishes listed stops, while comfort and '\n        'pace require information about transport and accommodation. Use the current answer to help the '\n        'guest make progress, then ask only what materially changes the next recommendation. '\n        'A suggested option remains a recommendation until the guest chooses it.'\n    )\n    return cfg\n",
+  "prompt_function": "def core_method_prompt(snapshot, mode):\n    return translated_prompt(snapshot, mode) + '\\n' + json.dumps({\n        'core_consultation_methods': snapshot['config']['skills']\n    }, ensure_ascii=False)\n",
+  "defaults_changed": false
+}
