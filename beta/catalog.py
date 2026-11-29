@@ -14,6 +14,20 @@ class Scope(Document):
     service_modes: list[str] = Field(default_factory=list)
 
 
+def scope_applies(scope, entity, mode=None):
+    """Match explicit catalogue scope, never customer meaning or preference."""
+    if scope.service_modes and mode not in scope.service_modes:
+        return False
+    if entity is None:
+        return not (scope.product_ids or scope.supplier_ids or scope.destination_ids)
+    destinations = set(entity.get('destination_ids', []))
+    if entity['kind'] == 'destination':
+        destinations.add(entity['id'])
+    return (not scope.product_ids or entity['id'] in scope.product_ids) and (
+        not scope.supplier_ids or entity.get('supplier_id') in scope.supplier_ids) and (
+        not scope.destination_ids or bool(destinations & set(scope.destination_ids)))
+
+
 class CatalogFact(Document):
     id: str
     key: str
@@ -273,10 +287,7 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
         value['facts'] = [f.model_dump(mode='json') for f in entity.facts if f.audience == 'customer'
                           and f.status == 'approved' and (not f.valid_from or f.valid_from <= today)
                           and (not f.valid_until or f.valid_until >= today)
-                          and (not f.scope.supplier_ids or entity.supplier_id in f.scope.supplier_ids)
-                          and (not f.scope.product_ids or entity.id in f.scope.product_ids)
-                          and (not f.scope.destination_ids or bool(set(entity.destination_ids) & set(f.scope.destination_ids)))
-                          and (not f.scope.service_modes or mode in f.scope.service_modes)]
+                          and scope_applies(f.scope, value, mode)]
         value['offer_ids'] = [i for i in entity.offer_ids if i in public_prices]
         value['financial_terms']=[t.model_dump(mode='json') for t in catalog.financial_terms
             if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'

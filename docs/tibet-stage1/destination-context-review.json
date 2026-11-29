@@ -1,0 +1,25 @@
+{
+  "scope": "Full Tibet engineering rehearsal context; not business approval",
+  "findings": {
+    "customer_visible_entities": {"destination": 1, "route": 7, "module": 43},
+    "destination_record": "Tibet identity only: summary, themes, facts and aliases are empty",
+    "initial_context": "Approved destination identity and skill directory; product facts remain tool-loaded",
+    "unavailable_in_this_trial": "No independent experience or service-knowledge entities are exposed",
+    "interpretation": "Current data is strongest for route comparison. Inspiration-level advice has less direct destination/experience evidence. This is a data-readiness gap, not proof of the cause of every unnecessary question."
+  },
+  "fix": {
+    "problem": "Destination-scoped facts excluded their own destination entity while scoped rules included it",
+    "change": "Share explicit scope matching between customer fact projection and rule resolution",
+    "boundaries": "Supplier, product and service-mode scopes remain conjunctive; internal and unapproved facts remain excluded",
+    "existing_tibet_impact": "No self-scoped destination facts currently exist in the Tibet seed; this fix does not establish an improvement in current model replies",
+    "semantic_decisions": "No keyword gates, mandatory questions, automatic selection or output rewrites added"
+  },
+  "next": [
+    "Extract a small source-linked destination/experience candidate from existing route evidence; do not generalize supplier terms to all Tibet",
+    "Review and expose only supported highlights; leave comfort, pace, altitude and current availability unknown where sources are missing",
+    "Compare vague-interest reception on the complete catalogue, preserving held-out cases and cumulative budget",
+    "Keep final bilingual acceptance and test deployment separate from these engineering checks"
+  ],
+  "validation": {"targeted_tests": "11 passed", "full_regression": "333 passed in 94.46 seconds", "paid_calls": 0, "deployed": false},
+  "goal_complete": false
+}

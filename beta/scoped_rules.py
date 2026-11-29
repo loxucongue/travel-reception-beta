@@ -1,15 +1,9 @@
 """Data-scoped rule resolution. Never interprets customer language."""
-from beta.catalog import ScopedRule, compile_rules
+from beta.catalog import ScopedRule, compile_rules, scope_applies
 
 
 def applicable(rule, entity, mode):
-    scope=rule.scope
-    if scope.service_modes and mode not in scope.service_modes: return False
-    if entity is None:
-        return not (scope.product_ids or scope.supplier_ids or scope.destination_ids)
-    destinations=set(entity.get('destination_ids',[]))
-    if entity['kind']=='destination': destinations.add(entity['id'])
-    return (not scope.product_ids or entity['id'] in scope.product_ids) and (not scope.supplier_ids or entity.get('supplier_id') in scope.supplier_ids) and (not scope.destination_ids or bool(destinations & set(scope.destination_ids)))
+    return scope_applies(rule.scope, entity, mode)
 
 
 def resolve_rules(raw, entity=None, mode=None, *, include_internal=False):
