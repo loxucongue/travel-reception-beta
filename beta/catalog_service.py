@@ -4,6 +4,7 @@ from decimal import Decimal
 import json
 import re
 
+from beta.business_clock import business_now
 from beta.catalog import Catalog, TravelPlan, customer_catalog
 
 
@@ -19,7 +20,7 @@ def terms(text):
 class CatalogService:
     def __init__(self, catalog, today=None):
         self.catalog = Catalog.model_validate(catalog)
-        self.today = today or date.today()
+        self.today = today or business_now().date()
         self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today)}
 
     def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):

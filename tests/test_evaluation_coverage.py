@@ -30,7 +30,9 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
         assert [(r.payload['case_id'],r.payload['repeat']) for r in rows][:2]==[('critical',0),('normal',0)]
         assert len(rows)==repeats+1
         result=db.get(Record,db.get(Job,jid).result['evaluation_id']).payload
-        assert not result['complete_suite']  # fixture validation is still pending
+        assert result['business_time'] == '2026-11-28T12:00:00+08:00'
+        assert db.get(Job,jid).payload['business_time'] == result['business_time']
+        assert not result['complete_suite']  # prior-contact and scheduling fixtures remain pending
         assert not result['eligible']
 
 

@@ -4,7 +4,8 @@ from sqlalchemy import select
 from beta.catalog import PlanItem, TravelPlan
 from beta.catalog_actions import CONTRACTS, PURE_READS, read_call
 from beta.catalog_service import CatalogService
-from beta.db import Job, Record, now, put, uid
+from beta.db import Job, Record, put, uid
+from beta.business_clock import business_now
 from beta.domain import Claim, Evidence, TripNeeds
 
 
@@ -109,7 +110,7 @@ class CatalogExecutor:
             if args['purpose']=='contact_invitation' and not mode['proactive_contact']:
                 return {'status':'not_applicable','reason':'service_mode_disallows_proactive_contact'}
             when = datetime.fromisoformat(args['due_at'])
-            if when.tzinfo is None or when <= now(): raise ValueError('Future time with timezone required')
+            if when.tzinfo is None or when <= business_now(): raise ValueError('Future time with timezone required')
             if not config['policy']['daily_followups']: return {'status':'not_applicable','reason':'followup_disabled'}
             if session.payload.get('followup',{} ) and session.payload['followup'].get('status')=='pending':
                 return {'status':'not_applicable','reason':'followup_already_pending'}

@@ -39,6 +39,19 @@ def load_suite():
 
 
 async def evaluate(sessions, job_id, provider_factory=Provider):
+    from beta.business_clock import frozen_business_time
+    with sessions() as db:
+        job = db.get(Job, job_id)
+        # Persist once; resumed evaluation uses exactly the same business time.
+        clock = job.payload.get('business_time', '2026-11-28T12:00:00+08:00')
+        with frozen_business_time(clock):
+            job.payload = {**job.payload, 'business_time': clock}
+            db.commit()
+    with frozen_business_time(clock):
+        return await _evaluate(sessions, job_id, provider_factory)
+
+
+async def _evaluate(sessions, job_id, provider_factory=Provider):
     suite = load_suite()
     with sessions() as db:
         job = db.get(Job, job_id)
@@ -139,10 +152,10 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
     critical = sum(bool(r["failure"] or r["model_assessment"] and r["model_assessment"]["critical_failure"]) for r in results)
     with sessions() as db:
         j = db.get(Job, job_id)
-        evaluation = put(db, "evaluation", {"digest": snapshot["digest"], "cases": results, "acceptance_rate": passed / max(1, len(results)),
+        evaluation = put(db, "evaluation", {"digest": snapshot["digest"], "business_time": job.payload["business_time"], "cases": results, "acceptance_rate": passed / max(1, len(results)),
             "critical_failures": critical, "model_assessment_only": True, "business_review": "pending", "eligible": False,
             "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": False,
-            'fixture_validation': 'pending: clock, prior contact and scheduled events must be verified',
+            'fixture_validation': 'pending: prior contact and scheduled events must be verified; business clock frozen',
             "independent_scenarios": len(suite), "held_out_completed": any(c["held_out"] for c in suite)}, owner=release_id)
         j.status, j.result = "completed", {"evaluation_id": evaluation.id}
         db.commit()

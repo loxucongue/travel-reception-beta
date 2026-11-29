@@ -7,6 +7,7 @@ from sqlalchemy import select, update, func, text
 
 from beta.db import Job, Record, factory, now, put
 from beta.execution_guard import Superseded
+from beta.business_clock import business_now
 from beta.catalog_runtime import reception
 
 
@@ -54,7 +55,7 @@ async def _run_job(sessions, id):
                     from zoneinfo import ZoneInfo
                     from datetime import datetime
                     config=db.get(Record,s.payload['release_id']).payload['config']
-                    policy=config['policy'];local=now().astimezone(ZoneInfo(policy['timezone']))
+                    policy=config['policy'];local=business_now().astimezone(ZoneInfo(policy['timezone']))
                     start,end=policy.get('quiet_start',1),policy.get('quiet_end',7)
                     quiet=(start<=local.hour<end) if start<end else (local.hour>=start or local.hour<end) if start!=end else False
                     last=s.payload.get('last_followup_at')

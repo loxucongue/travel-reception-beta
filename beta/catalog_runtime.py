@@ -6,6 +6,7 @@ from sqlalchemy import select
 from beta.catalog_actions import PURE_READS, read_call, schemas
 from beta.catalog_execution import CatalogExecutor
 from beta.db import Job, Record, put
+from beta.business_clock import business_now
 from beta.providers import Provider, public_profile, ModelUnavailable
 from beta.execution_guard import current
 
@@ -33,6 +34,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
+        messages.append({'role':'user','content':'System business time (not a customer message): '+business_now().isoformat()})
         trip=db.get(Record,session.payload['trip_id'])
         messages.append({'role':'user','content':'System context: sourced trip needs, not a new customer message: '+json.dumps(trip.payload,ensure_ascii=False)})
         prior=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='tool').order_by(Record.created_at.desc()).limit(20)))
@@ -117,9 +119,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,
                     'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages}
                 if followup:
-                    from beta.db import now
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
-                                       'last_followup_at': now().isoformat()}
+                                       'last_followup_at': business_now().isoformat()}
                 db.commit()
             return
     raise ValueError('Tool round limit reached; task incomplete')
