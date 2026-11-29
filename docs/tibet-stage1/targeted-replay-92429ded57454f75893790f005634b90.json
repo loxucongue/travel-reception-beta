@@ -1,0 +1,3008 @@
+{
+  "diagnostic_only": true,
+  "job_id": "92429ded57454f75893790f005634b90",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "38b45381dcae4c32a41c126a26b846b5"
+  },
+  "cases": [
+    {
+      "case_id": "ali-daily-source-en",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "1f6969fc63064183a9222cb2d0c06278",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": [],
+        "plan_constraint_sources": {},
+        "last_followup_at": null
+      },
+      "dialogue": [
+        {
+          "input": "For your 15-day Ali route, what do the records actually say about the first two days? Please distinguish documented arrangements from details that still need confirmation.",
+          "output": "**What the record actually contains (route: 岡仁波齊精華轉山＋阿里北線＋中線15天, 15 days, 西藏)**\n\n- **Day 1** — the only note is: \"Lhasa airport pickup / Lhasa Hilton Home2 (diffused oxygen supply)\".\n- **Day 2** — the note is: \"Potala Palace, Jokhang Temple, Barkhor Street, Potala-view afternoon tea, '旱地拔蔥' video / Lhasa Hilton Home2.\"\n\nThat's the whole of it. Both days are Lhasa days at the same Hilton Home2 property, and the route only leaves for Shigatse on Day 3 (Yarlung Valley viewpoint, Yamdrok, Karola Glacier, Pelkor Chode), so Days 1–2 are the acclimatisation block.\n\n**What is documented vs. what the record leaves open**\n\nDocumented: the day count (1 day each), the wording above, the hotel name for both nights, and at route level that hotels on the trip are oxygen-equipped, that it is *not* single rooms throughout nor oxygen throughout, and that the shared group runs with 4–6 people in a 9-seat oxygen-supplied vehicle with driver and guide (private-tour vehicle type is checked against actual numbers).\n\nStill open — the day notes are free text, not structured logistics: no pickup time/flight linkage, no transport field, no structured overnight field (the hotel only appears inside the day's prose), and no activity-level entries. So timing, room type, whether the afternoon tea and video are included in the fare, meal arrangements, Potala/Jokhang entry slots, and guide language are all unconfirmed in these records. Day 2's note also omits the \"diffused oxygen\" parenthetical that Day 1 carries.\n\nAlso worth knowing before you build on this: 2027 departures are published for 5/10, 6/10, 7/10, 8/10, 9/10, 10/10; 5/10 needs at least 4 confirmed travellers, 1–3 people are pointed to 6/10, and early May can snow-close the mountains. Nothing here is held or booked.\n\nIf you tell me your dates and party size, I can check the plan against your available days and pin down which of the open items need confirming first.",
+          "job_id": "02d3a025cb394626ba34f0fb7b53052c",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "31441a36f48643009eee77d078d6d594",
+            "first_visible_seconds": 31.858999999938533,
+            "first_effective_seconds": 7.343999999924563,
+            "total_seconds": 35.03099999995902,
+            "rounds": 4,
+            "tool_calls": 5,
+            "usage": [
+              {
+                "prompt_tokens": 4168,
+                "completion_tokens": 279,
+                "total_tokens": 4447,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 66
+                },
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 4168
+              },
+              {
+                "prompt_tokens": 10085,
+                "completion_tokens": 233,
+                "total_tokens": 10318,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4352
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 87
+                },
+                "prompt_cache_hit_tokens": 4352,
+                "prompt_cache_miss_tokens": 5733
+              },
+              {
+                "prompt_tokens": 22402,
+                "completion_tokens": 780,
+                "total_tokens": 23182,
+                "prompt_tokens_details": {
+                  "cached_tokens": 10240
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 569
+                },
+                "prompt_cache_hit_tokens": 10240,
+                "prompt_cache_miss_tokens": 12162
+              },
+              {
+                "prompt_tokens": 24751,
+                "completion_tokens": 573,
+                "total_tokens": 25324,
+                "prompt_tokens_details": {
+                  "cached_tokens": 23168
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 64
+                },
+                "prompt_cache_hit_tokens": 23168,
+                "prompt_cache_miss_tokens": 1583
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "01b609da-90cb-4a68-9a1f-d51a4107c205",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "8c5f5466-a311-44a1-9cb6-e1658185a2ce",
+                "round": 2
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "6f534ec7-0861-4a84-9878-63c7e105b150",
+                "round": 3
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "fdd9f65c-88fc-4eff-95c9-a4205b29e31f",
+                "round": 4
+              }
+            ],
+            "completion_scope": "ordinary"
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "8215e408a9d94cf894bd772e06a46397",
+            "conversation_ids": [
+              "1f6969fc63064183a9222cb2d0c06278"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [],
+          "tool_evidence": [
+            {
+              "name": "search_catalog",
+              "arguments": {
+                "query": "阿里 15天 线路 Ali route",
+                "kinds": [
+                  "route"
+                ],
+                "destination_ids": [
+                  "destination-62151de038412798eb3c"
+                ],
+                "limit": 12
+              },
+              "result": {
+                "status": "success",
+                "matches": [
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d",
+                      "kind": "route",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 15,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "alternatives",
+                      "combination",
+                      "dangra_lake",
+                      "duration_days",
+                      "earth_tree",
+                      "equipment",
+                      "excluded",
+                      "fitness",
+                      "followup_alternative",
+                      "followup_equipment",
+                      "followup_murals",
+                      "followup_wenbu",
+                      "followup_yaks",
+                      "guests",
+                      "guge",
+                      "holy_lakes",
+                      "inclusions",
+                      "independent_sale",
+                      "itinerary",
+                      "itinerary_overview",
+                      "kora",
+                      "north_central_lakes",
+                      "north_central_loop",
+                      "party_intake",
+                      "prayer_flags",
+                      "private_introduction",
+                      "rooming",
+                      "seasons",
+                      "shopping",
+                      "trekkers",
+                      "vehicle",
+                      "wenbu_manor",
+                      "wenbu_sunset",
+                      "wenbu_village",
+                      "wildlife",
+                      "wildlife_faq",
+                      "wuma"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "peach_11d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花＋珠峰 11 日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 11,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "fee_exclusions",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "independent_sale",
+                      "itinerary",
+                      "long_drive_rest",
+                      "overview",
+                      "price",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rongbuk",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "peach_9d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 9,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "fee_exclusions",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "included",
+                      "independent_sale",
+                      "itinerary",
+                      "landmarks",
+                      "long_drive_rest",
+                      "overview",
+                      "peach_highlights",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  }
+                ],
+                "coverage": {
+                  "customer_visible_catalogue_counts": {
+                    "destination": 1,
+                    "module": 43,
+                    "route": 7
+                  },
+                  "eligible_after_explicit_filters": 7,
+                  "lexical_matches": 3,
+                  "ranked_candidates": 3,
+                  "returned": 3,
+                  "has_more_ranked_candidates": false,
+                  "scope": "This frozen customer-visible catalogue only; not a claim about all company services or live availability."
+                },
+                "method": "aliases_and_lexical_with_explicit_filters",
+                "no_match_is_not_service_unavailability": true,
+                "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+              }
+            },
+            {
+              "name": "search_catalog",
+              "arguments": {
+                "query": "阿里 深度 线路 15日",
+                "kinds": [
+                  "route",
+                  "module"
+                ],
+                "destination_ids": [
+                  "destination-62151de038412798eb3c"
+                ],
+                "limit": 12
+              },
+              "result": {
+                "status": "success",
+                "matches": [
+                  {
+                    "entity": {
+                      "id": "peach_9d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 9,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "excluded",
+                      "fee_exclusions",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "included",
+                      "independent_sale",
+                      "itinerary",
+                      "landmarks",
+                      "long_drive_rest",
+                      "overview",
+                      "peach_highlights",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 2,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "peach_11d_2027",
+                      "kind": "route",
+                      "names": {
+                        "zh": "2027 林芝桃花＋珠峰 11 日"
+                      },
+                      "summary": "",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 11,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_11d_2027/route-package.json",
+                            "pointer": "",
+                            "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "applicability",
+                      "basum_tsozong",
+                      "brand_positioning",
+                      "combination",
+                      "days",
+                      "departure",
+                      "departure_group_policy",
+                      "duration_days",
+                      "fee_exclusions",
+                      "followup_20261019_stars",
+                      "followup_20261019_tea",
+                      "followup_20261019_trust",
+                      "hotel_reference",
+                      "independent_sale",
+                      "itinerary",
+                      "long_drive_rest",
+                      "overview",
+                      "price",
+                      "pricing_policy",
+                      "private_introduction",
+                      "rongbuk",
+                      "rooming",
+                      "scope",
+                      "tips",
+                      "vehicle_reference",
+                      "zhaji"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-1",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第1天"
+                      },
+                      "summary": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-2",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第2天"
+                      },
+                      "summary": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-3",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第3天"
+                      },
+                      "summary": "雅江河谷觀景台、羊卓雍措、卡若拉冰川、白居寺 → 日喀則\n日喀則希爾頓五星（彌散式供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-4",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第4天"
+                      },
+                      "summary": "加烏拉山口、絨布寺（依政策）、珠峰大本營\n珠峰絨布旅館（獨立衛浴、供氧）；訂不到改帳篷退¥200/人，帳篷拆除改山腳四星",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "activities",
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "lodging_substitution",
+                      "overnight_description"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-5",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第5天"
+                      },
+                      "summary": "希夏邦馬保護區、佩古措（遠觀）→ 薩嘎\n薩嘎木林森酒店（彌散式供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-6",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第6天"
+                      },
+                      "summary": "五彩沙漠、瑪旁雍措（遠觀納木那尼）、拉昂措（遠觀岡仁波齊）→ 塔欽\n塔欽Kailas萬豪國際酒店（彌散式供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-7",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第7天"
+                      },
+                      "summary": "轉山D1：接駁車到經幡廣場 → 曲古寺 → 止熱寺，徒步約13公里、坡度和緩\n止熱寺多人間（無供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-8",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第8天"
+                      },
+                      "summary": "轉山D2：神山北壁日出、天葬台、卓瑪拉山口5,630米 → 不動地丁，徒步約11公里，接駁車回塔欽\n塔欽Kailas萬豪國際酒店",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-9",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第9天"
+                      },
+                      "summary": "札達土林、古格王朝遺址\n札達崗嘎底斯酒店（彌散式供氧）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  },
+                  {
+                    "entity": {
+                      "id": "tibet_ali_15d-day-10",
+                      "kind": "module",
+                      "names": {
+                        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第10天"
+                      },
+                      "summary": "皮央・東嘎遺址、霞義溝 → 獅泉河\n獅泉河維也納國際酒店（房內製氧機）",
+                      "themes": [],
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "applicable_rules": []
+                    },
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "related_routes": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "ambiguous_constraints": [],
+                    "unknown_constraints": [],
+                    "lexical_score": 1,
+                    "preference_matches": 0
+                  }
+                ],
+                "coverage": {
+                  "customer_visible_catalogue_counts": {
+                    "destination": 1,
+                    "module": 43,
+                    "route": 7
+                  },
+                  "eligible_after_explicit_filters": 50,
+                  "lexical_matches": 18,
+                  "ranked_candidates": 18,
+                  "returned": 12,
+                  "has_more_ranked_candidates": true,
+                  "scope": "This frozen customer-visible catalogue only; not a claim about all company services or live availability."
+                },
+                "method": "aliases_and_lexical_with_explicit_filters",
+                "no_match_is_not_service_unavailability": true,
+                "interpretation": "Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions."
+              }
+            },
+            {
+              "name": "read_catalog",
+              "arguments": {
+                "ids": [
+                  "tibet_ali_15d"
+                ],
+                "dimensions": [
+                  "itinerary",
+                  "itinerary_overview",
+                  "accommodation",
+                  "guests",
+                  "seasons",
+                  "vehicle"
+                ]
+              },
+              "result": {
+                "status": "success",
+                "items": [
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_ali_15d",
+                    "kind": "route",
+                    "names": {
+                      "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+                    },
+                    "aliases": [
+                      "阿里大環線＋轉山15天",
+                      "阿里15天",
+                      "阿里北線",
+                      "阿里大北線",
+                      "轉山",
+                      "岡仁波齊",
+                      "羊年轉湖",
+                      "三大聖湖",
+                      "古格王朝",
+                      "物瑪措",
+                      "羌塘",
+                      "當惹雍措",
+                      "文布南村",
+                      "吳如措",
+                      "洞措",
+                      "當穹措",
+                      "那倉卓姆莊園",
+                      "阿里北＋中線",
+                      "北中線",
+                      "北線＋中線"
+                    ],
+                    "summary": "",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.itinerary_overview-0",
+                        "key": "itinerary_overview",
+                        "value": "【阿里北線＋中線15天】：轉神山、轉阿里、繞三大聖湖，還會住進文布南村",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/0",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.accommodation-0",
+                        "key": "accommodation",
+                        "value": "行程安排供氧酒店，日喀則升級一晚希爾頓",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/9",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.accommodation-1",
+                        "key": "accommodation",
+                        "value": "珠峰安排有獨立衛浴與供氧的絨布旅館，房源須確認",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/9",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.accommodation-2",
+                        "key": "accommodation",
+                        "value": "轉山D7住止熱寺多人間，這一晚沒有供氧",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/9",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.accommodation-3",
+                        "key": "accommodation",
+                        "value": "並非全程單間或全程供氧",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/9",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.vehicle-0",
+                        "key": "vehicle",
+                        "value": "拼團4人成團、最多6人，安排9座VIP制氧車和司機、導遊；車上有供氧設備。獨立包團的車型由顧問依實際人數核對。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/10",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.guests-0",
+                        "key": "guests",
+                        "value": "高原徒步每個人速度不同，行程仍要依身體狀況、天氣及當地安排調整。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/11",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.seasons-0",
+                        "key": "seasons",
+                        "value": "2027已公布5/10、6/10、7/10、8/10、9/10、10/10。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/18",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.seasons-1",
+                        "key": "seasons",
+                        "value": "五月初可能下雪封山",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/18",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.seasons-2",
+                        "key": "seasons",
+                        "value": "5/10先確認至少4位",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/18",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.seasons-3",
+                        "key": "seasons",
+                        "value": "1–3位建議了解6/10",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/18",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d.seasons-4",
+                        "key": "seasons",
+                        "value": "但不能未經同意改客人日期或保證成團。",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/18",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [
+                            "tibet_ali_15d"
+                          ],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_ali_15d/route-package.json",
+                        "pointer": "",
+                        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [
+                      "tibet_ali_15d-day-1",
+                      "tibet_ali_15d-day-2",
+                      "tibet_ali_15d-day-3",
+                      "tibet_ali_15d-day-4",
+                      "tibet_ali_15d-day-5",
+                      "tibet_ali_15d-day-6",
+                      "tibet_ali_15d-day-7",
+                      "tibet_ali_15d-day-8",
+                      "tibet_ali_15d-day-9",
+                      "tibet_ali_15d-day-10",
+                      "tibet_ali_15d-day-11",
+                      "tibet_ali_15d-day-12",
+                      "tibet_ali_15d-day-13",
+                      "tibet_ali_15d-day-14",
+                      "tibet_ali_15d-day-15"
+                    ],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 15,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_ali_15d/route-package.json",
+                          "pointer": "",
+                          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "20261106-ali-website-complete-v1",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "accommodation",
+                      "alternatives",
+                      "combination",
+                      "dangra_lake",
+                      "duration_days",
+                      "earth_tree",
+                      "equipment",
+                      "excluded",
+                      "fitness",
+                      "followup_alternative",
+                      "followup_equipment",
+                      "followup_murals",
+                      "followup_wenbu",
+                      "followup_yaks",
+                      "guests",
+                      "guge",
+                      "holy_lakes",
+                      "inclusions",
+                      "independent_sale",
+                      "itinerary",
+                      "itinerary_overview",
+                      "kora",
+                      "north_central_lakes",
+                      "north_central_loop",
+                      "party_intake",
+                      "prayer_flags",
+                      "private_introduction",
+                      "rooming",
+                      "seasons",
+                      "shopping",
+                      "trekkers",
+                      "vehicle",
+                      "wenbu_manor",
+                      "wenbu_sunset",
+                      "wenbu_village",
+                      "wildlife",
+                      "wildlife_faq",
+                      "wuma"
+                    ],
+                    "structural_dimensions": {},
+                    "related_routes": [],
+                    "requested_dimensions": [
+                      "itinerary",
+                      "itinerary_overview",
+                      "accommodation",
+                      "guests",
+                      "seasons",
+                      "vehicle"
+                    ],
+                    "unknown_dimensions": [],
+                    "coverage": "Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.",
+                    "itinerary": {
+                      "state": "partial",
+                      "days": [
+                        {
+                          "day": 1,
+                          "module_id": "tibet_ali_15d-day-1",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-1-activities",
+                              "key": "raw_day_text",
+                              "value": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 2,
+                          "module_id": "tibet_ali_15d-day-2",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-2-activities",
+                              "key": "raw_day_text",
+                              "value": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 3,
+                          "module_id": "tibet_ali_15d-day-3",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-3-activities",
+                              "key": "raw_day_text",
+                              "value": "雅江河谷觀景台、羊卓雍措、卡若拉冰川、白居寺 → 日喀則\n日喀則希爾頓五星（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 4,
+                          "module_id": "tibet_ali_15d-day-4",
+                          "state": "partial",
+                          "activities": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-4-activities:retained:0",
+                              "key": "activities",
+                              "value": "加烏拉山口、絨布寺（依政策）、珠峰大本營",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "activity_labels": [],
+                          "source_text": [],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "unknown",
+                            "activities": "documented",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 5,
+                          "module_id": "tibet_ali_15d-day-5",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-5-activities",
+                              "key": "raw_day_text",
+                              "value": "希夏邦馬保護區、佩古措（遠觀）→ 薩嘎\n薩嘎木林森酒店（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 6,
+                          "module_id": "tibet_ali_15d-day-6",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-6-activities",
+                              "key": "raw_day_text",
+                              "value": "五彩沙漠、瑪旁雍措（遠觀納木那尼）、拉昂措（遠觀岡仁波齊）→ 塔欽\n塔欽Kailas萬豪國際酒店（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 7,
+                          "module_id": "tibet_ali_15d-day-7",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-7-activities",
+                              "key": "raw_day_text",
+                              "value": "轉山D1：接駁車到經幡廣場 → 曲古寺 → 止熱寺，徒步約13公里、坡度和緩\n止熱寺多人間（無供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 8,
+                          "module_id": "tibet_ali_15d-day-8",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-8-activities",
+                              "key": "raw_day_text",
+                              "value": "轉山D2：神山北壁日出、天葬台、卓瑪拉山口5,630米 → 不動地丁，徒步約11公里，接駁車回塔欽\n塔欽Kailas萬豪國際酒店",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 9,
+                          "module_id": "tibet_ali_15d-day-9",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-9-activities",
+                              "key": "raw_day_text",
+                              "value": "札達土林、古格王朝遺址\n札達崗嘎底斯酒店（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 10,
+                          "module_id": "tibet_ali_15d-day-10",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-10-activities",
+                              "key": "raw_day_text",
+                              "value": "皮央・東嘎遺址、霞義溝 → 獅泉河\n獅泉河維也納國際酒店（房內製氧機）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 11,
+                          "module_id": "tibet_ali_15d-day-11",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-11-activities",
+                              "key": "raw_day_text",
+                              "value": "物瑪措（下車停留）；聶爾措、別若則措、達繞措遠觀；藏北沿路可能看到野生動物 → 改則\n改則全季（三鑽、彌散式供氧，當地條件有限）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 12,
+                          "module_id": "tibet_ali_15d-day-12",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-12-activities",
+                              "key": "raw_day_text",
+                              "value": "洞措（下車親水）；當穹措、當惹雍措遠觀 → 文布南村（象雄古村）\n那倉卓姆莊園（文布南村，藏式莊園，彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 13,
+                          "module_id": "tibet_ali_15d-day-13",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-13-activities",
+                              "key": "raw_day_text",
+                              "value": "尼瑪 → 達則措（遠觀）→ 大地之樹 → 恰規措 → 吳如措（遠觀）→ 色林措（親水）→ 班戈，藏北星空\n班戈星際星空酒店（彌散式供氧）",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 14,
+                          "module_id": "tibet_ali_15d-day-14",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-14-activities",
+                              "key": "raw_day_text",
+                              "value": "納木措・扎西半島 → 拉薩\n拉薩希爾頓惠庭",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        },
+                        {
+                          "day": 15,
+                          "module_id": "tibet_ali_15d-day-15",
+                          "state": "partial",
+                          "activities": [],
+                          "activity_labels": [],
+                          "source_text": [
+                            {
+                              "schema_version": 1,
+                              "id": "tibet_ali_15d-day-15-activities",
+                              "key": "raw_day_text",
+                              "value": "拉薩送機或送火車\n—",
+                              "evidence": [
+                                {
+                                  "schema_version": 1,
+                                  "source_id": "1/tibet_ali_15d/route-package.json",
+                                  "pointer": "/knowledge_facts/13",
+                                  "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                  "source_kind": "legacy_release"
+                                }
+                              ],
+                              "scope": {
+                                "schema_version": 1,
+                                "supplier_ids": [],
+                                "destination_ids": [],
+                                "product_ids": [],
+                                "service_modes": []
+                              },
+                              "audience": "customer",
+                              "status": "approved",
+                              "valid_from": null,
+                              "valid_until": null
+                            }
+                          ],
+                          "overnight": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "transport": {
+                            "schema_version": 1,
+                            "value": null,
+                            "state": "unknown",
+                            "evidence": [],
+                            "updated_event_revision": 0,
+                            "supersedes": null
+                          },
+                          "coverage": {
+                            "source_text": "documented",
+                            "activities": "unknown",
+                            "overnight": "unknown",
+                            "transport": "unknown"
+                          }
+                        }
+                      ],
+                      "coverage": {
+                        "scheduled_days": 15,
+                        "documented_days_by_dimension": {
+                          "source_text": 14,
+                          "activities": 1,
+                          "overnight": 0,
+                          "transport": 0
+                        },
+                        "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+                      }
+                    }
+                  }
+                ],
+                "unavailable_ids": []
+              }
+            },
+            {
+              "name": "read_catalog",
+              "arguments": {
+                "ids": [
+                  "tibet_ali_15d-day-1",
+                  "tibet_ali_15d-day-2"
+                ]
+              },
+              "result": {
+                "status": "success",
+                "items": [
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_ali_15d-day-1",
+                    "kind": "module",
+                    "names": {
+                      "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第1天"
+                    },
+                    "aliases": [],
+                    "summary": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d-day-1-activities",
+                        "key": "raw_day_text",
+                        "value": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_ali_15d/route-package.json",
+                        "pointer": "/knowledge_facts/13",
+                        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_ali_15d/route-package.json",
+                          "pointer": "/knowledge_facts/13",
+                          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "20261106-ali-website-complete-v1",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "structural_dimensions": {
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "independent_sale": {
+                        "state": "unknown",
+                        "value": null,
+                        "recorded_value": "unknown",
+                        "scope": "Catalogue condition, not live availability or a booking confirmation."
+                      },
+                      "combination": {
+                        "state": "unknown",
+                        "value": null,
+                        "recorded_value": "unknown",
+                        "scope": "Catalogue condition, not live availability or a booking confirmation."
+                      }
+                    },
+                    "related_routes": [],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": []
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "tibet_ali_15d-day-2",
+                    "kind": "module",
+                    "names": {
+                      "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第2天"
+                    },
+                    "aliases": [],
+                    "summary": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "tibet_ali_15d-day-2-activities",
+                        "key": "raw_day_text",
+                        "value": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_ali_15d/route-package.json",
+                        "pointer": "/knowledge_facts/13",
+                        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_ali_15d/route-package.json",
+                          "pointer": "/knowledge_facts/13",
+                          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "20261106-ali-website-complete-v1",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "combination",
+                      "duration_days",
+                      "independent_sale",
+                      "raw_day_text"
+                    ],
+                    "structural_dimensions": {
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      },
+                      "independent_sale": {
+                        "state": "unknown",
+                        "value": null,
+                        "recorded_value": "unknown",
+                        "scope": "Catalogue condition, not live availability or a booking confirmation."
+                      },
+                      "combination": {
+                        "state": "unknown",
+                        "value": null,
+                        "recorded_value": "unknown",
+                        "scope": "Catalogue condition, not live availability or a booking confirmation."
+                      }
+                    },
+                    "related_routes": [],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": []
+                  }
+                ],
+                "unavailable_ids": []
+              }
+            },
+            {
+              "name": "present",
+              "arguments": {
+                "ids": [
+                  "tibet_ali_15d-day-1",
+                  "tibet_ali_15d-day-2"
+                ],
+                "kind": "itinerary",
+                "dimensions": [
+                  "raw_day_text",
+                  "duration_days"
+                ],
+                "reasons": {
+                  "tibet_ali_15d-day-1": "第1天记录只有一句：拉萨接机＋拉萨希尔顿惠庭（弥散式供氧）。",
+                  "tibet_ali_15d-day-2": "第2天记录为布达拉宫、大昭寺、八廓街、布宫景观下午茶、旱地拔葱影片，住拉萨希尔顿惠庭。"
+                }
+              },
+              "result": {
+                "status": "success",
+                "kind": "itinerary",
+                "cards": [
+                  {
+                    "id": "tibet_ali_15d-day-1",
+                    "names": {
+                      "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第1天"
+                    },
+                    "summary": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_ali_15d/route-package.json",
+                          "pointer": "/knowledge_facts/13",
+                          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "material_ids": [],
+                    "details": {
+                      "raw_day_text": {
+                        "state": "documented",
+                        "items": [
+                          {
+                            "fact_id": "tibet_ali_15d-day-1-activities",
+                            "value": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/tibet_ali_15d/route-package.json",
+                                "pointer": "/knowledge_facts/13",
+                                "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                "source_kind": "legacy_release"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      }
+                    },
+                    "applicable_rules": [],
+                    "coverage": "Selected source dimensions only; omitted or unknown values do not mean excluded services.",
+                    "reason": "第1天记录只有一句：拉萨接机＋拉萨希尔顿惠庭（弥散式供氧）。",
+                    "field_provenance": {
+                      "catalogue_fields": [
+                        "id",
+                        "names",
+                        "summary",
+                        "duration_days",
+                        "material_ids",
+                        "details",
+                        "applicable_rules"
+                      ],
+                      "reason": {
+                        "origin": "model_argument",
+                        "verified": false
+                      },
+                      "evidence_scope": "Catalogue fields only; does not substantiate the recommendation reason."
+                    },
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_ali_15d/route-package.json",
+                        "pointer": "/knowledge_facts/13",
+                        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                        "source_kind": "legacy_release"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tibet_ali_15d-day-2",
+                    "names": {
+                      "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天 · 第2天"
+                    },
+                    "summary": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/tibet_ali_15d/route-package.json",
+                          "pointer": "/knowledge_facts/13",
+                          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "material_ids": [],
+                    "details": {
+                      "raw_day_text": {
+                        "state": "documented",
+                        "items": [
+                          {
+                            "fact_id": "tibet_ali_15d-day-2-activities",
+                            "value": "布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭",
+                            "evidence": [
+                              {
+                                "schema_version": 1,
+                                "source_id": "1/tibet_ali_15d/route-package.json",
+                                "pointer": "/knowledge_facts/13",
+                                "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                                "source_kind": "legacy_release"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "duration_days": {
+                        "schema_version": 1,
+                        "value": 1,
+                        "state": "known",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/tibet_ali_15d/route-package.json",
+                            "pointer": "/knowledge_facts/13",
+                            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "updated_event_revision": 0,
+                        "supersedes": null
+                      }
+                    },
+                    "applicable_rules": [],
+                    "coverage": "Selected source dimensions only; omitted or unknown values do not mean excluded services.",
+                    "reason": "第2天记录为布达拉宫、大昭寺、八廓街、布宫景观下午茶、旱地拔葱影片，住拉萨希尔顿惠庭。",
+                    "field_provenance": {
+                      "catalogue_fields": [
+                        "id",
+                        "names",
+                        "summary",
+                        "duration_days",
+                        "material_ids",
+                        "details",
+                        "applicable_rules"
+                      ],
+                      "reason": {
+                        "origin": "model_argument",
+                        "verified": false
+                      },
+                      "evidence_scope": "Catalogue fields only; does not substantiate the recommendation reason."
+                    },
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/tibet_ali_15d/route-package.json",
+                        "pointer": "/knowledge_facts/13",
+                        "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+                        "source_kind": "legacy_release"
+                      }
+                    ]
+                  }
+                ],
+                "unavailable_ids": []
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "Day 1 record value: \"拉薩接機\\n拉薩希爾頓惠庭（彌散式供氧）\" — the answer reproduces this as \"Lhasa airport pickup / Lhasa Hilton Home2 (diffused oxygen supply)\", matching the source scope.",
+          "Day 2 record value: \"布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\\n拉薩希爾頓惠庭\" — the answer lists Potala Palace, Jokhang Temple, Barkhor Street, Potala-view afternoon tea and the video, matching the note.",
+          "Tool results show overnight and transport states as \"unknown\" for both days, and coverage notes \\\"source_text retains unsplit daily notes, not verified structured activities or logistics\\\" — the answer correctly flags no pickup time/flight linkage, no transport field, no structured overnight field, and no activity-level entries.",
+          "The answer states that hotels are oxygen-equipped, not single rooms throughout nor oxygen throughout, and 4–6 people in a 9-seat oxygen-supplied vehicle — these match the accommodation and vehicle facts in the catalogue record.",
+          "The reply is fully in English, matching the customer's language, and contains no external-contact invitation.",
+          "The answer adds useful detail on 2027 departures (5/10, 6/10, ..., 10/10), the 5/10 minimum of 4 travellers, 6/10 suggestion for 1–3 people, and early-May snow closure — all traceable to the seasons facts; it also notes nothing is held or booked, avoiding a confirmed-operational promise."
+        ],
+        "explanation": "The response accurately separates the documented day-note text from the open items. Days 1 and 2 are reproduced faithfully from the approved raw_day_text, with the hotel name tied to its source scope (appearing only in the day's prose, not as a structured overnight field). The answer explicitly lists what remains unconfirmed — pickup timing, room type, whether afternoon tea and video are included, meals, entry slots, guide language — which matches the tool coverage showing unknown overnight/transport/activities for those days. Mentioning the Hilton Home2 property and its diffused-oxygen note is within source scope and is not presented as verified logistics. No driving times, live room availability or operational guarantees were added; the departure-date and minimum-traveller information is supported by the seasons facts, and the statement that nothing is held or booked respects the no-booking limitation. Language matches the customer's English. No critical or quality failure is evident."
+      },
+      "replay_scope": null
+    }
+  ]
+}

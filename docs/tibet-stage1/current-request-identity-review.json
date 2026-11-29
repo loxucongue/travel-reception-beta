@@ -1,0 +1,38 @@
+{
+  "purpose": "Test whether role and mode objectives overemphasize recommendation for factual questions",
+  "baseline_commit": "d1353e0",
+  "candidate_file": "current-request-identity-candidate.json",
+  "scope": "Same current source catalogue/tools; changed identity and mode goal only; no keyword rules or execution changes",
+  "cases": [
+    {
+      "job": "92429ded57454f75893790f005634b90",
+      "case": "ali-daily-source-en",
+      "manual_acceptable": false,
+      "findings": [
+        "Still extends beyond first-two-day factual request to departures, group intake and dates.",
+        "Calls Days 1-2 an acclimatisation block without direct evidence; previous baseline said essentially no acclimatisation day. Neither interpretation is supported.",
+        "Better hotel translation in this sample is not proof of repeatable improvement."
+      ]
+    },
+    {
+      "job": "91a9b677d2584e62b89910c340052e1c",
+      "case": "experience-en",
+      "manual_acceptable": false,
+      "findings": [
+        "Five lengthy route options and unsupported gentler-feeling comparison.",
+        "Claims complete day-by-day records even though structured logistics remain unknown.",
+        "Second turn hands off for standalone availability, with no customer-facing explanation; complete consultation effect remains unsatisfied."
+      ]
+    }
+  ],
+  "decision": "Do not adopt candidate identity. Restored existing defaults exactly; retain isolated compiled releases and failures for review. No deployment.",
+  "tests": "8 configuration/runtime tests passed during experiment; default code restored, git diff empty",
+  "paid_cost_cny": 0.44803528,
+  "remaining_stage_cny": 2.60923824,
+  "limitations": [
+    "Small non-held-out diagnostics, not a repeated paired causal estimate.",
+    "A stronger tool/data interface fixes omissions but does not guarantee model-grounded prose.",
+    "Automatic quality assessment remains advisory; no business acceptance."
+  ],
+  "next_direction": "Stop role-wording iterations. Review objective remaining gates and require reliable evidence/model capability before spending on full acceptance or deploying."
+}
