@@ -1,0 +1,67 @@
+{
+  "purpose": "Same discovery scenario, same translated role/modes/skills and product data; compare available model/effort settings",
+  "entries": [
+    {
+      "job_id": "23e55d09a38d4bdf84f03d0f726fd24a",
+      "setting": "flash/no-thinking",
+      "case_id": "tibet-zh-01",
+      "auto_accepted": true,
+      "engineering_accepted": false,
+      "engineering_review": "Reject: same-city activities do not prove no hotel change; itinerary overnight states were unknown.",
+      "tool_calls": [
+        3,
+        4
+      ],
+      "seconds": [
+        18.71799999999348,
+        24.844000000040978
+      ],
+      "sha256": "9e285d3b52bd2e2aed30de2e6ad28331b1755f13d2f03a218f4c350aa437a2ae"
+    },
+    {
+      "job_id": "a1176a17aaf0430fad4532d737946b1c",
+      "setting": "pro/no-thinking",
+      "case_id": "tibet-zh-01",
+      "auto_accepted": true,
+      "engineering_accepted": false,
+      "engineering_review": "Reject: no tool calls, repeated intake questions, unsupported claim that Lhasa/lake excursions are basically not tiring.",
+      "tool_calls": [
+        0,
+        0
+      ],
+      "seconds": [
+        9.155999999959022,
+        8.844000000040978
+      ],
+      "sha256": "b4af6b59225510acafee6e4e5439e8ea6ea731c953dcac9af6ee0e600333b769"
+    },
+    {
+      "job_id": "46c0733f4d984989a0c4f583cb1491d1",
+      "setting": "flash/high-thinking",
+      "case_id": "tibet-zh-01",
+      "auto_accepted": false,
+      "engineering_accepted": false,
+      "engineering_review": "Reject: applies 11-day itinerary details to routes with unknown daily schedules; ungrounded claim that only day 4 and day 7 involve substantial travel; first reply also suggests Everest-including essence 8D for a no-Everest preference.",
+      "tool_calls": [
+        6,
+        5
+      ],
+      "seconds": [
+        31.391000000061467,
+        34.43799999996554
+      ],
+      "sha256": "be02e872e1836ac9fb4fb5167e1bc1eefef4554ba46e0da4a10bae203b8d2747"
+    }
+  ],
+  "data_audit": "Spot check of group/rest/private-introduction facts found separated business conditions and product descriptions, not an old response workflow. No evidence to attribute these failures to hidden old prompt rules. Source provenance does not prove the model inference.",
+  "limitations": [
+    "One Chinese multi-turn discovery scenario per setting; not representative performance or full acceptance",
+    "English discovery case not yet run; no claim that it passed",
+    "Automatic evaluation accepted first two settings incorrectly; engineering review is separate from business approval"
+  ],
+  "defaults_changed": false,
+  "deployed": false,
+  "cost_or_reserved_cny": 0.7061028399999856,
+  "cumulative_cny": 57.98942675999997,
+  "remaining_cny": 12.393964240000031
+}
