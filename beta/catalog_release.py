@@ -38,6 +38,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                       *(f for e in graph.entities for f in e.facts),
                       *(f for p in graph.prices for f in p.conditions)]
         pending = [item.id for item in reviewable if item.status in ('imported', 'conflict')]
+        pending.extend(p.id + ':eligibility' for p in graph.prices
+                       if p.eligibility and p.eligibility.status != 'approved')
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
     body={'schema_version':2,'config':cfg,'catalog':graph.model_dump(mode='json'),

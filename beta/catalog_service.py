@@ -73,7 +73,7 @@ class CatalogService:
         if not departure: return {'status': 'insufficient_data', 'missing': ['departure_date'], 'offers': []}
         day = date.fromisoformat(departure)
         if day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
-        offers, missing = [], set()
+        offers, missing, inapplicable = [], set(), []
         for p in self.catalog.prices:
             if p.product_id != product_id or p.audience != 'customer' or p.kind != 'retail' or p.status != 'approved': continue
             if not p.valid_from or not p.valid_until:
@@ -88,14 +88,29 @@ class CatalogService:
             if p.conditions:
                 # Conditional prices require a typed executable price rule; free prose is not arithmetic authority.
                 missing.add('conditional_price_confirmation'); continue
+            eligibility = p.eligibility
+            if eligibility:
+                if eligibility.status != 'approved':
+                    missing.add('approved_price_eligibility'); continue
+                reasons = []
+                if eligibility.weekdays and day.weekday() not in eligibility.weekdays:
+                    reasons.append('departure_weekday')
+                if (day - self.today).days < eligibility.minimum_notice_days:
+                    reasons.append('minimum_notice_days')
+                if day in eligibility.excluded_dates:
+                    reasons.append('excluded_date')
+                if reasons:
+                    inapplicable.append({'offer_id': p.id, 'reasons': reasons})
+                    continue
             if p.amount is None or p.unit not in ('person', 'group'):
                 missing.add('amount_or_unit'); continue
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
             offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
                            'total': str(total), 'departure': departure, 'party_size': party_size,
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
-        return {'status': 'success' if offers else 'insufficient_data', 'offers': offers,
-                'missing': sorted(missing or ([] if offers else ['applicable_retail_price'])), 'booking': False}
+        return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+                'missing': sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price'])),
+                'inapplicable': inapplicable, 'booking': False}
 
     def check_plan(self, plan, holiday_days):
         plan = TravelPlan.model_validate(plan)

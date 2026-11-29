@@ -54,6 +54,23 @@ class Entity(Document):
     source_version: str
 
 
+class PriceEligibility(Document):
+    """Reviewed executable date conditions; absent weekdays means unrestricted."""
+    weekdays: list[int] = Field(default_factory=list)
+    minimum_notice_days: int = Field(0, ge=0)
+    excluded_dates: list[date] = Field(default_factory=list)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
+
+    @model_validator(mode='after')
+    def weekdays_valid(self):
+        if any(type(day) is not int or day not in range(7) for day in self.weekdays):
+            raise ValueError('Weekdays must be Monday=0 through Sunday=6')
+        if len(set(self.weekdays)) != len(self.weekdays):
+            raise ValueError('Duplicate weekdays')
+        return self
+
+
 class CatalogPrice(Document):
     schema_version: Literal[2] = 2
     id: str
@@ -71,6 +88,7 @@ class CatalogPrice(Document):
     group_type: Literal['shared', 'private', 'custom', 'unknown'] = 'unknown'
     children: Literal['included', 'separate_quote', 'unknown'] = 'unknown'
     conditions: list[CatalogFact] = Field(default_factory=list)
+    eligibility: PriceEligibility | None = None
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
 
