@@ -1,0 +1,24 @@
+{
+  "baseline_job": "3db5d408030442849f1e154c16a55e05",
+  "candidate_job": "a4303e83eb51485db08a82f11fb4b908",
+  "case": "ali-daily-source-en",
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "scope": "Same restored role/configuration, current source-linked catalogue and generic tools. Browser/review changes do not change reception. Small diagnostic, no repeated causal or full model ranking claim.",
+  "candidate_results": {
+    "rounds": 3,
+    "tools": 2,
+    "seconds": 33.094,
+    "source_details": "Correctly retrieved first two daily notes",
+    "manual_acceptable": false,
+    "automatic_acceptable": false,
+    "failure": "English input received a Chinese final answer; later correctness cannot cancel the wrong-language failure."
+  },
+  "decision": "Do not switch default model. Cancel planned discovery comparison for this turn because factual/language acceptance already fails; preserve remaining budget.",
+  "paid_cny": 0.13765596,
+  "remaining_stage_cny": 2.47158228,
+  "deployed": false,
+  "goal_complete": false
+}

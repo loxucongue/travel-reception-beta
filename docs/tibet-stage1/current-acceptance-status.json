@@ -58,7 +58,7 @@
     "runtime": "Core runtime and deterministic guards implemented. Experimental bounded closing remains disabled after three thinking-mode failures. Minimal protocol probes pass, one full-context non-thinking sample closes, causal diagnosis and complete conversation acceptance remain incomplete.",
     "consultation_and_planning": "Selected customer needs are bound with sources; local edits preserve unrelated modules; check results expose unknowns separately. Narrow two-turn diagnostic bc99 passed functional review; preceding e24 overclaimed continuity. Overall grounded quality remains unaccepted.",
     "model_acceptance": "Frozen baseline: 74 runs, 6 technical failures, 52 automatic accepts; final candidate full and held-out acceptance NOT completed. Narrow diagnostic successes do not supersede baseline or manual quality failures.",
-    "learning": "Two paired diagnostics completed on same small frozen source and candidate. Initial candidate had one round-limit failure; after adding search coverage, all 6 runs completed, but learned candidate was not better and remains unaccepted. No publication.",
+    "learning": "Versioned evaluation approval and actual PostgreSQL races/local browser workflow verified. Learned candidate quality still unaccepted; no business publication.",
     "stability": "Local isolated PostgreSQL 30-minute synthetic scheduler observation passed at source 4bb6783. 1078 submitted +447 automatic summaries, 1079 complete/446 superseded cancelled, no lost tasks or duplicate replies. Not target-server/public HTTP/SSE or model performance acceptance.",
     "deployment": "Current candidates not deployed. Target ingress, neighbors, real assets, rollback and final end-to-end checks remain required.",
     "browser": "Isolated local fixture: login/logout, plan conditions, mode clarity, source review, pending draft persistence, unevaluated approval rejection, 390px width checked. No paid calls. Not deployed UI or actual model stream acceptance."
@@ -69,13 +69,20 @@
     "Run final bilingual and held-out acceptance within cumulative remaining budget; preserve previous failures.",
     "Only after quality gates pass, deploy fixed commit and validate real public entries/neighbors and target-server stability."
   ],
-  "updated_at": "2026-11-29T10:25:36.844137+00:00",
+  "updated_at": "2026-11-29T10:55:18.205153+00:00",
   "latest_validation": {
-    "full_regression": "356 passed at df6f092; no runtime edits in current protocol diagnostic turn",
-    "protocol_probe": "4 synthetic cases completed, no tool markup; 1 full-context non-thinking case returns partial natural-language answer",
+    "full_regression": "360 passed at 1c9469d; later changes were browser state and diagnostics",
+    "postgres": "Real API concurrency: both orderings observed row locks and rejected stale operation; 07e564d",
+    "browser": "Built frontend login/review/reload/approval state verified with synthetic fixture; 2d8fa39",
+    "last_model_job": "a4303e83eb51485db08a82f11fb4b908",
+    "last_model_result": "Pro returned Chinese to English customer; unacceptable",
+    "stage_remaining_cny": 2.47158228,
     "business_acceptance": false,
-    "deployed": false,
-    "paid_this_turn_cny": 0.01862808,
-    "stage_remaining_cny": 3.1715384
-  }
+    "deployed": false
+  },
+  "required_business_decisions": [
+    "Photography entitlement applicability and permit lead-time interpretation (questions pending)",
+    "Substantive reply before handoff versus legacy silence requirement (question pending)",
+    "Updated winter Renlongba daily source unavailable; cannot reconstruct from retired Laigu itinerary"
+  ]
 }
