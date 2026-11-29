@@ -1,0 +1,14 @@
+{
+  "records": {
+    "catalog": 1,
+    "draft": 1,
+    "import_receipt": 1,
+    "audit": 1
+  },
+  "entities": 51,
+  "prices": 48,
+  "materials": 124,
+  "approved": 0,
+  "provider": "unconfigured",
+  "jobs": 0
+}

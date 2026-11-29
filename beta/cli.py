@@ -11,7 +11,8 @@ from beta.db import Base, Record, factory, put, initialize
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init", "create-user"])
+    parser.add_argument("command", choices=["init", "create-user", "seed-catalog"])
+    parser.add_argument('--catalog-file')
     parser.add_argument("--username")
     parser.add_argument("--role", choices=["admin", "reviewer", "annotator"], default="annotator")
     args = parser.parse_args()
@@ -20,6 +21,15 @@ def main():
     engine, sessions = factory()
     if args.command == "init":
         initialize(engine)
+        return
+    if args.command == 'seed-catalog':
+        if not args.catalog_file:parser.error('--catalog-file required')
+        import json
+        from beta.bootstrap_catalog import install_candidate
+        with sessions() as db:
+            result=install_candidate(db,args.catalog_file)
+            db.commit()
+        print(json.dumps(result))
         return
     if not args.username:
         parser.error("--username required")

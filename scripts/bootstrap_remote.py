@@ -63,13 +63,16 @@ def main():
     env_path.chmod(0o640)
     run(['chmod','755',str(root),str(root/'config')])
     run([str(root/'venv/bin/python'),'-m','beta.cli','init'],cwd=checkout,env={**os.environ,**env},capture_output=True)
-    run([str(root/'venv/bin/python'),'-m','beta.importer',str(checkout/'seed/legacy'),'--archive',str(root/'data/archive'),'--source-label','China2Go-live-20261125'],cwd=checkout,env={**os.environ,**env},capture_output=True)
+    # Preserve original evidence, but do not install obsolete runtime documents.
+    shutil.copytree(checkout/'seed/legacy',root/'data/archive'/sha/'legacy')
+    shutil.copytree(checkout/'seed/tibet-v2',root/'data/archive'/sha/'tibet-v2')
+    run(['chown','-R','reception-beta:reception-beta',str(root/'data/archive')])
     # Initial operator password goes into protected local/remote delivery file only.
     password = secrets.token_urlsafe(20)
     create_user = "from beta.db import factory,put;from beta.auth import password_hash;import os;_,s=factory();d=s();put(d,'user',{'role':'admin','password':password_hash(os.environ['INITIAL_PASSWORD'])},owner='beta-admin');d.commit()"
     run([str(root/'venv/bin/python'),'-c',create_user],cwd=checkout,env={**os.environ,**env,'INITIAL_PASSWORD':password},capture_output=True)
-    seed="from beta.db import factory,put;from beta.config import seed_config;_,s=factory();d=s();put(d,'draft',seed_config(),owner='bootstrap');d.commit()"
-    run([str(root/'venv/bin/python'),'-c',seed],cwd=checkout,env={**os.environ,**env},capture_output=True)
+    run([str(root/'venv/bin/python'),'-m','beta.cli','seed-catalog','--catalog-file',str(checkout/'seed/tibet-v2/catalog.json')],
+        cwd=checkout,env={**os.environ,**env},capture_output=True)
     (root/'config/initial-access.json').write_text(json.dumps({'url':'https://www.travlegu.com/__reception_beta/','username':'beta-admin','password':password}))
     (root/'current').symlink_to(checkout)
     # Checkout read permission is required by Nginx and the dedicated service user.
