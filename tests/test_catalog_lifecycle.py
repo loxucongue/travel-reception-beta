@@ -1,25 +1,8 @@
 import asyncio,json
-from pathlib import Path
 from sqlalchemy import select
-from beta.catalog_store import import_catalog,document_id
 from beta.db import Record,Job,put
 from beta.catalog_runtime import reception
 from test_boundaries import env,client,create_session
-
-
-def test_import_does_not_overwrite_operator_edit_and_can_refresh_untouched_source(env):
-    catalog=json.loads(Path('seed/catalog.json').read_text(encoding='utf8'))
-    catalog={'routes':catalog['routes'][:1],'offers':[]}
-    with env[1]() as db:
-        first=import_catalog(db,catalog,[],'migration');db.commit()
-        assert first['created']==1+len(catalog['routes'][0]['scenarios'])
-        assert import_catalog(db,catalog,[],'migration')['unchanged']==first['created']
-        catalog['routes'][0]['name']='Updated source name'
-        assert import_catalog(db,catalog,[],'migration')['updated']==1
-        r=db.get(Record,document_id('route',catalog['routes'][0]['id']))
-        r.payload={**r.payload,'name':'Business edited name'};r.revision+=1;db.commit()
-        report=import_catalog(db,catalog,[],'migration')
-        assert report['operator_conflicts'] and r.payload['name']=='Business edited name'
 
 
 def test_replaced_document_endpoints_are_absent(env):

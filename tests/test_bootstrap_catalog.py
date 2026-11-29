@@ -26,6 +26,7 @@ def test_seed_is_unconfigured_candidate_idempotent_and_preserves_edits(tmp_path)
         second=install_candidate(db,path);db.commit()
         assert second['status']=='already_installed'
         assert catalog.payload['entities'][0]['summary']=='operator edit'
+
         assert db.get(Record,'budget').payload=={'spent':12}
         assert not list(db.scalars(select(Job)))
         assert not list(db.scalars(select(Record).where(Record.kind.in_(['release','deployment','knowledge','route']))))
@@ -34,3 +35,26 @@ def test_seed_is_unconfigured_candidate_idempotent_and_preserves_edits(tmp_path)
         third=install_candidate(db,path);db.commit()
         assert third['catalog_id']!=first['catalog_id']
         assert catalog.payload['entities'][0]['summary']=='operator edit'
+
+
+def test_import_command_uses_v2_without_enabling_models_or_touching_budget(tmp_path,monkeypatch):
+    from scripts.import_catalog import run
+    from beta.db import factory
+    uri='sqlite:///'+str(tmp_path/'import.db')
+    engine,sessions=factory(uri);Base.metadata.create_all(engine)
+    path=tmp_path/'catalog.json'
+    path.write_text(json.dumps({'entities':[entity().model_dump(mode='json')]}),encoding='utf8')
+    monkeypatch.setenv('DATABASE_URL',uri)
+    monkeypatch.setenv('BETA_CATALOG',str(path))
+    with sessions() as db:
+        put(db,'user',{'role':'admin'},owner='test-admin')
+        put(db,'budget',{'reserved_cny':17,'limit_cny':30},id='model-budget')
+        db.commit()
+    result=run()
+    with sessions() as db:
+        draft=db.get(Record,result['draft_id'])
+        assert draft.payload['provider']=='unconfigured'
+        assert db.get(Record,result['catalog_id']).payload['entities'][0]['status']=='imported'
+        assert db.get(Record,'model-budget').payload=={'reserved_cny':17,'limit_cny':30}
+        assert not list(db.scalars(select(Record).where(Record.kind.in_(['release','deployment','route','offer']))))
+    assert run()['status']=='already_installed'

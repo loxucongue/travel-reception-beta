@@ -72,7 +72,7 @@ def test_initial_directory_contains_only_approved_destination_identity():
         Entity(id='pending',kind='destination',names={'en':'Pending destination'},
                evidence=[evidence],status='imported',source_version='1')])
     snapshot=compile_catalog_release(default_configuration('catalog'),graph,trial=True)
-    data=json.loads(prompt(snapshot,'platform').splitlines()[-1])
+    data=json.loads(next(line for line in prompt(snapshot,'platform').splitlines() if line.startswith('{')))
     assert data['catalogue_context']['destinations']==[{'id':'tibet','names':{'en':'Tibet'}}]
     assert 'Pending destination' not in prompt(snapshot,'platform')
     assert 'Not part of the small directory' not in prompt(snapshot,'platform')
