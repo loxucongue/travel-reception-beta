@@ -1,0 +1,23 @@
+{
+  "change": "present accepts model-selected catalogue dimensions; program projects approved public facts, source references, applicable rules and itinerary without model rewriting",
+  "tests": "250 full tests passed; frontend build passed, rebuilt after display-label improvement",
+  "browser": {
+    "url": "http://127.0.0.1:8029/__reception_beta/",
+    "isolated": true,
+    "seeded_tool_event": true,
+    "actual_model_call": false,
+    "days": 9,
+    "basum_tso": "Visible in day4 original activity",
+    "unknowns": "Accommodation/transport remain unknown; missing requested dimension explicitly unknown",
+    "refresh": "Reload and reopen passed; business label shown instead of hotel_reference"
+  },
+  "test_correction": "Initial synthetic public-fact fixture omitted audience=customer and was correctly hidden; fixed fixture, no permission relaxation",
+  "limitations": [
+    "No new model quality acceptance",
+    "Source-original text is not automatically translated; multilingual presentation still needs verification",
+    "Trial diagnostic catalogue is not business approval",
+    "No target-server deployment or public-entry acceptance"
+  ],
+  "paid_calls": 0,
+  "deployed": false
+}

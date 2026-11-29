@@ -1,6 +1,15 @@
 import React from 'react';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
+const dimensionLabel=(key:string)=>({included:'费用包含',excluded:'费用不含',fee_exclusions:'费用不含',hotel:'住宿安排',hotel_reference:'住宿参考',accommodation:'住宿安排',scope:'适用范围',departure:'出发安排',duration_days:'行程天数',long_drive_rest:'交通与休息',rooming:'房型与拼房',vehicle_reference:'车辆参考',group:'团型',applicability:'适用条件'} as Record<string,string>)[key]||'补充资料';
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认');
+function SourceDetail({dimension,data}:{dimension:string,data:any}){
+ if(dimension!=='itinerary')return <div><strong>{dimensionLabel(dimension)}</strong>{value(data)}</div>;
+ if(data?.state==='unknown'||!data?.days?.length)return <p>逐日安排：资料待确认</p>;
+ return <div><strong>逐日安排 · 资料原文</strong>{data.days.map((day:any)=><section key={day.day}>
+ <h4>第{day.day}天</h4>{day.state==='unknown'||(!day.activities?.length&&!day.activity_labels?.length)?<p>活动资料待确认</p>:value({items:day.activities?.length?day.activities:day.activity_labels})}
+ <p>当晚住宿：{value(day.overnight)}</p><p>交通：{value(day.transport)}</p>
+ </section>)}</div>;
+}
 export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  if(event.kind==='progress') return <details className="panel"><summary>查询进度 · 非正式回复</summary><p>{event.data.content}</p></details>;
  const {name:tool,result:r}=event.data;
@@ -8,6 +17,10 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>
  <h3>{name(card.names,card.id)}</h3><p>{card.summary}</p><p>{card.reason}</p>
  {card.duration_days?.state==='known'&&<p>{card.duration_days.value} 天</p>}
+ {!!Object.keys(card.details||{}).length&&<section aria-label="资料原文"><h4>资料原文</h4>
+ {Object.entries(card.details).map(([key,data])=><SourceDetail key={key} dimension={key} data={data}/>)}
+ <p>仅展示本次选取的资料；未列出或待确认，不代表服务不包含。</p></section>}
+ {!!card.applicable_rules?.length&&<details><summary>适用条件</summary><pre>{JSON.stringify(card.applicable_rules,null,2)}</pre></details>}
  {card.material_ids.map((id:string)=><img key={id} loading="lazy" style={{maxWidth:'100%',maxHeight:320,objectFit:'contain'}}
  src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'} alt={name(card.names,card.id)+'参考素材'}/>)}
  </section>)}

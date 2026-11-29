@@ -215,15 +215,27 @@ class CatalogService:
                 'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
                 'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False}
 
-    def present(self, ids, reasons, kind):
+    def present(self, ids, reasons, kind, dimensions=None):
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
-        data = self.read(ids)
+        dimensions = dimensions or []
+        data = self.read(ids, dimensions)
+        def details(entity):
+            fields = {key: {'state': 'documented', 'items': [
+                {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence']}
+                for fact in facts]} for key, facts in grouped_facts(entity).items()}
+            fields['duration_days'] = entity['duration_days']
+            if 'itinerary' in entity:
+                fields['itinerary'] = entity['itinerary']
+            return {key: fields.get(key, {'state': 'unknown', 'value': None}) for key in dimensions}
         return {'status': data['status'], 'kind': kind,
                 'cards': [{'id': e['id'], 'names': e['names'], 'summary': e['summary'],
                            'duration_days': e['duration_days'], 'material_ids': e['material_ids'],
+                           'details': details(e),
+                           'applicable_rules': e['applicable_rules'],
+                           'coverage': 'Selected source dimensions only; omitted or unknown values do not mean excluded services.',
                            'reason': reasons.get(e['id'], ''),
                            'field_provenance': {
-                               'catalogue_fields': ['id', 'names', 'summary', 'duration_days', 'material_ids'],
+                               'catalogue_fields': ['id', 'names', 'summary', 'duration_days', 'material_ids', 'details', 'applicable_rules'],
                                'reason': {'origin': 'model_argument', 'verified': False},
                                'evidence_scope': 'Catalogue fields only; does not substantiate the recommendation reason.'},
                            'evidence': e['evidence']} for e in data['items']],
