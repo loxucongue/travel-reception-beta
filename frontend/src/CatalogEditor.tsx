@@ -1,0 +1,32 @@
+import React,{useEffect,useState} from 'react';
+async function api(path:string,method='GET',data?:unknown){
+ const r=await fetch('/__reception_beta/api'+path,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
+ const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b;
+}
+export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void}){
+ const [catalogs,setCatalogs]=useState<any[]>([]),[selected,setSelected]=useState<any>(null),[entityId,setEntityId]=useState(''),[busy,setBusy]=useState(false);
+ const writable=role==='admin'||role==='reviewer';
+ useEffect(()=>{api('/domain/catalog').then(setCatalogs).catch(e=>error(String(e)))},[]);
+ const entity=selected?.data.entities.find((e:any)=>e.id===entityId);
+ function change(patch:any){setSelected({...selected,data:{...selected.data,entities:selected.data.entities.map((e:any)=>e.id===entityId?{...e,...patch,status:'imported'}:e)}})}
+ function factChange(index:number,patch:any){change({facts:entity.facts.map((f:any,i:number)=>i===index?{...f,...patch,status:'imported'}:f)})}
+ async function save(){setBusy(true);try{const result=await api('/domain/catalog/'+selected.id,'PUT',{revision:selected.revision,data:selected.data});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}catch(e){error(String(e))}finally{setBusy(false)}}
+ return <section className="panel"><h2>统一产品资料</h2><p>目的地、体验、行程模块与线路共用一个目录。修改保存为待审核，不改变已编译版本。产品事实与接待方法分别维护。</p>
+ <label>资料目录<select value={selected?.id||''} onChange={e=>{setSelected(structuredClone(catalogs.find(c=>c.id===e.target.value)));setEntityId('')}}><option value="">请选择</option>{catalogs.map(c=><option key={c.id} value={c.id}>{c.id.slice(0,8)} · {c.data.entities.length}项 · 修订{c.revision}</option>)}</select></label>
+ {selected&&<><label>资料条目<select value={entityId} onChange={e=>setEntityId(e.target.value)}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {e.kind} · {e.status}</option>)}</select></label>
+ <p>价格方案 {selected.data.prices.length}；素材 {selected.data.materials.length}。报价与图片仍须分别审核。</p></>}
+ {entity&&<fieldset disabled={!writable||busy}><legend>{entity.kind} · {entity.status}</legend>
+ <label>中文名称<input value={entity.names.zh||''} onChange={e=>change({names:{...entity.names,zh:e.target.value}})}/></label>
+ <label>英文名称<input value={entity.names.en||''} onChange={e=>change({names:{...entity.names,en:e.target.value}})}/></label>
+ <label>一句话介绍<textarea value={entity.summary} onChange={e=>change({summary:e.target.value})}/></label>
+ <label>别名（逗号分隔）<input value={entity.aliases.join('，')} onChange={e=>change({aliases:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
+ <label>体验方向（逗号分隔）<input value={entity.themes.join('，')} onChange={e=>change({themes:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
+ {entity.facts.map((f:any,i:number)=><fieldset key={f.id}><legend>{f.key} · {f.status}</legend>
+ {typeof f.value==='string'?<label>产品事实<textarea value={f.value} onChange={e=>factChange(i,{value:e.target.value})}/></label>:<p>结构化条件：{JSON.stringify(f.value)}（由专用条件编辑器维护）</p>}
+ <label>适用起日<input type="date" value={f.valid_from||''} onChange={e=>factChange(i,{valid_from:e.target.value||null})}/></label>
+ <label>适用止日<input type="date" value={f.valid_until||''} onChange={e=>factChange(i,{valid_until:e.target.value||null})}/></label>
+ <details><summary>来源依据</summary>{f.evidence.map((v:any,n:number)=><p key={n}>{v.source_id} {v.pointer}</p>)}</details></fieldset>)}
+ <button type="button" onClick={()=>void save()}>保存待审核修订</button></fieldset>}
+ {!catalogs.length&&<p>暂无目录。先新建配置草稿或导入候选资料。</p>}
+ </section>
+}

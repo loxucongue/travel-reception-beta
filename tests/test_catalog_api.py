@@ -31,3 +31,18 @@ def test_new_draft_edit_is_version_checked(env):
     body={'revision':d['revision'],'data':data}
     assert c.put('/api/drafts/'+d['id'],json=body).status_code==200
     assert c.put('/api/drafts/'+d['id'],json=body).status_code==409
+
+
+def test_catalog_content_edit_revokes_nested_approval(env):
+    c=client(env)
+    data={'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},'source_version':'v1',
+        'status':'approved','evidence':[{'source_id':'s','source_kind':'business_document'}],
+        'facts':[{'id':'f','key':'hotel','value':'Original','audience':'customer','status':'approved',
+                  'evidence':[{'source_id':'s','source_kind':'business_document'}]}]}]}
+    created=c.post('/api/domain/catalog',json={'data':data}).json()
+    edited=created['data'];edited['entities'][0]['facts'][0]['value']='Changed'
+    response=c.put('/api/domain/catalog/'+created['id'],json={'revision':created['revision'],'data':edited})
+    assert response.status_code==200
+    entity=response.json()['data']['entities'][0]
+    assert entity['status']=='imported' and entity['facts'][0]['status']=='imported'
+    assert c.put('/api/domain/catalog/'+created['id'],json={'revision':created['revision'],'data':edited}).status_code==409

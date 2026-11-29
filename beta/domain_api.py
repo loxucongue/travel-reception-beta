@@ -123,6 +123,23 @@ def install(app,user,db_session):
         permission(actor,kind,r)
         if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
         value=validated(db,actor,kind,body.data)
+        if kind == 'catalog':
+            # Content edits revoke approval even when a client sends approved.
+            # Status-only approval remains an explicit reviewer action.
+            def revoke(previous, updated):
+                if isinstance(updated, dict) and isinstance(previous, dict):
+                    if 'status' in updated and {k:v for k,v in updated.items() if k!='status'} != {k:v for k,v in previous.items() if k!='status'}:
+                        updated['status'] = 'imported'
+                    for key, item in updated.items():
+                        revoke(previous.get(key), item)
+                elif isinstance(updated, list) and isinstance(previous, list):
+                    old = {x['id']: x for x in previous if isinstance(x, dict) and 'id' in x}
+                    for item in updated:
+                        if isinstance(item, dict) and 'id' in item:
+                            if item['id'] not in old and 'status' in item:
+                                item['status'] = 'imported'
+                            revoke(old.get(item['id']), item)
+            revoke(r.payload, value)
         if r.payload.get('id') and value.get('id')!=r.payload['id']:
             raise HTTPException(409,'Canonical identity is immutable')
         put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
