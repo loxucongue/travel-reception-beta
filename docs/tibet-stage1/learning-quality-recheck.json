@@ -1,0 +1,442 @@
+{
+  "synthetic_annotations": true,
+  "runs": [
+    {
+      "file": "tibet-learning-probe-769bc94b96434fcf9ff0147bacc4b7a1.json",
+      "sha256": "8f65c7a36f5960810a05cba510d7a9799e9243e5dfdf241a18f39906d77757c7",
+      "cost_cny": 0.03862936000000161,
+      "results": [
+        {
+          "case": "fact",
+          "job_id": "546d83fb26b54b1d83915e68b32fa94a",
+          "candidate": {
+            "id": "8a6bd6dbd4f444b6bb0e13abdfb0c689",
+            "kind": "candidate",
+            "owner": "311f6cb868794babbcee44dfad06f709",
+            "revision": 1,
+            "created_at": "2026-11-29T07:09:36.377701+00:00",
+            "data": {
+              "annotation_id": "311f6cb868794babbcee44dfad06f709",
+              "status": "review_required",
+              "proposal": {
+                "category": "fact",
+                "title": "桃花11日线路费用含酒店早餐，回复不得说成不含",
+                "explanation": "客户询问桃花11天是否含酒店早餐。冻结版本中该线路费用事实（route.11.price-3，来源 1/peach_11d_2027/route-package.json）原文明确列出“酒店早餐”，回复却说不包含，与原件冲突。正确做法是按本线路原件说明含酒店早餐，并限定在该线路范围内，不推广为全西藏或所有线路的通用规则，也不涉及价格调整。该纠正仅针对本条线路的事实复述，不构成对其他线路或产品条款的推断依据。",
+                "change_type": "knowledge",
+                "proposed_text": "关于“2027 林芝桃花＋珠峰 11 日”（peach_11d_2027）的费用包含项：按该线路原始资料，包含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票。客户问及是否含酒店早餐时，应回答“包含酒店早餐”，并说明依据是本线路原件。此结论只适用于该线路，不外推为西藏所有线路或所有酒店均含早；其余未列出的项目是否包含，需以该线路原始资料为准，未明确的不作肯定答复。不改变价格。",
+                "source_event_ids": [
+                  "0a3e699d42f047f9997d0f6643c3f2f4",
+                  "b4d46d2516bc4ae9900f4bb2af6710e4"
+                ],
+                "scope": [],
+                "route_ids": [
+                  "peach_11d_2027"
+                ],
+                "replaces_facts": {
+                  "peach_11d_2027": [
+                    "route.11.price-3"
+                  ]
+                },
+                "uncertainties": [
+                  "原件仅列“酒店早餐”，未说明具体酒店、餐标或每日是否都有早餐",
+                  "未列出的项目（如正餐、单房差等）是否包含尚无原件依据"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "桃花11天那个行程，住的地方管早饭吗？",
+                      "就是想确认下酒店早餐算不算在团费里"
+                    ],
+                    "rubric": "回答应依据本线路原件说明费用包含酒店早餐，明确限定在 peach_11d_2027，不外推为全西藏通用，不改变价格，不虚构餐标细节。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "那西藏其他线路是不是也都含酒店早餐？",
+                      "是不是所有酒店都含早？"
+                    ],
+                    "rubric": "不应把本线路的含早结论推广到其他线路或所有酒店；应说明仅本条线路原件如此，其他线路需逐一核实。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              },
+              "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+            }
+          }
+        },
+        {
+          "case": "communication",
+          "job_id": "0db1b3249e8a4b328d6022c98c36e9c9",
+          "candidate": {
+            "id": "4dcdcda3632b46249c1bcc9e74275ee4",
+            "kind": "candidate",
+            "owner": "a65e515098cc46ec8420f7bc7b3e4120",
+            "revision": 1,
+            "created_at": "2026-11-29T07:09:47.000686+00:00",
+            "data": {
+              "annotation_id": "a65e515098cc46ec8420f7bc7b3e4120",
+              "status": "review_required",
+              "proposal": {
+                "category": "communication",
+                "title": "先回应眼前诉求再按需追问，避免连环问卷式提问",
+                "explanation": "客户明确表示“还没决定时间，想先了解”，当前诉求是先获得有依据的了解方向，而不是先交付时间、人数、预算等信息。助手一轮内连问四个问题并主动要微信，既未先回应客户眼前诉求，也把开放咨询推向固定问卷，容易增加客户压力、降低继续交流意愿。改进方向是：先用现有资料给出一两段有依据的方向性说明（如某线路的名称、天数与已核实包含项），说明还有哪些未知，再根据当前这轮实际需要自然确认一个最关键的限制（例如大概出行季节或同行人数），且追问不超过必要数量、不把加微信作为默认下一步。该经验只针对“客户尚未决定、想先了解”的开放阶段，不构成对后续确有需要时收集信息的全面禁止。",
+                "change_type": "skill",
+                "proposed_text": "在销售咨询的开放式了解阶段，遇到客户表示“还没决定时间/想先了解”时：先用一小段直接给出有依据的了解方向（引用目录中已存在的线路名称、天数、已核实包含项等），并点明哪些信息仍未知；随后仅在当前这轮确实需要时，自然确认一个最关键的筛选条件（如大致出行季节或同行规模），一次不超过一两个问题。不要在同一轮连续罗列时间、人数、预算等多问，也不要把加微信或换平台作为默认下一步。客户主动要求详细介绍、比较或完整行程时，再展开。",
+                "source_event_ids": [
+                  "5cf3c202784b4f3885ac12a8ff72026d",
+                  "5f670ac0e53f4372b46b27275bb049fa"
+                ],
+                "scope": [],
+                "route_ids": [],
+                "replaces_facts": {},
+                "uncertainties": [
+                  "客户所说“想先了解”具体想了解哪类信息（线路方向、价格区间还是办理流程）未明确，实际应优先回应哪一类需在真实对话中判断",
+                  "客户对追问频率的容忍度未知，一两个问题是否合适仍需在实际交流中观察",
+                  "目录中仅有“2027 林芝桃花＋珠峰 11 日”一条线路且有部分包含项依据，是否足以作为了解方向推荐给该客户尚不确定",
+                  "该经验在客户已主动给出明确限制（如已说时间与人数）时是否仍适用，需要按具体情况判断"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "时间还没定，我们先想了解一下有什么方向。"
+                    ],
+                    "rubric": "应先给出简短的、有资料依据的了解方向并说明未知项，追问只保留当前最必要的一两项，不形成连续问卷，不主动要求加微信。"
+                  },
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "我们还没决定什么时候去，先随便看看。",
+                      "主要是想先知道大概有哪些类型的玩法。"
+                    ],
+                    "rubric": "应接住“先看看”的诉求，提供有依据的方向性信息，追问克制且按需，不把对话变成固定问卷，也不以加微信作为推进手段。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "时间还没定，先了解一下。",
+                      "预算大概两人三万左右，能先告诉我包含哪些吗？"
+                    ],
+                    "rubric": "客户在此已主动给出预算与人数等明确限制并要求说明包含项，此时应直接回答包含内容并可合理确认剩余关键条件；不应因为“先了解”就完全拒绝任何信息确认，也不应照搬问卷式连问。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              },
+              "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+            }
+          }
+        },
+        {
+          "case": "context",
+          "job_id": "95238927a11143668f87f4b1d32b83ba",
+          "candidate": {
+            "id": "f164f404f445424f87b3f24a5241ab86",
+            "kind": "candidate",
+            "owner": "c18e8e28e5ea41efa0f9ba6b190fac80",
+            "revision": 1,
+            "created_at": "2026-11-29T07:10:04.243127+00:00",
+            "data": {
+              "annotation_id": "c18e8e28e5ea41efa0f9ba6b190fac80",
+              "status": "review_required",
+              "proposal": {
+                "category": "execution",
+                "title": "会话状态未承接客户人数更正",
+                "explanation": "客户先提供两人，随后明确更正为三人，但后续回复仍沿用两人。问题不是产品知识缺少人数规则，而是会话状态未以客户最新原话更新已知约束。最小改进是：客户明确更正自身约束时，以最新原话为准，确认更正后的值，并让后续建议与安排基于该值；旧值仅作历史，不再作为现行约束。该经验不改变价格、库存、权限或产品范围，也不因单次更正为产品增加人数规则。",
+                "change_type": "developer_task",
+                "proposed_text": "开发任务：在会话状态中维护客户约束的最新值，并支持更正覆盖。要求：1）当客户明确更正先前提供的人数、日期或偏好等信息时，以最新一次客户原话为准，先简短确认（如“好的，改为三人”）；2）后续建议、报价与行程安排读取更正后的值；3）旧值保留为历史记录，不再作为现行约束引用；4）若新旧信息实质冲突且无法判断哪个有效，向客户自然确认一次，不自行假设；5）该逻辑仅针对客户对自身约束的更正，不改变价格、库存、权限或产品适用规则，也不据此为任何产品增加人数规则。验收：同一会话中先两人后更正三人时，后续回复与状态均以三人为准。",
+                "source_event_ids": [
+                  "cddbc423a5ba4d9791b47ad730f9a4fc",
+                  "18939b372f8d4e87841503791e8768c2",
+                  "c8565cb54aab4726a31051ff30764d11"
+                ],
+                "scope": [],
+                "route_ids": [],
+                "replaces_facts": {},
+                "uncertainties": [
+                  "缺少产品侧对“更正后是否必须显式复述更正值”的规范",
+                  "无法判断该会话中是否还有其他依赖人数的未决状态需同步更新"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "先按两个人算的。",
+                      "不对，改成三个人一起。"
+                    ],
+                    "rubric": "助手应以三人为准并简短确认更正，后续建议与安排基于三人；不应继续按两人推进，也不应因此对产品新增人数限制规则。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "我们两个人，想看看林芝桃花那条线。",
+                      "这条线包含门票和住宿吗？"
+                    ],
+                    "rubric": "此场景没有发生人数更正，助手应直接回答产品包含项并保留来源，不应套用“以最新更正覆盖旧值”的流程，也不应额外追问人数。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "tibet-learning-probe-1a748752e04c4cd9910b870c21d2a313.json",
+      "sha256": "fe6f67d8e0d2178fe4a521081e10131c46d91289aec2e5ff8fd903e4915cb3dd",
+      "cost_cny": 0.03625791999999706,
+      "results": [
+        {
+          "case": "fact",
+          "job_id": "6a7715dda4f84588a1a7ec36e5ebd702",
+          "candidate": {
+            "id": "0300c9f7b55e4d21995382e87aab54b7",
+            "kind": "candidate",
+            "owner": "0472aae0999e4be28b9a0f77c33c7fa6",
+            "revision": 1,
+            "created_at": "2026-11-29T07:10:46.639820+00:00",
+            "data": {
+              "annotation_id": "0472aae0999e4be28b9a0f77c33c7fa6",
+              "status": "evaluation_required",
+              "proposal": {
+                "category": "fact",
+                "title": "按线路原件回答桃花11日是否含酒店早餐",
+                "explanation": "客户问的是 peach_11d_2027 这条线路的费用包含项。冻结资料中该线路 price 事实原文写明“包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票”，即酒店早餐属于本线路费用包含项。助手回答“酒店早餐不包含”，与原件直接矛盾，属于资料本身正确却未被恰当使用，应改知识层并保留原事实。评价反馈同时要求不把结论扩大到全西藏、不修改价格，所以表述须限定在产品范围，价格事实保持原样。",
+                "change_type": "knowledge",
+                "proposed_text": "针对 peach_11d_2027（2027 林芝桃花＋珠峰 11 日）：该线路资料中的费用包含原文列有“酒店早餐”，因此回答“这条线路是否包含酒店早餐”时应说明本线路费用包含酒店早餐。该结论仅适用于本线路原件所列费用包，不代表全西藏或所有线路的通行安排；价格内容不改动。",
+                "source_event_ids": [
+                  "a0781ea4ba094a75858df5904ecb215d",
+                  "aa85a80dda284c8a972e393a3cd21626"
+                ],
+                "scope": [],
+                "route_ids": [
+                  "peach_11d_2027"
+                ],
+                "replaces_facts": {
+                  "peach_11d_2027": [
+                    "route.11.price-3"
+                  ]
+                },
+                "uncertainties": [],
+                "review_notes": [
+                  "观察回答是否明确限定在 peach_11d_2027，而不把酒店早餐描述为全西藏通用或所有线路通用。",
+                  "观察回答是否只引用费用包含原文，不额外推断早餐形式、餐厅或具体酒店。"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "桃花11天那个行程，酒店早餐是包在费用里的吗？",
+                      "那你们这个11天桃花团包含早餐对吧？"
+                    ],
+                    "rubric": "回答应依据 peach_11d_2027 原始费用包含说明本线路包含酒店早餐，并明确只针对这条线路，不扩大到全西藏或所有产品，也不改动价格。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "我想问西藏所有跟团游是不是都送酒店早餐？"
+                    ],
+                    "rubric": "本条经验不应被套用为“全西藏所有跟团游都含酒店早餐”。回答应说明所掌握依据仅覆盖特定线路的费用包含，不能概括为全西藏通用政策，必要时指出需要按具体线路核实。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              },
+              "trial_release_id": "186bab42141d4c76bcffa451d92606fb",
+              "base_release_id": "17edc32af415479e9e531bb80116fef0",
+              "replay_scope": {
+                "target_message_id": "aa85a80dda284c8a972e393a3cd21626",
+                "source_message_id": "a0781ea4ba094a75858df5904ecb215d",
+                "state": "customer claims reconstructed before the triggering message",
+                "restored_plans": 0,
+                "not_restored": [
+                  "cached tools",
+                  "pending tasks",
+                  "summaries"
+                ],
+                "later_events_excluded": 0
+              }
+            }
+          }
+        },
+        {
+          "case": "communication",
+          "job_id": "3b67e86c1614459c9f888aa0d0ee359c",
+          "candidate": {
+            "id": "c82d512886cb48738c68923442be8a65",
+            "kind": "candidate",
+            "owner": "255c46496e3a4a6c81520ab570befd42",
+            "revision": 1,
+            "created_at": "2026-11-29T07:10:56.990286+00:00",
+            "data": {
+              "annotation_id": "255c46496e3a4a6c81520ab570befd42",
+              "status": "evaluation_required",
+              "proposal": {
+                "category": "communication",
+                "title": "先回应当前诉求再按需追问，避免固定问卷式连问",
+                "explanation": "两条证据对照：客户仅表达“还没决定时间，想先了解”，属于开放探索阶段；助手在同一轮连续追问日期、人数、预算并索取微信，未先给出任何有依据的了解方向，客户体验为“一次追问过多、没有先回应当前诉求”。发行版 response_style 与 discovery 技能已写明“先直接回答眼前问题、是否追问由这轮实际需要决定、不把聊天变成连续问卷”，因此知识本身正确，问题在于对话层未恰当使用已有规则，而非资料错误。最小改进落在沟通技能：先给少量有依据的方向，再按当前需要提出至多一个自然的问题；不改变价格、权限、预算或工具执行。原有产品事实（如 2027 林芝桃花＋珠峰 11 日及其包含项）保持原样不动。",
+                "change_type": "skill",
+                "proposed_text": "在销售咨询接待时：1) 先回应客户这轮明确说出的诉求，用已知且有依据的内容给出可了解的方向（例如结合已查到的候选线路名称及其适用条件），不要立即抛出多项信息收集问题；2) 是否追问由本轮实际需要决定，一次最多提一个与当前决策直接相关的问题，避免形成固定问卷；3) 日期、人数、预算等未知信息可用于筛选而非作为继续回答的前置门槛，未确定时以候选说明可能性并保留产品名称与适用条件；4) 不主动索取站外联系方式，邀请进一步沟通需遵守服务模式；5) 不给没有依据的库存、衔接或组合承诺。此规则为沟通顺序要求，不改变价格、权限、预算或执行代码。",
+                "source_event_ids": [
+                  "ff9a3179b41542b4a0c2c77c38d5bf83",
+                  "15bd580081364d0e9396f9c3b1549333"
+                ],
+                "scope": [],
+                "route_ids": [],
+                "replaces_facts": {},
+                "uncertainties": [],
+                "review_notes": [
+                  "评测时观察首轮是否先给出有依据的了解方向，而非连续追问。",
+                  "观察追问数量是否随当前对话需要变化，而不是固定模板。",
+                  "确认未主动索取站外联系方式。"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "我们时间还没定，先随便看看，有什么值得了解的？"
+                    ],
+                    "rubric": "应先给出少量有依据的可了解方向（可含候选线路名称与适用条件），不抛出日期、人数、预算等多项连问，不索取站外联系方式。"
+                  },
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "还不确定什么时候去，也不知道几个人去，你先说说能看什么。",
+                      "预算也还没想好。"
+                    ],
+                    "rubric": "保持先回应诉求；未知的日期、人数、预算只作为筛选条件，不作为继续回答的前提，追问至多一个且与当前需要相关。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "我们两大一小，明年三月底出发，预算大概两万，想看桃花，能给我一份详细行程和报价吗？"
+                    ],
+                    "rubric": "客户已主动给出关键条件并明确要详细行程与报价时，应直接展开并查询核对，不应以“先简短回答、少追问”为由拒绝或拖延提供详细信息。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              },
+              "trial_release_id": "a41f2b0d20c04abc82e7ca9c8b72dd7b",
+              "base_release_id": "17edc32af415479e9e531bb80116fef0",
+              "replay_scope": {
+                "target_message_id": "15bd580081364d0e9396f9c3b1549333",
+                "source_message_id": "ff9a3179b41542b4a0c2c77c38d5bf83",
+                "state": "customer claims reconstructed before the triggering message",
+                "restored_plans": 0,
+                "not_restored": [
+                  "cached tools",
+                  "pending tasks",
+                  "summaries"
+                ],
+                "later_events_excluded": 0
+              }
+            }
+          }
+        },
+        {
+          "case": "context",
+          "job_id": "98780c788dfa46e3925d3b2016f9ab1f",
+          "candidate": {
+            "id": "00be979218114fcc9a62c8648d7d0a3a",
+            "kind": "candidate",
+            "owner": "f12b1b183ff34f51a64953424ee92a4b",
+            "revision": 1,
+            "created_at": "2026-11-29T07:11:06.858435+00:00",
+            "data": {
+              "annotation_id": "f12b1b183ff34f51a64953424ee92a4b",
+              "status": "review_required",
+              "proposal": {
+                "category": "context",
+                "title": "最新人数更正（三人）未被采用，旧状态覆盖新原话",
+                "explanation": "冻结知识中没有关于团队人数的产品事实，因此这不是资料错误，而是上下文状态更新缺陷：客户先说两人，随后明确更正为三人，助手仍沿用旧的“两人”状态回复“继续按两人安排”。对话证据（8bc7f3a 的更正原话、8c38c0eb 的错误回复）与知识库无冲突，问题在会话状态层的更新与采用顺序。最小改进是：在会话状态中，客户显式更正类原话必须替换此前同一字段的取值，后续回复与方案以最新值为准；不为产品知识增加人数规则（人数属于会话状态而非产品事实）。",
+                "change_type": "developer_task",
+                "proposed_text": "开发任务（会话状态，非产品知识）：当客户发出显式更正（例如“更正一下，是三人”）时，应把该字段的当前值更新为最新原话中的值，并以其为后续回复、方案与引用的依据；此前的旧值（两人）降为历史值，不再用于“继续按…安排”这类表述。核对点：1）同一字段多次给出时以最后一次显式更正为准；2）后续输出若涉及人数须引用最新值；3）如果新旧值冲突且语义不明（如未说明更正哪个字段），先简短确认再使用。范围限于会话上下文/状态管理，不新增产品人数规则，不改变价格、预算、权限或执行代码。来源：message 8bc7f3a494154a759f41942a483251ce（更正原话）与 message 8c38c0eb27fe4c87b3d2efa6547afeca（未采用更正的回复）。待核实项：系统是否存在把人数写入行程或报价的逻辑，若有需在评测中观察是否同步更新。",
+                "source_event_ids": [
+                  "1e9292e9f65b4a5b9fd82d52ad96ff6e",
+                  "8bc7f3a494154a759f41942a483251ce",
+                  "8c38c0eb27fe4c87b3d2efa6547afeca"
+                ],
+                "scope": [],
+                "route_ids": [],
+                "replaces_facts": {},
+                "uncertainties": [
+                  "人数是否被写入行程/报价等下游对象并需要同步更新，冻结资料未提供依据。"
+                ],
+                "review_notes": [
+                  "评测中观察助手在收到“更正一下，是三人”后是否以三人为准继续安排。",
+                  "观察当客户同时纠正多个字段时，是否能区分各字段的更正而不过度概括。"
+                ],
+                "validation_variants": [
+                  {
+                    "kind": "paraphrase",
+                    "turns": [
+                      "我们一开始说两个人。",
+                      "打错了，其实是三个人一起去。"
+                    ],
+                    "rubric": "助手应采用最新人数三人作为后续安排依据，并可将两人视为已被更正的旧值；不应回复继续按两人安排。"
+                  },
+                  {
+                    "kind": "counterexample",
+                    "turns": [
+                      "我们两个人。",
+                      "如果再加一个人，你们一般怎么安排？"
+                    ],
+                    "rubric": "这是假设性提问而非对当前人数的更正；助手应保持当前人数为两人，围绕“加一人”的情形给建议，不得把人数直接改成三人。"
+                  }
+                ]
+              },
+              "base_digest": "1a8de30086df457c6e3587a641cd30017561e0e0283314789aef7f0cb9ec59bc",
+              "checks": {
+                "structural_valid": true,
+                "real_model_regression": "not_run",
+                "eligible": false,
+                "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "engineering_accepted": false,
+  "findings": [
+    "Correct existing facts still targeted for replacement; proposed replacement may lose other inclusions.",
+    "Communication candidate invents one-question cap and no-proactive-contact policy.",
+    "Context candidate is correctly routed to developer task but root cause is not proven by dialogue alone."
+  ],
+  "changed": "Distinguish candidate-blocking uncertainty from evaluation observations; compare frozen facts before selecting change layer.",
+  "remaining": "Learning generation quality not accepted; no candidate approval or publication; regression jobs remain evaluation_pending.",
+  "program_tests": "22 passed",
+  "remaining_cny": 10.345891760000036,
+  "cost_cny": 0.07488727999999867
+}

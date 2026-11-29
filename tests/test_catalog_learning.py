@@ -44,6 +44,13 @@ def test_method_changes_skill_not_product():
     assert 'candidate_c' in result['config']['skills']
 
 
+def test_nonblocking_observations_do_not_replace_unresolved_evidence():
+    p=proposal(review_notes=['Observe whether guests find the explanation useful'])
+    assert compile_improvement(base(),p,'a','c')['trial_only']
+    with pytest.raises(ValueError,match='uncertainties'):
+        compile_improvement(base(),proposal(review_notes=p.review_notes,uncertainties=['Supplier has not confirmed the corrected hotel']),'a','c')
+
+
 def test_learning_preserves_dates_and_service_scope():
     from beta.catalog_service import CatalogService
     from datetime import date
