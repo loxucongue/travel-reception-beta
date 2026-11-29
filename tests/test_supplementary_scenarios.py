@@ -4,7 +4,7 @@ import pytest
 from scripts.replay_rehearsal_case import diagnostic_cases
 from beta.evaluation_fixtures import install_fixture
 from beta.domain import TripNeeds
-from beta.db import Record, put
+from beta.db import Record, Job, put
 from sqlalchemy import select
 from test_boundaries import env
 
@@ -41,3 +41,22 @@ def test_external_diagnostic_cannot_claim_holdout_and_rejects_missing_rubric(tmp
     path.write_text(json.dumps(data),encoding='utf8')
     with pytest.raises(ValueError,match='rubric'):
         diagnostic_cases('plan-edit-zh',path)
+
+
+def test_turn_capture_includes_saved_plan_even_without_edit_tool_call(env):
+    from beta.evaluation_checkpoint import collect_turn
+    from beta.evaluation_evidence import assessment_view
+    case = diagnostic_cases('plan-edit-en',SOURCE)[0]
+    with env[1]() as db:
+        trip = put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'))
+        session = put(db,'session',{'trip_id':trip.id,'mode':case['mode']})
+        install_fixture(db,session,case['fixture'])
+        job = Job(kind='evaluation_turn',owner=session.id,status='completed',dedup_key='capture',result={})
+        db.add(job); db.flush()
+        before = collect_turn(db,job.id,session.id,'Remove day six')
+        assert len(before['reference_plans']) == 1
+        assert len(before['reference_plans'][0]['items']) == 9
+        # A claimed textual edit would not hide that the persisted plan is unchanged.
+        view = assessment_view([before])
+        assert view['dialogue'][0]['reference_plans'] == before['reference_plans']
+        assert 'not proof of feasibility' in view['provenance_guide']['reference_plans']

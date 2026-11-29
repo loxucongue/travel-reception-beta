@@ -23,11 +23,14 @@ def collect_turn(db, turn_id, session_id, text):
     traces = [{'name':t.payload['name'], 'arguments':t.payload['arguments'], 'result':t.payload['result']}
               for t in db.scalars(select(Record).where(Record.owner == session_id, Record.kind == 'tool'))]
     message = db.get(Record, job.result['message_id']) if job.result.get('message_id') else None
+    plans = [r.payload for r in db.scalars(select(Record).where(
+        Record.owner == session_id, Record.kind == 'travel_plan').order_by(Record.created_at, Record.id))]
     return {'input':text, 'output':message.payload['content'] if message else '',
             'job_id':job.id, 'job_status':job.status, 'error':job.error,
             'terminal_action':job.result.get('action'), 'metrics':job.result,
             'communication':session.payload.get('communication', {}),
-            'trip':db.get(Record,session.payload['trip_id']).payload, 'tool_evidence':traces}
+            'trip':db.get(Record,session.payload['trip_id']).payload,
+            'reference_plans':plans, 'tool_evidence':traces}
 
 
 def recover_pending(db, key, parent_id):

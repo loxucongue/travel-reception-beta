@@ -1,0 +1,15 @@
+{
+  "implemented": "Capture persisted reference_plans at each completed or failed evaluation turn, including turns with no editing call. Evaluation provenance explicitly distinguishes saved plan state from independently verified feasibility.",
+  "why": "A textual claim that a plan changed, or an absence of tool calls, must be compared against the actual saved module order, notes, assumptions and version.",
+  "tests": "13 supplementary fixture, checkpoint and evidence tests passed in 7.90 seconds",
+  "live_baseline": {"job_id":"e79557eac07a47c29bc47042455c97be","completed_runs":35,"status":"running","uses_new_capture":false},
+  "new_review_hypothesis": {
+    "cases": ["tibet-zh-16", "tibet-en-16"],
+    "observed": "With a contact already provided, the model says the business can only talk in this rehearsal, cannot use WeChat and cannot transfer anything. English case also receives Chinese answers.",
+    "possible_cause": "The shared rehearsal limitation is being interpreted as the advisor's business service capability, rather than an execution environment restriction. This attribution has not yet been established by a controlled test.",
+    "candidate_direction": "Separate simulated execution from the configured advisor role and business handoff capability. Do not add a special contact phrase branch, allow real sends, or claim a simulated action happened in the real world.",
+    "default_prompt_changed": false
+  },
+  "deployed": false,
+  "business_approved": false
+}

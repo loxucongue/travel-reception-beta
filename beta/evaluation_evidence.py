@@ -43,4 +43,5 @@ def assessment_view(outputs):
                 'method_guidance': 'Advice on how to consult; not evidence of product facts.',
                 'model_requested_action': 'A request or saved/displayed model content. Success does not verify claims in reasons, needs, plans or assumptions.',
                 'temporal_scope': 'Judge each answer only using its available_tool_refs and earlier customer events. Later evidence cannot validate an earlier unsupported answer.',
-                'model_arguments': 'Model-authored even for retrieval tools; a search query is not an established customer preference.'}}
+                'model_arguments': 'Model-authored even for retrieval tools; a search query is not an established customer preference.',
+                'reference_plans': 'Persisted state at the end of this turn, not proof of feasibility. Compare module order, notes, assumptions and version with the fixture/prior turn and customer request. Plan assumptions remain model-authored.'}}
