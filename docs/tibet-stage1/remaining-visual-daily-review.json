@@ -1,0 +1,18 @@
+{
+  "essence": {
+    "sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+    "bytes": 2022963,
+    "new_days": 8,
+    "overnights": 7,
+    "status": "pending_business_review"
+  },
+  "winter_gap": {
+    "source_id": "1/tibet_winter_8d/route-package.json",
+    "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+    "pointer": "/ai_guidance",
+    "quote": "2026-11-25業務確認：本期冬遊西藏冰川藍冰8天改為仁龍巴冰川，取代來古冰川。這是本期產品安排，不能推廣為所有年份或所有冰川線的永久安排。舊行程圖與來古藍冰照片已停用，不得當成仁龍巴素材發送；新版圖與照片未提供時使用文字介紹，不承諾可上冰或進冰洞。若歷史對話或舊網頁仍寫來古，應以本次更新為準，向客人說明目前改為仁龍巴。",
+    "action": "Do not use retired old itinerary to reconstruct current daily plan; request current supplier day-by-day source"
+  },
+  "cost_cny": 0,
+  "deployed": false
+}

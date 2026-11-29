@@ -398,7 +398,15 @@
   },
   {
     "route_id": "tibet_essence_8d",
-    "reason": "daily itinerary not extracted; do not invent modules"
+    "classification": "visual_daily_candidate",
+    "status": "pending_review",
+    "material_id": "tibet_essence_8d_itinerary",
+    "sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+    "reason": "Image itinerary transcribed; seasonal applicability and supplier claims require business review",
+    "notes": [
+      "Image does not specify seasonal validity; winter Rongbuk exception remains pending.",
+      "Hotel and oxygen descriptions are source claims only. No driving times are provided."
+    ]
   },
   {
     "route_id": "tibet_winter_8d",

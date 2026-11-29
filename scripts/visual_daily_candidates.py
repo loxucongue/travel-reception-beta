@@ -4,6 +4,14 @@ from beta.domain import Claim, Evidence
 
 
 def apply_visual_daily_candidates(graph, document, materials):
+    # Validate the complete batch before exposing any additions to the caller.
+    candidate=graph.model_copy(deep=True)
+    reviews=_apply(candidate,document,materials)
+    graph.entities=candidate.entities
+    return reviews
+
+
+def _apply(graph, document, materials):
     if document['status'] != 'pending_business_review':
         raise ValueError('Visual import must remain unapproved')
     reviews=[]
