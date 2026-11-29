@@ -1,0 +1,21 @@
+{
+  "purpose": "Distinguish requested model aliases from provider-returned identity in real evaluations",
+  "changes": [
+    "OpenAI-compatible and Anthropic streams emit model metadata without copying arbitrary response fields",
+    "Reception persists model_call records immediately, including incomplete streams",
+    "Completed message and job metrics retain per-round model metadata",
+    "Annotation snapshots include model_call records"
+  ],
+  "checks": [
+    "34 related tests passed in 10.36s",
+    "Mock transport verifies both protocol mappings, repeated-chunk deduplication and no credential/raw-field inclusion",
+    "Incomplete stream keeps audit evidence but commits no assistant answer",
+    "Full suite: 222 passed in 67.13s"
+  ],
+  "limits": [
+    "Returned model names are provider claims, not independent proof of model weights",
+    "Absent metadata is left absent, never inferred from the requested alias",
+    "No new paid calls or model quality conclusions"
+  ],
+  "deployment": false
+}

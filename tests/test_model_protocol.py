@@ -74,3 +74,19 @@ def test_budget_exhaustion_blocks_before_http(configured,monkeypatch):
     asyncio.run(collect());asyncio.run(collect())
     with pytest.raises(ValueError,match='budget exhausted'):asyncio.run(collect())
     assert len(requests)==2
+
+
+@pytest.mark.parametrize('protocol',['openai','anthropic'])
+def test_provider_reports_actual_model_without_guessing_or_credentials(configured,monkeypatch,protocol):
+    metadata={'id':'response-123','model':'actual-model-version','private':'not-an-audit-field'}
+    if protocol=='openai':
+        events=[{**metadata,'choices':[{'delta':{'content':'hello'}}]},
+                {**metadata,'choices':[]},'[DONE]']
+    else:
+        events=[{'type':'message_start','message':metadata},{'type':'message_stop'}]
+    install(monkeypatch,protocol,events)
+    out=asyncio.run(collect())
+    records=[e['metadata'] for e in out if e['type']=='model_metadata']
+    assert records==[{'requested_model':'synthetic','returned_model':'actual-model-version','response_id':'response-123'}]
+    assert 'not-an-audit-field' not in json.dumps(out)
+    assert 'synthetic-not-a-real-key' not in json.dumps(out)

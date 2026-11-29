@@ -226,3 +226,19 @@ def test_next_turn_can_modify_saved_plan_after_process_restart(store):
         assert plan.payload['version']==3
         assert db.get(Record,'other-plan').payload['items'][0]['module_id']=='secret'
         assert db.get(Job,jid).status=='completed'
+
+
+def test_model_identity_evidence_survives_incomplete_response(store):
+    sid,jid=setup(store)
+    class Provider:
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            yield {'type':'model_metadata','metadata':{'requested_model':'alias','returned_model':'version-2','response_id':'response-id'}}
+            raise RuntimeError('Incomplete stream')
+    with pytest.raises(RuntimeError,match='Incomplete'):
+        asyncio.run(reception(store,jid,Provider))
+    with store() as db:
+        evidence=db.scalar(select(Record).where(Record.kind=='model_call',Record.owner==sid))
+        assert evidence.payload['returned_model']=='version-2'
+        assert evidence.payload['job_id']==jid and evidence.payload['round']==1
+        assert not any(r.payload.get('role')=='assistant' for r in db.scalars(select(Record).where(Record.owner==sid)))

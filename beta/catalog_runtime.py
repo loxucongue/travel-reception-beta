@@ -62,7 +62,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
     provider=provider_factory(config['provider'])
     if snapshot.get('model_spec') and hasattr(provider,'cfg') and snapshot['model_spec']!=public_profile(config['provider']):
         raise ModelUnavailable('Model profile changed; compile a new version')
-    usages=[]; call_count=0
+    usages=[]; model_calls=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
         for round_index in range(config['policy']['max_rounds']):
             answer=''; calls=[]; continuation={}
@@ -78,6 +78,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         calls.append(event)
                         job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
                     elif event['type']=='usage': usages.append(event['usage'])
+                    elif event['type']=='model_metadata':
+                        metadata={**event['metadata'],'round':round_index+1}
+                        model_calls.append(metadata)
+                        put(db,'model_call',{'job_id':job_id,'release_id':session.payload['release_id'],
+                            **metadata},owner=session.id)
                     elif event['type']=='continuation': continuation=event['data']
                     db.commit()
             if calls:
@@ -134,7 +139,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),
-                                              'sent': False, 'usage': usages, 'tool_calls': call_count,
+                                              'sent': False, 'usage': usages, 'model_calls':model_calls, 'tool_calls': call_count,
                                               'total_seconds': time.monotonic()-started}
                                 if call['name'] == 'wait':
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
@@ -148,10 +153,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
             with sessions() as db:
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)
                 result=put(db,'message',{'role':'assistant','content':answer,'job_id':job_id,
-                    'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages},owner=session.id)
+                    'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages,'model_calls':model_calls},owner=session.id)
                 job.status='completed';job.result={'message_id':result.id,'first_visible_seconds':first,
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,
-                    'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages}
+                    'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages,'model_calls':model_calls}
                 if followup:
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
                                        'last_followup_at': business_now().isoformat()}

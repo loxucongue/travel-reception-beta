@@ -77,6 +77,7 @@ class Provider:
             amount=((len(json.dumps(body,ensure_ascii=False).encode('utf8'))+4096)*prices['input']+max_tokens*prices['output'])/1e6
         reservation=reserve(c, amount)
         calls = {}
+        response_metadata = set()
         reasoning = '' # Ephemeral provider continuation; never an audit/log field.
         async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
             async with client.stream("POST", c["base_url"].rstrip("/") + path, headers=headers, json=body) as response:
@@ -91,6 +92,14 @@ class Provider:
                         completed = True
                         break
                     event = json.loads(raw)
+                    header=event.get('message',{}) if anthropic else event
+                    returned_model=header.get('model')
+                    response_id=header.get('id')
+                    identity=(returned_model,response_id)
+                    if all(v is None or isinstance(v,str) for v in identity) and any(identity) and identity not in response_metadata:
+                        response_metadata.add(identity)
+                        yield {'type':'model_metadata','metadata':{'requested_model':c['model'],
+                            'returned_model':returned_model,'response_id':response_id}}
                     if anthropic:
                         typ = event.get("type")
                         if typ == "content_block_start" and event["content_block"]["type"] == "tool_use":
