@@ -69,6 +69,36 @@
         "maximum": 22.719000000040978
       },
       "limitations": "One diagnostic case repeated; not full acceptance."
+    },
+    {
+      "job_id": "058896f272864b4a90803cc6942432c7",
+      "label": "Existing language principle moved after context",
+      "source_file": "docs/tibet-stage1/targeted-replay-058896f272864b4a90803cc6942432c7.json",
+      "sha256": "8f5a345428dfaacd18c423d44c152e231567bec9d6eb881cdecf4f0e8379604e",
+      "completed_dialogues": 3,
+      "engineering_accepted": false,
+      "engineering_review": "Each dialogue includes a Chinese response; reordered framework reverted.",
+      "limitations": "Diagnostic case repetitions, not full acceptance."
+    },
+    {
+      "job_id": "573cc744736b47619b69f13377ec40f3",
+      "label": "Flash high thinking effort",
+      "source_file": "docs/tibet-stage1/targeted-replay-573cc744736b47619b69f13377ec40f3.json",
+      "sha256": "72ad52477f9ae1ddce7cace0832a939df00ba97df6f78c88758b3acdd08c26b0",
+      "completed_dialogues": 3,
+      "engineering_accepted": false,
+      "engineering_review": "First two dialogues English, third Chinese; higher effort alone does not meet language reliability.",
+      "limitations": "Diagnostic case repetitions, not full acceptance."
+    },
+    {
+      "job_id": "36ada5f0d1ad4a529baaa20b2c9e2785",
+      "label": "Short framework with high effort",
+      "source_file": "docs/tibet-stage1/targeted-replay-36ada5f0d1ad4a529baaa20b2c9e2785.json",
+      "sha256": "bab0ec06aab9a5c3cc42be84acb834b934efbd79c23aa84d6596c2a01a186ab3",
+      "completed_dialogues": 3,
+      "engineering_accepted": false,
+      "engineering_review": "Each dialogue includes Chinese; reduced framework reverted.",
+      "limitations": "Diagnostic case repetitions, not full acceptance."
     }
   ],
   "review_changes": [
@@ -82,7 +112,7 @@
   ],
   "budget_snapshot": {
     "authorization_id": "catalog-v2-20261128-additional-30",
-    "stage_spent_and_reserved_cny": 14.674720040000011,
-    "remaining_cny": 15.325279959999989
+    "stage_spent_and_reserved_cny": 15.62649091999998,
+    "remaining_cny": 14.37350908000002
   }
 }
