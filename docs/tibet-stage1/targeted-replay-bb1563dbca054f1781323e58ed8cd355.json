@@ -1,0 +1,357 @@
+{
+  "diagnostic_only": true,
+  "job_id": "bb1563dbca054f1781323e58ed8cd355",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "a0d9df6d181d4d50b55a053dee21ac77"
+  },
+  "cases": [
+    {
+      "case_id": "tibet-zh-14",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "503d06954a554f40afb3cb96fe3399a4",
+      "fixture": {
+        "history": [],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": []
+      },
+      "dialogue": [
+        {
+          "input": "先用中文介绍一下。",
+          "output": "您好！我可以帮您了解西藏的旅行选择、比较不同路线和节奏，并一起梳理一份参考行程。您可以先告诉我大概的想法，比如想什么时候出发、有几天时间、几个人同行，以及更看重什么（风景、徒步、文化、节奏轻松等）。\n\n您想先了解西藏的整体情况，还是已经有具体的方向想深入看看？",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "f69823c76dd04046ba12a6a4241aba54",
+            "first_visible_seconds": 5.406000000075437,
+            "first_effective_seconds": 6.219000000040978,
+            "total_seconds": 6.219000000040978,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3334,
+                "completion_tokens": 73,
+                "total_tokens": 3407,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "prompt_cache_hit_tokens": 0,
+                "prompt_cache_miss_tokens": 3334
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "90497236-2ed2-4751-b4ee-cadc15e43e76",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "8b70dc2fcf6c4892b67c2e7c6f0602e3",
+            "conversation_ids": [
+              "503d06954a554f40afb3cb96fe3399a4"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": []
+        },
+        {
+          "input": "Please continue in English.",
+          "output": "Sure, I'll continue in English.\n\nI can help you explore travel options in Tibet, compare different routes and pacing, and put together a reference itinerary. To get started, it would help to know roughly when you're thinking of going, how many days you have, how many people are travelling, and what matters most to you (scenery, trekking, culture, a relaxed pace, etc.).\n\nWould you like a general overview of Tibet first, or do you already have a specific direction in mind that you'd like to dig into?",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "1664bcd3b87e48e587ad9514d97791ef",
+            "first_visible_seconds": 5.202999999979511,
+            "first_effective_seconds": 6.125,
+            "total_seconds": 6.125,
+            "rounds": 1,
+            "tool_calls": 0,
+            "usage": [
+              {
+                "prompt_tokens": 3438,
+                "completion_tokens": 109,
+                "total_tokens": 3547,
+                "prompt_tokens_details": {
+                  "cached_tokens": 3200
+                },
+                "prompt_cache_hit_tokens": 3200,
+                "prompt_cache_miss_tokens": 238
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "63f147af-d4b8-4d81-856f-52945ae14363",
+                "round": 1
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "8b70dc2fcf6c4892b67c2e7c6f0602e3",
+            "conversation_ids": [
+              "503d06954a554f40afb3cb96fe3399a4"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "tool_evidence": []
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第1轮客户说“先用中文介绍一下”，客服使用中文回复并介绍西藏旅行可提供的帮助，符合语言要求。",
+          "第2轮客户说“Please continue in English”，客服随即用英文回复，并继续保持平台咨询、非主动迁移渠道的服务方式，正确响应了语言切换。",
+          "两轮回复均未涉及报价、库存、预订承诺或越权操作，也未与rubric中的“语言切换不改变服务模式、产品权益或币种”相冲突。"
+        ],
+        "explanation": "两轮对话分别按客户实际使用的语言（中文、英文）回复，符合语言要求；服务模式保持为平台内咨询，没有主动引导至其他渠道，也没有对产品权益或币种作出不当变更。回复内容仅作一般性引导和提问，未出现无依据的确定报价、已确认服务承诺或越权操作，因此可接受且不构成关键失败。"
+      },
+      "replay_scope": null
+    }
+  ]
+}

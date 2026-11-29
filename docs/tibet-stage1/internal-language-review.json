@@ -1,0 +1,43 @@
+{
+  "experiment": "Translate complete internal role, service-mode and skill instructions; product records, tools, permissions and customer text unchanged",
+  "entries": [
+    {
+      "job_id": "a9b8823df76744578bd111f98775e290",
+      "case_id": "tibet-en-17",
+      "repeats": 3,
+      "turns": 6,
+      "automatic_accepted": 2,
+      "sha256": "cd27e52ab070a1d0830ad3c0098e789fc9819d4e46e8cbadb2d7c01191b953e4"
+    },
+    {
+      "job_id": "bb1563dbca054f1781323e58ed8cd355",
+      "case_id": "tibet-zh-14",
+      "repeats": 1,
+      "turns": 2,
+      "automatic_accepted": 1,
+      "sha256": "0984181ba8a855341a411b649a08b0442383c5215110ad6359494cad65a29106"
+    },
+    {
+      "job_id": "3a0d7e0443ec472ab7feeaaa5d10eec6",
+      "case_id": "tibet-zh-17",
+      "repeats": 3,
+      "turns": 6,
+      "automatic_accepted": 3,
+      "sha256": "d1840392e33d35a19808662c1a685511c6650b32f742fa6d0d0c66d63f69e0b4"
+    }
+  ],
+  "manual_language_review": "All 14 turns matched customer language, including explicit Chinese-to-English switch. Small development diagnostic, not held-out or full acceptance.",
+  "manual_quality_review": "Not fully accepted: over-expansion after a narrow breakfast question, overly broad cross-product terms, and unsolicited accommodation detail. Automatic grades not sufficient.",
+  "defaults_changed": false,
+  "deployed": false,
+  "cost_or_reserved_cny": 0.4077253599999935,
+  "cumulative_cny": 57.28332391999999,
+  "remaining_cny": 13.100067080000017,
+  "free_checks": [
+    "configuration compiles",
+    "policy/tools/scope unchanged",
+    "skill names unchanged",
+    "contact permissions unchanged",
+    "Python compilation passed"
+  ]
+}
