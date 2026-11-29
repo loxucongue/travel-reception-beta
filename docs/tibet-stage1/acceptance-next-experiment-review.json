@@ -1,0 +1,65 @@
+{
+  "status": "not_accepted; paid testing held pending budget decision",
+  "scope": "Tibet-first, bilingual, one main Agent; original acceptance criteria unchanged",
+  "reviewed_commit": "ef2f632",
+  "review": {
+    "why": "Several narrow experiments did not produce a candidate that reliably answers the current question in the customer's language using only product evidence. More random prompt edits are not justified.",
+    "checked": [
+      "catalog_runtime.prompt and reception message construction",
+      "context.consultation_state and source_context",
+      "providers.Provider.stream protocol conversion and tool continuation",
+      "Prior focused-context, internal-language, core-method, structured-presentation, bounded-closing, role-objective and Pro comparisons"
+    ],
+    "findings": [
+      "The runtime passes customer messages as user messages and tool results as tool messages. There is no demonstrated customer/tool wire-role swap explaining the language failures.",
+      "Runtime needs, summaries and earlier retrieved results are serialized into the system message with explicit data labels. Their influence on language and unsupported inference is a hypothesis, not an established cause.",
+      "The explicit customer-language instruction already exists. Repeating it is not a new architectural remedy.",
+      "Only DeepSeek credential availability was found in the existing source environment. This is not proof that credentials do not exist elsewhere; secrets were not exported.",
+      "Both Flash and Pro have failed narrow real quality checks. No default-model change is justified by the current evidence."
+    ],
+    "runtime_change": false,
+    "new_paid_calls": 0,
+    "new_test_claim": "None: read-only code/evidence audit and report validation, not a new runtime regression or model acceptance."
+  },
+  "budget": {
+    "authorization_id": "catalog-v2-20261128-additional-30",
+    "additional_authorized_cny": 30,
+    "spent_or_reserved_cny": 27.52841772,
+    "remaining_cny": 2.47158228,
+    "baseline_job": "e79557eac07a47c29bc47042455c97be",
+    "baseline_case_records": 74,
+    "baseline_reception_usage_entries": 247,
+    "baseline_reception_estimate_cny": 2.76058464,
+    "estimate_method": "Sum recorded dialogue metrics.usage at Flash input=2, cache-hit=0.04, completion=8 CNY/million tokens; cache hits subtracted from total prompt tokens.",
+    "estimate_limits": "Historical reception usage only. Excludes evaluator calls, unrecorded failed-request cost and outstanding reservations. Not a guaranteed future price or a complete bill.",
+    "decision": "Remaining funds are below even historical recorded reception usage for the full run. Preserve funds pending user decision; no reduced test suite may be presented as full acceptance."
+  },
+  "next_sequence": [
+    {
+      "step": "Resolve the specific business/source questions already submitted",
+      "why": "Engineering cannot approve disputed entitlements, lead times or reconstruct a current winter itinerary from a retired product.",
+      "evidence": ["business-conflicts.json", "handoff-response-conflict.json", "remaining-visual-daily-review.json"]
+    },
+    {
+      "step": "Freeze the next hypothesis and comparison before any new paid run",
+      "why": "Separate model capability, evidence packaging and task framing instead of changing them together.",
+      "requirements": [
+        "Use identical source snapshot, tool contracts, service mode and customer prefixes on both sides.",
+        "Change one factor only; retain raw failures and compare language, factual grounding, current-question relevance and tool/state correctness.",
+        "Do not add semantic keyword gates, mandatory phrases or generated-answer rewriting.",
+        "Stop an unhelpful candidate rather than repeatedly tuning it against the same examples."
+      ]
+    },
+    {
+      "step": "Run the unchanged full and fresh held-out acceptance only after a promising candidate and sufficient authorized budget exist",
+      "why": "Narrow diagnostic success and automatic evaluator approval cannot establish overall quality.",
+      "requirements": ["40 independent bilingual scenarios", "at least 12 multi-turn conversations", "critical risks repeated three times", "manual review separated from model scoring", "at least 90 percent acceptable and no critical failures"]
+    },
+    {
+      "step": "Test-server deployment and real-entry stability verification after gates pass",
+      "why": "Current code, isolated PostgreSQL and browser successes do not verify the public deployment or neighboring services.",
+      "deployed": false
+    }
+  ],
+  "goal_complete": false
+}
