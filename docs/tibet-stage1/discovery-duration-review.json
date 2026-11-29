@@ -5,7 +5,14 @@
   "unchanged": "The model chooses queries, constraints and preferences. No automatic product selection, range interpretation, customer intent classification or post-generation editing.",
   "tests": {
     "focused": "18 passed in 1.84 seconds",
-    "coverage": ["Known nonmatching duration excluded", "Unknown and inferred duration retained", "Soft preference does not exclude", "Source catalogue remains unchanged", "Existing boolean and ambiguity filtering"]
+    "coverage": [
+      "Known nonmatching duration excluded",
+      "Unknown and inferred duration retained",
+      "Soft preference does not exclude",
+      "Source catalogue remains unchanged",
+      "Existing boolean and ambiguity filtering"
+    ],
+    "full_suite": "276 passed in 90.50 seconds"
   },
   "real_model_validation": "Pending. Running frozen job e79557eac07a47c29bc47042455c97be uses the pre-change process and is not evidence for this change.",
   "business_accepted": false,
