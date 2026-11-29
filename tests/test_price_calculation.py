@@ -47,6 +47,7 @@ def test_migrated_formulas_do_not_double_discount_or_assume_other_party_sizes():
         assert Decimal(offer['amount'])==price.amount==price.calculation.final_amount
         assert Decimal(offer['total'])==price.amount*price.party_min
         assert offer['adjustments_already_included']
+        assert all('quote' not in e for e in offer['calculation']['evidence'])
         assert price.calculation.status=='imported'
     private=next(p for p in formulas if p.product_id=='peach_11d_2027' and p.party_min==4 and p.group_type=='private')
     assert private.amount==Decimal('12980')

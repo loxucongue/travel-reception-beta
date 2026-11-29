@@ -3,10 +3,11 @@ from fastapi import Depends,HTTPException
 from pydantic import BaseModel,ConfigDict,Field
 from typing import Literal
 from copy import deepcopy
+from decimal import Decimal
 from sqlalchemy import select
 from beta.db import Record,put,public
 from beta.domain import DOCUMENT_TYPES as LEGACY_DOCUMENT_TYPES
-from beta.catalog import Catalog, CatalogMaterial
+from beta.catalog import Catalog, CatalogMaterial, PriceAdjustment, PriceCalculation, PriceEligibility
 DOCUMENT_TYPES = {**LEGACY_DOCUMENT_TYPES, "catalog": Catalog}
 
 
@@ -38,6 +39,17 @@ class MaterialMetadata(BaseModel):
     location: str = Field(max_length=500)
     season: str = Field(max_length=500)
     usage_permission: bool | None
+    note: str = Field(min_length=1,max_length=2000)
+
+
+class PriceTerms(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    revision: int
+    base_amount: Decimal = Field(ge=0,allow_inf_nan=False)
+    adjustments: list[PriceAdjustment] = Field(default_factory=list,max_length=30)
+    weekdays: list[int] = Field(default_factory=list)
+    minimum_notice_days: int = Field(ge=0)
+    excluded_dates: list[str] = Field(default_factory=list)
     note: str = Field(min_length=1,max_length=2000)
 
 
@@ -143,6 +155,31 @@ def install(app,user,db_session):
         target=next((item for item in record.payload['materials'] if item['id']==item_id),None)
         if target is None:raise HTTPException(404)
         return material_response(target,catalog=True,preview=True)
+
+    @app.put('/api/domain/catalog/{id}/prices/{item_id}/terms')
+    def price_terms(id:str,item_id:str,body:PriceTerms,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        if not body.note.strip():raise HTTPException(422,'Evidence of price terms required')
+        record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
+        if not record:raise HTTPException(404)
+        if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload first')
+        value=deepcopy(record.payload)
+        target=next((item for item in value['prices'] if item['id']==item_id),None)
+        if target is None:raise HTTPException(404)
+        from beta.domain import Evidence
+        evidence=Evidence(source_id=actor.id,source_kind='operator_review',quote=body.note.strip())
+        try:
+            calculation=PriceCalculation(base_amount=body.base_amount,adjustments=body.adjustments,evidence=[evidence])
+            eligibility=PriceEligibility(weekdays=body.weekdays,minimum_notice_days=body.minimum_notice_days,
+                                         excluded_dates=body.excluded_dates,evidence=[evidence])
+            target.update(calculation=calculation.model_dump(mode='json'),eligibility=eligibility.model_dump(mode='json'),
+                          amount=str(calculation.final_amount),status='imported')
+            value=Catalog.model_validate(value).model_dump(mode='json')
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
+        record.payload=value;record.revision+=1
+        put(db,'audit',{'action':'price_terms','target':id,'item_id':item_id,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
+        db.commit();return public(record)
 
     @app.put('/api/domain/catalog/{id}/materials/{item_id}/metadata')
     def material_metadata(id:str,item_id:str,body:MaterialMetadata,actor=Depends(user),db=Depends(db_session)):

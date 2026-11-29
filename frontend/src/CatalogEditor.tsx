@@ -1,5 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {MaterialReview} from './MaterialReview';
+import {PriceTermsEditor} from './PriceTermsEditor';
 async function api(path:string,method='GET',data?:unknown){
  const r=await fetch('/__reception_beta/api'+path,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
  const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b;
@@ -43,6 +44,7 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <details><summary>原始依据</summary>{item.evidence.map((v:any,i:number)=><blockquote key={i}>{v.source_id} {v.pointer}<br/>{v.quote}</blockquote>)}</details>
  {['approved','conflict','retired'].map(decision=><button key={decision} type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void assetReview(collection,item.id,decision)}>{decision==='approved'?'批准':decision==='conflict'?'标记冲突':'停用'}</button>)}
  {collection==='materials'&&<MaterialReview key={item.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={item} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}
+ {collection==='prices'&&<PriceTermsEditor key={item.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={item} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}
  </fieldset>)}</details>)}
  <button type="button" onClick={()=>void save()}>保存待审核修订</button><button type="button" disabled={dirty||!reviewNote.trim()||entity.facts.some((f:any)=>!['approved','retired'].includes(f.status))} onClick={()=>void review('approved')}>批准条目</button></fieldset>}
  {!catalogs.length&&<p>暂无目录。先新建配置草稿或导入候选资料。</p>}

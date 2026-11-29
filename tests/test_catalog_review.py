@@ -79,3 +79,26 @@ def test_unknown_location_material_cannot_be_approved(env):
         'revision':doc['revision'],'decision':'approved','note':'test'})
     assert result.status_code==409
     assert 'location' in result.json()['detail']
+
+
+def test_price_terms_compute_decimal_preserve_conditions_and_require_review(env):
+    from test_catalog_v2 import price, entity, E
+    from beta.catalog import CatalogFact
+    c=client(env,'reviewer')
+    offer=price(conditions=[CatalogFact(id='season',key='season',value='Special holiday requires confirmation',evidence=[E])])
+    doc=c.post('/api/domain/catalog',json={'data':{'entities':[entity().model_dump(mode='json')],
+        'prices':[offer.model_dump(mode='json')]}}).json()
+    path='/api/domain/catalog/'+doc['id']+'/prices/retail/terms'
+    body={'revision':doc['revision'],'base_amount':'100.10','adjustments':[{'label':'confirmed discount','amount':'-0.20'}],
+        'weekdays':[0,2],'minimum_notice_days':2,'excluded_dates':['2026-12-02'],'note':'Isolated supplier price basis'}
+    assert client(env,'annotator').put(path,json=body).status_code==403
+    assert c.put(path,json={**body,'weekdays':[7]}).status_code==422
+    assert c.put(path,json={**body,'adjustments':[{'label':'invalid','amount':'-999'}]}).status_code==422
+    saved=c.put(path,json=body)
+    assert saved.status_code==200
+    result=saved.json()['data']['prices'][0]
+    assert result['amount']=='99.90'
+    assert result['conditions'][0]['value']=='Special holiday requires confirmation'
+    assert result['status']==result['calculation']['status']==result['eligibility']['status']=='imported'
+    assert result['calculation']['evidence'][0]['source_kind']=='operator_review'
+    assert c.put(path,json=body).status_code==409
