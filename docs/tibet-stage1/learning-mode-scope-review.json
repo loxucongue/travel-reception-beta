@@ -1,0 +1,28 @@
+{
+  "purpose": "防止单一会话的沟通标注自动扩散为所有服务模式的全局规则；主模型仍自主选择方法。",
+  "changes": [
+    "ScopedMethod支持服务模式范围与产品范围交集；范围仅控制方法可用性，不判定客户语义。",
+    "会话生成的技能及案例候选从冻结会话取得服务模式；产品知识仍按原产品事实范围处理。",
+    "运行时方法目录及load_skill同时过滤模式；更换回复语言不改变模式。",
+    "审核对照与标注页面明确说明适用模式，未提供完整模式来源时返回明确错误而非默认全局。",
+    "更新工具契约，旧快照必须重新编译评测，无运行时兼容分支。"
+  ],
+  "review": [
+    "没有强制使用某条技能，没有新增关键词拦截，没有改变联系方式执行政策。",
+    "人工维护的全局技能保留；自动生成的会话经验先以对应模式试验，扩大适用性需要独立审核。",
+    "该变更不能解决候选误归因或删失原事实，既有真实学习质量失败仍未关闭。"
+  ],
+  "validation": {
+    "initial_full_suite": {
+      "passed": 304,
+      "failed": 1,
+      "cause": "Review fixture lacked frozen session mode, plus obsolete global-skill expectation; fixture corrected and explicit missing-mode error test added."
+    },
+    "final_related_tests": 40,
+    "frontend_build": "passed",
+    "paid_calls": 0,
+    "browser": "not_run"
+  },
+  "deployment": "not_deployed",
+  "stability": "Separate local PostgreSQL observation running on frozen pre-change commit 4bb6783; does not validate these learning changes."
+}

@@ -116,7 +116,7 @@ CONTRACTS = {
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),
     'update_trip': (UpdateTrip, 'Save typed travel needs or corrections with customer message evidence. Separate undecided, declined and inferred. Advertisement capacity is not party size.'),
-    'load_skill': (Skill, 'Load a relevant consultation method on demand. Skills contain methods, never product facts or permissions.'),
+    'load_skill': (Skill, 'Load a relevant consultation method on demand. Methods can be restricted to the current service mode and selected entities; both scopes apply. Skills contain methods, never product facts or permissions.'),
     'schedule_followup': (Followup, 'Schedule rehearsal evaluation subject to service mode, contact policy and time windows. No real channel sends.'),
     'handoff': (Reason, 'Record a rehearsal handoff reason; no messages to real advisors.'),
     'wait': (Reason, 'For proactive tasks only: wait when there is no useful new contribution.'),
@@ -143,9 +143,12 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
         if method:
             if method['status'] == 'retired' or (method['status'] != 'approved' and not snapshot['trial_only']):
                 return {'status':'not_applicable', 'reason':'method_not_available'}
-            if not args['entity_ids'] or not set(args['entity_ids']) <= set(method['entity_ids']):
+            if method['service_modes'] and mode not in method['service_modes']:
+                return {'status':'not_applicable', 'reason':'method_service_mode'}
+            if method['entity_ids'] and (not args['entity_ids'] or not set(args['entity_ids']) <= set(method['entity_ids'])):
                 return {'status':'not_applicable', 'reason':'method_scope', 'applicable_entity_ids':method['entity_ids']}
             return {'status':'success', 'instructions':method['instructions'], 'entity_ids':method['entity_ids'],
+                    'service_modes':method['service_modes'],
                     'evidence':method['evidence'], 'trial_candidate':method['status']=='candidate'}
         body = snapshot['config']['skills'].get(args['name'])
         return {'status':'success','instructions':body['instructions']} if body else {'status':'insufficient_data','missing':['skill']}

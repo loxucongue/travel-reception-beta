@@ -24,7 +24,7 @@ def base():
 
 def test_correction_isolated_scoped_and_trial_only():
     source=base();before=copy.deepcopy(source)
-    result=compile_improvement(source,proposal(),'annotation','candidate')
+    result=compile_improvement(source,proposal(),'annotation','candidate',mode='sales')
     assert source==before
     assert result['trial_only']
     fact=result['catalog']['entities'][0]['facts'][0]
@@ -35,28 +35,60 @@ def test_correction_isolated_scoped_and_trial_only():
 
 def test_wrong_scope_uncertain_and_case_are_not_silently_published():
     for p in (proposal(route_ids=['other']),proposal(uncertainties=['needs confirmation']),proposal(change_type='case')):
-        with pytest.raises(ValueError):compile_improvement(base(),p,'a','c')
+        with pytest.raises(ValueError):compile_improvement(base(),p,'a','c',mode='sales')
 
 
 def test_method_changes_skill_not_product():
     source=base()
-    result=compile_improvement(source,proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={}), 'a','c')
+    result=compile_improvement(source,proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={}), 'a','c',mode='sales')
     assert result['catalog']==source['catalog']
-    assert 'candidate_c' in result['config']['skills']
+    assert result['config']['scoped_methods']['candidate_c']['service_modes']==['sales']
+    assert result['config']['skills']==source['config']['skills']
+
+
+def test_annotation_method_is_available_only_in_frozen_service_mode():
+    from beta.catalog_actions import read_call
+    from beta.catalog_runtime import prompt
+    p=proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={})
+    result=compile_improvement(base(),p,'a','c',mode='platform')
+    args={'name':'candidate_c'}
+    assert read_call(result,'load_skill',args,mode='platform')['status']=='success'
+    assert read_call(result,'load_skill',args,mode='sales')['status']=='not_applicable'
+    assert read_call(result,'load_skill',args)['status']=='not_applicable'
+    assert 'candidate_c' in prompt(result,'platform')
+    assert 'candidate_c' not in prompt(result,'sales')
+    view=improvement_review(base(),p,mode='platform')
+    assert list(view['service_modes'])==['platform']
+    assert view['operation']=='add_scoped_method'
+    with pytest.raises(ValueError,match='Unknown annotation service mode'):
+        compile_improvement(base(),p,'a','c',mode='invented')
+
+
+def test_method_requires_both_product_and_mode_and_rejects_unknown_mode():
+    from beta.catalog_actions import read_call
+    p=proposal(category='communication',change_type='case',replaces_facts={})
+    result=compile_improvement(base(),p,'a','c',mode='sales')
+    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['r']},mode='sales')['status']=='success'
+    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['r']},mode='platform')['status']=='not_applicable'
+    assert read_call(result,'load_skill',{'name':'candidate_c'},mode='sales')['status']=='not_applicable'
+    cfg=copy.deepcopy(result['config'])
+    cfg['scoped_methods']['candidate_c']['service_modes']=['invented']
+    with pytest.raises(ValueError,match='unknown service mode'):
+        compile_catalog_release(cfg,result['catalog'],trial=True)
 
 
 def test_nonblocking_observations_do_not_replace_unresolved_evidence():
     p=proposal(review_notes=['Observe whether guests find the explanation useful'])
-    assert compile_improvement(base(),p,'a','c')['trial_only']
+    assert compile_improvement(base(),p,'a','c',mode='sales')['trial_only']
     with pytest.raises(ValueError,match='uncertainties'):
-        compile_improvement(base(),proposal(review_notes=p.review_notes,uncertainties=['Supplier has not confirmed the corrected hotel']),'a','c')
+        compile_improvement(base(),proposal(review_notes=p.review_notes,uncertainties=['Supplier has not confirmed the corrected hotel']),'a','c',mode='sales')
 
 
 def test_review_shows_whole_replacement_not_only_claimed_improvement():
     source=base();fact=source['catalog']['entities'][0]['facts'][0]
     fact['value']='Hotel A; breakfast; transfers; admission tickets'
     before=copy.deepcopy(source)
-    view=improvement_review(source,proposal(proposed_text='Hotel B'))
+    view=improvement_review(source,proposal(proposed_text='Hotel B'),mode='sales')
     assert view['products'][0]['replaced_facts'][0]['value']==fact['value']
     assert view['proposed_text']=='Hotel B'
     assert view['operation']=='replace_selected_facts'
@@ -70,7 +102,7 @@ def test_learning_preserves_dates_and_service_scope():
     f.update(valid_from='2027-03-01',valid_until='2027-04-30')
     f['scope']['service_modes']=['sales']
     before=copy.deepcopy(source)
-    result=compile_improvement(source,proposal(),'a','c')
+    result=compile_improvement(source,proposal(),'a','c',mode='sales')
     corrected=result['catalog']['entities'][0]['facts'][0]
     assert corrected['valid_from']=='2027-03-01' and corrected['valid_until']=='2027-04-30'
     assert corrected['scope']['service_modes']==['sales']
@@ -85,7 +117,7 @@ def test_learning_does_not_turn_nonpublic_fact_into_public_candidate(field,value
     source=base();source['catalog']['entities'][0]['facts'][0][field]=value
     before=copy.deepcopy(source)
     with pytest.raises(ValueError,match='explicit data review'):
-        compile_improvement(source,proposal(),'a','c')
+        compile_improvement(source,proposal(),'a','c',mode='sales')
     assert source==before
 
 
@@ -95,15 +127,15 @@ def test_learning_does_not_merge_distinct_seasonal_conditions():
     second=copy.deepcopy(facts[0]);second.update(id='f2',valid_until='2027-10-31')
     facts.append(second)
     with pytest.raises(ValueError,match='different applicability'):
-        compile_improvement(source,proposal(replaces_facts={'r':['f','f2']}),'a','c')
+        compile_improvement(source,proposal(replaces_facts={'r':['f','f2']}),'a','c',mode='sales')
 
 
 def test_scoped_case_loads_only_for_selected_entities_and_cannot_publish():
     from beta.catalog_actions import read_call
     source=base()
-    result=compile_improvement(source,proposal(change_type='case',replaces_facts={},category='communication'),'a','c')
+    result=compile_improvement(source,proposal(change_type='case',replaces_facts={},category='communication'),'a','c',mode='sales')
     assert result['catalog']==source['catalog']
-    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['r']})['status']=='success'
+    assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['r']},mode='sales')['status']=='success'
     assert read_call(result,'load_skill',{'name':'candidate_c','entity_ids':['other']})['status']=='not_applicable'
     assert read_call(result,'load_skill',{'name':'candidate_c'})['status']=='not_applicable'
     with pytest.raises(ValueError,match='Unreviewed method'):

@@ -79,8 +79,9 @@ def prompt(snapshot, mode):
         json.dumps({'service_mode':service_mode,'skills':[{'name':k,'summary':v['summary']} for k,v in cfg['skills'].items()],
                     'catalogue_context':{'destinations':destinations,
                         'meaning':'Available reference destinations, not customer choices. Product conditions must be read for the relevant option.'},
-                    'scoped_methods':[{'name':k,'summary':v['summary'],'entity_ids':v['entity_ids']}
-                                      for k,v in cfg.get('scoped_methods',{}).items() if v['status']!='retired'],
+                    'scoped_methods':[{'name':k,'summary':v['summary'],'entity_ids':v['entity_ids'],'service_modes':v['service_modes']}
+                                      for k,v in cfg.get('scoped_methods',{}).items() if v['status']!='retired'
+                                      and (not v['service_modes'] or mode in v['service_modes'])],
                     'applicable_rules':resolve_rules(snapshot.get('rules',[]),mode=mode),
                     'enabled_tools':cfg['tools']},ensure_ascii=False)])
 

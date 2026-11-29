@@ -15,7 +15,7 @@ def test_scoped_correction_rejects_missing_fact_without_mutating_source():
     from test_catalog_learning import base,proposal
     source=base();before=copy.deepcopy(source)
     with pytest.raises(ValueError):
-        compile_improvement(source,proposal(replaces_facts={'r':['missing']}),'a','c')
+        compile_improvement(source,proposal(replaces_facts={'r':['missing']}),'a','c',mode='sales')
     assert source==before
 
 
@@ -76,7 +76,7 @@ def test_case_edit_is_compiled_into_immutable_scoped_method():
     from test_catalog_learning import base,proposal
     from beta.learning import compile_improvement
     source=base()
-    trial=compile_improvement(source,proposal(change_type='case',replaces_facts={},category='communication'),'a','c')
+    trial=compile_improvement(source,proposal(change_type='case',replaces_facts={},category='communication'),'a','c',mode='sales')
     cfg=copy.deepcopy(trial['config'])
     cfg['scoped_methods']['candidate_c']['instructions']='Updated reviewed method'
     snapshot=compile_catalog_release(cfg,trial['catalog'],trial=True)

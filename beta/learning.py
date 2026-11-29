@@ -88,6 +88,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "先比较冻结知识、对话及工具证据，区分资料本身错误与正确资料未被恰当使用；选择实际需要改动的层。"
         "知识已正确时保留原事实，可提炼有产品范围的案例或提出待调查的开发任务。"
         "事实纠正必须保留产品范围、来源和待核实项；记忆/执行缺陷生成开发任务。"
+        "沟通方法与案例在标注会话的服务模式内试验，遵循该模式目标；语言不是服务模式。"
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
         "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
     allowed = {e["id"] for e in frozen["events"]}
@@ -108,8 +109,19 @@ async def learn(sessions, job_id, provider_factory=Provider):
         db.commit()
 
 
-def improvement_review(base, proposal):
+def annotation_mode(data):
+    try:
+        mode = data['snapshot']['session']['data']['mode']
+    except (KeyError, TypeError) as exc:
+        raise ValueError('Annotation is missing its frozen service mode; recreate from the source conversation') from exc
+    if not isinstance(mode,str) or not mode:
+        raise ValueError('Annotation has no valid frozen service mode')
+    return mode
+
+
+def improvement_review(base, proposal, *, mode):
     """Exact frozen inputs for human review; no semantic approval or execution."""
+    if mode not in base['config']['modes']:raise ValueError('Unknown annotation service mode')
     entities={e['id']:e for e in base['catalog']['entities']}
     products=[]
     for id in proposal.route_ids:
@@ -121,25 +133,29 @@ def improvement_review(base, proposal):
             'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced]})
     return {'base_digest':base['digest'],'change_type':proposal.change_type,
         'proposed_text':proposal.proposed_text,'products':products,
-        'service_modes':base['config']['modes'],
+        'service_modes':{mode:base['config']['modes'][mode]},
         'existing_skills':base['config']['skills'] if proposal.change_type=='skill' else {},
         'operation':{'knowledge':'replace_selected_facts' if proposal.replaces_facts else 'add_fact',
-                     'skill':'add_global_skill','case':'add_scoped_method','developer_task':'investigation_only'}[proposal.change_type],
+                     'skill':'add_scoped_method','case':'add_scoped_method','developer_task':'investigation_only'}[proposal.change_type],
         'uncertainties':proposal.uncertainties,'review_notes':proposal.review_notes,
         'semantic_review':'pending; compare whole source content and policy, not only the corrected phrase'}
 
 
-def compile_improvement(base, proposal, annotation_id, candidate_id):
+def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
     """Apply only to an isolated trial snapshot; never mutate approved records."""
     from beta.catalog_release import compile_catalog_release
     snapshot = json.loads(json.dumps(base))
+    if mode not in snapshot['config']['modes']:raise ValueError('Unknown annotation service mode')
     if proposal.uncertainties:
         raise ValueError('Resolve candidate uncertainties before constructing an executable trial')
     entities = {e['id']: e for e in snapshot['catalog']['entities']}
     if proposal.change_type == 'skill':
         if proposal.category != 'communication' or proposal.route_ids:
-            raise ValueError('Only unscoped communication methods may change a global skill')
-        snapshot['config']['skills']['candidate_' + candidate_id] = {'summary': proposal.title, 'instructions': proposal.proposed_text}
+            raise ValueError('Route-independent communication methods cannot change product facts')
+        snapshot['config'].setdefault('scoped_methods', {})['candidate_' + candidate_id] = {
+            'summary':proposal.title, 'instructions':proposal.proposed_text,
+            'entity_ids':[], 'service_modes':[mode], 'status':'candidate',
+            'evidence':[{'source_id':annotation_id,'source_kind':'operator_review'}]}
     elif proposal.change_type in ('knowledge', 'case'):
         if not proposal.route_ids or not set(proposal.route_ids) <= entities.keys():
             raise ValueError('Candidate requires explicit existing product scope')
@@ -148,7 +164,7 @@ def compile_improvement(base, proposal, annotation_id, candidate_id):
                 raise ValueError('Cases cannot replace facts')
             snapshot['config'].setdefault('scoped_methods', {})['candidate_' + candidate_id] = {
                 'summary': proposal.title, 'instructions': proposal.proposed_text,
-                'entity_ids': proposal.route_ids, 'status': 'candidate',
+                'entity_ids': proposal.route_ids, 'service_modes':[mode], 'status': 'candidate',
                 'evidence': [{'source_id': annotation_id, 'source_kind': 'operator_review'}]}
             return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
         for entity_id in proposal.route_ids:
@@ -198,7 +214,8 @@ def check_candidate(sessions, job_id):
             try:
                 from beta.annotation_replay import annotated_case
                 replay = annotated_case(annotation.payload)
-                compiled = compile_improvement(original['data'], proposal, annotation.id, candidate.id)
+                compiled = compile_improvement(original['data'], proposal, annotation.id, candidate.id,
+                    mode=annotation_mode(annotation.payload))
             except ValueError as exc:
                 candidate.payload = {**candidate.payload, 'status': 'review_required', 'review_reason': str(exc)}
                 job.status, job.result = 'completed', {**result, 'reason': str(exc)}

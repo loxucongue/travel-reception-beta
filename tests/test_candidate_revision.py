@@ -10,7 +10,7 @@ def fixture(env):
     with env[1]() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('c'),{}))
         annotation=put(db,'annotation',{'scope':[],'route_ids':[],
-            'snapshot':{'release':{'data':release.payload},'events':[{'id':'m'}]}})
+            'snapshot':{'release':{'data':release.payload},'session':{'data':{'mode':'sales'}},'events':[{'id':'m'}]}})
         data=proposal(category='communication',change_type='skill',scope=[],route_ids=[],replaces_facts={}).model_dump()
         candidate=put(db,'candidate',{'proposal':data,'status':'review_required','trial_release_id':'old-trial'},owner=annotation.id)
         db.commit();return candidate.id,candidate.revision,data
@@ -74,11 +74,24 @@ def test_review_comparison_uses_frozen_source_and_is_read_only(env):
     r=reviewer.get(path)
     assert r.status_code==200
     view=r.json()
-    assert view['operation']=='add_global_skill'
+    assert view['operation']=='add_scoped_method'
     assert view['service_modes']['sales']['proactive_contact'] is True
-    assert view['service_modes']['platform']['proactive_contact'] is False
+    assert set(view['service_modes'])=={'sales'}
     assert view['existing_skills']['discovery']['instructions']
     assert view['proposed_text']==data['proposed_text']
     with env[1]() as db:
         assert len(list(db.scalars(select(Record))))==count
         assert db.get(Record,cid).revision==revision
+
+
+def test_missing_annotation_mode_does_not_fall_back_to_global(env):
+    cid,_,_=fixture(env)
+    with env[1]() as db:
+        candidate=db.get(Record,cid)
+        annotation=db.get(Record,candidate.owner)
+        data=deepcopy(annotation.payload)
+        del data['snapshot']['session']
+        annotation.payload=data;db.commit()
+    response=client(env,'reviewer').get('/api/candidates/'+cid+'/comparison')
+    assert response.status_code==422
+    assert 'frozen service mode' in response.json()['detail']

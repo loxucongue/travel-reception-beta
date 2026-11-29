@@ -13,9 +13,16 @@ class ScopedMethod(BaseModel):
     model_config = ConfigDict(extra='forbid')
     summary: str
     instructions: str
-    entity_ids: list[str] = Field(min_length=1)
+    entity_ids: list[str] = Field(default_factory=list)
+    service_modes: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['candidate', 'approved', 'retired'] = 'candidate'
+
+    @model_validator(mode='after')
+    def scoped(self):
+        if not self.entity_ids and not self.service_modes:
+            raise ValueError('A scoped method needs an entity or service-mode scope')
+        return self
 
 
 class SkillDefinition(BaseModel):
@@ -65,6 +72,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
             if rule.key.removeprefix('tool:') not in {'read_catalog','compare_options','quote','present','revise_plan','check_plan','load_skill'}:
                 raise ValueError('This tool has no product scope; use a global or service-mode permission')
     for name, method in cfg['scoped_methods'].items():
+        if set(method['service_modes']) - cfg['modes'].keys():
+            raise ValueError('Method references unknown service mode')
         if name in cfg['skills'] or not set(method['entity_ids']) <= entity_ids:
             raise ValueError('Method name conflict or unknown entity scope')
         if not trial and method['status'] == 'candidate':
