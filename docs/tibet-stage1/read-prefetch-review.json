@@ -1,0 +1,17 @@
+{
+  "purpose": "Start completed pure read calls while provider continues generating, without semantic routing",
+  "limitations": [
+    "Only provider-complete tool events; never partial JSON",
+    "Calls following a state write remain sequential",
+    "OpenAI adapter currently emits calls after completion; early overlap mainly applies to Anthropic block-stop protocol",
+    "No Claude credentials or real speed benchmark: no latency improvement claimed",
+    "Read cancellation discards results; a CPU read already running in a thread may finish without side effects"
+  ],
+  "verification": {
+    "initial_related": "29 passed in 5.06s",
+    "final_full": "229 passed in 71.05s",
+    "additional_single_execution_assertion": "7 passed in 1.40s",
+    "first_full_failure": "228 passed, 1 Windows socketpair WinError 10055 before API request; isolated rerun 5 passed and full rerun 229 passed"
+  },
+  "deployed": false
+}

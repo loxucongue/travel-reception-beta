@@ -1,5 +1,6 @@
 """New-schema rehearsal loop. One model; independent reads parallel, writes ordered."""
 import asyncio
+from contextlib import aclosing
 import json
 import time
 from sqlalchemy import select
@@ -10,6 +11,51 @@ from beta.business_clock import business_now
 from beta.providers import Provider, public_profile, ModelUnavailable
 from beta.execution_guard import current
 from beta.context import source_context
+
+
+async def prefetch_completed_reads(events, snapshot, mode, prepared):
+    """Overlap completed, enabled read calls with generation; never cross a write.
+
+    Provider adapters emit tool events only at a protocol completion boundary.
+    No partial JSON is interpreted here. Results remain speculative until the
+    complete model response and the normal execution/version guard succeed.
+    """
+    tasks = {}
+    index = 0
+    write_seen = False
+
+    async def query(name, arguments):
+        try:
+            return await asyncio.to_thread(read_call, snapshot, name, arguments, mode=mode)
+        except (ValueError, KeyError, TypeError) as exc:
+            return {'status': 'technical_failure', 'reason': str(exc)}
+
+    try:
+        async for event in events:
+            if event['type'] == 'tool':
+                name = event['name']
+                if name not in PURE_READS:
+                    write_seen = True
+                if not write_seen and name in snapshot['config']['tools']:
+                    try:
+                        arguments = json.loads(event['arguments'])
+                    except (ValueError, TypeError):
+                        pass  # Normal execution records the malformed call.
+                    else:
+                        tasks[index] = asyncio.create_task(query(name, arguments))
+                index += 1
+            yield event
+        for i, task in tasks.items():
+            prepared[i] = await task
+    finally:
+        # Read workers have no session/database access or side effects. On a
+        # failed/cancelled stream discard results and collect every task.
+        for task in tasks.values():
+            if not task.done():
+                task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks.values(), return_exceptions=True)
+        await events.aclose()
 
 
 def prompt(snapshot, mode):
@@ -66,25 +112,28 @@ async def reception(sessions, job_id, provider_factory=Provider):
     async with asyncio.timeout(config['policy']['timeout_seconds']):
         for round_index in range(config['policy']['max_rounds']):
             answer=''; calls=[]; continuation={}
-            async for event in provider.stream(system,messages,schemas(config['tools']),config['policy']['max_output_tokens'],config['policy']['timeout_seconds']):
-                with sessions() as db:
-                    job,session=current(db,job_id)
-                    if event['type']=='text':
-                        if first is None: first=time.monotonic()-started
-                        answer+=event['text']
-                        job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
-                    elif event['type']=='tool':
-                        # Provider emits complete calls only. No speculative JSON parsing.
-                        calls.append(event)
-                        job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
-                    elif event['type']=='usage': usages.append(event['usage'])
-                    elif event['type']=='model_metadata':
-                        metadata={**event['metadata'],'round':round_index+1}
-                        model_calls.append(metadata)
-                        put(db,'model_call',{'job_id':job_id,'release_id':session.payload['release_id'],
-                            **metadata},owner=session.id)
-                    elif event['type']=='continuation': continuation=event['data']
-                    db.commit()
+            prefetched = {}
+            events=provider.stream(system,messages,schemas(config['tools']),config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
+            async with aclosing(prefetch_completed_reads(events,snapshot,mode,prefetched)) as stream:
+                async for event in stream:
+                    with sessions() as db:
+                        job,session=current(db,job_id)
+                        if event['type']=='text':
+                            if first is None: first=time.monotonic()-started
+                            answer+=event['text']
+                            job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
+                        elif event['type']=='tool':
+                            # Provider emits complete calls only. No speculative JSON parsing.
+                            calls.append(event)
+                            job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
+                        elif event['type']=='usage': usages.append(event['usage'])
+                        elif event['type']=='model_metadata':
+                            metadata={**event['metadata'],'round':round_index+1}
+                            model_calls.append(metadata)
+                            put(db,'model_call',{'job_id':job_id,'release_id':session.payload['release_id'],
+                                **metadata},owner=session.id)
+                        elif event['type']=='continuation': continuation=event['data']
+                        db.commit()
             if calls:
                 # Tool-bearing rounds are progress, not a completed customer reply.
                 # Preserve them verbatim for audit and model continuation.
@@ -96,7 +145,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         db.commit()
                 messages.append({'role':'assistant','content':answer,**continuation,'tool_calls':[
                     {'id':c['id'],'type':'function','function':{'name':c['name'],'arguments':c['arguments']}} for c in calls]})
-                parsed={}; prepared={}
+                parsed={}; prepared=dict(prefetched)
                 for index,call in enumerate(calls):
                     try: parsed[index]=json.loads(call['arguments'])
                     except (ValueError,TypeError): prepared[index]={'status':'technical_failure','reason':'Invalid JSON parameters; correct arguments'}

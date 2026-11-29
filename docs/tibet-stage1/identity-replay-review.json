@@ -1,0 +1,10 @@
+{
+  "job_id": "00cf9371d7874e129422f5ee1df54112",
+  "manual_review": "All 3 repeats answered in Chinese to English user turns; unacceptable. No language repair claim. Repeat 3 broader product facts still require source-level review; judge is not authoritative business approval.",
+  "returned_model": "deepseek-flash",
+  "diagnostic_only": true,
+  "prompt_changed": false,
+  "turn_cost_and_reserved_cny": 0.37844439999999935,
+  "remaining_cny": 13.948197160000007,
+  "next": "Retain failures; do not repeat whole-suite spending until language and grounding improve. Need controlled alternative model or demonstrated context change."
+}

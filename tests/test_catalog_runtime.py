@@ -9,7 +9,13 @@ from beta.catalog_release import default_configuration,compile_catalog_release
 from beta.catalog_runtime import reception, prompt
 
 
-def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
+def test_full_new_runtime_search_read_and_sourced_reply(tmp_path, monkeypatch):
+    from beta.catalog_actions import read_call
+    reads=[]
+    def observed_read(*args, **kwargs):
+        reads.append(args[1])
+        return read_call(*args, **kwargs)
+    monkeypatch.setattr('beta.catalog_runtime.read_call', observed_read)
     engine=create_engine('sqlite:///'+str(tmp_path/'runtime.db'),connect_args={'check_same_thread':False})
     Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
     evidence={'source_id':'source','source_kind':'business_document'}
@@ -43,6 +49,7 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path):
                 assert any(m.get('content')=='Let me check the available options.' and m.get('tool_calls') for m in messages)
                 yield {'type':'text','text':'We can explore this grassland option.'}
     asyncio.run(reception(sessions,'job',Model))
+    assert sorted(reads)==['read_catalog','search_catalog']
     with sessions() as db:
         job=db.get(Job,'job')
         assert job.status=='completed'
