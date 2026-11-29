@@ -159,10 +159,39 @@ def create_app(url=None):
         db.commit()
         return public(r)
 
+    from beta.learning import Improvement
+
+    class CandidateRevision(BaseModel):
+        model_config=ConfigDict(extra='forbid')
+        revision: int
+        proposal: Improvement
+        reason: str=Field(min_length=10,max_length=2000)
+
+    @app.post('/api/candidates/{id}/revise')
+    def revise_candidate(id:str,body:CandidateRevision,actor=Depends(user),db=Depends(db_session)):
+        require(actor,{'admin','reviewer'})
+        original=record(db,id,'candidate');db.refresh(original,with_for_update=True)
+        if original.revision!=body.revision:raise HTTPException(409,'Candidate changed; reload before revising')
+        if original.payload.get('status') not in ('awaiting_evaluation','evaluation_required','review_required'):
+            raise HTTPException(409,'Resolve conflicts or select an unpublished current candidate')
+        annotation=record(db,original.owner,'annotation')
+        from beta.learning import validate_improvement
+        try:validate_improvement(body.proposal,annotation.payload)
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        revised=put(db,'candidate',{'annotation_id':annotation.id,'status':'awaiting_evaluation',
+            'proposal':body.proposal.model_dump(),'base_digest':annotation.payload['snapshot']['release']['data']['digest'],
+            'revised_from':original.id,'revision_reason':body.reason,'reviser':actor.id},owner=annotation.id)
+        original.payload={**original.payload,'status':'superseded','superseded_by':revised.id};original.revision+=1
+        db.add(Job(kind='candidate_check',dedup_key='check:'+revised.id,owner=revised.id,payload={}))
+        put(db,'audit',{'action':'candidate_revised','source':original.id,'target':revised.id,'reason':body.reason},owner=actor.id)
+        db.commit();return public(revised)
+
     @app.post('/api/candidates/{id}/approve')
     def approve_candidate(id: str, actor=Depends(user), db=Depends(db_session)):
         require(actor, {'admin', 'reviewer'})
         c = record(db, id, 'candidate')
+        db.refresh(c, with_for_update=True)
+        if c.payload.get('status')=='superseded':raise HTTPException(409,'Candidate was replaced; review the new version')
         if not c.payload.get('trial_release_id'):
             raise HTTPException(409, 'Candidate has no trial version; development or conflict review required')
         trial = record(db, c.payload['trial_release_id'], 'release')

@@ -24,3 +24,19 @@ export function ReviewAction({doc,error,refresh}:{doc:any,error:(s:string)=>void
  if(!path)return null;
  return <div><p>请核对完整来源、适用范围及失败项。结构检查通过不代表业务效果通过。</p><button disabled={busy} onClick={async()=>{setBusy(true);try{await api(path);setNotice('审核已记录。');await refresh()}catch(e){error(String(e))}finally{setBusy(false)}}}>确认已核对，批准此项</button>{notice&&<p>{notice}</p>}</div>
 }
+
+export function CandidateRevision({doc,error,onSaved}:{doc:any,error:(s:string)=>void,onSaved:(d:any)=>void}){
+ const [proposal,setProposal]=useState(()=>structuredClone(doc.data.proposal)),[reason,setReason]=useState(''),[busy,setBusy]=useState(false);
+ if(!proposal||!['awaiting_evaluation','evaluation_required','review_required'].includes(doc.data.status))return null;
+ const update=(key:string,value:any)=>setProposal({...proposal,[key]:value});
+ return <section><h3>修订候选并重新评测</h3><p>保留原标注来源，生成新候选。旧候选和评测保留，新内容必须重新检查、评测和审核。</p>
+ <label>改进类型<select value={proposal.change_type} onChange={e=>{const kind=e.target.value;setProposal({...proposal,change_type:kind,category:kind==='knowledge'?'fact':kind==='developer_task'?'context':'communication',route_ids:kind==='skill'?[]:doc.data.proposal.route_ids,replaces_facts:kind==='knowledge'?doc.data.proposal.replaces_facts:{}})}}><option value="knowledge">产品事实</option><option value="skill">通用沟通方法</option><option value="case">限定范围的案例</option><option value="developer_task">开发调查任务</option></select></label>
+ <p>产品范围：{proposal.route_ids.join('、')||'不绑定具体产品'}；来源沿用原标注，不能在这里扩大。</p>
+ <label>标题<input value={proposal.title} onChange={e=>update('title',e.target.value)}/></label>
+ <label>归因与依据<textarea value={proposal.explanation} onChange={e=>update('explanation',e.target.value)}/></label>
+ <label>候选内容<textarea aria-label="修订候选内容" value={proposal.proposed_text} onChange={e=>update('proposed_text',e.target.value)}/></label>
+ <label>尚待核实（每行一项）<textarea value={proposal.uncertainties.join('\n')} onChange={e=>update('uncertainties',e.target.value.split('\n').filter(x=>x.trim()))}/></label>
+ {proposal.validation_variants.map((v:any,i:number)=><fieldset key={i}><legend>{v.kind==='paraphrase'?'换说法测试':'反例测试'}</legend><label>客户各轮发言（每行一轮）<textarea value={v.turns.join('\n')} onChange={e=>update('validation_variants',proposal.validation_variants.map((x:any,j:number)=>j===i?{...x,turns:e.target.value.split('\n')}:x))}/></label><label>判断依据<textarea value={v.rubric} onChange={e=>update('validation_variants',proposal.validation_variants.map((x:any,j:number)=>j===i?{...x,rubric:e.target.value}:x))}/></label></fieldset>)}
+ <label>修订理由<textarea aria-label="候选修订理由" value={reason} onChange={e=>setReason(e.target.value)}/></label>
+ <button disabled={busy||reason.trim().length<10} onClick={async()=>{setBusy(true);try{onSaved(await api(`/candidates/${doc.id}/revise`,{revision:doc.revision,proposal,reason}))}catch(e){error(String(e))}finally{setBusy(false)}}}>保存为新候选</button></section>
+}

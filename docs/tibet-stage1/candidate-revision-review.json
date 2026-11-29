@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "scope": "candidate revision, local isolated rehearsal",
+  "purpose": "Allow reviewers to correct generated candidates without overwriting evidence or reusing old evaluation approval",
+  "verification": {
+    "full_tests_before_final_locks": "225 passed in 70.09s",
+    "related_after_check_lock": "13 passed in 7.24s",
+    "related_after_approval_lock": "6 passed in 6.03s",
+    "frontend_build": "passed",
+    "browser": {
+      "url": "http://127.0.0.1:8028/__reception_beta/",
+      "login": true,
+      "revisions_saved": 2,
+      "cards": 3,
+      "statuses": [
+        "awaiting_evaluation",
+        "superseded",
+        "superseded"
+      ],
+      "visible_alerts": 0,
+      "screenshot": "output/playwright/candidate-revision.png"
+    }
+  },
+  "limitations": [
+    "SQLite checks do not prove PostgreSQL concurrent locking",
+    "No live model evaluation, approval or publication in this browser run",
+    "Generated candidate quality remains unaccepted",
+    "Product scope is retained, not editable in this first revision form"
+  ],
+  "paid_cost": 0,
+  "deployed": false
+}

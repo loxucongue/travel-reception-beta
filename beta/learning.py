@@ -44,6 +44,29 @@ class Improvement(BaseModel):
         return self
 
 
+def validate_improvement(improvement, data):
+    frozen=data["snapshot"]
+    allowed={e["id"] for e in frozen["events"]}
+    routes={e['id']:e for e in frozen['release']['data']['catalog']['entities']}
+    if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
+        raise ValueError('Only a factual knowledge correction can replace product facts')
+    for rid,ids in improvement.replaces_facts.items():
+        if rid not in improvement.route_ids or rid not in routes or not ids or not set(ids)<={f['id'] for f in routes[rid]['facts']}:
+            raise ValueError('Replacement facts must exist in the frozen operator-selected route')
+    if not set(improvement.scope) <= set(data['scope']):
+        raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
+    if not set(improvement.route_ids)<=set(data.get('route_ids',[])):
+        raise ValueError('route_ids must stay inside the operator selected products')
+    if frozen['release']['data']['catalog']['entities'] and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
+        raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
+    if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
+        raise ValueError('Global skills are only for route-independent communication; scoped changes must be knowledge or cases')
+    if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
+        raise ValueError('source_event_ids must reference frozen event IDs')
+    if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
+        raise ValueError('Execution and memory defects require developer_task')
+
+
 async def learn(sessions, job_id, provider_factory=Provider):
     with sessions() as db:
         job = db.get(Job, job_id)
@@ -66,24 +89,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "只返回符合以下JSON schema的对象，无Markdown：" + json.dumps(Improvement.model_json_schema(), ensure_ascii=False))
     allowed = {e["id"] for e in frozen["events"]}
     def validate(improvement):
-        routes={e['id']:e for e in frozen['release']['data']['catalog']['entities']}
-        if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
-            raise ValueError('Only a factual knowledge correction can replace product facts')
-        for rid,ids in improvement.replaces_facts.items():
-            if rid not in improvement.route_ids or rid not in routes or not ids or not set(ids)<={f['id'] for f in routes[rid]['facts']}:
-                raise ValueError('Replacement facts must exist in the frozen operator-selected route')
-        if not set(improvement.scope) <= set(data['scope']):
-            raise ValueError('scope must use only exact allowed values: '+json.dumps(data['scope'],ensure_ascii=False))
-        if not set(improvement.route_ids)<=set(data.get('route_ids',[])):
-            raise ValueError('route_ids must stay inside the operator selected products')
-        if frozen['release']['data']['catalog']['entities'] and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
-            raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
-        if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
-            raise ValueError('Global skills are only for route-independent communication; scoped changes must be knowledge or cases')
-        if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
-            raise ValueError('source_event_ids must reference frozen event IDs')
-        if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
-            raise ValueError('Execution and memory defects require developer_task')
+        validate_improvement(improvement,data)
     schema=Improvement.model_json_schema()
     schema['properties']['scope']['items']['enum']=data['scope']
     if data.get('route_ids'):schema['properties']['route_ids']['items']['enum']=data['route_ids']
@@ -144,6 +150,9 @@ def check_candidate(sessions, job_id):
     with sessions() as db:
         job = db.get(Job, job_id)
         candidate = db.get(Record, job.owner)
+        db.refresh(candidate, with_for_update=True)
+        if candidate.payload.get('status')=='superseded':
+            job.status='cancelled';job.result={'reason':'candidate_superseded'};db.commit();return
         proposal = Improvement.model_validate(candidate.payload["proposal"])
         result = {"structural_valid": True, "real_model_regression": "not_run", "eligible": False,
                   "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"}
