@@ -33,8 +33,13 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     graph=Catalog.model_validate(catalog)
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
-    if not trial and any(e.status in ('imported','conflict') for e in graph.entities):
-        raise ValueError('Unreviewed catalogue cannot enter a published release')
+    if not trial:
+        reviewable = [*graph.entities, *graph.prices, *graph.materials,
+                      *(f for e in graph.entities for f in e.facts),
+                      *(f for p in graph.prices for f in p.conditions)]
+        pending = [item.id for item in reviewable if item.status in ('imported', 'conflict')]
+        if pending:
+            raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
     body={'schema_version':2,'config':cfg,'catalog':graph.model_dump(mode='json'),
           'rules':compile_rules(graph.rules),'model_spec':public_profile(cfg['provider']),'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
