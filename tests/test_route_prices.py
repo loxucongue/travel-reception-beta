@@ -3,7 +3,7 @@ from datetime import date
 from pathlib import Path
 import pytest
 from beta.pricing import quote_offers
-from beta.config import compile_release,seed_config
+from beta.catalog_release import compile_catalog_release,default_configuration
 
 TODAY=date(2026,11,25)
 CAT=json.loads(Path('seed/catalog.json').read_text(encoding='utf8'))
@@ -57,14 +57,13 @@ def test_overview_private_and_shared_arithmetic_are_distinct():
     assert not quote('tibet_overview_10d','2027-10-19',5,'private')['offers']
 
 
-def test_release_children_are_bound_to_route_and_immutable():
-    route=copy.deepcopy(CAT['routes'][0]);route['material_ids']=[]
-    # Remove source module material refs consistently for this isolated fixture.
-    for module in route['modules']:module['material_ids']=[]
-    cfg=seed_config();cfg['destinations']=route['destinations'];cfg['route_ids']=['r']
-    offers=[{'id':o['id'],'data':copy.deepcopy(o)} for o in CAT['offers'] if o['id'] in route['offer_ids']]
-    snap=compile_release(cfg,[],[{'id':'r','data':route}],offers=offers,trial=True)
-    offers[0]['data']['per_person']='1'
-    assert snap['offers'][0]['data']['per_person']!='1'
-    offers[0]['data']['route_id']='other'
-    with pytest.raises(ValueError,match='scope'):compile_release(cfg,[],[{'id':'r','data':route}],offers=offers,trial=True)
+def test_release_prices_are_bound_to_product_and_immutable():
+    from test_price_eligibility import graph
+    catalog=graph().model_dump(mode='json')
+    cfg=default_configuration('catalog')
+    snap=compile_catalog_release(cfg,catalog)
+    catalog['prices'][0]['amount']='1'
+    assert snap['catalog']['prices'][0]['amount']!='1'
+    catalog['prices'][0]['product_id']='absent'
+    with pytest.raises(ValueError,match='mismatch'):
+        compile_catalog_release(cfg,catalog)

@@ -188,3 +188,12 @@ def test_unknown_product_rule_cannot_enter_release():
         'scope':{'product_ids':['absent']},'evidence':[{'source_id':'s','source_kind':'business_document'}]}
     with pytest.raises(ValueError,match='unknown product'):
         compile_catalog_release(cfg,{'rules':[rule]})
+
+
+def test_invalid_policy_timezone_cannot_compile():
+    cfg=default_configuration('catalog')
+    cfg['policy']['timezone']='Not/A-Timezone'
+    with pytest.raises(ValueError,match='Unknown policy timezone'):
+        compile_catalog_release(cfg,{})
+    cfg['policy']['timezone']='Asia/Shanghai'
+    assert compile_catalog_release(cfg,{})['config']['policy']['timezone']=='Asia/Shanghai'

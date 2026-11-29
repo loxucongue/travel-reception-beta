@@ -1,0 +1,44 @@
+{
+  "purpose": "Remove superseded execution/compiler and scripts after migrating boundary coverage",
+  "deleted": [
+    "beta/tools.py",
+    "scripts/enable_rehearsal_models.py",
+    "scripts/provision_models.py",
+    "scripts/full_route_acceptance.py",
+    "scripts/real_acceptance.py",
+    "scripts/real_learning.py",
+    "scripts/replay_summary_failure.py",
+    "scripts/scoped_learning_acceptance.py"
+  ],
+  "compiler": "beta/config.py retains Mode, Policy, digest only; compile_catalog_release is the sole compiler",
+  "replacements": {
+    "reception": "beta/catalog_runtime.py and beta/catalog_execution.py",
+    "configuration": "beta/catalog_release.py",
+    "paid_evaluation": "scripts/tibet_acceptance.py and scripts/replay_rehearsal_case.py via beta/evaluation.py",
+    "learning": "beta/learning.py via authenticated annotation workflow",
+    "budget": "scripts/rehearsal_environment.py validates existing cumulative ledger without resetting it"
+  },
+  "test_mapping": {
+    "imported_immutable_graph": "test_domain_catalog.py",
+    "missing_correction_source": "test_product_evidence.py and test_catalog_learning.py",
+    "plan_conflict_and_selection_unchanged": "test_product_evidence.py",
+    "compiled_model_identity_and_scoped_method_snapshot": "test_product_evidence.py",
+    "price_product_scope_and_snapshot": "test_route_prices.py",
+    "invalid_timezone": "test_boundaries.py"
+  },
+  "verification": {
+    "pre_delete_migrated": "26 passed in 6.75s",
+    "post_delete_full": "214 passed in 58.85s before added timezone test",
+    "post_timezone_related": "40 passed in 14.24s"
+  },
+  "remaining": [
+    "beta/pricing.py is still used only by old price tests; migrate data coverage then remove",
+    "offline original-data import structures retained",
+    "freeze_tibet_stage0.py contains historical entrypoint strings, not executable old imports",
+    "real language quality and learning validation incomplete",
+    "No model provisioning on server yet; final deployment must preserve one authorized budget source"
+  ],
+  "paid_calls": 0,
+  "database_changes": false,
+  "deployment": false
+}

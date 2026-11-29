@@ -4,9 +4,8 @@ import pytest
 from beta.domain import Claim,TripNeeds,Evidence,Offer,Route
 from beta.catalog_import import normalize_route,build_catalog
 from beta.price_import import extract_offers
-from beta.config import compile_release,seed_config
+from beta.catalog_release import compile_catalog_release,default_configuration
 from beta.db import Base,Record,factory,put
-from beta.tools import Tools
 from test_boundaries import env,client,create_session
 
 
@@ -49,15 +48,19 @@ def test_price_migration_preserves_years_discounts_and_winter_intersection():
 
 
 def test_route_snapshot_is_immutable_and_imported_is_not_approved():
-    r=normalize_route('seed/legacy/1/beijing_micro_5d/route-package.json','seed/legacy').model_dump(mode='json')
-    cfg=seed_config();cfg['route_ids']=['record-id']
-    routes=[{'id':'record-id','data':r}]
-    with pytest.raises(ValueError,match='review'):compile_release(cfg,[],routes)
-    snapshot=compile_release(cfg,[],routes,trial=True)
-    r['facts'][0]['text']='changed'
-    assert snapshot['routes'][0]['data']['facts'][0]['text']!='changed'
+    graph=json.loads(Path('seed/tibet-v2/catalog.json').read_text(encoding='utf8'))
+    cfg=default_configuration('catalog')
+    with pytest.raises(ValueError,match='Unreviewed'):
+        compile_catalog_release(cfg,graph)
+    snapshot=compile_catalog_release(cfg,graph,trial=True)
+    original=snapshot['catalog']['entities'][0]['names'].copy()
+    graph['entities'][0]['names']={'en':'changed'}
+    assert snapshot['catalog']['entities'][0]['names']==original
     assert snapshot['trial_only'] is True
-    with pytest.raises(ValueError,match='references'):compile_release(cfg,[],[],trial=True)
+    route=next(e for e in graph['entities'] if e['kind']=='route')
+    route['module_ids']=['absent']
+    with pytest.raises(ValueError,match='reference'):
+        compile_catalog_release(cfg,graph,trial=True)
 
 
 def test_catalog_edit_roles_revisions_and_reviews(env):
