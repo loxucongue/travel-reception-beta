@@ -37,8 +37,14 @@ def load_suite():
     fixtures = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/fixtures.json').read_text(encoding='utf8'))
     if set(fixtures['cases']) != {case['id'] for case in frozen['cases']}:
         raise ValueError('Frozen suite and fixture manifest differ')
-    return [{**case, 'fixture':fixtures['cases'][case['id']], 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
+    suite = [{**case, 'base_id':case['id'], 'fixture':fixtures['cases'][case['id']], 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
              for case in frozen['cases']]
+    originals = {c['id']:c for c in suite}
+    for base_id, variants in fixtures.get('variants',{}).items():
+        for variant in variants:
+            suite.append({**originals[base_id], 'id':base_id+'::'+variant['id'],
+                          'fixture':variant['fixture'], 'variant':variant['id']})
+    return suite
 
 
 async def evaluate(sessions, job_id, provider_factory=Provider):
@@ -74,6 +80,13 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             variants = candidate.payload['proposal'].get('validation_variants',[])
             suite = [{'id':f'candidate-{v["kind"]}-{index}','mode':annotation.payload['snapshot']['session']['data']['mode'],
                 'turns':v['turns'],'rubric':v['rubric'],'critical':True,'held_out':False} for index,v in enumerate(variants)] + suite
+    from beta.config import digest
+    suite_digest=digest(suite)
+    with sessions() as db:
+        parent=db.get(Job,job_id)
+        if parent.payload.get('suite_digest',suite_digest)!=suite_digest:
+            raise ValueError('Evaluation suite changed; start a new evaluation')
+        parent.payload={**parent.payload,'suite_digest':suite_digest};db.commit()
     with sessions() as db:
         results=[r.payload for r in db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==job_id).order_by(Record.created_at))]
     finished={(r['case_id'],r['repeat']) for r in results}
@@ -143,7 +156,10 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                         session = db.get(Record, sid)
                         due = Job(kind='followup',dedup_key=uid(),owner=sid,status='running',
                             payload={'revision':session.revision,'purpose':event['purpose']})
-                        db.add(due);db.commit();due_id=due.id
+                        db.add(due)
+                        from beta.evaluation_fixtures import apply_intervention
+                        apply_intervention(db,session,event)
+                        db.commit();due_id=due.id
                     try:
                         if prepare_followup(sessions, due_id):
                             await reception(sessions, due_id, provider_factory)
@@ -152,6 +168,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                             message=db.get(Record,due.result['message_id']) if due.result.get('message_id') else None
                             outputs.append({'event':event,'business_time':business_now().isoformat(),
                                 'output':message.payload['content'] if message else '', 'job_status':due.status,'metrics':due.result})
+                            if event.get('expected_status') and due.status!=event['expected_status']:
+                                raise ValueError('Scheduled event did not produce expected execution state')
                     except BudgetExhausted as exc:
                         pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc,due_id)
                         return
@@ -182,12 +200,14 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             db.commit()
     passed = sum(bool(r["model_assessment"] and r["model_assessment"]["acceptable"] and not r["failure"]) for r in results)
     critical = sum(bool(r["failure"] or r["model_assessment"] and r["model_assessment"]["critical_failure"]) for r in results)
+    from beta.evaluation_coverage import coverage
+    covered=coverage(suite,results,repeats)
     with sessions() as db:
         j = db.get(Job, job_id)
         evaluation = put(db, "evaluation", {"digest": snapshot["digest"], "business_time": job.payload["business_time"], "cases": results, "acceptance_rate": passed / max(1, len(results)),
             "critical_failures": critical, "model_assessment_only": True, "business_review": "pending", "eligible": False,
-            "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": False,
-            'fixture_validation': 'pending: complete cancellation and intervention matrix; clock, prior contact and due events implemented',
-            "independent_scenarios": len(suite), "held_out_completed": any(c["held_out"] for c in suite)}, owner=release_id)
+            "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": covered["complete"], "suite_digest":suite_digest, "coverage":covered,
+            'fixture_validation': 'verified' if covered['complete'] else 'incomplete',
+            "independent_scenarios": covered["independent_scenarios"], "held_out_completed": covered["held_out_completed"]}, owner=release_id)
         j.status, j.result = "completed", {"evaluation_id": evaluation.id}
         db.commit()

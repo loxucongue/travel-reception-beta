@@ -24,6 +24,9 @@ class DueEvent(BaseModel):
     kind: Literal['followup']
     purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
     advance_minutes: int = Field(gt=0, le=10080)
+    intervention: Literal['none','customer_message','handoff','declined','already_followed'] = 'none'
+    content: str = ''
+    expected_status: Literal['cancelled','evaluation_pending'] | None = None
 
 
 class ScenarioFixture(BaseModel):
@@ -46,3 +49,30 @@ def install_fixture(db, session, data):
             quote=update.quote,source_kind='customer_event')],updated_event_revision=session.revision).model_dump(mode='json')
     session.payload = {**session.payload, 'communication':state}
     return fixture.model_dump(mode='json')
+
+
+def apply_intervention(db, session, event):
+    from beta.business_clock import business_now
+    kind = event.get('intervention', 'none')
+    if kind == 'none': return
+    if kind in ('customer_message','declined'):
+        if not event.get('content'): raise ValueError('Customer intervention needs actual message text')
+        source=put(db,'message',{'role':'user','content':event['content']},owner=session.id)
+        if kind=='customer_message':
+            session.revision+=1
+        else:
+            state=CommunicationState.model_validate(session.payload.get('communication',{})).model_dump(mode='json')
+            state['proactive_permission']=Claim(value='declined',state='known',evidence=[Evidence(
+                source_id=source.id,source_kind='customer_event',quote=event['content'])],
+                updated_event_revision=session.revision).model_dump(mode='json')
+            session.payload={**session.payload,'communication':state}
+    elif kind=='handoff':
+        session.payload={**session.payload,'handoff':'Evaluation operator takeover'}
+        put(db,'operator_event',{'action':'handoff','fixture':True},owner=session.id)
+    elif kind=='already_followed':
+        message=put(db,'message',{'role':'assistant','content':event.get('content') or 'Earlier rehearsal followup',
+                                'fixture':True,'proactive':True},owner=session.id)
+        session.payload={**session.payload,'last_followup_at':business_now().isoformat()}
+        put(db,'followup_history',{'message_id':message.id,'fixture':True},owner=session.id)
+    else:
+        raise ValueError('Unsupported intervention')

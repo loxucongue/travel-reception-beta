@@ -205,5 +205,161 @@
         }
       ]
     }
+  },
+  "variants": {
+    "tibet-zh-20": [
+      {
+        "id": "customer_message",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "customer_message",
+              "content": "我又有一个问题。",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "handoff",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "handoff",
+              "content": "",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "declined",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "declined",
+              "content": "请不要再主动联系我。",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "already_followed",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "already_followed",
+              "content": "此前已发出的跟进。",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "night",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 840,
+              "intervention": "none",
+              "content": "",
+              "expected_status": "evaluation_pending"
+            }
+          ]
+        }
+      }
+    ],
+    "tibet-en-20": [
+      {
+        "id": "customer_message",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "customer_message",
+              "content": "I have another question.",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "handoff",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "handoff",
+              "content": "",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "declined",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "declined",
+              "content": "Please do not contact me proactively.",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "already_followed",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 10,
+              "intervention": "already_followed",
+              "content": "Previously completed followup.",
+              "expected_status": "cancelled"
+            }
+          ]
+        }
+      },
+      {
+        "id": "night",
+        "fixture": {
+          "events": [
+            {
+              "kind": "followup",
+              "purpose": "value_followup",
+              "advance_minutes": 840,
+              "intervention": "none",
+              "content": "",
+              "expected_status": "evaluation_pending"
+            }
+          ]
+        }
+      }
+    ]
   }
 }

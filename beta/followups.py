@@ -30,7 +30,7 @@ def prepare_followup(sessions, job_id):
             elif same_day or not policy['daily_followups'] or (job.payload['purpose'] == 'contact_invitation' and not config['modes'][session.payload['mode']]['proactive_contact']):
                 job.status = 'cancelled'; job.result = {'sent':False, 'reason':'current_policy'}
             elif quiet:
-                job.status = 'scheduled'; job.available_at = business_now() + timedelta(minutes=30); job.lease_until = None
+                job.status = 'evaluation_pending' if session.payload.get('evaluation') else 'scheduled'; job.available_at = business_now() + timedelta(minutes=30); job.lease_until = None
             else:
                 ready = True
         db.commit()

@@ -65,3 +65,22 @@ def test_budget_exhaustion_preserves_incomplete_case_and_stops_batch(env,monkeyp
         assert not list(db.scalars(select(Record).where(Record.kind.in_(['evaluation','evaluation_case']))))
         partial=db.scalar(select(Record).where(Record.kind=='evaluation_incomplete',Record.owner==jid)).payload
         assert not partial['complete'] and len(partial['dialogue'])==(exhaust_at=='judge')
+
+
+def test_complete_suite_requires_actual_matrix_and_every_repetition():
+    from beta.evaluation import load_suite
+    from beta.evaluation_coverage import coverage
+    from beta.evaluation_fixtures import DueEvent
+    suite=load_suite()
+    results=[{'case_id':c['id'],'repeat':r,'failure':None,'model_assessment':{'acceptable':True},
+              'dialogue':[{'event':DueEvent.model_validate(e).model_dump()} for e in c['fixture']['events']]}
+             for c in suite for r in range(3 if c['critical'] else 1)]
+    assert coverage(suite,results,3)['complete']
+    assert not coverage(suite,results[:-1],3)['complete']
+    assert not coverage(suite,results,1)['complete']
+    broken=[dict(r) for r in results]
+    next(r for r in broken if '::handoff' in r['case_id'])['dialogue']=[]
+    assert not coverage(suite,broken,3)['complete']
+    failed=[dict(r) for r in results]
+    failed[0]['failure']='Model request failed'
+    assert not coverage(suite,failed,3)['complete']
