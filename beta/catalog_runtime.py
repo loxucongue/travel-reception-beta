@@ -109,6 +109,15 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 except (ValueError,KeyError,TypeError) as exc:
                                     db.rollback();job,session=current(db,job_id)
                                     result={'status':'technical_failure','reason':str(exc)}
+                            # The executor persists successful invocations. Rejected
+                            # calls are equally important evidence for debugging and
+                            # evaluation; preserve their exact input and outcome too.
+                            trace_id=f'{job_id}:{round_index}:{i}'
+                            if db.get(Record,trace_id) is None:
+                                put(db,'tool',{'name':call['name'],
+                                    'arguments':parsed.get(i,call['arguments']),
+                                    'result':result,'release_digest':snapshot['digest']},
+                                    owner=session.id,id=trace_id)
                             if first_effective is None and result.get('status')=='success': first_effective=time.monotonic()-started
                             if result.get('status') == 'success' and (call['name'] == 'handoff' or (followup and call['name'] == 'wait')):
                                 # These are completed decisions, not prompts to generate a customer message.

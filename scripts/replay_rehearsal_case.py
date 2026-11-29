@@ -1,0 +1,61 @@
+"""Explicit diagnostic of a frozen case/release; never counts as the full suite."""
+import argparse
+import asyncio
+import json
+import os
+import sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from sqlalchemy import select
+from beta.db import Record, Job, uid
+from scripts.rehearsal_environment import environment
+import beta.evaluation as evaluation
+
+
+async def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--source-job',required=True)
+    parser.add_argument('--case',required=True)
+    parser.add_argument('--run',action='store_true')
+    args=parser.parse_args()
+    cases=[c for c in evaluation.load_suite() if c['id']==args.case]
+    if len(cases)!=1:raise ValueError('Choose one frozen scenario ID')
+    if not args.run:
+        print(json.dumps({'case':args.case,'paid_calls':False}));return
+    sessions=environment()
+    with sessions() as db:
+        running=db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1))
+        if running:raise ValueError('Another evaluation is still running; do not start competing paid batches')
+        source=db.get(Job,args.source_job)
+        release=db.get(Record,source.payload['release_id'])
+        profile=release.payload['config']['provider']
+        spec=release.payload['model_spec']
+        profiles=json.loads(os.environ['MODEL_PROFILES'])
+        for field in ('thinking','reasoning_effort'):
+            if spec.get(field) is not None:profiles[profile][field]=spec[field]
+            else:profiles[profile].pop(field,None)
+        profiles['judge']={**profiles[profile],'thinking':'disabled'}
+        os.environ['MODEL_PROFILES']=json.dumps(profiles)
+        job=Job(kind='evaluation',dedup_key=uid(),owner='targeted-replay',status='running',payload={
+            'release_id':release.id,'judge_provider':'judge','critical_repeats':3,
+            'business_time':source.payload['business_time'],'diagnostic_only':True,
+            'source_job':source.id,'source_case':args.case})
+        db.add(job);db.commit();jid=job.id
+    # Use the same input fixture and immutable release, a fresh isolated session,
+    # and new runtime code. The original failure remains intact.
+    evaluation.load_suite=lambda:cases
+    pointer=ROOT/'private/targeted-replay.json'
+    pointer.write_text(json.dumps({'job_id':jid,'source_job':args.source_job,'case':args.case}),encoding='utf8')
+    print(json.dumps({'job_id':jid,'case':args.case}),flush=True)
+    await evaluation.evaluate(sessions,jid)
+    with sessions() as db:
+        result=db.get(Job,jid)
+        rows=[r.payload for r in db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid))]
+        report={'diagnostic_only':True,'job_id':jid,'status':result.status,'result':result.result,'cases':rows}
+    path=ROOT/'docs/tibet-stage1'/('targeted-replay-'+jid+'.json')
+    path.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({'path':str(path),'status':report['status']}))
+
+
+if __name__=='__main__':asyncio.run(main())

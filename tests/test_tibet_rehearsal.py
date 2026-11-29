@@ -17,6 +17,9 @@ def test_full_rehearsal_is_source_checked_without_approving_originals():
     winter=next(e for e in graph.entities if e.id=='tibet_winter_8d')
     conflict=next(f for f in winter.facts if f.id=='tibet_winter_8d.followup_20261019_tea-0')
     assert conflict.status=='conflict'
+    for product in ('tibet_essence_8d','tibet_linzhi_8d','tibet_overview_10d'):
+        fact=next(f for e in graph.entities if e.id==product for f in e.facts if f.id==product+'.booking-1')
+        assert fact.status=='conflict'
     pending=set(map(tuple,report['pending_embedded_price_facts']))
     assert not pending
     assert graph.financial_terms and all(t.status=='imported' for t in graph.financial_terms)
