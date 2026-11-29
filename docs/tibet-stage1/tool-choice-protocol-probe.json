@@ -1,0 +1,128 @@
+{
+  "synthetic_data": true,
+  "business_acceptance": false,
+  "cases": [
+    {
+      "thinking": "enabled",
+      "tool_history": false,
+      "text": "Product A has a documented visit to a museum. Product B’s visits are not documented. Therefore, no comparison of visits can be made, and missing details for Product B cannot be guessed.",
+      "calls": [],
+      "usage": [
+        {
+          "prompt_tokens": 78,
+          "completion_tokens": 90,
+          "total_tokens": 168,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 50
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 78
+        }
+      ],
+      "metadata": [
+        {
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "response_id": "77b2fbff-3e17-4d8b-9b41-cd7b3cfbd068"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "thinking": "enabled",
+      "tool_history": true,
+      "text": "Based on the available records, Product A has a documented visit to a museum. Product B has no documented visits. Because Product B’s visit information is missing, a full comparison cannot be made without guessing.",
+      "calls": [],
+      "usage": [
+        {
+          "prompt_tokens": 132,
+          "completion_tokens": 109,
+          "total_tokens": 241,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 66
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 132
+        }
+      ],
+      "metadata": [
+        {
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "response_id": "242077d2-7413-489f-a520-7cc0c9795e2b"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "thinking": "disabled",
+      "tool_history": false,
+      "text": "Product A has a documented visit to a museum. Product B has no documented visits.",
+      "calls": [],
+      "usage": [
+        {
+          "prompt_tokens": 53,
+          "completion_tokens": 17,
+          "total_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 53
+        }
+      ],
+      "metadata": [
+        {
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "response_id": "dcb8045d-6835-456d-94f0-aa3ffd3d9a8d"
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "thinking": "disabled",
+      "tool_history": true,
+      "text": "I can’t compare their documented visits from the available records.\n\n- **Product A:** documented association: museum. The number/details of visits are not provided in the record I retrieved.\n- **Product B:** visits are explicitly **not documented**.\n\nSo there is no documented visit data for B to compare against A, and A’s visit details are not available in the records I can access.",
+      "calls": [],
+      "usage": [
+        {
+          "prompt_tokens": 100,
+          "completion_tokens": 79,
+          "total_tokens": 179,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 100
+        }
+      ],
+      "metadata": [
+        {
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "response_id": "634e07e1-7f76-41c7-b272-b4cbd267fe0a"
+        }
+      ],
+      "status": "completed"
+    }
+  ],
+  "review": {
+    "protocol": "All four minimal synthetic requests completed with text and no tool events or DSML markup. This disproves a universal failure of tool_choice none in the configured adapter.",
+    "quality": "One minimal non-thinking answer adds an unnecessary interpretation of visit counts; protocol success is not business correctness.",
+    "full_context_non_thinking_job": "bbc0203d8bf94f3f8833eb91603d44e1",
+    "full_context_result": "Normal English partial answer, no markup in this sample; verbose, comparison still incomplete and ends by asking preferences already unnecessary to the original task.",
+    "causal_limit": "Single full-context contrast is not a controlled repeated replay of identical generated intermediate results. Thinking mode cannot be established as sole cause.",
+    "decision": "Keep bounded closing disabled; do not change global thinking mode or strip output text. No deployment.",
+    "references": [
+      "https://api-docs.deepseek.com/guides/thinking_mode/",
+      "https://api-docs.deepseek.com/guides/tool_calls/"
+    ]
+  }
+}
