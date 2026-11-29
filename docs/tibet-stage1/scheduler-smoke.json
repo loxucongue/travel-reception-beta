@@ -1,0 +1,32 @@
+{
+  "synthetic_provider": true,
+  "database": "isolated SQLite",
+  "seconds_requested": 15,
+  "source_commit": "e7e630567056b47b417ab37d11b95f275d579e67",
+  "complete": true,
+  "pid": 69648,
+  "limitations": [
+    "Not real model quality or latency",
+    "Not PostgreSQL concurrency",
+    "Not public HTTP/SSE acceptance"
+  ],
+  "elapsed_seconds": 15.01500000001397,
+  "errors": [],
+  "submitted": 10,
+  "terminal_counts": {
+    "completed": 10
+  },
+  "no_lost_tasks": true,
+  "duplicate_replies": false,
+  "max_running_reception": 2,
+  "max_running_background": 1,
+  "observed_two_plus_background": true,
+  "peak_rss_bytes": 72728576,
+  "synthetic_latency_seconds": {
+    "50": 1.8900000000139698,
+    "95": 2.109000000054948,
+    "99": 2.109000000054948
+  },
+  "passed": true,
+  "note": "15-second smoke only; long observation pending. Final script also accounts for automatic summaries and legitimate stale-summary cancellation."
+}
