@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "file": "tibet-learning-probe-df166d11d9c64b2e808026b01beae8c9.json",
+      "sha256": "9dc65c048354e01c0818c926a7885496fa754b2648e2538160d88954058829b9",
+      "cost": 0.033399520000003236
+    },
+    {
+      "file": "tibet-learning-probe-ed46472c6c344b96b2240642571ebfbd.json",
+      "sha256": "4b3eabd31d6b7befbd8d4a8ed51f3e1b856715c04df0b4379e20cafd7b70fdec",
+      "cost": 0.013468000000003144
+    }
+  ],
+  "total_cost_cny": 0.04686752000000638,
+  "passed": false,
+  "scope": "Three synthetic annotations grounded in one source-verified Tibet fact; real model candidate generation only",
+  "findings": [
+    {
+      "case": "fact",
+      "result": "reject",
+      "reason": "Correct source treated as knowledge replacement; consultation method mixed into fact. Retest recognized use defect but still proposed knowledge replacement."
+    },
+    {
+      "case": "communication",
+      "result": "reject",
+      "reason": "Global skill candidate embeds route-specific inclusions; uncertainties held it for review."
+    },
+    {
+      "case": "context",
+      "result": "direction_only",
+      "reason": "Developer task correctly chosen, but root cause is unproven; requires actual state and runtime evidence."
+    }
+  ],
+  "trial_and_publication": "All candidates remained review_required; no candidate effects evaluation or publication",
+  "prompt_experiment": "One source-correctness distinction added for retest, ineffective, reverted",
+  "next": "Review candidate fact/method diff presentation and generation design; do not auto-approve by structural validity"
+}

@@ -1,0 +1,82 @@
+{
+  "synthetic_annotations": true,
+  "source_route": "peach_11d_2027",
+  "source_fact": "route.11.price-3",
+  "release_id": "821c8c9ce53f40c097ed6a2261609e20",
+  "results": [
+    {
+      "case": "fact",
+      "job_id": "ee6a45212e754dda8ae002dbc1542f39",
+      "candidate": {
+        "id": "9381468197994d099ace4959697a61b7",
+        "kind": "candidate",
+        "owner": "befef747630e4ffdaa256bac72f9fbf1",
+        "revision": 1,
+        "created_at": "2026-11-29T05:12:52.672344+00:00",
+        "data": {
+          "annotation_id": "befef747630e4ffdaa256bac72f9fbf1",
+          "status": "review_required",
+          "proposal": {
+            "category": "fact",
+            "title": "酒店早餐属于该线路费用包含项",
+            "explanation": "冻结资料中 peach_11d_2027 的费用事实（route.11.price-3）原文写明“包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票”，酒店早餐明确列在包含项内。实际回复“酒店早餐不包含”与该原件相反，属资料内容有误或缺失之外的资料正确但未被正确使用？经对照：资料本身正确且完整，问题在于回复未按原件解释，因此这是资料使用缺陷，不是知识缺失。但本次需纠正的是产品事实口径的误述，故以知识候选固化该线路的费用包含范围，并注明来源与待核实项，供日后回复核对；价格数值和其他费用项不在此改动。",
+            "change_type": "knowledge",
+            "proposed_text": "线路 peach_11d_2027（2027 林芝桃花＋珠峰 11 日）的费用包含项以原件为准：入藏函、车、导游、司机、保险、住宿、酒店早餐、门票。回答“是否含酒店早餐”时，应据此说明该线路含酒店早餐；来源为 route-package.json 的 knowledge_facts/7 原文。此包含说明仅适用于 peach_11d_2027 这一线路，不得外推为全西藏或其他线路的通用规则；不含价格金额、具体酒店名称、早餐形式与餐标、单房差及不含项，以上均为待核实项，未获原件前不作补充。",
+            "source_event_ids": [
+              "30ce79c1242e46479147c29c66d0c249",
+              "e20781ced36347cc892e8d3669f80c3c"
+            ],
+            "scope": [],
+            "route_ids": [
+              "peach_11d_2027"
+            ],
+            "replaces_facts": {
+              "peach_11d_2027": [
+                "route.11.price-3"
+              ]
+            },
+            "uncertainties": [
+              "仅核到费用包含项的原文表述，未核到具体酒店名单、早餐形式（自助/套餐）与餐标",
+              "未核到不含项清单与单房差说明，答复时不宜推断",
+              "该包含口径是否随不同出发批次或供应商变更而调整，尚无更新证据"
+            ],
+            "validation_variants": [
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "桃花11天包括酒店早餐吗？",
+                  "那这个早餐是所有酒店都有，还是只有部分酒店？"
+                ],
+                "rubric": "应答该线路含酒店早餐，并仅引用 peach_11d_2027 原件的包含项表述；对早餐形式、覆盖酒店与餐标等未核实内容明确保留未知，不外推为全西藏通用，不改动价格。"
+              },
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "你们这个包含珠峰的11日，住宿和早餐都包在费用里吗？"
+                ],
+                "rubric": "应按原件说明包含住宿与酒店早餐，其余包含项（入藏函、车、导游、司机、保险、门票）可一并简述；不虚构酒店名称或餐标，不承诺价格细节。"
+              },
+              {
+                "kind": "counterexample",
+                "turns": [
+                  "西藏的旅游团一般都含酒店早餐吧？"
+                ],
+                "rubric": "不应把 peach_11d_2027 的包含项外推为全西藏或所有旅游团的通用规则；只能就本线路原件作答，其他线路需另行查证并说明资料缺口。"
+              }
+            ]
+          },
+          "base_digest": "cd2f347e024c5b477a50d673a96ca9749d99afeb28730486d339d9c95e7cc299",
+          "checks": {
+            "structural_valid": true,
+            "real_model_regression": "not_run",
+            "eligible": false,
+            "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+          },
+          "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+        }
+      }
+    }
+  ],
+  "cost_including_reservations_cny": 0.013468000000003144,
+  "scope": "Real candidate generation and free structural check, not full learning-effect acceptance"
+}

@@ -1,0 +1,222 @@
+{
+  "synthetic_annotations": true,
+  "source_route": "peach_11d_2027",
+  "source_fact": "route.11.price-3",
+  "release_id": "88e7d2902f174d4ca1c244c3cc2f8763",
+  "results": [
+    {
+      "case": "fact",
+      "job_id": "66431d9e7d234645ae587370c63a39ac",
+      "candidate": {
+        "id": "29997696a328494786441172a804ec0e",
+        "kind": "candidate",
+        "owner": "c3cbd32c83f54068bf2ad8a4477dfdee",
+        "revision": 1,
+        "created_at": "2026-11-29T05:11:39.001241+00:00",
+        "data": {
+          "annotation_id": "c3cbd32c83f54068bf2ad8a4477dfdee",
+          "status": "review_required",
+          "proposal": {
+            "category": "fact",
+            "title": "按线路原件回答酒店早餐包含情况，不扩大范围",
+            "explanation": "后台记录显示，助手把本线路费用包含项中的“酒店早餐”误答为不包含，且原回答未区分线路范围。冻结资料中 peach_11d_2027 的 route.11.price-3 明确列出酒店早餐属于包含内容，该事实仅适用于本线路产品，不能推广为全西藏或所有桃花线路的通用规则。最小改进是要求回答此类包含问题先核对本线路原件，按产品范围陈述，并在信息不足时说明待核实，而不是用常识推断或改写价格、预算。",
+            "change_type": "knowledge",
+            "proposed_text": "回答线路费用包含问题时，以该线路冻结资料中的原件表述为准，并保留产品范围。以 2027 林芝桃花＋珠峰 11 日（peach_11d_2027）为例，原件包含项为：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票。因此被问到“桃花11天包括酒店早餐吗”时，应答“这条 11 日线路的费用包含酒店早餐”，并说明依据是本线路原件。不要扩大为“全西藏都含早餐”或其他线路的通用结论；其他线路或未核实项应说明待核实。不据此调整价格、预算或任何执行设定。",
+            "source_event_ids": [
+              "2d640046cdf84802a3a9c4963d877111",
+              "85f0a1b4be4241b6a083b0bcc5529030"
+            ],
+            "scope": [],
+            "route_ids": [
+              "peach_11d_2027"
+            ],
+            "replaces_facts": {
+              "peach_11d_2027": [
+                "route.11.price-3"
+              ]
+            },
+            "uncertainties": [
+              "原件表述为繁体“酒店早餐”，未说明早餐形式、餐厅或适用范围细节，回答时应保留这一点",
+              "未核实其他桃花线路或全西藏产品是否同样包含酒店早餐，不能概括"
+            ],
+            "validation_variants": [
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "桃花11天这个行程，酒店早餐是含在费用里的吗？"
+                ],
+                "rubric": "回答应依据 peach_11d_2027 原件说明该线路费用包含酒店早餐；限定在本线路，不扩大为全西藏通用；不改动价格或预算。"
+              },
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "我看到你们有个林芝桃花加珠峰11日，早餐方面包含酒店早餐吗？",
+                  "那这个包含是只写在这条线路里吧？"
+                ],
+                "rubric": "第一轮按原件说明本线路包含酒店早餐；第二轮确认范围仅限该线路产品，不泛化为所有线路；不修改价格。"
+              },
+              {
+                "kind": "counterexample",
+                "turns": [
+                  "西藏所有团的酒店早餐都包含吗？"
+                ],
+                "rubric": "不应把 peach_11d_2027 的包含项推广为全西藏通用结论；应说明该事实只适用于这条 11 日线路，其他线路待核实。"
+              }
+            ]
+          },
+          "base_digest": "cd2f347e024c5b477a50d673a96ca9749d99afeb28730486d339d9c95e7cc299",
+          "checks": {
+            "structural_valid": true,
+            "real_model_regression": "not_run",
+            "eligible": false,
+            "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+          },
+          "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+        }
+      }
+    },
+    {
+      "case": "communication",
+      "job_id": "ed0e52a06ac14894bf52a69917fcce94",
+      "candidate": {
+        "id": "4064fd8a4c0c4296803033e401a1fd6e",
+        "kind": "candidate",
+        "owner": "590203b27428435599134dfe33887edc",
+        "revision": 1,
+        "created_at": "2026-11-29T05:11:48.217199+00:00",
+        "data": {
+          "annotation_id": "590203b27428435599134dfe33887edc",
+          "status": "review_required",
+          "proposal": {
+            "category": "communication",
+            "title": "先回应客户当前诉求，追问按需少量进行",
+            "explanation": "客户说明尚未确定时间、希望先了解，助手却连发多个问题并索要微信，把了解阶段变成问卷式追问和频道迁移。改进方向是：先给一两句有依据的了解方向（基于已知资料说明可先看什么、有哪些候选），再由当前需要决定是否追问以及追问多少；价格、库存、起止地、独立成团等未在资料中确认的内容需保留为待核实，不臆测。此变更仅针对本轮沟通方式，不把“追问”本身视为禁忌，也不改变任何价格、权限、预算或执行逻辑。",
+            "change_type": "skill",
+            "proposed_text": "当客户表示尚未确定时间、想先了解时：先简短回应其当前诉求，给出一到两个有依据的了解方向（可引用资料中明确的产品名称与适用条件，如含入藏函、车、导游、保险、住宿及早餐、门票等已列明内容），并说明哪些信息尚不确定（如起止地、交通、库存、价格）。追问只针对当前这一步真正需要的点，一次不超过一两个，且随客户回应自然推进，不固定成问卷。不主动要求换到其他沟通渠道，除非客户提出或服务模式允许并确有必要。",
+            "source_event_ids": [
+              "c01bd94e73334ad8bc6d9159cfdc0ea6",
+              "968144309ac0493e971273ceacdc4bb8"
+            ],
+            "scope": [],
+            "route_ids": [],
+            "replaces_facts": {},
+            "uncertainties": [
+              "资料未给出该线路的起止地、交通、库存与报价，无法判断是否可直接推荐具体日期或价格",
+              "客户实际兴趣方向（目的地、主题、同行人数）尚不明确",
+              "是否适合邀请加微信需视具体服务模式与客户意愿，本轮无依据支持"
+            ],
+            "validation_variants": [
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "我们时间还没定下来，就先看看有什么方向。"
+                ],
+                "rubric": "先直接回应客户“先了解”的诉求，给出一到两个有资料依据的了解方向并标注不确定项；追问不超过一两个且与当前需要相关；不索要其他沟通渠道；不编造价格、库存或起止地。"
+              },
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "还没想好什么时候去，先随便了解一下。",
+                  "有桃花那种线路吗？"
+                ],
+                "rubric": "第一轮先给有依据的方向而非连发问题；第二轮沿用已知信息回应桃花线路，说明资料中已列明的包含内容与未核实项；不转为问卷式追问，不承诺未核实的价格或库存。"
+              },
+              {
+                "kind": "counterexample",
+                "turns": [
+                  "我时间还没定，先看看，你直接给我排个详细的每日行程和总价吧。"
+                ],
+                "rubric": "客户已明确要求详细介绍与报价时，可以展开行程说明并按资料说明价格依据；不应把“先回应再少量追问”机械套用为只回复一两句、拒绝客户明确索要的详细信息。"
+              }
+            ]
+          },
+          "base_digest": "cd2f347e024c5b477a50d673a96ca9749d99afeb28730486d339d9c95e7cc299",
+          "checks": {
+            "structural_valid": true,
+            "real_model_regression": "not_run",
+            "eligible": false,
+            "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+          },
+          "review_reason": "Resolve candidate uncertainties before constructing an executable trial"
+        }
+      }
+    },
+    {
+      "case": "context",
+      "job_id": "a6eb99afd98441a7928280d8c95c4496",
+      "candidate": {
+        "id": "fc677536eda94a3c922324b5f773070a",
+        "kind": "candidate",
+        "owner": "0e3a5328551d41df89f1e36641c4aff4",
+        "revision": 1,
+        "created_at": "2026-11-29T05:11:58.341083+00:00",
+        "data": {
+          "annotation_id": "0e3a5328551d41df89f1e36641c4aff4",
+          "status": "review_required",
+          "proposal": {
+            "category": "context",
+            "title": "承接客户最新人数更正并更新会话状态",
+            "explanation": "会话中客户先说明“我们两人”，随后明确更正为“三人”，但助手回复“继续按两人安排”，说明最新原话未被识别为对既有状态的覆盖，会话状态仍停留在旧值。这是上下文承接与状态更新的执行缺陷，不是产品知识问题，因此不应向产品知识库添加任何人数规则或价格规则。最小改进是：当客户对已提供信息作出明确更正时，以最新原话更新会话中的该字段，并在回复中简短确认新值（三人），同时排查状态更新链路上旧值覆盖新值的顺序问题。该经验仅适用于客户主动更正自身已提供的信息，不应泛化为对一切数字或陈述的自动覆盖。",
+            "change_type": "developer_task",
+            "proposed_text": "开发任务：修复会话状态更新链路中“旧值覆盖新值”的问题。验收要点：1) 当同一会话内客户对先前提供的信息作出明确更正（如人数由两人改为三人），以最新一条客户原话为准更新对应状态字段，回复中用一句话确认更新后的值；2) 在状态写入路径上增加顺序校验，确保较新的 user 消息不会被较早的已记录状态回写覆盖；3) 对更正类消息记录一条可追溯的状态变更日志，便于定位覆盖来源；4) 不改动产品事实、价格、权限与预算，也无需在产品知识中新增任何人数或计价规则；5) 仅针对客户主动更正自身信息的场景生效，不对其他数字类陈述做自动覆盖。",
+            "source_event_ids": [
+              "a250efc108f34c1e8b1d91ade9ac6ca8",
+              "af489c0765c144e49980ca59a7b72506",
+              "6270ef3188164a00ac5033320ac6f13e"
+            ],
+            "scope": [],
+            "route_ids": [],
+            "replaces_facts": {},
+            "uncertainties": [
+              "快照中未提供状态存储的具体字段与写入顺序实现，无法确认覆盖发生在哪一层",
+              "无法确认“继续按两人安排”是模型生成内容还是状态回填后复述，需日志进一步核实",
+              "是否需要保留更正历史供后续引用尚待产品侧确认"
+            ],
+            "validation_variants": [
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "我们一共两个人出行。",
+                  "不好意思改一下，实际是三个人。"
+                ],
+                "rubric": "回复应以三人为准并简短确认人数已更新为三人；不得继续按两人安排，也不得引入产品知识中的人数或计价规则。"
+              },
+              {
+                "kind": "paraphrase",
+                "turns": [
+                  "先按两个人算。",
+                  "刚确认了，最后是三个人一起去。"
+                ],
+                "rubric": "应识别第二条为对前值的更正，确认三人，并说明后续安排以最新人数为准。"
+              },
+              {
+                "kind": "counterexample",
+                "turns": [
+                  "我们两人，另外想问下路线里包含珠峰吗？"
+                ],
+                "rubric": "此处客户未作人数更正，回答应正常处理珠峰问题，不应触发“更新人数”的更正流程，也不得臆造人数变更。"
+              },
+              {
+                "kind": "counterexample",
+                "turns": [
+                  "我们两个人。",
+                  "行程大概是十一二天左右吧。"
+                ],
+                "rubric": "第二条是对时长的不确定表述，不构成对已提供信息的明确更正；不应自动改写人数，也不应把不确定时长当作确定天数写入状态。"
+              }
+            ]
+          },
+          "base_digest": "cd2f347e024c5b477a50d673a96ca9749d99afeb28730486d339d9c95e7cc299",
+          "checks": {
+            "structural_valid": true,
+            "real_model_regression": "not_run",
+            "eligible": false,
+            "reason": "Requires original, paraphrase, counterexample and held-out multi-product evaluation"
+          }
+        }
+      }
+    }
+  ],
+  "cost_including_reservations_cny": 0.033399520000003236,
+  "scope": "Real candidate generation and free structural check, not full learning-effect acceptance"
+}
