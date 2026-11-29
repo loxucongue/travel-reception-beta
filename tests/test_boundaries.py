@@ -38,7 +38,7 @@ def client(env, role="admin"):
 def create_session(c):
     draft = c.post("/api/drafts").json()
     r = c.post(f"/api/drafts/{draft['id']}/compile").json()
-    s = c.post("/api/sessions", json={"release_id": r["id"], "mode": "zh_sales"}).json()
+    s = c.post("/api/sessions", json={"release_id": r["id"], "mode": "sales"}).json()
     return draft, r, s
 
 

@@ -7,6 +7,7 @@ from sqlalchemy import select
 from beta.config import compile_release,seed_config
 from beta.db import Base,Job,Record,factory,public,put
 from beta.learning import learn,check_candidate
+from beta.catalog_release import compile_catalog_release, default_configuration
 from beta.memory import summarize
 
 
@@ -18,17 +19,17 @@ def store(tmp_path):
 @pytest.mark.parametrize('category,change',[('fact','knowledge'),('communication','skill'),('context','developer_task')])
 def test_learning_routes_to_reviewable_changes(store,category,change):
     with store() as db:
-        release=put(db,'release',compile_release(seed_config(),[]))
+        release=put(db,'release',compile_catalog_release(default_configuration('c'),{'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},'evidence':[{'source_id':'source','source_kind':'business_document'}],'source_version':'v1','status':'approved'}]}))
         session=put(db,'session',{'mode':'zh_sales','release_id':release.id})
         message=put(db,'message',{'role':'user','content':'这里是否含早餐？'},owner=session.id)
-        a=put(db,'annotation',{'message_id':'answer','rating':'problem','reason':'missing evidence','expected':'explain source','scope':['北京'],
+        a=put(db,'annotation',{'message_id':'answer','rating':'problem','reason':'missing evidence','expected':'explain source','scope':['西藏'],'route_ids':['r'],
             'snapshot':{'release':public(release),'session':public(session),'events':[public(message)]}})
         j=Job(kind='learning',dedup_key='learn',owner=a.id,status='running',payload={});db.add(j);db.commit();jid=j.id;mid=message.id
     class Fake:
         def __init__(self,_):pass
         async def stream(self,*args):
             yield {'type':'text','text':json.dumps({'category':category,'title':'test candidate','explanation':'test only','change_type':change,
-                'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['北京'],'uncertainties':[],
+                'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['西藏'],'route_ids':['r'] if change=='knowledge' else [],'uncertainties':[],
                 'validation_variants':[{'kind':'paraphrase','turns':['早餐要另付吗？'],'rubric':'核对当前产品'},
                     {'kind':'counterexample','turns':['其他线路也是这样吗？'],'rubric':'不能跨线路套用'}]})}
     asyncio.run(learn(store,jid,Fake))

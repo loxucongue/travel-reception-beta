@@ -33,16 +33,17 @@ class Verdict(BaseModel):
 
 
 async def evaluate(sessions, job_id, provider_factory=Provider):
-    suite = json.loads((Path(__file__).parent / "scenarios.json").read_text(encoding="utf-8"))
+    frozen = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/scenarios.json').read_text(encoding='utf8'))
+    suite = [{**case, 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
+             for case in frozen['cases']]
     with sessions() as db:
         job = db.get(Job, job_id)
         release = db.get(Record, job.payload["release_id"])
         snapshot = release.payload
         release_id = release.id
         judge_profile=job.payload.get('judge_provider',snapshot['config']['provider'])
-        if snapshot.get('routes'):
-            from beta.route_scenarios import scenarios
-            suite=scenarios(snapshot)
+        if snapshot.get('schema_version') != 2:
+            raise ValueError('Evaluation requires catalogue schema 2')
         if job.payload.get('candidate_id'):
             candidate = db.get(Record, job.payload['candidate_id'])
             annotation = db.get(Record, candidate.owner)
@@ -106,7 +107,9 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
                 j = db.get(Job, turn_id)
                 session=db.get(Record,sid)
                 traces=[{'name':t.payload['name'],'arguments':t.payload['arguments'],'result':t.payload['result']} for t in db.scalars(select(Record).where(Record.owner==sid,Record.kind=='tool'))]
-                outputs.append({"input": turn, "output": db.get(Record, j.result["message_id"]).payload["content"], "metrics": j.result,
+                message = db.get(Record, j.result['message_id']) if j.result.get('message_id') else None
+                outputs.append({"input": turn, "output": message.payload['content'] if message else '',
+                    'terminal_action': j.result.get('action'), "metrics": j.result,
                     'needs':session.payload.get('needs',{}),'trip':db.get(Record,session.payload['trip_id']).payload,'tool_evidence':traces})
         verdict = None
         if failure is None:
@@ -114,7 +117,7 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
             from beta.structured import generate
             try:
                 verdict=(await generate(provider_factory(judge_profile),prompt,
-                    {'rubric':case['rubric'],'dialogue':outputs,'knowledge':snapshot['knowledge']},Verdict.model_json_schema(),Verdict,1800)).model_dump()
+                    {'rubric':case['rubric'],'dialogue':outputs,'catalog':snapshot['catalog']},Verdict.model_json_schema(),Verdict,1800)).model_dump()
             except BudgetExhausted as exc:
                 pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc)
                 return
@@ -134,6 +137,8 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
         j = db.get(Job, job_id)
         evaluation = put(db, "evaluation", {"digest": snapshot["digest"], "cases": results, "acceptance_rate": passed / max(1, len(results)),
             "critical_failures": critical, "model_assessment_only": True, "business_review": "pending", "eligible": False,
-            "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": repeats==3, "independent_scenarios": len(suite), "held_out_completed": any(c["held_out"] for c in suite)}, owner=release_id)
+            "judge_provider":judge_profile,"critical_repeats":repeats,"complete_suite": False,
+            'fixture_validation': 'pending: clock, prior contact and scheduled events must be verified',
+            "independent_scenarios": len(suite), "held_out_completed": any(c["held_out"] for c in suite)}, owner=release_id)
         j.status, j.result = "completed", {"evaluation_id": evaluation.id}
         db.commit()
