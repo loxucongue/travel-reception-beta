@@ -68,6 +68,10 @@ def build():
             reviews.append({'entity_id':entity.id, 'fact_id':fact.id, 'reason':decision['reason'],
                             'classification':'method_candidate', 'original':fact.model_dump(mode='json'),
                             'status':'pending_review'})
+    financial_file=ROOT/'seed/tibet-v2/financial-separation.json'
+    if financial_file.exists():
+        from scripts.financial_separation import apply_financial_separation
+        reviews.extend(apply_financial_separation(graph,json.loads(financial_file.read_text(encoding='utf8'))))
     return graph, reviews
 
 

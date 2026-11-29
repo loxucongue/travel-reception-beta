@@ -123,6 +123,29 @@ class CatalogPrice(Document):
         return self
 
 
+class FinancialTerm(Document):
+    """Sourced non-fare terms, reviewed independently from descriptive product facts."""
+    id: str
+    product_id: str
+    kind: Literal['tip','room_supplement','optional_charge','refund','compensation','pricing_condition']
+    description: str = Field(min_length=1)
+    amount: Decimal | None = Field(None,ge=0,allow_inf_nan=False)
+    currency: str | None = Field(None,pattern='^[A-Z]{3}$')
+    unit: Literal['person_day','person_trip','room','event','unknown'] = 'unknown'
+    conditions: list[str] = Field(default_factory=list)
+    valid_from: date | None = None
+    valid_until: date | None = None
+    evidence: list[Evidence] = Field(min_length=1)
+    audience: Literal['customer','internal'] = 'internal'
+    status: Literal['imported','approved','conflict','retired'] = 'imported'
+
+    @model_validator(mode='after')
+    def interval(self):
+        if self.valid_from and self.valid_until and self.valid_from>self.valid_until:
+            raise ValueError('Invalid financial term validity')
+        return self
+
+
 class CatalogMaterial(Document):
     schema_version: Literal[2] = 2
     id: str
@@ -207,6 +230,7 @@ class Catalog(Document):
     schema_version: Literal[2] = 2
     entities: list[Entity] = Field(default_factory=list)
     prices: list[CatalogPrice] = Field(default_factory=list)
+    financial_terms: list[FinancialTerm] = Field(default_factory=list)
     materials: list[CatalogMaterial] = Field(default_factory=list)
     rules: list[ScopedRule] = Field(default_factory=list)
 
@@ -215,6 +239,9 @@ class Catalog(Document):
         entities = {e.id: e for e in self.entities}
         prices = {p.id: p for p in self.prices}
         materials = {m.id: m for m in self.materials}
+        financial_terms={t.id:t for t in self.financial_terms}
+        if len(financial_terms)!=len(self.financial_terms):raise ValueError('Duplicate financial term ID')
+        if any(t.product_id not in entities for t in self.financial_terms):raise ValueError('Missing financial term product')
         for mapping, items in ((entities, self.entities), (prices, self.prices), (materials, self.materials)):
             if len(mapping) != len(items): raise ValueError('Duplicate catalogue ID')
         for entity in self.entities:
@@ -251,6 +278,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
                           and (not f.scope.destination_ids or bool(set(entity.destination_ids) & set(f.scope.destination_ids)))
                           and (not f.scope.service_modes or mode in f.scope.service_modes)]
         value['offer_ids'] = [i for i in entity.offer_ids if i in public_prices]
+        value['financial_terms']=[t.model_dump(mode='json') for t in catalog.financial_terms
+            if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'
+            and (not t.valid_from or t.valid_from<=today) and (not t.valid_until or t.valid_until>=today)]
         value['material_ids'] = [i for i in entity.material_ids if i in public_materials]
         for key in ('module_ids', 'experience_ids', 'destination_ids'):
             value[key] = [i for i in value[key] if i in visible_ids]

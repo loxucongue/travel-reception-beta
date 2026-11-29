@@ -53,4 +53,7 @@ def test_explicit_day_parser_does_not_invent_boundaries_or_accommodation():
     modules=[e for e in graph.entities if e.id.startswith('tibet_ali_15d-day-')]
     assert len(modules)==15
     assert all(e.overnight.state=='unknown' and e.transport.state=='unknown' for e in modules)
-    assert all(e.facts[0].key=='raw_day_text' for e in modules)
+    assert all(e.facts[0].key=='raw_day_text' for e in modules if e.id!='tibet_ali_15d-day-4')
+    day4=next(e for e in modules if e.id=='tibet_ali_15d-day-4')
+    assert any(f.key=='activities' and '珠峰大本營' in f.value for f in day4.facts)
+    assert not any('200' in f.value for f in day4.facts)

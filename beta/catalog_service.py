@@ -157,7 +157,7 @@ class CatalogService:
                 missing.add('amount_or_unit'); continue
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
             offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
-                           'total': str(total), 'departure': departure, 'party_size': party_size,
+                           'total': str(total), 'total_scope':'fare_only', 'departure': departure, 'party_size': party_size,
                            'calculation': {'base_amount':str(p.calculation.base_amount),
                                'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
@@ -165,7 +165,10 @@ class CatalogService:
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
                 'missing': sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price'])),
-                'inapplicable': inapplicable, 'booking': False}
+                'inapplicable': inapplicable, 'booking': False,
+                'financial_terms':self.entities.get(product_id,{}).get('financial_terms',[]),
+                'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
+                'financial_terms_included_in_total':False}
 
     def check_plan(self, plan, holiday_days):
         plan = TravelPlan.model_validate(plan)

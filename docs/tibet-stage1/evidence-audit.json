@@ -1,8 +1,8 @@
 {
   "scope": "Tibet extracted fact excerpts only",
   "business_approval": false,
-  "facts": 359,
-  "verified": 359,
+  "facts": 363,
+  "verified": 363,
   "rows": [
     {
       "entity_id": "peach_11d_2027-day-1",
@@ -334,19 +334,6 @@
     },
     {
       "entity_id": "peach_11d_2027",
-      "fact_id": "route.shared.tips-0",
-      "value": "我们建议导游司机，每人每天30元人民币。团费不包含小费。未明确导游与司机分别还是合计计费，不据此计算整趟总额。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/0"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
       "fact_id": "route.11.scope-0",
       "value": "這條11日行程沒有安排納木錯，重點是桃花秘境與珠峰大本營。",
       "evidence": [
@@ -464,32 +451,6 @@
     },
     {
       "entity_id": "peach_11d_2027",
-      "fact_id": "route.11.price-1",
-      "value": "標準6人小團：人民幣12,780元/人（兩人一房，一個人住一間須補單房差人民幣3,200元）",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/7"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
-      "fact_id": "route.11.price-2",
-      "value": "4人獨立成團每人加400元；6人獨立成團按原價。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/7"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
       "fact_id": "route.11.price-3",
       "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
       "evidence": [
@@ -581,19 +542,6 @@
     },
     {
       "entity_id": "peach_11d_2027",
-      "fact_id": "route.shared.group_offer-0",
-      "value": "標準6人團報價；4人獨立成團每人加400元，6人獨立成團按原價。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/14"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
       "fact_id": "route.shared.zhaji-0",
       "value": "親自帶大家去財神廟-扎基寺參觀！",
       "evidence": [
@@ -609,32 +557,6 @@
       "entity_id": "peach_11d_2027",
       "fact_id": "route.11.pricing_policy-0",
       "value": "春節、勞動節、十一團期價格另外計算。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/18"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
-      "fact_id": "route.11.pricing_policy-1",
-      "value": "一般日期按原價與已確認人數計算最終每人價：1–3人無多人優惠，4–5人每人減200元，6–7人每人減400元，8–9人每人減600元，10–11人每人減800元；之後每增加2人，每人優惠再增加200元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
-          "pointer": "/knowledge_facts/18"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_11d_2027",
-      "fact_id": "route.11.pricing_policy-2",
-      "value": "4人獨團原價每人加400元，6人獨團按原價，再套上述人數優惠。",
       "evidence": [
         {
           "status": "source_verified",
@@ -996,6 +918,32 @@
       "verified": true
     },
     {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "route.shared.tips-0:retained:0",
+      "value": "团费不包含小费。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/0"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_11d_2027",
+      "fact_id": "route.11.price-1:retained:0",
+      "value": "兩人一房",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+          "pointer": "/knowledge_facts/7"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "peach_9d_2027-day-1",
       "fact_id": "peach_9d_2027-day-1-activities",
       "value": "林芝接机及嘎拉桃花村",
@@ -1265,19 +1213,6 @@
     },
     {
       "entity_id": "peach_9d_2027",
-      "fact_id": "route.shared.tips-0",
-      "value": "我们建议导游司机，每人每天30元人民币。团费不包含小费。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-          "pointer": "/knowledge_facts/0"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_9d_2027",
       "fact_id": "route.shared.tips-1",
       "value": "未明确导游与司机分别还是合计计费，不据此计算整趟总额。",
       "evidence": [
@@ -1408,19 +1343,6 @@
     },
     {
       "entity_id": "peach_9d_2027",
-      "fact_id": "route.9.price-0",
-      "value": "【西藏桃花節9日遊（不上珠峰）】\n\n出發時間：3/20-4/10（每週五、六、日、一發團）\n標準6人小團：人民幣10,780元/人（兩人一房，一個人住一間須補單房差人民幣2,700元）\n4人獨立成團每人加400元；6人獨立成團按原價。\n包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票\n不含：機票、正餐、小費",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-          "pointer": "/knowledge_facts/6"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_9d_2027",
       "fact_id": "route.shared.peach_highlights-0",
       "value": "桃花线路页面介绍包括嘎拉桃花村、波密桃花沟、帕邦喀寺、秀巴古堡等桃花及沿线景点。",
       "evidence": [
@@ -1525,19 +1447,6 @@
     },
     {
       "entity_id": "peach_9d_2027",
-      "fact_id": "route.shared.group_offer-0",
-      "value": "標準6人團報價；4人獨立成團每人加400元，6人獨立成團按原價。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-          "pointer": "/knowledge_facts/13"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_9d_2027",
       "fact_id": "route.shared.zhaji-0",
       "value": "以及我們家因為走的是純玩小團之深度行程，所以是親自帶大家去財神廟-扎基寺參觀！",
       "evidence": [
@@ -1553,32 +1462,6 @@
       "entity_id": "peach_9d_2027",
       "fact_id": "route.9.pricing_policy-0",
       "value": "春節、勞動節、十一團期價格另外計算。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-          "pointer": "/knowledge_facts/17"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_9d_2027",
-      "fact_id": "route.9.pricing_policy-1",
-      "value": "一般日期按原價與已確認人數計算最終每人價：1–3人無多人優惠，4–5人每人減200元，6–7人每人減400元，8–9人每人減600元，10–11人每人減800元；之後每增加2人，每人優惠再增加200元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
-          "pointer": "/knowledge_facts/17"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "peach_9d_2027",
-      "fact_id": "route.9.pricing_policy-2",
-      "value": "4人獨團原價每人加400元，6人獨團按原價，再套上述人數優惠。",
       "evidence": [
         {
           "status": "source_verified",
@@ -1901,6 +1784,58 @@
       "verified": true
     },
     {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.shared.tips-0:retained:0",
+      "value": "团费不包含小费。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/0"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.9.price-0:retained:0",
+      "value": "兩人一房",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.9.price-0:retained:1",
+      "value": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "peach_9d_2027",
+      "fact_id": "route.9.price-0:retained:2",
+      "value": "不含：機票、正餐、小費",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_essence_8d",
       "fact_id": "tibet_essence_8d.scope-0",
       "value": "這條西藏精華8日從拉薩進出，安排拉薩、日喀則及珠峰大本營，回程體驗拉日鐵路。",
@@ -1948,19 +1883,6 @@
           "status": "source_verified",
           "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
           "pointer": "/knowledge_facts/3"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_essence_8d",
-      "fact_id": "tibet_essence_8d.excluded-0",
-      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。司機與導遊小費建議每人每天各人民幣30元，合計60元。此標準只適用本常規線，不能借桃花線的小費標準。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
-          "pointer": "/knowledge_facts/4"
         }
       ],
       "verified": true
@@ -2065,32 +1987,6 @@
           "status": "source_verified",
           "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
           "pointer": "/knowledge_facts/7"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_essence_8d",
-      "fact_id": "tibet_essence_8d.shopping-0",
-      "value": "無購物寫入合約，有購物行為賠償5000元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
-          "pointer": "/knowledge_facts/8"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_essence_8d",
-      "fact_id": "tibet_essence_8d.cny_departure-0",
-      "value": "已確認春節指定拼團：2027-02-06出發，人民幣11,480元/人，兩人一間；僅限該日期，不代表庫存。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
-          "pointer": "/knowledge_facts/9"
         }
       ],
       "verified": true
@@ -2325,6 +2221,58 @@
           "status": "source_verified",
           "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
           "pointer": "/knowledge_facts/15"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.excluded-0:retained:0",
+      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.shopping-0:retained:0",
+      "value": "無購物寫入合約",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+          "pointer": "/knowledge_facts/8"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.cny_departure-0:retained:0",
+      "value": "兩人一間",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+          "pointer": "/knowledge_facts/9"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_essence_8d",
+      "fact_id": "tibet_essence_8d.cny_departure-0:retained:1",
+      "value": "不代表庫存。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+          "pointer": "/knowledge_facts/9"
         }
       ],
       "verified": true
@@ -2801,19 +2749,6 @@
     },
     {
       "entity_id": "tibet_linzhi_8d",
-      "fact_id": "tibet_linzhi_8d.group-1",
-      "value": "4位以上可獨立成團自選日期，仍受季節和長假條件限制；4位獨團每人加400元，6位獨團原價，5位加價未給不能推算。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
-          "pointer": "/knowledge_facts/4"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_linzhi_8d",
       "fact_id": "tibet_linzhi_8d.group-2",
       "value": "7位以上由顧問安排。",
       "evidence": [
@@ -2879,19 +2814,6 @@
     },
     {
       "entity_id": "tibet_linzhi_8d",
-      "fact_id": "tibet_linzhi_8d.excluded-0",
-      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人消費及行程外項目。司機和導遊小費建議每人每天各人民幣30元，共60元。石鍋雞可請導遊協助安排，不包含在團費內，不承諾特殊餐食一定可安排。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
-          "pointer": "/knowledge_facts/6"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_linzhi_8d",
       "fact_id": "tibet_linzhi_8d.booking-0",
       "value": "價格表為2027年、人民幣每人、拼團兩人一間。",
       "evidence": [
@@ -2938,19 +2860,6 @@
           "status": "source_verified",
           "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
           "pointer": "/knowledge_facts/7"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_linzhi_8d",
-      "fact_id": "tibet_linzhi_8d.shopping-0",
-      "value": "純玩無購物，無購物約定寫入合約，違約依約賠償人民幣5000元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
-          "pointer": "/knowledge_facts/8"
         }
       ],
       "verified": true
@@ -3073,6 +2982,58 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_linzhi_8d",
+      "fact_id": "tibet_linzhi_8d.group-1:retained:0",
+      "value": "4位以上可獨立成團自選日期，仍受季節和長假條件限制；",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d",
+      "fact_id": "tibet_linzhi_8d.excluded-0:retained:0",
+      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人消費及行程外項目。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d",
+      "fact_id": "tibet_linzhi_8d.excluded-0:retained:1",
+      "value": "石鍋雞可請導遊協助安排，不包含在團費內，不承諾特殊餐食一定可安排。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_linzhi_8d",
+      "fact_id": "tibet_linzhi_8d.shopping-0:retained:0",
+      "value": "純玩無購物，無購物約定寫入合約",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+          "pointer": "/knowledge_facts/8"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_overview_10d",
       "fact_id": "tibet_overview_10d.scope-0",
       "value": "這條西藏全覽10日從林芝進、拉薩出，安排林芝、拉薩、日喀則及珠峰大本營，回程體驗拉日鐵路。",
@@ -3120,19 +3081,6 @@
           "status": "source_verified",
           "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
           "pointer": "/knowledge_facts/3"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_overview_10d",
-      "fact_id": "tibet_overview_10d.excluded-0",
-      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。司機與導遊小費建議每人每天各人民幣30元，合計60元。此標準只適用本常規線，不能借桃花線的小費標準。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
-          "pointer": "/knowledge_facts/4"
         }
       ],
       "verified": true
@@ -3263,32 +3211,6 @@
           "status": "source_verified",
           "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
           "pointer": "/knowledge_facts/7"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_overview_10d",
-      "fact_id": "tibet_overview_10d.shopping-0",
-      "value": "無購物寫入合約，有購物行為賠償5000元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
-          "pointer": "/knowledge_facts/8"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_overview_10d",
-      "fact_id": "tibet_overview_10d.cny_departure-0",
-      "value": "已確認春節指定拼團：2027-02-10出發，人民幣12,980元/人，兩人一間；僅限該日期，不代表庫存。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
-          "pointer": "/knowledge_facts/9"
         }
       ],
       "verified": true
@@ -3554,6 +3476,58 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_overview_10d",
+      "fact_id": "tibet_overview_10d.excluded-0:retained:0",
+      "value": "不含往返西藏機票或火車票、午晚餐、小費、單房差、個人花費及行程外項目。機票可提供航班建議和協助代訂。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "pointer": "/knowledge_facts/4"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_overview_10d",
+      "fact_id": "tibet_overview_10d.shopping-0:retained:0",
+      "value": "無購物寫入合約",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "pointer": "/knowledge_facts/8"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_overview_10d",
+      "fact_id": "tibet_overview_10d.cny_departure-0:retained:0",
+      "value": "兩人一間",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "pointer": "/knowledge_facts/9"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_overview_10d",
+      "fact_id": "tibet_overview_10d.cny_departure-0:retained:1",
+      "value": "不代表庫存。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+          "pointer": "/knowledge_facts/9"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_winter_8d",
       "fact_id": "tibet_winter_8d.itinerary-0",
       "value": "林芝接機；色季拉山、南迦巴瓦峰、魯朗林海；然烏湖、仁龍巴冰川；噶朗湖、噶朗村、噶朗王宮、雪山牧場；秀巴古堡、巴松措；布達拉宮、大昭寺、八廓街；羊卓雍措、卡若拉冰川、恰央措；拉薩送機/送火車。不含珠峰或拉日鐵路。",
@@ -3607,19 +3581,6 @@
     },
     {
       "entity_id": "tibet_winter_8d",
-      "fact_id": "tibet_winter_8d.included-1",
-      "value": "普通團單人房差1500元",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
-          "pointer": "/knowledge_facts/3"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_winter_8d",
       "fact_id": "tibet_winter_8d.equipment-0",
       "value": "車上配備供氧設備、緊急氧氣鋼瓶和葡萄糖。設備不是醫療效果保證；不承諾氧氣濃度或供應時數。",
       "evidence": [
@@ -3627,45 +3588,6 @@
           "status": "source_verified",
           "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
           "pointer": "/knowledge_facts/4"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_winter_8d",
-      "fact_id": "tibet_winter_8d.booking-0",
-      "value": "已確認出發期間2026-12-15至2027-02-28，普通每週四9280元/人，兩人一間；指定特別日期以special_departures為準。入藏函至少提前30天。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
-          "pointer": "/knowledge_facts/5"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_winter_8d",
-      "fact_id": "tibet_winter_8d.no_shopping-0",
-      "value": "無購物寫入合約，有購物行為依約賠償人民幣5000元。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
-          "pointer": "/knowledge_facts/6"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_winter_8d",
-      "fact_id": "tibet_winter_8d.cny_departure-0",
-      "value": "已確認春節指定拼團：2027-02-05出發，人民幣10,980元/人，兩人一間；僅限該日期，不代表庫存。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
-          "pointer": "/knowledge_facts/7"
         }
       ],
       "verified": true
@@ -3853,6 +3775,71 @@
       "verified": true
     },
     {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.booking-0:retained:0",
+      "value": "已確認出發期間2026-12-15至2027-02-28",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "pointer": "/knowledge_facts/5"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.booking-0:retained:1",
+      "value": "兩人一間",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "pointer": "/knowledge_facts/5"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.no_shopping-0:retained:0",
+      "value": "無購物寫入合約",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "pointer": "/knowledge_facts/6"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.cny_departure-0:retained:0",
+      "value": "兩人一間",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "pointer": "/knowledge_facts/7"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_winter_8d",
+      "fact_id": "tibet_winter_8d.cny_departure-0:retained:1",
+      "value": "不代表庫存。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+          "pointer": "/knowledge_facts/7"
+        }
+      ],
+      "verified": true
+    },
+    {
       "entity_id": "tibet_ali_15d-day-1",
       "fact_id": "tibet_ali_15d-day-1-activities",
       "value": "拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）",
@@ -3893,8 +3880,47 @@
     },
     {
       "entity_id": "tibet_ali_15d-day-4",
-      "fact_id": "tibet_ali_15d-day-4-activities",
-      "value": "加烏拉山口、絨布寺（依政策）、珠峰大本營\n珠峰絨布旅館（獨立衛浴、供氧）；訂不到改帳篷退¥200/人，帳篷拆除改山腳四星",
+      "fact_id": "tibet_ali_15d-day-4-activities:retained:0",
+      "value": "加烏拉山口、絨布寺（依政策）、珠峰大本營",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/13"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d-day-4",
+      "fact_id": "tibet_ali_15d-day-4-activities:retained:1",
+      "value": "珠峰絨布旅館（獨立衛浴、供氧）",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/13"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d-day-4",
+      "fact_id": "tibet_ali_15d-day-4-activities:retained:2",
+      "value": "訂不到改帳篷",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/13"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d-day-4",
+      "fact_id": "tibet_ali_15d-day-4-activities:retained:3",
+      "value": "帳篷拆除改山腳四星",
       "evidence": [
         {
           "status": "source_verified",
@@ -4257,32 +4283,6 @@
     },
     {
       "entity_id": "tibet_ali_15d",
-      "fact_id": "tibet_ali_15d.no_shopping-0",
-      "value": "我們接待港澳台及海外旅客，純玩無購物，無購物約定及違規賠償人民幣5,000元會寫在合約裡。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
-          "pointer": "/knowledge_facts/12"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_ali_15d",
-      "fact_id": "tibet_ali_15d.daily_itinerary-0",
-      "value": "D1\n拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）\nD2\n布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭\nD3\n雅江河谷觀景台、羊卓雍措、卡若拉冰川、白居寺 → 日喀則\n日喀則希爾頓五星（彌散式供氧）\nD4\n加烏拉山口、絨布寺（依政策）、珠峰大本營\n珠峰絨布旅館（獨立衛浴、供氧）；訂不到改帳篷退¥200/人，帳篷拆除改山腳四星\nD5\n希夏邦馬保護區、佩古措（遠觀）→ 薩嘎\n薩嘎木林森酒店（彌散式供氧）\nD6\n五彩沙漠、瑪旁雍措（遠觀納木那尼）、拉昂措（遠觀岡仁波齊）→ 塔欽\n塔欽Kailas萬豪國際酒店（彌散式供氧）\nD7\n轉山D1：接駁車到經幡廣場 → 曲古寺 → 止熱寺，徒步約13公里、坡度和緩\n止熱寺多人間（無供氧）\nD8\n轉山D2：神山北壁日出、天葬台、卓瑪拉山口5,630米 → 不動地丁，徒步約11公里，接駁車回塔欽\n塔欽Kailas萬豪國際酒店\nD9\n札達土林、古格王朝遺址\n札達崗嘎底斯酒店（彌散式供氧）\nD10\n皮央・東嘎遺址、霞義溝 → 獅泉河\n獅泉河維也納國際酒店（房內製氧機）\nD11\n物瑪措（下車停留）；聶爾措、別若則措、達繞措遠觀；藏北沿路可能看到野生動物 → 改則\n改則全季（三鑽、彌散式供氧，當地條件有限）\nD12\n洞措（下車親水）；當穹措、當惹雍措遠觀 → 文布南村（象雄古村）\n那倉卓姆莊園（文布南村，藏式莊園，彌散式供氧）\nD13\n尼瑪 → 達則措（遠觀）→ 大地之樹 → 恰規措 → 吳如措（遠觀）→ 色林措（親水）→ 班戈，藏北星空\n班戈星際星空酒店（彌散式供氧）\nD14\n納木措・扎西半島 → 拉薩\n拉薩希爾頓惠庭\nD15\n拉薩送機或送火車\n—\n",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
-          "pointer": "/knowledge_facts/13"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_ali_15d",
       "fact_id": "tibet_ali_15d.inclusions-0",
       "value": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
       "evidence": [
@@ -4290,32 +4290,6 @@
           "status": "source_verified",
           "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
           "pointer": "/knowledge_facts/14"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_ali_15d",
-      "fact_id": "tibet_ali_15d.exclusions-0",
-      "value": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
-          "pointer": "/knowledge_facts/15"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_ali_15d",
-      "fact_id": "tibet_ali_15d.rooming-0",
-      "value": "一人可報名且可申請拼房；未拼成仍須補房差，不能保證配房。5/10、6/10房差5,100元，7/10至10/10房差6,000元；D7止熱寺是無供氧多人間，不保證加房差能改單間。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
-          "pointer": "/knowledge_facts/16"
         }
       ],
       "verified": true
@@ -4738,19 +4712,6 @@
     },
     {
       "entity_id": "tibet_ali_15d",
-      "fact_id": "tibet_ali_15d.shopping_faq-0",
-      "value": "不安排購物店、不進套路店，也沒有自費項目！如果有違約，我們賠您人民幣5,000元～。此處指無安排自費遊覽項目；馬匹、背夫、個人消費等仍按不含費用清單，不代表所有個人服務免費。",
-      "evidence": [
-        {
-          "status": "source_verified",
-          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
-          "pointer": "/knowledge_facts/37"
-        }
-      ],
-      "verified": true
-    },
-    {
-      "entity_id": "tibet_ali_15d",
       "fact_id": "tibet_ali_15d.party_intake-0",
       "value": "4–5人：我們的拼團是4-6人",
       "evidence": [
@@ -4771,6 +4732,97 @@
           "status": "source_verified",
           "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
           "pointer": "/knowledge_facts/38"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.no_shopping-0:retained:0",
+      "value": "我們接待港澳台及海外旅客，純玩無購物",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/12"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.exclusions-0:retained:0",
+      "value": "不含往返拉薩機票或火車票、午晚餐、小費",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/15"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.exclusions-0:retained:1",
+      "value": "轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/15"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.rooming-0:retained:0",
+      "value": "一人可報名且可申請拼房；未拼成仍須補房差，不能保證配房。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/16"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.rooming-0:retained:1",
+      "value": "D7止熱寺是無供氧多人間，不保證加房差能改單間。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/16"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.shopping_faq-0:retained:0",
+      "value": "不安排購物店、不進套路店，也沒有自費項目！",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/37"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "entity_id": "tibet_ali_15d",
+      "fact_id": "tibet_ali_15d.shopping_faq-0:retained:1",
+      "value": "此處指無安排自費遊覽項目；馬匹、背夫、個人消費等仍按不含費用清單，不代表所有個人服務免費。",
+      "evidence": [
+        {
+          "status": "source_verified",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "pointer": "/knowledge_facts/37"
         }
       ],
       "verified": true

@@ -18,7 +18,8 @@ def test_full_rehearsal_is_source_checked_without_approving_originals():
     conflict=next(f for f in winter.facts if f.id=='tibet_winter_8d.followup_20261019_tea-0')
     assert conflict.status=='conflict'
     pending=set(map(tuple,report['pending_embedded_price_facts']))
-    assert pending
+    assert not pending
+    assert graph.financial_terms and all(t.status=='imported' for t in graph.financial_terms)
     assert all(f.status!='approved' for e in graph.entities for f in e.facts if (e.id,f.id) in pending)
     cfg=default_configuration('test')
     snapshot=compile_catalog_release(cfg,graph,trial=True)

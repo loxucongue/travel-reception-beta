@@ -279,16 +279,16 @@ def install(app,user,db_session):
     @app.post('/api/domain/catalog/{id}/{collection}/{item_id}/review')
     def review_asset(id:str,collection:str,item_id:str,body:CatalogAssetReview,actor=Depends(user),db=Depends(db_session)):
         permission(actor,'catalog')
-        if collection not in ('prices','materials','rules'):raise HTTPException(404)
+        if collection not in ('prices','materials','rules','financial_terms'):raise HTTPException(404)
         if not body.note.strip():raise HTTPException(422,'Review basis required')
         record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
         if not record:raise HTTPException(404)
         if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload before review')
         value=deepcopy(record.payload)
-        target=next((item for item in value[collection] if item['id']==item_id),None)
+        target=next((item for item in value.get(collection,[]) if item['id']==item_id),None)
         if target is None:raise HTTPException(404)
         if body.decision=='approved':
-            nested=[target]+target.get('conditions',[])+[target[k] for k in ('eligibility','calculation') if target.get(k)]
+            nested=([target]+target.get('conditions',[])+[target[k] for k in ('eligibility','calculation') if target.get(k)]) if collection=='prices' else [target]
             if any(item['status'] in ('conflict','retired') for item in nested):
                 raise HTTPException(409,'Resolve disputed content before approval')
             if collection=='materials':

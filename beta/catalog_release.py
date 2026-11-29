@@ -68,7 +68,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     if not trial:
-        reviewable = [*graph.entities, *graph.prices, *graph.materials, *graph.rules,
+        reviewable = [*graph.entities, *graph.prices, *graph.financial_terms, *graph.materials, *graph.rules,
                       *(f for e in graph.entities for f in e.facts),
                       *(f for p in graph.prices for f in p.conditions)]
         pending = [item.id for item in reviewable if item.status in ('imported', 'conflict')]

@@ -46,6 +46,16 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  {collection==='materials'&&<MaterialReview key={item.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={item} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}
  {collection==='prices'&&<PriceTermsEditor key={item.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={item} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}
  </fieldset>)}</details>)}
+ <details><summary>费用与合同条件（独立审核，不自动计入团费）</summary>{(selected.data.financial_terms||[]).filter((t:any)=>t.product_id===entityId).map((t:any)=><fieldset key={t.id}><legend>{({tip:"小费建议",room_supplement:"房差",optional_charge:"可选费用",refund:"退差",compensation:"合同赔偿",pricing_condition:"计价条件"} as Record<string,string>)[t.kind]} · {({imported:"待审核",approved:"已批准",conflict:"有冲突",retired:"已停用"} as Record<string,string>)[t.status]}</legend>
+ <label>项目说明<input value={t.description} onChange={e=>assetChange('financial_terms',t.id,{description:e.target.value})}/></label>
+ <label>金额（未知留空）<input value={t.amount??''} onChange={e=>assetChange('financial_terms',t.id,{amount:e.target.value||null})}/></label>
+ <label>币种（未知留空）<input value={t.currency??''} onChange={e=>assetChange('financial_terms',t.id,{currency:e.target.value||null})}/></label>
+ <label>计价单位<select value={t.unit} onChange={e=>assetChange('financial_terms',t.id,{unit:e.target.value})}>{Object.entries({unknown:'未确认',person_day:'每人每天',person_trip:'每人每趟',room:'每房',event:'每次事件'}).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+ <label>适用条件（每行一条）<textarea value={t.conditions.join('\n')} onChange={e=>assetChange('financial_terms',t.id,{conditions:e.target.value.split('\n').filter(Boolean)})}/></label>
+ <label>起日<input type="date" value={t.valid_from||''} onChange={e=>assetChange('financial_terms',t.id,{valid_from:e.target.value||null})}/></label><label>止日<input type="date" value={t.valid_until||''} onChange={e=>assetChange('financial_terms',t.id,{valid_until:e.target.value||null})}/></label>
+ <details><summary>原始依据</summary>{t.evidence.map((v:any,i:number)=><blockquote key={i}>{v.source_id} {v.pointer}<br/>{v.quote}</blockquote>)}</details>
+ {['approved','conflict','retired'].map(decision=><button type="button" key={decision} disabled={dirty||!reviewNote.trim()} onClick={()=>void assetReview('financial_terms',t.id,decision)}>{decision==='approved'?'批准费用条件':decision==='conflict'?'标记冲突':'停用'}</button>)}
+ </fieldset>)}</details>
  <button type="button" onClick={()=>void save()}>保存待审核修订</button><button type="button" disabled={dirty||!reviewNote.trim()||entity.facts.some((f:any)=>!['approved','retired'].includes(f.status))} onClick={()=>void review('approved')}>批准条目</button></fieldset>}
  {!catalogs.length&&<p>暂无目录。先新建配置草稿或导入候选资料。</p>}
  </section>
