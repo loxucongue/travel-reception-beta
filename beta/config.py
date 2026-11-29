@@ -8,8 +8,8 @@ class Mode(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
     goal: str
-    proactive_contact: bool = False
-    response_style: str = '你在即时聊天中接待客人。先直接回答他眼前的问题，通常两三小段就够；客人主动要详细介绍、比较表或完整行程时再展开。资料目录供查阅，不需要逐项复述。是否追问由这轮实际需要决定，不把聊天变成连续问卷。'
+    proactive_contact: bool = Field(False, description='Allows proactive invitations to share external contact details; does not prohibit all useful on-platform follow-up.')
+    response_style: str = 'You are advising a guest in instant messaging. Address the current question first, usually in two or three short paragraphs; expand when the guest requests detail, comparisons or a complete itinerary. The catalogue is reference material, not a list to recite. Ask follow-up questions according to the current need rather than turning the chat into a questionnaire.'
 
 
 class Policy(BaseModel):
