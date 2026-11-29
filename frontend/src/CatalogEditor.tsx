@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {MaterialReview} from './MaterialReview';
 import {PriceTermsEditor} from './PriceTermsEditor';
+import {ModuleDetails} from './ModuleDetails';
 async function api(path:string,method='GET',data?:unknown){
  const r=await fetch('/__reception_beta/api'+path,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
  const b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail));return b;
@@ -24,6 +25,7 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <label>中文名称<input value={entity.names.zh||''} onChange={e=>change({names:{...entity.names,zh:e.target.value}})}/></label>
  <label>英文名称<input value={entity.names.en||''} onChange={e=>change({names:{...entity.names,en:e.target.value}})}/></label>
  <label>一句话介绍<textarea value={entity.summary} onChange={e=>change({summary:e.target.value})}/></label>
+ {entity.kind==='module'&&<ModuleDetails key={entity.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={entity} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}
  <label>别名（逗号分隔）<input value={entity.aliases.join('，')} onChange={e=>change({aliases:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
  <label>体验方向（逗号分隔）<input value={entity.themes.join('，')} onChange={e=>change({themes:e.target.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean)})}/></label>
  <label>审核依据／处理原因<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} placeholder="核对了哪份资料，适用条件是什么；有冲突请说明"/></label>

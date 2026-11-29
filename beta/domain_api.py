@@ -53,6 +53,14 @@ class PriceTerms(BaseModel):
     note: str = Field(min_length=1,max_length=2000)
 
 
+class ModuleDetails(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    revision: int
+    overnight: str = Field(max_length=2000)
+    transport: str = Field(max_length=2000)
+    note: str = Field(min_length=1,max_length=2000)
+
+
 def preserve_review_status(previous, updated):
     """Only the review endpoint grants approval, including nested price conditions."""
     if isinstance(updated, dict):
@@ -192,6 +200,30 @@ def install(app,user,db_session):
         put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
         record.payload=value;record.revision+=1
         put(db,'audit',{'action':'material_metadata','target':id,'item_id':item_id,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
+        db.commit();return public(record)
+
+    @app.put('/api/domain/catalog/{id}/modules/{item_id}/details')
+    def module_details(id:str,item_id:str,body:ModuleDetails,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        if not body.note.strip():raise HTTPException(422,'Evidence of verification required')
+        record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
+        if not record:raise HTTPException(404)
+        if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload first')
+        value=deepcopy(record.payload)
+        target=next((e for e in value['entities'] if e['id']==item_id and e['kind']=='module'),None)
+        if target is None:raise HTTPException(404)
+        from beta.domain import Claim, Evidence
+        evidence=Evidence(source_id=actor.id,source_kind='operator_review',quote=body.note.strip())
+        for key in ('overnight','transport'):
+            content=getattr(body,key).strip()
+            old=target[key]
+            if old.get('value')==content or (old.get('state')=='unknown' and not content):continue
+            target[key]=Claim(value=content or None,state='known' if content else 'unknown',evidence=[evidence]).model_dump(mode='json')
+        target['status']='imported'
+        value=Catalog.model_validate(value).model_dump(mode='json')
+        put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
+        record.payload=value;record.revision+=1
+        put(db,'audit',{'action':'module_details','target':id,'item_id':item_id,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
         db.commit();return public(record)
 
     @app.get('/api/releases/{release_id}/materials/{id}/content')
