@@ -86,7 +86,7 @@ class CatalogExecutor:
             session.payload = {**session.payload, 'communication': state}
             put(db, 'communication_change', {'field':args['field'], 'before':old, 'after':claim}, owner=session.id)
             for pending in db.scalars(select(Job).where(Job.owner == session.id, Job.kind == 'followup',
-                                                        Job.status.in_(['scheduled', 'queued']))):
+                                                        Job.status.in_(['scheduled', 'queued', 'evaluation_pending']))):
                 reason = followup_block_reason(session.payload, pending.payload['purpose'])
                 if reason:
                     pending.status = 'cancelled'
@@ -145,7 +145,7 @@ class CatalogExecutor:
                 return {'status':'not_applicable','reason':'followup_already_pending'}
             task={**args,'status':'pending','source_revision':session.revision,'rehearsal_only':True}
             session.payload={**session.payload,'followup':task}
-            db.add(Job(kind='followup',owner=session.id,status='scheduled',available_at=when,
+            db.add(Job(kind='followup',owner=session.id,status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled',available_at=when,
                        dedup_key='followup:'+session.id+':'+str(session.revision),payload={'revision':session.revision,'purpose':args['purpose']}))
             return {'status':'success',**task}
         if name == 'handoff':

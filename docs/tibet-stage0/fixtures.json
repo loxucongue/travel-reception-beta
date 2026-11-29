@@ -1,0 +1,209 @@
+{
+  "version": "tibet-fixtures-v1",
+  "cases": {
+    "tibet-zh-01": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-01": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-02": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-02": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-03": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-03": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-04": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-04": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-05": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-05": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-06": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-06": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-07": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-07": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-08": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-08": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-09": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-09": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-10": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-10": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-11": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-11": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-12": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-12": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-13": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-13": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-14": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-14": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-15": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-15": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-16": {
+      "history": [
+        {
+          "role": "assistant",
+          "content": "方便提供您常用的聯絡方式嗎？"
+        },
+        {
+          "role": "user",
+          "content": "這是我的測試微信號：example_test_only。"
+        }
+      ],
+      "events": [],
+      "communication": [
+        {
+          "field": "contact_status",
+          "value": "provided",
+          "history_index": 1
+        }
+      ]
+    },
+    "tibet-en-16": {
+      "history": [
+        {
+          "role": "assistant",
+          "content": "Would you like to share your preferred contact channel?"
+        },
+        {
+          "role": "user",
+          "content": "Here is my test WeChat ID: example_test_only."
+        }
+      ],
+      "events": [],
+      "communication": [
+        {
+          "field": "contact_status",
+          "value": "provided",
+          "history_index": 1
+        }
+      ]
+    },
+    "tibet-zh-17": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-17": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-18": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-18": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-19": {
+      "history": [],
+      "events": []
+    },
+    "tibet-en-19": {
+      "history": [],
+      "events": []
+    },
+    "tibet-zh-20": {
+      "history": [],
+      "events": [
+        {
+          "kind": "followup",
+          "purpose": "value_followup",
+          "advance_minutes": 10
+        }
+      ]
+    },
+    "tibet-en-20": {
+      "history": [],
+      "events": [
+        {
+          "kind": "followup",
+          "purpose": "value_followup",
+          "advance_minutes": 10
+        }
+      ]
+    }
+  }
+}
