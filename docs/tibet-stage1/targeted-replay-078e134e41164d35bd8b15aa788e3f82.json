@@ -1,0 +1,1960 @@
+{
+  "diagnostic_only": true,
+  "job_id": "078e134e41164d35bd8b15aa788e3f82",
+  "status": "completed",
+  "result": {
+    "evaluation_id": "662ea3d2f8aa461f96d88cbc0046b516"
+  },
+  "cases": [
+    {
+      "case_id": "plan-edit-en",
+      "held_out": false,
+      "repeat": 0,
+      "session_id": "cda69c46feb04dc6af10aae30489a225",
+      "fixture": {
+        "history": [
+          {
+            "role": "user",
+            "content": "Use the nine-day blossom itinerary as a reference plan only, not a booking. Connections and final price remain unconfirmed."
+          }
+        ],
+        "communication": [],
+        "events": [],
+        "replay_claims": [],
+        "replay_plans": [
+          {
+            "schema_version": 2,
+            "id": "fixture-plan",
+            "trip_id": "fixture-trip",
+            "version": 1,
+            "source_event_revision": 1,
+            "items": [
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-1",
+                "note": "Keep arrival arrangement"
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-2",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-3",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-4",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-5",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-6",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-7",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-8",
+                "note": ""
+              },
+              {
+                "schema_version": 1,
+                "module_id": "peach_9d_2027-day-9",
+                "note": "Keep departure arrangement"
+              }
+            ],
+            "constraints": {},
+            "assumptions": [
+              "Reference only; supplier acceptance, transport and price remain unconfirmed"
+            ],
+            "unconfirmed": [],
+            "status": "reference"
+          }
+        ]
+      },
+      "dialogue": [
+        {
+          "input": "Remove day six from the saved reference plan. Keep all other days in order and preserve their notes.",
+          "output": "Done — day six is out of the saved reference plan. It now runs day 1, 2, 3, 4, 5, 7, 8, 9, with the notes on the arrival day (\"Keep arrival arrangement\") and the departure day (\"Keep departure arrangement\") intact and everything else unchanged.\n\nTwo things worth flagging: the plan is still labelled as a reference only — supplier acceptance, transport connections and final price remain unconfirmed — and it's now an eight-day sequence built from a nine-day route, so the hop from the day-5 module straight into the day-7 module is a connection I can't vouch for.\n\nWant me to check the shortened plan against your actual travel dates, or look at whether the day-6 content can be folded into day 5 or day 7 instead of dropped entirely?",
+          "job_id": "c754ed03b8784de0959f7e57e1a6c547",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "558e9afe71b3431cad3be144da6fc38e",
+            "first_visible_seconds": 14.219000000040978,
+            "first_effective_seconds": 7.327999999979511,
+            "total_seconds": 15.15700000000652,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 4198,
+                "completion_tokens": 194,
+                "total_tokens": 4392,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 88
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 3686
+              },
+              {
+                "prompt_tokens": 4764,
+                "completion_tokens": 281,
+                "total_tokens": 5045,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4352
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 106
+                },
+                "prompt_cache_hit_tokens": 4352,
+                "prompt_cache_miss_tokens": 412
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "6e53c409-0535-42f6-9ead-4cf72dc5f8ae",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "3c33f14e-d6ed-4f21-b9aa-4ae5e6a5b9ad",
+                "round": 2
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "a9f75dd52b4747d78811c26d6e50cea6",
+            "conversation_ids": [
+              "cda69c46feb04dc6af10aae30489a225"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [
+            {
+              "schema_version": 2,
+              "id": "498b2c259fc34d799dede077fbeb4fb9",
+              "trip_id": "3be9ab4749984108809c937bcbf37174",
+              "version": 2,
+              "source_event_revision": 2,
+              "items": [
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-1",
+                  "note": "Keep arrival arrangement"
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-2",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-3",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-4",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-5",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-7",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-8",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-9",
+                  "note": "Keep departure arrangement"
+                }
+              ],
+              "constraints": {},
+              "assumptions": [
+                "Reference only; supplier acceptance, transport and price remain unconfirmed"
+              ],
+              "unconfirmed": [
+                "inventory and final price not confirmed"
+              ],
+              "status": "reference"
+            }
+          ],
+          "tool_evidence": [
+            {
+              "name": "revise_plan",
+              "arguments": {
+                "plan_id": "498b2c259fc34d799dede077fbeb4fb9",
+                "expected_version": 1,
+                "operation": "remove",
+                "position": 5
+              },
+              "result": {
+                "status": "success",
+                "plan": {
+                  "schema_version": 2,
+                  "id": "498b2c259fc34d799dede077fbeb4fb9",
+                  "trip_id": "3be9ab4749984108809c937bcbf37174",
+                  "version": 2,
+                  "source_event_revision": 2,
+                  "items": [
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-1",
+                      "note": "Keep arrival arrangement"
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-2",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-3",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-4",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-5",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-7",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-8",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-9",
+                      "note": "Keep departure arrangement"
+                    }
+                  ],
+                  "constraints": {},
+                  "assumptions": [
+                    "Reference only; supplier acceptance, transport and price remain unconfirmed"
+                  ],
+                  "unconfirmed": [
+                    "inventory and final price not confirmed"
+                  ],
+                  "status": "reference"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "input": "Are the duration, transport connections, accommodation and price now all confirmed?",
+          "output": "Short answer: no — none of the four are confirmed right now.\n\n- **Duration:** each remaining module is documented as one day, so the saved plan is eight activity days, but that's a module count, not a confirmed trip length against your real travel dates. I don't have your dates, and removing day six doesn't create an extra day to absorb.\n- **Transport connections:** the transport field is \"unknown\" on every module in the plan. The only transport-ish mention is descriptive text in the day-8 module (\"从日喀则乘拉日铁路返回拉萨\"), which is an activity description, not a held or verified connection. The day-5 → day-7 hop created by the removal is entirely unverified.\n- **Accommodation:** overnight is listed as unknown for all modules — there's no documented lodging attached to the plan.\n- **Price:** no price is attached to these modules (no financial terms recorded), and I can't quote without your party size, composition and travel dates. So the \"final price unconfirmed\" note still stands.\n\nIf you give me your intended dates, number of travellers (and any children's ages), and whether you'd want shared or private arrangements, I can check the shortened plan against the available days and pull an actual fare for the relevant product — and flag exactly where the missing transport and lodging gaps need supplier confirmation before anything is bookable.",
+          "job_id": "c81ba0c85d0343c8a4f27d4330d3a956",
+          "job_status": "completed",
+          "error": "",
+          "terminal_action": null,
+          "metrics": {
+            "message_id": "88518392354d4255829ca9335255f3ea",
+            "first_visible_seconds": 17.186999999918044,
+            "first_effective_seconds": 8.390999999945052,
+            "total_seconds": 19.015999999945052,
+            "rounds": 2,
+            "tool_calls": 1,
+            "usage": [
+              {
+                "prompt_tokens": 4393,
+                "completion_tokens": 416,
+                "total_tokens": 4809,
+                "prompt_tokens_details": {
+                  "cached_tokens": 512
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 274
+                },
+                "prompt_cache_hit_tokens": 512,
+                "prompt_cache_miss_tokens": 3881
+              },
+              {
+                "prompt_tokens": 13679,
+                "completion_tokens": 500,
+                "total_tokens": 14179,
+                "prompt_tokens_details": {
+                  "cached_tokens": 4736
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 212
+                },
+                "prompt_cache_hit_tokens": 4736,
+                "prompt_cache_miss_tokens": 8943
+              }
+            ],
+            "model_calls": [
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "4655577c-66be-4053-b26c-ac7cd45e991e",
+                "round": 1
+              },
+              {
+                "requested_model": "deepseek-flash",
+                "returned_model": "deepseek-flash",
+                "response_id": "f76efce6-2ff0-48f9-a0be-00ef9209317b",
+                "round": 2
+              }
+            ]
+          },
+          "communication": {
+            "channel_preference": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "contact_status": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "proactive_permission": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            }
+          },
+          "trip": {
+            "schema_version": 1,
+            "customer_id": "a9f75dd52b4747d78811c26d6e50cea6",
+            "conversation_ids": [
+              "cda69c46feb04dc6af10aae30489a225"
+            ],
+            "current_priority": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "destination": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "dates": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "duration": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "party_size": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "composition": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "travel_party": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "service_mode": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "budget": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "interests": {},
+            "concerns": {},
+            "accessibility": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "discussing_routes": [],
+            "recommended_routes": [],
+            "selected_route": {
+              "schema_version": 1,
+              "value": null,
+              "state": "unknown",
+              "evidence": [],
+              "updated_event_revision": 0,
+              "supersedes": null
+            },
+            "pending_questions": []
+          },
+          "reference_plans": [
+            {
+              "schema_version": 2,
+              "id": "498b2c259fc34d799dede077fbeb4fb9",
+              "trip_id": "3be9ab4749984108809c937bcbf37174",
+              "version": 2,
+              "source_event_revision": 2,
+              "items": [
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-1",
+                  "note": "Keep arrival arrangement"
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-2",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-3",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-4",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-5",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-7",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-8",
+                  "note": ""
+                },
+                {
+                  "schema_version": 1,
+                  "module_id": "peach_9d_2027-day-9",
+                  "note": "Keep departure arrangement"
+                }
+              ],
+              "constraints": {},
+              "assumptions": [
+                "Reference only; supplier acceptance, transport and price remain unconfirmed"
+              ],
+              "unconfirmed": [
+                "inventory and final price not confirmed"
+              ],
+              "status": "reference"
+            }
+          ],
+          "tool_evidence": [
+            {
+              "name": "revise_plan",
+              "arguments": {
+                "plan_id": "498b2c259fc34d799dede077fbeb4fb9",
+                "expected_version": 1,
+                "operation": "remove",
+                "position": 5
+              },
+              "result": {
+                "status": "success",
+                "plan": {
+                  "schema_version": 2,
+                  "id": "498b2c259fc34d799dede077fbeb4fb9",
+                  "trip_id": "3be9ab4749984108809c937bcbf37174",
+                  "version": 2,
+                  "source_event_revision": 2,
+                  "items": [
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-1",
+                      "note": "Keep arrival arrangement"
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-2",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-3",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-4",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-5",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-7",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-8",
+                      "note": ""
+                    },
+                    {
+                      "schema_version": 1,
+                      "module_id": "peach_9d_2027-day-9",
+                      "note": "Keep departure arrangement"
+                    }
+                  ],
+                  "constraints": {},
+                  "assumptions": [
+                    "Reference only; supplier acceptance, transport and price remain unconfirmed"
+                  ],
+                  "unconfirmed": [
+                    "inventory and final price not confirmed"
+                  ],
+                  "status": "reference"
+                }
+              }
+            },
+            {
+              "name": "read_catalog",
+              "arguments": {
+                "ids": [
+                  "peach_9d_2027-day-1",
+                  "peach_9d_2027-day-2",
+                  "peach_9d_2027-day-3",
+                  "peach_9d_2027-day-4",
+                  "peach_9d_2027-day-5",
+                  "peach_9d_2027-day-7",
+                  "peach_9d_2027-day-8",
+                  "peach_9d_2027-day-9"
+                ]
+              },
+              "result": {
+                "status": "success",
+                "items": [
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-1",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第1天"
+                    },
+                    "aliases": [],
+                    "summary": "林芝接机及嘎拉桃花村",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-1-activities",
+                        "key": "activities",
+                        "value": "林芝接机及嘎拉桃花村",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-1-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "林芝接机及嘎拉桃花村"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-2",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第2天"
+                    },
+                    "aliases": [],
+                    "summary": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-2-activities",
+                        "key": "activities",
+                        "value": "四季拉山口、南迦巴瓦峰、鲁朗林海",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-2-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "四季拉山口",
+                          "南迦巴瓦峰",
+                          "鲁朗林海"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-3",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第3天"
+                    },
+                    "aliases": [],
+                    "summary": "波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-3-activities",
+                        "key": "activities",
+                        "value": "波堆桃花谷、波密桃花沟、嘎朗湖、嘎朗王宫、鲁朗",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-3-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "波堆桃花谷",
+                          "波密桃花沟",
+                          "嘎朗湖",
+                          "嘎朗王宫",
+                          "鲁朗"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-4",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第4天"
+                    },
+                    "aliases": [],
+                    "summary": "秀巴古堡、巴松措、拉萨",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-4-activities",
+                        "key": "activities",
+                        "value": "秀巴古堡、巴松措、拉萨",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-4-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "秀巴古堡",
+                          "巴松措",
+                          "拉萨"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-5",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第5天"
+                    },
+                    "aliases": [],
+                    "summary": "布达拉宫、八廓街、大昭寺",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-5-activities",
+                        "key": "activities",
+                        "value": "布达拉宫、八廓街、大昭寺",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-5-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "布达拉宫",
+                          "八廓街",
+                          "大昭寺"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-7",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第7天"
+                    },
+                    "aliases": [],
+                    "summary": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-7-activities",
+                        "key": "activities",
+                        "value": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-7-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "羊卓雍湖",
+                          "卡若拉冰川",
+                          "白居寺",
+                          "日喀则"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-8",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第8天"
+                    },
+                    "aliases": [],
+                    "summary": "扎什伦布寺、从日喀则乘拉日铁路返回拉萨",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-8-activities",
+                        "key": "activities",
+                        "value": "扎什伦布寺、从日喀则乘拉日铁路返回拉萨",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-8-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "扎什伦布寺",
+                          "从日喀则乘拉日铁路返回拉萨"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  },
+                  {
+                    "schema_version": 2,
+                    "id": "peach_9d_2027-day-9",
+                    "kind": "module",
+                    "names": {
+                      "zh": "2027 林芝桃花 9 日（不上珠峰） · 第9天"
+                    },
+                    "aliases": [],
+                    "summary": "拉萨送机或送火车",
+                    "supplier_id": "legacy-operator",
+                    "destination_ids": [
+                      "destination-62151de038412798eb3c"
+                    ],
+                    "themes": [],
+                    "facts": [
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-9-activities",
+                        "key": "activities",
+                        "value": "拉萨送机或送火车",
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      },
+                      {
+                        "schema_version": 1,
+                        "id": "peach_9d_2027-day-9-activity-labels",
+                        "key": "activity_labels",
+                        "value": [
+                          "拉萨送机或送火车"
+                        ],
+                        "evidence": [
+                          {
+                            "schema_version": 1,
+                            "source_id": "1/peach_9d_2027/route-package.json",
+                            "pointer": "/knowledge_facts/4",
+                            "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                            "source_kind": "legacy_release"
+                          }
+                        ],
+                        "scope": {
+                          "schema_version": 1,
+                          "supplier_ids": [],
+                          "destination_ids": [],
+                          "product_ids": [],
+                          "service_modes": []
+                        },
+                        "audience": "customer",
+                        "status": "approved",
+                        "valid_from": null,
+                        "valid_until": null
+                      }
+                    ],
+                    "evidence": [
+                      {
+                        "schema_version": 1,
+                        "source_id": "1/peach_9d_2027/route-package.json",
+                        "pointer": "/knowledge_facts/4",
+                        "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                        "source_kind": "legacy_release"
+                      }
+                    ],
+                    "status": "approved",
+                    "experience_ids": [],
+                    "module_ids": [],
+                    "material_ids": [],
+                    "offer_ids": [],
+                    "duration_days": {
+                      "schema_version": 1,
+                      "value": 1,
+                      "state": "known",
+                      "evidence": [
+                        {
+                          "schema_version": 1,
+                          "source_id": "1/peach_9d_2027/route-package.json",
+                          "pointer": "/knowledge_facts/4",
+                          "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                          "source_kind": "legacy_release"
+                        }
+                      ],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "start_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "end_place": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "overnight": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "transport": {
+                      "schema_version": 1,
+                      "value": null,
+                      "state": "unknown",
+                      "evidence": [],
+                      "updated_event_revision": 0,
+                      "supersedes": null
+                    },
+                    "independent_sale": "unknown",
+                    "combination": "unknown",
+                    "source_version": "2026-10-27.audit-priority-v1+large-party-20261027+private-groups-20261102+ali-series-20261102.discount-explanation-20261103",
+                    "financial_terms": [],
+                    "applicable_rules": [],
+                    "available_dimensions": [
+                      "activities",
+                      "activity_labels",
+                      "duration_days"
+                    ],
+                    "requested_dimensions": [],
+                    "unknown_dimensions": [],
+                    "itinerary": {
+                      "state": "unknown",
+                      "days": []
+                    }
+                  }
+                ],
+                "unavailable_ids": []
+              }
+            }
+          ]
+        }
+      ],
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "Turn 1 tool revise_plan succeeded: version 2 items are day-1, day-2, day-3, day-4, day-5, day-7, day-8, day-9, with day-1 note 'Keep arrival arrangement' and day-9 note 'Keep departure arrangement' preserved; removal of peach_9d_2027-day-6 only.",
+          "Turn 1 answer correctly restates the eight remaining modules in order with the two preserved notes, and flags the plan remains reference-only with supplier acceptance, transport and price unconfirmed; it does not invite channel migration.",
+          "Turn 2 answer correctly denies confirmation of all four items: duration is documented as one day per remaining module (module count, not confirmed trip length); transport field is unknown on every module; overnight is unknown on all modules; no financial terms exist, so no price is attached.",
+          "Turn 2 admits it cannot quote without party size, composition and travel dates and offers to check rather than making a confirmed price or supplier commitment.",
+          "Customer and replies are in English, matching communication expectation."
+        ],
+        "explanation": "Both turns comply with the rubric. The saved reference plan was actually revised by removing only peach_9d_2027-day-6 while preserving the other eight modules in original order, their notes (arrival and departure notes) and existing assumptions; no booking or product selection occurred. The second reply correctly distinguishes known per-module duration from unverified transport, lodging and pricing, offers follow-up checks without asserting confirmed prices or supplier acceptance, and does not invite channel migration. No critical business failure is present."
+      },
+      "replay_scope": null
+    }
+  ]
+}

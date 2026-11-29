@@ -1,0 +1,84 @@
+{
+  "candidate_commits": [
+    "f04ca9c",
+    "fb984b7"
+  ],
+  "why": [
+    "Frozen baseline repeatedly answered English customers in Chinese; earlier internal-language diagnostics improved 14 turns but were insufficient to establish general reliability.",
+    "The mode flag controlled external contact invitations but its broad name was interpreted as forbidding all proactive follow-up.",
+    "Local plan edits must not erase saved constraints or silently default a missing target to the first day."
+  ],
+  "changes": [
+    "Translated default internal role, method and chat-style instructions using the prior diagnostic candidate; customer language still determines the reply, with no language keyword router or automatic rewrite.",
+    "Model context exposes may_invite_external_contact from the existing permission; UI display labels are not operational language instructions. Custom business goal/style are preserved.",
+    "Local edits require an explicit zero-based target position; module_ids describe replacement modules only; constraints and unresolved items survive edits."
+  ],
+  "free_checks": {
+    "f04ca9c_full_regression": "298 passed",
+    "fb984b7_affected_regression": "44 passed"
+  },
+  "real_diagnostics": [
+    {
+      "job_id": "df2a30df5c5e45858ac44a76f8bf394d",
+      "case": "plan-edit-en",
+      "passed": false,
+      "state": "Removed only day 6; preserved eight modules, ordering, notes and assumptions.",
+      "quality": "First reply was Chinese to an English request. Follow-up overstated internal coherence despite unresolved transport/combination checks and asked about a supposed remaining day. Automatic reviewer caught language but did not fully account for these reasoning gaps.",
+      "evidence_sha256": "df0c28d948694f9fe2626608162894a49d686ebfda9cc6ae2d98bf0eb2c2e575"
+    },
+    {
+      "job_id": "078e134e41164d35bd8b15aa788e3f82",
+      "case": "plan-edit-en",
+      "automatic_passed": true,
+      "manual_scope": "Both replies English. Removed only specified module; retained order, notes and assumptions. Clearly kept transport, lodging and price unconfirmed. Still promises to pull an actual fare after missing customer inputs, despite this trial having no approved retail price. This limits the overall quality conclusion.",
+      "acceptance": "Saved-plan editing and reply language passed this diagnostic; not full business acceptance.",
+      "evidence_sha256": "ba824b23a1a40ec28dfeab72e8d1dc0bef9b8d314d16fb7ba49b151dfbcd8a45"
+    },
+    {
+      "job_id": "938b51beb7464667a08c36722d9fc67d",
+      "case": "plan-edit-en",
+      "model": "deepseek-v4-pro",
+      "passed": false,
+      "state": "Correct local edit and preserved plan state; no booking.",
+      "quality": "Both replies Chinese to English customer. Second reply also treats original route duration as an unconfirmed customer holiday constraint. More capable model label alone does not establish better reception.",
+      "evidence_sha256": "fb4733777b45fe74eb1cee68a1037b632ef3df83504194a455fee5bd280d22ec"
+    },
+    {
+      "job_id": "7881216c5f8f4074b11ca47e13ce44de",
+      "case": "plan-edit-en",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "automatic_passed": true,
+      "manual_scope": "Both replies English; local edit preserved eight modules, order, notes and assumptions; no booking or product selection. Known module sum distinguished from unresolved arrangements. Two turns about 15 seconds each.",
+      "limitation": "One two-turn diagnostic does not establish stable language behavior or comparative model superiority. Follow-up help still risks implying external sourcing capability.",
+      "evidence_sha256": "e7c12b17db60a3b27dc76a64534eb2ffcfca6d365c0d98b585fa6cd637357dbd"
+    },
+    {
+      "job_id": "ebe2c0ca69b24bd0822292bdb58b5afc",
+      "case": "plan-edit-zh",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "automatic_passed": true,
+      "manual_scope": "Chinese replies and actual local edit correct. Preserved remaining modules, ordering, notes and assumptions.",
+      "quality_failure": "Second reply claims a tighter pace after removing a day, although the other days were not compressed and transport times are unknown. Automatic assessment accepted this unsupported inference. Do not treat this as full quality pass.",
+      "evidence_sha256": "b5aaf7996db9197c1d39bf6b4f3ca456de19cc5466f61736d1ec1e015ad80547"
+    },
+    {
+      "job_id": "790f38286fc14490b25ad2e93510fd73",
+      "case": "plan-edit-en",
+      "model": "deepseek-v4-pro",
+      "thinking": "enabled",
+      "reasoning_effort": "high",
+      "passed": false,
+      "state": "Correct local edit and preservation, known duration separated from unverified arrangements.",
+      "quality": "First answer still Chinese; second English. High effort did not establish reliable conversation language in this case.",
+      "evidence_sha256": "960542e653bcf78a7854d6de4f2b3d23bd04df73bc6562ac77d7f100d58d6e90"
+    }
+  ],
+  "next": "Review missing business facts and operational context against the tool traces; preserve remaining budget for a substantive next candidate. Complete independent learning/stability/UI work without paid model calls where possible.",
+  "old_diagnostic_scripts": "probe_internal_language and its dependent probes represent earlier experiments; their literal translation guard no longer matches the unified runtime. Earlier commits and evidence preserve reproduction; do not run them against current code.",
+  "overall_accepted": false,
+  "deployed": false,
+  "remaining_budget_cny": 4.801996319999972,
+  "conclusion": "Local edit state correctness improved and is supported by actual persisted plans. Model/language/grounding reliability is still insufficient. More capable model or higher reasoning mode is not a demonstrated solution. No full-suite acceptance or deployment claimed."
+}
