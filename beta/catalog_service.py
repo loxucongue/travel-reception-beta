@@ -127,7 +127,10 @@ class CatalogService:
             facts = {key:{'state':'documented', 'items':[{'fact_id':f['id'],'value':f['value'],'evidence':f['evidence']} for f in items]}
                      for key,items in grouped_facts(entity).items()}
             facts['duration_days'] = entity['duration_days']
-            result.append({'id': id, 'names': entity['names'], 'available_dimensions':sorted(facts),
+            available=sorted(set(facts) | ({'itinerary'} if entity['kind']=='route' else set()))
+            if 'itinerary' in dimensions and entity['kind']=='route':
+                facts['itinerary']=self.itinerary(id)
+            result.append({'id': id, 'names': entity['names'], 'available_dimensions':available,
                            'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
         return {'status': 'success', 'options': result,

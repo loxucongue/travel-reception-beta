@@ -1,0 +1,51 @@
+[
+  {
+    "id": "peach_11d_2027",
+    "status": "imported",
+    "day_modules": 11,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "peach_9d_2027",
+    "status": "imported",
+    "day_modules": 9,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "tibet_essence_8d",
+    "status": "imported",
+    "day_modules": 0,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "tibet_linzhi_8d",
+    "status": "imported",
+    "day_modules": 8,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "tibet_overview_10d",
+    "status": "imported",
+    "day_modules": 0,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "tibet_winter_8d",
+    "status": "imported",
+    "day_modules": 0,
+    "known_overnights": 0,
+    "known_transport": 0
+  },
+  {
+    "id": "tibet_ali_15d",
+    "status": "imported",
+    "day_modules": 15,
+    "known_overnights": 0,
+    "known_transport": 0
+  }
+]
