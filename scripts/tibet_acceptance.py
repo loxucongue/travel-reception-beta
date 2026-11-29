@@ -79,7 +79,7 @@ async def run(args):
         raise ValueError('This stage budget cannot reserve another request')
     from scripts.rehearsal_environment import environment
     sessions=environment()
-    profiles=json.loads(os.environ['MODEL_PROFILES']);profiles['flash']['thinking']='enabled'
+    profiles=json.loads(os.environ['MODEL_PROFILES']);profiles['flash']['thinking']=args.thinking
     profiles['judge']={**profiles['flash'],'thinking':'disabled'}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     if args.judge_check:
@@ -102,6 +102,9 @@ async def run(args):
         return
     # Enforce the stage ceiling in the same locked ledger, preserving all prior costs.
     with sessions() as db:
+        from sqlalchemy import select
+        if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
+            raise ValueError('Another evaluation is running; do not start competing paid batches')
         row=db.get(Record,'model-budget')
         row.payload={**row.payload,'limit_cny':min(row.payload['limit_cny'],auth['spent_at_start']+auth['additional_cny'])}
         cfg=default_configuration('tibet-engineering-rehearsal');cfg['provider']='flash'
@@ -123,4 +126,6 @@ async def run(args):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--run',action='store_true');parser.add_argument('--judge-check')
+    parser.add_argument('--thinking',choices=['enabled','disabled'],default='enabled',
+        help='Native provider mode, frozen into the release; does not alter cases or grading thresholds')
     asyncio.run(run(parser.parse_args()))
