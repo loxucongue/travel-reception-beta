@@ -20,9 +20,10 @@ async def main():
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--current-candidate',action='store_true',help='Compile current source-reviewed trial and current service-mode configuration')
     parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
+    parser.add_argument('--thinking',choices=['enabled','disabled'],help='Compare native provider thinking settings on a new candidate snapshot')
     args=parser.parse_args()
-    if args.provider and not args.current_candidate:
-        parser.error('--provider requires --current-candidate; frozen releases are immutable')
+    if (args.provider or args.thinking) and not args.current_candidate:
+        parser.error('Model overrides require --current-candidate; frozen releases are immutable')
     cases=[c for c in evaluation.load_suite() if c['id']==args.case]
     if len(cases)!=1:raise ValueError('Choose one frozen scenario ID')
     if not args.run:
@@ -40,6 +41,7 @@ async def main():
         for field in ('thinking','reasoning_effort'):
             if spec.get(field) is not None:profiles[profile][field]=spec[field]
             else:profiles[profile].pop(field,None)
+        if args.thinking:profiles[profile]['thinking']=args.thinking
         # Hold the judge profile constant when comparing reception models.
         profiles['judge']={**profiles[original_profile],'thinking':'disabled'}
         os.environ['MODEL_PROFILES']=json.dumps(profiles)
@@ -57,7 +59,7 @@ async def main():
             'release_id':release.id,'judge_provider':'judge','critical_repeats':3,
             'business_time':source.payload['business_time'],'diagnostic_only':True,
             'source_job':source.id,'source_case':args.case,'current_candidate':args.current_candidate,
-            'comparison_provider':args.provider})
+            'comparison_provider':args.provider,'comparison_thinking':args.thinking})
         db.add(job);db.commit();jid=job.id
     # Use the same input fixture and immutable release, a fresh isolated session,
     # and new runtime code. The original failure remains intact.

@@ -1,0 +1,7 @@
+{
+  "reason": "Cases used to diagnose or tune implementation are no longer untouched holdouts; the original frozen suite and prior results remain unchanged.",
+  "cases": {
+    "tibet-en-17": "Repeated language and tool-contract diagnostics influenced runtime and evaluator changes.",
+    "tibet-zh-17": "Chinese counterpart of the same dialogue and rubric; excluded with the exposed topic pair."
+  }
+}

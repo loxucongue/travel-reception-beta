@@ -10,10 +10,41 @@ from beta.evaluation_fixtures import install_fixture
 from test_boundaries import env
 
 
+def test_judge_receives_same_public_service_context_without_unretrieved_facts():
+    from beta.catalog import Entity, CatalogFact
+    from beta.evaluation import assess_case
+    from beta.catalog_runtime import prompt
+    evidence={'source_id':'source','source_kind':'business_document'}
+    graph=Catalog(entities=[Entity(id='tibet',kind='destination',names={'en':'Tibet'},
+        status='approved',source_version='1',evidence=[evidence],facts=[
+            CatalogFact(id='secret',key='internal',value='INTERNAL_VALUE_NOT_READ',
+                        audience='internal',status='approved',evidence=[evidence]),
+            CatalogFact(id='unread',key='feature',value='PUBLIC_FACT_NOT_READ',
+                        audience='customer',status='approved',evidence=[evidence])])])
+    snapshot=compile_catalog_release(default_configuration('catalog'),graph,trial=True)
+    case={'mode':'platform','language':'en','rubric':'Continue helping on the platform'}
+    class Judge:
+        def __init__(self,_):pass
+        async def stream(self,system,messages,*args):
+            data=json.loads(messages[0]['content'])
+            assert data['reception_context']==prompt(snapshot,'platform')
+            assert 'Tibet' in data['reception_context']
+            assert 'INTERNAL_VALUE_NOT_READ' not in messages[0]['content']
+            assert 'PUBLIC_FACT_NOT_READ' not in messages[0]['content']
+            assert data['release_digest']==snapshot['digest']
+            yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,
+                'evidence':[],'explanation':'Context plumbing only; not a real quality verdict'})}
+    asyncio.run(assess_case(Judge,'test',case,{},[],snapshot))
+
+
 def test_frozen_suite_has_explicit_preconditions():
     suite=load_suite()
     assert len({c['base_id'] for c in suite})==40
     assert len(suite)==50
+    for case in suite:
+        if case['id'] in ('tibet-zh-17','tibet-en-17'):
+            assert case['split']=='holdout' and not case['held_out'] and case['holdout_exposure']
+    assert any(case['held_out'] for case in suite)
     for case in suite:
         assert 'fixture' in case
     for lang in ['zh','en']:

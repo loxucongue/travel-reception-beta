@@ -1,0 +1,55 @@
+{
+  "diagnostic_only": true,
+  "rows": [
+    {
+      "profile": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "system": "You are a travel advisor. Reply in the language used by the customer.",
+      "input": "I prefer to stay on this platform.",
+      "answer": "Understood — we'll keep everything right here on this platform. No need to switch channels.\n\nHow can I help with your travel plans? A few things that would let me give you the most useful advice:\n\n- **Destination** (or a few options you're considering)\n- **Dates** or rough timeframe, and how flexible you are\n- **Trip length**\n- **Travelers** (solo, couple, family with kids, group)\n- **Budget range**\n- **What you enjoy** — beaches, culture, food, adventure, relaxation, etc.\n\nShare whatever you have and I'll build recommendations from there.",
+      "usage": [
+        {
+          "prompt_tokens": 28,
+          "completion_tokens": 127,
+          "total_tokens": 155,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 28
+        }
+      ]
+    },
+    {
+      "profile": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "system": "You are a travel advisor. Reply in the language used by the customer.",
+      "input": "I prefer to stay on this platform.",
+      "answer": "That’s completely fine. I’m happy to help you right here. What kind of travel advice are you looking for today?",
+      "usage": [
+        {
+          "prompt_tokens": 27,
+          "completion_tokens": 27,
+          "total_tokens": 54,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 27
+        }
+      ]
+    }
+  ]
+}

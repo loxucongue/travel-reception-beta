@@ -51,9 +51,14 @@ async def assess_case(provider_factory,profile,case,fixture,outputs,snapshot):
 def load_suite():
     frozen = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/scenarios.json').read_text(encoding='utf8'))
     fixtures = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/fixtures.json').read_text(encoding='utf8'))
+    exposed = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage1/holdout-exposure.json').read_text(encoding='utf8'))['cases']
     if set(fixtures['cases']) != {case['id'] for case in frozen['cases']}:
         raise ValueError('Frozen suite and fixture manifest differ')
-    suite = [{**case, 'base_id':case['id'], 'fixture':fixtures['cases'][case['id']], 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
+    if set(exposed)-{case['id'] for case in frozen['cases']}:
+        raise ValueError('Holdout exposure references unknown frozen scenarios')
+    suite = [{**case, 'base_id':case['id'], 'fixture':fixtures['cases'][case['id']],
+              'held_out': case['split'] == 'holdout' and case['id'] not in exposed,
+              'holdout_exposure':exposed.get(case['id']), 'critical': case['repeat'] == 3}
              for case in frozen['cases']]
     originals = {c['id']:c for c in suite}
     for base_id, variants in fixtures.get('variants',{}).items():

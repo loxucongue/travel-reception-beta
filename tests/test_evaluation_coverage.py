@@ -3,13 +3,14 @@ import pytest
 from sqlalchemy import select
 from beta.db import Job,Record,put
 from beta.evaluation import evaluate
+from beta.catalog_release import compile_catalog_release, default_configuration
 from test_boundaries import env
 
 @pytest.mark.parametrize('repeats',[1,3])
 def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeypatch,repeats):
     import beta.evaluation as module
-    cases=[{'id':'critical','mode':'zh_sales','turns':['first'],'rubric':'test','critical':True,'held_out':False},
-           {'id':'normal','mode':'zh_sales','turns':['second'],'rubric':'test','critical':False,'held_out':True}]
+    cases=[{'id':'critical','mode':'sales','turns':['first'],'rubric':'test','critical':True,'held_out':False},
+           {'id':'normal','mode':'sales','turns':['second'],'rubric':'test','critical':False,'held_out':True}]
     monkeypatch.setattr(module,'load_suite',lambda:cases)
     async def reception(sessions,jid,provider_factory):
         with sessions() as db:
@@ -25,7 +26,7 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
             assert payload['evidence_scope'].startswith('Actual tool results')
             yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,'evidence':['test'],'explanation':'synthetic'})}
     with env[1]() as db:
-        release=put(db,'release',{'digest':'test','schema_version':2,'catalog':{'entities':[]},'config':{'provider':'test'},'knowledge':[]})
+        release=put(db,'release',{**compile_catalog_release(default_configuration('test'),{},trial=True),'digest':'test'})
         job=Job(kind='evaluation',dedup_key='eval-'+str(repeats),owner=release.id,status='running',payload={'release_id':release.id,'critical_repeats':repeats})
         db.add(job);db.commit();jid=job.id
     asyncio.run(evaluate(env[1],jid,Judge))
@@ -33,6 +34,7 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
         rows=list(db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid).order_by(Record.created_at)))
         assert [(r.payload['case_id'],r.payload['repeat']) for r in rows][:2]==[('critical',0),('normal',0)]
         assert len(rows)==repeats+1
+        assert all(r.payload['failure'] is None and r.payload['model_assessment']['acceptable'] for r in rows)
         result=db.get(Record,db.get(Job,jid).result['evaluation_id']).payload
         assert result['business_time'] == '2026-11-28T12:00:00+08:00'
         assert db.get(Job,jid).payload['business_time'] == result['business_time']
@@ -44,7 +46,7 @@ def test_coverage_precedes_repetition_and_single_pass_cannot_publish(env,monkeyp
 def test_budget_exhaustion_preserves_incomplete_case_and_stops_batch(env,monkeypatch,exhaust_at):
     import beta.evaluation as module
     from beta.budget import BudgetExhausted
-    cases=[{'id':str(n),'mode':'zh_sales','turns':['question'],'rubric':'test','critical':True,'held_out':False} for n in range(2)]
+    cases=[{'id':str(n),'mode':'sales','turns':['question'],'rubric':'test','critical':True,'held_out':False} for n in range(2)]
     monkeypatch.setattr(module,'load_suite',lambda:cases)
     seen=[]
     async def reception(sessions,jid,provider_factory):
@@ -60,7 +62,7 @@ def test_budget_exhaustion_preserves_incomplete_case_and_stops_batch(env,monkeyp
             raise BudgetExhausted('no request sent')
             yield
     with env[1]() as db:
-        r=put(db,'release',{'digest':'test','schema_version':2,'catalog':{'entities':[]},'config':{'provider':'test'},'knowledge':[]})
+        r=put(db,'release',{**compile_catalog_release(default_configuration('test'),{},trial=True),'digest':'test'})
         j=Job(kind='evaluation',dedup_key='budget-'+exhaust_at,status='running',owner=r.id,payload={'release_id':r.id})
         db.add(j);db.commit();jid=j.id
     asyncio.run(evaluate(env[1],jid,Judge))

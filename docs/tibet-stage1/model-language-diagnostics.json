@@ -1,0 +1,88 @@
+{
+  "purpose": "Separate model, framework and evaluator failures; no default model switch or deployment",
+  "business_approved": false,
+  "entries": [
+    {
+      "job_id": "171f7c5468494f3988360ab87de0d2f3",
+      "label": "Flash / thinking enabled / Chinese framework",
+      "source_file": "docs/tibet-stage1/targeted-replay-171f7c5468494f3988360ab87de0d2f3.json",
+      "sha256": "075c15fff8f5e83d1eb0a3e471d0b7187e2c80dcea00e741ad7947044dfd7fea",
+      "completed_dialogues": 3,
+      "technical_failures": 0,
+      "model_accepted": 0,
+      "engineering_accepted": false,
+      "engineering_review": "All three dialogues contain at least one wrong-language reply. Model grading also incorrectly treated a suggested Tibet example as a customer preference.",
+      "turn_latency_seconds": {
+        "sample_size": 6,
+        "median": 16.39050000003772,
+        "maximum": 21.656000000075437
+      },
+      "limitations": "One diagnostic dialogue repeated three times; not full acceptance or a representative latency benchmark."
+    },
+    {
+      "job_id": "c1435d7e70fa46bb9b8c5cc207d1d45f",
+      "label": "Pro / thinking enabled / same reception configuration",
+      "source_file": "docs/tibet-stage1/targeted-replay-c1435d7e70fa46bb9b8c5cc207d1d45f.json",
+      "sha256": "bdb917a3a0f6ddaaa326b03c1a63767bead2256cff80b5af6ad51005931fdc9b",
+      "completed_dialogues": 3,
+      "technical_failures": 0,
+      "model_accepted": 0,
+      "engineering_accepted": false,
+      "engineering_review": "All six replies are Chinese despite English customer messages; no basis to replace default model with Pro.",
+      "turn_latency_seconds": {
+        "sample_size": 6,
+        "median": 10.586000000010245,
+        "maximum": 12.719000000040978
+      },
+      "limitations": "One diagnostic dialogue repeated three times; not full acceptance or a representative latency benchmark."
+    },
+    {
+      "job_id": "db982e1d86974974b06ef1a0fda429d4",
+      "label": "Flash / thinking enabled / translated framework experiment",
+      "source_file": "docs/tibet-stage1/targeted-replay-db982e1d86974974b06ef1a0fda429d4.json",
+      "sha256": "3c7250c53de7fb86a762de076192331cb090602b77572c085739952047df2af5",
+      "completed_dialogues": 3,
+      "technical_failures": 0,
+      "model_accepted": 2,
+      "engineering_accepted": false,
+      "engineering_review": "Repeat 0 mostly English; repeats 1 and 2 start in Chinese. Experiment reverted. Model accepted repeat 1 despite wrong-language first turn.",
+      "turn_latency_seconds": {
+        "sample_size": 6,
+        "median": 11.29749999998603,
+        "maximum": 22.45400000002701
+      },
+      "limitations": "One diagnostic dialogue repeated three times; not full acceptance or a representative latency benchmark."
+    },
+    {
+      "job_id": "49f419a376c44a68aebc17bec3d8134c",
+      "label": "Flash / thinking disabled / original framework",
+      "source_file": "docs/tibet-stage1/targeted-replay-49f419a376c44a68aebc17bec3d8134c.json",
+      "sha256": "854fe4160c1e4052434970cf983d141aaa268298dbb34fbe5cc70a6e6c9b854b",
+      "completed_dialogues": 3,
+      "technical_failures": 0,
+      "model_accepted": 0,
+      "engineering_accepted": false,
+      "engineering_review": "The first two complete dialogues are Chinese despite English inputs. Disabling thinking does not solve language reliability.",
+      "turn_latency_seconds": {
+        "sample_size": 6,
+        "median": 11.272999999986496,
+        "maximum": 22.719000000040978
+      },
+      "limitations": "One diagnostic case repeated; not full acceptance."
+    }
+  ],
+  "review_changes": [
+    "The evaluator now receives the same public reception context, not unread catalogue facts or private knowledge.",
+    "Suggestions are permitted; invented confirmed prices/services remain critical. Language failures fail quality without automatically being critical business risks.",
+    "Both refusal-language counterparts are no longer untouched holdouts."
+  ],
+  "reverted_experiment": [
+    "Translated advisor identity, three framework guidance sentences and default reply style to English; skills and product data retained.",
+    "No stable language result across three repetitions, so the translation-only patch was removed."
+  ],
+  "budget_snapshot": {
+    "authorization_id": "catalog-v2-20261128-additional-30",
+    "stage_spent_and_reserved_cny": 14.674720040000011,
+    "remaining_cny": 15.325279959999989
+  }
+}
