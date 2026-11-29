@@ -205,9 +205,10 @@ class CatalogService:
                 'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
                 'financial_terms_included_in_total':False}
 
-    def check_plan(self, plan, holiday_days):
+    def check_plan(self, plan, holiday_days=None):
         plan = TravelPlan.model_validate(plan)
-        if type(holiday_days) is not int or not 1 <= holiday_days <= 365: raise ValueError('Invalid holiday duration')
+        if holiday_days is not None and (type(holiday_days) is not int or not 1 <= holiday_days <= 365):
+            raise ValueError('Invalid holiday duration')
         known_days, unknown, conflicts = 0, [], []
         last = None
         for item in plan.items:
@@ -223,17 +224,27 @@ class CatalogService:
             if module['combination'] == 'not_allowed': conflicts.append({'module_id': item.module_id, 'field': 'combination'})
             elif module['combination'] == 'unknown': unknown.append({'module_id': item.module_id, 'field': 'combination'})
             if module['transport']['state'] != 'known': unknown.append({'module_id': item.module_id, 'field': 'transport'})
+            if module['overnight']['state'] != 'known': unknown.append({'module_id': item.module_id, 'field': 'overnight_arrangement'})
             if last:
                 end, start = last['end_place'], module['start_place']
                 if end['state'] != 'known' or start['state'] != 'known' or end['value'] != start['value']:
                     unknown.append({'from': last['id'], 'to': module['id'], 'field': 'connection_transport'})
             last = module
-        if known_days > holiday_days: conflicts.append({'field': 'holiday_days', 'minimum_known_days': known_days})
+        duration_complete=not any(item['field'] in ('duration','approved_module') for item in unknown)
+        holiday_fit='not_checked'
+        if holiday_days is not None:
+            holiday_fit='unknown' if not duration_complete else 'fits_duration_only'
+            if known_days > holiday_days:
+                holiday_fit='exceeds_available_days'
+                conflicts.append({'field': 'holiday_days', 'minimum_known_days': known_days})
         return {'status': 'not_applicable' if conflicts else ('insufficient_data' if unknown else 'success'),
                 'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
+                'duration_complete':duration_complete,'holiday_fit':holiday_fit,
                 'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False,
-                'checked_scope':['duration_sum', 'module_combination', 'documented_transport', 'adjacent_place_continuity'],
-                'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price'],
+                'checked_scope':['duration_sum', 'module_combination', 'documented_transport', 'documented_overnight', 'adjacent_place_continuity',
+                    *(['holiday_duration_fit'] if holiday_days is not None else [])],
+                'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price',
+                    *(['holiday_duration_fit'] if holiday_days is None else [])],
                 'result_scope':'Status covers only checked_scope, not booking readiness or all customer requirements.'}
 
     def present(self, ids, reasons, kind, dimensions=None):

@@ -1,0 +1,16 @@
+{
+  "problem": "check_plan required holiday_days even when the customer had not supplied an available-time limit. Actual saved-plan diagnostics used the source route's nine days as though it were the customer's holiday constraint.",
+  "design": "Make holiday_days optional. The model may inspect the plan with incomplete needs; the program calculates documented module duration and reports exactly what was and was not checked. No customer-language or destination keyword branch is introduced.",
+  "changes": [
+    "Omitted holiday_days remains null and holiday_fit is not_checked; no invented date/holiday is committed.",
+    "Duration completeness is separate from the sum of known durations; an unavailable module cannot silently count as zero and establish a successful holiday fit.",
+    "An explicitly supplied time limit can produce fits_duration_only, unknown, or exceeds_available_days. These are arithmetic results, not booking approval.",
+    "Documented overnight arrangement is inspected separately from accommodation availability. Unknown lodging is visible; a documented hotel never confirms room stock."
+  ],
+  "verification": "67 related tests passed: catalogue, execution, evidence, runtime safety and frozen tool contracts. Tests cover missing holiday limit, incomplete module duration, real duration overflow and documented lodging without inventory confirmation.",
+  "source_review": "Inspected actual fixture, runtime prompt, enabled tool descriptions and evaluator call path. No forced Chinese reply setting was found. The observed language failure is not resolved by this change.",
+  "paid_calls": 0,
+  "real_model_retest": "pending; remaining authorized funds preserved",
+  "deployed": false,
+  "whole_goal_complete": false
+}

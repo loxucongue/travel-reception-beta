@@ -95,7 +95,7 @@ def test_unknown_module_combinability_is_not_saleable_itinerary():
     c = CatalogService(Catalog(entities=[m]))
     result = c.check_plan({'id':'p','trip_id':'t','source_event_revision':1,'items':[{'module_id':'m'}]}, 10)
     assert result['status'] == 'insufficient_data'
-    assert {u['field'] for u in result['unknown']} == {'combination', 'transport'}
+    assert {u['field'] for u in result['unknown']} == {'combination', 'transport', 'overnight_arrangement'}
 
 
 def test_plan_cannot_be_empty_or_invent_connection_across_missing_module():
@@ -112,6 +112,28 @@ def test_plan_cannot_be_empty_or_invent_connection_across_missing_module():
     assert not any(x.get('from')=='a' and x.get('to')=='c' for x in result['unknown'])
     assert 'final_price' in result['not_checked']
     assert result['inventory_confirmed'] is False
+    assert result['duration_complete'] is False
+    assert result['holiday_fit']=='unknown'
+
+
+def test_check_plan_without_customer_holiday_days_computes_only_known_duration():
+    from beta.catalog_actions import CheckPlan
+    assert CheckPlan(plan_id='p').holiday_days is None
+    m=Entity(id='m',kind='module',names={'en':'documented day'},source_version='1',
+        evidence=[E],status='approved',duration_days={'state':'known','value':1,'evidence':[E]},
+        overnight={'state':'known','value':'Source hotel arrangement, not inventory','evidence':[E]})
+    c=CatalogService(Catalog(entities=[m]))
+    base={'id':'p','trip_id':'t','source_event_revision':1,'items':[{'module_id':'m'}]}
+    result=c.check_plan(base)
+    assert result['known_days']==1 and result['duration_complete'] is True
+    assert result['holiday_days'] is None and result['holiday_fit']=='not_checked'
+    assert 'holiday_duration_fit' in result['not_checked']
+    assert not any(x['field']=='overnight_arrangement' for x in result['unknown'])
+    assert 'accommodation_availability' in result['not_checked']
+    assert result['inventory_confirmed'] is False
+    constrained=c.check_plan({**base,'items':[{'module_id':'m'},{'module_id':'m'}]},1)
+    assert constrained['holiday_fit']=='exceeds_available_days'
+    assert constrained['status']=='not_applicable'
 
 
 def test_read_search_compare_have_no_mutations():

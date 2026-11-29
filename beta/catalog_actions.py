@@ -71,7 +71,8 @@ class RevisePlan(Arguments):
 
 class CheckPlan(Arguments):
     plan_id: str
-    holiday_days: int = Field(ge=1, le=365)
+    holiday_days: int | None = Field(None, ge=1, le=365,
+        description='Customer-provided available days, if known. Omit when undecided; the original route length is not the customer holiday limit. The tool can still calculate documented module duration and inspect missing connections.')
 
 
 class UpdateTrip(Arguments):
