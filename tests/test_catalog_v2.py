@@ -37,6 +37,31 @@ def test_unknown_constraints_retained_and_preferences_not_required():
     assert result['matches'][0]['unknown_constraints'] == ['english_guide']
 
 
+def test_search_coverage_distinguishes_exhaustion_from_truncation_and_hidden_data():
+    products=[entity(id='a'),entity(id='b'),entity(id='c')]
+    hidden=entity(id='pending');hidden.status='imported'
+    c=CatalogService(Catalog(entities=[*products,hidden]))
+    result=c.search('',[],[],{}, {},limit=2)
+    assert result['coverage']['customer_visible_catalogue_counts']=={'route':3}
+    assert result['coverage']['eligible_after_explicit_filters']==3
+    assert result['coverage']['returned']==2 and result['coverage']['has_more_ranked_candidates']
+    all_results=c.search('',[],[],{}, {},limit=12)
+    assert not all_results['coverage']['has_more_ranked_candidates']
+    absent=c.search('', ['destination'], [], {}, {})
+    assert absent['coverage']['eligible_after_explicit_filters']==0
+    assert absent['coverage']['customer_visible_catalogue_counts']=={'route':3}
+
+
+def test_search_coverage_reports_lexical_reduction_without_hiding_unknown_constraints():
+    a=entity(id='a');a.aliases=['OnlyA'];b=entity(id='b');b.aliases=[]
+    c=CatalogService(Catalog(entities=[a,b]))
+    result=c.search('OnlyA',[],[],{'english_guide':True},{})
+    assert result['coverage']['eligible_after_explicit_filters']==2
+    assert result['coverage']['lexical_matches']==1
+    assert result['coverage']['ranked_candidates']==1
+    assert result['matches'][0]['unknown_constraints']==['english_guide']
+
+
 def test_unapproved_fact_not_returned():
     product = entity(facts=[CatalogFact(id='f', key='hotel', value='Secret', evidence=[E])])
     c = CatalogService(Catalog(entities=[product]))

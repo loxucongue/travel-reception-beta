@@ -92,3 +92,15 @@ def test_complete_suite_requires_actual_matrix_and_every_repetition():
     failed=[dict(r) for r in results]
     failed[0]['failure']='Model request failed'
     assert not coverage(suite,failed,3)['complete']
+
+
+def test_recorded_timer_coverage_compares_persisted_datetime_representation():
+    from beta.evaluation_coverage import coverage
+    from beta.evaluation_fixtures import DueEvent
+    event=DueEvent(kind='followup',purpose='value_followup',advance_minutes=1,
+                   business_time='2026-11-29T14:05:00+08:00').model_dump(mode='json')
+    suite=[{'id':'timer','turns':[],'fixture':{'events':[event]}}]
+    row={'case_id':'timer','repeat':0,'failure':None,'model_assessment':{},'dialogue':[{'event':event}]}
+    assert coverage(suite,[row],1)['missing_event_runs']==[]
+    row['dialogue']=[{'event':{**event,'business_time':'2026-11-29T15:05:00+08:00'}}]
+    assert coverage(suite,[row],1)['missing_event_runs']==[['timer',0]]

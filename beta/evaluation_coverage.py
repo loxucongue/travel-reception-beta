@@ -16,7 +16,7 @@ def coverage(suite, results, repeats):
             row=next((r for r in results if r['case_id']==case['id'] and r['repeat']==repeat),None)
             actual=[turn['event'] for turn in (row or {}).get('dialogue',[]) if 'event' in turn]
             from beta.evaluation_fixtures import DueEvent
-            if actual != [DueEvent.model_validate(e).model_dump() for e in events]:
+            if actual != [DueEvent.model_validate(e).model_dump(mode='json') for e in events]:
                 missing_events.append([case['id'],repeat])
     held={c['id'] for c in suite if c.get('held_out')}
     held_done=bool(held) and all((id,0) in completed for id in held)

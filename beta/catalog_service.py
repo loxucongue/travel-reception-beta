@@ -43,6 +43,9 @@ class CatalogService:
         if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
         query_terms = terms(query)
         matches = []
+        catalogue_counts={}
+        for entity in self.entities.values():
+            catalogue_counts[entity['kind']]=catalogue_counts.get(entity['kind'],0)+1
         for entity in self.entities.values():
             if kinds and entity['kind'] not in kinds: continue
             if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})): continue
@@ -69,8 +72,15 @@ class CatalogService:
                             'available_dimensions':sorted(set(facts)|{'duration_days'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
+        eligible_count=len(matches)
+        lexical_count=sum(bool(m['lexical_score']) for m in matches)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
         return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
+                'coverage':{'customer_visible_catalogue_counts':catalogue_counts,
+                    'eligible_after_explicit_filters':eligible_count,
+                    'lexical_matches':lexical_count,'ranked_candidates':len(matches),
+                    'returned':min(limit,len(matches)),'has_more_ranked_candidates':len(matches)>limit,
+                    'scope':'This frozen customer-visible catalogue only; not a claim about all company services or live availability.'},
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
                 'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions.'}
 
