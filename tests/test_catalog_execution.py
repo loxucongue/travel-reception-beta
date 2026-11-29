@@ -91,3 +91,39 @@ def test_reads_parallel_without_database_or_session_side_effects(context):
     with factory() as db:
         assert list(db.scalars(select(Record).where(Record.kind=='tool')))==[]
         assert 'seen_materials' not in db.get(Record,'session').payload
+
+
+def test_selected_presentation_fields_persist_once_with_release_and_revision(context):
+    args={'ids':['a'],'reasons':{'a':'A reference option'},'kind':'recommendation',
+          'dimensions':['duration_days','unknown_field']}
+    result=execute(context,'present',args,'show-source')
+    assert result['cards'][0]['details']['unknown_field']=={'state':'unknown','value':None}
+    assert execute(context,'present',args,'show-source')==result
+    factory,_=context
+    with factory() as db:
+        cards=list(db.scalars(select(Record).where(Record.kind=='presentation')))
+        assert len(cards)==1
+        assert cards[0].payload['release_id']=='release'
+        assert cards[0].payload['source_revision']==db.get(Record,'session').revision
+        assert cards[0].payload['cards']==result['cards']
+
+
+@pytest.mark.parametrize('state',['known','inferred'])
+def test_missing_need_value_does_not_write_empty_memory(context,state):
+    args={'field':'concerns','topic':'accommodation','state':state,
+          'source_id':'message','quote':'We are 3 adults.'}
+    with pytest.raises(ValueError,match='explicit value'):
+        execute(context,'update_trip',args,'missing-value')
+    factory,_=context
+    with factory() as db:
+        assert db.get(Record,'trip').payload['concerns']=={}
+        assert not list(db.scalars(select(Record).where(Record.kind=='need_change')))
+    corrected=execute(context,'update_trip',{**args,'value':False},'explicit-value')
+    assert corrected['claim']['value'] is False  # False is a value; correctness remains semantic review.
+
+
+def test_undecided_need_can_keep_null_value_with_source(context):
+    result=execute(context,'update_trip',{'field':'dates','state':'undecided',
+        'source_id':'message','quote':'Please replace day two.'},'undecided')
+    assert result['claim']['value'] is None
+    assert result['claim']['state']=='undecided'

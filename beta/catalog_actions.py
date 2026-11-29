@@ -1,7 +1,7 @@
 """Generic tool contracts and pure read dispatch for the v2 Agent."""
 from typing import Any, Literal
 from datetime import date
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
 
@@ -73,6 +73,12 @@ class UpdateTrip(Arguments):
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str
     quote: str = Field(min_length=1)
+
+    @model_validator(mode='after')
+    def recorded_value(self):
+        if self.state in ('known', 'inferred') and self.value is None:
+            raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
+        return self
 
 
 class Skill(Arguments):

@@ -1,0 +1,27 @@
+{
+  "job_id": "6fe3a94f43224054834d677e9e9fbd4f",
+  "case_id": "tibet-zh-03",
+  "turns": 2,
+  "scope": "Isolated current candidate; no customer channel or deployment",
+  "capability_observed": "Model independently selected present dimensions in both turns, including itinerary and accommodation. Source-derived card details are available without mandatory tool routing.",
+  "engineering_accepted": false,
+  "automatic_judge_accepted": true,
+  "failures": [
+    "Narrative asserted unverified Everest overnight counts, alternating one and two nights.",
+    "Narrative overgeneralized nine-day accommodation despite the Bomi exception.",
+    "Model omitted value in update_trip for a known accommodation concern; prior contract persisted null."
+  ],
+  "fix": "Known and inferred update_trip claims require explicit non-null value. Undecided/declined remain nullable. No semantic inference or keyword veto added.",
+  "verification": "See integration review for final test outcome; runtime repair test covers rejected call, preserved memory, corrected call and normal completion without handoff.",
+  "limitations": [
+    "Parameter repair does not establish semantic accuracy of the saved value.",
+    "Source cards do not prevent unsupported natural-language claims.",
+    "Automatic acceptance is not trusted as business acceptance.",
+    "Diagnostic source approval is not actual business approval; supplier oxygen statements require business review."
+  ],
+  "cost_cny": 0.34498304,
+  "ledger_reserved_cny": 59.96261196,
+  "ledger_limit_cny": 70.383391,
+  "remaining_cny": 10.42077904,
+  "deployed": false
+}

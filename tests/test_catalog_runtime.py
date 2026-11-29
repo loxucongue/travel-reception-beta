@@ -71,6 +71,44 @@ def test_disabled_skills_removed_and_release_snapshot_frozen():
     assert snapshot['config']['identity']!='changed'
 
 
+def test_missing_need_value_is_repairable_without_handoff(tmp_path):
+    engine=create_engine('sqlite:///'+str(tmp_path/'repair.db'))
+    Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
+    cfg=default_configuration('catalog');cfg['provider']='test'
+    with sessions() as db:
+        put(db,'release',compile_catalog_release(cfg,Catalog().model_dump(mode='json'),trial=True),id='r')
+        put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'),id='t')
+        s=put(db,'session',{'release_id':'r','mode':'platform','trip_id':'t'},id='s')
+        put(db,'message',{'role':'user','content':'I care about accommodation.'},owner='s',id='m')
+        db.add(Job(id='j',kind='reply',owner='s',status='running',payload={'revision':s.revision},dedup_key='j'))
+        db.commit()
+    class Model:
+        def __init__(self,*args):self.round=0
+        async def stream(self,system,messages,tools,*args):
+            self.round+=1
+            args={'field':'concerns','topic':'accommodation','state':'known',
+                  'source_id':'m','quote':'I care about accommodation.'}
+            if self.round==1:
+                yield {'type':'tool','id':'a','name':'update_trip','arguments':json.dumps(args)}
+            elif self.round==2:
+                result=json.loads(messages[-1]['content'])
+                assert result['status']=='technical_failure' and 'explicit value' in result['reason']
+                with sessions() as db:
+                    assert db.get(Record,'t').payload['concerns']=={}
+                args['value']='Accommodation matters'
+                yield {'type':'tool','id':'b','name':'update_trip','arguments':json.dumps(args)}
+            else:
+                assert self.round==3
+                assert json.loads(messages[-1]['content'])['status']=='success'
+                yield {'type':'text','text':'I will compare the documented accommodation options.'}
+    asyncio.run(reception(sessions,'j',Model))
+    with sessions() as db:
+        assert db.get(Job,'j').status=='completed'
+        assert not db.get(Record,'s').payload.get('handoff')
+        assert db.get(Record,'t').payload['concerns']['accommodation']['value']=='Accommodation matters'
+        assert len(list(db.scalars(select(Record).where(Record.kind=='need_change'))))==1
+
+
 def test_initial_directory_contains_only_approved_destination_identity():
     evidence={'source_id':'source','source_kind':'business_document'}
     graph=Catalog(entities=[
