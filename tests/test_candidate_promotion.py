@@ -58,25 +58,25 @@ def test_candidate_original_must_pass_and_matching_baseline_is_required(env):
         result=put(db,'evaluation',payload,owner=trial.id)
         db.commit();eid=result.id;bid=base.id;cid=candidate.id
     c=client(env);url='/api/evaluations/'+eid+'/approve'
-    assert c.post(url).status_code==409
+    assert c.post(url,json={'revision':1}).status_code==409
     with env[1]() as db:
         result=db.get(Record,eid)
         import copy
         data=copy.deepcopy(result.payload);data['cases'][0]['model_assessment']['acceptable']=True
         result.payload=data;db.commit()
-    assert c.post(url).status_code==409
+    assert c.post(url,json={'revision':1}).status_code==409
     with env[1]() as db:
         base=db.get(Record,bid)
         baseline=put(db,'evaluation',{**data,'digest':base.payload['digest'],'suite_digest':'different-suite'},owner=bid)
         db.commit();baseline_id=baseline.id
-    assert c.post(url).status_code==409
+    assert c.post(url,json={'revision':1}).status_code==409
     with env[1]() as db:
         baseline=db.get(Record,baseline_id)
         baseline.payload={**baseline.payload,'suite_digest':'same-suite'};db.commit()
     with env[1]() as db:
         result=db.get(Record,eid);complete=result.payload
         result.payload={**complete,'cases':complete['cases'][:2]};db.commit()
-    assert c.post(url).status_code==409
+    assert c.post(url,json={'revision':1}).status_code==409
     with env[1]() as db:
         db.get(Record,eid).payload=complete;db.commit()
-    assert c.post(url).status_code==200
+    assert c.post(url,json={'revision':1}).status_code==200

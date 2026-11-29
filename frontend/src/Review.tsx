@@ -23,7 +23,7 @@ export function ReviewAction({doc,error,refresh}:{doc:any,error:(s:string)=>void
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const path=doc.kind==='evaluation'?`/evaluations/${doc.id}/approve`:doc.kind==='candidate'?`/candidates/${doc.id}/approve`:null;
  if(!path)return null;
- return <div><p>请核对完整来源、适用范围及失败项。结构检查通过不代表业务效果通过。</p><button disabled={busy} onClick={async()=>{setBusy(true);try{await api(path);setNotice('审核已记录。');await refresh()}catch(e){error(String(e))}finally{setBusy(false)}}}>确认已核对，批准此项</button>{notice&&<p>{notice}</p>}</div>
+ return <div><p>请核对完整来源、适用范围及失败项。结构检查通过不代表业务效果通过。</p><button disabled={busy} onClick={async()=>{setBusy(true);try{await api(path,doc.kind==='evaluation'?{revision:doc.revision}:undefined);setNotice('审核已记录。');await refresh()}catch(e){error(String(e))}finally{setBusy(false)}}}>确认已核对，批准此项</button>{notice&&<p>{notice}</p>}</div>
 }
 
 export function CandidateRevision({doc,error,onSaved}:{doc:any,error:(s:string)=>void,onSaved:(d:any)=>void}){

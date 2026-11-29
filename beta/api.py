@@ -289,10 +289,19 @@ def create_app(url=None):
         p['eligible']=False;p['business_review']='pending';p['human_reviewed_cases']=sum(bool(c.get('human_assessment')) for c in cases)
         r.payload=p;r.revision+=1;db.commit();return public(r)
 
+    class EvaluationApproval(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+        revision: int = Field(ge=1)
+
     @app.post("/api/evaluations/{id}/approve")
-    def approve_evaluation(id: str, actor=Depends(user), db=Depends(db_session)):
+    def approve_evaluation(id: str, body: EvaluationApproval, actor=Depends(user), db=Depends(db_session)):
         require(actor, {"admin", "reviewer"})
         r = record(db, id, "evaluation")
+        db.refresh(r, with_for_update=True)
+        if r.revision != body.revision:
+            raise HTTPException(409, 'Evaluation changed; reload before approval')
+        if r.payload.get('business_review') == 'approved':
+            raise HTTPException(409, 'Evaluation already approved')
         p = r.payload
         if not p.get("complete_suite") or not p.get("held_out_completed") or p.get("critical_failures", 1) or p.get("acceptance_rate", 0) < 0.9:
             raise HTTPException(409, "Evaluation does not meet release threshold")
@@ -318,7 +327,12 @@ def create_app(url=None):
                            and b.payload.get('business_time')==p.get('business_time')
                            and b.payload.get('judge_provider')==p.get('judge_provider') for b in baselines):
                     raise HTTPException(409,'Matching complete baseline comparison required')
+        put(db, 'audit', {'action':'evaluation_approved','target':id,
+            'source_revision':r.revision,'digest':p.get('digest'),
+            'acceptance_rate':p.get('acceptance_rate'),
+            'critical_failures':p.get('critical_failures')}, owner=actor.id)
         r.payload = {**p, "eligible": True, "business_review": "approved", "reviewer": actor.id}
+        r.revision += 1
         db.commit()
         return public(r)
 

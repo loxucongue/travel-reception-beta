@@ -1,0 +1,23 @@
+{
+  "problem": "Per-case human review checks revision, while whole-evaluation approval previously accepted no observed revision and did not refresh under row lock. A stale review page could approve results it had not displayed.",
+  "change": [
+    "Evaluation approval now requires the displayed revision; removed body-less approval usage.",
+    "Refresh and lock the evaluation before revision and threshold checks.",
+    "Approval increments revision and writes an audit with reviewed revision, digest and threshold summary.",
+    "Frontend submits revision only to evaluation approval; candidate approval remains its existing separate contract."
+  ],
+  "scope": "Necessary state/version boundary, not semantic filtering or added model instructions.",
+  "tests": {
+    "targeted": "5 passed",
+    "full": "360 passed in 113.76s",
+    "frontend": "TypeScript and Vite build passed"
+  },
+  "limits": [
+    "SQLite test verifies stale-page rejection and persisted audit, not live PostgreSQL simultaneous request scheduling.",
+    "No browser or public deployment validation in this change yet.",
+    "Existing model quality failures still prevent overall acceptance."
+  ],
+  "paid_calls": 0,
+  "deployed": false,
+  "goal_complete": false
+}
