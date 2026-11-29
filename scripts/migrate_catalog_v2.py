@@ -33,6 +33,11 @@ def convert(legacy, materials):
                 reviews.append({'route_id':route['id'],'fact_id':fact['id'],'reason':'unseparated source requires review'})
                 continue
             for index, quote in enumerate(quotes):
+                if not quote.strip() or quote not in fact['text']:
+                    reviews.append({'route_id': route['id'], 'fact_id': fact['id'],
+                                    'reason': 'extracted quote is not an exact source span',
+                                    'candidate': quote})
+                    continue
                 facts.append(CatalogFact(id=fact['id']+f'-{index}',key=fact['topic'],value=quote,evidence=fact['evidence'],
                     audience='customer',status=fact['status'],scope={'product_ids':[route['id']]}))
         modules = []
@@ -49,12 +54,17 @@ def convert(legacy, materials):
             status=status,facts=facts,module_ids=modules,material_ids=route['material_ids'],offer_ids=route['offer_ids'],
             duration_days={'state':'known','value':route['days'],'evidence':[evidence]} if route.get('days') else {}))
     for offer in legacy['offers']:
-        conditions = [CatalogFact(id=offer['id']+'-conditions',key='pricing_conditions',value=offer['conditions'],
-            evidence=offer['evidence'],audience='customer',status=offer['status'])] if offer['conditions'] else []
+        raw_conditions = dict(offer['conditions'])
+        eligibility = None
+        date_conditions = {k: raw_conditions.pop(k) for k in ('weekdays', 'minimum_notice_days') if k in raw_conditions}
+        if date_conditions:
+            eligibility = {**date_conditions, 'evidence': offer['evidence'], 'status': 'imported'}
+        conditions = [CatalogFact(id=offer['id']+'-conditions',key='pricing_conditions',value=raw_conditions,
+            evidence=offer['evidence'],audience='customer',status=offer['status'])] if raw_conditions else []
         prices.append(CatalogPrice(id=offer['id'],product_id=offer['route_id'],supplier_id='legacy-operator',audience='customer',
             kind='retail',amount=offer['per_person'],currency=offer['currency'],unit='person',valid_from=offer['valid_from'],
             valid_until=offer['valid_until'],party_min=offer['party_min'],party_max=offer['party_max'],group_type=offer['service_mode'],
-            evidence=offer['evidence'],status=offer['status'],conditions=conditions))
+            evidence=offer['evidence'],status=offer['status'],conditions=conditions,eligibility=eligibility))
         if conditions or offer.get('pricing_basis') == 'current_reference':
             reviews.append({'offer_id':offer['id'],'reason':'existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped'})
     for material in materials:

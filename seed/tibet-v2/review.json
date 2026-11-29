@@ -1,0 +1,210 @@
+[
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-1",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-2",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-3",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:private-2027-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-5",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:shared-2027-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_11d_2027:private-2027-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-1",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-2",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-3",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:private-2027-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-5",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:shared-2027-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "peach_9d_2027:private-2027-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:band-0-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:band-0-2027-1-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:band-1-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:band-2-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:band-3-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_essence_8d:special_departures-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_linzhi_8d:band-0-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_linzhi_8d:band-0-2027-1-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_linzhi_8d:band-1-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_linzhi_8d:band-2-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:band-0-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-0-2027-0-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-0-2027-0-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:band-0-2027-1-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-0-2027-1-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-0-2027-1-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:band-1-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-1-2027-0-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-1-2027-0-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:band-2-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-2-2027-0-0-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:private-band-2-2027-0-0-6",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_overview_10d:special_departures-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_winter_8d:band-0-2026-1-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_winter_8d:band-0-2027-0-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_winter_8d:special_departures-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-0",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-1",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-2",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-3",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-4",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "offer_id": "tibet_ali_15d:departures-5",
+    "reason": "existing conditional/reference pricing requires executable v2 rule migration; preserved, not silently dropped"
+  },
+  {
+    "route_id": "tibet_essence_8d",
+    "reason": "daily itinerary not extracted; do not invent modules"
+  },
+  {
+    "route_id": "tibet_overview_10d",
+    "reason": "daily itinerary not extracted; do not invent modules"
+  },
+  {
+    "route_id": "tibet_winter_8d",
+    "reason": "daily itinerary not extracted; do not invent modules"
+  },
+  {
+    "route_id": "tibet_ali_15d",
+    "reason": "daily itinerary not extracted; do not invent modules"
+  }
+]
