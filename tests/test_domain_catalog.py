@@ -104,28 +104,33 @@ def test_material_content_requires_auth_and_hash_not_editable_path(env,tmp_path,
 
 
 def test_trip_updates_keep_evidence_history_and_reject_stale_overwrites(env):
+    from beta.catalog_execution import CatalogExecutor
     c=client(env);_,release,session=create_session(c)
     with env[1]() as db:
         s=db.get(Record,session['id'])
         old=put(db,'message',{'role':'user','content':'We are two adults'},owner=s.id)
+        db.flush()
         new=put(db,'message',{'role':'user','content':'Actually three people'},owner=s.id)
-        t=Tools(db,s,release['data'])
-        args={'field':'party_size','topic':'','value':'3','state':'known','source_id':new.id,'quote':'three people'}
-        assert t.execute('update_trip',args,'trip-new')['status']=='ok'
-        assert t.execute('update_trip',{**args,'value':'2','source_id':old.id,'quote':'two adults'},'trip-old')['status']=='blocked'
+        db.flush()
+        t=CatalogExecutor(db,s,release['data'],s.revision)
+        args={'field':'party_size','topic':'','value':3,'state':'known','source_id':new.id,'quote':'three people'}
+        assert t.execute('update_trip',args,'trip-new')['status']=='success'
+        with pytest.raises(ValueError,match='Older evidence'):
+            t.execute('update_trip',{**args,'value':2,'source_id':old.id,'quote':'two adults'},'trip-old')
         trip=db.get(Record,s.payload['trip_id'])
-        assert trip.payload['party_size']['value']=='3'
+        assert trip.payload['party_size']['value']==3
         assert trip.payload['party_size']['evidence'][0]['source_id']==new.id
-        assert t.execute('update_trip',{**args,'field':'selected_route','value':'invented-route'},'bad-selection')['status']=='blocked'
+        with pytest.raises(ValueError,match='published route'):
+            t.execute('update_trip',{**args,'field':'selected_route','value':'invented-route'},'bad-selection')
         db.commit()
 
 
 def test_trip_and_customer_are_not_shared_between_unlinked_sessions(env):
     c=client(env);_,release,a=create_session(c)
-    b=c.post('/api/sessions',json={'release_id':release['id'],'mode':'zh_sales'}).json()
+    b=c.post('/api/sessions',json={'release_id':release['id'],'mode':'sales'}).json()
     assert a['data']['trip_id']!=b['data']['trip_id']
-    linked=c.post('/api/sessions',json={'release_id':release['id'],'mode':'zh_sales','trip_id':a['data']['trip_id']}).json()
+    linked=c.post('/api/sessions',json={'release_id':release['id'],'mode':'sales','trip_id':a['data']['trip_id']}).json()
     assert linked['data']['trip_id']==a['data']['trip_id']
     reader=client(env,'annotator')
     assert reader.get('/api/domain/customer').json()==[]
-    assert reader.post('/api/sessions',json={'release_id':release['id'],'mode':'zh_sales','trip_id':a['data']['trip_id']}).status_code==403
+    assert reader.post('/api/sessions',json={'release_id':release['id'],'mode':'sales','trip_id':a['data']['trip_id']}).status_code==403

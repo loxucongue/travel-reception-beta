@@ -32,10 +32,14 @@ class Verdict(BaseModel):
     explanation: str = Field(max_length=2000)
 
 
-async def evaluate(sessions, job_id, provider_factory=Provider):
+def load_suite():
     frozen = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/scenarios.json').read_text(encoding='utf8'))
-    suite = [{**case, 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
+    return [{**case, 'held_out': case['split'] == 'holdout', 'critical': case['repeat'] == 3}
              for case in frozen['cases']]
+
+
+async def evaluate(sessions, job_id, provider_factory=Provider):
+    suite = load_suite()
     with sessions() as db:
         job = db.get(Job, job_id)
         release = db.get(Record, job.payload["release_id"])

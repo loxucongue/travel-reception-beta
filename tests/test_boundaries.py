@@ -9,7 +9,7 @@ from beta.api import create_app
 from beta.auth import password_hash
 from beta.config import compile_release, seed_config
 from beta.db import Base, Job, Record, factory, put
-from beta.runtime import reception
+from beta.catalog_runtime import reception
 from beta.tools import Tools
 
 
@@ -129,7 +129,7 @@ class FakeProvider:
         if self.n == 1:
             yield {"type": "tool", "id": "date1", "name": "calculate_dates", "arguments": json.dumps({"start": "2026-11-18", "end": "2026-12-24"})}
         else:
-            assert json.loads(messages[-1]["content"])["data"]["days"] == 36
+            assert json.loads(messages[-1]["content"])["days"] == 36
             yield {"type": "text", "text": "这是36天后的日期。"}
 
 
@@ -146,7 +146,7 @@ def test_full_runtime_tools_and_committed_response(env):
     assert result["result"]["rounds"] == 2
     events = c.get(f"/api/sessions/{s['id']}/events").json()
     assistant = next(e for e in events if e["kind"] == "message" and e["data"]["role"] == "assistant")
-    annotation = c.post("/api/annotations", json={"session_id": s["id"], "message_id": assistant["id"], "rating": "problem", "reason": "应该说明实际可用团期", "expected": "先查团期", "scope": ["北京"]})
+    annotation = c.post("/api/annotations", json={"session_id": s["id"], "message_id": assistant["id"], "rating": "problem", "reason": "应该说明实际可用团期", "expected": "先查团期", "scope": []})
     assert annotation.status_code == 200
     assert annotation.json()["data"]["snapshot"]["release"]["data"]["digest"]
 

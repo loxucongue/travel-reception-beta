@@ -3,7 +3,7 @@ from pathlib import Path
 from sqlalchemy import select
 from beta.catalog_store import import_catalog,document_id
 from beta.db import Record,Job,put
-from beta.runtime import reception
+from beta.catalog_runtime import reception
 from test_boundaries import env,client,create_session
 
 
@@ -73,7 +73,7 @@ def test_annotation_freezes_trip_without_customer_contacts(env):
         reply=put(db,'message',{'role':'assistant','content':'A sourced answer'},owner=session.id)
         db.commit();mid=reply.id;tid=trip.id
     result=c.post('/api/annotations',json={'session_id':s['id'],'message_id':mid,'rating':'problem',
-        'reason':'Missing priorities','expected':'Use current need','scope':['北京'],'route_ids':[]})
+        'reason':'Missing priorities','expected':'Use current need','scope':[],'route_ids':[]})
     assert result.status_code==200
     snapshot=result.json()['data']['snapshot']
     assert snapshot['trip_at_annotation']['id']==tid
