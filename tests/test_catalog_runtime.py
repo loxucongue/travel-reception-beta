@@ -9,6 +9,16 @@ from beta.catalog_release import default_configuration,compile_catalog_release
 from beta.catalog_runtime import reception, prompt
 
 
+def test_changed_execution_contract_requires_recompile():
+    import pytest
+    from beta.catalog_release import release_tool_contracts
+    snapshot = compile_catalog_release(default_configuration('catalog'), Catalog(), trial=True)
+    release_tool_contracts(snapshot)
+    snapshot.pop('execution_contract')
+    with pytest.raises(ValueError, match='Execution contract changed'):
+        release_tool_contracts(snapshot)
+
+
 def test_full_new_runtime_search_read_and_sourced_reply(tmp_path, monkeypatch):
     from beta.catalog_actions import read_call
     reads=[]

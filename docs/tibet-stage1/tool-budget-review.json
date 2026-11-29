@@ -20,9 +20,25 @@
     "Real multi-turn replay verifies no new fabricated completion claims"
   ],
   "related_fix_completed": "Presentation cards now use the same structural sale/combination states as search/read/compare, preserving sourced qualifications",
-  "validation": "19 structural-condition and execution tests passed",
-  "loop_change_implemented": false,
-  "paid_calls_this_step": 0,
+  "validation": {
+    "full_regression": "351 passed before final two tests",
+    "final_runtime_safety": "30 passed including closing timeout",
+    "checkpoint": "8 passed including acceptance exclusion",
+    "runtime_contract": "5 passed",
+    "frontend": "TypeScript and Vite build passed; new notice not browser-verified",
+    "real_model_job": "3c928c3482294ff6a1dbf75e3615efbe",
+    "real_model_result": "Both turns completed ordinarily in 4 and 3 rounds; closing branch not exercised. Quality failed due to mistranslated landmark and unsupported geography/travel time.",
+    "paid_cost_cny": 0.24938232,
+    "remaining_stage_cny": 3.2349616
+  },
+  "loop_change_implemented": true,
+  "paid_calls_this_step": "Two-turn diagnostic plus evaluator; charged in cumulative ledger",
   "deployed": false,
-  "goal_complete": false
+  "goal_complete": false,
+  "implementation": {
+    "contract": "bounded-closing-v1; old snapshots rejected for recompile",
+    "scope": "Customer replies only; proactive followup still fails on exhaustion rather than creating a forced touch",
+    "closing": "One tool-free attempt inside existing whole-job timeout and provider budget reservation",
+    "completion": "budget_limited on message and job; visible UI notice; deterministic evaluation exclusion"
+  }
 }

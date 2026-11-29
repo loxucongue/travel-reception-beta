@@ -135,11 +135,15 @@ async def reception(sessions, job_id, provider_factory=Provider):
         raise ModelUnavailable('Model profile changed; compile a new version')
     usages=[]; model_calls=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
-        for round_index in range(config['policy']['max_rounds']):
+        for round_index in range(config['policy']['max_rounds'] + (0 if followup else 1)):
+            closing = round_index == config['policy']['max_rounds']
             answer=''; calls=[]; continuation={}
             prefetched = {}
-            events=provider.stream(system,messages,tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
-            async with aclosing(prefetch_completed_reads(events,snapshot,mode,prefetched)) as stream:
+            closing_system = system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')
+            events=provider.stream(closing_system,messages,[] if closing else tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
+            # Closing calls cannot prefetch even if a provider ignores the empty tool list.
+            stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
+            async with aclosing(stream_events) as stream:
                 async for event in stream:
                     with sessions() as db:
                         job,session=current(db,job_id)
@@ -148,6 +152,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             answer+=event['text']
                             job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
                         elif event['type']=='tool':
+                            if closing:
+                                raise ValueError('Tool call forbidden during budget-limited closing response')
                             # Provider emits complete calls only. No speculative JSON parsing.
                             calls.append(event)
                             job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
@@ -228,10 +234,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)
                 result=put(db,'message',{'role':'assistant','content':answer,'job_id':job_id,
                     'release_id':session.payload['release_id'],'model':config['provider'],'usage':usages,'model_calls':model_calls,
-                    'decision_start_id':decision_start_id},owner=session.id)
+                    'decision_start_id':decision_start_id,'completion_scope':'budget_limited' if closing else 'ordinary'},owner=session.id)
                 job.status='completed';job.result={'message_id':result.id,'first_visible_seconds':first,
                     'first_effective_seconds':first_effective if first_effective is not None else time.monotonic()-started,
-                    'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages,'model_calls':model_calls}
+                    'total_seconds':time.monotonic()-started,'rounds':round_index+1,'tool_calls':call_count,'usage':usages,'model_calls':model_calls,
+                    'completion_scope':'budget_limited' if closing else 'ordinary'}
                 if followup:
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
                                        'last_followup_at': business_now().isoformat()}

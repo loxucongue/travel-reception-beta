@@ -14,7 +14,7 @@ class Mode(BaseModel):
 
 class Policy(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    max_rounds: int = Field(5, ge=1, le=8)
+    max_rounds: int = Field(5, ge=1, le=8, description='Maximum tool-enabled model rounds. Customer replies may have one additional tool-free, budget-limited closing response within the same timeout and cost budget; proactive followups do not.')
     timeout_seconds: int = Field(90, ge=10, le=180)
     max_output_tokens: int = Field(1800, ge=100, le=4096)
     daily_followups: int = Field(1, ge=0, le=1)

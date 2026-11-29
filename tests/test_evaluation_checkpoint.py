@@ -88,6 +88,27 @@ def test_uncertain_interrupted_turn_is_not_replayed(env,monkeypatch):
         assert job.status=='paused' and job.result['pause_reason']=='interrupted_action_requires_review'
 
 
+def test_budget_limited_answer_cannot_be_graded_as_full_acceptance(env, monkeypatch):
+    jid = start(env, monkeypatch)
+    async def partial(sessions, turn_id, provider_factory):
+        with sessions() as db:
+            job = db.get(Job, turn_id)
+            reply = put(db, 'message', {'role':'assistant', 'content':'Some checks remain unfinished.',
+                        'completion_scope':'budget_limited'}, owner=job.owner)
+            job.status='completed'; job.result={'message_id':reply.id, 'completion_scope':'budget_limited'}
+            db.commit()
+    monkeypatch.setattr('beta.evaluation.reception', partial)
+    async def forbidden_judge(*args, **kwargs):
+        raise AssertionError('Partial answer must not enter acceptance grading')
+    monkeypatch.setattr('beta.evaluation.assess_case', forbidden_judge)
+    asyncio.run(evaluate(env[1], jid))
+    with env[1]() as db:
+        row=db.scalar(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid)).payload
+        assert 'not full task acceptance' in row['failure']
+        assert row['model_assessment'] is None
+        assert row['dialogue'][0]['output']=='Some checks remain unfinished.'
+
+
 def test_failed_turn_preserves_committed_tools_and_is_not_replayed(env, monkeypatch):
     jid = start(env, monkeypatch)
     calls = []

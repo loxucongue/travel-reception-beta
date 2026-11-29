@@ -224,6 +224,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                             db.commit()
                         break
         verdict = None
+        if failure is None and any(t.get('metrics', {}).get('completion_scope') == 'budget_limited' for t in outputs):
+            failure = 'Tool budget exhausted; closing response is not full task acceptance'
         if failure is None:
 
             try:

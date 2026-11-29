@@ -173,6 +173,9 @@ def test_tool_progress_never_becomes_customer_reply_on_incomplete_turn(store, en
                 yield {'type':'text','text':'Checking available records.'}
                 yield {'type':'tool','id':'search','name':'search_catalog','arguments':'{"query":"Tibet"}'}
             else:
+                if ending=='limit':
+                    yield {'type':'tool','id':'illegal','name':'search_catalog','arguments':'{"query":"Tibet"}'}
+                    return
                 with store() as db:
                     if ending=='cancel':db.get(Job,jid).status='cancelled'
                     else:
@@ -186,6 +189,58 @@ def test_tool_progress_never_becomes_customer_reply_on_incomplete_turn(store, en
         records=list(db.scalars(select(Record).where(Record.owner==sid)))
         assert not any(r.kind=='message' and r.payload.get('role')=='assistant' for r in records)
         assert [r.payload['content'] for r in records if r.kind=='progress']==['Checking available records.']
+
+
+@pytest.mark.parametrize('ending', ['reply', 'cancel', 'handoff', 'revision', 'rogue', 'budget', 'timeout'])
+def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
+    sid, jid = setup(store)
+    with store() as db:
+        s = db.get(Record, sid); r = db.get(Record, s.payload['release_id'])
+        body = json.loads(json.dumps(r.payload)); body['config']['policy']['max_rounds'] = 1
+        if ending == 'timeout': body['config']['policy']['timeout_seconds'] = 1
+        r.payload = body; db.commit()
+    reads = []
+    original = __import__('beta.catalog_runtime', fromlist=['read_call']).read_call
+    def observe(*args, **kwargs):
+        reads.append(args[1]); return original(*args, **kwargs)
+    monkeypatch.setattr('beta.catalog_runtime.read_call', observe)
+    class Model:
+        def __init__(self, _): self.n = 0
+        async def stream(self, system, messages, tools, *args):
+            self.n += 1
+            if self.n == 1:
+                yield {'type':'tool','id':'lookup','name':'search_catalog','arguments':'{"query":"Tibet"}'}
+                return
+            assert self.n == 2 and tools == []
+            assert 'tool-round budget is exhausted' in system
+            assert json.loads(messages[-1]['content'])['status'] == 'insufficient_data'
+            if ending == 'timeout': await asyncio.sleep(2)
+            if ending == 'budget':
+                from beta.budget import BudgetExhausted
+                raise BudgetExhausted('No remaining reservation')
+            if ending == 'rogue':
+                yield {'type':'tool','id':'forbidden','name':'search_catalog','arguments':'{"query":"again"}'}
+                return
+            with store() as db:
+                if ending == 'cancel': db.get(Job,jid).status = 'cancelled'
+                if ending == 'handoff':
+                    s=db.get(Record,sid); s.payload={**s.payload,'handoff':'operator'}
+                if ending == 'revision': db.get(Record,sid).revision += 1
+                db.commit()
+            yield {'type':'text','text':'The available records do not confirm this arrangement.'}
+    if ending == 'reply':
+        asyncio.run(reception(store,jid,Model))
+    else:
+        from beta.budget import BudgetExhausted
+        expected = TimeoutError if ending == 'timeout' else BudgetExhausted if ending == 'budget' else ValueError if ending == 'rogue' else Superseded
+        with pytest.raises(expected): asyncio.run(reception(store,jid,Model))
+    assert reads == ['search_catalog']
+    with store() as db:
+        replies=[r for r in db.scalars(select(Record).where(Record.owner==sid,Record.kind=='message')) if r.payload['role']=='assistant']
+        assert len(replies) == (1 if ending=='reply' else 0)
+        if replies:
+            assert replies[0].payload['completion_scope']=='budget_limited'
+            assert db.get(Job,jid).result['completion_scope']=='budget_limited'
 
 
 def test_next_turn_can_modify_saved_plan_after_process_restart(store):
