@@ -116,24 +116,39 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             parent = db.get(Job, job_id)
             if parent.status != "running":
                 return
-            from beta.domain import Customer,TripNeeds
-            customer=put(db,'customer',Customer().model_dump(mode='json'),owner='evaluation:'+job_id)
-            trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner='evaluation:'+job_id)
-            s = put(db, "session", {"release_id": release_id, "mode": case["mode"], "needs": {}, "evaluation": job_id,'trip_id':trip.id}, owner="evaluation:" + job_id)
-            customer.payload={**customer.payload,'trip_ids':[trip.id]}
-            trip.payload={**trip.payload,'conversation_ids':[s.id]}
-            sid = s.id
-            from beta.evaluation_fixtures import install_fixture
-            fixture = install_fixture(db, s, case.get('fixture', {}))
-            db.commit()
-        outputs, failure = [], None
-        for turn in case["turns"]:
+            from beta.evaluation_checkpoint import checkpoint_id, save, collect_turn, recover_pending
+            key = checkpoint_id(job_id, case['id'], repeat)
+            saved = db.get(Record, key)
+            if saved:
+                if not recover_pending(db, key, job_id):
+                    db.commit()
+                    return
+                sid, fixture = saved.payload['session_id'], saved.payload['fixture']
+                outputs, failure = saved.payload['dialogue'], saved.payload.get('failure')
+                db.commit()
+            else:
+                from beta.domain import Customer,TripNeeds
+                customer=put(db,'customer',Customer().model_dump(mode='json'),owner='evaluation:'+job_id)
+                trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner='evaluation:'+job_id)
+                s = put(db, "session", {"release_id": release_id, "mode": case["mode"], "needs": {}, "evaluation": job_id,'trip_id':trip.id}, owner="evaluation:" + job_id)
+                customer.payload={**customer.payload,'trip_ids':[trip.id]}
+                trip.payload={**trip.payload,'conversation_ids':[s.id]}
+                sid = s.id
+                from beta.evaluation_fixtures import install_fixture
+                fixture = install_fixture(db, s, case.get('fixture', {}))
+                outputs, failure = [], None
+                save(db, key, job_id, session_id=sid, fixture=fixture, dialogue=[], pending=None)
+                db.commit()
+        for turn_index, turn in enumerate(case["turns"]):
+            if failure or turn_index < sum("input" in output for output in outputs):
+                continue
             with sessions() as db:
                 s = db.get(Record, sid)
                 s.revision += 1
                 m = put(db, "message", {"role": "user", "content": turn}, owner=sid)
                 j = Job(kind="evaluation_turn", dedup_key=uid(), owner=sid, status="running", payload={"revision": s.revision, "message_id": m.id})
-                db.add(j)
+                db.add(j); db.flush()
+                save(db, key, job_id, pending={"kind":"turn", "job_id":j.id, "input":turn})
                 db.commit()
                 turn_id = j.id
             try:
@@ -146,22 +161,21 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 with sessions() as db:
                     j = db.get(Job, turn_id)
                     j.status, j.error = "failed", failure
+                    save(db, key, job_id, failure=failure, pending=None)
                     db.commit()
                 break
             with sessions() as db:
-                j = db.get(Job, turn_id)
-                session=db.get(Record,sid)
-                traces=[{'name':t.payload['name'],'arguments':t.payload['arguments'],'result':t.payload['result']} for t in db.scalars(select(Record).where(Record.owner==sid,Record.kind=='tool'))]
-                message = db.get(Record, j.result['message_id']) if j.result.get('message_id') else None
-                outputs.append({"input": turn, "output": message.payload['content'] if message else '',
-                    'terminal_action': j.result.get('action'), "metrics": j.result,
-                    'communication':session.payload.get('communication',{}),'trip':db.get(Record,session.payload['trip_id']).payload,'tool_evidence':traces})
+                outputs.append(collect_turn(db, turn_id, sid, turn))
+                save(db, key, job_id, dialogue=outputs, pending=None)
+                db.commit()
         if failure is None:
             from datetime import timedelta
             from beta.business_clock import business_now, frozen_business_time
             from beta.followups import prepare_followup
-            for event in fixture['events']:
+            for event_index, event in enumerate(fixture['events']):
                 with frozen_business_time(business_now() + timedelta(minutes=event['advance_minutes'])):
+                    if event_index < sum('event' in output for output in outputs):
+                        continue
                     with sessions() as db:
                         session = db.get(Record, sid)
                         due = Job(kind='followup',dedup_key=uid(),owner=sid,status='running',
@@ -169,6 +183,9 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                         db.add(due)
                         from beta.evaluation_fixtures import apply_intervention
                         apply_intervention(db,session,event)
+                        db.flush()
+                        save(db, key, job_id, pending={"kind":"followup", "job_id":due.id,
+                                                      "event":event,"business_time":business_now().isoformat()})
                         db.commit();due_id=due.id
                     try:
                         if prepare_followup(sessions, due_id):
@@ -180,13 +197,17 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                                 'output':message.payload['content'] if message else '', 'job_status':due.status,'metrics':due.result})
                             if event.get('expected_status') and due.status!=event['expected_status']:
                                 raise ValueError('Scheduled event did not produce expected execution state')
+                            save(db, key, job_id, dialogue=outputs, pending=None)
+                            db.commit()
                     except BudgetExhausted as exc:
                         pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc,due_id)
                         return
                     except Exception as exc:
                         failure='Scheduled event '+type(exc).__name__+': '+str(exc)[:200]
                         with sessions() as db:
-                            due=db.get(Job,due_id);due.status='failed';due.error=failure;db.commit()
+                            due=db.get(Job,due_id);due.status='failed';due.error=failure
+                            save(db, key, job_id, dialogue=outputs, failure=failure, pending=None)
+                            db.commit()
                         break
         verdict = None
         if failure is None:
