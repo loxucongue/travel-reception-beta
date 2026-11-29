@@ -63,12 +63,17 @@ def test_route_snapshot_is_immutable_and_imported_is_not_approved():
 def test_catalog_edit_roles_revisions_and_reviews(env):
     c=client(env);a=client(env,'annotator')
     assert c.get('/api/domain/schemas').status_code==200
-    r=normalize_route('seed/legacy/1/beijing_micro_5d/route-package.json','seed/legacy').model_dump(mode='json')
-    assert a.post('/api/domain/route',json={'data':r}).status_code==403
-    item=c.post('/api/domain/route',json={'data':r}).json()
-    assert c.put('/api/domain/route/'+item['id'],json={'revision':0,'data':r}).status_code==409
-    assert c.post('/api/domain/route/'+item['id']+'/review',json={'revision':1,'data':{}}).status_code==409
-    assert c.get('/api/domain/route?limit=1000').status_code==422
+    r={'entities':[{'id':'route','kind':'route','names':{'zh':'西藏'},'source_version':'v1',
+        'evidence':[{'source_id':'source','source_kind':'business_document'}],
+        'facts':[{'id':'fact','key':'included','value':'Breakfast',
+            'evidence':[{'source_id':'source','source_kind':'business_document'}]}]}]}
+    assert a.post('/api/domain/catalog',json={'data':r}).status_code==403
+    item=c.post('/api/domain/catalog',json={'data':r}).json()
+    assert c.put('/api/domain/catalog/'+item['id'],json={'revision':0,'data':r}).status_code==409
+    assert c.post('/api/domain/catalog/'+item['id']+'/review',json={'revision':1,'entity_id':'route',
+        'decision':'approved','note':'cannot approve pending facts'}).status_code==409
+    assert c.get('/api/domain/catalog?limit=1000').status_code==422
+
 
 
 def test_product_document_cannot_establish_customer_party(env):
@@ -91,10 +96,10 @@ def test_material_content_requires_auth_and_hash_not_editable_path(env,tmp_path,
     c=client(env);payload=b'isolated binary fixture';sha=hashlib.sha256(payload).hexdigest()
     monkeypatch.setenv('BETA_BLOB_ROOT',str(tmp_path))
     (tmp_path/sha).write_bytes(payload)
-    item=c.post('/api/domain/material',json={'data':{'id':'picture','title':'Example','mime_type':'image/jpeg',
-        'sha256':sha,'bytes':len(payload),'available':True,'blob_path':'../../secret',
-        'evidence':[{'source_id':'business','source_kind':'business_document'}]}}).json()
-    path='/api/materials/'+item['id']+'/content'
+    item=c.post('/api/domain/catalog',json={'data':{'materials':[{'id':'picture','caption':'Example',
+        'mime_type':'image/jpeg','sha256':sha,'blob_path':'../../secret',
+        'evidence':[{'source_id':'business','source_kind':'business_document'}]}]}}).json()
+    path='/api/domain/catalog/'+item['id']+'/materials/picture/preview'
     response=c.get(path)
     assert response.status_code==200 and response.content==payload
     assert response.headers['content-type']=='image/jpeg'

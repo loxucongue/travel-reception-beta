@@ -22,20 +22,16 @@ def test_import_does_not_overwrite_operator_edit_and_can_refresh_untouched_sourc
         assert report['operator_conflicts'] and r.payload['name']=='Business edited name'
 
 
-def test_price_approval_is_reviewed_version_and_edit_revokes_it(env):
-    c=client(env);a=client(env,'annotator')
-    catalog=json.loads(Path('seed/catalog.json').read_text(encoding='utf8'))
-    route=catalog['routes'][0]
-    c.post('/api/domain/route',json={'data':route})
-    offer=next(o for o in catalog['offers'] if o['route_id']==route['id'])
-    r=c.post('/api/domain/offer',json={'data':offer}).json()
-    path='/api/domain/offer/'+r['id']
-    assert a.post(path+'/approve',json={'revision':1,'data':{}}).status_code==403
-    reviewed=c.post(path+'/approve',json={'revision':1,'data':{}})
-    assert reviewed.status_code==200 and reviewed.json()['data']['status']=='approved'
-    assert c.post(path+'/approve',json={'revision':1,'data':{}}).status_code==409
-    changed=c.put(path,json={'revision':2,'data':{**reviewed.json()['data'],'per_person':'1'}})
-    assert changed.status_code==200 and changed.json()['data']['status']=='imported'
+def test_replaced_document_endpoints_are_absent(env):
+    c=client(env)
+    assert set(c.get('/api/domain/schemas').json()) == {'catalog','customer','trip'}
+    for kind in ('route','offer','scenario','material'):
+        assert c.get('/api/domain/'+kind).status_code==404
+        assert c.post('/api/domain/'+kind,json={'data':{}}).status_code==404
+        assert c.put('/api/domain/'+kind+'/old',json={'revision':1,'data':{}}).status_code==404
+        assert c.post('/api/domain/'+kind+'/old/approve',json={'revision':1,'data':{}}).status_code==404
+    assert c.post('/api/domain/route/old/review',json={'revision':1,'data':{}}).status_code==404
+    assert c.get('/api/materials/old/content').status_code==404
 
 
 def test_reasoning_continuation_is_ephemeral_not_persisted(env):

@@ -6,9 +6,9 @@ from copy import deepcopy
 from decimal import Decimal
 from sqlalchemy import select
 from beta.db import Record,put,public
-from beta.domain import DOCUMENT_TYPES as LEGACY_DOCUMENT_TYPES
+from beta.domain import Customer, TripNeeds
 from beta.catalog import Catalog, CatalogMaterial, PriceAdjustment, PriceCalculation, PriceEligibility
-DOCUMENT_TYPES = {**LEGACY_DOCUMENT_TYPES, "catalog": Catalog}
+DOCUMENT_TYPES = {"customer": Customer, "trip": TripNeeds, "catalog": Catalog}
 
 
 class EditDocument(BaseModel):
@@ -112,40 +112,30 @@ def install(app,user,db_session):
                 elif isinstance(node,list):
                     for child in node:check_claims(child)
             check_claims(value)
-        if kind=='route':value['status']='imported'
-        if kind in ('offer','scenario'):value['status']='imported'
         return value
 
     @app.get('/api/domain/schemas')
     def schemas(actor=Depends(user)):
         return {kind:model.model_json_schema() for kind,model in DOCUMENT_TYPES.items()}
 
-    def material_response(payload, *, catalog=False, preview=False):
+    def material_response(payload, *, preview=False):
         import os,hashlib
         from pathlib import Path
         from fastapi.responses import FileResponse
-        data=(CatalogMaterial if catalog else DOCUMENT_TYPES['material']).model_validate(payload)
-        if catalog:
-            if not preview and (data.status != 'approved' or data.location.state!='known'
-                    or data.usage_permission.state!='known' or data.usage_permission.value is not True):
-                raise HTTPException(409,'Material not approved for customer use')
-        elif not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
+        data=CatalogMaterial.model_validate(payload)
+        if not preview and (data.status != 'approved' or data.location.state!='known'
+                or data.usage_permission.state!='known' or data.usage_permission.value is not True):
+            raise HTTPException(409,'Material not approved for customer use')
         root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
         # Ignore user-editable filesystem paths; the object key is always its hash.
         path=(root/data.sha256).resolve()
         if not path.is_relative_to(root) or not path.is_file():raise HTTPException(404,'Material file missing')
-        if (not catalog and path.stat().st_size!=data.bytes) or hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
             raise HTTPException(409,'Material integrity mismatch')
         allowed={'image/png','image/jpeg','image/webp','image/gif','application/pdf','video/mp4'}
         mime=data.mime_type if data.mime_type in allowed else 'application/octet-stream'
         return FileResponse(path,media_type=mime,headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'},
             filename=None if mime in allowed else data.sha256)
-
-    @app.get('/api/materials/{id}/content')
-    def material_content(id:str,actor=Depends(user),db=Depends(db_session)):
-        item=db.get(Record,id)
-        if not item or item.kind!='material':raise HTTPException(404)
-        return material_response(item.payload)
 
     @app.get('/api/domain/catalog/{id}/materials/{item_id}/preview')
     def preview_material(id:str,item_id:str,actor=Depends(user),db=Depends(db_session)):
@@ -154,7 +144,7 @@ def install(app,user,db_session):
         if not record or record.kind!='catalog':raise HTTPException(404)
         target=next((item for item in record.payload['materials'] if item['id']==item_id),None)
         if target is None:raise HTTPException(404)
-        return material_response(target,catalog=True,preview=True)
+        return material_response(target,preview=True)
 
     @app.put('/api/domain/catalog/{id}/prices/{item_id}/terms')
     def price_terms(id:str,item_id:str,body:PriceTerms,actor=Depends(user),db=Depends(db_session)):
@@ -210,7 +200,7 @@ def install(app,user,db_session):
         if not release or release.kind!='release':raise HTTPException(404)
         material=next((m for m in release.payload['catalog']['materials'] if m['id']==id),None)
         if not material:raise HTTPException(404)
-        return material_response(material,catalog=True)
+        return material_response(material)
 
     @app.get('/api/domain/{kind}')
     def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
@@ -297,7 +287,7 @@ def install(app,user,db_session):
                 if usage.get('state')!='known' or usage.get('value') is not True:
                     raise HTTPException(409,'Confirm permission for customer-facing use first')
                 # Validate bytes before approving; draft preview uses the same integrity check.
-                material_response({**target,'status':'approved'},catalog=True)
+                material_response({**target,'status':'approved'})
             for item in nested:item['status']='approved'
         before=deepcopy(next(item for item in record.payload[collection] if item['id']==item_id))
         target['status']=body.decision
@@ -307,41 +297,3 @@ def install(app,user,db_session):
         put(db,'audit',{'action':'catalog_asset_review','target':id,'collection':collection,'item_id':item_id,
             'before':before,'decision':body.decision,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
         db.commit();return public(record)
-
-    @app.post('/api/domain/route/{id}/review')
-    def review(id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
-        permission(actor,'route')
-        r=db.scalar(select(Record).where(Record.kind=='route',Record.id==id).with_for_update())
-        if not r:raise HTTPException(404)
-        if body.revision!=r.revision:raise HTTPException(409,'Route changed')
-        if r.payload.get('unresolved'):raise HTTPException(409,'Resolve route issues before review')
-        if any(f.get('status')=='conflict' for f in r.payload.get('facts',[])):
-            raise HTTPException(409,'Resolve conflicting product facts before review')
-        if any(f.get('separation_status','raw')!='reviewed' for f in r.payload.get('facts',[]) if f.get('status')!='retired'):
-            raise HTTPException(409,'Review extracted product evidence before approving the route')
-        put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
-        value={**r.payload,'status':'reviewed'}
-        DOCUMENT_TYPES['route'].model_validate(value)
-        r.payload=value;r.revision+=1
-        put(db,'audit',{'action':'route_reviewed','target':r.id,'revision':r.revision},owner=actor.id)
-        db.commit();return public(r)
-
-    @app.post('/api/domain/{kind}/{id}/approve')
-    def approve(kind:str,id:str,body:EditDocument,actor=Depends(user),db=Depends(db_session)):
-        if kind not in ('offer','scenario'):raise HTTPException(404)
-        permission(actor,kind)
-        r=db.scalar(select(Record).where(Record.kind==kind,Record.id==id).with_for_update())
-        if not r:raise HTTPException(404)
-        if body.revision!=r.revision:raise HTTPException(409,'Document changed; reload first')
-        if r.payload.get('status') in ('conflict','retired'):
-            raise HTTPException(409,'Resolve conflicts in a new draft before approval')
-        try:value=DOCUMENT_TYPES[kind].model_validate({**r.payload,'status':'approved'}).model_dump(mode='json')
-        except ValueError as exc:raise HTTPException(422,str(exc))
-        route_ids=[value['route_id']] if kind=='offer' else value.get('route_ids',[])
-        for route_id in route_ids:
-            if not db.scalar(select(Record.id).where(Record.kind=='route',Record.payload['id'].as_string()==route_id).limit(1)):
-                raise HTTPException(422,'Referenced route does not exist')
-        put(db,'document_history',{'document_id':r.id,'revision':r.revision,'data':r.payload},owner=r.owner)
-        r.payload=value;r.revision+=1
-        put(db,'audit',{'action':kind+'_approved','target':r.id,'revision':r.revision},owner=actor.id)
-        db.commit();return public(r)
