@@ -32,6 +32,15 @@ class CatalogAssetReview(BaseModel):
     note: str = Field(min_length=1,max_length=2000)
 
 
+class MaterialMetadata(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    revision: int
+    location: str = Field(max_length=500)
+    season: str = Field(max_length=500)
+    usage_permission: bool | None
+    note: str = Field(min_length=1,max_length=2000)
+
+
 def preserve_review_status(previous, updated):
     """Only the review endpoint grants approval, including nested price conditions."""
     if isinstance(updated, dict):
@@ -99,13 +108,15 @@ def install(app,user,db_session):
     def schemas(actor=Depends(user)):
         return {kind:model.model_json_schema() for kind,model in DOCUMENT_TYPES.items()}
 
-    def material_response(payload, *, catalog=False):
+    def material_response(payload, *, catalog=False, preview=False):
         import os,hashlib
         from pathlib import Path
         from fastapi.responses import FileResponse
         data=(CatalogMaterial if catalog else DOCUMENT_TYPES['material']).model_validate(payload)
         if catalog:
-            if data.status != 'approved':raise HTTPException(409,'Material not approved')
+            if not preview and (data.status != 'approved' or data.location.state!='known'
+                    or data.usage_permission.state!='known' or data.usage_permission.value is not True):
+                raise HTTPException(409,'Material not approved for customer use')
         elif not data.available or not data.sha256:raise HTTPException(409,'Material not verified')
         root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
         # Ignore user-editable filesystem paths; the object key is always its hash.
@@ -123,6 +134,38 @@ def install(app,user,db_session):
         item=db.get(Record,id)
         if not item or item.kind!='material':raise HTTPException(404)
         return material_response(item.payload)
+
+    @app.get('/api/domain/catalog/{id}/materials/{item_id}/preview')
+    def preview_material(id:str,item_id:str,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        record=db.get(Record,id)
+        if not record or record.kind!='catalog':raise HTTPException(404)
+        target=next((item for item in record.payload['materials'] if item['id']==item_id),None)
+        if target is None:raise HTTPException(404)
+        return material_response(target,catalog=True,preview=True)
+
+    @app.put('/api/domain/catalog/{id}/materials/{item_id}/metadata')
+    def material_metadata(id:str,item_id:str,body:MaterialMetadata,actor=Depends(user),db=Depends(db_session)):
+        permission(actor,'catalog')
+        if not body.note.strip():raise HTTPException(422,'Evidence of verification required')
+        record=db.scalar(select(Record).where(Record.kind=='catalog',Record.id==id).with_for_update())
+        if not record:raise HTTPException(404)
+        if record.revision!=body.revision:raise HTTPException(409,'Catalogue changed; reload first')
+        value=deepcopy(record.payload)
+        target=next((item for item in value['materials'] if item['id']==item_id),None)
+        if target is None:raise HTTPException(404)
+        from beta.domain import Claim, Evidence
+        evidence=Evidence(source_id=actor.id,source_kind='operator_review',quote=body.note.strip())
+        for key,content in [('location',body.location.strip()),('season',body.season.strip()),('usage_permission',body.usage_permission)]:
+            known=content is not None and content!=''
+            target[key]=Claim(value=content if known else None,state='known' if known else 'unknown',
+                              evidence=[evidence] if known else []).model_dump(mode='json')
+        target['status']='imported'
+        value=Catalog.model_validate(value).model_dump(mode='json')
+        put(db,'document_history',{'document_id':record.id,'revision':record.revision,'data':record.payload},owner=record.owner)
+        record.payload=value;record.revision+=1
+        put(db,'audit',{'action':'material_metadata','target':id,'item_id':item_id,'note':body.note.strip(),'revision':record.revision},owner=actor.id)
+        db.commit();return public(record)
 
     @app.get('/api/releases/{release_id}/materials/{id}/content')
     def frozen_material_content(release_id:str,id:str,actor=Depends(user),db=Depends(db_session)):
@@ -213,6 +256,9 @@ def install(app,user,db_session):
                 raise HTTPException(409,'Resolve disputed content before approval')
             if collection=='materials':
                 if target['location']['state']!='known':raise HTTPException(409,'Verify material location first')
+                usage=target.get('usage_permission',{})
+                if usage.get('state')!='known' or usage.get('value') is not True:
+                    raise HTTPException(409,'Confirm permission for customer-facing use first')
                 # Validate bytes before approving; draft preview uses the same integrity check.
                 material_response({**target,'status':'approved'},catalog=True)
             for item in nested:item['status']='approved'

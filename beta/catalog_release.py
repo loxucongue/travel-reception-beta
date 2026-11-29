@@ -76,6 +76,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        if p.eligibility and p.eligibility.status != 'approved')
         pending.extend(p.id + ':calculation' for p in graph.prices
                        if p.calculation and p.calculation.status != 'approved')
+        pending.extend(m.id + ':usage' for m in graph.materials if m.status=='approved' and
+                       (m.location.state!='known' or m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
     body={'schema_version':2,'config':cfg,'catalog':graph.model_dump(mode='json'),

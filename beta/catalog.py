@@ -133,6 +133,7 @@ class CatalogMaterial(Document):
     caption: str = ''
     location: Claim = Field(default_factory=Claim)
     season: Claim = Field(default_factory=Claim)
+    usage_permission: Claim = Field(default_factory=Claim)
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
 
@@ -237,7 +238,8 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
     visible_ids = {e.id for e in catalog.entities if e.status == 'approved'}
     public_prices = {p.id for p in catalog.prices if p.status == 'approved' and p.audience == 'customer'
                      and p.kind == 'retail' and p.valid_from and p.valid_until and p.valid_until >= today}
-    public_materials = {m.id for m in catalog.materials if m.status == 'approved' and m.location.state == 'known'}
+    public_materials = {m.id for m in catalog.materials if m.status == 'approved' and m.location.state == 'known'
+                        and m.usage_permission.state == 'known' and m.usage_permission.value is True}
     for entity in catalog.entities:
         if entity.id not in visible_ids: continue
         value = entity.model_dump(mode='json')
