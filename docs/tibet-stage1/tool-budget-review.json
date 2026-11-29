@@ -21,22 +21,23 @@
   ],
   "related_fix_completed": "Presentation cards now use the same structural sale/combination states as search/read/compare, preserving sourced qualifications",
   "validation": {
-    "full_regression": "351 passed before final two tests",
+    "full_regression": "356 passed on schema-retaining candidate",
     "final_runtime_safety": "30 passed including closing timeout",
     "checkpoint": "8 passed including acceptance exclusion",
     "runtime_contract": "5 passed",
-    "frontend": "TypeScript and Vite build passed; new notice not browser-verified",
+    "frontend": "Previous TypeScript/Vite build passed; partial notice browser-verified on local synthetic fixture only",
     "real_model_job": "3c928c3482294ff6a1dbf75e3615efbe",
     "real_model_result": "Both turns completed ordinarily in 4 and 3 rounds; closing branch not exercised. Quality failed due to mistranslated landmark and unsupported geography/travel time.",
     "paid_cost_cny": 0.24938232,
-    "remaining_stage_cny": 3.21609944,
+    "remaining_stage_cny": 3.19016648,
     "forced_runs": [
       "6bd207c0e2254eb6932f9fd2850fdcce",
-      "2eb90a45d10346909f34d95fac0ae59a"
+      "2eb90a45d10346909f34d95fac0ae59a",
+      "9fcd5b1bd7bb43f0b796cf7776acef51"
     ],
     "forced_result": "No extra tools executed; partial acceptance gate held. Both answers contained internal tool markup, including after explicit tool_choice none. Default closing disabled.",
-    "latest_tests": "43 passed",
-    "paid_this_step_cny": 0.01886216,
+    "latest_tests": "356 passed in 101.20s; diff check passed",
+    "paid_this_step_cny": 0.02593296,
     "provider_reference": "https://api-docs.deepseek.com/api/create-chat-completion/",
     "browser": {
       "environment": "Local no-model fixture only; existing API8018 and Vite5173",
@@ -44,7 +45,8 @@
       "screenshot": "output\\playwright\\budget-limited-notice-visible.png",
       "sha256": "a28ac4c5b8307f66a12650f64dec4f67f835949e824dd6e382e5cfdb99c736dd",
       "public_deployment": false
-    }
+    },
+    "schema_retained_result": "Retained complete tool schemas and prior calls, explicitly set tool_choice none. Provider still emitted DSML calls as text. No additional tools executed; partial acceptance gate rejected the result. Hypothesis not supported; default remains disabled."
   },
   "loop_change_implemented": true,
   "paid_calls_this_step": "Two-turn diagnostic plus evaluator; charged in cumulative ledger",
@@ -55,6 +57,11 @@
     "scope": "Customer replies only; proactive followup still fails on exhaustion rather than creating a forced touch",
     "closing": "One tool-free attempt inside existing whole-job timeout and provider budget reservation",
     "completion": "budget_limited on message and job; visible UI notice; deterministic evaluation exclusion",
-    "status": "Not accepted: provider emitted DSML as text in both forced closing runs"
-  }
+    "status": "Not accepted: three forced runs emitted tool markup as text, including schemas retained plus explicit choice none"
+  },
+  "next_steps": [
+    "Do not enable bounded closing or deploy it as a successful repair",
+    "Diagnose provider/adapter protocol separately from business prompting before further paid repeats",
+    "Continue free source and complete-dialogue review; full effect acceptance remains outstanding"
+  ]
 }

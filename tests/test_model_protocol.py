@@ -98,3 +98,20 @@ def test_provider_reports_actual_model_without_guessing_or_credentials(configure
     assert records==[{'requested_model':'synthetic','returned_model':'actual-model-version','response_id':'response-123'}]
     assert 'not-an-audit-field' not in json.dumps(out)
     assert 'synthetic-not-a-real-key' not in json.dumps(out)
+
+
+def test_closing_retains_schemas_but_disables_execution(configured, monkeypatch):
+    requests = install(monkeypatch, 'openai', [
+        {'choices':[{'delta':{'content':'Partial answer.'},'finish_reason':'stop'}]}, '[DONE]'])
+    tools = [{'type':'function','function':{'name':'read_catalog','description':'Read facts',
+              'parameters':{'type':'object','properties':{}}}}]
+    async def run():
+        return [e async for e in Provider('test').stream('role',[
+            {'role':'user','content':'compare'},
+            {'role':'assistant','content':None,'tool_calls':[{'id':'previous','type':'function',
+             'function':{'name':'read_catalog','arguments':'{}'}}]},
+            {'role':'tool','tool_call_id':'previous','content':'{}'}],tools,100,10,allow_tools=False)]
+    asyncio.run(run())
+    body = json.loads(requests[0].content)
+    assert body['tools'] == tools and body['tool_choice'] == 'none'
+    assert body['messages'][-1]['tool_call_id'] == 'previous'

@@ -37,7 +37,7 @@ class Provider:
         if not self.cfg or not os.getenv(self.cfg.get("key_env", "")):
             raise ModelUnavailable("模型未配置，不能执行真实模型演练")
 
-    async def stream(self, system, messages, tools, max_tokens, timeout):
+    async def stream(self, system, messages, tools, max_tokens, timeout, *, allow_tools=True):
         from beta.budget import reserve, settle
         c = self.cfg
         usages = []
@@ -58,6 +58,7 @@ class Provider:
             body = {"model": c["model"], "max_tokens": max_tokens, "stream": True,
                     "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}], "messages": converted,
                     "tools": [{"name": t["function"]["name"], "description": t["function"]["description"], "input_schema": t["function"]["parameters"]} for t in tools]}
+            if not allow_tools: body['tool_choice'] = {'type': 'none'}
             headers = {"x-api-key": key, "anthropic-version": "2023-06-01"}
             path = "/messages"
         else:
@@ -65,7 +66,7 @@ class Provider:
                     "stream_options": {"include_usage": True}, "messages": [{"role": "system", "content": system}, *messages]}
             if tools:
                 body["tools"] = tools
-            else:
+            if not tools or not allow_tools:
                 body['tool_choice'] = 'none'
             if c.get('thinking') in ('disabled','enabled'):
                 body['thinking'] = {'type':c['thinking']}

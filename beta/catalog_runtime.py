@@ -141,8 +141,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
             answer=''; calls=[]; continuation={}
             prefetched = {}
             closing_system = system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')
-            events=provider.stream(closing_system,messages,[] if closing else tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'])
-            # Closing calls cannot prefetch even if a provider ignores the empty tool list.
+            events=provider.stream(closing_system,messages,tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
+            # Closing calls cannot prefetch even if a provider ignores the disabled tool choice.
             stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
             async with aclosing(stream_events) as stream:
                 async for event in stream:

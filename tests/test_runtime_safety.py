@@ -207,12 +207,12 @@ def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
     monkeypatch.setattr('beta.catalog_runtime.read_call', observe)
     class Model:
         def __init__(self, _): self.n = 0
-        async def stream(self, system, messages, tools, *args):
+        async def stream(self, system, messages, tools, *args, **kwargs):
             self.n += 1
             if self.n == 1:
                 yield {'type':'tool','id':'lookup','name':'search_catalog','arguments':'{"query":"Tibet"}'}
                 return
-            assert self.n == 2 and tools == []
+            assert self.n == 2 and tools and kwargs['allow_tools'] is False
             assert 'tool-round budget is exhausted' in system
             assert json.loads(messages[-1]['content'])['status'] == 'insufficient_data'
             if ending == 'timeout': await asyncio.sleep(2)
