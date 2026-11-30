@@ -80,9 +80,27 @@ def test_review_comparison_uses_frozen_source_and_is_read_only(env):
     assert set(view['service_modes'])=={'sales'}
     assert view['existing_skills']['discovery']['instructions']
     assert view['proposed_text']==data['proposed_text']
+    assert view['evidence']['target_response']['id']=='m'
+    assert view['evidence']['effective_service_mode']['id']=='sales'
     with env[1]() as db:
         assert len(list(db.scalars(select(Record))))==count
         assert db.get(Record,cid).revision==revision
+
+
+def test_review_evidence_excludes_later_corrections_and_keeps_tool_failures(env):
+    cid,_,_=fixture(env)
+    with env[1]() as db:
+        candidate=db.get(Record,cid);annotation=db.get(Record,candidate.owner)
+        payload=deepcopy(annotation.payload)
+        payload['snapshot']['events'].insert(0,{'id':'t','kind':'tool','data':{'name':'read_catalog','result':{'status':'missing_information'}}})
+        payload['snapshot']['events'].append({'id':'later','kind':'message','data':{'role':'user','content':'Later correction'}})
+        annotation.payload=payload;db.commit()
+    response=client(env,'reviewer').get('/api/candidates/'+cid+'/comparison')
+    assert response.status_code==200
+    evidence=response.json()['evidence']
+    assert [e['id'] for e in evidence['preceding_events']]==['t']
+    assert evidence['evidence_boundary']['later_events_excluded']==1
+    assert 'Later correction' not in str(evidence)
 
 
 def test_missing_annotation_mode_does_not_fall_back_to_global(env):
@@ -96,3 +114,14 @@ def test_missing_annotation_mode_does_not_fall_back_to_global(env):
     response=client(env,'reviewer').get('/api/candidates/'+cid+'/comparison')
     assert response.status_code==422
     assert 'frozen service mode' in response.json()['detail']
+
+
+def test_missing_target_response_is_reported_as_invalid_evidence(env):
+    cid,_,_=fixture(env)
+    with env[1]() as db:
+        candidate=db.get(Record,cid);annotation=db.get(Record,candidate.owner)
+        data=deepcopy(annotation.payload);data['snapshot']['events']=[]
+        annotation.payload=data;db.commit()
+    response=client(env,'reviewer').get('/api/candidates/'+cid+'/comparison')
+    assert response.status_code==422
+    assert 'Annotated assistant response missing' in response.json()['detail']

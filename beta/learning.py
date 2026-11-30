@@ -41,6 +41,8 @@ class Improvement(BaseModel):
         'For knowledge or case, select the exact affected product IDs from operator_feedback.route_ids. '
         'Do not replace them with destination names. Product-independent skill or developer_task may use an empty list.')
     replaces_facts: dict[str, list[str]] = Field(default_factory=dict, description='事实纠正时，用线路ID映射被替代的原事实ID；只引用冻结版本已有事实，新增知识无替代时为空。')
+    replaces_methods: list[str] = Field(default_factory=list, description='修改或合并已有方法时，引用冻结版本scoped_methods的ID；范围必须一致。不要为同一经验无限新增。')
+    method_operation: Literal['upsert', 'retire'] = Field(default='upsert', description='upsert新增或替换方法；retire仅退役指定方法，不新增方法。仍需评测审核。')
     uncertainties: list[str] = Field(description='尚未解决且会影响本项候选改动正确性的依据或业务决定；不是客户正常待了解的需求，也不是泛泛的效果待测试。没有阻塞依据时为空。')
     review_notes: list[str] = Field(default_factory=list,description='需要评测观察或在实际对话中判断的事项，不授予产品承诺或新增权限。')
     validation_variants: list[Variant] = Field(min_length=2,max_length=6)
@@ -86,6 +88,7 @@ def learning_context(data):
 def validate_improvement(improvement, data):
     frozen=data["snapshot"]
     context=learning_context(data)
+    method_targets(frozen['release']['data'], improvement, mode=annotation_mode(data))
     allowed={e['id'] for e in [*context['preceding_events'],context['target_response']]}
     routes={e['id']:e for e in frozen['release']['data']['catalog']['entities']}
     if improvement.replaces_facts and (improvement.category!='fact' or improvement.change_type!='knowledge'):
@@ -130,6 +133,9 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "沟通方法与案例在标注会话的服务模式内试验，遵循该模式目标；语言不是服务模式。"
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
         "提出的是可迁移的接待方法和证据，不是把参考回复变成必须照抄的答案。只返回JSON对象。")
+    system += ('已有同范围方法需要修正时，使用replaces_methods明确替换或合并；'
+               '仅需删除旧方法时用method_operation=retire。不要为每次反馈重复追加相同经验。'
+               '目标必须来自冻结版本且产品和服务模式范围完全一致；范围改变提出待审核事项。')
     context=learning_context(data)
     allowed={e['id'] for e in [*context['preceding_events'],context['target_response']]}
     def validate(improvement):
@@ -179,23 +185,53 @@ def improvement_review(base, proposal, *, mode):
         products.append({'id':id,'names':entity['names'],
             'replaced_facts':[f for f in entity['facts'] if f['id'] in replaced],
             'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced]})
+    targets=method_targets(base, proposal, mode=mode)
     return {'base_digest':base['digest'],'change_type':proposal.change_type,
+        'method_changes':{'operation':proposal.method_operation,'replaced':targets},
         'proposed_text':proposal.proposed_text,'products':products,
         'service_modes':{mode:base['config']['modes'][mode]},
         'existing_skills':base['config']['skills'] if proposal.change_type=='skill' else {},
         'operation':{'knowledge':'replace_selected_facts' if proposal.replaces_facts else 'add_fact',
-                     'skill':'add_scoped_method','case':'add_scoped_method','developer_task':'investigation_only'}[proposal.change_type],
+                     'skill':'retire_methods' if proposal.method_operation=='retire' else ('replace_methods' if targets else 'add_scoped_method'),
+                     'case':'retire_methods' if proposal.method_operation=='retire' else ('replace_methods' if targets else 'add_scoped_method'),
+                     'developer_task':'investigation_only'}[proposal.change_type],
         'uncertainties':proposal.uncertainties,'review_notes':proposal.review_notes,
         'semantic_review':'pending; compare whole source content and policy, not only the corrected phrase'}
+
+
+def method_targets(base, proposal, *, mode):
+    """Check explicit mutation scope, not the meaning or quality of a method."""
+    ids=proposal.replaces_methods
+    if not ids and proposal.method_operation=='upsert':
+        return {}
+    if proposal.change_type not in ('skill','case') or not ids:
+        raise ValueError('Method retirement/replacement requires skill or case targets')
+    if len(ids)!=len(set(ids)):
+        raise ValueError('Duplicate method targets')
+    methods=base['config'].get('scoped_methods',{})
+    targets={}
+    for id in ids:
+        old=methods.get(id)
+        if not old or old['status']=='retired':
+            raise ValueError('Method target is absent or retired in the frozen release')
+        if set(old['entity_ids'])!=set(proposal.route_ids) or set(old['service_modes'])!={mode}:
+            raise ValueError('Method replacement must preserve exact product and service-mode scope')
+        targets[id]=old
+    return targets
 
 
 def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
     """Apply only to an isolated trial snapshot; never mutate approved records."""
     from beta.catalog_release import compile_catalog_release
     snapshot = json.loads(json.dumps(base))
+    targets=method_targets(base, proposal, mode=mode)
     if mode not in snapshot['config']['modes']:raise ValueError('Unknown annotation service mode')
     if proposal.uncertainties:
         raise ValueError('Resolve candidate uncertainties before constructing an executable trial')
+    for id in targets:
+        snapshot['config']['scoped_methods'][id]['status']='retired'
+    if proposal.method_operation=='retire':
+        return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
     entities = {e['id']: e for e in snapshot['catalog']['entities']}
     if proposal.change_type == 'skill':
         if proposal.category != 'communication' or proposal.route_ids:

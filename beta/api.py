@@ -174,13 +174,15 @@ def create_app(url=None):
         require(actor,{'admin','reviewer'})
         candidate=record(db,id,'candidate')
         annotation=record(db,candidate.owner,'annotation')
-        from beta.learning import improvement_review, annotation_mode
+        from beta.learning import improvement_review, annotation_mode, learning_context
         if not candidate.payload.get('proposal'):raise HTTPException(409,'Candidate has no proposed change')
         try:
             view=improvement_review(annotation.payload['snapshot']['release']['data'],Improvement.model_validate(candidate.payload['proposal']),
                 mode=annotation_mode(annotation.payload))
+            evidence = learning_context(annotation.payload)
         except ValueError as exc:raise HTTPException(422,str(exc))
-        return {'candidate_id':id,'revision':candidate.revision,**view}
+        return {'candidate_id':id,'revision':candidate.revision,**view,
+                'evidence':evidence}
 
     class CandidateRevision(BaseModel):
         model_config=ConfigDict(extra='forbid')

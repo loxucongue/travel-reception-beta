@@ -22,6 +22,35 @@ def base():
                                'status':'approved','audience':'customer'}]}]})
 
 
+def test_repeated_method_revision_has_one_active_method_and_preserves_history():
+    from beta.catalog_actions import read_call
+    p=proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={})
+    source=compile_improvement(base(),p,'a','one',mode='sales')
+    for old,new in [('one','two'),('two','three')]:
+        before=copy.deepcopy(source)
+        update=p.model_copy(update={'replaces_methods':['candidate_'+old]})
+        result=compile_improvement(source,update,'a',new,mode='sales')
+        assert source==before
+        assert sum(m['status']!='retired' for m in result['config']['scoped_methods'].values())==1
+        assert read_call(result,'load_skill',{'name':'candidate_'+old},mode='sales')['status']!='success'
+        assert improvement_review(source,update,mode='sales')['method_changes']['replaced']
+        source=result
+    retired=compile_improvement(source,p.model_copy(update={'replaces_methods':['candidate_three'],'method_operation':'retire'}),'a','four',mode='sales')
+    assert all(m['status']=='retired' for m in retired['config']['scoped_methods'].values())
+    assert 'candidate_four' not in retired['config']['scoped_methods']
+
+
+def test_method_replacement_cannot_cross_mode_or_product_scope():
+    p=proposal(category='communication',change_type='case',replaces_facts={})
+    source=compile_improvement(base(),p,'a','one',mode='sales')
+    for update,mode in [({'replaces_methods':['missing']},'sales'),
+                        ({'replaces_methods':['candidate_one']},'platform'),
+                        ({'replaces_methods':['candidate_one'],'route_ids':[]},'sales'),
+                        ({'method_operation':'retire'},'sales')]:
+        with pytest.raises(ValueError):
+            compile_improvement(source,p.model_copy(update=update),'a','two',mode=mode)
+
+
 def test_correction_isolated_scoped_and_trial_only():
     source=base();before=copy.deepcopy(source)
     result=compile_improvement(source,proposal(),'annotation','candidate',mode='sales')
