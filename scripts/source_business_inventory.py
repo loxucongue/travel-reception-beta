@@ -11,7 +11,8 @@ def connect_source():
     assert cfg['DEPLOY_HOST']=='47.84.62.157'
     c=paramiko.SSHClient();c.load_host_keys('private/china2go-known-hosts')
     c.set_missing_host_key_policy(paramiko.RejectPolicy())
-    c.connect(cfg['DEPLOY_HOST'],username=cfg['DEPLOY_SSH_USER'],password=cfg['DEPLOY_SSH_PASSWORD'],timeout=20)
+    c.connect(cfg['DEPLOY_HOST'],username=cfg['DEPLOY_SSH_USER'],password=cfg['DEPLOY_SSH_PASSWORD'],timeout=20,
+              banner_timeout=20,auth_timeout=20,look_for_keys=False,allow_agent=False)
     return c
 
 if __name__=='__main__':

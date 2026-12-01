@@ -240,6 +240,22 @@ def compile_rules(rules: list[ScopedRule]):
     return [r.model_dump(mode='json') for r in rules]
 
 
+class IntroductionItem(Document):
+    id: str
+    kind: Literal['fact', 'material']
+    reference_id: str
+
+
+class Introduction(Document):
+    id: str
+    product_id: str
+    version: str
+    items: list[IntroductionItem] = Field(min_length=1)
+    service_modes: list[str] = Field(default_factory=list)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
+
+
 class Catalog(Document):
     schema_version: Literal[2] = 2
     entities: list[Entity] = Field(default_factory=list)
@@ -247,6 +263,7 @@ class Catalog(Document):
     financial_terms: list[FinancialTerm] = Field(default_factory=list)
     materials: list[CatalogMaterial] = Field(default_factory=list)
     rules: list[ScopedRule] = Field(default_factory=list)
+    introductions: list[Introduction] = Field(default_factory=list)
 
     @model_validator(mode='after')
     def references(self):
@@ -254,6 +271,17 @@ class Catalog(Document):
         prices = {p.id: p for p in self.prices}
         materials = {m.id: m for m in self.materials}
         financial_terms={t.id:t for t in self.financial_terms}
+        if len({p.id for p in self.introductions}) != len(self.introductions):
+            raise ValueError('Duplicate introduction ID')
+        for package in self.introductions:
+            product=entities.get(package.product_id)
+            if not product or product.kind!='route':raise ValueError('Introduction needs a route')
+            if len({i.id for i in package.items})!=len(package.items):raise ValueError('Duplicate introduction item')
+            facts={f.id for f in product.facts}
+            for item in package.items:
+                if item.kind=='fact' and item.reference_id not in facts:raise ValueError('Introduction fact outside product')
+                if item.kind=='material' and (item.reference_id not in materials or package.product_id not in materials[item.reference_id].entity_ids):
+                    raise ValueError('Introduction material outside product')
         if len(financial_terms)!=len(self.financial_terms):raise ValueError('Duplicate financial term ID')
         if any(t.product_id not in entities for t in self.financial_terms):raise ValueError('Missing financial term product')
         for mapping, items in ((entities, self.entities), (prices, self.prices), (materials, self.materials)):
@@ -284,6 +312,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
     for entity in catalog.entities:
         if entity.id not in visible_ids: continue
         value = entity.model_dump(mode='json')
+        value['available_introductions']=[{'id':p.id,'version':p.version,'item_count':len(p.items)}
+            for p in catalog.introductions if p.product_id==entity.id and p.status=='approved'
+            and (not p.service_modes or mode in p.service_modes)]
         value['facts'] = [f.model_dump(mode='json') for f in entity.facts if f.audience == 'customer'
                           and f.status == 'approved' and (not f.valid_from or f.valid_from <= today)
                           and (not f.valid_until or f.valid_until >= today)

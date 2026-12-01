@@ -128,6 +128,16 @@ class CatalogExecutor:
             return {'status':'success', 'claim':claim}
         if name == 'present':
             result = service.present(**args)
+            if args['kind']=='introduction' and result['status']=='success':
+                previous=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)).all()
+                match=next((r for r in previous if r.payload.get('kind')=='introduction'
+                            and r.payload.get('package_id')==result['package_id']
+                            and r.payload.get('package_version')==result['package_version']
+                            and r.payload.get('release_id')==session.payload['release_id']),None)
+                if match:return {'status':'success','kind':'introduction','already_presented':True,
+                                 'presentation_id':match.id,'items':[]}
+                result={**result,'execution_state':'recorded_for_rehearsal',
+                        'delivery_confirmed':False}
             put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
             return result
         if name in ('revise_plan','check_plan'):

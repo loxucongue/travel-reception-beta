@@ -42,6 +42,7 @@ def structural_dimensions(entity):
 
 class CatalogService:
     def __init__(self, catalog, today=None, mode=None):
+        self.mode = mode
         self.catalog = Catalog.model_validate(catalog)
         self.today = today or business_now().date()
         self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today, mode)}
@@ -312,6 +313,8 @@ class CatalogService:
                 'result_scope':'Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.'}
 
     def present(self, ids, reasons, kind, dimensions=None):
+        if kind == 'introduction':
+            return self.introduce(ids)
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
         dimensions = dimensions or []
         data = self.read(ids, dimensions)
@@ -337,3 +340,23 @@ class CatalogService:
                                'evidence_scope': 'Catalogue fields only; does not substantiate the recommendation reason.'},
                            'evidence': e['evidence']} for e in data['items']],
                 'unavailable_ids': data['unavailable_ids']}
+
+    def introduce(self, ids):
+        if len(ids)!=1:raise ValueError('Introduce one route at a time')
+        product=self.entities.get(ids[0])
+        if not product:return {'status':'insufficient_data','missing':['approved_product']}
+        packages=[p for p in self.catalog.introductions if p.product_id==ids[0] and p.status=='approved'
+                  and (not p.service_modes or self.mode in p.service_modes)]
+        if len(packages)!=1:return {'status':'insufficient_data','missing':['unique_applicable_introduction']}
+        package=packages[0];facts={f['id']:f for f in product['facts']};items=[];missing=[]
+        for item in package.items:
+            if item.kind=='fact':
+                fact=facts.get(item.reference_id)
+                if not fact:missing.append(item.id);continue
+                items.append({'id':item.id,'kind':'text','value':fact['value'],'evidence':fact['evidence']})
+            else:
+                if item.reference_id not in product['material_ids']:missing.append(item.id);continue
+                items.append({'id':item.id,'kind':'material','material_id':item.reference_id})
+        if missing:return {'status':'insufficient_data','missing_items':missing,'package_id':package.id}
+        return {'status':'success','kind':'introduction','package_id':package.id,'package_version':package.version,
+                'product_id':product['id'],'items':items,'rehearsal_only':True}

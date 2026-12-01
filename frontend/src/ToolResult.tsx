@@ -14,6 +14,9 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  if(event.kind==='progress') return <details className="panel"><summary>查询进度 · 非正式回复</summary><p>{event.data.content}</p></details>;
  const {name:tool,result:r}=event.data;
  return <article className="panel"><small>工具结果 · {tool} · {r?.status}</small>
+ {tool==='present'&&r?.kind==='introduction'&&<section><h3>线路图文介绍 · 演练</h3>
+ {r.already_presented?<p>本版本介绍已记录，本次不重复展示。</p>:<p>已记录演练内容；不代表真实渠道送达。</p>}
+ {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p>:<img style={{maxWidth:'100%'}} src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(item.material_id)+'/content'} alt="线路介绍素材"/>}</div>)}</section>}
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>
  <h3>{name(card.names,card.id)}</h3><p>{card.summary}</p><p>{card.reason}</p>
  {card.duration_days?.state==='known'&&<p>{card.duration_days.value} 天</p>}
