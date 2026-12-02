@@ -127,16 +127,29 @@ class CatalogExecutor:
                         session.payload = {**session.payload, 'followup':None}
             return {'status':'success', 'claim':claim}
         if name == 'present':
+            introduction_limit=args.pop('introduction_limit',8)
+            repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')
+            if repeat_source or repeat_reason:
+                source=db.get(Record,repeat_source)
+                if args['kind']!='introduction' or not repeat_reason.strip() or not source or source.kind!='message' or source.owner!=session.id or source.payload.get('role')!='user':
+                    raise ValueError('Repeat requires a customer message in this conversation and a reason')
             result = service.present(**args)
             if args['kind']=='introduction' and result['status']=='success':
                 previous=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)).all()
-                match=next((r for r in previous if r.payload.get('kind')=='introduction'
+                matches=[r for r in previous if r.payload.get('kind')=='introduction'
                             and r.payload.get('package_id')==result['package_id']
                             and r.payload.get('package_version')==result['package_version']
-                            and r.payload.get('release_id')==session.payload['release_id']),None)
-                if match:return {'status':'success','kind':'introduction','already_presented':True,
-                                 'presentation_id':match.id,'items':[]}
+                            and r.payload.get('repeat_source_id','')==repeat_source
+                            and r.payload.get('release_id')==session.payload['release_id']]
+                offset=max((r.payload.get('next_item_index',len(r.payload.get('items',[]))) for r in matches),default=0)
+                total=len(result['items'])
+                if offset>=total:return {'status':'success','kind':'introduction','already_presented':True,
+                                         'complete':True,'items':[]}
+                end=min(total,offset+introduction_limit)
+                result={**result,'items':result['items'][offset:end],'start_item_index':offset,
+                        'next_item_index':end,'total_items':total,'complete':end==total}
                 result={**result,'execution_state':'recorded_for_rehearsal',
+                        'repeat_source_id':repeat_source,'repeat_reason':repeat_reason,
                         'delivery_confirmed':False}
             put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
             return result

@@ -37,3 +37,24 @@ def test_new_tool_ids_do_not_repeat_introduction(context):
  with context[0]() as db:
   s=db.get(Record,'session');s.payload={**s.payload,'handoff':True};db.commit()
  assert execute(context,'present',{'ids':['r'],'kind':'introduction'},'third')['status']=='not_applicable'
+
+def test_explicit_repeat_has_customer_source_and_is_idempotent(context):
+ context[1]['catalog']=Catalog.model_validate(catalog()).model_dump(mode='json')
+ execute(context,'present',{'ids':['r'],'kind':'introduction'},'original')
+ args={'ids':['r'],'kind':'introduction','repeat_source_id':'message','repeat_reason':'Customer asks to review the introduction'}
+ assert execute(context,'present',args,'repeat')['items']
+ assert execute(context,'present',args,'repeat-again')['already_presented']
+ args['repeat_source_id']='invented'
+ with pytest.raises(ValueError,match='Repeat requires'):execute(context,'present',args,'invalid')
+
+def test_partial_introduction_resumes_after_new_customer_turn(context):
+ context[1]['catalog']=Catalog.model_validate(catalog()).model_dump(mode='json')
+ args={'ids':['r'],'kind':'introduction','introduction_limit':1}
+ first=execute(context,'present',args,'batch1')
+ assert first['next_item_index']==1 and not first['complete']
+ with context[0]() as db:
+  session=db.get(Record,'session');session.revision+=1;db.commit()
+ second=execute(context,'present',args,'batch2')
+ assert second['start_item_index']==1 and second['complete']
+ assert first['items'][0]['id']!=second['items'][0]['id']
+ assert execute(context,'present',args,'batch3')['already_presented']

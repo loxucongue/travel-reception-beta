@@ -15,6 +15,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  const {name:tool,result:r}=event.data;
  return <article className="panel"><small>工具结果 · {tool} · {r?.status}</small>
  {tool==='present'&&r?.kind==='introduction'&&<section><h3>线路图文介绍 · 演练</h3>
+ {r.total_items!=null&&<p>本次第{r.start_item_index+1}至{r.next_item_index}项，共{r.total_items}项；{r.complete?'本介绍已记录完整':'尚有未介绍内容，后续由接待判断是否继续'}。</p>}
  {r.already_presented?<p>本版本介绍已记录，本次不重复展示。</p>:<p>已记录演练内容；不代表真实渠道送达。</p>}
  {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p>:<img style={{maxWidth:'100%'}} src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(item.material_id)+'/content'} alt="线路介绍素材"/>}</div>)}</section>}
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>

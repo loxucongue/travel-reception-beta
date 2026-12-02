@@ -1,5 +1,5 @@
 """Dated read-only production source snapshot; no customer records or credentials."""
-import base64, hashlib, json, sys
+import base64, hashlib, json, sys, shlex
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -23,7 +23,7 @@ published=[dict(r) for r in db.execute('select s.id source_id,s.name,s.status,s.
 print(json.dumps({'hostname':socket.gethostname(),'files':files,'route_reception_config':json.loads(row[0]) if row else None,'published_sources':published}))
 '''.replace('EXPECTED',repr(expected))
     with connect_source() as client:
-        inp,out,err=client.exec_command('python3 -',timeout=120);inp.write(remote);inp.channel.shutdown_write()
+        inp,out,err=client.exec_command('python3 -c '+shlex.quote(remote),timeout=60)
         raw=out.read()
         if out.channel.recv_exit_status():raise RuntimeError(err.read().decode()[:300])
     data=json.loads(raw);stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')

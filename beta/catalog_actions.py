@@ -47,6 +47,9 @@ class Present(Arguments):
     ids: list[str] = Field(min_length=1, max_length=12)
     reasons: dict[str, str] = {}
     kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction']
+    repeat_source_id: str = Field('', description='For an introduction explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
+    repeat_reason: str = Field('', description='Brief reason for repeating the introduction; the model interprets the customer request.')
+    introduction_limit: int = Field(8, ge=1, le=50, description='Maximum ordered introduction items to record this call. Continue with another call when appropriate; completed items are tracked by the program.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Exact catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
 
