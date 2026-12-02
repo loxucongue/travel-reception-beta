@@ -76,7 +76,7 @@ def main():
         'median_first_visible_seconds':round(statistics.median(first_visible),2) if first_visible else None,
         'customer_result_v2_samples':len(effective),
         'median_first_customer_result_seconds':round(statistics.median(effective),2) if effective else None,
-        'timing_scope':'First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.',
+        'timing_scope':'Exploratory aggregate across recorded models and versions, not a controlled speed comparison. First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.',
         'p95_reply_seconds':round(sorted(durations)[min(len(durations)-1,int(len(durations)*.95))],2) if durations else None,
         'full_population_tested':len(started)==len(corpus) and len(completed)==len(corpus),
         'effect_acceptance':'not_passed','deployed':False,'versions':versions,'rows':rows}

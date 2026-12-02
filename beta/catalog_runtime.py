@@ -223,7 +223,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     result=CatalogExecutor(db,session,snapshot,job.payload['revision']).execute(call['name'],parsed[i],f'{job_id}:{round_index}:{i}',prepared.get(i))
                                 except (ValueError,KeyError,TypeError) as exc:
                                     db.rollback();job,session=current(db,job_id)
-                                    result={'status':'technical_failure','reason':str(exc)}
+                                    result=getattr(exc,'tool_result',{'status':'technical_failure','reason':str(exc)})
                             # The executor persists successful invocations. Rejected
                             # calls are equally important evidence for debugging and
                             # evaluation; preserve their exact input and outcome too.

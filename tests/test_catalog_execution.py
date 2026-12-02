@@ -38,6 +38,26 @@ def execute(context, name, args, call_id='call'):
         return result
 
 
+def test_source_excerpt_error_is_repairable_without_weakening_provenance(context):
+    from beta.catalog_execution import SourceExcerptMismatch
+    args={'field':'party_size','value':3,'state':'known','source_id':'message','quote':'We have three adults'}
+    with pytest.raises(SourceExcerptMismatch) as caught:
+        execute(context,'update_trip',args,'bad-quote')
+    result=caught.value.tool_result
+    assert result['status']=='invalid_arguments' and result['state_changed'] is False
+    assert result['source_excerpt']=='We are 3 adults. Please replace day two.'
+    factory,_=context
+    with factory() as db:
+        assert db.get(Record,'trip').payload['party_size']['state']=='unknown'
+        foreign=put(db,'message',{'role':'user','content':'Private other conversation'},owner='other')
+        foreign_id=foreign.id;db.commit()
+    with pytest.raises(ValueError) as other:
+        execute(context,'update_trip',{**args,'source_id':foreign_id},'cross-session')
+    assert not hasattr(other.value,'tool_result')
+    corrected=execute(context,'update_trip',{**args,'quote':'We are 3 adults'},'corrected')
+    assert corrected['status']=='success' and corrected['claim']['value']==3
+
+
 def test_local_plan_replacement_keeps_other_days_and_survives_reopen(context):
     plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a','b'],'expected_version':0},'create')['plan']
     revised=execute(context,'revise_plan',{'plan_id':plan['id'],'operation':'replace','position':1,'module_ids':['c'],'expected_version':1},'edit')['plan']

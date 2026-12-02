@@ -10,6 +10,17 @@ from beta.domain import Claim, CountRange, Evidence, TripNeeds
 from beta.communication import CommunicationState, followup_block_reason
 
 
+class SourceExcerptMismatch(ValueError):
+    """A recoverable argument error, constructed only after source ownership checks."""
+    def __init__(self, source):
+        super().__init__('Source excerpt does not match')
+        content=source.payload['content']
+        self.tool_result={'status':'invalid_arguments','code':'source_excerpt_mismatch',
+            'retryable':True,'state_changed':False,'source_id':source.id,
+            'source_excerpt':content[:2000],'source_excerpt_truncated':len(content)>2000,
+            'correction':'Use an exact span of this customer message, preserving its characters and line breaks. If another message supports the need, use that message ID; read_history can retrieve earlier statements. A matching quote verifies provenance, not whether your interpretation is correct.'}
+
+
 def recorded_need(trip, ref):
     value=getattr(TripNeeds.model_validate(trip.payload), ref['field'])
     return value.get(ref['topic'],Claim()) if ref['topic'] else value
@@ -79,7 +90,7 @@ class CatalogExecutor:
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
                 raise ValueError('Source must be a customer message in this conversation')
-            if args['quote'] not in source.payload['content']: raise ValueError('Source excerpt does not match')
+            if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
             grouped = args['field'] in ('interests','concerns')
             if bool(args['topic']) != grouped: raise ValueError('Topic is only required for interests and concerns')
             value = args['value']
@@ -111,7 +122,7 @@ class CatalogExecutor:
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
                 raise ValueError('Source must be a customer message in this conversation')
             if args['quote'] not in source.payload['content']:
-                raise ValueError('Source excerpt does not match')
+                raise SourceExcerptMismatch(source)
             state = CommunicationState.model_validate(session.payload.get('communication', {})).model_dump(mode='json')
             old = state[args['field']]
             for evidence in old['evidence']:

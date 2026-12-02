@@ -1,5 +1,6 @@
 import asyncio
 import json
+import pytest
 from sqlalchemy import create_engine,select
 from sqlalchemy.orm import sessionmaker
 from beta.db import Base,Job,Record,put
@@ -85,7 +86,8 @@ def test_disabled_skills_removed_and_release_snapshot_frozen():
     assert snapshot['config']['identity']!='changed'
 
 
-def test_missing_need_value_is_repairable_without_handoff(tmp_path):
+@pytest.mark.parametrize('problem',['missing_value','source_excerpt'])
+def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
     engine=create_engine('sqlite:///'+str(tmp_path/'repair.db'))
     Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
     cfg=default_configuration('catalog');cfg['provider']='test'
@@ -103,10 +105,17 @@ def test_missing_need_value_is_repairable_without_handoff(tmp_path):
             args={'field':'concerns','topic':'accommodation','state':'known',
                   'source_id':'m','quote':'I care about accommodation.'}
             if self.round==1:
+                if problem=='source_excerpt':
+                    args.update(value='Accommodation matters',quote='I want a nice hotel')
                 yield {'type':'tool','id':'a','name':'update_trip','arguments':json.dumps(args)}
             elif self.round==2:
                 result=json.loads(messages[-1]['content'])
-                assert result['status']=='technical_failure' and 'explicit value' in result['reason']
+                if problem=='missing_value':
+                    assert result['status']=='technical_failure' and 'explicit value' in result['reason']
+                else:
+                    assert result['status']=='invalid_arguments'
+                    assert result['source_excerpt']=='I care about accommodation.'
+                    assert result['state_changed'] is False
                 with sessions() as db:
                     assert db.get(Record,'t').payload['concerns']=={}
                 args['value']='Accommodation matters'
