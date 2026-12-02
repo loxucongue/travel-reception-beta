@@ -18,7 +18,7 @@ ROOT=Path('private/lifecycle-20261202')
 
 def runtime_fingerprint():
     paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
-        Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),
+        Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),Path('scripts/lifecycle_schedule.py'),
         Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py')]
     files={str(p).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     return {'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}

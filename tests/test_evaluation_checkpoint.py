@@ -118,7 +118,7 @@ def test_failed_turn_preserves_committed_tools_and_is_not_replayed(env, monkeypa
         with sessions() as db:
             job = db.get(Job, turn_id)
             put(db, 'tool', {'name':'read_catalog', 'arguments':{'id':'route'},
-                            'result':{'status':'success', 'facts':[]}}, owner=job.owner)
+                            'result':{'status':'success', 'facts':[]}}, owner=job.owner,id=turn_id+':0:0')
             db.commit()
         raise ValueError('Tool round limit reached; task incomplete')
 

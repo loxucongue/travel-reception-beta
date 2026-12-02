@@ -18,6 +18,8 @@ def lifecycle_catalog():
     graph.entities.extend(knowledge)
     company,company_rule,company_decision=company_policy(ROOT/'private/lifecycle-20261202/company_inquiry-source.py')
     graph.entities.append(company);graph.rules.append(company_rule)
+    from scripts.lifecycle_schedule import add_operating_conditions
+    schedule_decisions=add_operating_conditions(graph,current_source.parent/'files')
     reviewed, prior=development_catalog()
     corrections={e.id:e for e in reviewed.entities}
     decisions=[]
@@ -75,6 +77,7 @@ def lifecycle_catalog():
               'trial_only':True,'business_approved':False,'decisions':decisions,
               'public_knowledge':knowledge_decisions,
               'company_policy':company_decision,
+              'operating_conditions':schedule_decisions,
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

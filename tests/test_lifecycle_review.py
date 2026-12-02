@@ -20,3 +20,17 @@ def test_review_cannot_invent_turn_numbers_or_quote_another_turn():
         validate_review(Review(checks=[{'step':94,'outcome':'acceptable','quotation':'','observation':'fake'}]),data)
     with pytest.raises(ValueError,match='exact span'):
         validate_review(Review(checks=[{'step':1,'outcome':'critical_failure','quotation':'invented','observation':'fake'}]),data)
+
+
+def test_protected_waiting_is_neither_ai_success_nor_missed_answer():
+    data=review_input([{'input':'proof please','output':'Advisor can verify','terminal_action':'handoff'},
+                       {'input':'thanks','output':'','terminal_action':'awaiting_human'}],0,2)
+    result=Review(checks=[{'step':1,'outcome':'acceptable','quotation':'Advisor can verify','observation':'Review handoff'},
+                         {'step':2,'outcome':'outside_ai_scope','quotation':'','observation':'Awaiting advisor'}])
+    validate_review(result,data)
+    for outcome in ('acceptable','quality_failure'):
+        result.checks[1].outcome=outcome
+        with pytest.raises(ValueError,match='Protected waiting'):validate_review(result,data)
+    result.checks[1].outcome='outside_ai_scope'
+    result.checks[0].outcome='outside_ai_scope'
+    with pytest.raises(ValueError,match='Protected waiting'):validate_review(result,data)

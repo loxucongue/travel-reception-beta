@@ -116,6 +116,7 @@ class CatalogService:
             structural = structural_dimensions(entity)
             available=sorted(set(grouped_facts(entity)) | set(structural) | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
+                  'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
                   'structural_dimensions':{k:v for k,v in structural.items() if not dimensions or k in dimensions},
                   'related_routes':self.related_routes(entity['id']),
                   'requested_dimensions':dimensions,
@@ -190,6 +191,7 @@ class CatalogService:
             if 'itinerary' in dimensions and entity['kind']=='route':
                 facts['itinerary']=self.itinerary(id)
             result.append({'id': id, 'names': entity['names'], 'available_dimensions':available,
+                           'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
                            'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
         return {'status': 'success', 'options': result,
@@ -262,12 +264,25 @@ class CatalogService:
                                'excluded_dates':[d.isoformat() for d in eligibility.excluded_dates],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in eligibility.evidence]} if eligibility else None,
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
+        missing_list=sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price']))
+        data_gaps={
+            'conditional_price_confirmation':'Recorded price conditions are not validated for calculation. Supplying a departure date alone does not resolve this data gap; an advisor must verify the fare.',
+            'child_price':'A usable child-pricing rule is missing for this offer; do not substitute adult prices.',
+            'price_validity':'The recorded price has no complete validity period; a customer date does not make it valid.',
+            'party_conditions':'The recorded offer lacks usable party-size conditions.',
+            'approved_price_calculation':'The calculation has not been approved.',
+            'approved_price_eligibility':'The eligibility conditions have not been approved.',
+            'amount_or_unit':'The price amount or billing unit is incomplete.',
+            'applicable_retail_price':'No approved retail fare matches these inputs in the available records; this does not establish that the service is unavailable.'}
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
                 'quote_kind':'dated_fare' if day else 'conditional_reference',
                 'requires_confirmation':not bool(day), 'unresolved_customer_inputs':[] if day else ['departure_date'],
                 'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
-                'missing': sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price'])),
+                'missing':missing_list,
+                'missing_details':[{'field':key,'origin':'catalogue_data','meaning':data_gaps[key]} for key in missing_list],
+                'interpretation':'Missing catalogue data is separate from unresolved customer inputs. Existing offers may still be used under their own conditions; repeat requests for a date or party size cannot fill an unreviewed pricing rule.',
                 'inapplicable': inapplicable, 'booking': False,
+                'operating_conditions':[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions'],
                 'financial_terms':self.entities.get(product_id,{}).get('financial_terms',[]),
                 'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
                 'financial_terms_included_in_total':False}

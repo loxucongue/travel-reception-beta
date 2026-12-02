@@ -68,4 +68,10 @@ def test_unstructured_conditions_still_require_review():
     g=graph()
     g.prices[0].conditions.append(CatalogFact(
         id='special', key='exception',value='Holiday price pending',evidence=[E]))
-    assert quote(g,'2027-03-20')['missing']==['conditional_price_confirmation']
+    dated=quote(g,'2027-03-20');undated=quote(g,None)
+    assert dated['missing']==['conditional_price_confirmation']
+    assert dated['missing_details']==undated['missing_details']
+    assert dated['missing_details'][0]['origin']=='catalogue_data'
+    assert dated['unresolved_customer_inputs']==[]
+    assert undated['unresolved_customer_inputs']==['departure_date']
+    assert not dated['offers'] and not undated['offers']

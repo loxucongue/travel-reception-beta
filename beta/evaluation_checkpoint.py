@@ -20,8 +20,9 @@ def collect_turn(db, turn_id, session_id, text):
     from sqlalchemy import select
     job = db.get(Job, turn_id)
     session = db.get(Record, session_id)
-    traces = [{'name':t.payload['name'], 'arguments':t.payload['arguments'], 'result':t.payload['result']}
-              for t in db.scalars(select(Record).where(Record.owner == session_id, Record.kind == 'tool'))]
+    traces = [{'record_id':t.id,'name':t.payload['name'], 'arguments':t.payload['arguments'], 'result':t.payload['result']}
+              for t in db.scalars(select(Record).where(Record.owner == session_id, Record.kind == 'tool',
+                  Record.id.startswith(turn_id+':',autoescape=True)).order_by(Record.created_at,Record.id))]
     message = db.get(Record, job.result['message_id']) if job.result.get('message_id') else None
     plans = [r.payload for r in db.scalars(select(Record).where(
         Record.owner == session_id, Record.kind == 'travel_plan').order_by(Record.created_at, Record.id))]
@@ -30,7 +31,8 @@ def collect_turn(db, turn_id, session_id, text):
             'terminal_action':job.result.get('action'), 'metrics':job.result,
             'communication':session.payload.get('communication', {}),
             'trip':db.get(Record,session.payload['trip_id']).payload,
-            'reference_plans':plans, 'tool_evidence':traces}
+            'reference_plans':plans, 'tool_evidence':traces,
+            'tool_evidence_scope':'Current execution only; earlier steps retain their evidence. Original tool records remain intact.'}
 
 
 def recover_pending(db, key, parent_id):

@@ -14,6 +14,8 @@ def main():
     calibration_ids += [json.loads(p.read_text(encoding='utf8'))['job_id'] for p in ROOT.glob('run-*.json')]
     population_ids=[v['job_id'] for p in ROOT.glob('population-*.json')
                     if (v:=json.loads(p.read_text(encoding='utf8'))).get('job_id')]
+    receipts={v['job_id']:v for p in ROOT.glob('population-*.json')
+              if (v:=json.loads(p.read_text(encoding='utf8'))).get('job_id')}
     rows=[];started=set();completed=set();long_completed=set();replies=0;customer_steps=0;waiting=0;background=0;durations=[]
     versions=[];effective=[];first_visible=[];model_calls=0;tool_calls=0;measured_jobs=set()
     with sqlite3.connect('file:private/real-acceptance.db?mode=ro',uri=True) as db:
@@ -23,6 +25,7 @@ def main():
             if not job:continue
             payload=json.loads(job[1]);release=json.loads(db.execute('select payload from records where id=?',(payload['release_id'],)).fetchone()[0])
             versions.append({'job_id':jid,'release_digest':release['digest'],'model_spec':release.get('model_spec'),
+                'runtime_sha256':receipts.get(jid,{}).get('runtime',{}).get('sha256'),
                 'job_status':job[0],'critical_repeats':payload.get('critical_repeats')})
             cases=[json.loads(r[0]) for r in db.execute("select payload from records where kind='evaluation_case' and owner=?",(jid,))]
             final_sessions={c['session_id'] for c in cases}
@@ -78,6 +81,15 @@ def main():
         'full_population_tested':len(started)==len(corpus) and len(completed)==len(corpus),
         'effect_acceptance':'not_passed','deployed':False,'versions':versions,'rows':rows}
     (OUT/'status.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
+    def pending_entry(cid):
+        c=corpus[cid]
+        return {'case_id':cid,'conversation':c['source_conversation_id'],'customer_turns':len(c['turns'])}
+    coverage={'scope':'Across all recorded versions, not final-version acceptance. Fully recorded includes protected waiting for humans.',
+              'eligible_cases':len(corpus),'fully_recorded_count':len(completed),
+              'unstarted':[pending_entry(cid) for cid in sorted(set(corpus)-started)],
+              'started_incomplete':[pending_entry(cid) for cid in sorted(started-completed)],
+              'fully_recorded':[pending_entry(cid) for cid in sorted(completed)]}
+    (OUT/'coverage.json').write_text(json.dumps(coverage,ensure_ascii=False,indent=2),encoding='utf8')
     body=''.join('<tr>'+''.join('<td>'+html.escape(str(r[k]))+'</td>' for k in
         ('group','conversation','recorded','expected','answers','awaiting_human','model_acceptable','failure'))+'</tr>' for r in rows)
     page='''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><pre>'''+html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))+'''</pre><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr>'''+body+'''</table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖须在50元上限内推进，不足部分明确保留。</p>'''
@@ -85,7 +97,7 @@ def main():
     # Keep the full machine-readable artifact, but give business readers a
     # concise overview before expandable provenance rather than a JSON wall.
     summary_block=html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))
-    rows_brief=[('冻结的生产会话',str(source['inventory']['conversations']) if 'conversations' in source['inventory'] else '见来源清单'),
+    rows_brief=[('冻结的生产本地会话',str(source['inventory']['source_conversations'])),
         ('可回放文字会话',str(len(corpus))),('已开始／完整客户序列已记录',f'{len(started)} / {len(completed)}'),
         ('其中至少10回合的长对话',str(len(long_completed))),('尚未开始',str(len(corpus)-len(started))),
         ('AI实际答复／等待人工步骤（含复测）',f'{replies} / {waiting}'),
@@ -97,6 +109,7 @@ def main():
         '<h2>统计</h2>'+brief+'<details><summary>完整统计、版本与计时口径</summary><pre>'+summary_block+'</pre></details>')
     page += '<h2>开发复核与分层修正</h2><p>以下是开发方对证据的复核，不代表业务签收。不同版本结果不合并成验收通过率。</p><table><tr><th>层面</th><th>观察</th><th>处理</th><th>验证状态</th></tr>'
     page += ''.join('<tr>'+''.join('<td>'+html.escape(item[key])+'</td>' for key in ('layer','evidence','action','verification'))+'</tr>' for item in review['findings'])+'</table>'
+    page=page.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" href="data:,">')
     (OUT/'index.html').write_text(page,encoding='utf8')
     print(json.dumps({k:v for k,v in summary.items() if k not in ('rows','source_inventory','versions')},ensure_ascii=False))
 
