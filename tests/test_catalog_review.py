@@ -70,7 +70,7 @@ def test_price_review_is_versioned_and_amount_edit_revokes_it(env):
     assert updated['data']['prices'][0]['status']=='imported'
 
 
-def test_unknown_location_material_cannot_be_approved(env):
+def test_material_without_usage_permission_cannot_be_approved(env):
     c=client(env);doc=create(c)
     doc['data']['materials']=[{'id':'image','sha256':'a'*64,'blob_path':'ignored','mime_type':'image/jpeg',
         'entity_ids':['route'],'evidence':[{'source_id':'doc','source_kind':'business_document'}]}]
@@ -78,7 +78,7 @@ def test_unknown_location_material_cannot_be_approved(env):
     result=c.post('/api/domain/catalog/'+doc['id']+'/materials/image/review',json={
         'revision':doc['revision'],'decision':'approved','note':'test'})
     assert result.status_code==409
-    assert 'location' in result.json()['detail']
+    assert 'permission' in result.json()['detail']
 
 
 def test_price_terms_compute_decimal_preserve_conditions_and_require_review(env):

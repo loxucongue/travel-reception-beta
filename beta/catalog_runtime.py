@@ -101,6 +101,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat()}
+        runtime_context['history_window']={
+            'total_messages':len(history),'visible_messages':min(40,len(history)),
+            'older_messages':max(0,len(history)-40),
+            'first_visible_event_id':history[-40:][0].id if history else None,
+            'scope':'Recent original messages plus a secondary customer-only summary. Omitted history is not proof that something never happened. Use read_history when earlier statements or invitations matter; assistant history is not product evidence.'}
         # Persist the actual decision boundary before any model-authored changes.
         # Operations learning must replay a timer as a timer, not as customer speech.
         if followup:

@@ -1,0 +1,531 @@
+{
+  "scope": "engineering_trial_not_business_approval",
+  "source_sha256": "196a7fadaa90c296c4068b19ab35c6149d92e3e83f1c81e98c0820f9fb3eb324",
+  "routes": [
+    {
+      "route": "peach_11d_2027",
+      "names": {
+        "zh": "2027 林芝桃花＋珠峰 11 日"
+      },
+      "price_records": 8,
+      "introduction_status": "success",
+      "introduction_items": 21,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "peach_11d_2027:shared-2027-0-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-2",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-3",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-5",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "peach_9d_2027",
+      "names": {
+        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+      },
+      "price_records": 8,
+      "introduction_status": "success",
+      "introduction_items": 16,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "peach_9d_2027:shared-2027-0-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-2",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-3",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-5",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "tibet_essence_8d",
+      "names": {
+        "zh": "西藏精華8天・拉薩＋珠峰"
+      },
+      "price_records": 6,
+      "introduction_status": "success",
+      "introduction_items": 21,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "tibet_linzhi_8d",
+      "names": {
+        "zh": "不上珠峰・林芝入藏8日"
+      },
+      "price_records": 4,
+      "introduction_status": "success",
+      "introduction_items": 23,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "tibet_overview_10d",
+      "names": {
+        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+      },
+      "price_records": 13,
+      "introduction_status": "success",
+      "introduction_items": 24,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-0-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-0-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-1-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-1-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-1-2027-0-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-1-2027-0-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-2-2027-0-0-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:private-band-2-2027-0-0-6",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "tibet_winter_8d",
+      "names": {
+        "zh": "冬遊西藏｜冰川藍冰8天"
+      },
+      "price_records": 3,
+      "introduction_status": "success",
+      "introduction_items": 24,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "tibet_ali_15d",
+      "names": {
+        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+      },
+      "price_records": 6,
+      "introduction_status": "success",
+      "introduction_items": 36,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "tibet_ali_15d:departures-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_ali_15d:departures-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_ali_15d:departures-2",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_ali_15d:departures-3",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_ali_15d:departures-4",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "tibet_ali_15d:departures-5",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "beijing_micro_5d",
+      "names": {
+        "zh": "北京VIP微包團精華5天"
+      },
+      "price_records": 18,
+      "introduction_status": "success",
+      "introduction_items": 18,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2026-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2027-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2026-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2027-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2026-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2027-1",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6-2026-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6-2027-0",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    },
+    {
+      "route": "yunnan_tw_8d",
+      "names": {
+        "zh": "七彩雲南・昆大麗＋瀘沽湖8天"
+      },
+      "price_records": 2,
+      "introduction_status": "success",
+      "introduction_items": 33,
+      "missing_items": [],
+      "price_review": [
+        {
+          "id": "yunnan_tw_8d:low",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        },
+        {
+          "id": "yunnan_tw_8d:high",
+          "kind": "retail",
+          "audience": "customer",
+          "status": "approved"
+        }
+      ]
+    }
+  ],
+  "materials": 213,
+  "enabled_materials": 213,
+  "introduction_items": 216,
+  "limitations": [
+    "Status approval is an isolated engineering test assumption.",
+    "Current source product facts are not independently supplier-verified.",
+    "Asset use is authorized only for isolated rehearsal; unknown location/season remains unknown.",
+    "Imported financial terms/rules remain unapproved."
+  ]
+}

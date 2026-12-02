@@ -52,3 +52,27 @@ def test_material_preview_metadata_approval_and_revocation(env,tmp_path,monkeypa
     assert c.post(asset+'/review',json={**review,'revision':changed['revision']}).status_code==409
     (tmp_path/sha).write_bytes(b'changed')
     assert c.get(asset+'/preview').status_code==409
+
+
+def test_approved_reference_can_keep_location_unknown_but_not_permission(env,tmp_path,monkeypatch):
+    from beta.catalog import Catalog,customer_catalog
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from datetime import date
+    body=b'brochure-reference';sha=hashlib.sha256(body).hexdigest()
+    monkeypatch.setenv('BETA_BLOB_ROOT',str(tmp_path));(tmp_path/sha).write_bytes(body)
+    evidence={'source_id':'authorized-source','source_kind':'operator_review'}
+    graph={'entities':[{'id':'r','kind':'route','names':{'en':'Trip'},'source_version':'1','status':'approved',
+                       'material_ids':['m'],'evidence':[evidence]}],
+           'materials':[{'id':'m','entity_ids':['r'],'sha256':sha,'blob_path':sha,'mime_type':'image/png',
+                         'caption':'Product brochure','evidence':[evidence],'status':'approved',
+                         'usage_permission':{'value':True,'state':'known','evidence':[evidence]}}]}
+    frozen=compile_catalog_release(default_configuration('c'),graph)
+    projected=customer_catalog(Catalog.model_validate(graph),date(2026,12,2))
+    assert projected[0]['material_ids']==['m']
+    assert projected[0]['material_references'][0]['location']['state']=='unknown'
+    with env[1]() as db:put(db,'release',frozen,id='reference-release');db.commit()
+    assert client(env).get('/api/releases/reference-release/materials/m/content').content==body
+    graph['materials'][0]['usage_permission']['value']=False
+    assert customer_catalog(Catalog.model_validate(graph),date(2026,12,2))[0]['material_ids']==[]
+    import pytest
+    with pytest.raises(ValueError,match='Unreviewed'):compile_catalog_release(default_configuration('c'),graph)

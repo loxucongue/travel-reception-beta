@@ -1,0 +1,21 @@
+{
+  "scope": "localhost isolated synthetic sessions; no model or customer sends",
+  "routes_checked": 9,
+  "image_counts": [
+    20,
+    9,
+    17,
+    13,
+    14,
+    12,
+    12,
+    8,
+    10
+  ],
+  "broken_images": 0,
+  "complete_ordered_presentations": 9,
+  "unknown_location_and_season_visible": true,
+  "frontend_build": "passed",
+  "initial_unauthenticated_me_401": "expected",
+  "screenshot": "output/playwright/lifecycle-introduction.png"
+}

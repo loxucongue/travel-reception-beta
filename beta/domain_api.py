@@ -131,7 +131,7 @@ def install(app,user,db_session):
         from pathlib import Path
         from fastapi.responses import FileResponse
         data=CatalogMaterial.model_validate(payload)
-        if not preview and (data.status != 'approved' or data.location.state!='known'
+        if not preview and (data.status != 'approved'
                 or data.usage_permission.state!='known' or data.usage_permission.value is not True):
             raise HTTPException(409,'Material not approved for customer use')
         root=Path(os.environ.get('BETA_BLOB_ROOT','data/blobs')).resolve()
@@ -315,7 +315,6 @@ def install(app,user,db_session):
             if any(item['status'] in ('conflict','retired') for item in nested):
                 raise HTTPException(409,'Resolve disputed content before approval')
             if collection=='materials':
-                if target['location']['state']!='known':raise HTTPException(409,'Verify material location first')
                 usage=target.get('usage_permission',{})
                 if usage.get('state')!='known' or usage.get('value') is not True:
                     raise HTTPException(409,'Confirm permission for customer-facing use first')

@@ -60,6 +60,9 @@ class CatalogExecutor:
             ids=[*ids,*(item['module_id'] for item in plan.payload['items'])]
         if permission_denied(self.snapshot,name,ids,session.payload['mode']):
             result={'status':'not_applicable','reason':'tool_permission_denied'}
+        elif name == 'read_history':
+            from beta.context import read_history
+            result=read_history(db,session.id,**args)
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:

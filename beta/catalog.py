@@ -307,7 +307,7 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
     visible_ids = {e.id for e in catalog.entities if e.status == 'approved'}
     public_prices = {p.id for p in catalog.prices if p.status == 'approved' and p.audience == 'customer'
                      and p.kind == 'retail' and p.valid_from and p.valid_until and p.valid_until >= today}
-    public_materials = {m.id for m in catalog.materials if m.status == 'approved' and m.location.state == 'known'
+    public_materials = {m.id for m in catalog.materials if m.status == 'approved'
                         and m.usage_permission.state == 'known' and m.usage_permission.value is True}
     for entity in catalog.entities:
         if entity.id not in visible_ids: continue
@@ -324,6 +324,10 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
             if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'
             and (not t.valid_from or t.valid_from<=today) and (not t.valid_until or t.valid_until>=today)]
         value['material_ids'] = [i for i in entity.material_ids if i in public_materials]
+        value['material_references'] = [{'id':m.id,'caption':m.caption,
+            'location':m.location.model_dump(mode='json'),'season':m.season.model_dump(mode='json'),
+            'scope':'Approved product reference. An unknown location or season is not a verified place or travel-date representation.'}
+            for m in catalog.materials if m.id in value['material_ids']]
         for key in ('module_ids', 'experience_ids', 'destination_ids'):
             value[key] = [i for i in value[key] if i in visible_ids]
         # Source references are sufficient; source excerpts may include private adjacent cells.

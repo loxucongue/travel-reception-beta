@@ -1,9 +1,27 @@
 """Carry source results across turns without treating assistant prose as evidence."""
 import json
-from sqlalchemy import select
+from sqlalchemy import select, or_, and_
 from beta.db import Record
 
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates'}
+
+
+def read_history(db, session_id, before_event_id='', limit=10):
+    query=select(Record).where(Record.owner==session_id,Record.kind=='message')
+    if before_event_id:
+        cursor=db.get(Record,before_event_id)
+        if not cursor or cursor.owner!=session_id or cursor.kind!='message':
+            raise ValueError('History cursor must be a message in this conversation')
+        query=query.where(or_(Record.created_at<cursor.created_at,
+                             and_(Record.created_at==cursor.created_at,Record.id<cursor.id)))
+    rows=list(db.scalars(query.order_by(Record.created_at.desc(),Record.id.desc()).limit(limit+1)))
+    more=len(rows)>limit
+    page=rows[:limit]
+    return {'status':'success','messages':[
+        {'event_id':r.id,'role':r.payload['role'],'content':r.payload['content'],
+         'created_at':r.created_at.isoformat()} for r in reversed(page)],
+        'has_older':more,'next_before_event_id':page[-1].id if more else None,
+        'scope':'Current conversation messages only. Assistant statements prove prior communication, not product truth or completed external actions. Customer corrections take precedence over earlier needs.'}
 
 
 def consultation_state(trip, communication):

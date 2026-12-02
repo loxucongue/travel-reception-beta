@@ -2,6 +2,15 @@ import React from 'react';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
 const dimensionLabel=(key:string)=>({included:'费用包含',excluded:'费用不含',fee_exclusions:'费用不含',hotel:'住宿安排',hotel_reference:'住宿参考',accommodation:'住宿安排',scope:'适用范围',departure:'出发安排',duration_days:'行程天数',long_drive_rest:'交通与休息',rooming:'房型与拼房',vehicle_reference:'车辆参考',group:'团型',applicability:'适用条件'} as Record<string,string>)[key]||'补充资料';
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认');
+function Material({id,reference,releaseId}:{id:string,reference:any,releaseId:string}){
+ return <figure style={{margin:'16px 0'}}><img style={{maxWidth:'100%'}}
+ src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'}
+ alt={reference?.caption||'线路参考素材'}/><figcaption>
+ {reference?.caption&&<span>{reference.caption} · </span>}参考展示
+ {reference?.location?.state!=='known'&&'；拍摄地点未核实'}
+ {reference?.season?.state!=='known'&&'；拍摄季节未核实'}
+ </figcaption></figure>;
+}
 function SourceDetail({dimension,data}:{dimension:string,data:any}){
  if(dimension!=='itinerary')return <div><strong>{dimensionLabel(dimension)}</strong>{value(data)}</div>;
  if(data?.state==='unknown'||!data?.days?.length)return <p>逐日安排：资料待确认</p>;
@@ -17,7 +26,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {tool==='present'&&r?.kind==='introduction'&&<section><h3>线路图文介绍 · 演练</h3>
  {r.total_items!=null&&<p>本次第{r.start_item_index+1}至{r.next_item_index}项，共{r.total_items}项；{r.complete?'本介绍已记录完整':'尚有未介绍内容，后续由接待判断是否继续'}。</p>}
  {r.already_presented?<p>本版本介绍已记录，本次不重复展示。</p>:<p>已记录演练内容；不代表真实渠道送达。</p>}
- {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p>:<img style={{maxWidth:'100%'}} src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(item.material_id)+'/content'} alt="线路介绍素材"/>}</div>)}</section>}
+ {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p>:<Material id={item.material_id} reference={item.reference} releaseId={releaseId}/>}</div>)}</section>}
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>
  <h3>{name(card.names,card.id)}</h3><p>{card.summary}</p><p>{card.reason}</p>
  {card.duration_days?.state==='known'&&<p>{card.duration_days.value} 天</p>}
@@ -25,8 +34,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {Object.entries(card.details).map(([key,data])=><SourceDetail key={key} dimension={key} data={data}/>)}
  <p>仅展示本次选取的资料；未列出或待确认，不代表服务不包含。</p></section>}
  {!!card.applicable_rules?.length&&<details><summary>适用条件</summary><pre>{JSON.stringify(card.applicable_rules,null,2)}</pre></details>}
- {card.material_ids.map((id:string)=><img key={id} loading="lazy" style={{maxWidth:'100%',maxHeight:320,objectFit:'contain'}}
- src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'} alt={name(card.names,card.id)+'参考素材'}/>)}
+ {card.material_ids.map((id:string)=><Material key={id} id={id} reference={card.material_references?.find((r:any)=>r.id===id)} releaseId={releaseId}/>)}
  </section>)}
  {tool==='compare_options'&&r?.options&&<div style={{overflowX:'auto'}}><table><thead><tr><th>比较项目</th>{r.options.map((o:any)=><th key={o.id}>{name(o.names,o.id)}</th>)}</tr></thead><tbody>
  {Object.keys(r.options[0]?.dimensions||{}).filter(key=>key!=='itinerary').map(key=><tr key={key}><th>{key}</th>{r.options.map((o:any)=><td key={o.id}>{value(o.dimensions[key])}</td>)}</tr>)}

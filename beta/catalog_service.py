@@ -344,12 +344,13 @@ class CatalogService:
         return {'status': data['status'], 'kind': kind,
                 'cards': [{'id': e['id'], 'names': e['names'], 'summary': e['summary'],
                            'duration_days': e['duration_days'], 'material_ids': e['material_ids'],
+                           'material_references': e['material_references'],
                            'details': details(e),
                            'applicable_rules': e['applicable_rules'],
                            'coverage': 'Selected source dimensions only; omitted or unknown values do not mean excluded services.',
                            'reason': reasons.get(e['id'], ''),
                            'field_provenance': {
-                               'catalogue_fields': ['id', 'names', 'summary', 'duration_days', 'material_ids', 'details', 'applicable_rules'],
+                               'catalogue_fields': ['id', 'names', 'summary', 'duration_days', 'material_ids', 'material_references', 'details', 'applicable_rules'],
                                'reason': {'origin': 'model_argument', 'verified': False},
                                'evidence_scope': 'Catalogue fields only; does not substantiate the recommendation reason.'},
                            'evidence': e['evidence']} for e in data['items']],
@@ -370,7 +371,9 @@ class CatalogService:
                 items.append({'id':item.id,'kind':'text','value':fact['value'],'evidence':fact['evidence']})
             else:
                 if item.reference_id not in product['material_ids']:missing.append(item.id);continue
-                items.append({'id':item.id,'kind':'material','material_id':item.reference_id})
+                reference=next(r for r in product['material_references'] if r['id']==item.reference_id)
+                items.append({'id':item.id,'kind':'material','material_id':item.reference_id,
+                              'reference':reference})
         if missing:return {'status':'insufficient_data','missing_items':missing,'package_id':package.id}
         return {'status':'success','kind':'introduction','package_id':package.id,'package_version':package.version,
                 'product_id':product['id'],'items':items,'rehearsal_only':True}

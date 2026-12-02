@@ -1,0 +1,17 @@
+{
+  "source_sha256": "e267945a8b5292f3b84d679905bee7dc3336275de0c8b2bb0d8199c9e1ba7445",
+  "source_events": 54608,
+  "unique_event_ids": 54608,
+  "duplicate_platform_message_ids": 0,
+  "directions": {
+    "incoming": 7589,
+    "outgoing": 46798,
+    "activity": 221
+  },
+  "public_customer_events": 7589,
+  "eligible_cases": 1640,
+  "monotonic_time_cases": 1640,
+  "all_turns_have_time": true,
+  "full_source_timelines": 54415,
+  "phase": "all_source_static_audit_not_model_acceptance"
+}
