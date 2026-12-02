@@ -1,0 +1,30 @@
+{
+  "authorization_id": "real-lifecycle-20261202-additional-50",
+  "task_cap_cny": 50,
+  "task_spend_and_reservations_cny": 49.700224,
+  "settled_usage_estimate_cny": 48.357569,
+  "unsettled_or_inflight_reservation_cny": 1.342655,
+  "task_remaining_cny": 0.299776,
+  "requests": 1158,
+  "by_model": {
+    "deepseek-flash": {
+      "requests": 931,
+      "prompt_tokens": 22320368,
+      "completion_tokens": 374291,
+      "cache_hit_tokens": 10364544,
+      "settled_estimate_cny": 27.320557760000035,
+      "unsettled_or_inflight_reservation_cny": 0.425168
+    },
+    "deepseek-v4-pro": {
+      "requests": 227,
+      "prompt_tokens": 4071301,
+      "completion_tokens": 73463,
+      "cache_hit_tokens": 2021632,
+      "settled_estimate_cny": 21.037011599999996,
+      "unsettled_or_inflight_reservation_cny": 0.917487
+    }
+  },
+  "ledger_delta_reconciles": true,
+  "record_boundary_utc": "2026-12-02T13:35:48.679900+00:00",
+  "scope": "Usage priced using configured provider prices; not a final provider invoice. Includes reception, summaries, graders and retests. Unknown usage retains reservation. Boundary is task authorization file creation and must reconcile to the cumulative ledger delta."
+}

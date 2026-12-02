@@ -63,11 +63,15 @@ def main():
                     'failure':c.get('failure'),'human_review':'未完成逐例复核'})
     authorization=json.loads(Path('private/lifecycle-budget.json').read_text(encoding='utf8'))
     start=authorization['task_stop_at_reserved_cny']-50
+    maximum_recorded={}
+    for row in rows:
+        maximum_recorded[row['conversation']]=max(maximum_recorded.get(row['conversation'],0),row['recorded'])
     summary={'generated_at':datetime.now(timezone.utc).isoformat(),
         'source_inventory':source['inventory'],'unique_started':len(started),
         'unique_full_customer_sequence_recorded':len(completed),'unstarted':len(corpus)-len(started),
         'long_customer_sequences_recorded':len(long_completed),
         'all_run_customer_steps_including_retests':customer_steps,'generated_replies':replies,
+        'unique_source_customer_steps_recorded':sum(maximum_recorded.values()),
         'awaiting_human_steps':waiting,'background_steps':background,
         'task_spend_and_reservations_cny':round(budget['reserved_cny']-start,4),
         'task_remaining_cny':round(authorization['task_stop_at_reserved_cny']-budget['reserved_cny'],4),
@@ -80,6 +84,17 @@ def main():
         'p95_reply_seconds':round(sorted(durations)[min(len(durations)-1,int(len(durations)*.95))],2) if durations else None,
         'full_population_tested':len(started)==len(corpus) and len(completed)==len(corpus),
         'effect_acceptance':'not_passed','deployed':False,'versions':versions,'rows':rows}
+    latest_receipt=max((p for p in ROOT.glob('population-*.json')
+                        if json.loads(p.read_text(encoding='utf8')).get('job_id')),
+                       key=lambda p:p.stat().st_mtime,default=None)
+    if latest_receipt:
+        latest=json.loads(latest_receipt.read_text(encoding='utf8'))
+        latest_rows=[r for r in rows if r['job']==latest['job_id']]
+        summary['latest_batch']={'job_id':latest['job_id'],'runtime_sha256':latest['runtime']['sha256'],
+            'provider':latest.get('provider'),'selected_cases':latest['selected_cases'],
+            'started_cases':len({r['conversation'] for r in latest_rows}),
+            'full_sequences_recorded':len({r['conversation'] for r in latest_rows if r['recorded']==r['expected']}),
+            'scope':'Latest batch only; no inherited pass results from earlier versions.'}
     (OUT/'status.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     def pending_entry(cid):
         c=corpus[cid]
@@ -109,6 +124,13 @@ def main():
         '<h2>统计</h2>'+brief+'<details><summary>完整统计、版本与计时口径</summary><pre>'+summary_block+'</pre></details>')
     page += '<h2>开发复核与分层修正</h2><p>以下是开发方对证据的复核，不代表业务签收。不同版本结果不合并成验收通过率。</p><table><tr><th>层面</th><th>观察</th><th>处理</th><th>验证状态</th></tr>'
     page += ''.join('<tr>'+''.join('<td>'+html.escape(item[key])+'</td>' for key in ('layer','evidence','action','verification'))+'</tr>' for item in review['findings'])+'</table>'
+    for filename,title in [('validation.json','程序与浏览器验证'),
+                           ('local-soak-summary.json','30分钟本地调度检查'),
+                           ('cost-reconciliation.json','预算核对')]:
+        path=OUT/filename
+        if path.exists():
+            data=json.loads(path.read_text(encoding='utf8'))
+            page+='<h2>'+title+'</h2><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>'
     page=page.replace('<meta charset="utf-8">','<meta charset="utf-8"><link rel="icon" href="data:,">')
     (OUT/'index.html').write_text(page,encoding='utf8')
     print(json.dumps({k:v for k,v in summary.items() if k not in ('rows','source_inventory','versions')},ensure_ascii=False))

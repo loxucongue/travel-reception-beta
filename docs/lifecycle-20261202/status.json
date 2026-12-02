@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:00:39.777740+00:00",
+  "generated_at": "2026-12-02T17:13:44.214486+00:00",
   "source_inventory": {
     "source_conversations": 1673,
     "eligible_text_conversations": 1640,
@@ -8,24 +8,25 @@
     "no_text_customer_turns": 33,
     "attachment_only_messages": 288
   },
-  "unique_started": 27,
-  "unique_full_customer_sequence_recorded": 26,
-  "unstarted": 1613,
-  "long_customer_sequences_recorded": 9,
-  "all_run_customer_steps_including_retests": 413,
-  "generated_replies": 284,
-  "awaiting_human_steps": 128,
+  "unique_started": 42,
+  "unique_full_customer_sequence_recorded": 41,
+  "unstarted": 1598,
+  "long_customer_sequences_recorded": 14,
+  "all_run_customer_steps_including_retests": 646,
+  "generated_replies": 477,
+  "unique_source_customer_steps_recorded": 353,
+  "awaiting_human_steps": 167,
   "background_steps": 4,
-  "task_spend_and_reservations_cny": 24.9061,
-  "task_remaining_cny": 25.0939,
-  "median_reply_seconds": 15.48,
-  "model_calls_with_metadata": 698,
-  "tool_calls_recorded": 709,
-  "median_first_visible_seconds": 11.62,
-  "customer_result_v2_samples": 18,
-  "median_first_customer_result_seconds": 13.17,
-  "timing_scope": "First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.",
-  "p95_reply_seconds": 46.27,
+  "task_spend_and_reservations_cny": 49.7002,
+  "task_remaining_cny": 0.2998,
+  "median_reply_seconds": 13.08,
+  "model_calls_with_metadata": 1074,
+  "tool_calls_recorded": 983,
+  "median_first_visible_seconds": 9.49,
+  "customer_result_v2_samples": 211,
+  "median_first_customer_result_seconds": 9.48,
+  "timing_scope": "Exploratory aggregate across recorded models and versions, not a controlled speed comparison. First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.",
+  "p95_reply_seconds": 45.78,
   "full_population_tested": false,
   "effect_acceptance": "not_passed",
   "deployed": false,
@@ -41,6 +42,7 @@
         "thinking": "enabled",
         "reasoning_effort": "high"
       },
+      "runtime_sha256": null,
       "job_status": "completed",
       "critical_repeats": 1
     },
@@ -55,6 +57,7 @@
         "thinking": "enabled",
         "reasoning_effort": "high"
       },
+      "runtime_sha256": null,
       "job_status": "completed",
       "critical_repeats": 1
     },
@@ -69,6 +72,7 @@
         "thinking": "disabled",
         "reasoning_effort": null
       },
+      "runtime_sha256": null,
       "job_status": "completed",
       "critical_repeats": 1
     },
@@ -83,6 +87,7 @@
         "thinking": "enabled",
         "reasoning_effort": "high"
       },
+      "runtime_sha256": null,
       "job_status": "completed",
       "critical_repeats": 1
     },
@@ -97,6 +102,37 @@
         "thinking": "disabled",
         "reasoning_effort": null
       },
+      "runtime_sha256": null,
+      "job_status": "completed",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "31568693c5ee43d7ab37a89e0990207d",
+      "release_digest": "1993c6810ae8f31d4502c0116ce86c66d62ee051ced257ae6120a9b5b73e4418",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "1ed04acb967c9c0036e74fa50492e914146d13855a3b6df5981395c11493abd4",
+      "job_status": "completed",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "36d246f5a63948a7ae7471d9b19ffb77",
+      "release_digest": "e4e27230ba83ef1153a93fb9ec44f37c4eb5f32d5075f6a08366ff5ff45aac2e",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "b6e9302c22c3f1f7c961e9bb6125bfa5176ee101ad65b3e0e8ae2d58cbb8403b",
       "job_status": "completed",
       "critical_repeats": 1
     },
@@ -111,7 +147,23 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "61c2e11ced15d6bf87f6281fe2d8fd8ded42aa23f7cb9a6beb3247dde8cd9fe2",
       "job_status": "paused",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "5fac524f0f0340c6b3cdd5ae76baa42b",
+      "release_digest": "5fc36b95e0751fc101428cddee27c16f600b7ee169e09fa27b85ffda3d001740",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "runtime_sha256": "b6e9302c22c3f1f7c961e9bb6125bfa5176ee101ad65b3e0e8ae2d58cbb8403b",
+      "job_status": "completed",
       "critical_repeats": 1
     },
     {
@@ -125,7 +177,38 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "21650c379890b2d001900eb988018ad66752b7687dbc4c94d08367ddfb7468f7",
       "job_status": "completed",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "830e652ac6ad42e79df7931f21389ff4",
+      "release_digest": "e4e27230ba83ef1153a93fb9ec44f37c4eb5f32d5075f6a08366ff5ff45aac2e",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "396113f3a97fc0177655f0b6df78a01b2ed8e4a7e5a65fabacbbb15e44da001d",
+      "job_status": "completed",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "9476680db17847a0a6eac0a5b22b213a",
+      "release_digest": "5fc36b95e0751fc101428cddee27c16f600b7ee169e09fa27b85ffda3d001740",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "runtime_sha256": "396113f3a97fc0177655f0b6df78a01b2ed8e4a7e5a65fabacbbb15e44da001d",
+      "job_status": "paused",
       "critical_repeats": 1
     },
     {
@@ -139,8 +222,24 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "d556c6aef045a8b7093d9fcbb97a6fa3b45b3ce5ffb63326ca2513747b8efd5a",
       "job_status": "completed",
       "critical_repeats": 3
+    },
+    {
+      "job_id": "abe065ae46614c86b08f5238627820ca",
+      "release_digest": "ddf926d719afe410a97c992dc49cff1bd6ca558277b714fbf3afe2e689657b62",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "1407e191d5dbea73ce7037880a7393524b9bebcf50ce55fe0276730bef69b070",
+      "job_status": "completed",
+      "critical_repeats": 1
     },
     {
       "job_id": "bf0b7839a1e24d059c9f1ea693c35892",
@@ -153,7 +252,23 @@
         "thinking": "disabled",
         "reasoning_effort": null
       },
+      "runtime_sha256": "3d017e114325041429ee98c71a275f34ab5e4451565635353c96aeed94f73b46",
       "job_status": "paused",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "cbaf2d95c1b54d8c9ad58d5dfcd6357b",
+      "release_digest": "1e5602ec2fcca2574d2381867ed64a1b00913e47de2b19a3ecfa63465df80438",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "5a2e9f92c4d622673c22d9ea73cb958a0b7cd8878883545c87cf2831d8f35d6d",
+      "job_status": "completed",
       "critical_repeats": 1
     },
     {
@@ -167,7 +282,53 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "d556c6aef045a8b7093d9fcbb97a6fa3b45b3ce5ffb63326ca2513747b8efd5a",
       "job_status": "completed",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "e1d6755278ce4dc5b9009f47ef892a68",
+      "release_digest": "1993c6810ae8f31d4502c0116ce86c66d62ee051ced257ae6120a9b5b73e4418",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "6e96e00b3df7840a2f22157882c91218c778c2be6917cdb5a8732667a9561f70",
+      "job_status": "paused",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "ea9eadd343154ef89cb90ecb0103d71e",
+      "release_digest": "1993c6810ae8f31d4502c0116ce86c66d62ee051ced257ae6120a9b5b73e4418",
+      "model_spec": {
+        "profile": "pro",
+        "model": "deepseek-v4-pro",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "runtime_sha256": "f5177289444302a2b0ef3109a58ce589bbc601576e9ef2dd05da57e188f8434b",
+      "job_status": "paused",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "efae16887f834b0f9c05a1dbf02f1510",
+      "release_digest": "bfd2cf5e54852d802ac5b2c192f5b8a59eb3c57864fc0f3415dbee8c10f4bfec",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "runtime_sha256": "1ed04acb967c9c0036e74fa50492e914146d13855a3b6df5981395c11493abd4",
+      "job_status": "paused",
       "critical_repeats": 1
     },
     {
@@ -181,6 +342,7 @@
         "thinking": "disabled",
         "reasoning_effort": null
       },
+      "runtime_sha256": null,
       "job_status": "paused",
       "critical_repeats": 1
     },
@@ -195,6 +357,7 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "f6685d01b80f79732e58859560ecbe7059c59d9beb0e639a014365f2ad712d26",
       "job_status": "paused",
       "critical_repeats": 1
     },
@@ -209,6 +372,7 @@
         "thinking": "enabled",
         "reasoning_effort": "low"
       },
+      "runtime_sha256": "d09740af70bb933e6eff5b9277048d646f70fe746023f341283a7fece99984ee",
       "job_status": "completed",
       "critical_repeats": 1
     }
@@ -281,6 +445,34 @@
       "status": "finished",
       "model_acceptable": true,
       "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "31568693c5ee43d7ab37a89e0990207d",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "36d246f5a63948a7ae7471d9b19ffb77",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": true,
       "failure": null,
       "human_review": "未完成逐例复核"
     },
@@ -453,6 +645,20 @@
       "human_review": "未完成逐例复核"
     },
     {
+      "job": "5fac524f0f0340c6b3cdd5ae76baa42b",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
       "job": "6896f7097c2a4dfdbbcffb46a4ea4484",
       "group": "总体回放",
       "conversation": 586,
@@ -463,6 +669,146 @@
       "status": "finished",
       "model_acceptable": true,
       "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "830e652ac6ad42e79df7931f21389ff4",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 6,
+      "answers": 5,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": null,
+      "critical_flag": null,
+      "failure": "TimeoutError: ",
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 348,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 121,
+      "expected": 13,
+      "recorded": 13,
+      "answers": 13,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": true,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 355,
+      "expected": 4,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": true,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 1038,
+      "expected": 2,
+      "recorded": 2,
+      "answers": 2,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 439,
+      "expected": 12,
+      "recorded": 12,
+      "answers": 12,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 338,
+      "expected": 4,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 1649,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "9476680db17847a0a6eac0a5b22b213a",
+      "group": "总体回放",
+      "conversation": 698,
+      "expected": 12,
+      "recorded": 6,
+      "answers": 6,
+      "awaiting_human": 0,
+      "status": "paused",
+      "model_acceptable": null,
+      "critical_flag": null,
       "failure": null,
       "human_review": "未完成逐例复核"
     },
@@ -588,6 +934,20 @@
       "awaiting_human": 0,
       "status": "finished",
       "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "abe065ae46614c86b08f5238627820ca",
+      "group": "总体回放",
+      "conversation": 586,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "status": "finished",
+      "model_acceptable": false,
       "critical_flag": false,
       "failure": null,
       "human_review": "未完成逐例复核"
@@ -607,6 +967,20 @@
       "human_review": "未完成逐例复核"
     },
     {
+      "job": "cbaf2d95c1b54d8c9ad58d5dfcd6357b",
+      "group": "总体回放",
+      "conversation": 586,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": true,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
       "job": "cf289c52757c408ca8fc5d5de765f00a",
       "group": "总体回放",
       "conversation": 683,
@@ -617,6 +991,146 @@
       "status": "finished",
       "model_acceptable": false,
       "critical_flag": true,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "e1d6755278ce4dc5b9009f47ef892a68",
+      "group": "总体回放",
+      "conversation": 792,
+      "expected": 27,
+      "recorded": 27,
+      "answers": 12,
+      "awaiting_human": 15,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "e1d6755278ce4dc5b9009f47ef892a68",
+      "group": "总体回放",
+      "conversation": 872,
+      "expected": 4,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "e1d6755278ce4dc5b9009f47ef892a68",
+      "group": "总体回放",
+      "conversation": 1072,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "e1d6755278ce4dc5b9009f47ef892a68",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 8,
+      "answers": 8,
+      "awaiting_human": 0,
+      "status": "paused",
+      "model_acceptable": null,
+      "critical_flag": null,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "ea9eadd343154ef89cb90ecb0103d71e",
+      "group": "总体回放",
+      "conversation": 842,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "ea9eadd343154ef89cb90ecb0103d71e",
+      "group": "总体回放",
+      "conversation": 360,
+      "expected": 5,
+      "recorded": 5,
+      "answers": 5,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "ea9eadd343154ef89cb90ecb0103d71e",
+      "group": "总体回放",
+      "conversation": 331,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "status": "paused",
+      "model_acceptable": null,
+      "critical_flag": null,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "efae16887f834b0f9c05a1dbf02f1510",
+      "group": "总体回放",
+      "conversation": 331,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "efae16887f834b0f9c05a1dbf02f1510",
+      "group": "总体回放",
+      "conversation": 593,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 3,
+      "awaiting_human": 14,
+      "status": "finished",
+      "model_acceptable": false,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
+      "job": "efae16887f834b0f9c05a1dbf02f1510",
+      "group": "总体回放",
+      "conversation": 170,
+      "expected": 3,
+      "recorded": 3,
+      "answers": 3,
+      "awaiting_human": 0,
+      "status": "paused",
+      "model_acceptable": null,
+      "critical_flag": null,
       "failure": null,
       "human_review": "未完成逐例复核"
     },
@@ -844,5 +1358,14 @@
       "failure": null,
       "human_review": "未完成逐例复核"
     }
-  ]
+  ],
+  "latest_batch": {
+    "job_id": "9476680db17847a0a6eac0a5b22b213a",
+    "runtime_sha256": "396113f3a97fc0177655f0b6df78a01b2ed8e4a7e5a65fabacbbb15e44da001d",
+    "provider": "flash",
+    "selected_cases": 10,
+    "started_cases": 9,
+    "full_sequences_recorded": 8,
+    "scope": "Latest batch only; no inherited pass results from earlier versions."
+  }
 }

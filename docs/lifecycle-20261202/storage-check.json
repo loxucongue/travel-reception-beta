@@ -1,0 +1,9 @@
+{
+  "source_job": "cf289c52757c408ca8fc5d5de765f00a",
+  "customer_turns": 65,
+  "cumulative_tool_copies": 2809,
+  "unique_payloads": 47,
+  "repeated_evidence_bytes": 27490591,
+  "unique_evidence_bytes": 467573,
+  "scope": "Exact-payload analysis of retained old run; original records not changed. New capture stores each execution once per turn, not deduplicated across distinct executions."
+}

@@ -1,0 +1,8211 @@
+{
+  "scope": "Across all recorded versions, not final-version acceptance. Fully recorded includes protected waiting for humans.",
+  "eligible_cases": 1640,
+  "fully_recorded_count": 41,
+  "unstarted": [
+    {
+      "case_id": "real-040fe555cb4f5459",
+      "conversation": 1349,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-04222ea3e14cb120",
+      "conversation": 778,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-04ad22d7630382dd",
+      "conversation": 1374,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-04d19fde0a08b17a",
+      "conversation": 398,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-04edd1d773688319",
+      "conversation": 576,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-050a010ce24d0896",
+      "conversation": 442,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0546542b90c76d50",
+      "conversation": 1351,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-055f78940c076303",
+      "conversation": 1132,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0594f04659a605a1",
+      "conversation": 1457,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-05ada863a4cf9660",
+      "conversation": 111,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-05fb3c9a7f20d8c6",
+      "conversation": 1565,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0604cd3138feed20",
+      "conversation": 515,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-062f50753b9095ee",
+      "conversation": 883,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-064c3e311ef63912",
+      "conversation": 481,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-0651ee70db05737d",
+      "conversation": 1585,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-065f4fa6723db908",
+      "conversation": 1308,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-068814875fcdfb8f",
+      "conversation": 564,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-06b2d82840e43ed8",
+      "conversation": 352,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-06ec44ccee3b23b9",
+      "conversation": 1177,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0788979fc9366e21",
+      "conversation": 371,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0791963ca2667a23",
+      "conversation": 333,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-07bed92aab16ecdd",
+      "conversation": 695,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-07e46896ba89f887",
+      "conversation": 735,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-07e9bba1c63a7a01",
+      "conversation": 1391,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-08490295488a1189",
+      "conversation": 229,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-084917af148384c1",
+      "conversation": 973,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-084ae23e6996e701",
+      "conversation": 1105,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-085bcb597bbd610a",
+      "conversation": 600,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-089ee14b926fabea",
+      "conversation": 786,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-090d3859ff6840b2",
+      "conversation": 309,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-093434a3ee9e0a01",
+      "conversation": 211,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-096012b7ebcaf56d",
+      "conversation": 813,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-09895de0407bcb03",
+      "conversation": 290,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-09a1b036b82baba3",
+      "conversation": 358,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-09eac95eb995b821",
+      "conversation": 676,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-09f7cb7bb38f019f",
+      "conversation": 1683,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0a1f1256f9bac68e",
+      "conversation": 434,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0a2d643bfd24a028",
+      "conversation": 235,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0a5b046d07f6f971",
+      "conversation": 105,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-0aa598c735f77296",
+      "conversation": 985,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0af7d7158becc6d0",
+      "conversation": 1225,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0b06d2ffebd5c025",
+      "conversation": 821,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0b0fc3be2ee8d1d3",
+      "conversation": 803,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-0b35b06a22779418",
+      "conversation": 536,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0b36980af5c0346a",
+      "conversation": 1171,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0b918943df0962bc",
+      "conversation": 12,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0bba869d7f392cbc",
+      "conversation": 335,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-0c0ad5934ba82dd2",
+      "conversation": 1103,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0c1a70e4512ee6f7",
+      "conversation": 1330,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0c1c43111448b131",
+      "conversation": 1054,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0c62cc42d6479a69",
+      "conversation": 1066,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0c658eb5d61e88c8",
+      "conversation": 760,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0c86f2dfd04b5d52",
+      "conversation": 1435,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-0cce0bd361c46fcd",
+      "conversation": 535,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-0d0c9bc37ae955b2",
+      "conversation": 1529,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0d21ae129a64e1d1",
+      "conversation": 1057,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0d6f9709edaeba4b",
+      "conversation": 574,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0d866ba9f9fd0f2c",
+      "conversation": 1245,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0d9653b98d117db6",
+      "conversation": 1516,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0df5486b7bca884d",
+      "conversation": 755,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-0dfcddb0440e967f",
+      "conversation": 428,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0e12831a7047f759",
+      "conversation": 448,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0e6523810856a138",
+      "conversation": 225,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0e6801798cea548d",
+      "conversation": 1195,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-0eaa69a16d7c358a",
+      "conversation": 1175,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0ebb3519a0c4044c",
+      "conversation": 734,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0ef962215cc05578",
+      "conversation": 440,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-0f0b82fae280ae9f",
+      "conversation": 1087,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-0f2cb44170f42cc9",
+      "conversation": 1322,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-0f4121d0ef1df4c8",
+      "conversation": 216,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0f427d4e1430f8f5",
+      "conversation": 1580,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0f47caa1afdc7b7c",
+      "conversation": 1438,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0f78540965a86402",
+      "conversation": 403,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0f8e631d28e2a339",
+      "conversation": 1556,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0f8ef3377b30fc47",
+      "conversation": 139,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-0fbc9039145b6449",
+      "conversation": 783,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0fd42b3f73c448b3",
+      "conversation": 130,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-0fe39b99b379952d",
+      "conversation": 1080,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0fecf9247f3ddc84",
+      "conversation": 167,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-0ffe1abd1a082153",
+      "conversation": 1133,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-102624ac0a714fa2",
+      "conversation": 750,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1038e0b72d98745f",
+      "conversation": 328,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1090b9e9eba719a3",
+      "conversation": 1101,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-10ba045e9ee40807",
+      "conversation": 696,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-10e35e8e93e91e58",
+      "conversation": 1139,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-10e4e7caf8b07842",
+      "conversation": 837,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-11382b8de6b4b042",
+      "conversation": 1068,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-114bd151f8fb0c58",
+      "conversation": 234,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1158e7e12c5e7362",
+      "conversation": 516,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-117019447c8cafa1",
+      "conversation": 1395,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-118a91dd9d8f92a0",
+      "conversation": 1182,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-11bde34a6593b3da",
+      "conversation": 1111,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-11f8e31ccbdbb7d9",
+      "conversation": 707,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-12051e9967d26fab",
+      "conversation": 1076,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-12132cd6767ee325",
+      "conversation": 779,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1253e9373e781b75",
+      "conversation": 150,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-12b637dd6a40e811",
+      "conversation": 1229,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-12bdc9eedc0abc0d",
+      "conversation": 871,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-12e2c8df501501b2",
+      "conversation": 380,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-12e967ca0f368d0d",
+      "conversation": 861,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-12f26af0dcdfae8f",
+      "conversation": 684,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-130790feced08212",
+      "conversation": 845,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-131b0c35e2d7edef",
+      "conversation": 389,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1326c6c44cc5e89c",
+      "conversation": 1426,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-138d9e809e386a7b",
+      "conversation": 231,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-13be5b896be03995",
+      "conversation": 1552,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-14063697603e22d6",
+      "conversation": 243,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-146c09db1bc3d53d",
+      "conversation": 1464,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-14c54242e8185b50",
+      "conversation": 1675,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-15197cf7214b58e6",
+      "conversation": 1221,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-15310fd04ea64483",
+      "conversation": 1551,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-156091ee0884f36d",
+      "conversation": 323,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-15a26c6fa5151c71",
+      "conversation": 390,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-15d45f2509126484",
+      "conversation": 1689,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-165940940a02a187",
+      "conversation": 1025,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-16a3e9e922b41fde",
+      "conversation": 1243,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-16b30490a644117a",
+      "conversation": 979,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-16badfc6202cb3f8",
+      "conversation": 217,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-16c6411a67ff85c3",
+      "conversation": 1394,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-16dc368a89b428b2",
+      "conversation": 101,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-16e18ac98844452e",
+      "conversation": 1283,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-1706be6c29344475",
+      "conversation": 720,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-172e1676eda470ed",
+      "conversation": 682,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-17c7f8a2457a4b72",
+      "conversation": 1534,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-182dc6b90f1c9cd9",
+      "conversation": 614,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-188c1fdca79d927f",
+      "conversation": 402,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-18959bb5d775ec36",
+      "conversation": 1316,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-18beb4813723e788",
+      "conversation": 558,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-18d37c950a3e810d",
+      "conversation": 441,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-191024c47d6c2b3c",
+      "conversation": 1616,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-194af3b3d7b00744",
+      "conversation": 1562,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-19581e27de7ced00",
+      "conversation": 56,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-19d0b0d4077454bd",
+      "conversation": 1193,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-19e68d9fe08f7c4a",
+      "conversation": 859,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1a08785d4897bde6",
+      "conversation": 1262,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1a1cf797fabe7f95",
+      "conversation": 812,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-1a42d5267aba37d7",
+      "conversation": 747,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1a5659493256d9eb",
+      "conversation": 935,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1a6562590ef19d10",
+      "conversation": 30,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1a6d9c97798d8997",
+      "conversation": 802,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1ad269a743bd01b5",
+      "conversation": 642,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1b3c33580f2e2094",
+      "conversation": 638,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1b9fc6751bc01563",
+      "conversation": 1661,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1bde41ce9b4fccbf",
+      "conversation": 909,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1be00341082e25c4",
+      "conversation": 148,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-1bee34b6262a7777",
+      "conversation": 924,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1c00e16c0db1f129",
+      "conversation": 1261,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1c053d3970411ca6",
+      "conversation": 1451,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1c0e147e6071fdf6",
+      "conversation": 1363,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1c49f22f6de9bd15",
+      "conversation": 416,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1c63ed9164d61acf",
+      "conversation": 700,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1c6c0bb2c7ecdc3b",
+      "conversation": 272,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1c8dcc518b9942ef",
+      "conversation": 693,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1cfafff6d51a0366",
+      "conversation": 1334,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1d0ebea552eb43d0",
+      "conversation": 171,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1d16bb3354a11b50",
+      "conversation": 1595,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-1d2028ddcd746a7e",
+      "conversation": 401,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1d28c120568c10e1",
+      "conversation": 115,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1da51b8d8ff98f6a",
+      "conversation": 91,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-1de4842b42fa3db3",
+      "conversation": 894,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1de4d95a81eb1780",
+      "conversation": 624,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1dfacb2ea5a03e0a",
+      "conversation": 195,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-1e472b39b105d349",
+      "conversation": 250,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1e5ee5e58c8f490a",
+      "conversation": 474,
+      "customer_turns": 15
+    },
+    {
+      "case_id": "real-1e61da9318ad5f39",
+      "conversation": 1569,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1e656185f98ed3a3",
+      "conversation": 1456,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1e68ed4e3d58a510",
+      "conversation": 284,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-1e797595727addd0",
+      "conversation": 1577,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-1eb3da012cf952c5",
+      "conversation": 1536,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1f09802c4beac758",
+      "conversation": 566,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-1f594da9b409f7f4",
+      "conversation": 619,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-1ff7b91c979ea344",
+      "conversation": 1113,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-200dd69b70a88134",
+      "conversation": 491,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2099a9b5f777e242",
+      "conversation": 662,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-209eb5f20ab018ff",
+      "conversation": 843,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-20ca98162ba78088",
+      "conversation": 550,
+      "customer_turns": 26
+    },
+    {
+      "case_id": "real-20e9c64c05a54d19",
+      "conversation": 315,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-210e3b160c355818",
+      "conversation": 169,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2163909115c0f6f1",
+      "conversation": 1582,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-216da54b5931a6d3",
+      "conversation": 1059,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-21900f41ecb7b8e6",
+      "conversation": 643,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-219de1387a6743e5",
+      "conversation": 601,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-21eb478c997305f0",
+      "conversation": 949,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-21ef779311a43f0e",
+      "conversation": 382,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-226f76b55acb4970",
+      "conversation": 314,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-227445a988500528",
+      "conversation": 495,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-2289b221b39605c3",
+      "conversation": 351,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-22a2fa7d04248931",
+      "conversation": 1251,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-22b954454cfc20ef",
+      "conversation": 1498,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-22cdd352056c42ac",
+      "conversation": 869,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-22fc91dc876c50db",
+      "conversation": 1644,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2315bd64e75a3465",
+      "conversation": 1463,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-234666d765f4c0a2",
+      "conversation": 752,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-235aa062e6372588",
+      "conversation": 1119,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-236b565af6b51282",
+      "conversation": 581,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-23b0cc711cca6462",
+      "conversation": 1286,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-23c5910b8b10cfa8",
+      "conversation": 805,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-23c657f2efda7731",
+      "conversation": 288,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-23e8b0175874e1bb",
+      "conversation": 483,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-2452984f72ef1195",
+      "conversation": 332,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-245db7164aace830",
+      "conversation": 1654,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-248aa2bdd0032920",
+      "conversation": 1504,
+      "customer_turns": 69
+    },
+    {
+      "case_id": "real-2499d690642faa4d",
+      "conversation": 723,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-24be8ee76308afb9",
+      "conversation": 669,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-24fd7e2735af1854",
+      "conversation": 1353,
+      "customer_turns": 46
+    },
+    {
+      "case_id": "real-257ad493dc36225f",
+      "conversation": 1474,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-25b7c81e770034ae",
+      "conversation": 1001,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-25d114d44f1ee498",
+      "conversation": 1624,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-25dac95b8f595046",
+      "conversation": 391,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-25fc0e7096fc6537",
+      "conversation": 8,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2618182c3894875e",
+      "conversation": 647,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-26c151f9669f97e9",
+      "conversation": 1213,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-26d228663f13a885",
+      "conversation": 404,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-272228055649002a",
+      "conversation": 1619,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2747b7c718564ba5",
+      "conversation": 142,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-274897360371d52c",
+      "conversation": 1208,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-274e64235a5fb959",
+      "conversation": 1655,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-277375b99e186c72",
+      "conversation": 1124,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2782526eaa0c5c25",
+      "conversation": 689,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-27badc983df1780b",
+      "conversation": 201,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-27bb63ed6f711388",
+      "conversation": 471,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-27cf14dfc2232b94",
+      "conversation": 1512,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-27d719c754aacd49",
+      "conversation": 277,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-27e1615212f3c6ea",
+      "conversation": 282,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-28096b238fafbfd5",
+      "conversation": 893,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-284b7e6d788f363f",
+      "conversation": 615,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-284de502c9847342",
+      "conversation": 151,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-285b71922aaa01d8",
+      "conversation": 1070,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-28955b1fb53203e2",
+      "conversation": 793,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-28995a2c0d04b66d",
+      "conversation": 1331,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-28ac593455c7f44e",
+      "conversation": 925,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-28dae7c8bde2f3ca",
+      "conversation": 126,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-28dbec0e0501d3cc",
+      "conversation": 1188,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-28fdc24c9abb066e",
+      "conversation": 1169,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-290a0b92873bdf4e",
+      "conversation": 713,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-298647699bcb31c2",
+      "conversation": 1462,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-29db0c6782dbd500",
+      "conversation": 98,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-2a1d1388f992dbca",
+      "conversation": 1398,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-2a3d253e5273a3e6",
+      "conversation": 1470,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2ab0ce7632a611e9",
+      "conversation": 361,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-2abaca4911e68fa9",
+      "conversation": 106,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-2ac878b0e2180616",
+      "conversation": 133,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-2ace3763af339e1b",
+      "conversation": 1466,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2adf89afa76f370d",
+      "conversation": 1307,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-2ae7ffb0ec4d1bcc",
+      "conversation": 1573,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2af4dd48399a5cf6",
+      "conversation": 384,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2b0ebe245db547be",
+      "conversation": 1364,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2b1545d9e4c56859",
+      "conversation": 1669,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-2b36364b92fdfed9",
+      "conversation": 1237,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2b4da94214015b42",
+      "conversation": 830,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2b8ae4541022864d",
+      "conversation": 1643,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2b9449f314bf9314",
+      "conversation": 748,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c17079b4da72e80",
+      "conversation": 1327,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c29bd822988ccf7",
+      "conversation": 1445,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c3f699f4b5f7734",
+      "conversation": 996,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c4cf65733783512",
+      "conversation": 381,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c58b3a68ac99f84",
+      "conversation": 1202,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c624232cdd22177",
+      "conversation": 48,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c69bc9b34fb0800",
+      "conversation": 526,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c7d5490e6050836",
+      "conversation": 125,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2c8b871e52d4e5f5",
+      "conversation": 1020,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2cec8cf0e321c284",
+      "conversation": 1226,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-2cfc8ccbd7c0b176",
+      "conversation": 294,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2cfd4b162e427e8e",
+      "conversation": 651,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-2d1007980f492153",
+      "conversation": 432,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2d86377d4cc3e6c8",
+      "conversation": 557,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2dfe70c43208f52b",
+      "conversation": 444,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2e00b312b0a9681b",
+      "conversation": 728,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-2e2f4263cfaaee7a",
+      "conversation": 1437,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-2ec42bc1f3e672fc",
+      "conversation": 1027,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2ecefe59ab6ae4e7",
+      "conversation": 1232,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2ee1a4c2b1f11f0c",
+      "conversation": 1382,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2f1987bf98c09d2f",
+      "conversation": 1046,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2f1d593cd98cb5bf",
+      "conversation": 975,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-2f57a2e309c46351",
+      "conversation": 1620,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-2f5903a7888abd6b",
+      "conversation": 1680,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-2f74d62c5e51079f",
+      "conversation": 942,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-2f84035610deb937",
+      "conversation": 917,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2fca346db6561871",
+      "conversation": 22,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-2ff2a721fab172f1",
+      "conversation": 1086,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3033cf66fa728da7",
+      "conversation": 960,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-3038bfb575bee6a0",
+      "conversation": 149,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-303c8bd55875dda2",
+      "conversation": 273,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3055e0d8130c7a19",
+      "conversation": 895,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-3068430da9e4b7a6",
+      "conversation": 179,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-308831041ea4863c",
+      "conversation": 304,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3097fc802d49355a",
+      "conversation": 867,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-30e26cef13a6dbbf",
+      "conversation": 889,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-30e4c02268d49ca0",
+      "conversation": 739,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-30eec89ddd9c342e",
+      "conversation": 480,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-310ced37200b1a0d",
+      "conversation": 1256,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-311ba2ed6a5b4105",
+      "conversation": 1541,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-313c938e0103b56b",
+      "conversation": 824,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3141d9c749e88ee5",
+      "conversation": 1440,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-314f04b30f62e005",
+      "conversation": 219,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-316c0f93c7fe1258",
+      "conversation": 673,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-31d8edb99534fd48",
+      "conversation": 1628,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-32396038fca01cb6",
+      "conversation": 1216,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-32718321fcedd1bc",
+      "conversation": 1347,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-328c58f0f1726122",
+      "conversation": 1686,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3292bef42975c0ab",
+      "conversation": 1004,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-32eb1a8dafeb0873",
+      "conversation": 1097,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-330e14d4ae806123",
+      "conversation": 1121,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-3324dab86f4dcdf4",
+      "conversation": 1335,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3346f2bbf6c34bd2",
+      "conversation": 120,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-33512007840ced1b",
+      "conversation": 291,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-337b02741a9561b6",
+      "conversation": 1093,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-339d9d13edbaa267",
+      "conversation": 976,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-33bf4329c8460199",
+      "conversation": 1491,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-33eb7e4ae43f9873",
+      "conversation": 848,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-340ab11db8d1a743",
+      "conversation": 1048,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3485da2e4aaa4c69",
+      "conversation": 1419,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-349c41201b62db85",
+      "conversation": 78,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-34be1021b378c570",
+      "conversation": 1089,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-34e2ad7b31cd9ee8",
+      "conversation": 691,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-35135aaa6cc23891",
+      "conversation": 54,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-35254aa9a21444e5",
+      "conversation": 718,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-353767b239099863",
+      "conversation": 460,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-3538a1ef2e113da6",
+      "conversation": 447,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-355d8c0ee4e5698e",
+      "conversation": 359,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-35bbce4007c5cd57",
+      "conversation": 511,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-35c71bd7eaf46070",
+      "conversation": 727,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-35ca46713cea7233",
+      "conversation": 1161,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-35fae39286f862cb",
+      "conversation": 1625,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-361603c11612df16",
+      "conversation": 1622,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3635a91e3da857f7",
+      "conversation": 271,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3658d7fa3c43456f",
+      "conversation": 982,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-367461e6dd07bdb5",
+      "conversation": 745,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-36790ecd55c2030d",
+      "conversation": 220,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-369b906a75d37219",
+      "conversation": 1217,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-36ab771eba23f49d",
+      "conversation": 1123,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-36c1cc2f9d7022bf",
+      "conversation": 616,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-36d144ea081f2450",
+      "conversation": 1192,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-36ebe205bcdfc499",
+      "conversation": 132,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-377adeb4cd4096ad",
+      "conversation": 319,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-37834f2f25762f23",
+      "conversation": 102,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-37b1267a4ff4e12d",
+      "conversation": 1178,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-37b73510175057c6",
+      "conversation": 388,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-37c20f19f3272b5c",
+      "conversation": 247,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3837e1aa083f578c",
+      "conversation": 987,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-3873ecf4855ce373",
+      "conversation": 1519,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-38813d9a6e533278",
+      "conversation": 1611,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-38879b6376fbabdc",
+      "conversation": 990,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-388c2eafe5afd475",
+      "conversation": 539,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-38b2d03f3256502b",
+      "conversation": 187,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-38b83caefa1ef269",
+      "conversation": 310,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-38c02f46b5785559",
+      "conversation": 1452,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-38d66d9692ac5900",
+      "conversation": 131,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-392a52e4f77c40bf",
+      "conversation": 385,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3949ac1596ec7710",
+      "conversation": 327,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3958de59a1ae60b4",
+      "conversation": 1145,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3963317a2b410e53",
+      "conversation": 366,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-39700d452c77592c",
+      "conversation": 528,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-39bb88f40d3aa2b2",
+      "conversation": 260,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-39e18a493b913441",
+      "conversation": 921,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-39fa9ec190eee7b6",
+      "conversation": 17,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3a047b4a81effb2c",
+      "conversation": 1492,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3a1dfb05d7257530",
+      "conversation": 275,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3a481e728390d89c",
+      "conversation": 1588,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3a8f6d79cd434dc1",
+      "conversation": 485,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-3aa82834b765ea04",
+      "conversation": 1179,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3ac84a0522260668",
+      "conversation": 1303,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3ada92f28b4ceda3",
+      "conversation": 7,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3b2252403733f1c1",
+      "conversation": 1174,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3b47492744946d5a",
+      "conversation": 1222,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-3b86df3ff95ad2fd",
+      "conversation": 620,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3bad45f2cc9f047e",
+      "conversation": 1289,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3bcc1340d90b3d55",
+      "conversation": 645,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-3bd625f07792e885",
+      "conversation": 897,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3c15285c04fff400",
+      "conversation": 347,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-3c1b7053f0edd447",
+      "conversation": 400,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3c2308b1bc64683e",
+      "conversation": 657,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-3c4ee858b268931a",
+      "conversation": 1357,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3c61752810703534",
+      "conversation": 1507,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3c7217bd6d2c58c6",
+      "conversation": 1650,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3cb65cad26f0a517",
+      "conversation": 986,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3cc16f8f6eede20f",
+      "conversation": 1667,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3ce59e84971bc7e6",
+      "conversation": 1638,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3d3286f7cd19074f",
+      "conversation": 162,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3d34f102d1708fc5",
+      "conversation": 857,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3d734d729009b74c",
+      "conversation": 886,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3d914f9348c9cc0f",
+      "conversation": 34,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3da6ee6699da1eb5",
+      "conversation": 794,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3daebbc6dfd81355",
+      "conversation": 788,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3dd9c0995d54c0ab",
+      "conversation": 1023,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-3de8392541ace282",
+      "conversation": 630,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-3e34b5dc434bcf31",
+      "conversation": 1047,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-3e6ce2279a7dc8bb",
+      "conversation": 1480,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3e6fadf870460e8d",
+      "conversation": 1415,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3ea77fc339263dd3",
+      "conversation": 1642,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3ec13115817a014a",
+      "conversation": 1522,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-3ef4ba73834a4409",
+      "conversation": 1599,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3ef58410b868298f",
+      "conversation": 1100,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3f1bb7c0da3c01e6",
+      "conversation": 652,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3f9807cb9ae9fb6c",
+      "conversation": 159,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-3f9eb849d10083d5",
+      "conversation": 1276,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-3fdba35f04dc8c46",
+      "conversation": 11,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-400b6feaba943599",
+      "conversation": 1313,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40207240ec43f8d8",
+      "conversation": 1379,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40367c3cc999a9f9",
+      "conversation": 1318,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40510175845988f1",
+      "conversation": 1013,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40794500a2845c94",
+      "conversation": 1062,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4091f2c5c45d0cb9",
+      "conversation": 1535,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-40962624bfc23688",
+      "conversation": 751,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4099ed5ba70aebc5",
+      "conversation": 766,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40a7ae9a07a94bf5",
+      "conversation": 977,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-40dd2b010d461c24",
+      "conversation": 1455,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-40f8d6d22b99ea33",
+      "conversation": 725,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-40fb7164e459a388",
+      "conversation": 1003,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4103f0a4e707b1c7",
+      "conversation": 1430,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-411922c1ae8248b9",
+      "conversation": 1687,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-41966e55400c17d8",
+      "conversation": 1163,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-41e521adf8ae7a0f",
+      "conversation": 174,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-421c0a7b6d0ee1c3",
+      "conversation": 598,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-4299da7466df0951",
+      "conversation": 597,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-42c6024940120036",
+      "conversation": 757,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-42f0bec3310ddd8a",
+      "conversation": 462,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-42f25adecf476298",
+      "conversation": 430,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-434c9b5ae514646b",
+      "conversation": 86,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-434dbd07bc54f593",
+      "conversation": 1166,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-43974ed74066b207",
+      "conversation": 202,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-43c727ee4fc72505",
+      "conversation": 313,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-43d244581aa23a74",
+      "conversation": 840,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-43f64dc77762f69f",
+      "conversation": 916,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-44c8031cb036a735",
+      "conversation": 84,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-44cb730c420480a0",
+      "conversation": 32,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4523540f1504cd17",
+      "conversation": 61,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-45297c633d331e6a",
+      "conversation": 1231,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-454f63ac30c83229",
+      "conversation": 103,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-455ae2dfc77dd775",
+      "conversation": 653,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-459535faa370a3b5",
+      "conversation": 357,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4621c1d55fa4e86c",
+      "conversation": 203,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-462b01670e50875a",
+      "conversation": 1360,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-462c39f8e9bbf461",
+      "conversation": 1009,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-46372791018924b8",
+      "conversation": 1040,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-46437ab18a665704",
+      "conversation": 1242,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-4652614c4d8778e5",
+      "conversation": 966,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4654d793972c3b6a",
+      "conversation": 1254,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-46b724b2f85d4f7b",
+      "conversation": 1574,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-46d4c7c3285e2d04",
+      "conversation": 968,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-46db1ca7f3598c26",
+      "conversation": 903,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-46f9d22816179479",
+      "conversation": 885,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-46ff18131a6daf28",
+      "conversation": 1545,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4739ee3bd29e4f41",
+      "conversation": 1147,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4753e699ede61517",
+      "conversation": 1482,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-4771bef2c04a34b5",
+      "conversation": 531,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-4779bc407343d916",
+      "conversation": 929,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-477d8dffaf92d265",
+      "conversation": 825,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-477e2d13152129e7",
+      "conversation": 1559,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-477f4b2cdd3fe2b9",
+      "conversation": 814,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-478c4ffb1cbcea37",
+      "conversation": 1018,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-479f16c2905bae7b",
+      "conversation": 468,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-47c5fbf51c636da0",
+      "conversation": 1127,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-47f6c8c4b34d11e5",
+      "conversation": 1502,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-47fec9f491173c57",
+      "conversation": 714,
+      "customer_turns": 29
+    },
+    {
+      "case_id": "real-480f5a496560ae42",
+      "conversation": 412,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-482d9673cfee5de3",
+      "conversation": 145,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-48449a14a4ff7d79",
+      "conversation": 80,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-485d997d70d9483c",
+      "conversation": 1501,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-48a1706eca5ee614",
+      "conversation": 312,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-48a1a756f2d83f1d",
+      "conversation": 394,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-48af26beb80f0b14",
+      "conversation": 1637,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-48b361d46638bfa4",
+      "conversation": 387,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-48ce32e8ec774159",
+      "conversation": 497,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-48d3007452360e9b",
+      "conversation": 1414,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-48e1ff78f2967629",
+      "conversation": 1205,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-48f31b127dde9f65",
+      "conversation": 1566,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-48f89b630677c2cb",
+      "conversation": 457,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-495afe547befeede",
+      "conversation": 1564,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-497e671df1de83a4",
+      "conversation": 1460,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-49d180ecf5613281",
+      "conversation": 67,
+      "customer_turns": 27
+    },
+    {
+      "case_id": "real-4a12e183a11f0e64",
+      "conversation": 1483,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4a30a219a9d7663f",
+      "conversation": 452,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-4a44dc15364204a8",
+      "conversation": 64,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4a8596a7790b5ca9",
+      "conversation": 173,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4ab34cdf3e765ab1",
+      "conversation": 1668,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4aec429ac0bfafdb",
+      "conversation": 1120,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4b227777d4dd1fc6",
+      "conversation": 63,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-4b8ba4b13094beae",
+      "conversation": 675,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4be84111a613654b",
+      "conversation": 263,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4c15f47afe7f817f",
+      "conversation": 297,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4c8d5b6c695d265f",
+      "conversation": 421,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-4c970004b0678d43",
+      "conversation": 257,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4cc3d9cba4633096",
+      "conversation": 704,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-4cd31e5e6c407602",
+      "conversation": 1659,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4cd468501fc1a553",
+      "conversation": 1479,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4cf3ab13ec4367b7",
+      "conversation": 1509,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4d0198f4905a0881",
+      "conversation": 958,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4d5e5deb0353d3a6",
+      "conversation": 810,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-4e07408562bedb8b",
+      "conversation": 62,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-4e47eb5525df25f9",
+      "conversation": 369,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4ec24a2d7f1dfae1",
+      "conversation": 722,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-4ec9599fc203d176",
+      "conversation": 42,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-4eef24c6b8248c22",
+      "conversation": 578,
+      "customer_turns": 42
+    },
+    {
+      "case_id": "real-4f95c3cf2c7c5bb5",
+      "conversation": 1083,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-4f97f2eebf92cde5",
+      "conversation": 891,
+      "customer_turns": 20
+    },
+    {
+      "case_id": "real-4fc82b26aecb47d2",
+      "conversation": 65,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-501a4e61aa4f7737",
+      "conversation": 849,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5088c1bc42f5cc6a",
+      "conversation": 532,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-5092c37bcbc9f0fb",
+      "conversation": 424,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-509694b0a010c643",
+      "conversation": 741,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-50a0a04f2d67b4a2",
+      "conversation": 1561,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-50e9a8665b62c8d6",
+      "conversation": 1385,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-51054b8a03281fd0",
+      "conversation": 936,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5109a4e14cbbfda6",
+      "conversation": 554,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-51cfe39433c33d81",
+      "conversation": 984,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-51d089cdaf0c968c",
+      "conversation": 496,
+      "customer_turns": 49
+    },
+    {
+      "case_id": "real-51e1424eeb514560",
+      "conversation": 1284,
+      "customer_turns": 26
+    },
+    {
+      "case_id": "real-51e6811411165c04",
+      "conversation": 1570,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-51e8ea280b44e169",
+      "conversation": 256,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-524148f24802f8c6",
+      "conversation": 634,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-524b2d27a1e7fbc3",
+      "conversation": 345,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-52558cb584c322ce",
+      "conversation": 1384,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5283f1b4e6646761",
+      "conversation": 806,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-52a6eb687cd22e80",
+      "conversation": 1252,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-52efd2aad05d27e3",
+      "conversation": 892,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-52f11620e397f867",
+      "conversation": 184,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-52f14fc33ef45dd8",
+      "conversation": 414,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-5316ca1c5ddca8e6",
+      "conversation": 81,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-533eb9a8909f614c",
+      "conversation": 915,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5344c4110f483793",
+      "conversation": 517,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-535fa30d7e25dd8a",
+      "conversation": 40,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-53d2dd2504402eec",
+      "conversation": 1472,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-53f4041ba0cc8ed1",
+      "conversation": 1240,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-54006483f014c53f",
+      "conversation": 787,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5426d2ca50f244fb",
+      "conversation": 334,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-542cacae1d41132a",
+      "conversation": 1173,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5480ab857f30bc9a",
+      "conversation": 661,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-549a2fac47d713cc",
+      "conversation": 455,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-550018524a55c47b",
+      "conversation": 1263,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-5514a9f709310b22",
+      "conversation": 1691,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-5538e771949ffec1",
+      "conversation": 961,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5549c0d54cb3bce4",
+      "conversation": 1657,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-556d7dc3a1153563",
+      "conversation": 337,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-556ea1b2f7420f2c",
+      "conversation": 1515,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-55c8079ac96c6a4f",
+      "conversation": 997,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-55e8ab098d48f8be",
+      "conversation": 855,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-55f0124bb79f5c53",
+      "conversation": 627,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-55fdec963805de59",
+      "conversation": 1420,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-560229669058290c",
+      "conversation": 1340,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-560aa3e6e94314c7",
+      "conversation": 507,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-5620e84be3e51418",
+      "conversation": 795,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5626696e19ac4b81",
+      "conversation": 1422,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5627b4a8f9efbd8f",
+      "conversation": 445,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5631e5efadc1db19",
+      "conversation": 1367,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5658b88806a236b6",
+      "conversation": 425,
+      "customer_turns": 15
+    },
+    {
+      "case_id": "real-56626ff45dd863da",
+      "conversation": 1197,
+      "customer_turns": 51
+    },
+    {
+      "case_id": "real-56cc29cee9e859a5",
+      "conversation": 1052,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-56f4da26ed956730",
+      "conversation": 223,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-57c03210be824f7a",
+      "conversation": 1467,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-57fb0303e4a6845c",
+      "conversation": 1488,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-58070c528ac8e387",
+      "conversation": 1324,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-580811fa95269f3e",
+      "conversation": 181,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5817ae4948371f9b",
+      "conversation": 1151,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-582c0168ba17eac4",
+      "conversation": 1041,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-583b08e38c98f435",
+      "conversation": 1632,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5844a72aee9269a6",
+      "conversation": 501,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-585579aed1c5241b",
+      "conversation": 1235,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-587a490557627756",
+      "conversation": 1314,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-589302a339e50595",
+      "conversation": 1181,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-58eb0dd988df36c5",
+      "conversation": 1211,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-58fba35ac3591d27",
+      "conversation": 1446,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5904c93073387f89",
+      "conversation": 951,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5909daa6fb5cf239",
+      "conversation": 1623,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5966abd0cbfc86f9",
+      "conversation": 218,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-596d0c702ba6d208",
+      "conversation": 1560,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-59a6d3288187dfcd",
+      "conversation": 1200,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-59b524f8de039389",
+      "conversation": 595,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-59c4d02848bada0d",
+      "conversation": 1346,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-59e19706d51d39f6",
+      "conversation": 52,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5a39cadd1b007093",
+      "conversation": 199,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5aca6f08b6780157",
+      "conversation": 1682,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5b33003a928495b9",
+      "conversation": 1526,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5b4afb8d2ed60a57",
+      "conversation": 589,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5b60f221d4a1852a",
+      "conversation": 719,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-5b64147d2864c61f",
+      "conversation": 1164,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5b7c4e75c9485e2e",
+      "conversation": 881,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5c17cac5569c1ab7",
+      "conversation": 671,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-5c344ba7044815dd",
+      "conversation": 846,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5c3e9040008c9150",
+      "conversation": 737,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-5cf4e26bd3d87da5",
+      "conversation": 206,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5d389f5e2e34c6b0",
+      "conversation": 123,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-5d6e5dacd1f15ec9",
+      "conversation": 1407,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5d85be4cc5af40a7",
+      "conversation": 822,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-5d8f6cce532a7aeb",
+      "conversation": 342,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-5d9e09b09389f1e4",
+      "conversation": 1078,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5dad6478e152b8aa",
+      "conversation": 758,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5db1fee4b5703808",
+      "conversation": 1358,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5de664ef205f95d4",
+      "conversation": 556,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5e5c743a015ff8d8",
+      "conversation": 525,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5e61b431f3823da0",
+      "conversation": 919,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5e74cb2ad4e2c9e2",
+      "conversation": 588,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5e968ce47ce4a17e",
+      "conversation": 900,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5ec1a0c99d428601",
+      "conversation": 112,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-5ef6514ed3304cf6",
+      "conversation": 549,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5ef6fdf32513aa7c",
+      "conversation": 104,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-5f0fbfc126a9876e",
+      "conversation": 1341,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-5f128c8385e577cd",
+      "conversation": 665,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-5f193b350c8aba48",
+      "conversation": 373,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-5f2703a5211db19a",
+      "conversation": 438,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5f302d143dace627",
+      "conversation": 1112,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-5f9c4ab08cac7457",
+      "conversation": 37,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-5fbc314fb0b51134",
+      "conversation": 572,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-600b4cdf20cc06a7",
+      "conversation": 370,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6028e2a87c508093",
+      "conversation": 1290,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-60f070e3393291d6",
+      "conversation": 606,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-60f256c7ccbc7480",
+      "conversation": 1042,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-61182f39851829ca",
+      "conversation": 742,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-612111a352a571cb",
+      "conversation": 413,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6165d33e490f91db",
+      "conversation": 761,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-61a229bae1e90331",
+      "conversation": 185,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-61ab550f4c85a975",
+      "conversation": 1032,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-61dbec1d67afe651",
+      "conversation": 1094,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6208ef0f7750c111",
+      "conversation": 14,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-620c9c332101a5ba",
+      "conversation": 172,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-621cb5d0bdea9584",
+      "conversation": 580,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-624b60c58c9d8bfb",
+      "conversation": 53,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-62a0eae98b9fc0bd",
+      "conversation": 362,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-62bfa285013f0880",
+      "conversation": 599,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-62e66f3e99369069",
+      "conversation": 655,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-62f6d46c48c7d9ff",
+      "conversation": 907,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-62f77e7d6197863a",
+      "conversation": 376,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6360659f97100b35",
+      "conversation": 1601,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-63d942da157a1ee4",
+      "conversation": 1478,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-63db0204e2f34aaa",
+      "conversation": 688,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-63ecbfa3a1ad34a1",
+      "conversation": 1141,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6495da527bb644b4",
+      "conversation": 1403,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-64c212df34c66e6f",
+      "conversation": 383,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-64d095f2fecfdeb9",
+      "conversation": 762,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-64d94c866dffad6d",
+      "conversation": 904,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-64ef8cbfd4e16b46",
+      "conversation": 1684,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6566230e3a3ce377",
+      "conversation": 141,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-65a699905c026193",
+      "conversation": 143,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6629ddae3736e894",
+      "conversation": 1036,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-665cb02ac3b3b468",
+      "conversation": 1275,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-66c03337b22c301d",
+      "conversation": 1530,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-66c2e6dd7fe34b78",
+      "conversation": 1199,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-670671cd97404156",
+      "conversation": 51,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6711597a2bc4e587",
+      "conversation": 1131,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6719009a76851c4b",
+      "conversation": 1050,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-677fe64a8ea7e98a",
+      "conversation": 708,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-679b0ecadd205e51",
+      "conversation": 1593,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-679b3fe58ea4b737",
+      "conversation": 1510,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-67a375e4ddcdb509",
+      "conversation": 1576,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-67aa578ed1fd0fa4",
+      "conversation": 1635,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-67b75961400e5322",
+      "conversation": 1417,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-67d1514f9bb64c1a",
+      "conversation": 1386,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-67e0bdb7b6c549d4",
+      "conversation": 419,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-67e9c3acebb154a2",
+      "conversation": 221,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-67eab6db6703cdf9",
+      "conversation": 623,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-681d12400213531e",
+      "conversation": 1674,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-684fe39f03758de6",
+      "conversation": 193,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-68519a9eca55c68c",
+      "conversation": 152,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-68722dedde84631c",
+      "conversation": 1629,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-68ac846d8dc1c75d",
+      "conversation": 1191,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-68c6c6e9ad314d1a",
+      "conversation": 736,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-68d49968602df15a",
+      "conversation": 1388,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-68e1e435db6ab43f",
+      "conversation": 953,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-68e476b5d5aeca7b",
+      "conversation": 560,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-68f10bf021d7734e",
+      "conversation": 547,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-68fcd1eb684859a3",
+      "conversation": 654,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6953c2a883537cc8",
+      "conversation": 964,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-69f59c273b6e669a",
+      "conversation": 90,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6a27eece1c1658b2",
+      "conversation": 1555,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6a97982dccf77dd3",
+      "conversation": 913,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6aac0cf87a32e631",
+      "conversation": 350,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6ad4a6b1e5ea5569",
+      "conversation": 1022,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6af1f692e9496c6d",
+      "conversation": 240,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6affdae3b3c1aa6a",
+      "conversation": 146,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6b3c238ebcf1f3c0",
+      "conversation": 408,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6b51d431df5d7f14",
+      "conversation": 57,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6b6803d3f23f64d0",
+      "conversation": 1486,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6b86b273ff34fce1",
+      "conversation": 26,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-6bcaea9882504292",
+      "conversation": 479,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6bd44ccbcb332868",
+      "conversation": 1214,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-6c0f3412848008d4",
+      "conversation": 730,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6c658ee83fb7e812",
+      "conversation": 136,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6c77b607e17df16d",
+      "conversation": 1608,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6cb6d4b2fa122bf8",
+      "conversation": 858,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-6cc6eefb674286f7",
+      "conversation": 1159,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6d05621ab7cb7b4f",
+      "conversation": 446,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6d094db49a6e2242",
+      "conversation": 955,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6d62aa4b52071e39",
+      "conversation": 1343,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6d6ae523edc27b23",
+      "conversation": 1065,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-6d6e1059500ddb11",
+      "conversation": 1215,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6d78b19a042a64f0",
+      "conversation": 1600,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6d7be37d6aa3665d",
+      "conversation": 1640,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6d976934be74941f",
+      "conversation": 311,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6db44caad5c968a5",
+      "conversation": 1063,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-6db6eb4af1e18ab8",
+      "conversation": 292,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-6df26dfff059f42a",
+      "conversation": 1656,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6dfb97632210ac38",
+      "conversation": 1249,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-6e2d4d3a3d4c4bb2",
+      "conversation": 563,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-6e4001871c0cf27c",
+      "conversation": 93,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-6e82b8197ce29396",
+      "conversation": 490,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6e8d1a943f129896",
+      "conversation": 943,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6ea2fdb3399f4d2e",
+      "conversation": 396,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6ecf763ff6e7cef7",
+      "conversation": 1246,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6f13d39f5c466596",
+      "conversation": 1301,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6f42ae6ab479ee16",
+      "conversation": 1370,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6f4b6612125fb3a0",
+      "conversation": 58,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-6f52d3110a0e41e4",
+      "conversation": 1547,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6f81082badfd0073",
+      "conversation": 680,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6f90a5a0d3234433",
+      "conversation": 759,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6fa0b9010de4170d",
+      "conversation": 1306,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6fb4775fed7293b1",
+      "conversation": 1572,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-6fc8f95bc6465849",
+      "conversation": 561,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6fdd9b073bc00a5d",
+      "conversation": 1354,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6fef307f9c8a3fb0",
+      "conversation": 1413,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-6ffbae9aaff664bd",
+      "conversation": 863,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-70260742c2952154",
+      "conversation": 191,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7045d16ae7f043ec",
+      "conversation": 189,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7054d0451000f27e",
+      "conversation": 1527,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-709df012e236dc3f",
+      "conversation": 487,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-70c023a77b3abc66",
+      "conversation": 1544,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-70d432707ec24786",
+      "conversation": 995,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7104741a92e73eb6",
+      "conversation": 336,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7123d367e354baef",
+      "conversation": 1220,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7125e777a6b199fc",
+      "conversation": 853,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-712dca40936b39ce",
+      "conversation": 1333,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-718127812c05853f",
+      "conversation": 274,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7182dd431b5c8833",
+      "conversation": 518,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-71a1c003a2b855d8",
+      "conversation": 281,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-71af0fdd2e7f62c1",
+      "conversation": 1138,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-724213d95916de04",
+      "conversation": 808,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-72440a20f54075ac",
+      "conversation": 244,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-726ec906a90da1f1",
+      "conversation": 1441,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-72805ff7c0f210f3",
+      "conversation": 994,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-728bf33aab1d32d4",
+      "conversation": 931,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-72933e3b31f0070a",
+      "conversation": 537,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-72ba187b05e705de",
+      "conversation": 353,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-731d65cdd441fde2",
+      "conversation": 1557,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-73401dfc9377b9ed",
+      "conversation": 1167,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-73475cb40a568e8d",
+      "conversation": 33,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-734d0759cdb4e0d0",
+      "conversation": 153,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-735e4a8aa7691b6d",
+      "conversation": 1653,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-736e537f0f664a3d",
+      "conversation": 1148,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7377a71607a8dabc",
+      "conversation": 1152,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-737c6b9773fa031b",
+      "conversation": 1130,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-73c2e083e4e933fc",
+      "conversation": 939,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-73d3f1ba062585bc",
+      "conversation": 156,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-73daa9289ddd08a5",
+      "conversation": 365,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-74332c78b10e3ee5",
+      "conversation": 804,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-748064be03a08df8",
+      "conversation": 318,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-749fc650cacb0f06",
+      "conversation": 241,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-74bbcf773c82f8b9",
+      "conversation": 1449,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-74de057f768beb42",
+      "conversation": 733,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-74e9f3d8efbda803",
+      "conversation": 1198,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-755917ecbc61091f",
+      "conversation": 1523,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7559ca4a957c8c82",
+      "conversation": 194,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-757b6b66ed184438",
+      "conversation": 1481,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7595dae9cde82218",
+      "conversation": 628,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-75992a5ac67ff644",
+      "conversation": 1015,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-759b87b87ba0c0c7",
+      "conversation": 988,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-75abf1771c0d9038",
+      "conversation": 1567,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-75c3e223190bf1a1",
+      "conversation": 449,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-75f7313c20144e39",
+      "conversation": 753,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-7611f1a57f80b0a8",
+      "conversation": 1332,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-766cb53c753baeda",
+      "conversation": 248,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7688b6ef52555962",
+      "conversation": 21,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-768b84ef05f655d5",
+      "conversation": 265,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-769e881d85fc5d27",
+      "conversation": 715,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-76a50887d8f1c2e9",
+      "conversation": 31,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-76ba652cbd2ef193",
+      "conversation": 826,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-76bf061a545d6183",
+      "conversation": 1180,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-76ced5b53829bb4c",
+      "conversation": 1630,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-77523aa0395b6ee0",
+      "conversation": 1183,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-785f3ec7eb32f30b",
+      "conversation": 41,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-788181d3e6c41241",
+      "conversation": 1273,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-78c0781a0697b821",
+      "conversation": 1155,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7902699be42c8a8e",
+      "conversation": 47,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-793733573a1dfd14",
+      "conversation": 607,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-793a84a351bd364d",
+      "conversation": 1137,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-7987e36c43f067b5",
+      "conversation": 1172,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-79bf08685d3138f9",
+      "conversation": 239,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-79d6eaa2676189eb",
+      "conversation": 160,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-79e8c13e1a8c51e0",
+      "conversation": 1591,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-7a20311cf7a4b222",
+      "conversation": 320,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7a5df5ffa0dec222",
+      "conversation": 1024,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7a61b53701befdae",
+      "conversation": 36,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7a84ae249fa744b8",
+      "conversation": 835,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7a99d42d79e9bafe",
+      "conversation": 1158,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7a9b1b9dd2e433fc",
+      "conversation": 836,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7ab74ac64fd9a732",
+      "conversation": 1553,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-7ac25d5d84cae3dc",
+      "conversation": 1224,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7acc684a848a9b95",
+      "conversation": 339,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-7b0838c2af7e6b1f",
+      "conversation": 1257,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7b1a278f5abe8e9d",
+      "conversation": 96,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7b2c21ead1522776",
+      "conversation": 829,
+      "customer_turns": 15
+    },
+    {
+      "case_id": "real-7b4f6f46093c9812",
+      "conversation": 1416,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7b69759630f869f2",
+      "conversation": 180,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7b81eb727ed48055",
+      "conversation": 644,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7ba7d31bfa1ed863",
+      "conversation": 1352,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7c252ab334fb8fd8",
+      "conversation": 259,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7c3d90003d7d645b",
+      "conversation": 740,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7c4e3e519f7e8481",
+      "conversation": 879,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7cb676d57114874e",
+      "conversation": 293,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-7cbc1f697e71f94e",
+      "conversation": 1298,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7d7179c146d0d6af",
+      "conversation": 1071,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7d86b48acdec123e",
+      "conversation": 1189,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7deef068fe937f6d",
+      "conversation": 1294,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-7e07ae1a0cd3da38",
+      "conversation": 932,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7e46d737fdcad874",
+      "conversation": 1546,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7e5cb8429dce2394",
+      "conversation": 1663,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7ec62885a6b7777a",
+      "conversation": 1185,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-7ed8f0f3b707956d",
+      "conversation": 165,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7f0a22117f8fe017",
+      "conversation": 280,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7f2253d7e228b22a",
+      "conversation": 71,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-7f3ee9fe1fbf452b",
+      "conversation": 851,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-7f5642cd0c851c48",
+      "conversation": 971,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-7f861bcee185de00",
+      "conversation": 1017,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7f9401303ba2dafb",
+      "conversation": 1369,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-7fc81a57656ec055",
+      "conversation": 865,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-7ffc2066e20c16e9",
+      "conversation": 862,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8012472a35fd4093",
+      "conversation": 1571,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-802b906a18591ead",
+      "conversation": 214,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-809e63d5c8aa03af",
+      "conversation": 703,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-80b6b4d2701219ca",
+      "conversation": 1380,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-80c39b8ca01cdfda",
+      "conversation": 878,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-80c3cd40fa35f908",
+      "conversation": 155,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8111eb1556229541",
+      "conversation": 417,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-814bb6b8dc12188a",
+      "conversation": 426,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-814fd2e8e45e9a6d",
+      "conversation": 427,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-81a4373c77b042b7",
+      "conversation": 1399,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-81defd9e2e8f85c7",
+      "conversation": 744,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-81f27f8a7d8766c7",
+      "conversation": 674,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8241649609f88ccd",
+      "conversation": 92,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-82607c98dec8f45a",
+      "conversation": 800,
+      "customer_turns": 17
+    },
+    {
+      "case_id": "real-826958d9ae5a8605",
+      "conversation": 1494,
+      "customer_turns": 19
+    },
+    {
+      "case_id": "real-826e27285307a923",
+      "conversation": 472,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-828bb918957379a7",
+      "conversation": 956,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-829f00a11ddfdebb",
+      "conversation": 1144,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-82a93b152b275d4c",
+      "conversation": 602,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-82c01ce15b431d42",
+      "conversation": 245,
+      "customer_turns": 15
+    },
+    {
+      "case_id": "real-83151157c10d85af",
+      "conversation": 453,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-833cd8c0e698745b",
+      "conversation": 569,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8352dd9eb8b64669",
+      "conversation": 1117,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-835cc509d6d86a3a",
+      "conversation": 974,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-835d5e8314340ab8",
+      "conversation": 232,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-838f461c2fa673ce",
+      "conversation": 364,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-83cf8b609de60036",
+      "conversation": 1008,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-83eaf4dc5e19bcbe",
+      "conversation": 664,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-83f814f7a92e365c",
+      "conversation": 209,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-841a05fd378a2c06",
+      "conversation": 463,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8429476daf798696",
+      "conversation": 1679,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-845aab778f5f137d",
+      "conversation": 1338,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-84a5092e4a5b6fe9",
+      "conversation": 224,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-84f01dd97c687fb2",
+      "conversation": 555,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-8527a891e2241369",
+      "conversation": 66,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8590ac0625554934",
+      "conversation": 989,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-85daaf6f7055cd57",
+      "conversation": 137,
+      "customer_turns": 17
+    },
+    {
+      "case_id": "real-85e36899399df701",
+      "conversation": 937,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-85e63bcfdcfcf1a6",
+      "conversation": 1377,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-85ea151b8c5b5ab0",
+      "conversation": 631,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-864995ea35b82212",
+      "conversation": 1010,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-865736a1c30a82dc",
+      "conversation": 316,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-866cf6ce0c520950",
+      "conversation": 1362,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-8698616a6419549c",
+      "conversation": 1612,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-86a3f9b13a5b652f",
+      "conversation": 633,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-86ab8cbe5869bd1f",
+      "conversation": 767,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-86b700fab5db3797",
+      "conversation": 502,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-86bc00bf176c8b99",
+      "conversation": 659,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-86cb35a822329fe1",
+      "conversation": 1129,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-86e5014965866131",
+      "conversation": 29,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8722616204217edd",
+      "conversation": 72,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-87a4a78ecb6deb2d",
+      "conversation": 791,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-87acb1e183a2b0f7",
+      "conversation": 640,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-87c7965a1cc6c11a",
+      "conversation": 798,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-87e29676d583c04a",
+      "conversation": 545,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-87e50b28705900bb",
+      "conversation": 656,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-88820462180e5c89",
+      "conversation": 324,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-88b54564b232405a",
+      "conversation": 469,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-891d46993a36d783",
+      "conversation": 546,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8920a14a7f6469b9",
+      "conversation": 544,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8952115444bab6de",
+      "conversation": 533,
+      "customer_turns": 39
+    },
+    {
+      "case_id": "real-89aa1e580023722d",
+      "conversation": 124,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8a8b2d66735ed03d",
+      "conversation": 962,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8a9a02d73aeefd97",
+      "conversation": 882,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8acc23987b8960d8",
+      "conversation": 267,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8ae4c23b80d1e7c8",
+      "conversation": 238,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8b1fbeee2ea27bf5",
+      "conversation": 1563,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8b496bf96bbcc9e5",
+      "conversation": 268,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8b5551ea922dd246",
+      "conversation": 679,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8b6cd7c429e83373",
+      "conversation": 877,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8b7fb6aee1c63e17",
+      "conversation": 705,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8b80f49ec2822cb3",
+      "conversation": 764,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-8b8b2039da03dec4",
+      "conversation": 1477,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-8ba36ede1aa545ad",
+      "conversation": 1432,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8bcbb4c131df56f7",
+      "conversation": 197,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8bcefa497af26e68",
+      "conversation": 1579,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8bd9c0d453533757",
+      "conversation": 308,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8c004c94eb689b37",
+      "conversation": 1012,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8c144858bb5ea1a9",
+      "conversation": 1328,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8c1f1046219ddd21",
+      "conversation": 99,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-8c244b370747c193",
+      "conversation": 1266,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-8c40a6d264e52998",
+      "conversation": 1497,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8c454536b6e2b8b2",
+      "conversation": 1264,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-8c6c42f379f08f03",
+      "conversation": 1058,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8c8f6b4381421dac",
+      "conversation": 1311,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8c9a013ab70c0434",
+      "conversation": 1005,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8cca04ee02b8915f",
+      "conversation": 1610,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8cd2510271575d84",
+      "conversation": 177,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8cd6cb7e1601eb5d",
+      "conversation": 1627,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8cf04f0d07191f04",
+      "conversation": 1109,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8cfecd937a9328ec",
+      "conversation": 1400,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8d1ede4f889e0ed6",
+      "conversation": 321,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8d23cf6c86e834a7",
+      "conversation": 325,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-8d27ba37c5d81010",
+      "conversation": 108,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-8d30c67819310525",
+      "conversation": 1366,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8def3488486c17df",
+      "conversation": 553,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8df66f64b5742439",
+      "conversation": 208,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8dfd13f437605362",
+      "conversation": 1077,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-8e28c5eb829e92ab",
+      "conversation": 590,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8e46760943785a93",
+      "conversation": 870,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-8e57858ab42fef1e",
+      "conversation": 1617,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8e612bd1f5d132a3",
+      "conversation": 168,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-8e6aee9efac8086e",
+      "conversation": 372,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8ec5f9f249924040",
+      "conversation": 1645,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-8ecb5bcd8cd84cc3",
+      "conversation": 1325,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8ede6b26343305e0",
+      "conversation": 341,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8ef532f440c91b5d",
+      "conversation": 686,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-8efbbe9bc19ad2e0",
+      "conversation": 317,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8f08fb89c225a58e",
+      "conversation": 1538,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8f1f64db81c40ea1",
+      "conversation": 226,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-8f97d9164b8fa131",
+      "conversation": 876,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8fd238119777a31e",
+      "conversation": 1461,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-8ff9538e65e6781d",
+      "conversation": 1548,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-90b0ce469fbd8e30",
+      "conversation": 635,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-90b5bc7f03c840b2",
+      "conversation": 621,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-90dbca35cc682d5b",
+      "conversation": 1431,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9168e84786142923",
+      "conversation": 784,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-9197e4844abed2fe",
+      "conversation": 363,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-91a73fd806ab2c00",
+      "conversation": 570,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-91d95f436356bc3d",
+      "conversation": 910,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-920232613e4a67a0",
+      "conversation": 1665,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-920c37d6464a8f20",
+      "conversation": 1053,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-922c7954216ccfe7",
+      "conversation": 144,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-926a7fc32c08e491",
+      "conversation": 999,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-9284d61c8c2ba62b",
+      "conversation": 923,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-929335bd815765d7",
+      "conversation": 1359,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-929f003731a97f91",
+      "conversation": 864,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-92a6a32f99def322",
+      "conversation": 666,
+      "customer_turns": 19
+    },
+    {
+      "case_id": "real-92abb80a9a9b828a",
+      "conversation": 1278,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-92c5fd0421c1d619",
+      "conversation": 721,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-92f3c34650437f1d",
+      "conversation": 1268,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-93411f44e228b500",
+      "conversation": 790,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-93654b454b7bc1ee",
+      "conversation": 1291,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-93c3755d0c9030cd",
+      "conversation": 844,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-93f9c262828299ee",
+      "conversation": 1433,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-9400f1b21cb527d7",
+      "conversation": 59,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-941b74661161da4a",
+      "conversation": 1212,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-94c47d91f1bebd7b",
+      "conversation": 1153,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-94f8607915dff25f",
+      "conversation": 527,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-9512d95d00d61bde",
+      "conversation": 254,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9537f32ec7599e1a",
+      "conversation": 127,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-953815689985e39a",
+      "conversation": 927,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9553627933b214db",
+      "conversation": 1028,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9556b82499cc0aaf",
+      "conversation": 255,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-956b130106fbc089",
+      "conversation": 1583,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-95fc6cd8aeb992c4",
+      "conversation": 1453,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-96061e92f58e4bdc",
+      "conversation": 73,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-96382608813353be",
+      "conversation": 1631,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9644294ac4ffb309",
+      "conversation": 344,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-9674b1f53ad3b01c",
+      "conversation": 1539,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-968076be2e38cf89",
+      "conversation": 207,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-96b026df37a1f996",
+      "conversation": 1473,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-96bb293aaa330ef3",
+      "conversation": 828,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-96be21608a6aa9d2",
+      "conversation": 1162,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-96da2f8885ba92c9",
+      "conversation": 827,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-972fb81a3b9e6076",
+      "conversation": 1190,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-973d94870ea2543d",
+      "conversation": 1196,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-97468f679ad305fa",
+      "conversation": 618,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-97623535a9ed7962",
+      "conversation": 626,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-97a6d21df7c51e82",
+      "conversation": 583,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-98144d79af444072",
+      "conversation": 486,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-983bd614bb5afece",
+      "conversation": 305,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9869a8a3a11a3328",
+      "conversation": 493,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-98964da49d0a9840",
+      "conversation": 981,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-98a3ab7c340e8a03",
+      "conversation": 79,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-98f1f17f9a73ccfe",
+      "conversation": 435,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9989a37538faecc4",
+      "conversation": 1031,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-998bae6a40b82ac1",
+      "conversation": 1186,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-99a0b871c9047c4f",
+      "conversation": 397,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-99ee50221221864d",
+      "conversation": 712,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-9a049b03f6fc40bf",
+      "conversation": 236,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9a20ae78840d1a44",
+      "conversation": 1227,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9a35532c7499c19d",
+      "conversation": 641,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-9a72c24f2fd76561",
+      "conversation": 356,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-9aaf689fbcdfe9f6",
+      "conversation": 1021,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9ae2bdd7beedc2e7",
+      "conversation": 109,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9ae8f17cfc8ba7fd",
+      "conversation": 677,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9b09d7f65345fc85",
+      "conversation": 724,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-9b15fed64ef16980",
+      "conversation": 375,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-9b19f9ab816598a0",
+      "conversation": 503,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9b6c13f0d182b253",
+      "conversation": 774,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9b871512327c09ce",
+      "conversation": 222,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-9bdb2af6799204a2",
+      "conversation": 128,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9be3da431e0a833d",
+      "conversation": 429,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9c05d48bbde0b1ec",
+      "conversation": 1590,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9c19f29d0e6fefa2",
+      "conversation": 1281,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9c499c3ddf63c6ea",
+      "conversation": 1315,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9c8dd327d0f259b6",
+      "conversation": 1603,
+      "customer_turns": 19
+    },
+    {
+      "case_id": "real-9cfd3c755be26b4e",
+      "conversation": 295,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-9d551151d7152670",
+      "conversation": 1373,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9d693eeee1d1899c",
+      "conversation": 228,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9d6aa3d89c0171b9",
+      "conversation": 571,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9dacbde326501c9f",
+      "conversation": 1108,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9dcbe7e30f0bd608",
+      "conversation": 738,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9e04a49e57866951",
+      "conversation": 797,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-9e0bc0a9aa374eab",
+      "conversation": 1361,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-9e11c362bc3d3572",
+      "conversation": 329,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9e2d999a438d4dc3",
+      "conversation": 1575,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9e468662812f45d0",
+      "conversation": 1187,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9e6a72557ada15d0",
+      "conversation": 262,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-9ea3f4147c0d763c",
+      "conversation": 1602,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-9eb2d543a0a36152",
+      "conversation": 1681,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9f006addc898a645",
+      "conversation": 815,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-9f14025af0065b30",
+      "conversation": 25,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9f1f9dce319c4700",
+      "conversation": 114,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-9f484139a27415ae",
+      "conversation": 249,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-9f69998560dcfd80",
+      "conversation": 1518,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-9f6cb78c09b22a1a",
+      "conversation": 667,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-9fbb55aa1ca6da90",
+      "conversation": 1102,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a037a7dfaf26abe1",
+      "conversation": 1321,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-a05198938c6ca8cd",
+      "conversation": 524,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a0a531122de46561",
+      "conversation": 1061,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a0d177b4967a6d99",
+      "conversation": 285,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a0eaec5a55dc2f5b",
+      "conversation": 230,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a0f8b2c4cb1ac82a",
+      "conversation": 296,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a1271642c26ded1a",
+      "conversation": 1508,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-a13df1211cf4c38c",
+      "conversation": 1496,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a15faf6f6c7e4c11",
+      "conversation": 756,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a16c0ab260e30b22",
+      "conversation": 1666,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a183251a8414fd81",
+      "conversation": 1168,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a19fbf8bf0530ca4",
+      "conversation": 1614,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a1bb364ad3761439",
+      "conversation": 1296,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a1e8154bd1a4c96e",
+      "conversation": 475,
+      "customer_turns": 29
+    },
+    {
+      "case_id": "real-a2075145d3cc47b2",
+      "conversation": 521,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a2144767f33525b4",
+      "conversation": 1393,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-a21855da08cb102d",
+      "conversation": 68,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-a2258ffaf9a1490a",
+      "conversation": 1586,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-a2cc73deb383356e",
+      "conversation": 914,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-a2cdc3e5a34ca732",
+      "conversation": 1383,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a30f4ef42176d28f",
+      "conversation": 258,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a3346b8b4c26feb6",
+      "conversation": 1427,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a3513549948fbfec",
+      "conversation": 1521,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-a367613375c7fcd7",
+      "conversation": 1118,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-a39ff608d7c5bc24",
+      "conversation": 1402,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-a3aaf5a0e9ad2901",
+      "conversation": 610,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-a3ab7bbaf7390c1f",
+      "conversation": 1176,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a3af7b3808c4cf72",
+      "conversation": 399,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a3d0c75739a3c6a8",
+      "conversation": 1517,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a42e815c58f3977f",
+      "conversation": 500,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-a43231c2216f23db",
+      "conversation": 367,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a435270b90e9b709",
+      "conversation": 522,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a440868cf4311953",
+      "conversation": 687,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-a46e37632fa6ca51",
+      "conversation": 82,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-a478642504ac5d83",
+      "conversation": 1444,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-a4c6af0cb6f02dff",
+      "conversation": 692,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a4e00d7e6aa82111",
+      "conversation": 198,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a4e987d17584557e",
+      "conversation": 330,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a4ecdd704d258aa8",
+      "conversation": 451,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-a4ff3ad278c7b057",
+      "conversation": 1459,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-a512db2741cd2069",
+      "conversation": 163,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a5a3f1ccc4741c42",
+      "conversation": 1376,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a5abb1500bdeaef4",
+      "conversation": 410,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a5af16fb4a4856cc",
+      "conversation": 847,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a5bef651c8e3fd6c",
+      "conversation": 1170,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-a5ccb1c538e34663",
+      "conversation": 922,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a61c5cdf78281955",
+      "conversation": 1487,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a665a45920422f9d",
+      "conversation": 147,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-a67063986e67b7dd",
+      "conversation": 777,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a6c2a2325dfd588f",
+      "conversation": 706,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-a6f988d30328bd70",
+      "conversation": 1387,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-a73060afb61efe1b",
+      "conversation": 1043,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a73531f89e6bcbc2",
+      "conversation": 1404,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a73ab88836373622",
+      "conversation": 888,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a73b320dc0d3a57c",
+      "conversation": 409,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a77b6cbdf6fae167",
+      "conversation": 504,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-a7ef9d0560e21449",
+      "conversation": 1258,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-a7f0b84de7a450ea",
+      "conversation": 768,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a807c0dc0a5b5ea4",
+      "conversation": 841,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a829c72c42755e38",
+      "conversation": 901,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a8443b1426652157",
+      "conversation": 945,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-a88a7902cb4ef697",
+      "conversation": 77,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-a8cee66e4788af8b",
+      "conversation": 765,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a8fd7dc0e1bf7187",
+      "conversation": 1424,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a917ca757ac59f9d",
+      "conversation": 603,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-a9346b0068335c63",
+      "conversation": 538,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a934c244755c66ae",
+      "conversation": 395,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a985bb36df0be53b",
+      "conversation": 1389,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-a9b9bd8e0ec83c83",
+      "conversation": 1312,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-a9ffbdf317b2dabf",
+      "conversation": 1584,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-aa13fda43018c393",
+      "conversation": 1365,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-aae02129362d6117",
+      "conversation": 322,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-aaee0ce51abf0849",
+      "conversation": 776,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-aaf01d71b55e51b1",
+      "conversation": 436,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-aaf5060b9517ba4f",
+      "conversation": 991,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-aaf57ee8c549ef3d",
+      "conversation": 950,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ab16ce326c754df4",
+      "conversation": 839,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-ab5e292db6495899",
+      "conversation": 392,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-ab9828ca390581b7",
+      "conversation": 1122,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-abbb9233cee3e720",
+      "conversation": 1011,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-abe6c5838bf22b82",
+      "conversation": 1471,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ac1270c5058af650",
+      "conversation": 509,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ac93f3a0fee5afa2",
+      "conversation": 854,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ad21a2b810af49a8",
+      "conversation": 461,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-ad3b83575249b68a",
+      "conversation": 470,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-ad48ff99415b2f00",
+      "conversation": 95,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ad57366865126e55",
+      "conversation": 100,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ad5ef4b29e148afd",
+      "conversation": 1513,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ad608cd856711cb4",
+      "conversation": 1465,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-ad723f42c7aba316",
+      "conversation": 639,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ad8fa913d25b3970",
+      "conversation": 963,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-aded40e220d2587b",
+      "conversation": 1589,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ae4def1ecaae8be2",
+      "conversation": 1079,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ae600959378c54c5",
+      "conversation": 1425,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ae92bee5080ffa35",
+      "conversation": 1636,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-aea92132c4cbeb26",
+      "conversation": 9,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-aeba47c17ca09557",
+      "conversation": 1690,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-aecef364029f6f3f",
+      "conversation": 1401,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-aedec0d0ca66f380",
+      "conversation": 1265,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-aee4848a8580f311",
+      "conversation": 617,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-af180e4359fc6179",
+      "conversation": 289,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-af5422f824076084",
+      "conversation": 833,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-af6b495dd2d7c117",
+      "conversation": 1156,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-afa472a961fbcb09",
+      "conversation": 781,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-afbfb89027a4dae8",
+      "conversation": 1434,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-afccd937e6ac2d1b",
+      "conversation": 772,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-afcf8bc077e68eb9",
+      "conversation": 420,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-afd679cd3f9a81fd",
+      "conversation": 1421,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-afd7745eb5969016",
+      "conversation": 1468,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-b01672c37b296eaf",
+      "conversation": 1348,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b0193ceb57d22ae3",
+      "conversation": 1469,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b027feeb60b70f0d",
+      "conversation": 529,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b064bdba19113968",
+      "conversation": 946,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b0ab628c9e146218",
+      "conversation": 1030,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b123f95a5578ac2f",
+      "conversation": 920,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b1556dea32e9d0cd",
+      "conversation": 117,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b1585fdb272b3140",
+      "conversation": 488,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b17ef6d19c7a5b1e",
+      "conversation": 43,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b1e92fe0fa7edab2",
+      "conversation": 959,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-b22eb34537f6f675",
+      "conversation": 482,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-b2382de3cdaaf0c8",
+      "conversation": 1626,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b2493a6306594432",
+      "conversation": 1392,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-b24e3e21870645af",
+      "conversation": 1344,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-b280279a0ef279d0",
+      "conversation": 1142,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b281bc2c616cb3c3",
+      "conversation": 1006,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b2cc86ae48fd3b87",
+      "conversation": 594,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b312d5fbcfab403a",
+      "conversation": 933,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b32523d903bfe235",
+      "conversation": 1280,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b3282a2f2a28757b",
+      "conversation": 1146,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b3396bcb59674d33",
+      "conversation": 1511,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b368537ed2fe6502",
+      "conversation": 1673,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-b3a8e0e1f9ab1bfe",
+      "conversation": 459,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b3b32ef85491ba01",
+      "conversation": 1336,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b3dfc696bb0a5008",
+      "conversation": 1670,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b3dfdc6efe322a6f",
+      "conversation": 368,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b41f1aff4d998f2e",
+      "conversation": 1418,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b458944d9ec4322f",
+      "conversation": 1618,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b471aeea26820f37",
+      "conversation": 965,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b4944c6ff08dc6f4",
+      "conversation": 85,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-b4bbe448fde336bb",
+      "conversation": 196,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b50d427a71ef5f98",
+      "conversation": 930,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b51e45a12fbae3d0",
+      "conversation": 1554,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b543b2a3edcc48cc",
+      "conversation": 884,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b572ebd3a02e4754",
+      "conversation": 1337,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b5740f0e88bf42cd",
+      "conversation": 1660,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-b5a9ede9a93528be",
+      "conversation": 934,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b62764dc19af7e6a",
+      "conversation": 1037,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b6602f58690ca414",
+      "conversation": 1253,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b695396d3070a538",
+      "conversation": 1531,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b6b1b469ea43c90a",
+      "conversation": 646,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b6bc077d6675a7c8",
+      "conversation": 769,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b6cb293891dd6274",
+      "conversation": 484,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b72b8ff4cac9641a",
+      "conversation": 1676,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b7768fbb1847758d",
+      "conversation": 1110,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b7a56873cd771f2c",
+      "conversation": 38,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b7b99ba738afaaf9",
+      "conversation": 1520,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b7c7470e59e2a2df",
+      "conversation": 406,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b7e307660e1611cb",
+      "conversation": 1135,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-b8044b04302d7603",
+      "conversation": 1406,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b81d00e65f747a41",
+      "conversation": 1282,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-b8aed072d29403ec",
+      "conversation": 183,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b910260d6ccd1fed",
+      "conversation": 1074,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b967fb22d506bda1",
+      "conversation": 771,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b98880883fd8d975",
+      "conversation": 393,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-b9dafef03fc90f65",
+      "conversation": 926,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ba9c5622470525f1",
+      "conversation": 998,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bb4d3bd125603e48",
+      "conversation": 1410,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bb668ca955632160",
+      "conversation": 161,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-bb9b8ef813475d1e",
+      "conversation": 697,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bba58959c32abe68",
+      "conversation": 264,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bbb965ab0c80d653",
+      "conversation": 83,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-bc10b57514d76124",
+      "conversation": 1165,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bc52dd634277c4a3",
+      "conversation": 157,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-bc57590a33fe355e",
+      "conversation": 831,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bc8db39f614342b7",
+      "conversation": 749,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bcaf44f4041e62e1",
+      "conversation": 823,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bcce03f625c22998",
+      "conversation": 1095,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-bce35ce6291ba5b8",
+      "conversation": 1542,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-bd3a797ba9489389",
+      "conversation": 543,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bd94717d91260895",
+      "conversation": 717,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-bda584056eb9957d",
+      "conversation": 649,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bdc5d8a48c238979",
+      "conversation": 911,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bdd2d3af3a5a1213",
+      "conversation": 87,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-be1722b1d104ffb2",
+      "conversation": 1091,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-be47addbcb8f6056",
+      "conversation": 116,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-be4b2f45069c180e",
+      "conversation": 899,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-be6b5b7140b02bff",
+      "conversation": 611,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-bf0a60ee19adc795",
+      "conversation": 1621,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-bf31e6128301d31b",
+      "conversation": 681,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-bf7db3a1fea244ba",
+      "conversation": 613,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-bfa7634640c53da7",
+      "conversation": 182,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-bff3992c1d4f9aa5",
+      "conversation": 941,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c010bb0f7f8f335c",
+      "conversation": 1503,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c032851ed192d8ac",
+      "conversation": 807,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-c0509a487a18b003",
+      "conversation": 233,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-c0aa4a0be7ba2839",
+      "conversation": 1060,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c0bfde62b1698906",
+      "conversation": 1604,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c0cc3b36d8f848d5",
+      "conversation": 868,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c0d2d188feaa1562",
+      "conversation": 1002,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c17edaae86e4016a",
+      "conversation": 200,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c18a8ad752fb7e64",
+      "conversation": 1219,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c2077253a9b10166",
+      "conversation": 699,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c22e1a4acbd2d996",
+      "conversation": 670,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c2356069e9d1e79c",
+      "conversation": 39,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c24cf8d31cf7e596",
+      "conversation": 983,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c27484c7087191b2",
+      "conversation": 1568,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c2a181d8178a9f75",
+      "conversation": 746,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c2a824544a0afd72",
+      "conversation": 1302,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-c2c2cbd7d05c03ab",
+      "conversation": 1329,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-c32ffef1ae0cabc0",
+      "conversation": 540,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-c399e9273f18bf50",
+      "conversation": 1356,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c3ea99f86b2f8a74",
+      "conversation": 306,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c403741c4121989a",
+      "conversation": 476,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c47affb712a521d4",
+      "conversation": 1304,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c498f3fe97c0df55",
+      "conversation": 450,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c49b60838c5c6ddf",
+      "conversation": 906,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c4c9f099e7a471df",
+      "conversation": 1664,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c4da2d0f7e453e96",
+      "conversation": 1476,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c4ed8e89485d94f7",
+      "conversation": 928,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c5080dbc42e822a3",
+      "conversation": 1607,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c57727d64e318e2e",
+      "conversation": 582,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c62510afc57db491",
+      "conversation": 908,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c62ce8b4e927f02f",
+      "conversation": 875,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c63efd61a70d0f6b",
+      "conversation": 887,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-c6437e0ba0560952",
+      "conversation": 1596,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c649b15e769148e6",
+      "conversation": 1578,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c66bbe9d118f554b",
+      "conversation": 726,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-c676b6e9a4ca6b5a",
+      "conversation": 1293,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c6bb15225eca43ac",
+      "conversation": 1613,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c6bd343ae0007cdb",
+      "conversation": 478,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-c6d537e112156be1",
+      "conversation": 1106,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-c6f3ac57944a5314",
+      "conversation": 28,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-c73c63198a1338f0",
+      "conversation": 1558,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-c75cb66ae28d8ebc",
+      "conversation": 69,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c75d3f1f5bcd6914",
+      "conversation": 251,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c75de23d89df36ba",
+      "conversation": 166,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c76b405781134be1",
+      "conversation": 276,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c775788b4db45b59",
+      "conversation": 1436,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c77639710bd89eea",
+      "conversation": 1525,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c78961d3d782d8a8",
+      "conversation": 773,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c7b96125d8bb1b5a",
+      "conversation": 1204,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c7ce483fd1cc5fd4",
+      "conversation": 585,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-c7e616822f366fb1",
+      "conversation": 678,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c7f4f146491d27ee",
+      "conversation": 1326,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-c86a2932e1c79343",
+      "conversation": 660,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-c8bcad7f2864e0f6",
+      "conversation": 1297,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-c8c9cad7b920b50f",
+      "conversation": 918,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c8f5600f3eb7d801",
+      "conversation": 1532,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-c98c37cbc0242b2c",
+      "conversation": 1587,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c999d2c4092b50ce",
+      "conversation": 1309,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-c9a5da075f9e5c3e",
+      "conversation": 711,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ca05bc2bf73745fe",
+      "conversation": 1652,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ca0a39458de3f063",
+      "conversation": 1448,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ca0cec7f60085f02",
+      "conversation": 782,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ca153fc499ffc25f",
+      "conversation": 1209,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-caa1aedb2a6ce96b",
+      "conversation": 454,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cb69775effd93fc3",
+      "conversation": 1238,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-cba28b89eb859497",
+      "conversation": 176,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cba8d3a39041d416",
+      "conversation": 1371,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-cbd02d97b0731d88",
+      "conversation": 506,
+      "customer_turns": 35
+    },
+    {
+      "case_id": "real-cbf2f7864f1c9883",
+      "conversation": 431,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-cbfad02f9ed2a8d1",
+      "conversation": 1233,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cc6aed2709b80e14",
+      "conversation": 422,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cc6bb91d4a9aec9f",
+      "conversation": 567,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ccbcd0d62f439eac",
+      "conversation": 754,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ccc6742d528e7ca2",
+      "conversation": 1285,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cd70bea023f752a0",
+      "conversation": 89,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-cdad86ca9450d1c1",
+      "conversation": 1034,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cdbe4e7e26e3a553",
+      "conversation": 1658,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ce02d4b6d1aceeea",
+      "conversation": 811,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-ce0d320a502ecee7",
+      "conversation": 1350,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ce7d916f3b5c6edb",
+      "conversation": 980,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-cebe3d9d614ba5c1",
+      "conversation": 690,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-cef5838d118dccd9",
+      "conversation": 850,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-cf23dc33d6aba135",
+      "conversation": 1506,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-cf3ff1a00fa18365",
+      "conversation": 1267,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d034a904e224b629",
+      "conversation": 1381,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d0f451801443fa14",
+      "conversation": 1088,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d11501b090fb2749",
+      "conversation": 551,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d15e7843961ed4bf",
+      "conversation": 785,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-d18b29d80a8bd366",
+      "conversation": 508,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d1c78c9aa5dcb099",
+      "conversation": 817,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d24eac45e69be063",
+      "conversation": 1606,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d253d7b7ace4e065",
+      "conversation": 1685,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d26eae87829adde5",
+      "conversation": 407,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d2e655334ee2e484",
+      "conversation": 880,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d2f483672c0239f6",
+      "conversation": 135,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d359f8b537f1888b",
+      "conversation": 559,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d3b913cdf3e8a797",
+      "conversation": 763,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-d3fb4415d5c03cf6",
+      "conversation": 1493,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d40535ac09aac0ef",
+      "conversation": 1206,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d40fbd13d527595c",
+      "conversation": 568,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-d4679c618f1af07e",
+      "conversation": 499,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-d4735e3a265e16ee",
+      "conversation": 55,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-d48ff4b2f68a10fd",
+      "conversation": 213,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d4a66133ca14d9c9",
+      "conversation": 1647,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d4b9aead1dd10a59",
+      "conversation": 530,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-d4e33e2934280979",
+      "conversation": 608,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d4ee9f58e5860574",
+      "conversation": 119,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-d536a8c1664fec0b",
+      "conversation": 729,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d55a6ae3aba2d301",
+      "conversation": 1458,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-d59a23c3feff6c21",
+      "conversation": 1319,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d59eced1ded07f84",
+      "conversation": 35,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d5b148567313dccf",
+      "conversation": 1375,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d6061bbee6cf13bd",
+      "conversation": 188,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d62a7b3da232bd0a",
+      "conversation": 668,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d6420a4ee44bc345",
+      "conversation": 978,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d6723fa996ced477",
+      "conversation": 709,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d6a4031733610bb0",
+      "conversation": 110,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-d6d824abba4afde8",
+      "conversation": 97,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d6e5a20b30f87216",
+      "conversation": 252,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d6f0c71ef0c88e45",
+      "conversation": 107,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-d7008e68b135c3c7",
+      "conversation": 1160,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d72a11d264e74646",
+      "conversation": 820,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d732f39159e67eb6",
+      "conversation": 1514,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d74fe97872d8a425",
+      "conversation": 1126,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-d7be6321b3d94082",
+      "conversation": 492,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d7cdaa5ca0582076",
+      "conversation": 287,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d80eae6e96d148b3",
+      "conversation": 129,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d818f221cbcb7016",
+      "conversation": 1396,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-d829857eb1366e70",
+      "conversation": 732,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-d83c7ee736be931d",
+      "conversation": 456,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-d86580a57f7bf542",
+      "conversation": 215,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d874e4e4a5df2117",
+      "conversation": 300,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d88c39de46401a31",
+      "conversation": 1096,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d8b5e2791d0d1cee",
+      "conversation": 1069,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d8d1790737d57ac4",
+      "conversation": 270,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d8ed8ca27d83a63d",
+      "conversation": 1279,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-d9a5223b761c375d",
+      "conversation": 1044,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-da26b77becf8bcc1",
+      "conversation": 1223,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-da2c575e48ee7651",
+      "conversation": 1269,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-da3270018b712b8a",
+      "conversation": 1594,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-da4bb298d82e8b0c",
+      "conversation": 1447,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-da4d43f295ce9263",
+      "conversation": 465,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-da6813d10025369a",
+      "conversation": 552,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-da70dfa4d9f95ac9",
+      "conversation": 349,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-da9570a2a77104e5",
+      "conversation": 1305,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-dac53c17c250fd4d",
+      "conversation": 175,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-dae40fcfed8e9ce4",
+      "conversation": 952,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-db3defda18fafc0c",
+      "conversation": 514,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-db55da3fc3098e9c",
+      "conversation": 423,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-db9351a297a7362b",
+      "conversation": 856,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-dbae772db29058a8",
+      "conversation": 118,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-dbb1ded63bc70732",
+      "conversation": 138,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-dcaadad1cfce4377",
+      "conversation": 405,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-dcb5d6e69e4ded78",
+      "conversation": 512,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-dccb3c52e7c79f70",
+      "conversation": 816,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-dd49477b0b970dde",
+      "conversation": 1345,
+      "customer_turns": 19
+    },
+    {
+      "case_id": "real-dd8e8c8c9dae8978",
+      "conversation": 573,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ddb3686e0d40ad1e",
+      "conversation": 1672,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ddfe0e8d462af661",
+      "conversation": 498,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-de0023e398111d43",
+      "conversation": 596,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-de2d0a787b335176",
+      "conversation": 1098,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-de3d43caad2bd3c4",
+      "conversation": 1234,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-de482c7ed5ca67ae",
+      "conversation": 464,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-de498b9901677f58",
+      "conversation": 860,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-de5872c6bb4494ce",
+      "conversation": 379,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-de690d1ae70d1008",
+      "conversation": 1639,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-debc96817a3523d6",
+      "conversation": 969,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-deeeb5df3f2cee6b",
+      "conversation": 354,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-df156e8465ff477c",
+      "conversation": 938,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-df4011e630c0cda9",
+      "conversation": 1320,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-df4865fca1f15916",
+      "conversation": 1026,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-df56bc061e91023b",
+      "conversation": 775,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-dfcafae694259c71",
+      "conversation": 1271,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-dfe62e836a0a6f26",
+      "conversation": 227,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-dff17949eb4f9ecd",
+      "conversation": 992,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-e078af3026edb42c",
+      "conversation": 473,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-e0850a775c17a870",
+      "conversation": 283,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-e0d8014e6e3c51d7",
+      "conversation": 1116,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e0e3fcdfb0803ca5",
+      "conversation": 940,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e0f05da93a0f5a86",
+      "conversation": 158,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e133553ea138da04",
+      "conversation": 954,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-e13b778ae833ca8c",
+      "conversation": 519,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e1406f532a84b02f",
+      "conversation": 1648,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-e18037f42fd038fa",
+      "conversation": 1099,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-e1bb74a7794720ed",
+      "conversation": 542,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e1d9ce80c3abd825",
+      "conversation": 1140,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e29c9c180c6279b0",
+      "conversation": 49,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-e2fa8f5b4364b8ef",
+      "conversation": 609,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-e30919d4d5f54bac",
+      "conversation": 1484,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e361ec1ff521cfdb",
+      "conversation": 1194,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e39eef82f61b21e2",
+      "conversation": 1039,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e3d6c4d4599e0088",
+      "conversation": 94,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-e3e69eaf6c365e40",
+      "conversation": 1500,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e3f6959781c353c2",
+      "conversation": 443,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-e401f2bd399f3456",
+      "conversation": 1408,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-e40a3fa00fd2788c",
+      "conversation": 1409,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e4be97ce765e6cfc",
+      "conversation": 505,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e4c6a9f38e8e4d12",
+      "conversation": 710,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e4e5494084228759",
+      "conversation": 716,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e52522a505f68250",
+      "conversation": 1609,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-e52d08747b9d7a6d",
+      "conversation": 377,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-e56ae9ee21661d3f",
+      "conversation": 1490,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e5b861a6d8a966df",
+      "conversation": 134,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e5ce886c0b086900",
+      "conversation": 1495,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-e629fa6598d73276",
+      "conversation": 44,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e62e4120ce246492",
+      "conversation": 1651,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-e66f404f78b6875b",
+      "conversation": 1247,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-e6c3b6f798b0e8d6",
+      "conversation": 1646,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e6d3cee8c029277d",
+      "conversation": 970,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e6f095e985e6762f",
+      "conversation": 902,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e6f47e008cc58b38",
+      "conversation": 411,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-e6fcc0253ed7a328",
+      "conversation": 605,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e73cb135243c08ab",
+      "conversation": 489,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-e754478c35f2708c",
+      "conversation": 1157,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e7866fdc6672f827",
+      "conversation": 253,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e7d5f7be5195d606",
+      "conversation": 1277,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e7f6c011776e8db7",
+      "conversation": 46,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e7faa8b075ab5b41",
+      "conversation": 1236,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e8026bda3ea2eedc",
+      "conversation": 1423,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-e81d47bc1914daac",
+      "conversation": 1443,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e830a0d7d5f30372",
+      "conversation": 1581,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e84909d7fba7798e",
+      "conversation": 1641,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e888a676e1926d0c",
+      "conversation": 261,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-e8c5e943ad4fd9d1",
+      "conversation": 1073,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e97776493f213d50",
+      "conversation": 1524,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e97e2ffefd968b2a",
+      "conversation": 1598,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e9ab39f01d431c52",
+      "conversation": 1154,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-e9ad42e2c3f48056",
+      "conversation": 663,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-e9ef91d2836a3d6a",
+      "conversation": 1210,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ea415bf50eb65ade",
+      "conversation": 437,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ea5b27556fbb134d",
+      "conversation": 266,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ea80b523f4585374",
+      "conversation": 1272,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ea85b0d61253e103",
+      "conversation": 1543,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eaa0689a095d4394",
+      "conversation": 340,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-eaa1938017b2d55e",
+      "conversation": 905,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-eab8ff114cc63fd8",
+      "conversation": 1084,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eaf2067e34d68769",
+      "conversation": 1228,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-eaf89db7108470dc",
+      "conversation": 789,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-eb0c9cdc08626534",
+      "conversation": 873,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-eb3be230bbd2844b",
+      "conversation": 192,
+      "customer_turns": 9
+    },
+    {
+      "case_id": "real-eb43272640b26921",
+      "conversation": 1355,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-eb57f949956cc9f3",
+      "conversation": 1615,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eb624dbe56eb6620",
+      "conversation": 74,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-ec11f26d671bcc37",
+      "conversation": 1597,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-ec1c7d93ba051204",
+      "conversation": 694,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ec216fb204db213f",
+      "conversation": 1288,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-ec2e990b934dde55",
+      "conversation": 113,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ecac903ea62dc1d5",
+      "conversation": 523,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ed053874ca199cc5",
+      "conversation": 1150,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ed07bf12b8fe0932",
+      "conversation": 1201,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ed0b853bd9c28435",
+      "conversation": 658,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-ed6f2060379b3b21",
+      "conversation": 1372,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-edbad80a93adb583",
+      "conversation": 832,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee09198e46224875",
+      "conversation": 1634,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-ee14860f6bd0506d",
+      "conversation": 1505,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee1a7173778d6b70",
+      "conversation": 944,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee377871c73631fd",
+      "conversation": 632,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-ee47968ec53bbe68",
+      "conversation": 1323,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-ee62de25ccc2b55d",
+      "conversation": 278,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee932b02fc14995a",
+      "conversation": 1250,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee9c43424bb4c242",
+      "conversation": 1537,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ee9d527a0a610847",
+      "conversation": 874,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eeca91fd439b6d5e",
+      "conversation": 140,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eed5fe88eedf6875",
+      "conversation": 1390,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-eef79a6a04f78a54",
+      "conversation": 972,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ef0d2e96b08cee59",
+      "conversation": 1671,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ef2d127de37b942b",
+      "conversation": 45,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ef32cc5c2b7c6209",
+      "conversation": 1029,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ef4cf73add6b6f47",
+      "conversation": 1592,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-efbd1f26a54875e3",
+      "conversation": 1292,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-efd96aedf377e20a",
+      "conversation": 279,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-efe8564971192c24",
+      "conversation": 1429,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-efec9aaf21433bf8",
+      "conversation": 1207,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f00f2e7bca65e9f8",
+      "conversation": 1035,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f0bc318fb8965cad",
+      "conversation": 237,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f0cbba2470c7c870",
+      "conversation": 866,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-f0ccd8e78b618cb5",
+      "conversation": 818,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-f0d588a225e6e6ba",
+      "conversation": 1125,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f10d342ce63e0d2d",
+      "conversation": 1454,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f10d91a7596bf5a6",
+      "conversation": 326,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-f1250af9005fb93c",
+      "conversation": 1114,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f1294f35f19846cd",
+      "conversation": 1549,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f138665c5aa66008",
+      "conversation": 513,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f15223dcc0da9020",
+      "conversation": 770,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f1607c19a0f910ca",
+      "conversation": 374,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f1916530dae6514f",
+      "conversation": 890,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-f1de64eac803d960",
+      "conversation": 1184,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f1ee529ef4911120",
+      "conversation": 1533,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f24f1a64b591544a",
+      "conversation": 743,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f292c8c5c2fe9fd3",
+      "conversation": 587,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f296867839c8befa",
+      "conversation": 1033,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f2adeac9190ca809",
+      "conversation": 1274,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f32828acecb4282c",
+      "conversation": 307,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f343a80aafa11416",
+      "conversation": 1218,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f3457dabe1b412ed",
+      "conversation": 592,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-f369cb89fc627e66",
+      "conversation": 75,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f391e014b2ee3a42",
+      "conversation": 834,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-f3e055913a0b1eb0",
+      "conversation": 1378,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f3fc4fc7ae34fab1",
+      "conversation": 1397,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-f4466a4b51d21014",
+      "conversation": 685,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f44b7809595e5ebe",
+      "conversation": 896,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f46733e1619957ff",
+      "conversation": 1051,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f478525457dcd5ec",
+      "conversation": 1300,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f4dd301311d96b70",
+      "conversation": 650,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f525eef4f03ab819",
+      "conversation": 1499,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f53f2fb9b99180ea",
+      "conversation": 947,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-f57b8252cea0e3ca",
+      "conversation": 622,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-f57e5cb1f4532c00",
+      "conversation": 154,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f5ca38f748a1d6ea",
+      "conversation": 60,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f5efb6e05e55f7ed",
+      "conversation": 1239,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f6103ca1e01bd200",
+      "conversation": 702,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f626051bc94422f2",
+      "conversation": 458,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-f64ee82a9f4a0451",
+      "conversation": 1489,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f64f410744d9470f",
+      "conversation": 302,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-f6543e952ecb93fb",
+      "conversation": 838,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f65ccfbfec288565",
+      "conversation": 386,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f68a11527b819bdf",
+      "conversation": 1633,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f6920d2ecbf72069",
+      "conversation": 1405,
+      "customer_turns": 33
+    },
+    {
+      "case_id": "real-f6e0a1e2ac41945a",
+      "conversation": 122,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f747870ae666c39b",
+      "conversation": 269,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f74efabef12ea619",
+      "conversation": 76,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f74fee330886f88c",
+      "conversation": 1368,
+      "customer_turns": 8
+    },
+    {
+      "case_id": "real-f76cb816b3f74ecf",
+      "conversation": 1550,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f7961248034a58c4",
+      "conversation": 1317,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-f79b8977720743f5",
+      "conversation": 1241,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f7abf2a084c3668c",
+      "conversation": 809,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f7b856c054de7ccc",
+      "conversation": 780,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f7c2599681e9284c",
+      "conversation": 541,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f7d7736a8f77a494",
+      "conversation": 1287,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f8646a257c0c4273",
+      "conversation": 1688,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-f8726da5732fa909",
+      "conversation": 1295,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f8809aff4d69bece",
+      "conversation": 205,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-f8818b67ab25419a",
+      "conversation": 584,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-f89f8d0e735a91c5",
+      "conversation": 565,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-f8a5da214f3f6c28",
+      "conversation": 1428,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f8b2f96ed09b16bf",
+      "conversation": 1090,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-f8b7291025863577",
+      "conversation": 1049,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-f97350101e1a9de9",
+      "conversation": 1260,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fa2b7af0a811b9ac",
+      "conversation": 212,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fa3cfb3f1bb823aa",
+      "conversation": 1244,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fa4ddf29f41b5753",
+      "conversation": 579,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-fa7aec4efb728534",
+      "conversation": 629,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-fa88d374b9cf5e05",
+      "conversation": 912,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-fa9b1cc5d156de5b",
+      "conversation": 1299,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-fabf5b7fedb3e62a",
+      "conversation": 415,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fadb19bfbddde11e",
+      "conversation": 562,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-fb335e8fd0f8aed3",
+      "conversation": 957,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fb5316204aa75301",
+      "conversation": 1075,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fb7bab9edf08f024",
+      "conversation": 1128,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-fb84a9739699e1a2",
+      "conversation": 591,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-fb8a0d2da8683cec",
+      "conversation": 548,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fbb2a73b0bacf395",
+      "conversation": 967,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-fbe10beedf9d29cf",
+      "conversation": 993,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-fbe697429f16141b",
+      "conversation": 604,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc091d39524c9d4b",
+      "conversation": 799,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-fc47b34e36f4032a",
+      "conversation": 636,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc4fb94d36f45aa9",
+      "conversation": 701,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-fc56dbc6d4652b31",
+      "conversation": 204,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc61dd3e648333d1",
+      "conversation": 1342,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-fc71f2d6d38dbfc7",
+      "conversation": 637,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc72c98a6c2916c1",
+      "conversation": 418,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc95ce176603e9e1",
+      "conversation": 343,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fc9e91cc78e1817d",
+      "conversation": 672,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fce86e339dc3131c",
+      "conversation": 819,
+      "customer_turns": 30
+    },
+    {
+      "case_id": "real-fcf1e4bf9cc9c108",
+      "conversation": 612,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-fd0f7e53c5b02b68",
+      "conversation": 852,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fd53efd8940f305f",
+      "conversation": 1442,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fd68fcf88c30b4df",
+      "conversation": 1230,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fddc599a3afe6c68",
+      "conversation": 1475,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fde3f2e7127f6810",
+      "conversation": 1092,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-fe35907591696b6a",
+      "conversation": 1678,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fe50b64954720ccb",
+      "conversation": 1000,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-fe675fe7aaee830b",
+      "conversation": 1007,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fe91a760983d401d",
+      "conversation": 1134,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-fea8344c6c192a73",
+      "conversation": 1439,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-fed88b40aba63cac",
+      "conversation": 433,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-ff108b68b0e9bc1e",
+      "conversation": 796,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-ff231d4dee9c91e9",
+      "conversation": 1540,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-ff2ccb6ba423d356",
+      "conversation": 164,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ff5a1ae012afa5d4",
+      "conversation": 70,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ffa6059b954a4602",
+      "conversation": 1067,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ffab53082b58bed6",
+      "conversation": 1450,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-ffd560d182369b08",
+      "conversation": 948,
+      "customer_turns": 3
+    }
+  ],
+  "started_incomplete": [
+    {
+      "case_id": "real-162753c27c8b3297",
+      "conversation": 698,
+      "customer_turns": 12
+    }
+  ],
+  "fully_recorded": [
+    {
+      "case_id": "real-00037f39cf870a1f",
+      "conversation": 1055,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-000f21ac06aceb9c",
+      "conversation": 898,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-00328ce57bbc14b3",
+      "conversation": 286,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0038263cc90dfa55",
+      "conversation": 1485,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-0087cf99a4636ebd",
+      "conversation": 1082,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-00bebc5be79d19e1",
+      "conversation": 683,
+      "customer_turns": 65
+    },
+    {
+      "case_id": "real-011af72a910ac4ac",
+      "conversation": 246,
+      "customer_turns": 10
+    },
+    {
+      "case_id": "real-01299ac65733b5a3",
+      "conversation": 378,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-01b23136ea7f9f8b",
+      "conversation": 1412,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-01ce4b291ad3ecd2",
+      "conversation": 625,
+      "customer_turns": 11
+    },
+    {
+      "case_id": "real-01d54579da446ae1",
+      "conversation": 178,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-01d77b0b1bd2fecc",
+      "conversation": 1411,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-023849c38925e2af",
+      "conversation": 346,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-0252b081bda70b47",
+      "conversation": 1203,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-0252fa3e9d9c8c2c",
+      "conversation": 1605,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-025ca19d7b07d7f5",
+      "conversation": 1064,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-02837c1944876b4f",
+      "conversation": 731,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-02abf8fa7d9c4db0",
+      "conversation": 1072,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-02c000a36dcd047f",
+      "conversation": 648,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-02cca3803b564ede",
+      "conversation": 331,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-02d20bbd7e394ad5",
+      "conversation": 20,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-02e6295d8f522840",
+      "conversation": 348,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-02ede7e8caf71df4",
+      "conversation": 1038,
+      "customer_turns": 2
+    },
+    {
+      "case_id": "real-02f99d2002c703f1",
+      "conversation": 872,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-031b4af5197ec30a",
+      "conversation": 27,
+      "customer_turns": 18
+    },
+    {
+      "case_id": "real-0341b5dd628e639a",
+      "conversation": 1649,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-03a3d955b8799a90",
+      "conversation": 360,
+      "customer_turns": 5
+    },
+    {
+      "case_id": "real-03ac674216f3e15c",
+      "conversation": 1255,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-043066daf2109523",
+      "conversation": 170,
+      "customer_turns": 3
+    },
+    {
+      "case_id": "real-04a8708c3a481ced",
+      "conversation": 355,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-058d5d43bf485bf7",
+      "conversation": 338,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-06de973bb45531d5",
+      "conversation": 466,
+      "customer_turns": 15
+    },
+    {
+      "case_id": "real-085b2a38876eeddc",
+      "conversation": 586,
+      "customer_turns": 16
+    },
+    {
+      "case_id": "real-0e0c8d9c5fa46e66",
+      "conversation": 1310,
+      "customer_turns": 23
+    },
+    {
+      "case_id": "real-0e78437805639c14",
+      "conversation": 792,
+      "customer_turns": 27
+    },
+    {
+      "case_id": "real-10716564f7bea470",
+      "conversation": 842,
+      "customer_turns": 17
+    },
+    {
+      "case_id": "real-1086d35563c495c1",
+      "conversation": 593,
+      "customer_turns": 17
+    },
+    {
+      "case_id": "real-13671077b66a2987",
+      "conversation": 121,
+      "customer_turns": 13
+    },
+    {
+      "case_id": "real-155d1cf609cedded",
+      "conversation": 439,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-4579e127cc265d74",
+      "conversation": 1270,
+      "customer_turns": 7
+    },
+    {
+      "case_id": "real-eeafcf2e9d8037ab",
+      "conversation": 1248,
+      "customer_turns": 20
+    }
+  ]
+}

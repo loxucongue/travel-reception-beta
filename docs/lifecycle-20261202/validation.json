@@ -1,0 +1,43 @@
+{
+  "backend_full_regression": {
+    "passed": 414,
+    "failed": 0
+  },
+  "source_error_recovery": {
+    "execution_boundary_tests": 43,
+    "runtime_tests": 6,
+    "source_match_required": true,
+    "cross_conversation_sources_rejected": true,
+    "invalid_quote_does_not_write": true,
+    "corrected_quote_can_continue": true
+  },
+  "catalogue": {
+    "routes": 9,
+    "ordered_introduction_packages": 9,
+    "verified_asset_hashes": 213,
+    "public_knowledge_entities": 11,
+    "public_knowledge_facts": 33,
+    "typed_price_conditions_routes": [
+      "peach_11d_2027",
+      "peach_9d_2027"
+    ],
+    "business_approval": false
+  },
+  "browser": {
+    "routes": 9,
+    "ordered_presentations_complete": 9,
+    "images_loaded": 115,
+    "broken_images": 0,
+    "conditional_price_card_checked": true,
+    "scope": "Local synthetic sessions and actual source assets; no real customers or provider calls."
+  },
+  "deployment": {
+    "deployed": false,
+    "production_modified": false,
+    "reason": "Model quality acceptance remains unmet."
+  },
+  "code_commit": "218da5e",
+  "private_transcripts": "Retained locally in gitignored private storage; reports contain IDs and aggregates.",
+  "active_owned_paid_jobs_at_close": [],
+  "paid_test_stop": "task budget reservation limit; no further request sent"
+}

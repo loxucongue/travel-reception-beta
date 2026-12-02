@@ -1,0 +1,140 @@
+{
+  "scope": "current engineering rehearsal candidate; not business or supplier approval",
+  "catalogue_sha256": "82625df92a796b5f9be6e6a4999f9a3586815ebfdffb6b071579de8b7bdba78a",
+  "base_source_sha256": "196a7fadaa90c296c4068b19ab35c6149d92e3e83f1c81e98c0820f9fb3eb324",
+  "routes": 9,
+  "knowledge_entities": 11,
+  "knowledge_facts": 33,
+  "operating_conditions": [
+    {
+      "product": "tibet_essence_8d",
+      "status": "sourced_operating_conditions_for_trial",
+      "fields": [
+        "years",
+        "unavailable_ranges",
+        "holiday_ranges",
+        "advisor_months",
+        "private_departure_min_party_size"
+      ],
+      "sha256": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+      "price_arithmetic_enabled": false
+    },
+    {
+      "product": "tibet_linzhi_8d",
+      "status": "sourced_operating_conditions_for_trial",
+      "fields": [
+        "years",
+        "unavailable_ranges",
+        "holiday_ranges",
+        "advisor_months",
+        "private_departure_min_party_size"
+      ],
+      "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+      "price_arithmetic_enabled": false
+    },
+    {
+      "product": "tibet_overview_10d",
+      "status": "sourced_operating_conditions_for_trial",
+      "fields": [
+        "years",
+        "unavailable_ranges",
+        "holiday_ranges",
+        "advisor_months",
+        "private_departure_min_party_size"
+      ],
+      "sha256": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+      "price_arithmetic_enabled": false
+    },
+    {
+      "product": "tibet_winter_8d",
+      "status": "sourced_operating_conditions_for_trial",
+      "fields": [
+        "years",
+        "unavailable_ranges",
+        "holiday_ranges",
+        "advisor_months",
+        "private_departure_min_party_size"
+      ],
+      "sha256": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+      "price_arithmetic_enabled": false
+    },
+    {
+      "product": "tibet_ali_15d",
+      "status": "sourced_operating_conditions_for_trial",
+      "fields": [
+        "years"
+      ],
+      "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+      "price_arithmetic_enabled": false
+    }
+  ],
+  "introductions": [
+    {
+      "route": "peach_11d_2027",
+      "status": "success",
+      "package_version": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+      "items": 21
+    },
+    {
+      "route": "peach_9d_2027",
+      "status": "success",
+      "package_version": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+      "items": 16
+    },
+    {
+      "route": "tibet_essence_8d",
+      "status": "success",
+      "package_version": "ee67d4acb4b368c204248b49e740874bc4adc983b247e1f1956a857c4beb1b32",
+      "items": 21
+    },
+    {
+      "route": "tibet_linzhi_8d",
+      "status": "success",
+      "package_version": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+      "items": 23
+    },
+    {
+      "route": "tibet_overview_10d",
+      "status": "success",
+      "package_version": "ff0dccb4b5e684e301cf6064556831170f19eab3065c8025f89989f7ef8a838f",
+      "items": 24
+    },
+    {
+      "route": "tibet_winter_8d",
+      "status": "success",
+      "package_version": "76054b3642de960084c58bf399b54df1f6860d694626355d178c99ff88eeb76e",
+      "items": 24
+    },
+    {
+      "route": "tibet_ali_15d",
+      "status": "success",
+      "package_version": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+      "items": 36
+    },
+    {
+      "route": "beijing_micro_5d",
+      "status": "success",
+      "package_version": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+      "items": 18
+    },
+    {
+      "route": "yunnan_tw_8d",
+      "status": "success",
+      "package_version": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+      "items": 33
+    }
+  ],
+  "asset_count": 213,
+  "verified_assets": 213,
+  "missing_assets": [],
+  "prices_with_typed_conditions": [
+    "peach_11d_2027",
+    "peach_9d_2027"
+  ],
+  "limits": [
+    "Status approval is an isolated engineering test assumption.",
+    "Current source product facts are not independently supplier-verified.",
+    "Asset use is authorized only for isolated rehearsal; unknown location/season remains unknown.",
+    "Imported financial terms/rules remain unapproved."
+  ]
+}
