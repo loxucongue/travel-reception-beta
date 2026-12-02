@@ -17,5 +17,13 @@
   "unknown_location_and_season_visible": true,
   "frontend_build": "passed",
   "initial_unauthenticated_me_401": "expected",
-  "screenshot": "output/playwright/lifecycle-introduction.png"
+  "screenshot": "output/playwright/lifecycle-introduction.png",
+  "conditional_quote": {
+    "reference_label": true,
+    "validity_window": true,
+    "eligibility_terms": true,
+    "currency": true,
+    "not_inventory_or_booking": true,
+    "screenshot": "output/playwright/lifecycle-reference-quote.png"
+  }
 }

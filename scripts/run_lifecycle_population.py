@@ -17,7 +17,9 @@ ROOT=Path('private/lifecycle-20261202')
 
 
 def runtime_fingerprint():
-    paths=sorted(Path('beta').glob('*.py'))+[Path(__file__)]
+    paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
+        Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),
+        Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py')]
     files={str(p).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     return {'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
 
@@ -54,6 +56,7 @@ async def main():
     parser.add_argument('--skip-recorded',action='store_true',help='Exclude customer sequences already fully recorded in earlier population runs; never count them as passed.')
     parser.add_argument('--only',type=int,nargs='+',help='Source conversation IDs for explicitly exposed regression cases')
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
+    parser.add_argument('--provider',choices=['flash','pro'],default='flash')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
     args=parser.parse_args()
     source=json.loads((ROOT/'replay-candidates-private.json').read_text(encoding='utf8'))
@@ -62,8 +65,8 @@ async def main():
     ceiling=json.loads(Path('private/lifecycle-budget.json').read_text())['task_stop_at_reserved_cny']
     for p in profiles.values():p['cumulative_task_ceiling_cny']=ceiling
     profiles['judge']={**profiles['flash'],'thinking':'disabled'}
-    profiles['flash']['thinking']='disabled' if args.thinking=='disabled' else 'enabled'
-    if args.thinking!='disabled':profiles['flash']['reasoning_effort']=args.thinking
+    profiles[args.provider]['thinking']='disabled' if args.thinking=='disabled' else 'enabled'
+    if args.thinking!='disabled':profiles[args.provider]['reasoning_effort']=args.thinking
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     if args.only:
         suite=[case for case in suite if case['source_conversation_id'] in args.only]
@@ -93,7 +96,7 @@ async def main():
     manifest={'population':source['inventory'],'selected_cases':len(suite),
               'selected_turns':sum(len(c['turns']) for c in suite),'task_ceiling':ceiling,
               'case_ids':[c['id'] for c in suite],'excluded_previously_recorded':sorted(set(excluded)),
-              'runtime':runtime_fingerprint(),'thinking':args.thinking,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
+              'runtime':runtime_fingerprint(),'provider':args.provider,'thinking':args.thinking,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
     if not args.run:
         (ROOT/'population-plan.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
         print(json.dumps(manifest|{'case_ids':'see private manifest'}));return
@@ -109,7 +112,7 @@ async def main():
             job.status='running';db.commit()
     else:
         graph,decisions=lifecycle_catalog()
-        cfg=default_configuration('production-lifecycle-trial');cfg['provider']='flash'
+        cfg=default_configuration('production-lifecycle-trial');cfg['provider']=args.provider
         snapshot=compile_catalog_release(cfg,graph.model_dump(mode='json'),trial=True)
         with sessions() as db:
             release=put(db,'release',snapshot,owner='real-lifecycle-population')

@@ -1,5 +1,5 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><pre>{
-  &quot;generated_at&quot;: &quot;2026-12-02T14:51:46.272776+00:00&quot;,
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><table><tr><th>冻结的生产会话</th><td>见来源清单</td></tr><tr><th>可回放文字会话</th><td>1640</td></tr><tr><th>已开始／完整客户序列已记录</th><td>27 / 26</td></tr><tr><th>其中至少10回合的长对话</th><td>9</td></tr><tr><th>尚未开始</th><td>1613</td></tr><tr><th>AI实际答复／等待人工步骤（含复测）</th><td>284 / 128</td></tr><tr><th>50元预算已计费与预留／剩余</th><td>24.91 / 25.09 元</td></tr><tr><th>完整响应中位数／P95</th><td>15.48 / 46.27 秒</td></tr><tr><th>效果验收／部署</th><td>未通过 / 未部署</td></tr></table><details><summary>完整统计、版本与计时口径</summary><pre>{
+  &quot;generated_at&quot;: &quot;2026-12-02T16:00:39.777740+00:00&quot;,
   &quot;source_inventory&quot;: {
     &quot;source_conversations&quot;: 1673,
     &quot;eligible_text_conversations&quot;: 1640,
@@ -8,18 +8,24 @@
     &quot;no_text_customer_turns&quot;: 33,
     &quot;attachment_only_messages&quot;: 288
   },
-  &quot;unique_started&quot;: 9,
-  &quot;unique_full_customer_sequence_recorded&quot;: 9,
-  &quot;unstarted&quot;: 1631,
-  &quot;long_customer_sequences_recorded&quot;: 4,
-  &quot;all_run_customer_steps_including_retests&quot;: 177,
-  &quot;generated_replies&quot;: 157,
-  &quot;awaiting_human_steps&quot;: 19,
-  &quot;background_steps&quot;: 3,
-  &quot;task_spend_and_reservations_cny&quot;: 14.1552,
-  &quot;task_remaining_cny&quot;: 35.8448,
-  &quot;median_reply_seconds&quot;: 9.53,
-  &quot;p95_reply_seconds&quot;: 44.03,
+  &quot;unique_started&quot;: 27,
+  &quot;unique_full_customer_sequence_recorded&quot;: 26,
+  &quot;unstarted&quot;: 1613,
+  &quot;long_customer_sequences_recorded&quot;: 9,
+  &quot;all_run_customer_steps_including_retests&quot;: 413,
+  &quot;generated_replies&quot;: 284,
+  &quot;awaiting_human_steps&quot;: 128,
+  &quot;background_steps&quot;: 4,
+  &quot;task_spend_and_reservations_cny&quot;: 24.9061,
+  &quot;task_remaining_cny&quot;: 25.0939,
+  &quot;median_reply_seconds&quot;: 15.48,
+  &quot;model_calls_with_metadata&quot;: 698,
+  &quot;tool_calls_recorded&quot;: 709,
+  &quot;median_first_visible_seconds&quot;: 11.62,
+  &quot;customer_result_v2_samples&quot;: 18,
+  &quot;median_first_customer_result_seconds&quot;: 13.17,
+  &quot;timing_scope&quot;: &quot;First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.&quot;,
+  &quot;p95_reply_seconds&quot;: 46.27,
   &quot;full_population_tested&quot;: false,
   &quot;effect_acceptance&quot;: &quot;not_passed&quot;,
   &quot;deployed&quot;: false,
@@ -95,6 +101,34 @@
       &quot;critical_repeats&quot;: 1
     },
     {
+      &quot;job_id&quot;: &quot;466485e10ed84105bb5fc38b366bb47e&quot;,
+      &quot;release_digest&quot;: &quot;7b36de1ee4699af25ed60cb2d1dba15c2dd065cc000511a99f1d63180ee7b80c&quot;,
+      &quot;model_spec&quot;: {
+        &quot;profile&quot;: &quot;flash&quot;,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;protocol&quot;: &quot;openai&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;thinking&quot;: &quot;enabled&quot;,
+        &quot;reasoning_effort&quot;: &quot;low&quot;
+      },
+      &quot;job_status&quot;: &quot;paused&quot;,
+      &quot;critical_repeats&quot;: 1
+    },
+    {
+      &quot;job_id&quot;: &quot;6896f7097c2a4dfdbbcffb46a4ea4484&quot;,
+      &quot;release_digest&quot;: &quot;1eb61a06f169c68fbb3424adebf33727890b0fad1dad033b2ed6e01dde4538a1&quot;,
+      &quot;model_spec&quot;: {
+        &quot;profile&quot;: &quot;flash&quot;,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;protocol&quot;: &quot;openai&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;thinking&quot;: &quot;enabled&quot;,
+        &quot;reasoning_effort&quot;: &quot;low&quot;
+      },
+      &quot;job_status&quot;: &quot;completed&quot;,
+      &quot;critical_repeats&quot;: 1
+    },
+    {
       &quot;job_id&quot;: &quot;974694c5c21d40ecab916387020616ff&quot;,
       &quot;release_digest&quot;: &quot;34b046a2e745e3c6e35baf5e148ca52b2f1ed791193e2eaa51c4acfcfcca740d&quot;,
       &quot;model_spec&quot;: {
@@ -105,7 +139,7 @@
         &quot;thinking&quot;: &quot;enabled&quot;,
         &quot;reasoning_effort&quot;: &quot;low&quot;
       },
-      &quot;job_status&quot;: &quot;running&quot;,
+      &quot;job_status&quot;: &quot;completed&quot;,
       &quot;critical_repeats&quot;: 3
     },
     {
@@ -123,6 +157,20 @@
       &quot;critical_repeats&quot;: 1
     },
     {
+      &quot;job_id&quot;: &quot;cf289c52757c408ca8fc5d5de765f00a&quot;,
+      &quot;release_digest&quot;: &quot;34b046a2e745e3c6e35baf5e148ca52b2f1ed791193e2eaa51c4acfcfcca740d&quot;,
+      &quot;model_spec&quot;: {
+        &quot;profile&quot;: &quot;flash&quot;,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;protocol&quot;: &quot;openai&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;thinking&quot;: &quot;enabled&quot;,
+        &quot;reasoning_effort&quot;: &quot;low&quot;
+      },
+      &quot;job_status&quot;: &quot;completed&quot;,
+      &quot;critical_repeats&quot;: 1
+    },
+    {
       &quot;job_id&quot;: &quot;f7c5dc7d5a914ded834a5a4e8a2e1c8b&quot;,
       &quot;release_digest&quot;: &quot;cebe3a8852a91552bec6fa05b999c936dedd755789c8dbac7a29df1a0d1003c5&quot;,
       &quot;model_spec&quot;: {
@@ -135,6 +183,34 @@
       },
       &quot;job_status&quot;: &quot;paused&quot;,
       &quot;critical_repeats&quot;: 1
+    },
+    {
+      &quot;job_id&quot;: &quot;fb241fd81b854bf4880c58275a7bda0e&quot;,
+      &quot;release_digest&quot;: &quot;fcc4bb413cc03e05357eb0375dde63fc0294179ee88efc35eef80a9ac179a3cd&quot;,
+      &quot;model_spec&quot;: {
+        &quot;profile&quot;: &quot;flash&quot;,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;protocol&quot;: &quot;openai&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;thinking&quot;: &quot;enabled&quot;,
+        &quot;reasoning_effort&quot;: &quot;low&quot;
+      },
+      &quot;job_status&quot;: &quot;paused&quot;,
+      &quot;critical_repeats&quot;: 1
+    },
+    {
+      &quot;job_id&quot;: &quot;ff10047c45844c5db3f8e0929701824d&quot;,
+      &quot;release_digest&quot;: &quot;1218482c52094ed291799342f7116d15e87fb7ad4ac76776e6bf76788bc30fcf&quot;,
+      &quot;model_spec&quot;: {
+        &quot;profile&quot;: &quot;flash&quot;,
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;protocol&quot;: &quot;openai&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;thinking&quot;: &quot;enabled&quot;,
+        &quot;reasoning_effort&quot;: &quot;low&quot;
+      },
+      &quot;job_status&quot;: &quot;completed&quot;,
+      &quot;critical_repeats&quot;: 1
     }
   ]
-}</pre><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>None</td><td>Evaluator ModelUnavailable: 模型输出被截断，本轮未完成</td></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1248</td><td>20</td><td>20</td><td>20</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1248</td><td>20</td><td>20</td><td>20</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>1</td><td>2</td><td>1</td><td>0</td><td>None</td><td>None</td></tr><tr><td>总体回放</td><td>683</td><td>65</td><td>65</td><td>46</td><td>19</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>683</td><td>9</td><td>65</td><td>8</td><td>0</td><td>None</td><td>Superseded: </td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>246</td><td>10</td><td>10</td><td>10</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>286</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>625</td><td>11</td><td>11</td><td>11</td><td>0</td><td>True</td><td>None</td></tr></table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖须在50元上限内推进，不足部分明确保留。</p><h2>开发复核与分层修正</h2><p>以下是开发方对证据的复核，不代表业务签收。不同版本结果不合并成验收通过率。</p><table><tr><th>层面</th><th>观察</th><th>处理</th><th>验证状态</th></tr><tr><td>需求数据结构</td><td>客户原话2～3位被保存为known 3；4位以上被按4人计算。</td><td>新增有上下限的数量表达，保留原话来源；不自动选端点，不从区间得出确定报价。</td><td>结构、方案关联与更正回归通过；三次真实复测进行中。</td></tr><tr><td>需求理解</td><td>把广告标题中的4–6人或六人小团当作客户人数继续追问、报价。</td><td>修订需求发现方法，区分产品容量、客户明确人数和条件性举例；不添加关键词裁决。</td><td>新候选首轮1055没有保存广告人数；重复运行尚未结束。</td></tr><tr><td>摘要上下文</td><td>客户日期6/15–6/13被AI改写为6/15–6/23，后台摘要随后复述为客户需求。</td><td>客户历史摘要只读取客户事件；执行情况继续由独立执行记录提供。摘要引用校验拒绝AI消息作为客户来源。</td><td>免费回归通过；长会话真实复测待完成。摘要语义仍需模型判断，来源校验不等于保证语义正确。</td></tr><tr><td>回复方法</td><td>局部问题或致谢后重复大段产品说明、多次邀联；初期版本又过度解释模拟环境而放弃邀联。</td><td>区分可演练的销售沟通与未实际执行的外部发送；修订接待节奏方法，不机械截短或删句。</td><td>邀联已出现；冗长和重复邀请仍未证明稳定改善。</td></tr><tr><td>报价与日期工具</td><td>原工具没有表达未定日期的条件参考价；相差天数与含首尾天数容易混用。</td><td>返回有有效期、适用条件的参考报价并显式列缺项；日期同时给出两种计数。</td><td>价格、儿童未知、内部价与日期回归通过；最终回复是否保留条件另行复核。</td></tr><tr><td>回放与定时执行</td><td>旧回放在交接后抛Superseded；定时任务存入SQLite时丢失时区；长对话未运行摘要。</td><td>保留等待人工消息而不抢回控制；任务统一UTC；原始时间轴运行Beta生成的摘要和跟进。</td><td>交接、时间间隔、21轮摘要、暂停恢复测试通过；683完整记录65个客户回合，其中19个等待人工，3次摘要，不能计作65轮全自动接待。</td></tr><tr><td>评测可信度</td><td>评分模型承认广告人数错误却给通过；对65轮报告不存在的第94轮；忽略参考价声明或已提供的工具证据；把后来更正当成抹除早期错误。</td><td>保留原始评分并单列开发复核，不用自动评分直接发布；继续完善分段证据核对。</td><td>自动可接受率不能作为本次业务验收通过率。</td></tr><tr><td>数据边界</td><td>已采集生产本地事件1673条会话，不等于Chatwoot远端全部历史已核实；288条纯附件消息未解读。旧客户后续回复可能依赖旧顾问答案。</td><td>冻结全量可获取来源及哈希，逐条保留附件与反事实分歧；不编造图片内容、顾问回复或成交因果。</td><td>1640条文字会话、5338个客户回合已进入清单；全量真实模型回放未完成。</td></tr></table>
+}</pre></details><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>None</td><td>Evaluator ModelUnavailable: 模型输出被截断，本轮未完成</td></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1248</td><td>20</td><td>20</td><td>20</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1248</td><td>20</td><td>20</td><td>20</td><td>0</td><td>False</td><td>None</td></tr><tr><td>校准</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>178</td><td>5</td><td>5</td><td>5</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>1485</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>27</td><td>18</td><td>18</td><td>6</td><td>12</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>346</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1082</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1255</td><td>13</td><td>13</td><td>1</td><td>12</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>1203</td><td>4</td><td>4</td><td>4</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1412</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>466</td><td>15</td><td>15</td><td>4</td><td>11</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>731</td><td>4</td><td>4</td><td>3</td><td>1</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1411</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>586</td><td>1</td><td>16</td><td>1</td><td>0</td><td>None</td><td>None</td></tr><tr><td>总体回放</td><td>586</td><td>16</td><td>16</td><td>16</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>683</td><td>65</td><td>65</td><td>46</td><td>19</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>683</td><td>65</td><td>65</td><td>22</td><td>43</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>683</td><td>9</td><td>65</td><td>8</td><td>0</td><td>None</td><td>Superseded: </td></tr><tr><td>总体回放</td><td>1055</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>898</td><td>2</td><td>2</td><td>2</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>246</td><td>10</td><td>10</td><td>10</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>378</td><td>3</td><td>3</td><td>3</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>286</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>625</td><td>11</td><td>11</td><td>11</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>586</td><td>16</td><td>16</td><td>11</td><td>5</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>648</td><td>3</td><td>3</td><td>3</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1605</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>1310</td><td>23</td><td>23</td><td>3</td><td>20</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>20</td><td>3</td><td>3</td><td>3</td><td>0</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>1064</td><td>1</td><td>1</td><td>1</td><td>0</td><td>True</td><td>None</td></tr><tr><td>总体回放</td><td>792</td><td>6</td><td>27</td><td>6</td><td>0</td><td>None</td><td>None</td></tr><tr><td>总体回放</td><td>586</td><td>16</td><td>16</td><td>11</td><td>5</td><td>False</td><td>None</td></tr><tr><td>总体回放</td><td>1270</td><td>7</td><td>7</td><td>7</td><td>0</td><td>True</td><td>None</td></tr></table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖须在50元上限内推进，不足部分明确保留。</p><h2>开发复核与分层修正</h2><p>以下是开发方对证据的复核，不代表业务签收。不同版本结果不合并成验收通过率。</p><table><tr><th>层面</th><th>观察</th><th>处理</th><th>验证状态</th></tr><tr><td>需求数据结构</td><td>客户原话2～3位被保存为known 3；4位以上被按4人计算。</td><td>新增有上下限的数量表达，保留原话来源；不自动选端点，不从区间得出确定报价。</td><td>1055、898、378各三次真实复测已完成，共24个客户步骤：广告人数未写入，4位以上与2～3位保留范围。自动评分8/9，另一次存在其他回复质量问题，不能据此宣称整体通过。</td></tr><tr><td>需求理解</td><td>把广告标题中的4–6人或六人小团当作客户人数继续追问、报价。</td><td>修订需求发现方法，区分产品容量、客户明确人数和条件性举例；不添加关键词裁决。</td><td>1055三次复测均未把广告4–6人存成客户人数；更大规模真实回放继续验证。</td></tr><tr><td>摘要上下文</td><td>客户日期6/15–6/13被AI改写为6/15–6/23，后台摘要随后复述为客户需求。</td><td>客户历史摘要只读取客户事件；执行情况继续由独立执行记录提供。摘要引用校验拒绝AI消息作为客户来源。</td><td>65回合复测中的摘要保留原始矛盾日期6/15–6/13，没有复述为6/15–6/23；主回复提出可能解释并询问，未静默改期。其他质量问题仍存在。</td></tr><tr><td>回复方法</td><td>局部问题或致谢后重复大段产品说明、多次邀联；初期版本又过度解释模拟环境而放弃邀联。</td><td>区分可演练的销售沟通与未实际执行的外部发送；修订接待节奏方法，不机械截短或删句。</td><td>邀联已出现；冗长和重复邀请仍未证明稳定改善。</td></tr><tr><td>报价与日期工具</td><td>原工具没有表达未定日期的条件参考价；相差天数与含首尾天数容易混用。</td><td>返回有有效期、适用条件的参考报价并显式列缺项；日期同时给出两种计数。</td><td>价格、儿童未知、内部价与日期回归通过；最终回复是否保留条件另行复核。</td></tr><tr><td>回放与定时执行</td><td>旧回放在交接后抛Superseded；定时任务存入SQLite时丢失时区；长对话未运行摘要。</td><td>保留等待人工消息而不抢回控制；任务统一UTC；原始时间轴运行Beta生成的摘要和跟进。</td><td>交接、时间间隔、21轮摘要、暂停恢复测试通过；683完整记录65个客户回合，其中19个等待人工，3次摘要，不能计作65轮全自动接待。</td></tr><tr><td>评测可信度</td><td>评分模型承认广告人数错误却给通过；对65轮报告不存在的第94轮；忽略参考价声明或已提供的工具证据；把后来更正当成抹除早期错误。</td><td>保留原始评分并单列开发复核，不用自动评分直接发布；继续完善分段证据核对。</td><td>自动可接受率不能作为本次业务验收通过率。</td></tr><tr><td>数据边界</td><td>已采集生产本地事件1673条会话，不等于Chatwoot远端全部历史已核实；288条纯附件消息未解读。旧客户后续回复可能依赖旧顾问答案。</td><td>冻结全量可获取来源及哈希，逐条保留附件与反事实分歧；不编造图片内容、顾问回复或成交因果。</td><td>1640条文字会话、5338个客户回合已进入清单；全量真实模型回放未完成。</td></tr><tr><td>历史检索</td><td>运行时仅携带最近40条消息；客户摘要不能代替旧顾问回复和实际沟通记录。存在否认此前说过价格的回复。</td><td>增加只读read_history工具，限定本会话、稳定分页，给模型历史窗口信息；旧AI消息只证明沟通历史，不是产品事实。</td><td>跨40条历史、同时间排序、分页、权限和不同客户隔离测试通过；真实模型使用待验证。</td></tr><tr><td>素材与介绍</td><td>旧素材入口把地点未知等同不可用，9条路线介绍包全部受阻。</td><td>保留授权、状态、哈希和产品关联门槛；允许测试授权的参考素材，未知地点及季节继续标注，不能伪装为已核实景点图片。</td><td>213个源素材哈希核对，9条线路216项介绍可读；浏览器115处图片加载无坏图；实际1485分两次完成21项介绍。</td></tr><tr><td>方法配置</td><td>回放候选的方法若只写在测试脚本，不能代表普通新建配置也使用同样接待方式。</td><td>把完整介绍与需求更正方法纳入统一默认技能，删除回放脚本重复提示词；事实仍由产品库提供。</td><td>方法和工具权限一起编译，相关回归通过，候选效果尚未达标。</td></tr><tr><td>公共资料与业务方法</td><td>候选线路库漏载线上正在使用的公共服务知识，公司证照问题被答为没有资料；补资料后又漏掉既有说明后转顾问要求。</td><td>导入当前发布的10个知识模块31条事实；只读核实线上company_inquiry.py，将两类公司说明与交接要求分别转成事实与方法，删除对旧正则执行方式的依赖。</td><td>知识、哈希、隔离与方法结构测试通过；仅补知识的16轮回放已能查询公司信息，完整业务交接候选正在复测。</td></tr><tr><td>语义与适用条件</td><td>客户只说朋友同行，回复推断没有儿童或长辈；独立成团的日期弹性与桃花产品有效期发生混用。</td><td>保留原始失败记录；在相同资料和工具下对照现有DeepSeek型号，区分模型理解能力与资料组织问题，不添加朋友等关键词拦截。</td><td>未解决，不通过；对照待完成。</td></tr><tr><td>报价展示与性能口径</td><td>参考价格卡未完整呈现条件；旧first_effective_seconds记录首次成功工具，不能代表客户看到有效答案。</td><td>报价卡显示有效期、适用日期、提前条件及待确认范围；分别记录首个文字、首个工具结果、首个展示或最终回复文字。</td><td>报价卡浏览器验证通过；计时专项通过。旧数据保持原口径，新指标带customer_result_v2标记，不混算。</td></tr></table>

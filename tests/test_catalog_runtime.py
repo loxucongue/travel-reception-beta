@@ -64,6 +64,10 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path, monkeypatch):
         job=db.get(Job,'job')
         assert job.status=='completed'
         assert job.result['tool_calls']==2
+        assert job.result['timing_contract']=='customer_result_v2'
+        assert job.result['first_visible_seconds'] < job.result['first_tool_result_seconds']
+        assert job.result['first_tool_result_seconds'] < job.result['first_effective_seconds']
+        assert job.result['first_effective_seconds'] <= job.result['total_seconds']
         assert len(list(db.scalars(select(Record).where(Record.kind=='tool'))))==2
         assert db.get(Record,job.result['message_id']).payload['content']=='We can explore this grassland option.'
         progress=db.scalar(select(Record).where(Record.kind=='progress'))

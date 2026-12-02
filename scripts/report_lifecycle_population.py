@@ -15,7 +15,7 @@ def main():
     population_ids=[v['job_id'] for p in ROOT.glob('population-*.json')
                     if (v:=json.loads(p.read_text(encoding='utf8'))).get('job_id')]
     rows=[];started=set();completed=set();long_completed=set();replies=0;customer_steps=0;waiting=0;background=0;durations=[]
-    versions=[]
+    versions=[];effective=[];first_visible=[];model_calls=0;tool_calls=0;measured_jobs=set()
     with sqlite3.connect('file:private/real-acceptance.db?mode=ro',uri=True) as db:
         budget=json.loads(db.execute("select payload from records where id='model-budget'").fetchone()[0])
         for jid in dict.fromkeys(calibration_ids+population_ids):
@@ -44,6 +44,13 @@ def main():
                 replies+=actual;customer_steps+=count;waiting+=held
                 background+=sum('background_task' in t for t in c['dialogue'])
                 durations += [t['metrics']['total_seconds'] for t in turns if t.get('metrics',{}).get('total_seconds')]
+                for turn in turns:
+                    if not turn.get('job_id') or turn['job_id'] in measured_jobs:continue
+                    measured_jobs.add(turn['job_id']);metrics=turn.get('metrics',{})
+                    model_calls+=len(metrics.get('model_calls',[]));tool_calls+=metrics.get('tool_calls',0)
+                    if metrics.get('first_visible_seconds') is not None:first_visible.append(metrics['first_visible_seconds'])
+                    if metrics.get('timing_contract')=='customer_result_v2' and metrics.get('first_effective_seconds') is not None:
+                        effective.append(metrics['first_effective_seconds'])
                 verdict=c.get('model_assessment')
                 rows.append({'job':jid,'group':'校准' if jid in calibration_ids else '总体回放',
                     'conversation':original['source_conversation_id'],'expected':expected,'recorded':count,
@@ -62,6 +69,11 @@ def main():
         'task_spend_and_reservations_cny':round(budget['reserved_cny']-start,4),
         'task_remaining_cny':round(authorization['task_stop_at_reserved_cny']-budget['reserved_cny'],4),
         'median_reply_seconds':round(statistics.median(durations),2) if durations else None,
+        'model_calls_with_metadata':model_calls,'tool_calls_recorded':tool_calls,
+        'median_first_visible_seconds':round(statistics.median(first_visible),2) if first_visible else None,
+        'customer_result_v2_samples':len(effective),
+        'median_first_customer_result_seconds':round(statistics.median(effective),2) if effective else None,
+        'timing_scope':'First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.',
         'p95_reply_seconds':round(sorted(durations)[min(len(durations)-1,int(len(durations)*.95))],2) if durations else None,
         'full_population_tested':len(started)==len(corpus) and len(completed)==len(corpus),
         'effect_acceptance':'not_passed','deployed':False,'versions':versions,'rows':rows}
@@ -70,6 +82,19 @@ def main():
         ('group','conversation','recorded','expected','answers','awaiting_human','model_acceptable','failure'))+'</tr>' for r in rows)
     page='''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><pre>'''+html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))+'''</pre><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr>'''+body+'''</table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖须在50元上限内推进，不足部分明确保留。</p>'''
     review=json.loads((OUT/'review.json').read_text(encoding='utf8'))
+    # Keep the full machine-readable artifact, but give business readers a
+    # concise overview before expandable provenance rather than a JSON wall.
+    summary_block=html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))
+    rows_brief=[('冻结的生产会话',str(source['inventory']['conversations']) if 'conversations' in source['inventory'] else '见来源清单'),
+        ('可回放文字会话',str(len(corpus))),('已开始／完整客户序列已记录',f'{len(started)} / {len(completed)}'),
+        ('其中至少10回合的长对话',str(len(long_completed))),('尚未开始',str(len(corpus)-len(started))),
+        ('AI实际答复／等待人工步骤（含复测）',f'{replies} / {waiting}'),
+        ('50元预算已计费与预留／剩余',f'{summary["task_spend_and_reservations_cny"]:.2f} / {summary["task_remaining_cny"]:.2f} 元'),
+        ('完整响应中位数／P95',f'{summary["median_reply_seconds"]} / {summary["p95_reply_seconds"]} 秒'),
+        ('效果验收／部署','未通过 / 未部署')]
+    brief='<table>'+''.join('<tr><th>'+html.escape(k)+'</th><td>'+html.escape(v)+'</td></tr>' for k,v in rows_brief)+'</table>'
+    page=page.replace('<h2>统计</h2><pre>'+summary_block+'</pre>',
+        '<h2>统计</h2>'+brief+'<details><summary>完整统计、版本与计时口径</summary><pre>'+summary_block+'</pre></details>')
     page += '<h2>开发复核与分层修正</h2><p>以下是开发方对证据的复核，不代表业务签收。不同版本结果不合并成验收通过率。</p><table><tr><th>层面</th><th>观察</th><th>处理</th><th>验证状态</th></tr>'
     page += ''.join('<tr>'+''.join('<td>'+html.escape(item[key])+'</td>' for key in ('layer','evidence','action','verification'))+'</tr>' for item in review['findings'])+'</table>'
     (OUT/'index.html').write_text(page,encoding='utf8')

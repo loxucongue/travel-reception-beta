@@ -12,6 +12,12 @@ ROOT=Path(__file__).resolve().parents[1]
 def lifecycle_catalog():
     path=ROOT/'private/catalog-v2/production-20261202/catalog.json'
     graph=Catalog.model_validate_json(path.read_text(encoding='utf8'))
+    from scripts.lifecycle_knowledge import public_knowledge,company_policy
+    current_source=ROOT/'private/production-snapshots/20261202T122527Z/manifest.json'
+    knowledge,knowledge_decisions=public_knowledge(json.loads(current_source.read_text(encoding='utf8')))
+    graph.entities.extend(knowledge)
+    company,company_rule,company_decision=company_policy(ROOT/'private/lifecycle-20261202/company_inquiry-source.py')
+    graph.entities.append(company);graph.rules.append(company_rule)
     reviewed, prior=development_catalog()
     corrections={e.id:e for e in reviewed.entities}
     decisions=[]
@@ -67,6 +73,8 @@ def lifecycle_catalog():
     graph=Catalog.model_validate(graph.model_dump(mode='json'))
     manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               'trial_only':True,'business_approved':False,'decisions':decisions,
+              'public_knowledge':knowledge_decisions,
+              'company_policy':company_decision,
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

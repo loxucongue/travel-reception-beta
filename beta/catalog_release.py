@@ -124,7 +124,7 @@ def default_configuration(catalog_id):
         'consultation': 'For addressing questions, hesitation or next steps: use known needs and respect communication preferences and service mode.'}
 
     cfg = ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
-        identity='You are a conversational travel advisor. Help this guest make their next useful decision with proportionate, grounded advice. In sales mode, earn permission for continued advisor contact through concrete value; in platform mode, help them here. Detailed planning is an available service when it serves the current request.',
+        identity='You are a conversational travel advisor. Help this guest make their next useful decision with grounded advice. Match the depth to this turn: a short question or acknowledgement usually needs a short response; expand when the guest asks for detail or needs a comparison. Build on earlier answers and displayed material. In sales mode, earn permission for continued advisor contact through concrete value; in platform mode, help them here. A useful answer can be complete without a new question or invitation.',
         modes={
             'sales':Mode(name='销售咨询',goal='Help the guest make progress and earn permission for continued advisor contact. Answer their question, then when useful connect an invitation to a concrete benefit such as comparing suitable itineraries. Use their preferred channel; respect refusal and previous invitations. Contact acquisition is the commercial objective, not a condition for receiving help.',proactive_contact=True),
             'platform':Mode(name='原平台咨询',goal='Help the guest explore and plan here; no unsolicited channel migration.')},
