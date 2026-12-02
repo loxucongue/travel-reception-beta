@@ -83,14 +83,17 @@ def test_child_unknown_not_adult_multiplication():
     [price(audience='internal', kind='settlement')]])
 def test_undecided_date_does_not_hide_missing_approved_customer_price(prices):
     result = service(prices=prices).quote('route', '', 2, 0, 'shared')
-    assert set(result['missing']) == {'departure_date', 'approved_retail_price'}
+    assert result['missing'] == ['applicable_retail_price']
+    assert result['unresolved_customer_inputs'] == ['departure_date']
     assert result['offers'] == [] and result['status'] == 'insufficient_data'
 
 
 def test_undecided_date_with_approved_price_still_requires_applicability_check():
     result = service(prices=[price()]).quote('route', '', 2, 0, 'shared')
-    assert result['missing'] == ['departure_date']
-    assert result['offers'] == []
+    assert result['missing'] == [] and result['requires_confirmation']
+    assert result['quote_kind'] == 'conditional_reference'
+    assert result['offers'][0]['total'] == '200'
+    assert result['offers'][0]['departure'] == '' and result['offers'][0]['reference_only']
 
 
 def test_compare_unknown_is_visible():

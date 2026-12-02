@@ -1,0 +1,62 @@
+"""Frozen source migration plus explicit engineering-only rehearsal decisions."""
+import hashlib
+import json
+from pathlib import Path
+from beta.catalog import Catalog
+from scripts.development_catalog import development_catalog
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def lifecycle_catalog():
+    path=ROOT/'private/catalog-v2/production-20261202/catalog.json'
+    graph=Catalog.model_validate_json(path.read_text(encoding='utf8'))
+    reviewed, prior=development_catalog()
+    corrections={e.id:e for e in reviewed.entities}
+    decisions=[]
+    known={e.id for e in graph.entities}
+    # Older extracts only supply missing source-backed day modules. Do not
+    # replace current product records with an earlier release wholesale.
+    for old in reviewed.entities:
+        if old.id not in known:
+            graph.entities.append(old.model_copy(deep=True));known.add(old.id)
+    for e in graph.entities:
+        if e.status in ('retired','conflict'):continue
+        e.status='approved'
+        old=corrections.get(e.id)
+        overrides={f.id:f for f in old.facts} if old else {}
+        for index,f in enumerate(e.facts):
+            corrected=overrides.get(f.id)
+            if corrected and any(s.source_id=='development-assumptions-20261129' for s in corrected.evidence):
+                decisions.append({'entity':e.id,'fact':f.id,'before':f.model_dump(mode='json'),
+                                  'after':corrected.model_dump(mode='json'),'basis':'prior_test_assumption_not_supplier_approval'})
+                e.facts[index]=corrected.model_copy(deep=True)
+            elif f.status=='imported':f.status='approved'
+        if old:
+            existing={f.id for f in e.facts}
+            for f in old.facts:
+                if f.id not in existing and any(s.source_id=='development-assumptions-20261129' for s in f.evidence):
+                    e.facts.append(f.model_copy(deep=True))
+            if not e.module_ids and old.module_ids:
+                e.module_ids=list(old.module_ids)
+                decisions.append({'entity':e.id,'basis':'source-backed prior day modules','modules':e.module_ids})
+    for p in graph.prices:
+        if p.status=='imported' and p.audience=='customer' and p.kind=='retail':
+            p.status='approved'
+            if p.eligibility:p.eligibility.status='approved'
+            if p.calculation:p.calculation.status='approved'
+            # Unstructured conditions deliberately continue to require review
+            # in the quote tool; setting trial status is not arithmetic logic.
+    for intro in graph.introductions:
+        if intro.status=='imported':intro.status='approved'
+    # Unknown image location/permission stays unknown. Text-only or partial
+    # introduction is recorded as incomplete, never as verified delivery.
+    graph=Catalog.model_validate(graph.model_dump(mode='json'))
+    manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+              'trial_only':True,'business_approved':False,'decisions':decisions,
+              'routes':[e.id for e in graph.entities if e.kind=='route'],
+              'limitations':['Status approval is an isolated engineering test assumption.',
+                             'Current source product facts are not independently supplier-verified.',
+                             'Unknown material provenance is not promoted to approved.',
+                             'Imported financial terms/rules remain unapproved.']}
+    return graph,manifest

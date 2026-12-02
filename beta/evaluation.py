@@ -39,6 +39,7 @@ async def assess_case(provider_factory,profile,case,fixture,outputs,snapshot):
     from beta.structured import generate
     from beta.evaluation_evidence import assessment_view
     from beta.catalog_runtime import prompt
+    from beta.evidence_projection import compact_evidence
     payload={"reception_context":prompt(snapshot,case['mode']),
              "rubric":case["rubric"],"preconditions":fixture,**assessment_view(outputs),
              "communication_expectation":{"scenario_language":case.get('language'),
@@ -49,7 +50,7 @@ async def assess_case(provider_factory,profile,case,fixture,outputs,snapshot):
                  "model_authored":"Tool arguments, present card reasons and plan assumptions remain model-authored claims. A successful tool operation does not verify their meaning.",
                  "verification":"Check model-authored claims against independently retrieved facts for the same product. Repetition in a tool result is not corroboration."},
              "release_digest":snapshot["digest"]}
-    return (await generate(provider_factory(profile),ASSESSMENT_PROMPT,payload,
+    return (await generate(provider_factory(profile),ASSESSMENT_PROMPT,compact_evidence(payload),
                            Verdict.model_json_schema(),Verdict,1800)).model_dump()
 
 
@@ -88,6 +89,14 @@ async def evaluate(sessions, job_id, provider_factory=Provider):
 
 async def _evaluate(sessions, job_id, provider_factory=Provider):
     suite = load_suite()
+    from datetime import datetime
+    for case in suite:
+        times=case.get('turn_times')
+        if times is not None:
+            if len(times)!=len(case['turns']):raise ValueError('One source time is required per customer turn')
+            parsed=[datetime.fromisoformat(value) for value in times]
+            if any(t.tzinfo is None for t in parsed) or parsed!=sorted(parsed):
+                raise ValueError('Source turn times must be timezone-aware and ordered')
     with sessions() as db:
         job = db.get(Job, job_id)
         release = db.get(Record, job.payload["release_id"])
@@ -121,6 +130,8 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
         # Yield between cases; reception jobs have scheduling priority.
         while True:
             with sessions() as db:
+                if db.get(Job, job_id).status != 'running':
+                    return
                 pending = db.scalar(select(Job.id).where(Job.kind == "reception", Job.status.in_(["queued", "running"])).limit(1))
             if pending is None:
                 break
@@ -144,7 +155,7 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 from beta.domain import Customer,TripNeeds
                 customer=put(db,'customer',Customer().model_dump(mode='json'),owner='evaluation:'+job_id)
                 trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner='evaluation:'+job_id)
-                s = put(db, "session", {"release_id": release_id, "mode": case["mode"], "needs": {}, "evaluation": job_id,'trip_id':trip.id}, owner="evaluation:" + job_id)
+                s = put(db, "session", {"release_id": release_id, "mode": case["mode"], "needs": {}, "evaluation": job_id,'trip_id':trip.id,'case_id':case['id']}, owner="evaluation:" + job_id)
                 customer.payload={**customer.payload,'trip_ids':[trip.id]}
                 trip.payload={**trip.payload,'conversation_ids':[s.id]}
                 sid = s.id
@@ -157,16 +168,43 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             if failure or turn_index < sum("input" in output for output in outputs):
                 continue
             with sessions() as db:
+                if db.get(Job,job_id).status != 'running':
+                    return  # Completed turns stay durable; do not begin another paid action.
+            if case.get('run_background'):
+                try:
+                    from beta.evaluation_background import run_background
+                    await run_background(sessions,job_id,key,sid,case['turn_times'][turn_index],outputs,provider_factory)
+                except BudgetExhausted as exc:
+                    pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc)
+                    return
+                except Exception as exc:
+                    failure='Background '+type(exc).__name__+': '+str(exc)[:180]
+                    break
+            with sessions() as db:
                 s = db.get(Record, sid)
                 s.revision += 1
                 m = put(db, "message", {"role": "user", "content": turn}, owner=sid)
                 j = Job(kind="evaluation_turn", dedup_key=uid(), owner=sid, status="running", payload={"revision": s.revision, "message_id": m.id})
                 db.add(j); db.flush()
+                if case.get('run_background') and s.payload.get('handoff'):
+                    # Preserve the remaining customer tape without overriding
+                    # human ownership or pretending an AI answer was produced.
+                    j.status='cancelled'
+                    j.result={'action':'awaiting_human','reason':'rehearsal_handoff_active','sent':False}
+                    outputs.append(collect_turn(db,j.id,sid,turn))
+                    save(db,key,job_id,dialogue=outputs,pending=None)
+                    db.commit()
+                    continue
                 save(db, key, job_id, pending={"kind":"turn", "job_id":j.id, "input":turn})
                 db.commit()
                 turn_id = j.id
             try:
-                await reception(sessions, turn_id, provider_factory)
+                from beta.business_clock import frozen_business_time, business_now
+                from zoneinfo import ZoneInfo
+                clock=(datetime.fromisoformat(case['turn_times'][turn_index]).astimezone(ZoneInfo(snapshot['config']['policy']['timezone']))
+                       if case.get('turn_times') else business_now())
+                with frozen_business_time(clock):
+                    await reception(sessions, turn_id, provider_factory)
             except BudgetExhausted as exc:
                 pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc,turn_id)
                 return
@@ -183,6 +221,18 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 outputs.append(collect_turn(db, turn_id, sid, turn))
                 save(db, key, job_id, dialogue=outputs, pending=None)
                 db.commit()
+        with sessions() as db:
+            if db.get(Job,job_id).status != 'running':
+                return
+        if failure is None and case.get('run_background'):
+            try:
+                from beta.evaluation_background import run_background
+                await run_background(sessions,job_id,key,sid,case.get('end_time') or case['turn_times'][-1],outputs,provider_factory)
+            except BudgetExhausted as exc:
+                pause_for_budget(sessions,job_id,case,repeat,sid,outputs,exc)
+                return
+            except Exception as exc:
+                failure='Background '+type(exc).__name__+': '+str(exc)[:180]
         if failure is None:
             from datetime import timedelta
             from beta.business_clock import business_now, frozen_business_time
@@ -237,6 +287,9 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 failure='Evaluator '+type(exc).__name__+': '+str(exc)[:150]
         result = {"case_id": case["id"], "held_out": case["held_out"], "repeat": repeat, "session_id": sid,
             "fixture": fixture, "dialogue": outputs, "failure": failure, "model_assessment": verdict,
+            'customer_turns_expected':len(case['turns']),
+            'customer_turns_recorded':sum('input' in t for t in outputs),
+            'awaiting_human_turns':sum(t.get('terminal_action')=='awaiting_human' for t in outputs),
             "replay_scope": case.get('replay_scope')}
         results.append(result)
         with sessions() as db:

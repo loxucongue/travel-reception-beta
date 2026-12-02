@@ -102,7 +102,7 @@ class CheckPlan(Arguments):
 class UpdateTrip(Arguments):
     field: TripField
     topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
-    value: Any = Field(None, description='For known duration use integer days (9, not "9 days"); known party_size uses an integer person count, both 1–365. Known budget is {amount, currency, unit}; selected_route is a catalogue route ID. Other fields retain the sourced value. Known/inferred require a non-null value; undecided/declined may be null.')
+    value: Any = Field(None, description='For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count: do not select an endpoint for memory or a definitive quote. A conditional price example must be labelled as an assumption, not a confirmed need. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. Other fields retain the sourced value. Known/inferred require a non-null value; undecided/declined may be null.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str
     quote: str = Field(min_length=1)
@@ -134,11 +134,11 @@ class Followup(Arguments):
 
 
 CONTRACTS = {
-    'calculate_dates': (DateDifference, 'Calculate elapsed calendar days between two explicit ISO dates. Do not invent a day when the customer only supplied a month.'),
+    'calculate_dates': (DateDifference, 'Calculate elapsed days and inclusive calendar-day count between two explicit ISO dates. These are different measures, neither proves booked nights. Do not invent a day when the customer only supplied a month.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use dimension itinerary for day-by-day schedules and shared/different documented activities. Each dimension retains all sourced entries; missing values remain unknown. Interpret source evidence, not assumptions about overnight altitude or travel time.'),
-    'quote': (Quote, 'Calculate only applicable approved retail fares. Returned total is fare only, not all trip expenditure. Financial terms are separately reviewed information, not automatically added charges or discounts. No date or unknown child pricing returns missing information; never substitute an adult total.'),
+    'quote': (Quote, 'Calculate only applicable approved retail fares. With no departure date, return conditional reference offers with validity and applicability, not a selected or confirmed departure. Returned total is fare only, not all trip expenditure. Financial terms are separately reviewed information, not automatically added charges or discounts. Unknown child pricing remains missing; never substitute an adult total.'),
     'present': (Present, 'Render recommendation/comparison/itinerary cards or a configured ordered introduction for one route. Read available_introductions first. Choose a full introduction when the conversation calls for it; a local question or comparison alone does not require it. Already recorded introductions are not repeated. Factual fields come from approved records; reasons are model recommendations, not verified product facts.'),
     'revise_plan': (RevisePlan, 'Create or locally change a reference plan. Bind relevant recorded customer needs; update_constraints refreshes selected needs without altering itinerary items. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
@@ -164,8 +164,11 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
     ids=args.get('ids',args.get('entity_ids',[])) or ([args['product_id']] if args.get('product_id') else [])
     if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
-        return {'status':'success', 'days':(args['end']-args['start']).days,
-                'start':args['start'].isoformat(), 'end':args['end'].isoformat()}
+        elapsed = (args['end']-args['start']).days
+        return {'status':'success', 'days':elapsed, 'days_basis':'elapsed_calendar_days',
+                'inclusive_calendar_days':elapsed+1 if elapsed>=0 else None,
+                'start':args['start'].isoformat(), 'end':args['end'].isoformat(),
+                'interpretation':'Inclusive count includes both start and end date. Neither count proves included accommodation nights or departure availability.'}
     if name == 'load_skill':
         method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
         if method:

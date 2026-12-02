@@ -36,7 +36,25 @@ def test_notice_exact_boundary_and_wrong_weekday():
 
 def test_excluded_date_and_unknown_date_are_distinct():
     assert quote(graph(excluded_dates=['2027-03-20']),'2027-03-20')['status']=='not_applicable'
-    assert quote(graph(),None)['missing']==['departure_date']
+    reference=quote(graph(),None)
+    assert reference['unresolved_customer_inputs']==['departure_date']
+    assert reference['quote_kind']=='conditional_reference' and reference['offers']
+
+
+def test_reference_checks_notice_weekdays_children_and_source_privacy():
+    g=graph(weekdays=[0],minimum_notice_days=30)
+    assert not quote(g,None,date(2027,3,20))['offers']
+    # Validity ends on a Saturday, while all eligible Mondays are excluded.
+    g=graph(weekdays=[0],excluded_dates=['2027-03-22','2027-03-29','2027-04-05'])
+    assert not quote(g,None)['offers']
+    g=graph(weekdays=[0]);g.prices[0].eligibility.evidence[0].quote='private-adjacent-cell'
+    import json
+    result=quote(g,None)
+    assert result['offers'] and 'private-adjacent-cell' not in json.dumps(result)
+    assert not CatalogService(g,date(2027,2,1)).quote('r','',2,1,'shared')['offers']
+    for status in ('imported','conflict','retired'):
+        g.prices[0].status=status
+        assert not quote(g,None)['offers']
 
 
 def test_unapproved_eligibility_never_executes_or_publishes():

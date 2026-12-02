@@ -96,6 +96,31 @@ def test_summary_repairs_invalid_source_once(store):
         assert db.get(Job,jid).result['task_model_spec']['thinking']=='disabled'
 
 
+def test_customer_summary_excludes_advisor_inventions_and_cannot_cite_them(store):
+    with store() as db:
+        release=put(db,'release',compile_catalog_release(default_configuration('catalog'), {}))
+        session=put(db,'session',{'release_id':release.id})
+        customer=put(db,'message',{'role':'user','content':'2 to 3 guests; dates undecided'},owner=session.id)
+        advisor=put(db,'message',{'role':'assistant','content':'Confirmed three guests on June 23'},owner=session.id)
+        job=Job(kind='summary',dedup_key='customer-only',owner=session.id,status='running',payload={'revision':session.revision})
+        db.add(job);db.commit();jid,sid,mid,aid=job.id,session.id,customer.id,advisor.id
+    class Fake:
+        calls=0
+        def __init__(self,_):pass
+        async def stream(self,system,messages,*args):
+            payload=json.loads(messages[0]['content'])
+            assert all(e['role']=='user' for e in payload['recent_events'])
+            assert 'June 23' not in json.dumps(payload)
+            Fake.calls+=1
+            yield {'type':'text','text':json.dumps({'summary':'2 to 3 guests; dates undecided',
+                'event_ids':[aid if Fake.calls==1 else mid]})}
+    asyncio.run(summarize(store,jid,Fake))
+    assert Fake.calls==2
+    with store() as db:
+        summary=db.get(Record,sid).payload['summary']
+        assert summary['event_ids']==[mid] and summary['summary_scope']=='customer_events_only'
+
+
 def test_learning_test_variants_cannot_contain_scripted_answers():
     from beta.learning import Variant
     with pytest.raises(ValueError):

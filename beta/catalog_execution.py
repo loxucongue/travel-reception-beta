@@ -1,12 +1,12 @@
 """Version-checked state changes. Reads run outside this transaction and are recorded centrally."""
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import select
 from beta.catalog import PlanItem, TravelPlan
 from beta.catalog_actions import CONTRACTS, PURE_READS, NeedReference, read_call
 from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
 from beta.business_clock import business_now
-from beta.domain import Claim, Evidence, TripNeeds
+from beta.domain import Claim, CountRange, Evidence, TripNeeds
 from beta.communication import CommunicationState, followup_block_reason
 
 
@@ -81,8 +81,11 @@ class CatalogExecutor:
             if bool(args['topic']) != grouped: raise ValueError('Topic is only required for interests and concerns')
             value = args['value']
             if args['state'] == 'known':
-                if args['field'] in ('party_size','duration') and (type(value) is not int or not 1 <= value <= 365):
-                    raise ValueError('Known counts must be positive integers')
+                if args['field'] in ('party_size','duration'):
+                    if isinstance(value,dict):
+                        value = CountRange.model_validate(value).model_dump()
+                    elif type(value) is not int or not 1 <= value <= 365:
+                        raise ValueError('Known counts require an integer or explicit min/max bounds')
                 if args['field'] == 'budget' and (not isinstance(value,dict) or set(value) != {'amount','currency','unit'}):
                     raise ValueError('Budget needs amount, currency and unit')
                 if args['field'] == 'selected_route' and (value not in service.entities or service.entities[value]['kind'] != 'route'):
@@ -225,7 +228,7 @@ class CatalogExecutor:
                 return {'status':'not_applicable','reason':'followup_already_pending'}
             task={**args,'status':'pending','source_revision':session.revision,'rehearsal_only':True}
             session.payload={**session.payload,'followup':task}
-            db.add(Job(kind='followup',owner=session.id,status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled',available_at=when,
+            db.add(Job(kind='followup',owner=session.id,status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled',available_at=when.astimezone(timezone.utc),
                        dedup_key='followup:'+session.id+':'+str(session.revision),payload={'revision':session.revision,'purpose':args['purpose']}))
             return {'status':'success',**task}
         if name == 'handoff':

@@ -22,7 +22,8 @@ def reserve(profile, amount=None):
         if not budget or not budget.payload.get("approved"):
             raise ValueError("Paid model budget has not been approved")
         spent = float(budget.payload.get("reserved_cny", 0))
-        if spent + amount > float(budget.payload["limit_cny"]):
+        limit = min(float(budget.payload['limit_cny']),float(profile.get('cumulative_task_ceiling_cny',budget.payload['limit_cny'])))
+        if spent + amount > limit:
             raise BudgetExhausted("Model budget exhausted; no request sent")
         budget.payload = {**budget.payload, "reserved_cny": spent + amount}
         r = put(db, "cost", {"reserved_cny": amount, "model": profile["model"], "status": "reserved"})

@@ -39,3 +39,11 @@ def test_method_is_guidance_and_failed_or_partial_tool_data_survives():
     assert view['tool_records'][1]['model_arguments'] == 'malformed'
     assert view['tool_records'][1]['result']['status'] == 'technical_failure'
     assert view['dialogue'][1]['available_tool_refs'] == ['tool-1', 'tool-2']
+
+
+def test_scoring_view_keeps_completion_state_without_repeating_usage_metadata():
+    outputs=[{'input':'Thanks', 'output':'Welcome', 'metrics':{
+        'completion_scope':'budget_limited', 'usage':[{'prompt_tokens':50000}]}}]
+    view=assessment_view(outputs)
+    assert view['dialogue'][0]['completion_scope']=='budget_limited'
+    assert 'usage' not in str(view) and outputs[0]['metrics']['usage']

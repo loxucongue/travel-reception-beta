@@ -43,6 +43,11 @@ def recover_pending(db, key, parent_id):
         output = collect_turn(db, job.id, row.payload['session_id'], pending['input'])
         save(db, key, parent_id, dialogue=[*row.payload['dialogue'], output], pending=None)
         return True
+    if job and pending['kind']=='background' and job.status in ('completed','cancelled','evaluation_pending'):
+        from beta.evaluation_background import collect_background
+        output=collect_background(db,job.id,row.payload['session_id'],pending['event'],pending['business_time'])
+        save(db,key,parent_id,dialogue=[*row.payload['dialogue'],output],pending=None)
+        return True
     if (job and pending['kind'] == 'followup'
             and job.status in ('completed', 'cancelled', 'evaluation_pending')):
         event = pending['event']

@@ -21,6 +21,21 @@ class Evidence(Document):
     source_kind: Literal['customer_event','advisor_event','business_document','legacy_release','operator_review']
 
 
+class CountRange(BaseModel):
+    """Customer-stated bounds, not a chosen count or a price input."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    min: int | None = Field(None, ge=1, le=365)
+    max: int | None = Field(None, ge=1, le=365)
+
+    @model_validator(mode='after')
+    def ordered(self):
+        if self.min is None and self.max is None:
+            raise ValueError('At least one count bound is required')
+        if self.min is not None and self.max is not None and self.min > self.max:
+            raise ValueError('Count bounds must be ordered')
+        return self
+
+
 class Claim(Document):
     value: Any=None
     state: Literal['unknown','known','undecided','declined','inferred','superseded']='unknown'

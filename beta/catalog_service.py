@@ -1,5 +1,5 @@
 """Pure catalogue operations. No DB, session mutations or language-specific branching."""
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 import json
 import re
@@ -200,22 +200,15 @@ class CatalogService:
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
         if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')
-        if not departure:
-            missing = ['departure_date']
-            if not any(p.product_id == product_id and p.audience == 'customer'
-                       and p.kind == 'retail' and p.status == 'approved'
-                       for p in self.catalog.prices):
-                missing.append('approved_retail_price')
-            return {'status': 'insufficient_data', 'missing': missing, 'offers': [],
-                    'scope':'Missing customer input and missing approved price data are distinct; supplying a date alone does not guarantee an applicable offer.'}
-        day = date.fromisoformat(departure)
-        if day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
+        day = date.fromisoformat(departure) if departure else None
+        if day and day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
         offers, missing, inapplicable = [], set(), []
         for p in self.catalog.prices:
             if p.product_id != product_id or p.audience != 'customer' or p.kind != 'retail' or p.status != 'approved': continue
             if not p.valid_from or not p.valid_until:
                 missing.add('price_validity'); continue
-            if not p.valid_from <= day <= p.valid_until: continue
+            if day and not p.valid_from <= day <= p.valid_until: continue
+            if not day and p.valid_until < self.today: continue
             if p.group_type != group_type: continue
             if p.party_min is None or p.party_max is None:
                 missing.add('party_conditions'); continue
@@ -232,14 +225,26 @@ class CatalogService:
                 if eligibility.status != 'approved':
                     missing.add('approved_price_eligibility'); continue
                 reasons = []
-                if eligibility.weekdays and day.weekday() not in eligibility.weekdays:
+                if day and eligibility.weekdays and day.weekday() not in eligibility.weekdays:
                     reasons.append('departure_weekday')
-                if (day - self.today).days < eligibility.minimum_notice_days:
+                if day and (day - self.today).days < eligibility.minimum_notice_days:
                     reasons.append('minimum_notice_days')
-                if day in eligibility.excluded_dates:
+                if day and day in eligibility.excluded_dates:
                     reasons.append('excluded_date')
                 if reasons:
                     inapplicable.append({'offer_id': p.id, 'reasons': reasons})
+                    continue
+            if not day:
+                # Existence of an eligible reference date is arithmetic, not a
+                # customer selection or live departure/inventory confirmation.
+                first = max(p.valid_from, self.today + timedelta(days=eligibility.minimum_notice_days if eligibility else 0))
+                last = p.valid_until
+                excluded = set(eligibility.excluded_dates) if eligibility else set()
+                weekdays = eligibility.weekdays if eligibility else []
+                probe = first
+                while probe <= last and ((weekdays and probe.weekday() not in weekdays) or probe in excluded):
+                    probe += timedelta(days=1)
+                if probe > last:
                     continue
             if p.amount is None or p.unit not in ('person', 'group'):
                 missing.add('amount_or_unit'); continue
@@ -250,8 +255,17 @@ class CatalogService:
                                'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
                            'adjustments_already_included': True,
+                           'reference_only': day is None,
+                           'valid_from':p.valid_from.isoformat(), 'valid_until':p.valid_until.isoformat(),
+                           'eligibility':{'weekdays':eligibility.weekdays,
+                               'minimum_notice_days':eligibility.minimum_notice_days,
+                               'excluded_dates':[d.isoformat() for d in eligibility.excluded_dates],
+                               'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in eligibility.evidence]} if eligibility else None,
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+                'quote_kind':'dated_fare' if day else 'conditional_reference',
+                'requires_confirmation':not bool(day), 'unresolved_customer_inputs':[] if day else ['departure_date'],
+                'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
                 'missing': sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price'])),
                 'inapplicable': inapplicable, 'booking': False,
                 'financial_terms':self.entities.get(product_id,{}).get('financial_terms',[]),

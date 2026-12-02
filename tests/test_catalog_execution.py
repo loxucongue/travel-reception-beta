@@ -111,6 +111,35 @@ def test_typed_needs_and_source_evidence(context):
     with pytest.raises(ValueError): execute(context,'update_trip',{**args,'quote':'six'},'wrong-source')
 
 
+def test_customer_count_range_survives_plan_and_later_exact_correction(context):
+    factory,_=context
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'2 to 3 people, at most 10 days'},owner='session',id='bounds')
+        db.commit()
+    args={'field':'party_size','state':'known','source_id':'bounds','quote':'2 to 3 people','value':{'min':2,'max':3}}
+    assert execute(context,'update_trip',args,'range')['claim']['value']=={'min':2,'max':3}
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a'],'bind_needs':[{'field':'party_size'}]},'range-plan')['plan']
+    assert plan['constraints']['party_size']['value']=={'min':2,'max':3}
+    assert execute(context,'update_trip',{'field':'duration','state':'known','source_id':'bounds',
+        'quote':'at most 10 days','value':{'min':None,'max':10}},'duration-range')['claim']['value']=={'min':None,'max':10}
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'Now confirmed, two people.'},owner='session',id='exact')
+        db.commit()
+    execute(context,'update_trip',{**args,'source_id':'exact','quote':'two people','value':2},'exact-count')
+    check=execute(context,'check_plan',{'plan_id':plan['id']},'check-range')
+    assert check['needs_reassessment']
+    assert check['customer_conditions'][0]['saved']['value']=={'min':2,'max':3}
+    assert check['customer_conditions'][0]['current']['value']==2
+
+
+@pytest.mark.parametrize('value',[{'min':3,'max':2},{'min':None,'max':None},{'min':True,'max':3},{'min':'2','max':3},{'min':0,'max':3}])
+def test_invalid_count_bounds_do_not_mutate_needs(context,value):
+    with pytest.raises(ValueError):
+        execute(context,'update_trip',{'field':'party_size','state':'known','source_id':'message','quote':'3 adults','value':value})
+    factory,_=context
+    with factory() as db:assert db.get(Record,'trip').payload['party_size']['state']=='unknown'
+
+
 def test_plan_binds_selected_customer_needs_and_reports_later_changes(context):
     execute(context,'update_trip',{'field':'party_size','value':3,'state':'known',
         'source_id':'message','quote':'3 adults'},'record-three')

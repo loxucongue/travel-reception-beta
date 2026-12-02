@@ -16,6 +16,9 @@ def assessment_view(outputs):
     dialogue, records, seen = [], [], {}
     for turn_number, original in enumerate(outputs, 1):
         turn = deepcopy(original)
+        metrics = turn.pop('metrics', {})
+        if metrics.get('completion_scope'):
+            turn['completion_scope'] = metrics['completion_scope']
         refs = list(seen.values())
         for tool in turn.pop('tool_evidence', []):
             encoded = json.dumps(tool, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
