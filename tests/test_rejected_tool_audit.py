@@ -22,7 +22,12 @@ def test_failed_calls_preserve_input_and_result_without_changing_customer_state(
                 yield {'type':'tool','id':'rejected','name':name,
                        'arguments':arguments if isinstance(arguments,str) else json.dumps(arguments)}
             else:
-                assert json.loads(messages[-1]['content'])['status'] in ('technical_failure','not_applicable')
+                result=json.loads(messages[-1]['content'])
+                if name=='update_communication':
+                    assert result['status']=='invalid_arguments'
+                    assert result['code']=='invalid_customer_source' and result['state_changed'] is False
+                else:
+                    assert result['status'] in ('technical_failure','not_applicable')
                 yield {'type':'text','text':'We can keep talking here.'}
     asyncio.run(reception(store,jid,Model))
     with store() as db:

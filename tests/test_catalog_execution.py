@@ -53,7 +53,8 @@ def test_source_excerpt_error_is_repairable_without_weakening_provenance(context
         foreign_id=foreign.id;db.commit()
     with pytest.raises(ValueError) as other:
         execute(context,'update_trip',{**args,'source_id':foreign_id},'cross-session')
-    assert not hasattr(other.value,'tool_result')
+    assert other.value.tool_result['code']=='invalid_customer_source'
+    assert 'Private other conversation' not in str(other.value.tool_result)
     corrected=execute(context,'update_trip',{**args,'quote':'We are 3 adults'},'corrected')
     assert corrected['status']=='success' and corrected['claim']['value']==3
 
@@ -272,3 +273,54 @@ def test_undecided_need_can_keep_null_value_with_source(context):
         'source_id':'message','quote':'Please replace day two.'},'undecided')
     assert result['claim']['value'] is None
     assert result['claim']['state']=='undecided'
+
+
+def test_date_alternatives_survive_reopen_and_explicit_correction(context):
+    factory,_=context
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'2027年9月或10月，还没决定'},owner='session',id='choices')
+        db.commit()
+    args={'field':'dates','state':'undecided','source_id':'choices','quote':'2027年9月或10月',
+        'date_choices':{'alternatives':[{'year':2027,'month':9},{'year':2027,'month':10}]}}
+    saved=execute(context,'update_trip',args,'save-choices')['claim']
+    assert [d['month'] for d in saved['value']['alternatives']]==[9,10]
+    assert all(d['day'] is None for d in saved['value']['alternatives'])
+    with factory() as db:
+        assert db.get(Record,'trip').payload['dates']==saved
+        put(db,'message',{'role':'user','content':'改成2027年10月8日'},owner='session',id='correction')
+        db.commit()
+    corrected=execute(context,'update_trip',{'field':'dates','state':'known','source_id':'correction',
+        'quote':'2027年10月8日','date_choices':{'alternatives':[{'year':2027,'month':10,'day':8}]}},'correct-date')['claim']
+    assert corrected['value']['alternatives']==[{'year':2027,'month':10,'day':8}]
+    with factory() as db:
+        changes=list(db.scalars(select(Record).where(Record.kind=='need_change')))
+        assert len(changes)==2
+        assert any(c.payload['before']==saved for c in changes)
+    with pytest.raises(ValueError,match='Older evidence'):
+        execute(context,'update_trip',args,'stale-date')
+
+
+@pytest.mark.parametrize('choices',[
+    [{'year':2027,'month':2,'day':29}], [{'month':13}],
+    [{'month':9},{'month':9}], [], [{'month':'9'}]])
+def test_invalid_date_choices_never_write(context,choices):
+    with pytest.raises(ValueError):
+        execute(context,'update_trip',{'field':'dates','state':'undecided','source_id':'message',
+            'quote':'We are 3 adults.','date_choices':{'alternatives':choices}})
+    with context[0]() as db:
+        assert db.get(Record,'trip').payload['dates']['state']=='unknown'
+
+
+def test_source_failure_does_not_disclose_record_existence(context):
+    from beta.catalog_execution import InvalidCustomerSource
+    with context[0]() as db:
+        put(db,'message',{'role':'user','content':'secret'},owner='foreign',id='foreign')
+        put(db,'message',{'role':'assistant','content':'not customer'},owner='session',id='assistant')
+        db.commit()
+    outcomes=[]
+    for source in ('nonexistent','foreign','assistant'):
+        with pytest.raises(InvalidCustomerSource) as caught:
+            execute(context,'update_trip',{'field':'party_size','state':'known','value':3,
+                'source_id':source,'quote':'secret'},'call-'+source)
+        outcomes.append(caught.value.tool_result)
+    assert outcomes[0]==outcomes[1]==outcomes[2]

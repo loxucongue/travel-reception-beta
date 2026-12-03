@@ -86,7 +86,7 @@ def test_disabled_skills_removed_and_release_snapshot_frozen():
     assert snapshot['config']['identity']!='changed'
 
 
-@pytest.mark.parametrize('problem',['missing_value','source_excerpt'])
+@pytest.mark.parametrize('problem',['missing_value','source_excerpt','source_id'])
 def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
     engine=create_engine('sqlite:///'+str(tmp_path/'repair.db'))
     Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
@@ -107,15 +107,20 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
             if self.round==1:
                 if problem=='source_excerpt':
                     args.update(value='Accommodation matters',quote='I want a nice hotel')
+                elif problem=='source_id':
+                    args.update(value='Accommodation matters',source_id='invented-id')
                 yield {'type':'tool','id':'a','name':'update_trip','arguments':json.dumps(args)}
             elif self.round==2:
                 result=json.loads(messages[-1]['content'])
                 if problem=='missing_value':
                     assert result['status']=='technical_failure' and 'explicit value' in result['reason']
-                else:
+                elif problem=='source_excerpt':
                     assert result['status']=='invalid_arguments'
                     assert result['source_excerpt']=='I care about accommodation.'
                     assert result['state_changed'] is False
+                else:
+                    assert result['code']=='invalid_customer_source'
+                    assert result['retryable'] is True and result['state_changed'] is False
                 with sessions() as db:
                     assert db.get(Record,'t').payload['concerns']=={}
                 args['value']='Accommodation matters'

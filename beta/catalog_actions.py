@@ -4,6 +4,7 @@ from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
+from beta.domain import TravelDateChoices
 
 
 class Arguments(BaseModel):
@@ -26,6 +27,7 @@ class Search(Arguments):
 
 class Read(Arguments):
     ids: list[str] = Field(min_length=1, max_length=12)
+    departure: date | None = Field(None, description='Optional exact date to check against each product documented operating conditions. Omit for an unspecified month; never invent a day. The check does not confirm inventory or a price.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Optional exact available_dimensions keys from search. Empty reads full details; choose relevant keys for a focused question. Use itinerary only when day-by-day information is useful.')
 
@@ -106,10 +108,18 @@ class UpdateTrip(Arguments):
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str
     quote: str = Field(min_length=1)
+    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only: preserve customer alternatives, e.g. {alternatives:[{year:2027,month:9},{year:2027,month:10}]}. Omitted year/day stays unknown. Supply this instead of value for month/day alternatives, with state undecided while comparing. A later correction replaces the choices; do not erase candidates just because the guest has not decided.')
 
     @model_validator(mode='after')
     def recorded_value(self):
-        if self.state in ('known', 'inferred') and self.value is None:
+        if self.date_choices is not None:
+            if self.field!='dates' or self.value is not None:
+                raise ValueError('date_choices is for dates only and replaces value')
+            if self.state=='declined':
+                raise ValueError('Declined date disclosure cannot contain alternatives')
+            if self.state=='known' and len(self.date_choices.alternatives)>1:
+                raise ValueError('Multiple departure alternatives remain undecided or inferred')
+        if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None:
             raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
         return self
 

@@ -36,6 +36,32 @@ class CountRange(BaseModel):
         return self
 
 
+class TravelDateOption(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    year: int | None = Field(None, ge=1900, le=2200, strict=True)
+    month: int = Field(ge=1, le=12, strict=True)
+    day: int | None = Field(None, ge=1, le=31, strict=True)
+
+    @model_validator(mode='after')
+    def valid_date(self):
+        if self.day is not None:
+            date(self.year or 2000, self.month, self.day)
+        return self
+
+
+class TravelDateChoices(BaseModel):
+    """Alternatives are data, not a program-selected departure."""
+    model_config = ConfigDict(extra='forbid')
+    alternatives: list[TravelDateOption] = Field(min_length=1, max_length=24)
+
+    @model_validator(mode='after')
+    def unique(self):
+        keys=[(v.year,v.month,v.day) for v in self.alternatives]
+        if len(keys)!=len(set(keys)):
+            raise ValueError('Duplicate date alternatives')
+        return self
+
+
 class Claim(Document):
     value: Any=None
     state: Literal['unknown','known','undecided','declined','inferred','superseded']='unknown'

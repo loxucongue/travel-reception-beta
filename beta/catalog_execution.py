@@ -21,6 +21,17 @@ class SourceExcerptMismatch(ValueError):
             'correction':'Use an exact span of this customer message, preserving its characters and line breaks. If another message supports the need, use that message ID; read_history can retrieve earlier statements. A matching quote verifies provenance, not whether your interpretation is correct.'}
 
 
+class InvalidCustomerSource(ValueError):
+    def __init__(self):
+        super().__init__('Source must be a customer message in this conversation')
+        # Identical result for nonexistent, foreign and assistant IDs. Never
+        # disclose whether another conversation's record exists.
+        self.tool_result={'status':'invalid_arguments','code':'invalid_customer_source',
+            'reason':str(self),
+            'retryable':True,'state_changed':False,
+            'correction':'Copy a customer event_id from the supplied conversation or read_history. Do not invent an ID or use an assistant/tool record. No state was changed.'}
+
+
 def recorded_need(trip, ref):
     value=getattr(TripNeeds.model_validate(trip.payload), ref['field'])
     return value.get(ref['topic'],Claim()) if ref['topic'] else value
@@ -89,11 +100,11 @@ class CatalogExecutor:
             if not trip: raise ValueError('Missing trip')
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
-                raise ValueError('Source must be a customer message in this conversation')
+                raise InvalidCustomerSource()
             if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
             grouped = args['field'] in ('interests','concerns')
             if bool(args['topic']) != grouped: raise ValueError('Topic is only required for interests and concerns')
-            value = args['value']
+            value = args['date_choices'] if args.get('date_choices') is not None else args['value']
             if args['state'] == 'known':
                 if args['field'] in ('party_size','duration'):
                     if isinstance(value,dict):
@@ -120,7 +131,7 @@ class CatalogExecutor:
         if name == 'update_communication':
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
-                raise ValueError('Source must be a customer message in this conversation')
+                raise InvalidCustomerSource()
             if args['quote'] not in source.payload['content']:
                 raise SourceExcerptMismatch(source)
             state = CommunicationState.model_validate(session.payload.get('communication', {})).model_dump(mode='json')

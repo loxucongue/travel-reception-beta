@@ -104,7 +104,7 @@ class CatalogService:
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
                 'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions.'}
 
-    def read(self, ids, dimensions=None):
+    def read(self, ids, dimensions=None, departure=None):
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
         dimensions = dimensions or []
         if len(dimensions) > 12 or any(not isinstance(d,str) or not d for d in dimensions):
@@ -126,6 +126,9 @@ class CatalogService:
                 item['coverage']='Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.'
             if entity['kind']=='route' and (not dimensions or 'itinerary' in dimensions):
                 item['itinerary']=self.itinerary(id)
+            if departure is not None:
+                from beta.operating_dates import check_operating_date
+                item['departure_check']=check_operating_date(item['operating_conditions'],departure)
             items.append(item)
         return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',
                 'items': items,
@@ -274,7 +277,10 @@ class CatalogService:
             'approved_price_eligibility':'The eligibility conditions have not been approved.',
             'amount_or_unit':'The price amount or billing unit is incomplete.',
             'applicable_retail_price':'No approved retail fare matches these inputs in the available records; this does not establish that the service is unavailable.'}
+        from beta.operating_dates import check_operating_date
+        operating=[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions']
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+                'departure_check':check_operating_date(operating,day) if day else None,
                 'quote_kind':'dated_fare' if day else 'conditional_reference',
                 'requires_confirmation':not bool(day), 'unresolved_customer_inputs':[] if day else ['departure_date'],
                 'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
@@ -282,7 +288,7 @@ class CatalogService:
                 'missing_details':[{'field':key,'origin':'catalogue_data','meaning':data_gaps[key]} for key in missing_list],
                 'interpretation':'Missing catalogue data is separate from unresolved customer inputs. Existing offers may still be used under their own conditions; repeat requests for a date or party size cannot fill an unreviewed pricing rule.',
                 'inapplicable': inapplicable, 'booking': False,
-                'operating_conditions':[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions'],
+                'operating_conditions':operating,
                 'financial_terms':self.entities.get(product_id,{}).get('financial_terms',[]),
                 'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
                 'financial_terms_included_in_total':False}

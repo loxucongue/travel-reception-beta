@@ -64,7 +64,9 @@ def test_due_event_after_assistant_reply_is_not_customer_memory(tmp_path):
         session=db.get(Record,sid)
         assert db.get(Record,session.payload['trip_id']).payload['party_size']['state']=='unknown'
         trace=db.get(Record,f'{jid}:0:0').payload
-        assert trace['result']['status']=='technical_failure'
+        assert trace['result']['status']=='invalid_arguments'
+        assert trace['result']['code']=='invalid_customer_source'
+        assert trace['result']['state_changed'] is False
         assert 'customer message' in trace['result']['reason']
 
 def test_english_mode_rechecks_policy_at_execution(tmp_path):

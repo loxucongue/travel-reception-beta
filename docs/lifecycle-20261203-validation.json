@@ -1,0 +1,24 @@
+{
+  "status": "candidate_only",
+  "paid_requests_this_turn": 0,
+  "deployment": "not_attempted",
+  "new_contract_compiles": true,
+  "stale_contract_rejected": true,
+  "regression_xml": "output/lifecycle-20261203-tests.xml",
+  "quality_gate": "not_passed_pending_real_model_replay",
+  "remaining": [
+    "Final-answer fidelity to operating conditions",
+    "Semantic preservation of alternatives",
+    "Other routes price-condition conversion",
+    "Unstarted customer lifecycles",
+    "Actual test-server concurrency and UI acceptance"
+  ],
+  "final_regression": {
+    "tests": "430",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "105.719"
+  },
+  "regression_sha256": "3f2f75d280868793e1f7b62902132169290e7ec5070a57ae24c5e2047b643246"
+}
