@@ -1,0 +1,119 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "entries": [
+    {
+      "product": "peach_11d_2027",
+      "retire": [
+        {
+          "id": "route.11.price-0",
+          "sha256": "568f719bfb9d9e2f2ed36f9c30cdb57938393764245858a7964da405c20b1496"
+        },
+        {
+          "id": "route.11.price-1",
+          "sha256": "f6686d49ac6fa1ba21093e7159fb2b850d4593ad5f6455de178bd5face15ad93"
+        },
+        {
+          "id": "route.11.price-2",
+          "sha256": "a7198115fd517ef46106529a4f6a9182b6c3bb328a762efc958d54ba4e3a9660"
+        },
+        {
+          "id": "route.shared.group_offer-0",
+          "sha256": "4ec6b9527c9039221ab3356261094c2fdc90cb7ce8158b3691920e2571ad2626"
+        },
+        {
+          "id": "route.11.price-3",
+          "sha256": "d10e67b4d29a52f3b6c95ab89d5257b7a3eea402a9e0289be6d5370e325f8974"
+        },
+        {
+          "id": "route.11.price-4",
+          "sha256": "a312bf845611f7eebf0616a858b8c0e8696d5540ba06b9774ca5dee47086bb87"
+        }
+      ],
+      "reason": "旧简版价格段落漏掉已发布人数优惠；报价金额以结构化价格与计算为唯一来源。原文保留，非金额的费用范围和单住条件单独保留。测试用途取舍，不等于业务批准。",
+      "facts": [
+        {
+          "id": "peach_11d_2027.fare-included-reviewed",
+          "key": "included",
+          "source": "route.11.price-3",
+          "excerpt": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票"
+        },
+        {
+          "id": "peach_11d_2027.fare-excluded-reviewed",
+          "key": "excluded",
+          "source": "route.11.price-4",
+          "excerpt": "不含：機票、正餐、小費"
+        }
+      ],
+      "terms": [
+        {
+          "id": "peach_11d_2027.single-occupancy",
+          "kind": "room_supplement",
+          "source": "route.11.price-1",
+          "excerpt": "一個人住一間須補單房差人民幣3,200元",
+          "amount": 3200,
+          "currency": "CNY",
+          "unit": "person_trip"
+        }
+      ]
+    },
+    {
+      "product": "peach_9d_2027",
+      "retire": [
+        {
+          "id": "route.9.price-0",
+          "sha256": "05705f79750fa4a5a8882008648afe3a3a4ac709330ff2e4575b21990f75413c"
+        },
+        {
+          "id": "route.shared.group_offer-0",
+          "sha256": "c795991881d6dca71f0731918eb184a33170bea2a1318d52aaf4cc384f3d48bd"
+        }
+      ],
+      "reason": "旧简版价格段落漏掉已发布人数优惠；报价金额以结构化价格与计算为唯一来源。原文保留，非金额的费用范围和单住条件单独保留。测试用途取舍，不等于业务批准。",
+      "facts": [
+        {
+          "id": "peach_9d_2027.fare-included-reviewed",
+          "key": "included",
+          "source": "route.9.price-0",
+          "excerpt": "包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票"
+        },
+        {
+          "id": "peach_9d_2027.fare-excluded-reviewed",
+          "key": "excluded",
+          "source": "route.9.price-0",
+          "excerpt": "不含：機票、正餐、小費"
+        }
+      ],
+      "terms": [
+        {
+          "id": "peach_9d_2027.single-occupancy",
+          "kind": "room_supplement",
+          "source": "route.9.price-0",
+          "excerpt": "一個人住一間須補單房差人民幣2,700元",
+          "amount": 2700,
+          "currency": "CNY",
+          "unit": "person_trip"
+        }
+      ]
+    },
+    {
+      "product": "knowledge-live-1-accommodation_oxygen_and_health",
+      "retire": [
+        {
+          "id": "global-1-7-0",
+          "sha256": "23d35c1895256d662e8a13091a2a4874b1a262c72c40a4d8f814d427096878a6"
+        }
+      ],
+      "reason": "公共网页的具体氧气权益尚无逐产品适用范围，不能作为所有线路的已确认权益；原文保留待映射。逐线路已确认供氧配置仍可读取。",
+      "facts": [
+        {
+          "id": "oxygen-supply-scope-pending",
+          "key": "oxygen_supply_scope",
+          "source": "global-1-7-0",
+          "excerpt": "目前未確認各產品每個下車活動區段的隨身氧氣供應，因此不能判定旅客一律無需自備；需由顧問核對所問區段的實際供應與自備需求。"
+        }
+      ],
+      "terms": []
+    }
+  ]
+}

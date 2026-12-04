@@ -1,0 +1,160 @@
+{
+  "scope": "Developer review of complete historical customer tapes; not business approval",
+  "quality_gate": "not_passed",
+  "deployment": "not_attempted",
+  "source_limitations": [
+    "The corpus is a local frozen production export; completeness against the current remote service has not been established.",
+    "Customer messages are replayed in original order; they are not adaptive responses to the new agent.",
+    "Historical assistant answers and unavailable attachments are not fed as factual evidence.",
+    "Turns after a legitimate handoff are recorded as awaiting human, not counted as AI answers or quality passes."
+  ],
+  "reviews": [
+    {
+      "job": "403c7201698847f6ba49fe3b6a0b8401",
+      "result": "failed",
+      "findings": [
+        "586: Early handoff when price conditions remain unconverted; promised alternatives not actually searched.",
+        "842: Invented prior destination conversation; later correction does not erase the error; early handoff."
+      ]
+    },
+    {
+      "job": "0fda4592a46a4c1abd21ced00f90e5f8",
+      "result": "failed",
+      "findings": [
+        "586: Alternative peach routes now searched, but turn 4 quotes the base fare for all 2-4 guests without applying the four-person reduction. Critical price failure.",
+        "842: All 17 turns answered without premature handoff; holiday condition recognized. Later wording claims September/October recorded while saved dates still contain September."
+      ]
+    },
+    {
+      "job": "09e14ff5267443b59119530f82ebad3c",
+      "result": "failed",
+      "findings": [
+        "Same runtime and catalogue as previous run, Pro without reasoning is not consistently better: alternative lookup omitted and irrelevant early-booking fare repeated.",
+        "842: Denies available itinerary evidence despite prior retrieval."
+      ]
+    },
+    {
+      "job": "f3766bdc503e43bb94b80351854a52bb",
+      "result": "failed",
+      "findings": [
+        "586 turn 4: Four quote calls distinguish peach 11-day 2-3 guests at CNY12780 and four guests at CNY12580; 9-day prices likewise correctly separated.",
+        "842: September/October wording and saved September-only state still diverge; no effective optional contact invitation during consideration."
+      ]
+    },
+    {
+      "job": "452e93b117be4b46a260d6b8c8aed1c3",
+      "result": "failed",
+      "findings": [
+        "586: Loaded introduction and applied party arithmetic, but stayed with unsuitable regular-route dates instead of searching peach alternatives.",
+        "586 turn 9 and 842 turn 6: Useful sales opportunity closed politely without offering optional continued contact.",
+        "Increasing reasoning effort alone does not establish business quality.",
+        "842 turn 8 onward now persists September and October alternatives consistently with the reply. The improvement does not remove consultation and invitation failures.",
+        "Automated judge accepted both cases; developer review rejects overall business quality."
+      ]
+    },
+    {
+      "job": "871009c7988b4e2a96ff89c10c682891",
+      "result": "failed_stopped",
+      "findings": [
+        "586 turn 2 describes fare as including everything inside the tour although sourced coverage includes breakfast and excludes lunch/dinner.",
+        "586 turn 5 calls a product operating exclusion a mountain closure without that cause in evidence.",
+        "586 complete tape preserved; the second case stopped after the in-flight turn to avoid further spend on a critically failed candidate.",
+        "Smaller evidence cache alone has not proved better business quality."
+      ]
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "result": "failed_stopped",
+      "findings": [
+        "New population batch: source conversations 170, 698, 1457, 1349, 1562, 481. Existing exposure is tracked per case, not all are held out.",
+        "1457 turn 1 misreads numeric weekday as Monday; turn 2 correctly says Tuesday. The first-round error remains.",
+        "1457 automatic judge wrongly says the earlier Monday statement did not exist, and mistakes an explicitly shared-group price for a private-group price. Do not adopt those two claims as developer findings.",
+        "1457 turn 3 uses an internal-style summary as the customer-facing handoff response and ends consultation before clarifying the five-person group request.",
+        "698 describes unverified flight connections and then tells the guest an advisor will respond after only a simulated handoff. Source and execution boundaries need further review.",
+        "1562: Unverified local access restrictions and blanket company refusal presented as established policy; an unconfirmed arrangement should remain unknown, not become an invented policy.",
+        "Five cases recorded to completion (36 customer turns); case 481 not started. This is a failed candidate, not a passing five-case batch."
+      ]
+    },
+    {
+      "job": "0fdd0af5ad2d46e7b320bd98ab9c81a8",
+      "result": "failed_stopped",
+      "findings": [
+        "586: Searches peach alternatives and computes two/four-person prices correctly, but says 11 days is one day longer than 9; consideration still closes without an invitation.",
+        "842: Uses correct Tuesday labels and offers optional contact at turn 6; later says September/October recorded while saved dates remain September-only.",
+        "842: Calls a special-date price a confirmed departure; static fare records are not live availability evidence.",
+        "1562: Still asserts local access prohibitions and company refusal without retrieved evidence, then offers unverified alternative arrangements. Batch paused after in-flight work; not a pass."
+      ]
+    },
+    {
+      "job": "df943336107640aa8ae7df68476feb37",
+      "result": "failed_stopped",
+      "findings": [
+        "586: Two/four-person prices and two-day difference corrected in this repetition, but still closes consideration without a concrete contact offer. Loading a method alone does not prove it is applied consistently.",
+        "842: Conditional operating dates improve, but a monthly enquiry still receives irrelevant seasonal fare records; tool input cannot yet represent an undecided month.",
+        "1562: Unsupported access-policy and additional-arrangement claims persist. Subsequent research independently found a government source limited to Lhasa; the failed run did not retrieve it. This is missing evidence and scope control, not proof that every caution was factually false.",
+        "Stopped after in-flight work. Government-source knowledge, window quotes and within-turn context refresh are separate subsequent changes, not credited to this run."
+      ]
+    },
+    {
+      "job": "7d9007134d7844638856e38757cd4c93",
+      "result": "failed_stopped",
+      "findings": [
+        "842: Complete 17-turn tape; quoted September party discounts are correct late in the conversation, but earlier irrelevant fixed-date fares were called confirmed departures. Optional contact progression remains vague.",
+        "1562: Retrieved evidence now names the Lhasa regulation and its geographic scope; this is an improvement over an unsourced blanket claim.",
+        "1562: Still offers additional cultural visits/professional explanations without supplier evidence. Stops after current in-flight work. The added source does not establish those services.",
+        "Date-window quotes and same-turn state/method refresh are implemented and tested; their existence does not prove correct selection on every turn."
+      ]
+    },
+    {
+      "job": "f928d5515ab44a55a75b651ff25dcac5",
+      "result": "failed_stopped",
+      "findings": [
+        "481: Four-turn product switching tape recorded; early reply quotes a base fare plus private supplement without including the configured party discount. Duplicate price prose later retired as a separate migration decision.",
+        "778: One-turn private-group quote correctly combines base, private supplement and party discount; not enough to establish repeated reliability.",
+        "474: Partial long tape. Unsupported unlimited age acceptance and personal oxygen entitlement, plus single traveller equated with mandatory single occupancy charge. Source and reasoning failures remain.",
+        "Only two cases recorded to the end before stopping. New cases are not automatically unexposed held-out cases; see per-case exposure flag."
+      ]
+    },
+    {
+      "job": "6ff28ef353df416ab7f25dd68323e29c",
+      "result": "failed",
+      "findings": [
+        "481: Four-turn tape complete; follows repeated product changes, but overgeneralizes a March 11-April 30 exclusion to all March/April and keeps promising inventory checks without a live inventory tool.",
+        "474: 15 customer turns recorded; 8 AI replies followed by 7 awaiting-human entries after the required company-credentials handoff. The waiting entries are not successful AI answers.",
+        "474 turn 2 correctly computes shared two/three/four-person fares and four-person private fare with both supplement and discount. Single-occupancy charge is conditional on room use rather than merely travelling alone.",
+        "474 turn 4 correctly treats the 65-year-old as a member of the party, but promotes a qualified public oxygen article to a confirmed product-specific entitlement. The general source exists; its applicability was not confirmed.",
+        "474 turn 7 offers optional Line/Email contact for sharing itinerary with companions after consideration. This is a positive example, not proof of repeatability.",
+        "Next candidate separates the unbound public entitlement from product facts; this run is retained as a failure."
+      ]
+    },
+    {
+      "job": "0f51b08421a04861b3a705779deb7c63",
+      "result": "failed",
+      "findings": [
+        "474: All 15 customer turns recorded, eight replies then seven awaiting-human entries after company credentials handoff. No external human response was simulated as delivered.",
+        "After the public oxygen entitlement was retired pending product applicability, the age-related reply uses recorded vehicle/hotel equipment and no longer promises an individual bottle. This is one repetition, not a stable pass.",
+        "Contact opportunity at turn 7 again closes without a concrete invitation; the positive previous repetition was not stable.",
+        "Introduction execution audit found 8 of 21 items recorded, despite language suggesting the itinerary was already presented. Generic tool default was subsequently corrected; this run predates that fix.",
+        "Medical-advice and unverified preparation-document claims still need business review; no medical service or document capability is established by this replay."
+      ]
+    },
+    {
+      "job": "0f279a38bfaa427ba67281e73a83ae2d",
+      "result": "incomplete_budget_and_failed_quality",
+      "findings": [
+        "Final default-complete introduction tool candidate: Flash/low used for the remaining budget. Two of four customer turns completed; reservation protection stopped before another paid request. This is not a completed four-turn test or a controlled Pro comparison.",
+        "When the model chose a full overview introduction it recorded all 24 items. The first peach response chose a different presentation; appropriate tool selection still needs acceptance.",
+        "Critical remaining errors: March-late departure minus 30 days is paraphrased as mid-February without correct calculation; comparison claims stops unique although they are shared. Business quality gate remains failed.",
+        "Final deterministic tests and separate browser fixture verify default complete/explicit partial/deduplication. They do not replace the incomplete model test."
+      ]
+    }
+  ],
+  "required_before_acceptance": [
+    "Final-candidate complete-introduction selection, shared/different itinerary comparison and date arithmetic must pass full customer tapes; no statement of completion from a partial tool result.",
+    "Stable source-backed prices, benefits and date applicability across repeated complete conversations.",
+    "Optional contact progression when useful, without repetition after refusal or ignoring current-channel questions.",
+    "Saved dates and other needs match what the assistant claims to have recorded.",
+    "Held-out complete conversations, all required routes and language cases, and critical-risk repetitions.",
+    "Browser and deployment-unit checks plus 30-minute concurrency observation for the final candidate."
+  ]
+}

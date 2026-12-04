@@ -1,0 +1,1029 @@
+{
+  "authorization": {
+    "id": "real-lifecycle-20261204-additional-50",
+    "additional_cny": 50,
+    "spent_at_start": 122.03189671999986,
+    "task_cap_cny": 50,
+    "scope": "2026-12-04 user confirmation: lifecycle fixes and real-model retests",
+    "authorized_at": "2026-12-04T00:01:43.084867+00:00"
+  },
+  "cost_estimate": 49.67240919999999,
+  "unsettled_reservations": 0,
+  "total": 49.67240919999982,
+  "remaining": 0.3275908000001664,
+  "requests": 634,
+  "ledger_reconciled": true,
+  "coverage": {
+    "eligible_text_conversations": 1640,
+    "unique_started": 47,
+    "unique_recorded_to_end": 47,
+    "not_recorded_to_end": 1593,
+    "meaning": "Across retained local replay checkpoints, including earlier authorizations. Recording to the end includes waiting after handoff and is not a quality pass. Remote source completeness is not verified."
+  },
+  "rows": [
+    {
+      "job": "403c7201698847f6ba49fe3b6a0b8401",
+      "runtime": "751fca67394e5259d7e32a74c5aeb01ae77195faeef176705c192079e7a748fb",
+      "conversation": 586,
+      "provider": "flash",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 8,
+      "awaiting_human": 8,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 9.148500000010245,
+        "maximum_total_seconds": 28.07799999997951,
+        "median_first_effective_seconds": 8.66400000010617
+      }
+    },
+    {
+      "job": "403c7201698847f6ba49fe3b6a0b8401",
+      "runtime": "751fca67394e5259d7e32a74c5aeb01ae77195faeef176705c192079e7a748fb",
+      "conversation": 842,
+      "provider": "flash",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 5,
+      "awaiting_human": 12,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 5,
+        "median_total_seconds": 11.702999999979511,
+        "maximum_total_seconds": 17.905999999959022,
+        "median_first_effective_seconds": 10.0
+      }
+    },
+    {
+      "job": "0fda4592a46a4c1abd21ced00f90e5f8",
+      "runtime": "ddd4da0ed23ed6efdf25f68f0a2ccbc65e547428fd516a8cad7c7d81623bb4bb",
+      "conversation": 586,
+      "provider": "flash",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 11.155999999959022,
+        "maximum_total_seconds": 42.90599999995902,
+        "median_first_effective_seconds": 9.921999999787658
+      }
+    },
+    {
+      "job": "0fda4592a46a4c1abd21ced00f90e5f8",
+      "runtime": "ddd4da0ed23ed6efdf25f68f0a2ccbc65e547428fd516a8cad7c7d81623bb4bb",
+      "conversation": 842,
+      "provider": "flash",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 6.390999999828637,
+        "maximum_total_seconds": 23.07799999997951,
+        "median_first_effective_seconds": 4.891000000061467
+      }
+    },
+    {
+      "job": "09e14ff5267443b59119530f82ebad3c",
+      "runtime": "ddd4da0ed23ed6efdf25f68f0a2ccbc65e547428fd516a8cad7c7d81623bb4bb",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 8.859999999869615,
+        "maximum_total_seconds": 21.264999999897555,
+        "median_first_effective_seconds": 6.688000000081956
+      }
+    },
+    {
+      "job": "09e14ff5267443b59119530f82ebad3c",
+      "runtime": "ddd4da0ed23ed6efdf25f68f0a2ccbc65e547428fd516a8cad7c7d81623bb4bb",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "disabled",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "disabled",
+        "reasoning_effort": null
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 7.483999999938533,
+        "maximum_total_seconds": 19.344000000040978,
+        "median_first_effective_seconds": 5.718000000109896
+      }
+    },
+    {
+      "job": "f3766bdc503e43bb94b80351854a52bb",
+      "runtime": "1cbe4a12cdec17c958c3c31ae05c7444e442610508aa0a148bdbb03e578490bd",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 9.360000000102445,
+        "maximum_total_seconds": 43.718000000109896,
+        "median_first_effective_seconds": 7.547000000020489
+      }
+    },
+    {
+      "job": "f3766bdc503e43bb94b80351854a52bb",
+      "runtime": "1cbe4a12cdec17c958c3c31ae05c7444e442610508aa0a148bdbb03e578490bd",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 9.905999999959022,
+        "maximum_total_seconds": 25.094000000040978,
+        "median_first_effective_seconds": 7.547000000020489
+      }
+    },
+    {
+      "job": "452e93b117be4b46a260d6b8c8aed1c3",
+      "runtime": "7c377037d815134928fdc40784cb3fa99b4bd6371601c2b69febcb3f88f7d143",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 9.530999999959022,
+        "maximum_total_seconds": 50.15599999995902,
+        "median_first_effective_seconds": 8.405999999959022
+      }
+    },
+    {
+      "job": "452e93b117be4b46a260d6b8c8aed1c3",
+      "runtime": "7c377037d815134928fdc40784cb3fa99b4bd6371601c2b69febcb3f88f7d143",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 19.484000000171363,
+        "maximum_total_seconds": 54.23400000017136,
+        "median_first_effective_seconds": 17.359999999869615
+      }
+    },
+    {
+      "job": "871009c7988b4e2a96ff89c10c682891",
+      "runtime": "07e99bba6e6d4476c751ab91f3b05b4ce3af4b71f2855a66beab62eb327a9156",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 14.983999999938533,
+        "maximum_total_seconds": 47.71900000004098,
+        "median_first_effective_seconds": 14.093000000109896
+      }
+    },
+    {
+      "job": "871009c7988b4e2a96ff89c10c682891",
+      "runtime": "07e99bba6e6d4476c751ab91f3b05b4ce3af4b71f2855a66beab62eb327a9156",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 17,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 4,
+        "median_total_seconds": 10.00849999987986,
+        "maximum_total_seconds": 22.843999999808148,
+        "median_first_effective_seconds": 9.484999999869615
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 170,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 3,
+      "recorded": 3,
+      "answers": 3,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 3,
+        "median_total_seconds": 22.125,
+        "maximum_total_seconds": 42.375,
+        "median_first_effective_seconds": 20.781000000191852
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 698,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 12,
+      "recorded": 12,
+      "answers": 7,
+      "awaiting_human": 5,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 7,
+        "median_total_seconds": 22.969000000040978,
+        "maximum_total_seconds": 42.265000000130385,
+        "median_first_effective_seconds": 14.765000000130385
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 1457,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": true,
+      "expected": 6,
+      "recorded": 6,
+      "answers": 3,
+      "awaiting_human": 3,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 3,
+        "median_total_seconds": 30.030999999959022,
+        "maximum_total_seconds": 32.90599999995902,
+        "median_first_effective_seconds": 24.234000000171363
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 1349,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": true,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 1,
+        "median_total_seconds": 20.766000000061467,
+        "maximum_total_seconds": 20.766000000061467,
+        "median_first_effective_seconds": 19.781000000191852
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 1562,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": true,
+      "expected": 14,
+      "recorded": 14,
+      "answers": 8,
+      "awaiting_human": 6,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 20.99200000008568,
+        "maximum_total_seconds": 35.561999999918044,
+        "median_first_effective_seconds": 18.430000000051223
+      }
+    },
+    {
+      "job": "3abe24d46cfb45eea8e8a8868540bde6",
+      "runtime": "5ac26293abe6ef7b44cf9dcdaeaf3ec3b2877c68229f8e8a9793c527c4f2fd80",
+      "conversation": 481,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 4,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 1,
+        "median_total_seconds": 28.656000000191852,
+        "maximum_total_seconds": 28.656000000191852,
+        "median_first_effective_seconds": 21.57799999997951
+      }
+    },
+    {
+      "job": "0fdd0af5ad2d46e7b320bd98ab9c81a8",
+      "runtime": "3c61f2f6a22c933e94d3832b4596b1cf6261d7a6f091b0ff1116cd2d0398f1e3",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 10.093000000109896,
+        "maximum_total_seconds": 76.21900000004098,
+        "median_first_effective_seconds": 8.5
+      }
+    },
+    {
+      "job": "0fdd0af5ad2d46e7b320bd98ab9c81a8",
+      "runtime": "3c61f2f6a22c933e94d3832b4596b1cf6261d7a6f091b0ff1116cd2d0398f1e3",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 18.29700000002049,
+        "maximum_total_seconds": 51.42200000002049,
+        "median_first_effective_seconds": 15.875
+      }
+    },
+    {
+      "job": "0fdd0af5ad2d46e7b320bd98ab9c81a8",
+      "runtime": "3c61f2f6a22c933e94d3832b4596b1cf6261d7a6f091b0ff1116cd2d0398f1e3",
+      "conversation": 1562,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 14,
+      "recorded": 10,
+      "answers": 10,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 10,
+        "median_total_seconds": 19.094000000040978,
+        "maximum_total_seconds": 47.375,
+        "median_first_effective_seconds": 15.422000000136904
+      }
+    },
+    {
+      "job": "df943336107640aa8ae7df68476feb37",
+      "runtime": "aa59ead8cb17e7f9dd190ea915b92b8bb8ee6721717924b8842553f20402e81f",
+      "conversation": 586,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 16,
+      "recorded": 16,
+      "answers": 11,
+      "awaiting_human": 5,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 11,
+        "median_total_seconds": 14.202999999979511,
+        "maximum_total_seconds": 62.07800000021234,
+        "median_first_effective_seconds": 14.202999999979511
+      }
+    },
+    {
+      "job": "df943336107640aa8ae7df68476feb37",
+      "runtime": "aa59ead8cb17e7f9dd190ea915b92b8bb8ee6721717924b8842553f20402e81f",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 16.07799999997951,
+        "maximum_total_seconds": 44.64099999982864,
+        "median_first_effective_seconds": 14.405999999959022
+      }
+    },
+    {
+      "job": "df943336107640aa8ae7df68476feb37",
+      "runtime": "aa59ead8cb17e7f9dd190ea915b92b8bb8ee6721717924b8842553f20402e81f",
+      "conversation": 1562,
+      "provider": "pro",
+      "thinking": "high",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "high"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 14,
+      "recorded": 8,
+      "answers": 8,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 20.757500000065193,
+        "maximum_total_seconds": 46.59400000004098,
+        "median_first_effective_seconds": 17.280999999959022
+      }
+    },
+    {
+      "job": "7d9007134d7844638856e38757cd4c93",
+      "runtime": "f73ee5f8698d95b8db89742cd91de75e0809c0ad2a6c4201e4efef94f7256391",
+      "conversation": 842,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 17,
+      "recorded": 17,
+      "answers": 17,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 17,
+        "median_total_seconds": 16.95300000021234,
+        "maximum_total_seconds": 37.688000000081956,
+        "median_first_effective_seconds": 14.938000000081956
+      }
+    },
+    {
+      "job": "7d9007134d7844638856e38757cd4c93",
+      "runtime": "f73ee5f8698d95b8db89742cd91de75e0809c0ad2a6c4201e4efef94f7256391",
+      "conversation": 1562,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 14,
+      "recorded": 8,
+      "answers": 8,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 19.50799999991432,
+        "maximum_total_seconds": 58.313000000081956,
+        "median_first_effective_seconds": 15.5
+      }
+    },
+    {
+      "job": "f928d5515ab44a55a75b651ff25dcac5",
+      "runtime": "f73ee5f8698d95b8db89742cd91de75e0809c0ad2a6c4201e4efef94f7256391",
+      "conversation": 481,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 4,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 4,
+        "median_total_seconds": 31.054499999969266,
+        "maximum_total_seconds": 48.45299999997951,
+        "median_first_effective_seconds": 25.991999999969266
+      }
+    },
+    {
+      "job": "f928d5515ab44a55a75b651ff25dcac5",
+      "runtime": "f73ee5f8698d95b8db89742cd91de75e0809c0ad2a6c4201e4efef94f7256391",
+      "conversation": 778,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": true,
+      "expected": 1,
+      "recorded": 1,
+      "answers": 1,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": true
+      },
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 1,
+        "median_total_seconds": 75.59400000004098,
+        "maximum_total_seconds": 75.59400000004098,
+        "median_first_effective_seconds": 64.98400000017136
+      }
+    },
+    {
+      "job": "f928d5515ab44a55a75b651ff25dcac5",
+      "runtime": "f73ee5f8698d95b8db89742cd91de75e0809c0ad2a6c4201e4efef94f7256391",
+      "conversation": 474,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 15,
+      "recorded": 6,
+      "answers": 6,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "failed_stopped",
+      "timing": {
+        "measured_answers": 6,
+        "median_total_seconds": 29.17950000008568,
+        "maximum_total_seconds": 48.25,
+        "median_first_effective_seconds": 26.663999999989755
+      }
+    },
+    {
+      "job": "6ff28ef353df416ab7f25dd68323e29c",
+      "runtime": "c28a7971d849021caf2e0805d83538e2321d021c6f64e3fc5b38b64322f0c8ad",
+      "conversation": 481,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 4,
+      "recorded": 4,
+      "answers": 4,
+      "awaiting_human": 0,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 4,
+        "median_total_seconds": 29.383000000030734,
+        "maximum_total_seconds": 39.39100000006147,
+        "median_first_effective_seconds": 20.172000000136904
+      }
+    },
+    {
+      "job": "6ff28ef353df416ab7f25dd68323e29c",
+      "runtime": "c28a7971d849021caf2e0805d83538e2321d021c6f64e3fc5b38b64322f0c8ad",
+      "conversation": 474,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 15,
+      "recorded": 15,
+      "answers": 8,
+      "awaiting_human": 7,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 18.18799999996554,
+        "maximum_total_seconds": 43.20299999997951,
+        "median_first_effective_seconds": 15.390999999945052
+      }
+    },
+    {
+      "job": "0f51b08421a04861b3a705779deb7c63",
+      "runtime": "494901e0a9a98e921efc73b0021c4f9bf4ec5a9a22624ed41106f0995412b787",
+      "conversation": 474,
+      "provider": "pro",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-v4-pro",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": 0,
+      "held_out": false,
+      "expected": 15,
+      "recorded": 15,
+      "answers": 8,
+      "awaiting_human": 7,
+      "job_status": "completed",
+      "failure": null,
+      "model_assessment": {
+        "acceptable": false,
+        "critical_failure": false
+      },
+      "review": "failed",
+      "timing": {
+        "measured_answers": 8,
+        "median_total_seconds": 19.281500000040978,
+        "maximum_total_seconds": 51.687000000150874,
+        "median_first_effective_seconds": 16.54700000002049
+      }
+    },
+    {
+      "job": "0f279a38bfaa427ba67281e73a83ae2d",
+      "runtime": "d6cfe2cd6bb48dedf20436f425a80a1909ae8e1f18032a2a3a2dd970a9e558fd",
+      "conversation": 481,
+      "provider": "flash",
+      "thinking": "low",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "enabled",
+        "reasoning_effort": "low"
+      },
+      "repeat": null,
+      "held_out": null,
+      "expected": 4,
+      "recorded": 2,
+      "answers": 2,
+      "awaiting_human": 0,
+      "job_status": "paused",
+      "failure": null,
+      "model_assessment": null,
+      "review": "incomplete_budget_and_failed_quality",
+      "timing": {
+        "measured_answers": 2,
+        "median_total_seconds": 45.25799999991432,
+        "maximum_total_seconds": 50.5,
+        "median_first_effective_seconds": 30.81299999996554
+      }
+    }
+  ],
+  "quality_gate": "not_passed",
+  "deployed": false
+}

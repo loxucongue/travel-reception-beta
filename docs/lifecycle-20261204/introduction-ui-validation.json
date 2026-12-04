@@ -1,0 +1,76 @@
+{
+  "environment": "isolated local browser; no paid model or production sends",
+  "origin": "http://127.0.0.1:8025/__reception_beta/",
+  "checks": [
+    {
+      "product": "yunnan_tw_8d",
+      "items": 33,
+      "images": 20,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "beijing_micro_5d",
+      "items": 18,
+      "images": 9,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "tibet_ali_15d",
+      "items": 36,
+      "images": 17,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "tibet_winter_8d",
+      "items": 24,
+      "images": 13,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "tibet_overview_10d",
+      "items": 24,
+      "images": 14,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "tibet_linzhi_8d",
+      "items": 23,
+      "images": 12,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "tibet_essence_8d",
+      "items": 21,
+      "images": 12,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "peach_9d_2027",
+      "items": 16,
+      "images": 8,
+      "complete": true,
+      "all_images_loaded": true
+    },
+    {
+      "product": "peach_11d_2027",
+      "items": 21,
+      "images": 10,
+      "complete": true,
+      "all_images_loaded": true
+    }
+  ],
+  "totals": {
+    "items": 216,
+    "images": 115
+  },
+  "scope": "Default present introduction executed by synthetic fixture for every route, rendered UI and actual image naturalWidth checked. This does not prove model chooses introduction appropriately.",
+  "screenshot": "output/playwright/full-introduction-20261204.png",
+  "script_sha256": "bd41eb1612d93d4e544edc30393a8bba1eefdb4cef4621dab1fd3b3e13eb12f0"
+}

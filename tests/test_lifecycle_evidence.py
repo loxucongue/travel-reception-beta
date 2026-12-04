@@ -1,6 +1,28 @@
 import json
 from copy import deepcopy
 from beta.evidence_projection import compact_evidence
+
+
+def test_date_exclusions_compact_losslessly_without_sorting_or_deduplication():
+    from datetime import date,timedelta
+    import json
+    days=[(date(2027,1,1)+timedelta(days=i)).isoformat() for i in range(90)]
+    days+=days[:10]  # Preserve duplicates and order, not just equivalent sets.
+    raw={'offers':[{'eligibility':{'excluded_dates':days}} for _ in range(4)]}
+    result=compact_evidence(raw)
+    assert len(json.dumps(result))<len(json.dumps(raw))/2
+    assert len(result['date_lists_by_ref'])==1
+    for offer in result['data']['offers']:
+        packed=result['date_lists_by_ref'][offer['eligibility']['excluded_dates']['date_list_ref']]
+        expanded=[]
+        for start,end in packed['inclusive_ranges']:
+            day=date.fromisoformat(start)
+            while day<=date.fromisoformat(end):
+                expanded.append(day.isoformat());day+=timedelta(days=1)
+        assert expanded==days and packed['count']==len(days)
+    assert raw['offers'][0]['eligibility']['excluded_dates']==days
+    bad={'excluded_dates':['2027-01-01','unknown','2027-01-02','2027-01-03']}
+    assert compact_evidence(bad)==bad
 from beta.catalog_actions import read_call
 
 

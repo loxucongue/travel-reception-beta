@@ -155,7 +155,7 @@ class CatalogExecutor:
                         session.payload = {**session.payload, 'followup':None}
             return {'status':'success', 'claim':claim}
         if name == 'present':
-            introduction_limit=args.pop('introduction_limit',8)
+            introduction_limit=args.pop('introduction_limit',None)
             repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')
             if repeat_source or repeat_reason:
                 source=db.get(Record,repeat_source)
@@ -173,7 +173,7 @@ class CatalogExecutor:
                 total=len(result['items'])
                 if offset>=total:return {'status':'success','kind':'introduction','already_presented':True,
                                          'complete':True,'items':[]}
-                end=min(total,offset+introduction_limit)
+                end=total if introduction_limit is None else min(total,offset+introduction_limit)
                 result={**result,'items':result['items'][offset:end],'start_item_index':offset,
                         'next_item_index':end,'total_items':total,'complete':end==total}
                 result={**result,'execution_state':'recorded_for_rehearsal',

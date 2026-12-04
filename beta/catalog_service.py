@@ -116,6 +116,7 @@ class CatalogService:
             structural = structural_dimensions(entity)
             available=sorted(set(grouped_facts(entity)) | set(structural) | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
+                  'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
                   'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
                   'structural_dimensions':{k:v for k,v in structural.items() if not dimensions or k in dimensions},
                   'related_routes':self.related_routes(entity['id']),
@@ -200,19 +201,24 @@ class CatalogService:
         return {'status': 'success', 'options': result,
                 'itinerary_comparison':self.compare_itineraries(ids) if 'itinerary' in dimensions else None}
 
-    def quote(self, product_id, departure, party_size, children, group_type):
+    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
         if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')
         day = date.fromisoformat(departure) if departure else None
+        from beta.domain import TravelDateWindow
+        window=TravelDateWindow.model_validate(departure_window) if departure_window else None
+        if day and window:raise ValueError('Choose an exact departure or a query window, not both')
         if day and day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
+        if window and window.end < self.today:return {'status':'not_applicable','reason':'past_departure_window','offers':[]}
         offers, missing, inapplicable = [], set(), []
         for p in self.catalog.prices:
             if p.product_id != product_id or p.audience != 'customer' or p.kind != 'retail' or p.status != 'approved': continue
             if not p.valid_from or not p.valid_until:
                 missing.add('price_validity'); continue
             if day and not p.valid_from <= day <= p.valid_until: continue
+            if window and (p.valid_until < window.start or p.valid_from > window.end):continue
             if not day and p.valid_until < self.today: continue
             if p.group_type != group_type: continue
             if p.party_min is None or p.party_max is None:
@@ -239,18 +245,27 @@ class CatalogService:
                 if reasons:
                     inapplicable.append({'offer_id': p.id, 'reasons': reasons})
                     continue
+            eligible_dates=None
             if not day:
                 # Existence of an eligible reference date is arithmetic, not a
                 # customer selection or live departure/inventory confirmation.
                 first = max(p.valid_from, self.today + timedelta(days=eligibility.minimum_notice_days if eligibility else 0))
                 last = p.valid_until
+                if window:first,last=max(first,window.start),min(last,window.end)
                 excluded = set(eligibility.excluded_dates) if eligibility else set()
                 weekdays = eligibility.weekdays if eligibility else []
                 probe = first
                 while probe <= last and ((weekdays and probe.weekday() not in weekdays) or probe in excluded):
                     probe += timedelta(days=1)
                 if probe > last:
+                    if window:inapplicable.append({'offer_id':p.id,'reasons':['no_eligible_date_in_window']})
                     continue
+                if window:
+                    eligible_dates=[]
+                    while probe<=last:
+                        if (not weekdays or probe.weekday() in weekdays) and probe not in excluded:
+                            eligible_dates.append(probe.isoformat())
+                        probe+=timedelta(days=1)
             if p.amount is None or p.unit not in ('person', 'group'):
                 missing.add('amount_or_unit'); continue
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
@@ -261,8 +276,11 @@ class CatalogService:
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
                            'adjustments_already_included': True,
                            'reference_only': day is None,
+                           **({'eligible_departure_dates':eligible_dates} if window else {}),
                            'valid_from':p.valid_from.isoformat(), 'valid_until':p.valid_until.isoformat(),
                            'eligibility':{'weekdays':eligibility.weekdays,
+                               'weekday_convention':'Monday=0 through Sunday=6; scheduled weekdays are not confirmed departures or inventory',
+                               'weekday_names':[['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][d] for d in eligibility.weekdays],
                                'minimum_notice_days':eligibility.minimum_notice_days,
                                'excluded_dates':[d.isoformat() for d in eligibility.excluded_dates],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in eligibility.evidence]} if eligibility else None,
@@ -281,7 +299,9 @@ class CatalogService:
         operating=[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions']
         return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
                 'departure_check':check_operating_date(operating,day) if day else None,
-                'quote_kind':'dated_fare' if day else 'conditional_reference',
+                'quote_kind':'dated_fare' if day else ('window_reference' if window else 'conditional_reference'),
+                'departure_window':window.model_dump(mode='json') if window else None,
+                'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
                 'requires_confirmation':not bool(day), 'unresolved_customer_inputs':[] if day else ['departure_date'],
                 'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
                 'missing':missing_list,
@@ -289,7 +309,14 @@ class CatalogService:
                 'interpretation':'Missing catalogue data is separate from unresolved customer inputs. Existing offers may still be used under their own conditions; repeat requests for a date or party size cannot fill an unreviewed pricing rule.',
                 'inapplicable': inapplicable, 'booking': False,
                 'operating_conditions':operating,
-                'financial_terms':self.entities.get(product_id,{}).get('financial_terms',[]),
+                'fare_coverage':{key:{'state':'documented' if facts else 'unknown', 'facts':facts}
+                    for key in ('included','excluded')
+                    for facts in [[f for f in self.entities.get(product_id,{}).get('facts',[]) if f['key']==key]]},
+                'financial_terms':[t for t in self.entities.get(product_id,{}).get('financial_terms',[])
+                    if (not day or ((not t['valid_from'] or t['valid_from']<=day.isoformat()) and
+                                    (not t['valid_until'] or t['valid_until']>=day.isoformat())))
+                    and (not window or ((not t['valid_from'] or t['valid_from']<=window.end.isoformat()) and
+                                        (not t['valid_until'] or t['valid_until']>=window.start.isoformat())))],
                 'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
                 'financial_terms_included_in_total':False}
 

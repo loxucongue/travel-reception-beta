@@ -322,7 +322,7 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
         value['offer_ids'] = [i for i in entity.offer_ids if i in public_prices]
         value['financial_terms']=[t.model_dump(mode='json') for t in catalog.financial_terms
             if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'
-            and (not t.valid_from or t.valid_from<=today) and (not t.valid_until or t.valid_until>=today)]
+            and (not t.valid_until or t.valid_until>=today)]
         value['material_ids'] = [i for i in entity.material_ids if i in public_materials]
         value['material_references'] = [{'id':m.id,'caption':m.caption,
             'location':m.location.model_dump(mode='json'),'season':m.season.model_dump(mode='json'),

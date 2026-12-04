@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from beta.catalog import Catalog
+from beta.catalog import Catalog, Entity
 from beta.domain import Claim,Evidence
 from scripts.development_catalog import development_catalog
 
@@ -18,6 +18,12 @@ def lifecycle_catalog():
     graph.entities.extend(knowledge)
     company,company_rule,company_decision=company_policy(ROOT/'private/lifecycle-20261202/company_inquiry-source.py')
     graph.entities.append(company);graph.rules.append(company_rule)
+    additions_path=ROOT/'docs/lifecycle-20261204/knowledge-additions.json'
+    additions=json.loads(additions_path.read_text(encoding='utf8'))
+    if not additions['trial_only']:raise ValueError('This import is authorized for rehearsal only')
+    if {e.id for e in graph.entities}&{e['id'] for e in additions['entities']}:
+        raise ValueError('Trial knowledge conflicts with an existing entity')
+    graph.entities.extend(Entity.model_validate(e) for e in additions['entities'])
     from scripts.lifecycle_schedule import add_operating_conditions
     schedule_decisions=add_operating_conditions(graph,current_source.parent/'files')
     reviewed, prior=development_catalog()
@@ -72,12 +78,21 @@ def lifecycle_catalog():
             quote='User authorized reuse of all 1.0 product material for isolated Beta testing; no real customer delivery.')])
         decisions.append({'material':material.id,'basis':'source_association_and_hash_verified_rehearsal_use_only',
                           'location_verified':material.location.state=='known'})
+    from scripts.lifecycle_price_rules import convert_prices, apply_content_review
+    price_decisions=convert_prices(graph)
+    content_review_path=ROOT/'docs/lifecycle-20261204/content-review.json'
+    content_decisions=apply_content_review(graph,json.loads(content_review_path.read_text(encoding='utf8')))
     graph=Catalog.model_validate(graph.model_dump(mode='json'))
     manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               'trial_only':True,'business_approved':False,'decisions':decisions,
               'public_knowledge':knowledge_decisions,
               'company_policy':company_decision,
+              'trial_knowledge_source':{'path':str(additions_path.relative_to(ROOT)),
+                  'sha256':hashlib.sha256(additions_path.read_bytes()).hexdigest(),'business_approved':False},
               'operating_conditions':schedule_decisions,
+              'price_condition_conversion':price_decisions,
+              'content_review':{'sha256':hashlib.sha256(content_review_path.read_bytes()).hexdigest(),
+                                'decisions':content_decisions},
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

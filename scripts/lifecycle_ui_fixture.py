@@ -31,7 +31,7 @@ with sessions() as db:
         session=put(db,'session',{'mode':'sales','release_id':release.id,'trip_id':trip.id},owner=actor.id,id='preview-'+route.id)
         put(db,'message',{'role':'user','content':'隔离页面验收：展示本线路介绍。'},owner=session.id)
         CatalogExecutor(db,session,snapshot,session.revision).execute('present',{
-            'kind':'introduction','ids':[route.id],'reasons':{},'introduction_limit':50},'preview-tool-'+route.id)
+            'kind':'introduction','ids':[route.id],'reasons':{}},'preview-tool-'+route.id)
         put(db,'message',{'role':'assistant','content':'本页为合成演练，仅验证原有素材和图文顺序，不代表真实客户发送或业务事实验收。'},owner=session.id)
     db.commit()
 app=FastAPI()

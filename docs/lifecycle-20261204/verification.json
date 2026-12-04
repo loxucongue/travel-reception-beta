@@ -1,0 +1,32 @@
+{
+  "candidate_runtime_sha256": "d6cfe2cd6bb48dedf20436f425a80a1909ae8e1f18032a2a3a2dd970a9e558fd",
+  "backend_test_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "453",
+    "time": "116.303",
+    "timestamp": "2026-12-04T09:52:12.002066+08:00",
+    "hostname": "luo"
+  },
+  "test_xml_sha256": "9dc7992c99dd0c310b7f5c9139a94f7d5de10f33ac073d29e4f40924529a159f",
+  "frontend_js_sha256": "4910a266fbd3bb3c990a232dbaea8b6da080943140288cdf34d8ff37c457b1f1",
+  "paid_run_count": 14,
+  "source_conversations_this_authorization": 10,
+  "case_repetitions": 33,
+  "customer_turns_recorded": 378,
+  "actual_ai_answers": 295,
+  "deterministic_and_browser_checks": "passed within recorded scope",
+  "overall_quality": "not_passed",
+  "deployed": false,
+  "production_writes": false,
+  "owned_paid_runners_active": false,
+  "limitations": [
+    "Repeated exposed examples are not held-out evidence.",
+    "Budget stopped the last model case after two of four turns.",
+    "No final-candidate 30-minute server concurrency acceptance.",
+    "Historical source completeness not verified against current remote production.",
+    "Two preexisting unrelated learning jobs in local database were not modified or assessed."
+  ]
+}

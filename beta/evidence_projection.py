@@ -4,11 +4,30 @@ Repeated source dictionaries are indexed once per payload. Product facts, scope,
 unknown values and caller order are never selected or inferred by this function.
 """
 from copy import deepcopy
+from datetime import date, timedelta
 import json
 
 
 def compact_evidence(payload):
     references, identifiers = {}, {}
+    date_lists, date_identifiers = {}, {}
+
+    def date_ranges(values):
+        if not isinstance(values,list) or len(values)<4 or not all(isinstance(v,str) for v in values):
+            return None
+        try:
+            days=[date.fromisoformat(v) for v in values]
+        except ValueError:
+            return None
+        if any(d.isoformat()!=v for d,v in zip(days,values)):
+            return None
+        ranges=[]
+        for day in days:
+            if ranges and day-ranges[-1][1]==timedelta(days=1):
+                ranges[-1][1]=day
+            else:
+                ranges.append([day,day])
+        return [[a.isoformat(),b.isoformat()] for a,b in ranges]
 
     def walk(value):
         if isinstance(value, list):
@@ -17,7 +36,15 @@ def compact_evidence(payload):
             return value
         result = {}
         for key, item in value.items():
-            if key == 'evidence' and isinstance(item, list) and item:
+            ranges=date_ranges(item) if key=='excluded_dates' else None
+            if ranges is not None and len(json.dumps(ranges))<len(json.dumps(item)):
+                encoded=json.dumps(item)
+                if encoded not in date_identifiers:
+                    ref='dates-'+str(len(date_lists)+1)
+                    date_identifiers[encoded]=ref
+                    date_lists[ref]={'inclusive_ranges':ranges,'count':len(item)}
+                result[key]={'date_list_ref':date_identifiers[encoded]}
+            elif key == 'evidence' and isinstance(item, list) and item:
                 refs = []
                 for evidence in item:
                     encoded = json.dumps(evidence, sort_keys=True, ensure_ascii=False)
@@ -32,9 +59,11 @@ def compact_evidence(payload):
         return result
 
     projected = walk(payload)
-    if not references:
+    if not references and not date_lists:
         return deepcopy(payload)
     wrapped = {'data': projected, 'evidence_by_ref': references,
-               'format': 'Each evidence_ref resolves to the exact source record in evidence_by_ref. Facts and unknowns are unchanged.'}
+               'format': 'Each evidence_ref resolves to the exact source record in evidence_by_ref. Each date_list_ref resolves in date_lists_by_ref: expand each inclusive [start,end] range in order to recover every original date. Facts, dates and unknowns are unchanged.'}
+    if date_lists:
+        wrapped['date_lists_by_ref']=date_lists
     # A small result need not carry an index when it saves no input.
     return wrapped if len(json.dumps(wrapped)) < len(json.dumps(payload)) else deepcopy(payload)

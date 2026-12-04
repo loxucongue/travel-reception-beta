@@ -62,6 +62,19 @@ class TravelDateChoices(BaseModel):
         return self
 
 
+class TravelDateWindow(BaseModel):
+    """A bounded query interval, never a selected departure or booking."""
+    model_config = ConfigDict(extra='forbid')
+    start: date
+    end: date
+
+    @model_validator(mode='after')
+    def bounded(self):
+        if not 0 <= (self.end-self.start).days <= 365:
+            raise ValueError('Date window must be ordered and at most 366 calendar days')
+        return self
+
+
 class Claim(Document):
     value: Any=None
     state: Literal['unknown','known','undecided','declined','inferred','superseded']='unknown'

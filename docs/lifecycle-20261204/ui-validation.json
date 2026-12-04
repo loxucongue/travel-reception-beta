@@ -1,0 +1,26 @@
+{
+  "environment": "isolated local UI only",
+  "origin": "http://127.0.0.1:5194/__reception_beta/",
+  "checks": [
+    "Login with isolated admin",
+    "Select a core discovery method for sales only",
+    "Save draft",
+    "Reload and reopen editor",
+    "Verify checked sales discovery and consultation; platform consultation only",
+    "Compile immutable trial release",
+    "Read database release and verify mode-specific methods"
+  ],
+  "release_digest": "0232d7497d17a4a84834df2dd19527389203aa1139b404d9abd3ea4e8cd4ce91",
+  "core_skills": {
+    "sales": [
+      "consultation",
+      "discovery"
+    ],
+    "platform": [
+      "consultation"
+    ]
+  },
+  "paid_model_calls": false,
+  "production_changes": false,
+  "build": "npm run build passed"
+}

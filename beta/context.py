@@ -46,13 +46,17 @@ def consultation_state(trip, communication):
         return result
 
     return {'trip': project(trip), 'communication': project(communication),
-            'state_note': 'Omitted fields have no recorded information. Undecided, declined and inferred claims remain explicit; do not infer a customer preference from missing data.'}
+            'state_note': 'These are persisted notes as of their evidence and revision, not an interpretation of the latest dialogue. Reconcile new customer statements and active alternatives with update_trip before describing them as recorded. A product year is not a customer-confirmed year. Omitted fields have no recorded information. Undecided, declined and inferred claims remain explicit; do not infer a customer preference from missing data.'}
 
 
-def source_context(db,session_id,snapshot,max_chars=48000):
+def source_context(db,session_id,snapshot,max_chars=12000):
     # Most recent value per tool arguments; bounded indexed per-session query.
-    rows=db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
-        .order_by(Record.created_at.desc(),Record.id.desc()).limit(100))
+    rows=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
+        .order_by(Record.created_at.desc(),Record.id.desc()).limit(100)))
+    # Loaded methods remain active across turns. New price tables must not
+    # silently evict them. Within each group keep recency order; this does not
+    # infer relevance or select a product on the model's behalf.
+    rows.sort(key=lambda row: row.payload.get('name') != 'load_skill')
     seen=set();entries=[];omitted=[];used=0
     for row in rows:
         p=row.payload

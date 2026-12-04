@@ -58,3 +58,23 @@ def test_partial_introduction_resumes_after_new_customer_turn(context):
  assert second['start_item_index']==1 and second['complete']
  assert first['items'][0]['id']!=second['items'][0]['id']
  assert execute(context,'present',args,'batch3')['already_presented']
+
+
+def test_default_introduction_completes_long_package_in_order_once(context):
+ c=catalog();base=deepcopy(c['entities'][0]['facts'][0])
+ c['entities'][0]['facts']=[{**base,'id':f'fact-{i}','value':f'item {i}'} for i in range(21)]
+ c['introductions'][0]['items']=[{'id':f'item-{i}','kind':'fact','reference_id':f'fact-{i}'} for i in range(21)]
+ context[1]['catalog']=Catalog.model_validate(c).model_dump(mode='json')
+ result=execute(context,'present',{'ids':['r'],'kind':'introduction'},'all')
+ assert result['complete'] and result['next_item_index']==result['total_items']==21
+ assert [i['value'] for i in result['items']]==[f'item {i}' for i in range(21)]
+ assert result['delivery_confirmed'] is False
+ assert execute(context,'present',{'ids':['r'],'kind':'introduction'},'repeat')['already_presented']
+
+
+def test_default_after_explicit_short_part_only_presents_remainder(context):
+ context[1]['catalog']=Catalog.model_validate(catalog()).model_dump(mode='json')
+ first=execute(context,'present',{'ids':['r'],'kind':'introduction','introduction_limit':1},'short')
+ rest=execute(context,'present',{'ids':['r'],'kind':'introduction'},'remaining')
+ assert rest['complete'] and rest['start_item_index']==1 and len(rest['items'])==1
+ assert first['items'][0]['id']!=rest['items'][0]['id']

@@ -19,7 +19,9 @@ ROOT=Path('private/lifecycle-20261202')
 def runtime_fingerprint():
     paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
         Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),Path('scripts/lifecycle_schedule.py'),
-        Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py')]
+        Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py'),Path('scripts/lifecycle_price_rules.py'),
+        Path('docs/lifecycle-20261204/knowledge-additions.json'),
+        Path('docs/lifecycle-20261204/content-review.json')]
     files={str(p).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     return {'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
 
@@ -57,12 +59,13 @@ async def main():
     parser.add_argument('--only',type=int,nargs='+',help='Source conversation IDs for explicitly exposed regression cases')
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
     parser.add_argument('--provider',choices=['flash','pro'],default='flash')
+    parser.add_argument('--budget-file',default='private/lifecycle-budget.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
     args=parser.parse_args()
     source=json.loads((ROOT/'replay-candidates-private.json').read_text(encoding='utf8'))
     suite=population(source)
     sessions=environment();profiles=json.loads(os.environ['MODEL_PROFILES'])
-    ceiling=json.loads(Path('private/lifecycle-budget.json').read_text())['task_stop_at_reserved_cny']
+    ceiling=json.loads(Path(args.budget_file).read_text())['task_stop_at_reserved_cny']
     for p in profiles.values():p['cumulative_task_ceiling_cny']=ceiling
     profiles['judge']={**profiles['flash'],'thinking':'disabled'}
     profiles[args.provider]['thinking']='disabled' if args.thinking=='disabled' else 'enabled'

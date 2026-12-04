@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "route": "peach_11d_2027",
+      "price_records": 8,
+      "typed": 8,
+      "unresolved": 0
+    },
+    {
+      "route": "peach_9d_2027",
+      "price_records": 8,
+      "typed": 8,
+      "unresolved": 0
+    },
+    {
+      "route": "tibet_essence_8d",
+      "price_records": 36,
+      "typed": 36,
+      "unresolved": 0
+    },
+    {
+      "route": "tibet_linzhi_8d",
+      "price_records": 24,
+      "typed": 24,
+      "unresolved": 0
+    },
+    {
+      "route": "tibet_overview_10d",
+      "price_records": 38,
+      "typed": 38,
+      "unresolved": 0
+    },
+    {
+      "route": "tibet_winter_8d",
+      "price_records": 18,
+      "typed": 18,
+      "unresolved": 0
+    },
+    {
+      "route": "tibet_ali_15d",
+      "price_records": 23,
+      "typed": 22,
+      "unresolved": 1
+    },
+    {
+      "route": "beijing_micro_5d",
+      "price_records": 18,
+      "typed": 0,
+      "unresolved": 18
+    },
+    {
+      "route": "yunnan_tw_8d",
+      "price_records": 2,
+      "typed": 0,
+      "unresolved": 2
+    }
+  ],
+  "trial_only": true,
+  "source_records_converted": 31
+}

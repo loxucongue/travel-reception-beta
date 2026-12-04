@@ -8,6 +8,7 @@ class Mode(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
     goal: str
+    core_skills: list[str] = Field(default_factory=list, description='Shared configured methods active for this service mode. Product-specific methods remain selected by the agent on demand.')
     proactive_contact: bool = Field(False, description='Allows proactive invitations to share external contact details; does not prohibit all useful on-platform follow-up.')
     response_style: str = 'You are advising a guest in instant messaging. Address the current question first, usually in two or three short paragraphs; expand when the guest requests detail, comparisons or a complete itinerary. The catalogue is reference material, not a list to recite. Ask follow-up questions according to the current need rather than turning the chat into a questionnaire.'
 

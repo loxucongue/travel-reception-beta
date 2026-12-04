@@ -1,0 +1,105 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "review_basis": "Developer verified government publication; no new company promise or permission is inferred.",
+  "source_url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+  "source_sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab",
+  "source_retained": "private/lifecycle-20261204-policy-source/0.html",
+  "entities": [
+    {
+      "id": "knowledge-lhasa-cultural-access",
+      "kind": "knowledge",
+      "names": {
+        "zh": "拉萨文化参访与天葬活动边界",
+        "en": "Lhasa cultural visits and sky-burial access"
+      },
+      "aliases": [
+        "天葬",
+        "天葬台",
+        "文化参访",
+        "sky burial",
+        "funeral viewing"
+      ],
+      "summary": "政府公布的拉萨市相关规定、明确适用地区及资料边界；不代表额外体验已获供应商承接。",
+      "source_version": "moj-2024-09-19-retrieved-20261204",
+      "destination_ids": [
+        "destination-62151de038412798eb3c"
+      ],
+      "evidence": [
+        {
+          "source_id": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+          "source_kind": "business_document",
+          "pointer": "第二条、第十八条、第二十六条",
+          "sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab"
+        }
+      ],
+      "status": "approved",
+      "facts": [
+        {
+          "id": "lhasa-cultural-access:jurisdiction",
+          "key": "jurisdiction",
+          "value": "拉萨市行政区域；不是全国或西藏全部地区的公司统一政策。",
+          "evidence": [
+            {
+              "source_id": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+              "source_kind": "business_document",
+              "pointer": "第二条",
+              "sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab"
+            }
+          ],
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": "2024-11-01"
+        },
+        {
+          "id": "lhasa-cultural-access:access_policy",
+          "key": "access_policy",
+          "value": "拉萨市殡葬管理办法第十八条禁止把天葬场所和天葬活动作为旅游资源招揽游客，禁止围观、拍照、摄像天葬活动。",
+          "evidence": [
+            {
+              "source_id": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+              "source_kind": "business_document",
+              "pointer": "第十八条（四）、（五）",
+              "sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab"
+            }
+          ],
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": "2024-11-01"
+        },
+        {
+          "id": "lhasa-cultural-access:effective_date",
+          "key": "effective_date",
+          "value": "2024-11-01；本条以已获取的政府公布文本为依据。",
+          "evidence": [
+            {
+              "source_id": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+              "source_kind": "business_document",
+              "pointer": "第二十六条",
+              "sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab"
+            }
+          ],
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": "2024-11-01"
+        },
+        {
+          "id": "lhasa-cultural-access:scope_limit",
+          "key": "scope_limit",
+          "value": "此来源没有规定公司能提供哪些替代体验，也不能证明某寺院或某个非仪式地点可参观；额外导览、交通、改行程仍须有供应商资料与确认。",
+          "evidence": [
+            {
+              "source_id": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250511_519123.html",
+              "source_kind": "business_document",
+              "pointer": "第二条、第十八条：适用范围解读",
+              "sha256": "014b3241064c1ec36f67c7a51acd6005b3a4da92969f57fc01a85e477921eaab"
+            }
+          ],
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": "2024-11-01"
+        }
+      ]
+    }
+  ]
+}
