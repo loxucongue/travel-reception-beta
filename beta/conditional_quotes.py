@@ -39,6 +39,14 @@ def conditional_quotes(service, product_id, departure, party_size, children,
                 # probe count and computed total are not this guest's needs.
                 for field in ('total', 'reference_total', 'party_size', 'children'):
                     view.pop(field, None)
+                # A known party size allows program arithmetic for a clearly
+                # labelled scenario; an unknown size must never use probe count.
+                if party_size is not None:
+                    total = offer.get('total', offer.get('reference_total'))
+                    if total is not None:
+                        view['scenario_total'] = {'amount':total,'currency':offer['currency'],
+                            'party_size':party_size,'children':child_count,'group_type':group,
+                            'scope':'Conditional fare total for these explicit assumptions only; unresolved customer inputs and unknown extras remain unconfirmed.'}
                 view.update(reference_only=True, customer_total_computed=False,
                     applies_when={'party_min': price.party_min, 'party_max': price.party_max,
                                   'group_type': price.group_type,
@@ -55,4 +63,4 @@ def conditional_quotes(service, product_id, departure, party_size, children,
             'customer_prerequisites': list(prerequisites.values()), 'inapplicable': inapplicable,
             **{key: base[key] for key in ('operating_conditions', 'fare_coverage', 'financial_terms') if key in base},
             'booking': False, 'requires_confirmation': True, 'customer_total_computed': False,
-            'interpretation': 'These are source-qualified price bands, not a selected product variant or a final customer quote. Explain the relevant conditions and unknown inputs. No party size, child count or service type has been saved or inferred. Do not apply an adult-only scenario to children. Supplier availability remains unknown.'}
+            'interpretation': 'These are source-qualified price bands, not a selected product variant or a final customer quote. Explain only relevant conditions and unknown inputs. scenario_total, when present, is program-calculated for the supplied party size under its stated assumptions; it is not a confirmed customer total. No party size, child count or service type has been saved or inferred. Do not apply an adult-only scenario to children. Supplier availability remains unknown.'}

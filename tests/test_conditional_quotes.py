@@ -25,6 +25,7 @@ def test_unknown_customer_inputs_return_scoped_bands_not_invented_totals():
     assert offer['applies_when']['party_max'] == 6
     assert offer['applies_when']['children'] == 0
     assert all(k not in offer for k in ('total', 'reference_total', 'party_size'))
+    assert 'scenario_total' not in offer
     assert result['unresolved_customer_inputs'] == ['party_size', 'children', 'group_type']
     assert g.model_dump(mode='json') == original
     assert 'PRIVATE' not in json.dumps(result)
@@ -48,6 +49,18 @@ def test_known_inputs_keep_existing_arithmetic_and_no_inferred_notes():
     result = call(graph(), party_size=2, children=0, group_type='shared')
     assert result['references'][0]['reference_total'] == '15160'
     assert result['unresolved_customer_inputs'] == []
+
+
+def test_known_count_has_computed_conditional_total_without_confirming_adult_assumption():
+    result = call(graph(), party_size=5)
+    offer = result['conditional_references'][0]
+    assert offer['scenario_total']['amount'] == '37900'
+    assert offer['scenario_total']['party_size'] == 5
+    assert offer['scenario_total']['children'] == 0
+    assert result['unresolved_customer_inputs'] == ['children', 'group_type']
+    assert result['customer_total_computed'] is False
+    assert 'total' not in offer and 'reference_total' not in offer
+    assert not call(graph(), party_size=5, children=1)['conditional_references']
 
 
 def test_retail_bands_keep_distinct_party_conditions_and_prerequisites():

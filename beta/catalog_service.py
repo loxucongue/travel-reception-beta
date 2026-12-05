@@ -108,6 +108,8 @@ class CatalogService:
             preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
+                            'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
+                                for key in ('operating_conditions','departure','service_language','traveler_eligibility')},
                             'related_routes':self.related_routes(entity['id']),
                             'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
@@ -122,7 +124,7 @@ class CatalogService:
                     'returned':min(limit,len(matches)),'has_more_ranked_candidates':len(matches)>limit,
                     'scope':'This frozen customer-visible catalogue only; not a claim about all company services or live availability.'},
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
-                'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Each product retains its own conditions.'}
+                'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Compare the sourced planning_conditions with known customer constraints before recommending suitability. Empty condition lists mean unknown, not unrestricted; read details for other relevant dimensions. This search has not verified dates, inventory or transport connections.'}
 
     def read(self, ids, dimensions=None, departure=None):
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
@@ -136,6 +138,7 @@ class CatalogService:
             structural = structural_dimensions(entity)
             available=sorted(set(grouped_facts(entity)) | set(structural) | {'materials','financial_terms'} | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
+                  'coverage':'All documented facts available for this object; this is not an exhaustive list of services or exclusions. An absent fact remains unknown.',
                   'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
                   'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
                   'structural_dimensions':{k:v for k,v in structural.items() if not dimensions or k in dimensions},
@@ -353,6 +356,10 @@ class CatalogService:
                            'party_min':p.party_min, 'party_max':p.party_max,
                            'calculation': {'base_amount':str(p.calculation.base_amount),
                                'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
+                               'applies_to':{'product_id':product_id,'offer_id':p.id,'group_type':p.group_type,
+                                   'party_min':p.party_min,'party_max':p.party_max,'children':children,
+                                   'valid_from':p.valid_from.isoformat(),'valid_until':p.valid_until.isoformat()},
+                               'scope':'This calculation explains this recorded fare band only. Adjustment labels do not establish a wider discount threshold or an offer for another party, date or group type.',
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
                            'adjustments_already_included': True,
                            'acknowledged_prerequisites':needed,
