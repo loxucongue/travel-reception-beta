@@ -1,0 +1,12 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "entries": [
+    {
+      "price_id": "tibet_ali_15d:departures-5",
+      "sha256": "f1ee0ea3c9dad5959f57dd93cbbabf3a63827b1eb7f9a6419f573ca4e0e381cc",
+      "requirement_id": "snow-closure-choice",
+      "reason": "Source requires explaining possible snow closures and confirming the customer still chooses this date before quoting. Preserve amount, validity, notice period and room supplement."
+    }
+  ]
+}

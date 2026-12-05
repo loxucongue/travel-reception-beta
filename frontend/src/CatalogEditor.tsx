@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {MaterialReview} from './MaterialReview';
 import {PriceTermsEditor} from './PriceTermsEditor';
 import {ReferencePriceEditor} from './ReferencePriceEditor';
+import {PricePrerequisiteEditor} from './PricePrerequisiteEditor';
 import {ModuleDetails} from './ModuleDetails';
 const kindName=(value:string)=>({destination:'目的地',experience:'景点／体验',module:'行程模块',route:'标准线路',knowledge:'服务知识'} as Record<string,string>)[value]||value;
 const statusName=(value:string)=>({imported:'待审核',approved:'已批准',conflict:'有冲突',retired:'已停用'} as Record<string,string>)[value]||value;
@@ -20,7 +21,7 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  function factChange(index:number,patch:any){change({facts:entity.facts.map((f:any,i:number)=>i===index?{...f,...patch,status:'imported'}:f)})}
  async function save(){setBusy(true);try{const result=await api('/domain/catalog/'+selected.id,'PUT',{revision:selected.revision,data:selected.data});setSelected(result);setDirty(false);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}catch(e){error(String(e))}finally{setBusy(false)}}
  async function review(decision:string,factId?:string){if(dirty){error('请先保存修改，再审核保存后的版本。');return}if(!reviewNote.trim()){error('请填写审核依据或处理原因。');return}setBusy(true);try{const result=await api('/domain/catalog/'+selected.id+'/review','POST',{revision:selected.revision,entity_id:entityId,fact_id:factId||null,decision,note:reviewNote.trim()});setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c));setReviewNote('')}catch(e){error(String(e))}finally{setBusy(false)}}
- return <section className="panel"><h2>产品与服务知识</h2><p>目的地、体验、行程模块、线路与服务知识共用一个目录。修改保存为待审核，不改变已编译版本。产品事实与接待方法分别维护。</p>
+ return <section className="panel catalog-editor"><h2>产品与服务知识</h2><p>目的地、体验、行程模块、线路与服务知识共用一个目录。修改保存为待审核，不改变已编译版本。产品事实与接待方法分别维护。</p>
  <label>资料目录<select value={selected?.id||''} onChange={e=>{if(dirty){error('请先保存当前目录的修改。');return}setSelected(structuredClone(catalogs.find(c=>c.id===e.target.value)));setEntityId('');setDirty(false);setReviewNote('')}}><option value="">请选择</option>{catalogs.map(c=><option key={c.id} value={c.id}>{c.id.slice(0,8)} · {c.data.entities.length}项 · 修订{c.revision}</option>)}</select></label>
  {selected&&<><label>资料条目<select value={entityId} onChange={e=>{setEntityId(e.target.value);setReviewNote('')}}><option value="">请选择</option>{selected.data.entities.map((e:any)=><option key={e.id} value={e.id}>{e.names.zh||e.names.en||e.id} · {kindName(e.kind)} · {statusName(e.status)}</option>)}</select></label>
  <p>价格方案 {selected.data.prices.length}；素材 {selected.data.materials.length}。报价与图片仍须分别审核。</p></>}
@@ -46,7 +47,8 @@ export function CatalogEditor({role,error}:{role:string,error:(s:string)=>void})
  <label>有效起日<input type="date" value={item.valid_from||''} onChange={e=>assetChange(collection,item.id,{valid_from:e.target.value||null})}/></label><label>有效止日<input type="date" value={item.valid_until||''} onChange={e=>assetChange(collection,item.id,{valid_until:e.target.value||null})}/></label>
  {item.calculation&&<p>计算依据：原价 {item.calculation.base_amount}；调整 {item.calculation.adjustments.map((a:any)=>a.label+' '+a.amount).join('；')}。最终金额须与计算一致。</p>}
  {item.eligibility&&<pre>{JSON.stringify(item.eligibility,null,2)}</pre>}{item.conditions.map((f:any)=><p key={f.id}>{f.key}：{typeof f.value==='string'?f.value:JSON.stringify(f.value)} · {f.status}</p>)}
- <p>批准整条方案同时确认上述计算与适用条件，不代表实时库存可用。</p></>:<><label>图片说明<textarea value={item.caption} onChange={e=>assetChange(collection,item.id,{caption:e.target.value})}/></label><p>地点：{JSON.stringify(item.location.value)} · {item.location.state}；季节：{JSON.stringify(item.season.value)} · {item.season.state}</p><p>文件哈希：{item.sha256}</p></>}
+ {item.kind==='retail'&&<PricePrerequisiteEditor item={item} onChange={patch=>assetChange(collection,item.id,patch)}/>}
+ <p>批准整条方案同时确认上述计算、适用条件与报价前确认要求，不代表实时库存可用。</p></>:<><label>图片说明<textarea value={item.caption} onChange={e=>assetChange(collection,item.id,{caption:e.target.value})}/></label><p>地点：{JSON.stringify(item.location.value)} · {item.location.state}；季节：{JSON.stringify(item.season.value)} · {item.season.state}</p><p>文件哈希：{item.sha256}</p></>}
  <details><summary>原始依据</summary>{item.evidence.map((v:any,i:number)=><blockquote key={i}>{v.source_id} {v.pointer}<br/>{v.quote}</blockquote>)}</details>
  {['approved','conflict','retired'].map(decision=><button key={decision} type="button" disabled={dirty||!reviewNote.trim()} onClick={()=>void assetReview(collection,item.id,decision)}>{decision==='approved'?'批准':decision==='conflict'?'标记冲突':'停用'}</button>)}
  {collection==='materials'&&<MaterialReview key={item.id+':'+selected.revision} catalogId={selected.id} revision={selected.revision} item={item} disabled={!writable||busy||dirty} onError={error} onSaved={result=>{setSelected(result);setCatalogs(catalogs.map(c=>c.id===result.id?result:c))}}/>}

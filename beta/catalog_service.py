@@ -259,7 +259,7 @@ class CatalogService:
                     {option['id']:option['dimensions']['itinerary'] for option in result})
                     if 'itinerary' in dimensions else None}
 
-    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None):
+    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=()):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
@@ -270,7 +270,7 @@ class CatalogService:
         if day and window:raise ValueError('Choose an exact departure or a query window, not both')
         if day and day < self.today: return {'status': 'not_applicable', 'reason': 'past_departure', 'offers': []}
         if window and window.end < self.today:return {'status':'not_applicable','reason':'past_departure_window','offers':[]}
-        offers, missing, inapplicable = [], set(), []
+        offers, missing, inapplicable, prerequisites = [], set(), [], []
         for p in self.catalog.prices:
             if p.product_id != product_id or p.audience != 'customer' or p.kind != 'retail' or p.status != 'approved': continue
             if not p.valid_from or not p.valid_until:
@@ -327,6 +327,13 @@ class CatalogService:
                         probe+=timedelta(days=1)
             if p.amount is None or p.unit not in ('person', 'group'):
                 missing.add('amount_or_unit'); continue
+            if any(r.status!='approved' for r in p.prerequisites):
+                missing.add('approved_price_prerequisites');continue
+            from beta.price_prerequisites import prerequisite_view
+            needed=[prerequisite_view(p,r) for r in p.prerequisites]
+            pending=[r for r in needed if r['token'] not in verified_acknowledgements]
+            if pending:
+                prerequisites.extend(pending);continue
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
             offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
                            'total': str(total), 'total_scope':'fare_only', 'departure': departure, 'party_size': party_size,
@@ -334,6 +341,7 @@ class CatalogService:
                                'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
                            'adjustments_already_included': True,
+                           'acknowledged_prerequisites':needed,
                            'reference_only': day is None,
                            **({'eligible_departure_dates':eligible_dates} if window else {}),
                            'notice_calculation':self.notice_calculation(eligibility,
@@ -349,7 +357,7 @@ class CatalogService:
         from beta.reference_prices import reference_prices
         references,reference_gaps=reference_prices(self.catalog.prices,product_id,self.today,day,window,party_size,children,group_type)
         missing.update(reference_gaps)
-        missing_list=sorted(missing or ([] if offers or references or inapplicable else ['applicable_retail_price']))
+        missing_list=sorted(missing or ([] if offers or references or inapplicable or prerequisites else ['applicable_retail_price']))
         data_gaps={
             'conditional_price_confirmation':'Recorded price conditions are not validated for calculation. Supplying a departure date alone does not resolve this data gap; an advisor must verify the fare.',
             'child_price':'A usable child-pricing rule is missing for this offer; do not substitute adult prices.',
@@ -357,19 +365,22 @@ class CatalogService:
             'party_conditions':'The recorded offer lacks usable party-size conditions.',
             'approved_price_calculation':'The calculation has not been approved.',
             'approved_price_eligibility':'The eligibility conditions have not been approved.',
+            'approved_price_prerequisites':'Customer acknowledgement conditions need catalogue review; do not bypass them.',
             'amount_or_unit':'The price amount or billing unit is incomplete.',
             'reference_terms_review':'Customer-facing reference scope and unresolved conditions have not been reviewed.',
             'reference_condition_conversion':'The reference record still has executable or unstructured conditions that need explicit review; they cannot be silently dropped.',
             'applicable_retail_price':'No approved retail fare matches these inputs in the available records; this does not establish that the service is unavailable.'}
         from beta.operating_dates import check_operating_date
         operating=[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions']
-        return {'status': 'success' if offers or references else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+        return {'status': 'success' if offers or references else ('needs_customer_confirmation' if prerequisites and not missing else ('not_applicable' if inapplicable and not missing else 'insufficient_data')), 'offers': offers,
+                'customer_prerequisites':prerequisites,
                 'references':references,
                 'departure_check':check_operating_date(operating,day) if day else None,
                 'quote_kind':'unconfirmed_reference' if references and not offers else ('dated_fare' if day else ('window_reference' if window else 'conditional_reference')),
                 'departure_window':window.model_dump(mode='json') if window else None,
                 'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
-                'requires_confirmation':not bool(day) or bool(references), 'unresolved_customer_inputs':[] if day else ['departure_date'],
+                'requires_confirmation':not bool(day) or bool(references) or bool(prerequisites),
+                'unresolved_customer_inputs':([] if day else ['departure_date'])+(['price_prerequisite_acknowledgement'] if prerequisites else []),
                 'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
                 'missing':missing_list,
                 'missing_details':[{'field':key,'origin':'catalogue_data','meaning':data_gaps[key]} for key in missing_list],

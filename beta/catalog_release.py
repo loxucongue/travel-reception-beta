@@ -93,7 +93,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     if not trial:
         reviewable = [*graph.entities, *graph.prices, *graph.financial_terms, *graph.materials, *graph.rules, *graph.introductions,
                       *(f for e in graph.entities for f in e.facts),
-                      *(f for p in graph.prices for f in p.conditions)]
+                      *(f for p in graph.prices for f in p.conditions),
+                      *(r for p in graph.prices for r in p.prerequisites)]
         pending = [item.id for item in reviewable if item.status in ('imported', 'conflict')]
         pending.extend(p.id + ':eligibility' for p in graph.prices
                        if p.eligibility and p.eligibility.status != 'approved')

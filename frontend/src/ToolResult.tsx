@@ -48,6 +48,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {!!o.eligibility?.minimum_notice_days&&'；该价格提前条件：'+o.eligibility.minimum_notice_days+'天'}
  {!!o.eligibility?.excluded_dates?.length&&'；不适用日期：'+o.eligibility.excluded_dates.join('、')}</p>
  <p>仅为上述条件下的团费，不包含尚未确定的额外费用，不代表名额或预订已确认。</p></section>)}
+ {r?.customer_prerequisites?.map((p:any)=><section key={p.token} aria-label="报价前待客户确认"><h4>报价前需说明并确认</h4><p>{p.description}</p><p>此方案尚未返回金额。说明条件后，由客户确认是否继续考虑；不代表预订或库存确认。</p></section>)}
  {r?.references?.map((o:any)=><section key={o.offer_id} aria-label="待确认参考价">
  <h4>参考价 · 适用条件尚未全部确认</h4>
  <p>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；按{o.party_size}人估算团费 {o.currency} {o.reference_total}，非已确认报价。</p>

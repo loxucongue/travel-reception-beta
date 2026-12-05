@@ -120,6 +120,14 @@ class ReferencePriceTerms(Document):
         return self
 
 
+class PricePrerequisite(Document):
+    """A reviewed customer acknowledgement needed before returning this fare."""
+    id: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
+
+
 class CatalogPrice(Document):
     schema_version: Literal[2] = 2
     id: str
@@ -140,6 +148,7 @@ class CatalogPrice(Document):
     eligibility: PriceEligibility | None = None
     calculation: PriceCalculation | None = None
     reference_terms: ReferencePriceTerms | None = None
+    prerequisites: list[PricePrerequisite] = Field(default_factory=list)
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
 
@@ -155,6 +164,10 @@ class CatalogPrice(Document):
             raise ValueError('Settlement prices must remain internal')
         if self.reference_terms and self.kind != 'reference':
             raise ValueError('Reference terms cannot authorize a retail fare')
+        if len({p.id for p in self.prerequisites}) != len(self.prerequisites):
+            raise ValueError('Duplicate price prerequisite')
+        if self.prerequisites and self.kind != 'retail':
+            raise ValueError('Customer prerequisites apply to retail fares, not reference or internal prices')
         return self
 
 

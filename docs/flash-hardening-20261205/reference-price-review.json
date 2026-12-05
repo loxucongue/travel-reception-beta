@@ -4,7 +4,7 @@
   "entries": [
     {
       "price_id": "beijing_micro_5d:price_low_2_3-2026-0",
-      "sha256": "4a3619066b4e8dcc3ad32e2c779f0aaa0d95393684f886c4906ee244c181bfa4",
+      "sha256": "501ede3c6453c083fbe779b175f9c61d2f95eb43025598c6c9e58d7f89176e78",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -22,7 +22,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_2_3-2026-1",
-      "sha256": "465152ecfcd8655c44889eedaec35fe93948d2e7079832803a3ceaabf5ece7d5",
+      "sha256": "1b72ef351c95bcdc3f9d2a727cc08305c9f1b45c01326691df1eba6810f6ccf6",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -40,7 +40,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_2_3-2027-0",
-      "sha256": "6f35d23830e159ad590ebbe4042ef652f133587971bb0b665def6c7e91bd487a",
+      "sha256": "337d3389554f7adf5bfc688c998fb35dc228ae80195ab64402692ab1167b6fe6",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -58,7 +58,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_2_3-2027-1",
-      "sha256": "32b37507f90c0f48cb5aa26eb4b0dd64c8b3cc0dd1866599f18ccacb6149351c",
+      "sha256": "bf017a1556eb1157700eb9f5c35fd030352e5d173d6a9e9fc3c52a9d19763054",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -76,7 +76,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_4_5-2026-0",
-      "sha256": "66a324969d604ea4134adb5a86851e46270bb0931418d37a402597a24b1eb05c",
+      "sha256": "ec292be969199662635bd179455e60d1de9553875f5fb28e34643e6003baf95f",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -94,7 +94,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_4_5-2026-1",
-      "sha256": "078f4e99920933ac12f9efc161edc2d3d58102d09f555a240f86b8fd9845ab0f",
+      "sha256": "e15134245090bae2882ccc95a7b2643230472d4619f2f671e2dc0e3b0c528afc",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -112,7 +112,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_4_5-2027-0",
-      "sha256": "b2e32870d6df54c8de06aae42ae68372b9e069b90880bdeed260f5c8481136d5",
+      "sha256": "280ff95f0295bb2fe6a2eb4b4db63471e7d78cf202c44d589ec59f53f020300a",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -130,7 +130,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_4_5-2027-1",
-      "sha256": "1fa458db37ec9d3e2ad5c5f6c04eb4919d73b243ea3a371359c9681e4c822894",
+      "sha256": "5c00cc657e941e170d664630c46b87f98830503fa2be19304d718dc8923ce12f",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -148,7 +148,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_6_6-2026-0",
-      "sha256": "be4202c5f0fa17abd9d02015aa710f4b390014a525faea893e261be1bf278d3b",
+      "sha256": "8cd724d1d7f255dfd074aa0b8940c9893bc0d113db8d79e620ff584b00581b53",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -166,7 +166,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_6_6-2026-1",
-      "sha256": "f838cc3c47c1dc7441af011706d4c35ff761dcf654a72b150abafa4857e0d687",
+      "sha256": "6fb2e31091a1cb5c762518a93e6c0a55efa128a16cb30d86b51fe8cf1579dcfb",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -184,7 +184,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_6_6-2027-0",
-      "sha256": "c2a7b3c9bf17301f635cc195fbba4c20b315e2135cf9b1cc740a34e68917f048",
+      "sha256": "655bb08e460cb8fc2d9bdaf8d62f67daad033e777ca9da1ed9a6982fefb3fcc4",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -202,7 +202,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_low_6_6-2027-1",
-      "sha256": "0c7f7bf875e26f61916dba945086118813f5dd4933cb483d4eba0b86bffca8d5",
+      "sha256": "fbf8e08be75e761d46a2468ee8d6d328e76bbf9a0ab05bbb12a39d9724480363",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -220,7 +220,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_2_3-2026-0",
-      "sha256": "228f28616dfd55e0b211fcff11708fd8e486e781bb5914a8061c151834aff109",
+      "sha256": "5030605fb19a80eea3f252ded36e3437d31278bb4983819ed56b88e2aff75288",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -238,7 +238,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_2_3-2027-0",
-      "sha256": "a12d8650d3519dc6fdff51b9c50a536f1044dd78fbf18e1e404212ad3d8725a3",
+      "sha256": "743bfff9bd37d4075a19569aee0fa798a5c05ee31591274e6169740e9e59453b",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -256,7 +256,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_4_5-2026-0",
-      "sha256": "a353256b084a2e3032010344b455e4decc01ee91e23d7ec93a7b67553579ce29",
+      "sha256": "5b71214bff889983b06503cbb3b4887f5284b70b932ea5e5d60f3aec28267709",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -274,7 +274,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_4_5-2027-0",
-      "sha256": "d85698babad6eca3799d7e6b9f043849ae9f485ac1a60dcd4c578bb25fb1947d",
+      "sha256": "f4a3f97e516c787022b7d893640381358a515620b71839962015edc7c038fcce",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -292,7 +292,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_6_6-2026-0",
-      "sha256": "e2cd5d268580bc871479ae3579f3e2873e2bc3b58f13bc1966e1910f246cf616",
+      "sha256": "dd064bccb00f289268ec4b2a10899a6f398827ac656aa6766ab0b716822558b1",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -310,7 +310,7 @@
     },
     {
       "price_id": "beijing_micro_5d:price_high_6_6-2027-0",
-      "sha256": "4e917dc0976ed55aa6c657da092a7d509f11683d2a6980adba1cd72d06cd3dd4",
+      "sha256": "4bcfb5426d19fa373b833c0c3f11fdc4c6141631ba2775addeb5d6ef82d13313",
       "reason": "原始日期及成人分檔完整，但供應商節假日範圍未驗證；降為條件參考，不能作指定日期確定報價。",
       "terms": {
         "months": [],
@@ -328,7 +328,7 @@
     },
     {
       "price_id": "yunnan_tw_8d:low",
-      "sha256": "d9a549804eb9a5bbaff581aaaa896928e8cd2b234857e842e147f6d17cc13c51",
+      "sha256": "1ab1c30867f0a7107667374fa7382742503e114668d13fbb8c1c85256272b4d2",
       "reason": "原件明確允許先報目前參考價再確認日期；不補造年份，不把參考價當任意年份的有效報價。單人須另核，保留此條件。",
       "terms": {
         "months": [
@@ -359,7 +359,7 @@
     },
     {
       "price_id": "yunnan_tw_8d:high",
-      "sha256": "d3955394a1df8645a50354837479db2f952f3e9d67b412ef3b6382744f81bbb8",
+      "sha256": "59f00278016e5bb6c07b84a54e0df259f2c06789e801ab92bd01a4b38f4953e0",
       "reason": "原件明確允許先報目前參考價再確認日期；不補造年份，不把參考價當任意年份的有效報價。單人須另核，保留此條件。",
       "terms": {
         "months": [

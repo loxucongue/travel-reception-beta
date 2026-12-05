@@ -89,6 +89,11 @@ class CatalogExecutor:
         elif name == 'read_history':
             from beta.context import read_history
             result=read_history(db,session.id,**args)
+        elif name == 'quote' and args['acknowledgements']:
+            from beta.price_prerequisites import validate_acknowledgements
+            tokens=validate_acknowledgements(db,session,self.snapshot,args)
+            # Never reuse a speculative pure read as proof of customer consent.
+            result=read_call(self.snapshot,name,args,mode=session.payload['mode'],verified_acknowledgements=tokens)
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:

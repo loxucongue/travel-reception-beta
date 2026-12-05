@@ -36,7 +36,10 @@ def test_actual_source_migration_preserves_twenty_records_and_all_uncertainty():
     assert not service.quote('beijing_micro_5d','2028-03-15',2,0,'private')['references']
     ali=service.quote('tibet_ali_15d','2027-10-10',2,0,'shared')
     assert not ali['offers'] and not ali['references']
-    assert 'conditional_price_confirmation' in ali['missing']
+    assert ali['status']=='needs_customer_confirmation'
+    assert not ali['missing']  # source is complete; the customer has not confirmed yet
+    assert len(ali['customer_prerequisites'])==1
+    assert ali['customer_prerequisites'][0]['product_id']=='tibet_ali_15d'
 
 
 def fixture():

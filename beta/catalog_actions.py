@@ -45,6 +45,13 @@ class Compare(Arguments):
     dimensions: list[str] = Field(min_length=1, max_length=12)
 
 
+class PriceAcknowledgement(Arguments):
+    token: str = Field(min_length=1, description='Copy the exact prerequisite token returned by quote. It binds the current product, fare and condition version.')
+    disclosure_source_id: str = Field(min_length=1, description='An actual earlier assistant/advisor message explaining this condition. Progress and tool results are not delivered explanations.')
+    customer_source_id: str = Field(min_length=1, description='Customer message after that explanation confirming the requested choice. Interpret meaning in the full current conversation, including corrections.')
+    quote: str = Field(min_length=1, description='Exact nonempty span from that customer message. Provenance validation does not prove semantic agreement; you must interpret it.')
+
+
 class Quote(Arguments):
     product_id: str
     departure: str = ''
@@ -53,6 +60,8 @@ class Quote(Arguments):
     party_size: int = Field(ge=1, le=99, strict=True)
     children: int = Field(ge=0, le=99, strict=True)
     group_type: Literal['shared', 'private', 'custom']
+    acknowledgements: list[PriceAcknowledgement] = Field(default_factory=list,max_length=12,
+        description='Only for previously returned customer prerequisites that were explained and explicitly confirmed. Do not infer confirmation from the original date request, silence, your own text or a generic thanks. Reassess after customer corrections; no permanent consent is stored.')
 
     @model_validator(mode='after')
     def one_date_query(self):
@@ -196,7 +205,7 @@ def schemas(enabled):
              'parameters':CONTRACTS[name][0].model_json_schema()}} for name in enabled]
 
 
-def read_call(snapshot, name, arguments, today=None, mode=None):
+def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_acknowledgements=()):
     args = CONTRACTS[name][0].model_validate(arguments).model_dump()
     if name not in snapshot['config']['tools']: return {'status':'not_applicable','reason':'capability_disabled'}
     from beta.scoped_rules import permission_denied
@@ -229,6 +238,11 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
         body = snapshot['config']['skills'].get(args['name'])
         return {'status':'success','instructions':body['instructions']} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today, mode=mode)
+    if name == 'quote':
+        # User/model arguments never authorize a prerequisite. Only the
+        # conversation executor can supply source-validated tokens.
+        args.pop('acknowledgements')
+        return {**service.quote(**args,verified_acknowledgements=verified_acknowledgements),'source_as_of':service.today.isoformat()}
     readers={'search_catalog':service.search,'read_catalog':service.read,
              'compare_options':service.compare,'quote':service.quote}
     if name not in readers:raise ValueError('Not a pure read capability')

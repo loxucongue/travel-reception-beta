@@ -88,6 +88,9 @@ def lifecycle_catalog():
     from scripts.lifecycle_reference_review import apply_reference_review
     reference_review_path=ROOT/'docs/flash-hardening-20261205/reference-price-review.json'
     reference_decisions=apply_reference_review(graph,json.loads(reference_review_path.read_text(encoding='utf8')))
+    from scripts.lifecycle_prerequisite_review import apply_prerequisite_review
+    prerequisite_review_path=ROOT/'docs/flash-hardening-20261205/price-prerequisite-review.json'
+    prerequisite_decisions=apply_prerequisite_review(graph,json.loads(prerequisite_review_path.read_text(encoding='utf8')))
     graph=Catalog.model_validate(graph.model_dump(mode='json'))
     manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               'trial_only':True,'business_approved':False,'decisions':decisions,
@@ -103,6 +106,8 @@ def lifecycle_catalog():
                                  'decisions':activity_decisions},
               'reference_price_review':{'sha256':hashlib.sha256(reference_review_path.read_bytes()).hexdigest(),
                                         'decisions':reference_decisions},
+              'price_prerequisite_review':{'sha256':hashlib.sha256(prerequisite_review_path.read_bytes()).hexdigest(),
+                                          'decisions':prerequisite_decisions},
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

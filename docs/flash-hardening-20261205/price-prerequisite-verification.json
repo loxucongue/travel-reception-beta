@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "baseline": "e813f83",
+  "tests": {
+    "focused": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "74",
+      "time": "12.024",
+      "timestamp": "2026-12-05T12:48:13.044032+08:00",
+      "hostname": "luo"
+    },
+    "initial_full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "0",
+      "tests": "621",
+      "time": "168.720",
+      "timestamp": "2026-12-05T12:49:01.253438+08:00",
+      "hostname": "luo"
+    },
+    "final_full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "621",
+      "time": "169.113",
+      "timestamp": "2026-12-05T12:52:48.080099+08:00",
+      "hostname": "luo"
+    }
+  },
+  "browser": {
+    "isolated": true,
+    "model_worker": false,
+    "edit_save_review": "revision 1 -> 2 imported -> 3 approved",
+    "mobile_width": 390,
+    "clipped_fieldsets": 0,
+    "visual_inspection": "desktop and final mobile images reviewed",
+    "prior_issue": "Mobile nested fieldsets clipped; fixed min-width and verified"
+  },
+  "frontend_build": "tsc and vite passed",
+  "new_paid_calls": 0,
+  "deployed": false,
+  "new_semantic_model_acceptance": false,
+  "limitations": [
+    "Customer agreement semantics still require Flash lifecycle evaluation",
+    "Full 1640 lifecycle coverage incomplete",
+    "Final learning pipeline and stability acceptance incomplete"
+  ],
+  "sha256": {
+    "beta/catalog.py": "3e1dd5280f463687288163bbcabb6c1cffb9016b03728cc454fd44e92169801a",
+    "beta/catalog_actions.py": "e9bd8e2c4c75db6463f3d20ff9fcac284760fd84b482766f950b681bc00f35f0",
+    "beta/catalog_execution.py": "2e5dae9b32ac53508ccb927664c0c1232c8e69e4ffcdedea3a4946a360594344",
+    "beta/catalog_release.py": "e1e6bcc729b3f3d496e22bb95e915ee56b4fe559889ad757796cf66be28fc46d",
+    "beta/catalog_service.py": "c5ea756475af96b485cd6eb6e8b33163ccff4e66ba263c769b517b61b1a8cda8",
+    "beta/domain_api.py": "b48e650d53a9015ea2f6de4a8ea32cb679f5f9af293f722405c20ff516fd18ce",
+    "beta/price_prerequisites.py": "a46e2ea9e57cfdc445339690425d04ed3749927853d1b59039843de1a87136fc",
+    "scripts/lifecycle_catalog.py": "8ab07048c07730954357d0574924c3b7548646d4e92fcd47019fede465ef8bdb",
+    "scripts/lifecycle_prerequisite_review.py": "21440354da704a729c4dc49881b13fdcc75da43731711577a7c7a502d5a23704",
+    "tests/test_price_prerequisites.py": "2925b1a5ed5ecca6949d0e74527395922939482d913c542e93f08a806d281522",
+    "tests/test_lifecycle_reference_review.py": "9787835df8415354a69397d9e537a5a5c2acebb67513eae7a369f59d2ba45996",
+    "frontend/src/CatalogEditor.tsx": "89bff185e73b271df448207b62f1828a2465f1642cc30562230f2b1bbcdd1246",
+    "frontend/src/PricePrerequisiteEditor.tsx": "8c02fada998c7fa5be35ed12af0dc0fd0f1dccfba290ba7e6735769c5bcd68ee",
+    "frontend/src/ToolResult.tsx": "9e79f05edd15c2e030cc0395f497a3f6e4c244c87c471d59e012e2dad1303506",
+    "frontend/src/style.css": "70b595079bca7edb11ad2108d399b6513937406c565d2de2c3354655cfcb7a04",
+    "docs/flash-hardening-20261205/price-prerequisite-review.json": "54180507e7b70056c4b5d54cee133949689a6dd69386323c392854d0a5bb4808",
+    "output/prerequisites-second-20261205.xml": "2afa1056467b25a6c4c037aa6b8134ba863c96544178d9142b28292227d56b67",
+    "output/prerequisites-full-20261205.xml": "db4081a96313fbfc3bca6b894fdcff0085f27fba6187d9185829e674186294b6",
+    "output/prerequisites-final-20261205.xml": "d93523a509430058e60d1319c29a3306951e4375c0976c67db0dec8e045309fd",
+    "output/playwright/prerequisite-desktop.png": "095ce5d1c4e0824d89de9445fe3de5d4a991995f93f64fd56d663969f128674e",
+    "output/playwright/prerequisite-mobile-final.png": "ed71483062084572ce8c1fac3a0c6123710bd5ea0c4258b3c0128145af23436a",
+    "output/playwright/prerequisite-reviewed.txt": "3d7242fc32557b8dd7c851b8a1828663b565cc77c32cd195cf42993e643a1390"
+  }
+}
