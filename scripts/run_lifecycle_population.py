@@ -12,6 +12,7 @@ from scripts.lifecycle_catalog import lifecycle_catalog
 from beta.catalog_release import default_configuration,compile_catalog_release
 from beta.db import Job,Record,put,uid
 import beta.evaluation as evaluation
+from scripts.population_evidence import full_source_recordings
 
 ROOT=Path('private/lifecycle-20261202')
 
@@ -32,7 +33,7 @@ def recorded_all_source_inputs(case,result):
 
 
 def runtime_fingerprint():
-    paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
+    paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),Path('scripts/population_evidence.py'),
         Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),Path('scripts/lifecycle_schedule.py'),
         Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py'),Path('scripts/lifecycle_price_rules.py'),
         Path('scripts/lifecycle_activity_review.py'),Path('docs/flash-hardening-20261205/activity-review.json'),
@@ -118,7 +119,7 @@ async def main():
     if args.critical_repeats==3:
         if not args.only:raise ValueError('Select explicit regression cases before repeated paid runs')
         for case in suite:case['critical']=True
-    excluded=[];exposed=set()
+    excluded=[];excluded_evidence={};exposed=set()
     with sessions() as db:
         for session in db.scalars(select(Record).where(Record.kind=='session')):
             if session.payload.get('case_id'):exposed.add(session.payload['case_id'])
@@ -126,19 +127,19 @@ async def main():
         if case['id'] in exposed:case['held_out']=False
     if args.skip_recorded:
         with sessions() as db:
-            for path in ROOT.glob('population-*.json'):
-                previous=json.loads(path.read_text(encoding='utf8'))
-                if not previous.get('job_id'):continue
-                for result in db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==previous['job_id'])):
-                    payload=result.payload
-                    matching=next((c for c in suite if c['id']==payload['case_id']),None)
-                    if matching and recorded_all_source_inputs(matching,payload):
-                        excluded.append(matching['id'])
+            # Diagnostic and acceptance runners store the same immutable case
+            # evidence. Receipt location is not a reliable coverage boundary.
+            results=db.scalars(select(Record).where(Record.kind=='evaluation_case')
+                .execution_options(yield_per=25))
+            excluded_evidence=full_source_recordings(suite,((r.id,r.payload) for r in results))
+            excluded=sorted(excluded_evidence)
         suite=[case for case in suite if case['id'] not in excluded]
     if args.limit:suite=suite[:args.limit]
     manifest={'population':source['inventory'],'selected_cases':len(suite),
               'selected_turns':sum(len(c['turns']) for c in suite),'task_ceiling':ceiling,
               'case_ids':[c['id'] for c in suite],'excluded_previously_recorded':sorted(set(excluded)),
+              'excluded_recording_evidence':excluded_evidence,
+              'recording_scope':'Exact full source inputs across all evaluation runners and versions; not quality acceptance on this candidate. Use without --skip-recorded for release regression.',
               'runtime':runtime_fingerprint(),'execution_policy':cfg['policy'],'provider':args.provider,'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
     if not args.run and not args.resume:
         (ROOT/'population-plan.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
