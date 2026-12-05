@@ -150,6 +150,49 @@ def test_incomplete_stream_never_accepted(configured,monkeypatch,events):
     with pytest.raises(ModelUnavailable):asyncio.run(collect())
 
 
+@pytest.mark.parametrize('tail',[
+    [{'choices':[],'usage':{'prompt_tokens':20,'completion_tokens':100}},'[DONE]'],
+    ['[DONE]'],
+    [{'choices':[],'usage':{'prompt_tokens':20,'completion_tokens':100}}],
+])
+def test_truncated_stream_accounts_only_returned_complete_usage_without_accepting_tools(configured,monkeypatch,tail):
+    from sqlalchemy import select
+    requests=install(monkeypatch,'openai',[
+        {'choices':[{'delta':{'tool_calls':[{'index':0,'id':'partial','function':{'name':'present','arguments':'{"ids":['}}]}}]},
+        {'choices':[{'delta':{},'finish_reason':'length'}]},*tail])
+    provider=Provider('test')
+    provider.cfg['prices_cny_million']={'input':2,'output':8}
+    events=[]
+    async def run():
+        async for event in provider.stream('role',[{'role':'user','content':'hi'}],[],100,10):events.append(event)
+    with pytest.raises(ModelUnavailable):asyncio.run(run())
+    assert len(requests)==1 and not any(e['type'] in ('tool','continuation') for e in events)
+    with configured() as db:
+        cost=db.scalar(select(Record).where(Record.kind=='cost'))
+        if len(tail)==2:
+            assert cost.payload['status']=='settled_upper_bound'
+            assert cost.payload['charged_cny']==pytest.approx(.00084)
+            assert db.get(Record,'model-budget').payload['reserved_cny']==pytest.approx(.00084)
+        else:
+            assert cost.payload['status']==('completed_reserved' if tail[-1]=='[DONE]' else 'reserved')
+            assert db.get(Record,'model-budget').payload['reserved_cny']==cost.payload['reserved_cny']
+
+
+def test_length_frame_usage_is_retained_and_later_text_is_not_emitted(configured,monkeypatch):
+    from sqlalchemy import select
+    install(monkeypatch,'openai',[
+        {'usage':{'prompt_tokens':20,'completion_tokens':100},'choices':[{'delta':{},'finish_reason':'length'}]},
+        {'choices':[{'delta':{'content':'must not continue'}}]},'[DONE]'])
+    events=[]
+    async def run():
+        async for event in Provider('test').stream('role',[],[],100,10):events.append(event)
+    with pytest.raises(ModelUnavailable,match='截断'):asyncio.run(run())
+    assert not any(e['type']=='text' for e in events)
+    with configured() as db:
+        cost=db.scalar(select(Record).where(Record.kind=='cost'))
+        assert cost.payload['usage']==[{'prompt_tokens':20,'completion_tokens':100}]
+
+
 def test_budget_exhaustion_blocks_before_http(configured,monkeypatch):
     requests=install(monkeypatch,'openai',[{'choices':[{'delta':{'content':'ok'}}]},'[DONE]'])
     asyncio.run(collect());asyncio.run(collect())

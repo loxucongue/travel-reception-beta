@@ -82,6 +82,7 @@ class Provider:
         temperature = sampling_temperature(c)
         usages = []
         completed = False
+        output_truncated = False
         key = os.environ[c["key_env"]]
         anthropic = c.get("protocol") == "anthropic"
         if anthropic:
@@ -173,6 +174,16 @@ class Provider:
                         if event.get("usage"):
                             usages.append(event["usage"])
                             yield {"type": "usage", "usage": event["usage"]}
+                        if any(choice.get('finish_reason')=='length' for choice in event.get('choices', [])):
+                            output_truncated=True
+                            calls.clear()
+                            reasoning=''
+                        if output_truncated:
+                            # The final usage-only frame may follow the length
+                            # marker. Drain this same bounded HTTP stream for
+                            # accounting, but never emit truncated tool calls or
+                            # accept its answer. No retry or extra request.
+                            continue
                         for choice in event.get("choices", []):
                             delta = choice.get("delta", {})
                             reasoning += delta.get('reasoning_content') or ''
@@ -183,11 +194,11 @@ class Provider:
                                 acc["id"] += t.get("id", "")
                                 acc["name"] += t.get("function", {}).get("name", "")
                                 acc["arguments"] += t.get("function", {}).get("arguments", "")
-                            if choice.get("finish_reason") == "length":
-                                raise ModelUnavailable("模型输出被截断，本轮未完成")
         if not completed:
             raise ModelUnavailable("Provider stream ended without completion; response not committed")
         settle(reservation, usages, c)
+        if output_truncated:
+            raise ModelUnavailable("模型输出被截断，本轮未完成")
         if reasoning and calls:yield {'type':'continuation','data':{'reasoning_content':reasoning}}
         for call in calls.values():
             yield {"type": "tool", **call}
