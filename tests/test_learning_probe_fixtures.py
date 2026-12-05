@@ -15,6 +15,7 @@ def test_controlled_fault_does_not_modify_source_or_other_probe():
     assert graph.model_dump(mode='json')==before
     fact=faulty['entities'][0]['facts'][0]
     assert fact['value']!='含酒店早餐'
+    assert fact['value']=='酒店早餐不包含。'
     assert fact['evidence'][0]['source_id']=='controlled-defect-breakfast'
     assert method['entities'][0]['facts'][0]['value']=='含酒店早餐'
     assert fixture('fact',graph)[4]==['peach_11d_2027']

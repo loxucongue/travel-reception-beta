@@ -104,6 +104,7 @@ class TripNeeds(Document):
     customer_id: str
     conversation_ids: list[str]=Field(default_factory=list)
     current_priority: Claim=Field(default_factory=Claim)
+    origin: Claim=Field(default_factory=Claim, description='Customer-stated departure place; independent of reply language, nationality and the operating timezone.')
     destination: Claim=Field(default_factory=Claim)
     dates: Claim=Field(default_factory=Claim)
     duration: Claim=Field(default_factory=Claim)

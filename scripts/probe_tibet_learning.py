@@ -26,7 +26,9 @@ def fixture(case, graph):
         setattr(route,key,[])
     truth=fact.model_dump(mode='json')
     if case=='fact':
-        fact.value='本演练故意配置的错误：酒店早餐不包含。'
+        # Fault provenance belongs to the test annotation, not the reception
+        # fact text: otherwise the baseline is told its own answer is wrong.
+        fact.value='酒店早餐不包含。'
         fact.evidence=[type(fact.evidence[0])(source_id='controlled-defect-breakfast',
             source_kind='operator_review',quote=fact.value)]
         dialogue=[('user','桃花11天包括酒店早餐吗？'),('assistant','酒店早餐不包含。')]

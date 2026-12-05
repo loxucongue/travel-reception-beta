@@ -81,7 +81,7 @@ class Present(Arguments):
         description='Exact catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
 
 
-TripField = Literal['current_priority', 'destination', 'dates', 'duration', 'party_size', 'composition',
+TripField = Literal['current_priority', 'origin', 'destination', 'dates', 'duration', 'party_size', 'composition',
                    'travel_party', 'service_mode', 'budget', 'accessibility', 'selected_route', 'interests', 'concerns']
 
 
@@ -222,7 +222,10 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
                 'offset_days':args['offset_days'],
                 'inclusive_calendar_days':elapsed+1 if elapsed>=0 else None,
                 'start':args['start'].isoformat(), 'end':end.isoformat(),
-                'interpretation':'Calendar arithmetic only. The offset does not establish a business policy or processing guarantee. Inclusive count includes both dates; neither count proves included nights or availability.'}
+                'endpoint_weekdays':{'convention':'Monday=0 through Sunday=6',
+                    'start':args['start'].weekday(),'end':end.weekday()},
+                'not_checked':['public_holiday_calendar','customer_work_calendar','transport_schedules','business_processing_policy'],
+                'interpretation':'Calendar arithmetic only. Inclusive count includes both dates. Weekdays are not customer working days, public holidays or required annual leave. Transport may extend a local itinerary. Neither the offset nor the counts establish a processing policy, included nights, availability or personal travel feasibility.'}
     if name == 'load_skill':
         method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
         method_id=args['name']

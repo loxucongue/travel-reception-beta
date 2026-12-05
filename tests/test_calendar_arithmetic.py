@@ -9,6 +9,14 @@ from test_quote_window import service
 SNAPSHOT={'config':{'tools':['calculate_dates']},'rules':[], 'catalog':{'entities':[]}}
 
 
+def test_calendar_endpoint_weekdays_do_not_compute_personal_leave_or_holidays():
+    result=read_call(SNAPSHOT,'calculate_dates',{'start':'2027-04-03','end':'2027-04-11'})
+    assert result['inclusive_calendar_days']==9
+    assert result['endpoint_weekdays']=={'convention':'Monday=0 through Sunday=6','start':5,'end':6}
+    assert {'public_holiday_calendar','customer_work_calendar','transport_schedules'} <= set(result['not_checked'])
+    assert 'leave_days' not in result and 'working_days' not in result
+
+
 @pytest.mark.parametrize('start,offset,expected',[
     ('2027-03-26',-30,'2027-02-24'),
     ('2028-03-26',-30,'2028-02-25'),
