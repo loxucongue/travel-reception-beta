@@ -1,21 +1,9 @@
 {
   "tools": 15,
   "skills": 6,
-  "static_service_modes": [
-    "sales",
-    "platform"
-  ],
-  "background_prompt_sources": [
-    "beta/memory.py",
-    "beta/learning.py",
-    "beta/evaluation.py",
-    "beta/structured.py"
-  ],
   "source_hashes_match": true,
-  "local_links_verified": 3,
-  "credential_values_exported": false,
   "paid_calls": 0,
-  "html_sha256": "f587403a715065ef5b908f70dabe8478d94c393c4f19f8673242e45924ce72cf",
-  "json_sha256": "32f713b63a8559ca745716ba27546e6a0f71a16deda88ae2ba18f4910176c539",
-  "scope": "Static content, local links and source consistency; not browser or model quality validation"
+  "html_sha256": "edc09a34992a68f5b26823222f443d2c262af3b4c61936dfc4f5c6ebd4f05d24",
+  "json_sha256": "3cfbbec6fbf366a44ac0651f5a0cae55b88aa6d948ca1a4d6b3898fb1fae8ca7",
+  "scope": "Current local source export, not deployed runtime or passed model-quality claim"
 }

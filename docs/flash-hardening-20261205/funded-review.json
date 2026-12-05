@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T11:36:37.697532+00:00",
+  "updated_at": "2026-12-05T12:04:49.647764+00:00",
   "authorization_file": "private/lifecycle-budget-20261205.json",
   "additional_cny": 50,
   "model_policy": "deepseek-flash only",
@@ -87,6 +87,32 @@
       "judge_disagreements": [
         "Judge again states reference-price caveats absent when they are in the actual text, and penalizes protected human waiting. Independent review rejects for actual unsupported tax condition and consultation quality, not these mistaken reasons."
       ]
+    },
+    {
+      "job": "1c5f8f3bcd6c493daab801934a3574d2",
+      "thinking": "low",
+      "judge_thinking": "low",
+      "source_conversation": 842,
+      "customer_inputs_recorded": 17,
+      "result": "failed_evaluator_and_quality",
+      "findings": [
+        "Full source tape recorded, but evaluator total output including reasoning exceeded 1800 tokens; verdict unavailable, not an AI timeout or passed evaluation.",
+        "Final reply says unknown five-person private-group fare will not be cheaper. Missing price does not support that conclusion.",
+        "The February 10 confirmed departure wording is present in the source product fact itself; do not label that statement invented merely because inventory remains unconfirmed."
+      ],
+      "fix": "Offline judge output reservation is now 8192 tokens when thinking is enabled; bounded ledger still applies."
+    },
+    {
+      "job": "223e10fb0c5542d9a8b8ae6ee347ef20",
+      "source_conversation": 698,
+      "customer_inputs_recorded": 12,
+      "protected_waiting_turns": 5,
+      "result": "failed_evaluator_and_quality",
+      "findings": [
+        "All 12 source inputs recorded; offline thinking judge truncated even at 8192 total output tokens. No automatic verdict available.",
+        "At turn 6 suggests an 8-day alternative before checking its operational dates; turn 7 discovers it is unavailable for the known April window. Later correction does not erase previous suitability gap.",
+        "Historical customer tape has short answers dependent on missing old advisor replies; handoff protects last five steps, which are not proof of AI completion."
+      ]
     }
   ],
   "changes": [
@@ -124,6 +150,12 @@
       "new_population_job": "1c5f8f3bcd6c493daab801934a3574d2",
       "population_scope": "7 existing failure tapes, 69 source inputs; in progress",
       "learning_scope": "Three synthetic annotations, source-traceable fixture, no business approval or automatic publication"
+    },
+    {
+      "commit": "0c75a11",
+      "purpose": "Mode-scoped replacement of base skills, preserved other modes, single effective override, retirement restoration, candidate review UI",
+      "free_tests": "33 targeted, final 737 full pass, two existing Paramiko deprecation warnings; frontend build passed; 14 additional runner/revision checks passed",
+      "browser": "Local isolated reviewer login, original method/diff, mobile layout, save new revision preserving superseded old candidate; no publication. Initial /api/me 401 before login is expected. Owned browser/server closed."
     }
   ],
   "remaining": [
@@ -133,7 +165,32 @@
   ],
   "cost_at_update": {
     "new_grant": 50,
-    "cost_including_reservations": 5.526599279999999,
-    "remaining": 44.47340072
+    "cost_including_reservations": 9.50286392000001,
+    "remaining": 40.49713607999999
+  },
+  "learning": {
+    "synthetic_annotations": true,
+    "source_run": "private/learning-before-after-cdad86fd343b4b6ea5aeb2a807df355b.json",
+    "fact_review": "private/learning-reviewed-fact-20261205.json",
+    "facts": "Developer reviewed provided source pointer and original inclusion text; revised candidate via authenticated review API without approving publication. Same paraphrase changed from breakfast excluded to included. Candidate paraphrase and cross-product counterexample acceptable; original reply additionally inferred lunch/dinner self-pay from absence, so full semantic acceptance remains incomplete.",
+    "method": "Flash correctly proposed replacing consultation only for sales. Three before and three after cases completed; automated scores all acceptable. Independent review does not establish improvement; after answer contains broad unsupported comfort wording. Candidate remains unpublished.",
+    "context": "Correct developer_task, separates observed stale party answer from unverified write/read/cache hypotheses. No fact or skill changes were applied.",
+    "publication": false,
+    "legacy_stale_jobs": "Two 2026-11-25 learning jobs marked interrupted after verifying no Beta Python process; original results and reservations preserved."
+  },
+  "running_population": {
+    "job": "2bc96d9a6e1e4e82898c2c080e12a44b",
+    "cases": 5,
+    "source_customer_inputs": 40,
+    "status": "running",
+    "model": "deepseek-flash",
+    "thinking": "low",
+    "judge_thinking": "disabled",
+    "first_result": "One source case recorded, automatic acceptable; independent review pending"
+  },
+  "supplementary_review": {
+    "script": "scripts/review_recorded_lifecycle.py",
+    "purpose": "Rescore saved frozen dialogue without paid reception replay; append new opinion and preserve original results",
+    "free_tests": "4 passed; dry run passed; paid supplementary review pending"
   }
 }
