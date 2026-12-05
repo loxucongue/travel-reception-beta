@@ -26,6 +26,29 @@ def resume(env, jid):
         job=db.get(Job,jid);job.status='running';db.commit()
 
 
+def test_evaluator_settings_frozen_before_any_reception_calls(env,monkeypatch):
+    jid=start(env,monkeypatch)
+    initial={'model':'deepseek-flash','protocol':'openai','thinking':'disabled'}
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps({'test':initial}))
+    class Stop(BaseException):pass
+    calls=[]
+    class Model:
+        def __init__(self,_):pass
+        async def stream(self,*args):
+            calls.append(1)
+            raise Stop()
+            yield
+    with pytest.raises(Stop):asyncio.run(evaluate(env[1],jid,Model))
+    with env[1]() as db:
+        original=db.get(Job,jid).payload['judge_model_spec']
+        assert original['model']=='deepseek-flash'
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps({'test':{**initial,'thinking':'enabled'}}))
+    with pytest.raises(ValueError,match='Evaluator model profile changed'):
+        asyncio.run(evaluate(env[1],jid,Model))
+    assert len(calls)==1
+    with env[1]() as db:assert db.get(Job,jid).payload['judge_model_spec']==original
+
+
 def test_resume_judge_budget_pause_does_not_replay_dialogue(env,monkeypatch):
     jid=start(env,monkeypatch);calls=[];judges=[]
     class Model:

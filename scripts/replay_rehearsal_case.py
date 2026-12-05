@@ -46,7 +46,7 @@ async def main():
     parser.add_argument('--max-output-tokens',type=int,help='Completion budget, including provider reasoning where applicable; not desired response length')
     parser.add_argument('--max-tool-rounds',type=int,choices=range(1,9),help='Diagnostic-only tool budget in a freshly compiled candidate')
     parser.add_argument('--budget-closing-trial',action='store_true',help='Explicitly enable unaccepted closing experiment in this isolated trial')
-    parser.add_argument('--provider',choices=['flash','pro'],help='Diagnostic model comparison; requires a new current-candidate snapshot')
+    parser.add_argument('--provider',choices=['flash'],help='New Flash candidate; historical model results are read-only')
     parser.add_argument('--thinking',choices=['enabled','disabled'],help='Compare native provider thinking settings on a new candidate snapshot')
     parser.add_argument('--reasoning-effort',choices=['low','high','max'],help='Native provider effort for an explicitly enabled-thinking diagnostic')
     args=parser.parse_args()
@@ -65,6 +65,8 @@ async def main():
         release=db.get(Record,source.payload['release_id'])
         original_profile=release.payload['config']['provider']
         profile=args.provider or original_profile
+        if profile not in json.loads(os.environ['MODEL_PROFILES']):
+            raise ValueError('Historical model is read-only; use --current-candidate --provider flash for a new evaluation')
         spec=release.payload['model_spec']
         profiles=json.loads(os.environ['MODEL_PROFILES'])
         for field in ('thinking','reasoning_effort'):
@@ -73,7 +75,7 @@ async def main():
         if args.thinking:profiles[profile]['thinking']=args.thinking
         if args.reasoning_effort:profiles[profile]['reasoning_effort']=args.reasoning_effort
         # Hold the judge profile constant when comparing reception models.
-        profiles['judge']={**profiles[original_profile],'thinking':'disabled'}
+        profiles['judge']={**profiles['flash'],'thinking':'disabled'}
         os.environ['MODEL_PROFILES']=json.dumps(profiles)
         if args.current_candidate:
             from scripts.tibet_acceptance import rehearsal_catalog

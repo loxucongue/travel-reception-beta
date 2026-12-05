@@ -14,7 +14,7 @@ async def main():
  parser.add_argument('--conversation',type=int,default=1270)
  parser.add_argument('--candidate',action='store_true')
  parser.add_argument('--thinking',choices=['high','disabled'],default='high')
- parser.add_argument('--provider',choices=['flash','pro'],default='flash')
+ parser.add_argument('--provider',choices=['flash'],default='flash')
  parser.add_argument('--current-catalog',action='store_true')
  args=parser.parse_args()
  if args.conversation not in (1270,1248):

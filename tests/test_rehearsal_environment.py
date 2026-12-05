@@ -50,3 +50,6 @@ def test_environment_preserves_cumulative_cost_and_only_imports_model_credential
     assert os.environ['BETA_TEST_MODEL_KEY']=='test-only'
     assert 'CHATWOOT_TOKEN' not in os.environ
     assert 'must-not-import' not in os.environ['MODEL_PROFILES']
+    profiles=json.loads(os.environ['MODEL_PROFILES'])
+    assert set(profiles)=={'flash'}
+    assert profiles['flash']['model']=='deepseek-flash'

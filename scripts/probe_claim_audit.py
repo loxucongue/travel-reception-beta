@@ -17,7 +17,7 @@ from scripts.rehearsal_environment import environment
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--job', required=True)
-    parser.add_argument('--provider', choices=['flash', 'pro'], default='pro')
+    parser.add_argument('--provider', choices=['flash'], default='flash')
     parser.add_argument('--run', action='store_true')
     args = parser.parse_args()
     source = ROOT / 'docs/tibet-stage1' / f'targeted-replay-{args.job}.json'

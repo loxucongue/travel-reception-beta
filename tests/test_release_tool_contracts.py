@@ -79,3 +79,34 @@ def test_stale_release_rejected_at_entrypoints_without_jobs_or_deployment(env):
     with env[1]() as db:
         assert db.scalar(select(func.count()).select_from(Record)) == before
         assert db.scalar(select(func.count()).select_from(Job)) == 0
+
+
+def test_historical_unapproved_model_cannot_create_new_work(env):
+    from sqlalchemy import select,func
+    from beta.db import Record
+    from beta.config import digest
+    c=client(env)
+    old=compile_trial()
+    old['model_spec']={'profile':'pro','model':'deepseek-v4-pro'}
+    old['digest']=digest({k:v for k,v in old.items() if k!='digest'})
+    with env[1]() as db:
+        put(db,'release',old,id='historical-pro');db.commit()
+    for path,body in [('/api/releases/historical-pro/evaluate',{}),
+                      ('/api/sessions',{'release_id':'historical-pro','mode':'sales'})]:
+        response=c.post(path,json=body)
+        assert response.status_code==409 and 'Flash' in response.json()['detail']
+    with env[1]() as db:
+        assert db.get(Record,'historical-pro').payload==old
+        assert db.scalar(select(func.count()).select_from(Job))==0
+
+
+def test_compile_reports_unapproved_profile_as_configuration_error(env,monkeypatch):
+    import json
+    from beta.db import Record
+    c=client(env)
+    draft=c.post('/api/drafts').json()
+    with env[1]() as db:
+        record=db.get(Record,draft['id']);record.payload={**record.payload,'provider':'wrong'};db.commit()
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps({'wrong':{'model':'deepseek-v4-pro'}}))
+    response=c.post('/api/drafts/'+draft['id']+'/compile')
+    assert response.status_code==422 and 'Flash' in response.json()['detail']

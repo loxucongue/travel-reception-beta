@@ -168,17 +168,32 @@ class CatalogService:
     def compare_itineraries(self,ids):
         schedules={id:self.itinerary(id) for id in ids}
         indexed={id:{} for id in ids}
+        identities={}
         for id,schedule in schedules.items():
             for day in schedule['days']:
+                linked=set(self.entities[id]['experience_ids']) | set(self.entities.get(day['module_id'],{}).get('experience_ids',[]))
+                aliases={}
+                for experience_id in sorted(linked):
+                    experience=self.entities.get(experience_id)
+                    if not experience or experience['kind']!='experience':continue
+                    for name in set(experience['names'].values()) | set(experience['aliases']):
+                        aliases.setdefault(name,[]).append(experience)
                 for fact in day['activity_labels']:
                     if not isinstance(fact['value'],list) or not all(isinstance(v,str) for v in fact['value']):continue
                     for label in fact['value']:
-                        indexed[id].setdefault(label,[]).append({'day':day['day'],'evidence':fact['evidence']})
+                        candidates=aliases.get(label,[])
+                        experience=candidates[0] if len(candidates)==1 else None
+                        key=('experience',experience['id']) if experience else ('label',label)
+                        identities.setdefault(key,{'label':label,'experience_id':experience['id'] if experience else None})
+                        indexed[id].setdefault(key,[]).append({'day':day['day'],'source_label':label,'evidence':fact['evidence'],
+                            **({'identity_evidence':experience['evidence']} if experience else {})})
         labels=sorted(set().union(*(set(items) for items in indexed.values())))
-        return {'schedules':schedules,'comparison_basis':'exact source activity labels, not inferred equivalence',
+        return {'schedules':schedules,'comparison_basis':'exact source labels, or a unique approved linked experience name/alias; no inferred equivalence',
             'coverage':'Only documented labels compared; absence is not proof of exclusion.',
-            'shared':[{'label':label,'occurrences':{id:indexed[id][label] for id in ids}} for label in labels if all(label in indexed[id] for id in ids)],
-            'differences':[{'label':label,'occurrences':{id:indexed[id].get(label,[]) for id in ids}} for label in labels if not all(label in indexed[id] for id in ids)]}
+            'shared':[{**identities[label],'occurrences':{id:indexed[id][label] for id in ids}} for label in labels if all(label in indexed[id] for id in ids)],
+            'differences':[{**identities[label],'state':'not_documented_for_all_options',
+                'unknown_options':[id for id in ids if label not in indexed[id]],
+                'occurrences':{id:indexed[id].get(label,[]) for id in ids}} for label in labels if not all(label in indexed[id] for id in ids)]}
 
     def compare(self, ids, dimensions):
         if not 2 <= len(ids) <= 6 or len(set(ids)) != len(ids): raise ValueError('Compare 2..6 distinct options')
@@ -198,7 +213,28 @@ class CatalogService:
                            'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
                            'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
-        return {'status': 'success', 'options': result,
+        comparison=[]
+        for dimension in dimensions:
+            if dimension=='itinerary':continue
+            values={};unknown=[];conflicted=[]
+            for option in result:
+                field=option['dimensions'][dimension]
+                if field.get('state') not in ('documented','known'):
+                    unknown.append(option['id']);continue
+                items=field.get('items',[])
+                value=field.get('value') if 'value' in field else (items[0]['value'] if items else None)
+                if value is None:
+                    unknown.append(option['id']);continue
+                if any(not same_value(value,item['value']) for item in items):
+                    conflicted.append(option['id']);continue
+                values[option['id']]=value
+            state=('conflicting_records' if conflicted else 'incomplete' if unknown else
+                   'shared_recorded_value' if all(same_value(v,next(iter(values.values()))) for v in values.values()) else 'different_recorded_values')
+            comparison.append({'dimension':dimension,'state':state,'values':values,
+                               'unknown_options':unknown,'conflicting_options':conflicted})
+        return {'status': 'success', 'dimension_comparison':comparison,
+                'comparison_scope':'Exact approved recorded values, not semantic equivalence or proof that an unrecorded service is excluded. Conflicting records require review.',
+                'options': result,
                 'itinerary_comparison':self.compare_itineraries(ids) if 'itinerary' in dimensions else None}
 
     def quote(self, product_id, departure, party_size, children, group_type, departure_window=None):
@@ -243,7 +279,8 @@ class CatalogService:
                 if day and day in eligibility.excluded_dates:
                     reasons.append('excluded_date')
                 if reasons:
-                    inapplicable.append({'offer_id': p.id, 'reasons': reasons})
+                    inapplicable.append({'offer_id': p.id, 'reasons': reasons,
+                        'notice_calculation':self.notice_calculation(eligibility,[day])})
                     continue
             eligible_dates=None
             if not day:
@@ -277,6 +314,8 @@ class CatalogService:
                            'adjustments_already_included': True,
                            'reference_only': day is None,
                            **({'eligible_departure_dates':eligible_dates} if window else {}),
+                           'notice_calculation':self.notice_calculation(eligibility,
+                               [day] if day else [date.fromisoformat(value) for value in (eligible_dates or [])]),
                            'valid_from':p.valid_from.isoformat(), 'valid_until':p.valid_until.isoformat(),
                            'eligibility':{'weekdays':eligibility.weekdays,
                                'weekday_convention':'Monday=0 through Sunday=6; scheduled weekdays are not confirmed departures or inventory',
@@ -319,6 +358,16 @@ class CatalogService:
                                         (not t['valid_until'] or t['valid_until']>=window.start.isoformat())))],
                 'financial_terms_pending':any(t.product_id==product_id and t.status in ('imported','conflict') for t in self.catalog.financial_terms),
                 'financial_terms_included_in_total':False}
+
+    def notice_calculation(self, eligibility, departures):
+        if eligibility is None:return None
+        return {'as_of':self.today.isoformat(), 'minimum_notice_days':eligibility.minimum_notice_days,
+                'days_basis':'elapsed_calendar_days',
+                'cutoff_by_departure':{day.isoformat():(day-timedelta(days=eligibility.minimum_notice_days)).isoformat()
+                                       for day in departures},
+                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256}
+                            for e in eligibility.evidence],
+                'meaning':'Last calendar date satisfying this recorded fare notice condition. Not an independently verified permit deadline, confirmed departure, inventory hold or guaranteed booking.'}
 
     def check_plan(self, plan, holiday_days=None):
         plan = TravelPlan.model_validate(plan)

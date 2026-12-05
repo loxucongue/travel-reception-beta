@@ -20,6 +20,7 @@ def runtime_fingerprint():
     paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
         Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),Path('scripts/lifecycle_schedule.py'),
         Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py'),Path('scripts/lifecycle_price_rules.py'),
+        Path('scripts/lifecycle_activity_review.py'),Path('docs/flash-hardening-20261205/activity-review.json'),
         Path('docs/lifecycle-20261204/knowledge-additions.json'),
         Path('docs/lifecycle-20261204/content-review.json')]
     files={str(p).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
@@ -58,7 +59,7 @@ async def main():
     parser.add_argument('--skip-recorded',action='store_true',help='Exclude customer sequences already fully recorded in earlier population runs; never count them as passed.')
     parser.add_argument('--only',type=int,nargs='+',help='Source conversation IDs for explicitly exposed regression cases')
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
-    parser.add_argument('--provider',choices=['flash','pro'],default='flash')
+    parser.add_argument('--provider',choices=['flash'],default='flash')
     parser.add_argument('--budget-file',default='private/lifecycle-budget.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
     args=parser.parse_args()

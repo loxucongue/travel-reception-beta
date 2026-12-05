@@ -9,7 +9,7 @@ from beta.catalog_actions import PURE_READS, read_call
 from beta.catalog_execution import CatalogExecutor
 from beta.db import Job, Record, put
 from beta.business_clock import business_now
-from beta.providers import Provider, public_profile, ModelUnavailable
+from beta.providers import Provider, release_provider
 from beta.execution_guard import current
 from beta.context import source_context, consultation_state
 from beta.evidence_projection import compact_evidence
@@ -181,9 +181,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'instruction':'Evaluate whether a useful follow-up is appropriate now; use wait if not. This event is not customer speech, consent or a source of customer needs.'
             },ensure_ascii=False)})
     system=system_text(snapshot,mode,runtime_context)
-    provider=provider_factory(config['provider'])
-    if snapshot.get('model_spec') and hasattr(provider,'cfg') and snapshot['model_spec']!=public_profile(config['provider']):
-        raise ModelUnavailable('Model profile changed; compile a new version')
+    provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
         closing_enabled = config['policy']['budget_closing_response'] and not followup

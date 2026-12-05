@@ -61,7 +61,7 @@ def test_all_route_suite_has_independent_cases_and_multiturn_holdout():
 
 def test_compiled_model_identity_changes_digest_without_storing_secrets(monkeypatch):
     cfg=default_configuration('catalog');cfg['provider']='test'
-    profile={'model':'model-A','protocol':'openai','base_url':'https://models.invalid',
+    profile={'model':'deepseek-flash','protocol':'openai','base_url':'https://models.invalid',
         'thinking':'disabled','key_env':'PRIVATE_API_KEY'}
     monkeypatch.setenv('MODEL_PROFILES',json.dumps({'test':profile}))
     monkeypatch.setenv('PRIVATE_API_KEY','must-not-appear')

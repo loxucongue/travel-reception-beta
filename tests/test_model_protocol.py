@@ -20,7 +20,7 @@ def configured(tmp_path, monkeypatch):
 
 
 def install(monkeypatch,protocol,events):
-    monkeypatch.setenv('MODEL_PROFILES',json.dumps({'test':{'protocol':protocol,'model':'synthetic','base_url':'https://mock.invalid/v1','key_env':'TEST_FAKE_KEY','max_request_cny':1}}))
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps({'test':{'protocol':protocol,'model':'deepseek-flash','base_url':'https://mock.invalid/v1','key_env':'TEST_FAKE_KEY','max_request_cny':1}}))
     client=httpx.AsyncClient
     requests=[]
     def handler(request):
@@ -33,6 +33,55 @@ def install(monkeypatch,protocol,events):
 
 async def collect():
     return [e async for e in Provider('test').stream('role',[{'role':'user','content':'hi'}],[],100,10)]
+
+
+@pytest.mark.parametrize('alias',['flash','judge','summary','learning'])
+@pytest.mark.parametrize('model',['deepseek-v4-pro','claude-unapproved'])
+def test_alias_cannot_hide_unapproved_model(configured,monkeypatch,alias,model):
+    requests=install(monkeypatch,'openai',[])
+    cfg=json.loads(__import__('os').environ['MODEL_PROFILES'])['test']
+    cfg['model']=model
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps({alias:cfg}))
+    from beta.providers import available
+    assert available()==[]
+    with pytest.raises(ModelUnavailable,match='Flash'):Provider(alias)
+    with configured() as db:assert db.get(Record,'model-budget').payload['reserved_cny']==0
+    assert not requests
+
+
+def test_changed_provider_settings_checked_before_reserving_or_sending(configured,monkeypatch):
+    requests=install(monkeypatch,'openai',[])
+    provider=Provider('test');provider.cfg['model']='unapproved'
+    async def run():return [e async for e in provider.stream('role',[],[],100,10)]
+    with pytest.raises(ModelUnavailable,match='Flash'):asyncio.run(run())
+    assert not requests
+    with configured() as db:assert db.get(Record,'model-budget').payload['reserved_cny']==0
+
+
+def test_frozen_release_profile_cannot_drift_for_background_or_reception(configured,monkeypatch):
+    requests=install(monkeypatch,'openai',[])
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from beta.providers import release_provider
+    cfg=default_configuration('catalog');cfg['provider']='test'
+    snapshot=compile_catalog_release(cfg,{})
+    original=json.dumps(snapshot,sort_keys=True)
+    profiles=json.loads(__import__('os').environ['MODEL_PROFILES'])
+    profiles['test']['thinking']='enabled'
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps(profiles))
+    with pytest.raises(ModelUnavailable,match='compile a new version'):release_provider(Provider,snapshot)
+    assert json.dumps(snapshot,sort_keys=True)==original and not requests
+    profiles['test']['model']='deepseek-v4-pro'
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps(profiles))
+    with pytest.raises(ModelUnavailable,match='Flash'):compile_catalog_release(cfg,{})
+
+
+def test_offline_release_requires_recompile_before_real_provider_execution(configured,monkeypatch):
+    requests=install(monkeypatch,'openai',[])
+    from beta.providers import release_provider
+    snapshot={'config':{'provider':'test'},'model_spec':None}
+    with pytest.raises(ModelUnavailable,match='not frozen'):release_provider(Provider,snapshot)
+    with configured() as db:assert db.get(Record,'model-budget').payload['reserved_cny']==0
+    assert not requests
 
 
 def test_tool_free_request_explicitly_disables_tool_choice(configured, monkeypatch):
@@ -95,7 +144,7 @@ def test_provider_reports_actual_model_without_guessing_or_credentials(configure
     install(monkeypatch,protocol,events)
     out=asyncio.run(collect())
     records=[e['metadata'] for e in out if e['type']=='model_metadata']
-    assert records==[{'requested_model':'synthetic','returned_model':'actual-model-version','response_id':'response-123'}]
+    assert records==[{'requested_model':'deepseek-flash','returned_model':'actual-model-version','response_id':'response-123'}]
     assert 'not-an-audit-field' not in json.dumps(out)
     assert 'synthetic-not-a-real-key' not in json.dumps(out)
 

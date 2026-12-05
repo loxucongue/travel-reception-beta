@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 
 from beta.db import Job, Record, put
-from beta.providers import Provider
+from beta.providers import Provider, release_provider
 
 
 class Variant(BaseModel):
@@ -116,7 +116,6 @@ async def learn(sessions, job_id, provider_factory=Provider):
         annotation = db.get(Record, job.owner)
         data = annotation.payload
         frozen = data["snapshot"]
-        model = frozen["release"]["data"]["config"]["provider"]
         conflicts = [r.id for r in db.scalars(select(Record).where(Record.kind == "annotation"))
                      if r.id != annotation.id and r.payload["message_id"] == data["message_id"]
                      and (r.payload["rating"] != data["rating"] or r.payload["expected"] != data["expected"])]
@@ -146,7 +145,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
     schema['properties']['source_event_ids']['items']['enum']=sorted(allowed)
     from beta.structured import generate,StructuredOutputError
     try:
-        improvement=await generate(provider_factory(model),system,context,schema,Improvement,validator=validate)
+        improvement=await generate(release_provider(provider_factory,frozen['release']['data']),system,context,schema,Improvement,validator=validate)
     except StructuredOutputError as exc:
         with sessions() as db:
             put(db,'learning_failure',{'job_id':job_id,'attempts':exc.attempts,

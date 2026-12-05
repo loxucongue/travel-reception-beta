@@ -9,6 +9,15 @@ class ModelUnavailable(RuntimeError):
     pass
 
 
+AUTHORIZED_MODEL = 'deepseek-flash'
+
+
+def require_authorized_model(configuration):
+    """Spending permission, not a semantic filter or a model fallback."""
+    if configuration.get('model') != AUTHORIZED_MODEL:
+        raise ModelUnavailable('当前仅授权 DeepSeek Flash；旧模型配置只保留历史记录，请编译新的 Flash 版本')
+
+
 def configurations():
     # Environment contains JSON profiles and environment variable names, never client supplied URLs.
     return json.loads(os.getenv("MODEL_PROFILES", "{}"))
@@ -18,7 +27,7 @@ def available():
     return [{"id": key, "model": value.get("model"), "protocol": value.get("protocol"),
              "configured": bool(os.getenv(value.get("key_env", ""))),
              "paid_enabled": os.getenv("PAID_MODELS_ENABLED") == "true"}
-            for key, value in configurations().items()]
+            for key, value in configurations().items() if value.get('model') == AUTHORIZED_MODEL]
 
 
 def public_profile(profile):
@@ -29,6 +38,24 @@ def public_profile(profile):
         ('model','protocol','base_url','thinking','reasoning_effort')}}
 
 
+def verify_profile(provider, profile, expected):
+    if expected and hasattr(provider, 'cfg'):
+        actual = {'profile':profile, **{k:provider.cfg.get(k) for k in
+                  ('model','protocol','base_url','thinking','reasoning_effort')}}
+        if actual != expected:
+            raise ModelUnavailable('Model profile changed; compile a new version')
+
+
+def release_provider(factory, snapshot):
+    """Bind reception and background work to the same frozen release settings."""
+    profile = snapshot['config']['provider']
+    provider = factory(profile)
+    if isinstance(provider, Provider) and not snapshot.get('model_spec'):
+        raise ModelUnavailable('Model settings were not frozen; compile a new version before paid execution')
+    verify_profile(provider, profile, snapshot.get('model_spec'))
+    return provider
+
+
 class Provider:
     def __init__(self, profile):
         if os.getenv("PAID_MODELS_ENABLED") != "true":
@@ -36,10 +63,13 @@ class Provider:
         self.cfg = configurations().get(profile)
         if not self.cfg or not os.getenv(self.cfg.get("key_env", "")):
             raise ModelUnavailable("模型未配置，不能执行真实模型演练")
+        require_authorized_model(self.cfg)
 
     async def stream(self, system, messages, tools, max_tokens, timeout, *, allow_tools=True):
         from beta.budget import reserve, settle
         c = self.cfg
+        # Background tasks may copy settings. Recheck before reservation or HTTP.
+        require_authorized_model(c)
         usages = []
         completed = False
         key = os.environ[c["key_env"]]

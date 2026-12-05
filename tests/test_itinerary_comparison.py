@@ -2,6 +2,59 @@ from scripts.tibet_diagnostic import diagnostic_catalog
 from beta.catalog_service import CatalogService
 
 
+def linked_catalog(*, hidden=False, ambiguous=False, linked=True):
+    from beta.catalog import Catalog,Entity,CatalogFact
+    evidence=[{'source_id':'reviewed-aliases','source_kind':'business_document'}]
+    def entity(id,kind,**kwargs):
+        return Entity(id=id,kind=kind,names={'en':id},evidence=evidence,source_version='1',status='approved',**kwargs)
+    location=entity('lake','experience',aliases=['Lake A','湖甲'])
+    if hidden:location.status='imported'
+    other=entity('other-lake','experience',aliases=['Lake A','湖甲'])
+    links=['lake']+(['other-lake'] if ambiguous else []) if linked else []
+    entities=[location,other]
+    for id,label in [('a','Lake A'),('b','湖甲')]:
+        entities.append(entity(id,'route',module_ids=[id+'-day'],experience_ids=links))
+        entities.append(entity(id+'-day','module',facts=[CatalogFact(id=id+'-fact',key='activity_labels',
+            value=[label],evidence=evidence,audience='customer',status='approved')]))
+    return Catalog(entities=entities)
+
+
+def test_comparison_uses_only_unique_reviewed_linked_aliases():
+    comparison=CatalogService(linked_catalog()).compare(['a','b'],['itinerary'])['itinerary_comparison']
+    assert len(comparison['shared'])==1 and not comparison['differences']
+    shared=comparison['shared'][0]
+    assert shared['experience_id']=='lake'
+    assert shared['occurrences']['a'][0]['source_label']=='Lake A'
+    assert shared['occurrences']['b'][0]['source_label']=='湖甲'
+    assert shared['occurrences']['a'][0]['identity_evidence'][0]['source_id']=='reviewed-aliases'
+
+
+def test_unreviewed_unlinked_or_ambiguous_aliases_never_prove_equivalence():
+    for options in ({'hidden':True},{'ambiguous':True},{'linked':False}):
+        comparison=CatalogService(linked_catalog(**options)).compare(['a','b'],['itinerary'])['itinerary_comparison']
+        assert comparison['shared']==[]
+        assert all(item['state']=='not_documented_for_all_options' for item in comparison['differences'])
+        assert all(item['unknown_options'] for item in comparison['differences'])
+
+
+def test_dimension_summary_separates_difference_unknown_and_conflict():
+    from beta.catalog import CatalogFact
+    graph=linked_catalog()
+    evidence=[{'source_id':'facts','source_kind':'business_document'}]
+    a,b=[next(e for e in graph.entities if e.id==id) for id in ('a','b')]
+    def fact(id,value):
+        return CatalogFact(id=id,key='meal',value=value,evidence=evidence,audience='customer',status='approved')
+    a.facts=[fact('a-breakfast','breakfast')];b.facts=[fact('b-breakfast','breakfast')]
+    def result():return CatalogService(graph).compare(['a','b'],['meal'])['dimension_comparison'][0]
+    assert result()['state']=='shared_recorded_value'
+    b.facts[0].value='lunch'
+    assert result()['state']=='different_recorded_values'
+    b.facts=[]
+    assert result()['state']=='incomplete' and result()['unknown_options']==['b']
+    b.facts=[fact('b-yes',True),fact('b-one',1)]
+    assert result()['state']=='conflicting_records' and result()['conflicting_options']==['b']
+
+
 def test_shared_stops_and_actual_days_are_not_reported_as_unique_additions():
     service=CatalogService(diagnostic_catalog())
     result=service.compare(['peach_9d_2027','peach_11d_2027'],['itinerary'])['itinerary_comparison']

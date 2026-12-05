@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog import Catalog, compile_rules
 from beta.catalog_actions import CONTRACTS, schemas
 from beta.config import Mode, Policy, digest
-from beta.providers import public_profile
+from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
 from typing import Literal
 
@@ -57,6 +57,9 @@ class ReceptionConfiguration(BaseModel):
 
 def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg=ReceptionConfiguration.model_validate(configuration).model_dump(mode='json')
+    model_spec=public_profile(cfg['provider'])
+    if model_spec:
+        require_authorized_model(model_spec)
     graph=Catalog.model_validate(catalog)
     entity_ids = {e.id for e in graph.entities}
     for rule in graph.rules:
@@ -102,7 +105,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
     body={'schema_version':2,'execution_contract':'handoff-reply-v3','config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':schemas(cfg['tools']),
-          'rules':compile_rules(graph.rules),'model_spec':public_profile(cfg['provider']),'trial_only':trial}
+          'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
     return {**body,'digest':digest(body)}
 

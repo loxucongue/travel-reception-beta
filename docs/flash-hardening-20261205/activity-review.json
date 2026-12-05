@@ -1,0 +1,225 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "basis": "Developer review of current migrated daily activities; labels are positive source spans, not independent feasibility or supplier confirmation. Conditional transfer alternatives stay intact. Original facts are retained.",
+  "items": [
+    {
+      "module_id": "peach_9d_2027-day-1",
+      "fact_id": "peach_9d_2027-day-1-activities",
+      "fact_sha256": "1822ab0e20d931b10a41bc2495a5db2c5d477cb1acdd851e379b13670313f90f",
+      "labels": [
+        "林芝接机",
+        "嘎拉桃花村"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-2",
+      "fact_id": "peach_9d_2027-day-2-activities",
+      "fact_sha256": "e9756c8248aac02a1857393cc5039bdb9870013573f0228ae6dd5f5d5a86b86a",
+      "labels": [
+        "四季拉山口",
+        "南迦巴瓦峰",
+        "鲁朗林海"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-3",
+      "fact_id": "peach_9d_2027-day-3-activities",
+      "fact_sha256": "6b7570a0e4df6cc8730ae93a72e690b017e9f16bea74fcc2a352a399e077c459",
+      "labels": [
+        "波堆桃花谷",
+        "波密桃花沟",
+        "嘎朗湖",
+        "嘎朗王宫",
+        "鲁朗"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-4",
+      "fact_id": "peach_9d_2027-day-4-activities",
+      "fact_sha256": "bf906aa31fe92c8271b75680e72ffacb6c77cc773d6226922ffe3d91ccba3d44",
+      "labels": [
+        "秀巴古堡",
+        "巴松措",
+        "拉萨"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-5",
+      "fact_id": "peach_9d_2027-day-5-activities",
+      "fact_sha256": "8e0d236c68145c02da9a44f843b0a4e0353fe14d95fb1f5ebad258e5c270c034",
+      "labels": [
+        "布达拉宫",
+        "八廓街",
+        "大昭寺"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-6",
+      "fact_id": "peach_9d_2027-day-6-activities",
+      "fact_sha256": "39b78edfa4e1e40a5e7f1dba58adee95f2c54049130be741b4a45bcf452a8142",
+      "labels": [
+        "扎基寺",
+        "色拉寺",
+        "拉萨桃花秘境"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-7",
+      "fact_id": "peach_9d_2027-day-7-activities",
+      "fact_sha256": "68bebdb78b1c8a7723a34a83bb0aee0c60744fa496a9a6d77eca0d76d0a10742",
+      "labels": [
+        "羊卓雍湖",
+        "卡若拉冰川",
+        "白居寺",
+        "日喀则"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-8",
+      "fact_id": "peach_9d_2027-day-8-activities",
+      "fact_sha256": "c3927a46b1ac1bb15373e655e999b3ce8fad63d207b5df7610a99d3087fa097b",
+      "labels": [
+        "扎什伦布寺",
+        "从日喀则乘拉日铁路返回拉萨"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_9d_2027-day-9",
+      "fact_id": "peach_9d_2027-day-9-activities",
+      "fact_sha256": "a8f95baf0eadb7b4e5af87c0ebb383b7f38e26a9f60ae1efb5def059cd372e49",
+      "labels": [
+        "拉萨送机或送火车"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-1",
+      "fact_id": "peach_11d_2027-day-1-activities",
+      "fact_sha256": "535632b711dc3673a53e1119aca1d7609ae3cf843da2da04341d9d4001b6f820",
+      "labels": [
+        "林芝接机",
+        "嘎拉桃花村"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-2",
+      "fact_id": "peach_11d_2027-day-2-activities",
+      "fact_sha256": "771b2ada6ee6f0c7579372941cd946332253eef4d9d3c0d39d0f1288d00d4d5f",
+      "labels": [
+        "四季拉山口",
+        "南迦巴瓦峰",
+        "鲁朗林海"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-3",
+      "fact_id": "peach_11d_2027-day-3-activities",
+      "fact_sha256": "4547be08c0ad342a502cd6dee5795ff5172005e63bd647497598deeb76518178",
+      "labels": [
+        "波堆桃花谷",
+        "波密桃花沟",
+        "嘎朗湖",
+        "嘎朗王宫",
+        "鲁朗"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-4",
+      "fact_id": "peach_11d_2027-day-4-activities",
+      "fact_sha256": "9028d599f10edf654fd2e35b02c93de5253a5e28673888253c46b4a163c7c174",
+      "labels": [
+        "秀巴古堡",
+        "巴松措",
+        "拉萨"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-5",
+      "fact_id": "peach_11d_2027-day-5-activities",
+      "fact_sha256": "e18f8d8bd2806149354aad2ce94780ea561cfd021df8fb671ecd24f60d50cfd4",
+      "labels": [
+        "布达拉宫",
+        "八廓街",
+        "大昭寺"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-6",
+      "fact_id": "peach_11d_2027-day-6-activities",
+      "fact_sha256": "c35e432ed78fda18e2bb3e7a0678c41af3c460fe0bcdb700705ea1fc5cf99a88",
+      "labels": [
+        "扎基寺",
+        "色拉寺",
+        "拉萨桃花秘境"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-7",
+      "fact_id": "peach_11d_2027-day-7-activities",
+      "fact_sha256": "d982344aa85df77b67ae80c6d0e248b38b9d187b69fca4342dd8d0dfec6bf538",
+      "labels": [
+        "羊卓雍湖",
+        "卡若拉冰川",
+        "白居寺",
+        "日喀则"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-8",
+      "fact_id": "peach_11d_2027-day-8-activities",
+      "fact_sha256": "c7ead3cbf79792f66db53577891ce73f255499708e2795bfb8e3953caa66e1b6",
+      "labels": [
+        "乌拉山口",
+        "绒布寺",
+        "珠峰大本营"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-9",
+      "fact_id": "peach_11d_2027-day-9-activities",
+      "fact_sha256": "6520e773eb732c2e6b7da40b9b6dffb630150058a8fded18783bba97c07c4419",
+      "labels": [
+        "嘉措拉山口",
+        "萨迦寺",
+        "日喀则"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-10",
+      "fact_id": "peach_11d_2027-day-10-activities",
+      "fact_sha256": "8577de71ffc61544bfb7c1478939d41238fe76dca7a32b0427eb4ef65af75690",
+      "labels": [
+        "扎什伦布寺",
+        "从日喀则乘拉日铁路返回拉萨"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    },
+    {
+      "module_id": "peach_11d_2027-day-11",
+      "fact_id": "peach_11d_2027-day-11-activities",
+      "fact_sha256": "e53cb1342c4a8422f6a74c475a02fb5c2174e455da9598d8e994621542e4f1cb",
+      "labels": [
+        "拉萨送机或送火车"
+      ],
+      "reason": "Reviewed listed daily activities; preserve any explicit alternative within the full label. No inferred accommodation, duration or transport guarantee."
+    }
+  ]
+}

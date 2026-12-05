@@ -1,6 +1,6 @@
 """Generic tool contracts and pure read dispatch for the v2 Agent."""
 from typing import Any, Literal
-from datetime import date
+from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
@@ -13,7 +13,15 @@ class Arguments(BaseModel):
 
 class DateDifference(Arguments):
     start: date
-    end: date
+    end: date | None = None
+    offset_days: int | None = Field(None, strict=True,
+        description='Calendar days added to start, e.g. -30 for 30 days before. Supply end OR offset_days. Arithmetic does not establish a business rule.')
+
+    @model_validator(mode='after')
+    def one_operation(self):
+        if (self.end is None) == (self.offset_days is None):
+            raise ValueError('Supply exactly one of end or offset_days')
+        return self
 
 
 class Search(Arguments):
@@ -158,7 +166,7 @@ class Followup(Arguments):
 
 CONTRACTS = {
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
-    'calculate_dates': (DateDifference, 'Calculate elapsed days and inclusive calendar-day count between two explicit ISO dates. These are different measures, neither proves booked nights. Do not invent a day when the customer only supplied a month.'),
+    'calculate_dates': (DateDifference, 'Calculate between explicit ISO dates with start/end, or shift start by signed offset_days (e.g. -30). Use this for calendar arithmetic instead of mental calculation. Offset is arithmetic, not authority for a booking policy. Do not invent a day when the customer only supplied a month; quote accepts a departure_window.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use dimension itinerary for day-by-day schedules and shared/different documented activities. Each dimension retains all sourced entries; missing values remain unknown. Interpret source evidence, not assumptions about overnight altitude or travel time.'),
@@ -188,11 +196,17 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
     ids=args.get('ids',args.get('entity_ids',[])) or ([args['product_id']] if args.get('product_id') else [])
     if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
-        elapsed = (args['end']-args['start']).days
+        try:
+            end=args['end'] if args['end'] is not None else args['start']+timedelta(days=args['offset_days'])
+        except OverflowError as exc:
+            raise ValueError('Date shift exceeds supported calendar range') from exc
+        elapsed = (end-args['start']).days
         return {'status':'success', 'days':elapsed, 'days_basis':'elapsed_calendar_days',
+                'operation':'difference' if args['end'] is not None else 'shift',
+                'offset_days':args['offset_days'],
                 'inclusive_calendar_days':elapsed+1 if elapsed>=0 else None,
-                'start':args['start'].isoformat(), 'end':args['end'].isoformat(),
-                'interpretation':'Inclusive count includes both start and end date. Neither count proves included accommodation nights or departure availability.'}
+                'start':args['start'].isoformat(), 'end':end.isoformat(),
+                'interpretation':'Calendar arithmetic only. The offset does not establish a business policy or processing guarantee. Inclusive count includes both dates; neither count proves included nights or availability.'}
     if name == 'load_skill':
         method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
         if method:

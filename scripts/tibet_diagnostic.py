@@ -92,7 +92,7 @@ async def run(model='flash',thinking='disabled'):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--model',choices=['flash','pro'],default='flash')
+    parser.add_argument('--model',choices=['flash'],default='flash')
     parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
     args=parser.parse_args()
     asyncio.run(run(args.model,args.thinking))

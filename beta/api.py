@@ -14,7 +14,7 @@ from beta.auth import issue, verify
 from beta.catalog_release import compile_catalog_release, default_configuration, ReceptionConfiguration
 from beta.catalog import Catalog
 from beta.db import Base, Job, Record, factory, now, public, put
-from beta.providers import available
+from beta.providers import available, ModelUnavailable, require_authorized_model
 
 
 def create_app(url=None):
@@ -56,7 +56,9 @@ def create_app(url=None):
         from beta.catalog_release import release_tool_contracts
         try:
             release_tool_contracts(release.payload)
-        except ValueError as exc:
+            if release.payload.get('model_spec'):
+                require_authorized_model(release.payload['model_spec'])
+        except (ValueError, ModelUnavailable) as exc:
             raise HTTPException(409, str(exc))
 
     @app.get("/api/health")
@@ -142,7 +144,7 @@ def create_app(url=None):
         catalog = record(db, draft.payload["catalog_id"], "catalog")
         try:
             snapshot = compile_catalog_release(draft.payload, catalog.payload, trial=trial)
-        except ValueError as exc:
+        except (ValueError, ModelUnavailable) as exc:
             raise HTTPException(422, str(exc))
         r = put(db, "release", snapshot, owner=actor.id)
         db.commit()
@@ -229,7 +231,7 @@ def create_app(url=None):
                 method['status'] = 'approved'
         try:
             compiled = compile_catalog_release(config, trial.payload['catalog'])
-        except ValueError as exc:
+        except (ValueError, ModelUnavailable) as exc:
             raise HTTPException(409, str(exc))
         approved = put(db, 'release', {**compiled, 'candidate_id': id, 'approved_from_trial': trial.id}, owner=actor.id)
         c.payload = {**c.payload, 'approved_release_id': approved.id}

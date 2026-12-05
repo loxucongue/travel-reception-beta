@@ -82,6 +82,9 @@ def lifecycle_catalog():
     price_decisions=convert_prices(graph)
     content_review_path=ROOT/'docs/lifecycle-20261204/content-review.json'
     content_decisions=apply_content_review(graph,json.loads(content_review_path.read_text(encoding='utf8')))
+    from scripts.lifecycle_activity_review import apply_activity_review
+    activity_review_path=ROOT/'docs/flash-hardening-20261205/activity-review.json'
+    activity_decisions=apply_activity_review(graph,json.loads(activity_review_path.read_text(encoding='utf8')))
     graph=Catalog.model_validate(graph.model_dump(mode='json'))
     manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               'trial_only':True,'business_approved':False,'decisions':decisions,
@@ -93,6 +96,8 @@ def lifecycle_catalog():
               'price_condition_conversion':price_decisions,
               'content_review':{'sha256':hashlib.sha256(content_review_path.read_bytes()).hexdigest(),
                                 'decisions':content_decisions},
+              'activity_review':{'sha256':hashlib.sha256(activity_review_path.read_bytes()).hexdigest(),
+                                 'decisions':activity_decisions},
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

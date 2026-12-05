@@ -28,7 +28,7 @@ def environment():
     os.environ['DATABASE_URL']='sqlite:///'+str(ROOT/'private/real-acceptance.db').replace('\\','/')
     os.environ['PAID_MODELS_ENABLED']='true'
     profiles={}
-    for name,model,inp,out,cache in [('flash','deepseek-flash',2,8,.04),('pro','deepseek-v4-pro',9,27,.3)]:
+    for name,model,inp,out,cache in [('flash','deepseek-flash',2,8,.04)]:
         profiles[name]={'model':model,'protocol':'openai','base_url':data['DEEPSEEK_BASE_URL'],
             'key_env':'BETA_TEST_MODEL_KEY','max_request_cny':1,'thinking':'disabled',
             'prices_cny_million':{'input':inp,'output':out,'cached':cache},

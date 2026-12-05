@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select,func
 
 from beta.db import Job, Record
-from beta.providers import Provider
+from beta.providers import Provider, release_provider
 
 
 class Summary(BaseModel):
@@ -42,7 +42,7 @@ async def summarize(sessions, job_id, provider_factory=Provider):
     def validate_sources(result):
         if not result.event_ids or not set(result.event_ids)<={e['id'] for e in customer_events}:
             raise ValueError('Customer summary must reference provided customer message IDs')
-    provider=provider_factory(snapshot['config']['provider'])
+    provider=release_provider(provider_factory,snapshot)
     task_spec=None
     if hasattr(provider,'cfg'):
         # Summarization is a bounded background task, not another reasoning turn.
