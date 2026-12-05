@@ -35,6 +35,30 @@ async def collect():
     return [e async for e in Provider('test').stream('role',[{'role':'user','content':'hi'}],[],100,10)]
 
 
+@pytest.mark.parametrize('value',[True,-1,2.1,float('inf'),float('nan'),'0.2'])
+def test_invalid_temperature_cannot_reserve_or_send(configured,monkeypatch,value):
+    requests=install(monkeypatch,'openai',[])
+    provider=Provider('test');provider.cfg['temperature']=value
+    async def run():return [e async for e in provider.stream('role',[],[],100,10)]
+    with pytest.raises(ModelUnavailable,match='Temperature'):asyncio.run(run())
+    assert not requests
+    with configured() as db:assert db.get(Record,'model-budget').payload['reserved_cny']==0
+
+
+@pytest.mark.parametrize('thinking',['disabled','enabled'])
+def test_sampling_is_sent_when_effective_and_frozen(configured,monkeypatch,thinking):
+    requests=install(monkeypatch,'openai',[{'choices':[{'delta':{'content':'ok'}}]},'[DONE]'])
+    profiles=json.loads(__import__('os').environ['MODEL_PROFILES'])
+    profiles['test'].update(thinking=thinking,temperature=.2)
+    monkeypatch.setenv('MODEL_PROFILES',json.dumps(profiles))
+    from beta.providers import public_profile,verify_profile
+    expected=public_profile('test');provider=Provider('test')
+    asyncio.run(collect());body=json.loads(requests[0].content)
+    assert (body.get('temperature')==.2) if thinking=='disabled' else ('temperature' not in body)
+    provider.cfg['temperature']=.8
+    with pytest.raises(ModelUnavailable,match='compile a new version'):verify_profile(provider,'test',expected)
+
+
 @pytest.mark.parametrize('alias',['flash','judge','summary','learning'])
 @pytest.mark.parametrize('model',['deepseek-v4-pro','claude-unapproved'])
 def test_alias_cannot_hide_unapproved_model(configured,monkeypatch,alias,model):

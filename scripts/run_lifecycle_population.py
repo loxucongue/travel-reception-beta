@@ -79,6 +79,7 @@ async def main():
     parser.add_argument('--skip-recorded',action='store_true',help='Exclude customer sequences already fully recorded in earlier population runs; never count them as passed.')
     parser.add_argument('--only',type=int,nargs='+',help='Source conversation IDs for explicitly exposed regression cases')
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
+    parser.add_argument('--temperature',type=float,default=None)
     parser.add_argument('--provider',choices=['flash'],default='flash')
     parser.add_argument('--budget-file',default='private/lifecycle-budget-20261204.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
@@ -89,6 +90,11 @@ async def main():
     ceiling=json.loads(Path(args.budget_file).read_text())['task_stop_at_reserved_cny']
     for p in profiles.values():p['cumulative_task_ceiling_cny']=ceiling
     profiles['judge']={**profiles['flash'],'thinking':'disabled'}
+    if args.temperature is not None:
+        from beta.providers import sampling_temperature
+        sampling_temperature({'temperature':args.temperature})
+        profiles[args.provider]['temperature']=args.temperature
+        profiles['judge']['temperature']=args.temperature
     profiles[args.provider]['thinking']='disabled' if args.thinking=='disabled' else 'enabled'
     if args.thinking!='disabled':profiles[args.provider]['reasoning_effort']=args.thinking
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
@@ -120,7 +126,7 @@ async def main():
     manifest={'population':source['inventory'],'selected_cases':len(suite),
               'selected_turns':sum(len(c['turns']) for c in suite),'task_ceiling':ceiling,
               'case_ids':[c['id'] for c in suite],'excluded_previously_recorded':sorted(set(excluded)),
-              'runtime':runtime_fingerprint(),'provider':args.provider,'thinking':args.thinking,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
+              'runtime':runtime_fingerprint(),'provider':args.provider,'thinking':args.thinking,'temperature':args.temperature,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
     if not args.run and not args.resume:
         (ROOT/'population-plan.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
         print(json.dumps(manifest|{'case_ids':'see private manifest'}));return
@@ -130,7 +136,7 @@ async def main():
         receipt=json.loads((ROOT/('population-'+args.resume+'.json')).read_text(encoding='utf8'))
         if receipt.get('runtime',{}).get('sha256')!=runtime_fingerprint()['sha256']:
             raise ValueError('Runtime changed; freeze a new evaluation instead of mixing versions')
-        if any(receipt.get(key)!=manifest[key] for key in ('provider','thinking','critical_repeats')):
+        if any(receipt.get(key)!=manifest[key] for key in ('provider','thinking','temperature','critical_repeats')):
             raise ValueError('Model or repeat settings changed; create a new evaluation')
         suite_path=(ROOT/receipt['suite_file']).resolve()
         if not suite_path.is_relative_to(ROOT.resolve()):raise ValueError('Invalid suite path')

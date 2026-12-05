@@ -1,5 +1,6 @@
 """Provider-native SSE normalized into text/tool/usage events; no model secrets in DB."""
 import json
+import math
 import os
 
 import httpx
@@ -10,6 +11,14 @@ class ModelUnavailable(RuntimeError):
 
 
 AUTHORIZED_MODEL = 'deepseek-flash'
+
+
+def sampling_temperature(configuration):
+    value = configuration.get('temperature')
+    if value is not None and (type(value) not in (int, float) or
+                              not math.isfinite(value) or not 0 <= value <= 2):
+        raise ModelUnavailable('Temperature must be a finite number between 0 and 2')
+    return value
 
 
 def require_authorized_model(configuration):
@@ -35,13 +44,13 @@ def public_profile(profile):
     if not value:return None
     # Credential material may rotate without changing the declared model.
     return {'profile':profile,**{k:value.get(k) for k in
-        ('model','protocol','base_url','thinking','reasoning_effort')}}
+        ('model','protocol','base_url','thinking','reasoning_effort','temperature')}}
 
 
 def verify_profile(provider, profile, expected):
     if expected and hasattr(provider, 'cfg'):
         actual = {'profile':profile, **{k:provider.cfg.get(k) for k in
-                  ('model','protocol','base_url','thinking','reasoning_effort')}}
+                  ('model','protocol','base_url','thinking','reasoning_effort','temperature')}}
         if actual != expected:
             raise ModelUnavailable('Model profile changed; compile a new version')
 
@@ -70,6 +79,7 @@ class Provider:
         c = self.cfg
         # Background tasks may copy settings. Recheck before reservation or HTTP.
         require_authorized_model(c)
+        temperature = sampling_temperature(c)
         usages = []
         completed = False
         key = os.environ[c["key_env"]]
@@ -101,6 +111,7 @@ class Provider:
             if c.get('thinking') in ('disabled','enabled'):
                 body['thinking'] = {'type':c['thinking']}
             if c.get('thinking')=='enabled':body['reasoning_effort']=c.get('reasoning_effort','low')
+            elif temperature is not None:body['temperature']=temperature
             headers = {"Authorization": f"Bearer {key}"}
             path = "/chat/completions"
         prices=c.get('prices_cny_million')
