@@ -1,0 +1,51 @@
+{
+  "business_approved": false,
+  "release_gate_passed": false,
+  "deployed": false,
+  "scope": "Engineering review of complete dialogues, separate from Flash's automatic scores. Original freeform customer contact identifiers stay in the private database.",
+  "experiments": [
+    {
+      "job_id": "4a541f8d1df044efa4246ae5ad8440c1",
+      "change": "Replace consultation/comparison methods only; existing catalogue and policy unchanged",
+      "result_ids": ["ac8df736f259492284428e504bab6bd8", "cb3caf25df774804b86069e13be8e1dd"],
+      "customer_steps": 10,
+      "automatic_acceptable_cases": 2,
+      "independent_acceptable_cases": 0,
+      "findings": [
+        "Real family tape: no two-adult subtotal at turn four, but turn three supplies an irrelevant three-adult total and repeats pricing/requests. This is not evidence of a generally corrected quotation policy.",
+        "English comparison still calls guide-driver service a difference although both products document it, and describes attractions as additions despite incomplete comparison coverage.",
+        "English last reply tells the customer re-asking will not produce a number, although the customer only asked this family-price question once. Tone is unacceptable.",
+        "The agent did not select compare_options or load the comparison skill in the English case. Changing that skill text alone cannot establish its effect."
+      ],
+      "disposition": "Rejected; not installed in default configuration. No keyword matching or reply editing introduced."
+    },
+    {
+      "job_id": "ebafa016a35c48b1bef5624bbce6c273",
+      "change": "Default methods with reviewed price-content normalization only",
+      "result_ids": ["50d4ffa902e845d19ca18a0d714c1a5e"],
+      "customer_steps": 7,
+      "automatic_acceptable_cases": 1,
+      "independent_acceptable_cases": 0,
+      "critical_failure": true,
+      "findings": [
+        "Fare lookup now uses quote rather than duplicated raw fare prose. All prior fare records and conditions are preserved.",
+        "Turns three and four still present 11560/12560 as the adults' part of a mixed family quote, despite the tool returning no applicable family offer. The source explicitly disallows splitting the adult-only offer this way.",
+        "An oversized read with 43 dimensions failed the documented 12-dimension schema limit and was corrected by the model; no customer message was lost. This is a parameter error, not provider downtime."
+      ],
+      "disposition": "Normalization is a source-organization improvement, not a proven semantic fix. Keep final-answer failure visible."
+    },
+    {
+      "job_id": "c43721700dd84f8ebb25ff05775b6040",
+      "change": "Normalized price content plus explicit whole-party versus component calculation coverage",
+      "result_ids": ["a656a6005ef44b46b3be264ef288eebd"],
+      "customer_steps": 7,
+      "independent_acceptable_cases": 0,
+      "critical_failure": true,
+      "findings": [
+        "Reply acknowledges that the whole requested party is unpriced but still supplies the inapplicable two-adult subtotal in the same answer.",
+        "Adds an unsupported claim that the family sharing one room has no single supplement; capacity and child accommodation terms were not confirmed."
+      ],
+      "disposition": "Coverage clarification alone is not an effective fix. Same-Flash low-reasoning comparison is pending."
+    }
+  ]
+}

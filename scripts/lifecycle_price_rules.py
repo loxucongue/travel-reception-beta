@@ -48,11 +48,21 @@ def apply_content_review(graph, review):
         applicable=[p for p in graph.prices if p.product_id==entity.id and p.status=='approved' and
                     p.audience=='customer' and p.valid_from and p.valid_until]
         if entry.get('terms') and not applicable:raise ValueError('Reviewed content has no dated price record')
-        terms=[FinancialTerm(id=item['id'],product_id=entity.id,kind=item['kind'],
-            description=item['excerpt'],amount=item['amount'],currency=item['currency'],unit=item['unit'],
-            conditions=[item['excerpt']],valid_from=min(p.valid_from for p in applicable),
-            valid_until=max(p.valid_until for p in applicable),evidence=evidence(item),
-            audience='customer',status='approved') for item in entry.get('terms',[])]
+        terms=[]
+        for item in entry.get('terms',[]):
+            # A supplement and its seasonal/party conditions may occupy separate
+            # source spans. Validate every span, preserving both in the term;
+            # never keep a bare amount while silently dropping applicability.
+            conditions=item.get('condition_excerpts',[])
+            proof=evidence(item)
+            for condition in conditions:
+                proof.extend(evidence(condition))
+            terms.append(FinancialTerm(id=item['id'],product_id=entity.id,kind=item['kind'],
+                description=item['excerpt'],amount=item['amount'],currency=item['currency'],unit=item['unit'],
+                conditions=[c['excerpt'] for c in conditions] or [item['excerpt']],
+                valid_from=min(p.valid_from for p in applicable),
+                valid_until=max(p.valid_until for p in applicable),evidence=proof,
+                audience='customer',status='approved'))
         if ({f.id for f in new_facts}&set(facts) or
                 {t.id for t in terms}&{t.id for t in graph.financial_terms}):
             raise ValueError('Reviewed extraction ID collision')

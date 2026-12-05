@@ -1,0 +1,190 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "entries": [
+    {
+      "product": "beijing_micro_5d",
+      "reason": "Single fare authority: retire duplicate unstructured fare answers after preserving their same amounts and applicability in existing typed reference offers. Preserve exact inclusion/exclusion once and sourced room-supplement conditions in financial terms. Original facts remain retained; no customer policy removed.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.price_low_2_3-1",
+          "sha256": "577f1031da9c68255f222fc242e80e927e4005f871c137a9d3f371fa005472c5"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_2_3-2",
+          "sha256": "31f9ed66ec24d719923355faf38dbe63a7a04ef6984dcd9cb8cd58083ed9161a"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-1",
+          "sha256": "5165ea941d5551200e81a68fc3ee9d9254843bb584c9156ad39445e5becf4004"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-2",
+          "sha256": "c6d7b5c1496112e9355d557d38d0674db6a7c1ec52f6aeddb66a0308b4d56045"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-1",
+          "sha256": "6cdefb7362db46948ef2cc9f90c958cab05b883ea9d49232ae1b8e56701ed4f8"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-2",
+          "sha256": "efcc3b970a67eb29b743b8c133d994078e3caeab4287bca6dc3adaa9c9748f6c"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-1",
+          "sha256": "647f5125987ab6ceb9dc7c9cb5dc3c237a9b3bc6260f3ba60ffc5a04d242b95e"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-2",
+          "sha256": "50ec0c7e5d6ede9028d175e387590c4aeb4e1979a17d6ff369c1f2c84fdb5a57"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-1",
+          "sha256": "b0392f08439b6ca5d98b9b5a65c20725b68791300e9f7e4b65493974420e0955"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-2",
+          "sha256": "8be2930a2f088052585ae4e3142cfb79c5dc87b3a4e4ace6c93e86270392d392"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-1",
+          "sha256": "59c842dc09ce2a884184e88a7d15bae1bc3ba9955ce8536c4b47b96c1a3d9952"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-2",
+          "sha256": "539ceddcd217675aa60ccb6a9df9728d891fc594d6182886da77312e4ba4f586"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_2_3-0",
+          "sha256": "90e130a2e1513a1c74cbf16ab5121055bcb4003324002f89750694fe42fb7635"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-0",
+          "sha256": "b95c11e103f94410fe7ca53636fa66b143f8cdc29697e4d076a05d39fd291538"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-0",
+          "sha256": "cf262f9565abec8f0c3c1c9aaecb06b7dfca5cb994137fcca662606f81012841"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-0",
+          "sha256": "da50f1db92ba9f48d0d39da764dfdc7a2913d600273272ba6fd3ddc8ec337c92"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-0",
+          "sha256": "1af7aa408f0427d9b8c1e9527ab66f509eb2adad5c3cc7583a5fa09b547c0130"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-0",
+          "sha256": "15f5361d67a3b2a1d466108f350ac97571b2983ee385c75698aac978d82a7508"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d:reviewed-included",
+          "key": "included",
+          "source": "beijing_micro_5d.price_low_2_3-1",
+          "excerpt": "包含：持證導遊兼司機、VIP專屬座車、4晚四鑽酒店及早餐、行程門票、長城纜車或索道＋滑道二選一、珍寶館、宮事頤庭下午茶、胡同三輪車、24小時接送機、旅遊保險、每日一瓶水。"
+        },
+        {
+          "id": "beijing_micro_5d:reviewed-excluded",
+          "key": "excluded",
+          "source": "beijing_micro_5d.price_low_2_3-2",
+          "excerpt": "不含：機票、台胞證、午晚餐、小費（每位每天¥30）、個人消費。"
+        }
+      ],
+      "terms": [
+        {
+          "id": "beijing_micro_5d:price_low_2_3:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_2_3-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_2_3-0",
+              "excerpt": "2～3位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_4_5-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_4_5-0",
+              "excerpt": "4～5位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_6_6-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_6_6-0",
+              "excerpt": "6位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_2_3-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_2_3-0",
+              "excerpt": "2～3位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_4_5-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_4_5-0",
+              "excerpt": "4～5位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_6_6-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_6_6-0",
+              "excerpt": "6位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

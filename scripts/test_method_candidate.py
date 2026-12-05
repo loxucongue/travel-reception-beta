@@ -1,0 +1,79 @@
+"""Frozen full-dialogue comparison; candidate is local and never auto-published."""
+import argparse
+import asyncio
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts import tibet_acceptance as runner
+from scripts.run_lifecycle_population import population
+from scripts.test_bundle_scope import CASE
+from beta.config import digest
+from scripts import lifecycle_catalog as catalog_module
+
+
+async def main(args):
+    path = ROOT / 'docs/flash-hardening-20261206/method-candidate.json'
+    candidate = json.loads(path.read_text(encoding='utf8'))
+    if not candidate['trial_only'] or candidate['business_approved']:
+        raise ValueError('Diagnostic candidate only')
+    source_path = ROOT / 'private/lifecycle-20261202/replay-candidates-private.json'
+    source = json.loads(source_path.read_text(encoding='utf8'))
+    original = next(c for c in population(source) if c['source_conversation_id'] == 1308)
+    original['held_out'] = False  # Previously exposed failure; never a holdout.
+    suite = [original, CASE]
+    if args.case:
+        suite = [c for c in suite if c['id'] in args.case]
+        if len(suite) != len(set(args.case)):
+            raise ValueError('Unknown diagnostic case')
+    old_suite, old_cfg, old_fp = runner.final_suite, runner.default_configuration, runner.fingerprint
+    old_catalog = catalog_module.lifecycle_catalog
+
+    def catalog():
+        graph, manifest = old_catalog()
+        if args.pricing_candidate:
+            from scripts.lifecycle_price_rules import apply_content_review
+            review_path = ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json'
+            manifest['pricing_content_candidate'] = apply_content_review(graph, json.loads(review_path.read_text(encoding='utf8')))
+        return graph, manifest
+
+    def configuration(name):
+        cfg = old_cfg(name)
+        if args.candidate:
+            for key, body in candidate['skills'].items():
+                cfg['skills'][key]['instructions'] = body
+        return cfg
+
+    def fingerprint():
+        base = old_fp()
+        paths = [Path(__file__), path, source_path, ROOT / 'scripts/test_bundle_scope.py',
+                 ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json']
+        files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+        return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
+                'sha256': digest({'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate})}
+
+    try:
+        runner.final_suite = lambda graph: suite
+        runner.default_configuration = configuration
+        runner.fingerprint = fingerprint
+        catalog_module.lifecycle_catalog = catalog
+        await runner.run(argparse.Namespace(run=args.run, resume=None, case=[c['id'] for c in suite],
+            thinking=args.thinking, reasoning_effort='low', judge_thinking='disabled', temperature=.2,
+            budget_file=args.budget_file, max_rounds=None, budget_closing_response=False))
+    finally:
+        runner.final_suite, runner.default_configuration, runner.fingerprint = old_suite, old_cfg, old_fp
+        catalog_module.lifecycle_catalog = old_catalog
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run', action='store_true')
+    parser.add_argument('--candidate', action='store_true')
+    parser.add_argument('--pricing-candidate', action='store_true')
+    parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
+    parser.add_argument('--case', action='append')
+    parser.add_argument('--budget-file', type=Path, default=ROOT / 'private/lifecycle-budget-20261206.json')
+    asyncio.run(main(parser.parse_args()))
