@@ -38,6 +38,16 @@ def test_known_children_and_party_constraints_cannot_use_adult_reference():
     assert not call(graph(), group_type='private')['conditional_references']
 
 
+def test_conditional_missing_business_data_keeps_reason_separate_from_customer_inputs():
+    absent=call(graph(),party_size=5,group_type='private')
+    assert absent['unresolved_customer_inputs']==['children']
+    assert absent['missing_details'][0]['field']=='applicable_recorded_price_band'
+    assert absent['missing_details'][0]['origin']=='catalogue_data'
+    assert absent['status']=='insufficient_data' and absent['booking'] is False
+    unreviewed=call(graph(reference_terms=None))
+    assert any(d['field']=='reference_terms_review' for d in unreviewed['missing_details'])
+
+
 def test_internal_expired_unreviewed_and_unmet_prerequisites_stay_out():
     for patch in ({'audience':'internal'}, {'status':'imported'},
                   {'valid_from':'2025-01-01','valid_until':'2025-12-31'},

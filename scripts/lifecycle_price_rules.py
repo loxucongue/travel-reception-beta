@@ -102,8 +102,11 @@ def convert_prices(graph):
                 discount=group.get('discounts_per_person',{}).get(str(count))
                 supplement=group.get('private_supplements_per_person',{}).get(str(count)) if price.group_type=='private' else 0
                 if discount is None or supplement is None:continue
-                adjustments=[PriceAdjustment(label='private group supplement',amount=Decimal(str(supplement))),
-                             PriceAdjustment(label='party discount',amount=-Decimal(str(discount)))]
+                # A zero private supplement in a shared fare is not evidence
+                # that a different, private-group fare has no supplement.
+                adjustments=[PriceAdjustment(label=label,amount=value) for label,value in
+                    [('private group supplement',Decimal(str(supplement))),
+                     ('party discount',-Decimal(str(discount)))] if value]
             calculation=PriceCalculation(base_amount=price.amount,adjustments=adjustments,evidence=proof,status='approved')
             new=price.model_copy(deep=True)
             new.id=price.id+':party-'+str(count);new.party_min=new.party_max=count

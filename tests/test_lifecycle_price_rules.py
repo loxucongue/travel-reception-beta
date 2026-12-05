@@ -34,6 +34,16 @@ def test_group_arithmetic_and_references_are_converted_once():
     before=g.model_dump();convert_prices(g);assert g.model_dump()==before
 
 
+def test_shared_calculation_does_not_advertise_zero_private_supplement():
+    g=graph({'group_pricing':{'discounts_per_person':{'4':200,'5':200,'6':400},
+                             'private_supplements_per_person':{'4':400,'6':0}}})
+    decisions=convert_prices(g)
+    p=next(p for p in g.prices if p.party_min==5)
+    assert p.amount==Decimal('10280')
+    assert [(a.label,a.amount) for a in p.calculation.adjustments]==[('party discount',Decimal('-200'))]
+    assert decisions[0]['original']['conditions'][0]['value']['group_pricing']['private_supplements_per_person']['4']==400
+
+
 def test_condition_dates_are_enforced_and_ordinary_date_does_not_imply_stock():
     g=graph({'weekday':1,'holiday_ranges':[['09-25','10-14']],
         'unavailable_ranges':[['03-11','04-30']],'advisor_months':[1,2,12]})

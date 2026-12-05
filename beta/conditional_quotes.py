@@ -22,12 +22,14 @@ def conditional_quotes(service, product_id, departure, party_size, children,
         count = party_size if party_size is not None else max(price.party_min, children or 0, 1)
         if not price.party_min <= count <= price.party_max: continue
         probes.add((count, children if children is not None else 0, price.group_type))
-    offers = {}; references = {}; gaps = set(); prerequisites = {}; base = {}; inapplicable = []
+    offers = {}; references = {}; gaps = set(); gap_details = {}; prerequisites = {}; base = {}; inapplicable = []
     for count, child_count, group in sorted(probes):
         result = service.quote(product_id, departure, count, child_count, group, departure_window,
                                verified_acknowledgements=acknowledgements)
         base = result
         gaps.update(result.get('missing', []))
+        for detail in result.get('missing_details',[]):
+            gap_details[detail['field']]=detail
         inapplicable.extend(result.get('inapplicable', []))
         for prerequisite in result.get('customer_prerequisites', []):
             prerequisites[prerequisite['token']] = prerequisite
@@ -54,12 +56,18 @@ def conditional_quotes(service, product_id, departure, party_size, children,
                                   'children_scope': 'Explicit conditional pricing scenario, not a recorded customer fact'},
                     unresolved_customer_inputs=missing_inputs)
                 target[price.id] = view
-    if not probes: gaps.add('applicable_recorded_price_band')
+    if not probes:
+        gaps.add('applicable_recorded_price_band')
+        gap_details['applicable_recorded_price_band']={
+            'field':'applicable_recorded_price_band','origin':'catalogue_data',
+            'meaning':'No approved customer fare band covers this product, party size and group type in the frozen catalogue. This is missing business data, not a missing customer answer or a transport error. Repeating this unchanged query will not retrieve a price; the service itself remains unverified.'}
+    missing=sorted(gaps if not (offers or references) else gaps-{'applicable_retail_price'})
     return {'status': 'success' if offers or references else ('needs_customer_confirmation' if prerequisites else 'insufficient_data'),
             'quote_kind': 'conditional_price_bands', 'offers': [], 'references': [],
             'conditional_offers': list(offers.values()), 'conditional_references': list(references.values()),
             'unresolved_customer_inputs': missing_inputs,
-            'missing': sorted(gaps if not (offers or references) else gaps - {'applicable_retail_price'}),
+            'missing': missing,
+            'missing_details':[gap_details[key] for key in missing if key in gap_details],
             'customer_prerequisites': list(prerequisites.values()), 'inapplicable': inapplicable,
             **{key: base[key] for key in ('operating_conditions', 'fare_coverage', 'financial_terms') if key in base},
             'booking': False, 'requires_confirmation': True, 'customer_total_computed': False,

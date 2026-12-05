@@ -95,6 +95,16 @@ def test_explicit_reasoning_experiment_freezes_policy_and_keeps_budget(setup):
     with pytest.raises(ValueError):run('--resume',calls[-1],'--thinking','high')
 
 
+def test_closing_trial_is_frozen_and_does_not_change_default(setup):
+    root,sessions,calls,run=setup
+    run('--run','--budget-closing-response')
+    receipt=json.loads((root/f'population-{calls[-1]}.json').read_text())
+    assert receipt['execution_policy']['budget_closing_response'] is True
+    assert receipt['task_ceiling']==10
+    with pytest.raises(ValueError):run('--resume',calls[-1])
+    assert runner.default_configuration('test')['policy']['budget_closing_response'] is False
+
+
 @pytest.mark.parametrize('option,value',[('--max-output-tokens','999999'),('--turn-timeout','9999')])
 def test_experiment_cannot_remove_execution_limits(setup,option,value):
     _,_,calls,run=setup

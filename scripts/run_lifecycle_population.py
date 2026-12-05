@@ -83,6 +83,7 @@ async def main():
     parser.add_argument('--judge-thinking',choices=['disabled','low'],default='disabled')
     parser.add_argument('--max-output-tokens',type=int)
     parser.add_argument('--turn-timeout',type=int)
+    parser.add_argument('--budget-closing-response',action='store_true',help='Evaluate the existing bounded tool-free closing option; not a default-policy change')
     parser.add_argument('--provider',choices=['flash'],default='flash')
     parser.add_argument('--budget-file',default='private/lifecycle-budget-20261204.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
@@ -107,6 +108,7 @@ async def main():
     policy=dict(cfg['policy'])
     if args.max_output_tokens is not None:policy['max_output_tokens']=args.max_output_tokens
     if args.turn_timeout is not None:policy['timeout_seconds']=args.turn_timeout
+    if args.budget_closing_response:policy['budget_closing_response']=True
     cfg['policy']=Policy.model_validate(policy).model_dump(mode='json')
     if args.only:
         suite=[case for case in suite if case['source_conversation_id'] in args.only]
