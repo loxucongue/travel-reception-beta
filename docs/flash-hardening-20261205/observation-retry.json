@@ -87,7 +87,18 @@
       "submitted": 29,
       "passed": true
     },
-    "full_observation": "pending",
-    "paid_calls": 0
+    "full_observation": {
+      "state": "running_not_accepted",
+      "path": "private/catalogue-observation-capacity-full-20261205/report.json",
+      "source_commit": "3d20325da69ff7860ae7e16d507a41ac2305238e",
+      "seconds_required": 1800
+    },
+    "paid_calls": 0,
+    "full_regression": {
+      "passed": 707,
+      "failed": 0,
+      "warnings": 2,
+      "path": "output/scheduler-capacity-full-20261205.xml"
+    }
   }
 }

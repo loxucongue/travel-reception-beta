@@ -12,6 +12,18 @@
       "failed": 0,
       "path": "output/acceptance-source-sequence-20261205.xml",
       "sha256": "cec0d9753ee50780c602b50e4aa573e27e5d082b275817d05a012487b11464c7"
+    },
+    "exact_source_full": {
+      "passed": 703,
+      "failed": 0,
+      "path": "output\\final-current-candidate-20261205.xml",
+      "sha256": "2aca4e1cd913adc64e36d1ad2c9d43d1b2b9d187d68c0d84083928b99054e2af"
+    },
+    "scheduler_capacity_full": {
+      "passed": 707,
+      "failed": 0,
+      "path": "output\\scheduler-capacity-full-20261205.xml",
+      "sha256": "0c9f38ae2dfa0bbabcaf305d2bbf23c1bbe3c0e638723f41beebed3c763cd5f5"
     }
   },
   "scope": "Current catalogue admission, budget and version guards, critical failure stop, exact source replay coverage. Synthetic tests, not Flash response quality."
