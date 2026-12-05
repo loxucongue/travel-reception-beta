@@ -6,7 +6,7 @@ from beta.db import Record
 from beta.evidence_projection import compact_evidence
 from beta.business_clock import business_now
 
-SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates'}
+SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates','present'}
 SOURCE_CONTEXT_CHARS=16000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
@@ -80,6 +80,21 @@ def comparison_context(entry):
     return view
 
 
+def presentation_source(entry):
+    """Reuse displayed catalogue evidence, never generated recommendation reasons.
+
+    This is a view of the successful execution, not a new rendering. Retain
+    exactly the shown partial items, their scope and source quotations.
+    """
+    view=deepcopy(entry)
+    view['arguments'].pop('reasons',None)
+    for card in view['result'].get('cards',[]):
+        card.pop('reason',None)
+    view['context_view']={'kind':'displayed_catalogue_evidence',
+        'meaning':'Source fields already shown in rehearsal, not a new presentation. Generated recommendation reasons are excluded. Display does not establish customer selection, booking or external delivery.'}
+    return view
+
+
 def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=None):
     # Most recent value per tool arguments; bounded indexed per-session query.
     rows=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
@@ -102,14 +117,20 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         p=row.payload
         if p.get('name') not in SOURCE_TOOLS or p.get('result',{}).get('status')!='success':continue
         if p.get('release_digest')!=snapshot['digest']:continue
-        key=json.dumps([p['name'],p['arguments']],sort_keys=True)
+        if p['name']=='present' and not (p['result'].get('items') or p['result'].get('cards')):continue
+        # Identical arguments can show disjoint parts of one introduction.
+        # A later empty/idempotent call must not erase previously shown facts.
+        key=row.id if p['name']=='present' else json.dumps([p['name'],p['arguments']],sort_keys=True)
         if key in seen:continue
         seen.add(key)
+        reload=({'reload':{'tool':'read_catalog','arguments':{'ids':p['arguments'].get('ids',[])}}}
+                if p['name']=='present' else {})
         if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_now().date().isoformat():
-            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,
+            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
                 'reason':'business_date_changed_or_unknown; reload to check current validity and price notice conditions'})
             continue
         entry={'tool':p['name'],'arguments':p['arguments'],'result':p['result'],'source_call_id':row.id}
+        if p['name']=='present':entry=presentation_source(entry)
         entry=reference_configured_rules(entry,configured_rules)
         if p['name']=='load_skill':
             # system_context reloads the authorized frozen method; saved text
@@ -123,7 +144,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         if view is not None and fits(view):
             entries.append(view)
         else:
-            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,
+            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
                 'reason':'context_capacity; repeat a focused source query when needed'})
     # Selection metadata comes from recorded executions, not product text.
     # Keep it even when the large data result did not fit the context budget.

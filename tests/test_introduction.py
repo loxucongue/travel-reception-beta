@@ -38,6 +38,19 @@ def test_new_tool_ids_do_not_repeat_introduction(context):
   s=db.get(Record,'session');s.payload={**s.payload,'handoff':True};db.commit()
  assert execute(context,'present',{'ids':['r'],'kind':'introduction'},'third')['status']=='not_applicable'
 
+
+def test_displayed_fact_sources_are_reusable_on_next_turn(context):
+ from beta.context import source_context
+ context[1]['catalog']=Catalog.model_validate(catalog()).model_dump(mode='json')
+ shown=execute(context,'present',{'ids':['r'],'kind':'introduction'},'shown')
+ with context[0]() as db:
+  session=db.get(Record,'session');session.revision+=1;db.commit()
+  retained=source_context(db,'session',context[1])
+  entry=next(e for e in retained['sources'] if e['tool']=='present')
+  assert entry['result']['items']==shown['items']
+  assert entry['source_call_id']=='shown'
+  assert shown['source_as_of']
+
 def test_explicit_repeat_has_customer_source_and_is_idempotent(context):
  context[1]['catalog']=Catalog.model_validate(catalog()).model_dump(mode='json')
  execute(context,'present',{'ids':['r'],'kind':'introduction'},'original')
