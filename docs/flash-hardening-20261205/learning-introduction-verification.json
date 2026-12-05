@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-05",
+  "baseline": "c751011",
+  "files": {
+    "beta/catalog_updates.py": "f3b151f1af8416d1c4b38cadf62d58b4cf06de88f38f23121631649fb71d8397",
+    "beta/learning.py": "81472d6eac41064458d5222b3a1a742e452a473e4271678f6bf09ffc9d6d8eaa",
+    "frontend/src/CandidateComparison.tsx": "5985c3231d71fbee2725b569dac56e117153a111c66b5f656116fd43d02da11e",
+    "scripts/lifecycle_claim_review.py": "fb556d8fdc8fa51a1c9cb6bd0d948c2474503191bfa7f32b4cc9eadb56899ede",
+    "scripts/learning_review_ui_fixture.py": "1da2d74065ef394315c1d9ea57b92ccc082c6816a726e6f38f5fbb44960cd590",
+    "tests/test_learning_introductions.py": "d0c25fe465fbeeb9466db3c8bd2bb642b1258b51786439be4df1c8bbb50cf503",
+    "docs/flash-hardening-plan-20261204.html": "50d01a72ce8adc1046946c1ba06550f1416bd48a883ac08e5e5faf46f3bf3771",
+    "docs/flash-hardening-20261205/learning-introduction.html": "574db72c28eab0b134116f5a62349a6e1afc2ce556e90f497c09519534956872"
+  },
+  "tests": [
+    {
+      "path": "output/learning-introduction-focused-20261205.xml",
+      "sha256": "6cbd7ee9be5bf80e8eeef1ade1989772ef47115c691ef5d6ea5039fafb28056f",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "45",
+          "time": "22.742",
+          "timestamp": "2026-12-05T13:51:20.092243+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output/learning-introduction-full-20261205.xml",
+      "sha256": "30d859a44e005d72e1bceee312a801e88c65fd1b83cf0d5b2d79b85fd4e27802",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "677",
+          "time": "235.202",
+          "timestamp": "2026-12-05T13:52:28.362490+08:00",
+          "hostname": "luo"
+        }
+      ]
+    }
+  ],
+  "frontend": {
+    "build": "TypeScript and Vite passed",
+    "assets": {
+      "frontend/dist/favicon.svg": "8b379305736c6d18897dd81e4364b7c870becbe00acecb93884102f915db36e5",
+      "frontend/dist/index.html": "785c3b94b82c6c22fb185dc743a3eb1e5d9ef10f95443d0f5da09dffb7aea7f0",
+      "frontend/dist/assets/index-Dh5UwZuv.css": "9395ea248d978829ab8fc3dcdb332b62a153b3a070335389912b928654e73208",
+      "frontend/dist/assets/index-vXpsUGLf.js": "548f1d88c6af2f7ed1650e048dd58d334a07e9d5997f5ed64f3202bd6442250b"
+    }
+  },
+  "browser": {
+    "fixture": "scripts/learning_review_ui_fixture.py",
+    "isolated": true,
+    "paid_models_enabled": false,
+    "checks": [
+      "Login with synthetic reviewer",
+      "Complete original fact and proposed text visible",
+      "Affected introduction position, status and mode visible",
+      "Desktop 1440 and mobile 390 screenshots visually reviewed",
+      "Mobile document scrollWidth equals 390",
+      "Uncompiled candidate approval rejected with 409; no release created"
+    ],
+    "screenshots": {
+      "output/playwright/learning-introduction-desktop.png": "2cb7d61b5456403c71864abbec2bb7e504a4d00d8c68a42587245718dcfcf343",
+      "output/playwright/learning-introduction-mobile.png": "229a6f78eae63253ba3ed4d914295955fa09a6bab6719d368842f4b64e97d82c"
+    },
+    "expected_errors": [
+      "401 on /me before login",
+      "409 on candidate approval without trial release"
+    ]
+  },
+  "budget_remaining_cny": 0.3275908000001664,
+  "paid_calls": 0,
+  "deployed": false,
+  "real_model_acceptance": false,
+  "initial_reproduction": "Real peach11 hotel correction failed with Introduction fact outside product before update",
+  "limitations": [
+    "Browser fixture and unit provider are synthetic, not Flash quality evidence",
+    "Source snapshot remains 2026-12-02",
+    "Final effect, real learning and population lifecycle, soak and deployment gates incomplete"
+  ]
+}

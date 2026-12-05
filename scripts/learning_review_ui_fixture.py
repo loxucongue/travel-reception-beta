@@ -37,6 +37,26 @@ with sessions() as db:
             {'kind':'counterexample','turns':['只介绍第一条住宿'],'rubric':'局部问题不强制查询所有线路'}])
     put(db,'candidate',{'proposal':proposal.model_dump(),'status':'review_required'},
         id='learning-review-fixture',owner=annotation.id)
+    evidence={'source_id':'local-fixture','source_kind':'business_document'}
+    fact_release=put(db,'release',compile_catalog_release(default_configuration('fact-fixture'),{
+        'entities':[{'id':'fixture-route','kind':'route','names':{'zh':'隔离酒店线路'},'source_version':'v1',
+            'status':'approved','evidence':[evidence],'facts':[{'id':'hotel','key':'hotel','value':'旧酒店说明',
+                'audience':'customer','status':'approved','evidence':[evidence]}]}],
+        'introductions':[{'id':'fixture-introduction','product_id':'fixture-route','version':'v1','status':'approved',
+            'service_modes':['sales'],'evidence':[evidence],
+            'items':[{'id':'hotel-item','kind':'fact','reference_id':'hotel'}]}]},trial=True))
+    fact_annotation=put(db,'annotation',{'message_id':answer.id,'rating':'problem','reason':'测试事实纠正',
+        'expected':'同步更正介绍中的酒店说明','scope':['西藏'],'route_ids':['fixture-route'],
+        'snapshot':{'release':public(fact_release),'session':{'data':{'mode':'sales'}},
+                    'events':[public(user),public(answer)]}})
+    fact_proposal=Improvement(category='fact',title='隔离验收：酒店资料和介绍同步',
+        explanation='仅用于浏览器检查，非供应商确认。',change_type='knowledge',proposed_text='测试候选酒店说明',
+        source_event_ids=[answer.id],scope=['西藏'],route_ids=['fixture-route'],
+        replaces_facts={'fixture-route':['hotel']},uncertainties=[],validation_variants=[
+            {'kind':'paraphrase','turns':['住哪里'],'rubric':'引用更正事实'},
+            {'kind':'counterexample','turns':['另一条线呢'],'rubric':'不能串线'}])
+    put(db,'candidate',{'proposal':fact_proposal.model_dump(),'status':'review_required'},
+        id='learning-introduction-fixture',owner=fact_annotation.id)
     db.commit()
 app=FastAPI()
 core=create_app(url)

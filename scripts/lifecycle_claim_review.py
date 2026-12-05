@@ -4,7 +4,8 @@ No customer language is inspected here. This migration runs before release compi
 """
 import hashlib
 import json
-from beta.catalog import Catalog, CatalogFact
+from beta.catalog import Catalog, CatalogFact, Introduction
+from beta.catalog_updates import rewrite_introduction_references
 from beta.domain import Evidence
 
 
@@ -16,6 +17,7 @@ def apply_claim_review(graph, review):
     if not review.get('trial_only') or review.get('business_approved'):
         raise ValueError('Claim review is for isolated rehearsal only')
     candidate=graph.model_copy(deep=True)
+    introductions=[i.model_dump(mode='json') for i in candidate.introductions]
     entities={e.id:e for e in candidate.entities};decisions=[]
     review_hash=fingerprint(review)
     def evidence(pointer,value):
@@ -40,19 +42,9 @@ def apply_claim_review(graph, review):
         new=CatalogFact(id=row['id'],key=row['key'],value=row['value'],evidence=proof,
             scope=sources[0].scope.model_copy(update={'product_ids':[entity.id]}),
             valid_from=start,valid_until=end,audience='customer',status='approved')
-        originals=[s.model_dump(mode='json') for s in sources];ids={s.id for s in sources};refs=[]
-        for intro in candidate.introductions:
-            if intro.product_id!=entity.id:continue
-            changed=False;original_intro=intro.model_dump(mode='json')
-            for item in intro.items:
-                if item.kind=='fact' and item.reference_id in ids:
-                    refs.append({'introduction_id':intro.id,'item_id':item.id,'old_reference':item.reference_id,'new_reference':new.id})
-                    item.reference_id=new.id;changed=True
-            if changed:
-                intro.version=fingerprint({'previous_version':intro.version,'review':review_hash,'items':[i.model_dump(mode='json') for i in intro.items]})
-                intro.evidence.append(evidence(f'/groups/{index}/reason',row['reason']))
-                # Keep the full old package to prove order and image references did not change.
-                refs.append({'original_introduction':original_intro})
+        originals=[s.model_dump(mode='json') for s in sources]
+        refs=rewrite_introduction_references(introductions,entity.id,{s.id:new.id for s in sources},
+            evidence(f'/groups/{index}/reason',row['reason']).model_dump(mode='json'))
         for source in sources:source.status='retired'
         entity.facts.append(new)
         decisions.append({'product_id':entity.id,'originals':originals,'new_fact':new.model_dump(mode='json'),
@@ -64,4 +56,5 @@ def apply_claim_review(graph, review):
         material.caption=row['caption'];material.evidence.append(evidence(f'/materials/{index}/caption',row['caption']))
         decisions.append({'material_id':material.id,'original':original,'updated':material.model_dump(mode='json'),
                           'reason':row['reason'],'business_approved':False})
+    candidate.introductions=[Introduction.model_validate(i) for i in introductions]
     return Catalog.model_validate(candidate.model_dump(mode='json')),decisions

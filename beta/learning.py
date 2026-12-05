@@ -193,6 +193,7 @@ def improvement_review(base, proposal, *, mode):
     """Exact frozen inputs for human review; no semantic approval or execution."""
     if mode not in base['config']['modes']:raise ValueError('Unknown annotation service mode')
     entities={e['id']:e for e in base['catalog']['entities']}
+    from beta.catalog_updates import introduction_dependencies
     products=[]
     for id in proposal.route_ids:
         entity=entities.get(id)
@@ -200,7 +201,8 @@ def improvement_review(base, proposal, *, mode):
         replaced=set(proposal.replaces_facts.get(id,[]))
         products.append({'id':id,'names':entity['names'],
             'replaced_facts':[f for f in entity['facts'] if f['id'] in replaced],
-            'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced]})
+            'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced],
+            'affected_introductions':introduction_dependencies(base['catalog']['introductions'],id,replaced)})
     targets=method_targets(base, proposal, mode=mode)
     return {'base_digest':base['digest'],'category':proposal.category,'change_type':proposal.change_type,
         'method_changes':{'operation':proposal.method_operation,'replaced':targets},
@@ -286,10 +288,15 @@ def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
                 raise ValueError('Replacement is outside the original product applicability')
             boundary['scope']={**scope,'product_ids':[entity_id]}
             entity['facts'] = [f for f in entity['facts'] if f['id'] not in replaced]
-            entity['facts'].append({'id': candidate_id + ':' + entity_id, 'key': next(iter(keys), proposal.title),
+            replacement_id=candidate_id + ':' + entity_id
+            replacement_evidence={'source_id': annotation_id,
+                    'source_kind': 'operator_review', 'quote': proposal.proposed_text}
+            entity['facts'].append({'id': replacement_id, 'key': next(iter(keys), proposal.title),
                 'value': proposal.proposed_text, 'audience': 'customer', 'status': 'approved',
-                **boundary, 'evidence': [{'source_id': annotation_id,
-                    'source_kind': 'operator_review', 'quote': proposal.proposed_text}]})
+                **boundary, 'evidence': [replacement_evidence]})
+            from beta.catalog_updates import rewrite_introduction_references
+            rewrite_introduction_references(snapshot['catalog']['introductions'],entity_id,
+                {old:replacement_id for old in replaced},replacement_evidence)
     else:
         raise ValueError('Developer tasks cannot compile reception data')
     return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
