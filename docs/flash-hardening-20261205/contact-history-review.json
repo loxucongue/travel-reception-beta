@@ -1,0 +1,19 @@
+{
+  "scope": "Background assistant-history experiment; not adopted",
+  "candidate_commit": "78bc23c",
+  "revert_commit": "368ddfd",
+  "objective": "Preserve evidence of old contact invitations after the recent-message window, separately from customer-only summary",
+  "engineering": {"related_tests_passed": 46, "limits": "Source identity, exact quotations, stale-result cancellation, checkpointed retry and annotation replay; not semantic correctness"},
+  "trials": [
+    {"receipt": "private/contact-history-3d6a2c1e0bd147a39579892327dbde8c.json", "controlled_bilingual": "correct source set", "real_long_history": "failed: date confirmation, document warnings and general next steps misclassified as contact invitations"},
+    {"receipt": "private/contact-history-a86c193c56e3417a9406011e1727e0f9.json", "controlled_bilingual": "correct source set", "real_long_history": "failed exact source validation after bounded repair; no live memory committed"},
+    {"receipt": "private/contact-history-f426ac47bdc74d69afa34aba9c624e26.json", "controlled_bilingual": "correct source set", "real_long_history": "failed: document warnings and correction requests still classified as invitations"}
+  ],
+  "independent_review": {
+    "accepted": false,
+    "source_result": "9cff0673d48f42d9ab75c7d5e99e5720",
+    "interpretation": "Verbatim evidence proves what was said, not the model's semantic label. A short controlled sample did not generalize to 46 actual Beta assistant answers.",
+    "action": "Removed candidate runtime, fixture extensions, tests and trial script through a recorded revert. Raw private receipts and Git experiment remain. No online filter or keyword classifier added.",
+    "limitation": "Past invitations outside the recent history still require read_history. This work did not fix repeated invitations in shorter conversations."
+  }
+}

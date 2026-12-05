@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T15:38:45.812344+00:00",
+  "checked_at": "2026-12-05T16:18:55.511327+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "073423bf3c854057b284a7d65e4e7923c7daa31b",
+  "local_candidate_commit": "f5266519f16be1e830781f302c29236697cd65ca",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -13,7 +13,7 @@
         "historical-feedback-coverage.html",
         "final-runner-verification.json"
       ],
-      "limitation": "Retained runtime: 776 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
+      "limitation": "Retained runtime: 786 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -69,7 +69,7 @@
       "evidence": [
         "population-coverage-current.json"
       ],
-      "remaining": "1640 source tapes; 47 exact full tapes recorded across candidates, not quality passes; 1593 not fully recorded"
+      "remaining": "1640 source tapes; 49 exact full tapes recorded across candidates, not quality passes; 1593 not fully recorded"
     },
     {
       "requirement": "Test-server deployment and entrypoint validation",
@@ -150,5 +150,21 @@
     "reconciles": true,
     "boundary_utc": "2026-12-05 11:03:00.470487",
     "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
+  },
+  "latest_verification": {
+    "program_tests": 786,
+    "junit_path": "output/flash-context-20261206.xml",
+    "junit_sha256": "52c01f073047bd0a1c07914f41abc87cd3688744f9dfb7a55353df227119a655",
+    "unique_real_customer_sequences_recorded": 49,
+    "unrecorded": 1591,
+    "independent_effect_acceptance": false,
+    "deployed": false,
+    "remaining_cny": 3.1407727999999793,
+    "retained_changes": [
+      "Informational lookup gaps retained across turns",
+      "Normal contact identifiers accepted without invented QR prerequisite",
+      "Current-grant cost report validated against ledger authorization"
+    ],
+    "next_data_issue": "Beijing five-day standard and six-day family itinerary coexist under one product. Split scope without assigning standard price to family itinerary."
   }
 }

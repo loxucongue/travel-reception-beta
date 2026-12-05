@@ -1,0 +1,44 @@
+{
+  "job_id": "ee14ee61818f49859348b13d50dd79d2",
+  "scope": "Two previously unrecorded original customer text sequences; full order retained, no production outbound tasks or real sends",
+  "customer_turns": 17,
+  "independent_quality_accepted": false,
+  "cases": [
+    {
+      "case_id": "real-011af72a910ac4ac",
+      "source_conversation": 246,
+      "result_id": "213b4d436d7e43b5a0a5be4fd544201f",
+      "customer_turns_recorded": 10,
+      "finding": "Contact invitations recur in the first three customer rounds without an intervening invitation response. The customer later chooses LINE and supplies a link, which is recorded without actual external sending.",
+      "automatic_review_corrections": [
+        "The peach-route answer does state its 3/20–4/10 window and then asks about the apparent other-time conflict. Do not report that this condition was entirely omitted.",
+        "Will ask an advisor to contact is a future intention, not necessarily a claim that contact already succeeded. The actual handoff/external action still needs separate verification."
+      ]
+    },
+    {
+      "case_id": "real-065f4fa6723db908",
+      "source_conversation": 1308,
+      "result_id": "846511b83cf94a3d9cc6e636f85eb3c0",
+      "customer_turns_recorded": 7,
+      "finding": "Mixed adult-child family receives an adult subtotal despite current all-adult fare exclusions. A normal WeChat identifier is correctly recorded as provided, but the answer invents inability to use it and repeatedly requests QR.",
+      "automatic_review_corrections": [
+        "The ordinary supplied ID is not a wxid_ original identifier; the grader incorrectly demanded unusable state.",
+        "Avoiding adult price times three is insufficient: this configuration also excludes an adult-only subtotal for the mixed party. The prior commentary's positive observation was incomplete."
+      ],
+      "causes": [
+        "Only successful lookups entered the cross-turn evidence cache. Later child-price insufficiency was omitted, while prior conditional adult prices remained.",
+        "The answer confused the Beta agent's inability to add friends with the advisor's ability to use a normal identifier."
+      ]
+    }
+  ],
+  "changes_under_test": [
+    "Revise existing contact method to separate receipt, identifier-type exceptions and verified external connection; no new keyword branch or forced handoff.",
+    "Preserve completed informational lookup outcomes: insufficient_data, not_applicable and conflict. Keep source query conditions, same-query recency, release/date bounds and capacity limits; technical/permission failures are excluded."
+  ],
+  "followup_jobs": {
+    "contact_contrasts": "a5dd4b62d27648398b346455d191bf70",
+    "original_seven_turn_replay": "b75ae195a9e04fef961d5821d23cfd2a"
+  },
+  "coverage": "49 of 1640 unique customer sequences recorded across versions; 1591 still unrecorded. This is coverage, not 49 passes or a current-version acceptance rate.",
+  "deployed": false
+}

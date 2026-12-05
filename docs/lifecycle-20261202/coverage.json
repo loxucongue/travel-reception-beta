@@ -1,18 +1,8 @@
 {
   "scope": "Across all recorded versions, not final-version acceptance. Fully recorded includes protected waiting for humans.",
   "eligible_cases": 1640,
-  "fully_recorded_count": 41,
+  "fully_recorded_count": 49,
   "unstarted": [
-    {
-      "case_id": "real-040fe555cb4f5459",
-      "conversation": 1349,
-      "customer_turns": 1
-    },
-    {
-      "case_id": "real-04222ea3e14cb120",
-      "conversation": 778,
-      "customer_turns": 1
-    },
     {
       "case_id": "real-04ad22d7630382dd",
       "conversation": 1374,
@@ -44,11 +34,6 @@
       "customer_turns": 2
     },
     {
-      "case_id": "real-0594f04659a605a1",
-      "conversation": 1457,
-      "customer_turns": 6
-    },
-    {
       "case_id": "real-05ada863a4cf9660",
       "conversation": 111,
       "customer_turns": 1
@@ -69,19 +54,9 @@
       "customer_turns": 2
     },
     {
-      "case_id": "real-064c3e311ef63912",
-      "conversation": 481,
-      "customer_turns": 4
-    },
-    {
       "case_id": "real-0651ee70db05737d",
       "conversation": 1585,
       "customer_turns": 1
-    },
-    {
-      "case_id": "real-065f4fa6723db908",
-      "conversation": 1308,
-      "customer_turns": 7
     },
     {
       "case_id": "real-068814875fcdfb8f",
@@ -654,11 +629,6 @@
       "customer_turns": 1
     },
     {
-      "case_id": "real-194af3b3d7b00744",
-      "conversation": 1562,
-      "customer_turns": 14
-    },
-    {
       "case_id": "real-19581e27de7ced00",
       "conversation": 56,
       "customer_turns": 4
@@ -817,11 +787,6 @@
       "case_id": "real-1e472b39b105d349",
       "conversation": 250,
       "customer_turns": 2
-    },
-    {
-      "case_id": "real-1e5ee5e58c8f490a",
-      "conversation": 474,
-      "customer_turns": 15
     },
     {
       "case_id": "real-1e61da9318ad5f39",
@@ -7994,13 +7959,7 @@
       "customer_turns": 3
     }
   ],
-  "started_incomplete": [
-    {
-      "case_id": "real-162753c27c8b3297",
-      "conversation": 698,
-      "customer_turns": 12
-    }
-  ],
+  "started_incomplete": [],
   "fully_recorded": [
     {
       "case_id": "real-00037f39cf870a1f",
@@ -8143,6 +8102,16 @@
       "customer_turns": 13
     },
     {
+      "case_id": "real-040fe555cb4f5459",
+      "conversation": 1349,
+      "customer_turns": 1
+    },
+    {
+      "case_id": "real-04222ea3e14cb120",
+      "conversation": 778,
+      "customer_turns": 1
+    },
+    {
       "case_id": "real-043066daf2109523",
       "conversation": 170,
       "customer_turns": 3
@@ -8156,6 +8125,21 @@
       "case_id": "real-058d5d43bf485bf7",
       "conversation": 338,
       "customer_turns": 4
+    },
+    {
+      "case_id": "real-0594f04659a605a1",
+      "conversation": 1457,
+      "customer_turns": 6
+    },
+    {
+      "case_id": "real-064c3e311ef63912",
+      "conversation": 481,
+      "customer_turns": 4
+    },
+    {
+      "case_id": "real-065f4fa6723db908",
+      "conversation": 1308,
+      "customer_turns": 7
     },
     {
       "case_id": "real-06de973bb45531d5",
@@ -8196,6 +8180,21 @@
       "case_id": "real-155d1cf609cedded",
       "conversation": 439,
       "customer_turns": 12
+    },
+    {
+      "case_id": "real-162753c27c8b3297",
+      "conversation": 698,
+      "customer_turns": 12
+    },
+    {
+      "case_id": "real-194af3b3d7b00744",
+      "conversation": 1562,
+      "customer_turns": 14
+    },
+    {
+      "case_id": "real-1e5ee5e58c8f490a",
+      "conversation": 474,
+      "customer_turns": 15
     },
     {
       "case_id": "real-4579e127cc265d74",
