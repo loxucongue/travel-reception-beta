@@ -80,7 +80,7 @@ async def main():
     parser.add_argument('--only',type=int,nargs='+',help='Source conversation IDs for explicitly exposed regression cases')
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
     parser.add_argument('--provider',choices=['flash'],default='flash')
-    parser.add_argument('--budget-file',default='private/lifecycle-budget.json')
+    parser.add_argument('--budget-file',default='private/lifecycle-budget-20261204.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
     args=parser.parse_args()
     source=json.loads((ROOT/'replay-candidates-private.json').read_text(encoding='utf8'))
@@ -121,39 +121,70 @@ async def main():
               'selected_turns':sum(len(c['turns']) for c in suite),'task_ceiling':ceiling,
               'case_ids':[c['id'] for c in suite],'excluded_previously_recorded':sorted(set(excluded)),
               'runtime':runtime_fingerprint(),'provider':args.provider,'thinking':args.thinking,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
-    if not args.run:
+    if not args.run and not args.resume:
         (ROOT/'population-plan.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
         print(json.dumps(manifest|{'case_ids':'see private manifest'}));return
     if args.resume:
+        if len(args.resume)!=32 or any(c not in '0123456789abcdef' for c in args.resume):
+            raise ValueError('Invalid evaluation ID')
         receipt=json.loads((ROOT/('population-'+args.resume+'.json')).read_text(encoding='utf8'))
         if receipt.get('runtime',{}).get('sha256')!=runtime_fingerprint()['sha256']:
             raise ValueError('Runtime changed; freeze a new evaluation instead of mixing versions')
-        suite=json.loads((ROOT/receipt['suite_file']).read_text(encoding='utf8'))
+        if any(receipt.get(key)!=manifest[key] for key in ('provider','thinking','critical_repeats')):
+            raise ValueError('Model or repeat settings changed; create a new evaluation')
+        suite_path=(ROOT/receipt['suite_file']).resolve()
+        if not suite_path.is_relative_to(ROOT.resolve()):raise ValueError('Invalid suite path')
+        raw=suite_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=receipt['suite_sha256']:
+            raise ValueError('Frozen customer sequence changed; create a new evaluation')
+        suite=json.loads(raw)
         jid=args.resume
         with sessions() as db:
             job=db.get(Job,jid)
-            if job.status not in ('paused','running'):raise ValueError('Only a paused/running job may resume')
+            if not job or job.status!='paused':raise ValueError('Only an explicitly paused evaluation may resume')
+            if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
+                raise ValueError('Another evaluation is running')
+            release=db.get(Record,job.payload['release_id'])
+            from beta.providers import public_profile
+            if (release.payload.get('model_spec')!=public_profile(args.provider) or
+                    receipt.get('judge_model_spec')!=public_profile('judge')):
+                raise ValueError('Model settings changed; create a new evaluation')
+            if (release.payload['digest']!=receipt.get('release_digest') or
+                    not job.payload.get('stop_on_critical_failure')):
+                raise ValueError('Stored candidate or acceptance policy changed; create a new evaluation')
             job.status='running';db.commit()
     else:
         graph,decisions=lifecycle_catalog()
         cfg=default_configuration('production-lifecycle-trial');cfg['provider']=args.provider
         snapshot=compile_catalog_release(cfg,graph.model_dump(mode='json'),trial=True)
         with sessions() as db:
+            if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
+                raise ValueError('Another evaluation is running')
             release=put(db,'release',snapshot,owner='real-lifecycle-population')
             job=Job(kind='evaluation',status='running',owner=release.id,dedup_key=uid(),
-                    payload={'release_id':release.id,'critical_repeats':args.critical_repeats,'judge_provider':'judge'})
+                    payload={'release_id':release.id,'critical_repeats':args.critical_repeats,'judge_provider':'judge',
+                             'stop_on_critical_failure':True})
             db.add(job);db.commit();jid=job.id
         suite_file='suite-'+jid+'.json'
         (ROOT/suite_file).write_text(json.dumps(suite,ensure_ascii=False),encoding='utf8')
         receipt={**manifest,'job_id':jid,'release_id':release.id,'suite_file':suite_file,
+                 'release_digest':snapshot['digest'],
                  'suite_sha256':hashlib.sha256((ROOT/suite_file).read_bytes()).hexdigest(),
                  'catalogue_decisions':decisions,'status':'running'}
+        from beta.providers import public_profile
+        receipt['judge_model_spec']=public_profile('judge')
         (ROOT/('population-'+jid+'.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
-    evaluation.load_suite=lambda:suite
     print(json.dumps({'job_id':jid,'cases':len(suite),'customer_turns':sum(len(c['turns']) for c in suite)}),flush=True)
-    await evaluation.evaluate(sessions,jid)
+    original=evaluation.load_suite
+    try:
+        evaluation.load_suite=lambda:suite
+        await evaluation.evaluate(sessions,jid)
+    finally:evaluation.load_suite=original
     with sessions() as db:
-        job=db.get(Job,jid);print(json.dumps({'status':job.status,'result':job.result,'error':job.error}),flush=True)
+        job=db.get(Job,jid)
+        receipt.update(status=job.status,result=job.result,error=job.error)
+    (ROOT/('population-'+jid+'.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({'status':receipt['status'],'result':receipt['result'],'error':receipt['error']}),flush=True)
 
 
 if __name__=='__main__':asyncio.run(main())

@@ -24,6 +24,18 @@
       "failed": 0,
       "path": "output\\scheduler-capacity-full-20261205.xml",
       "sha256": "0c9f38ae2dfa0bbabcaf305d2bbf23c1bbe3c0e638723f41beebed3c763cd5f5"
+    },
+    "population_resume": {
+      "passed": 18,
+      "failed": 0,
+      "path": "output\\population-resume-20261205.xml",
+      "sha256": "4fd0b9a9f155adab68e4e3b9d04bb4e33be9544a7cb97b5a8368dd5ccc78e09f"
+    },
+    "final_population_guards_full": {
+      "passed": 714,
+      "failed": 0,
+      "path": "output\\final-population-guards-20261205.xml",
+      "sha256": "add2ccc8755f9ff73120e888f2937a826013d1d8b7a0dea4326cdfa19faf1a86"
     }
   },
   "scope": "Current catalogue admission, budget and version guards, critical failure stop, exact source replay coverage. Synthetic tests, not Flash response quality."

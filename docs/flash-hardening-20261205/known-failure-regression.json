@@ -1,0 +1,125 @@
+{
+  "purpose": "Explicit full-conversation regression priority derived from recorded historical failures; not replacing final 53-scenario gate or all 1640 source conversations",
+  "source_file": "private\\lifecycle-20261202\\replay-candidates-private.json",
+  "source_file_sha256": "9d6c771beba494bb0b422fb6a493637e2c5416b7ea950cbfd0cabd8e3e54365e",
+  "finding_source": "docs/lifecycle-20261204/developer-review.json",
+  "cases": [
+    {
+      "source_conversation_id": 586,
+      "case_id": "real-085b2a38876eeddc",
+      "customer_turns": 16,
+      "source_sequence_sha256": "ef8c52ad4c37a842c729e6bdd4bc8ebe082b9991866262e89f96b9796cf20ab0",
+      "topic": "报价与咨询推进",
+      "developer_review_focus": [
+        "日期不适用时查询有依据的备选，不把经营限制说成封山",
+        "2至4人价格按人数条件计算，不把同一个价格套给所有人数",
+        "费用包含与不含完整解释，考虑阶段自然邀联且不以留资为答疑条件"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 842,
+      "case_id": "real-10716564f7bea470",
+      "customer_turns": 17,
+      "source_sequence_sha256": "178b3ca9294196a40b3270b69c7fb14324d242d7d559c2b84a1eaddf687a430a",
+      "topic": "日期、记忆与联系方式",
+      "developer_review_focus": [
+        "9月和10月的备选月份应与实际保存需求一致",
+        "星期与日期计算使用工具，月份未定不擅定出发日",
+        "静态价格和团期记录不作为已成团或库存保证",
+        "连续考虑与后续提问中邀联不机械重复"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 1457,
+      "case_id": "real-0594f04659a605a1",
+      "customer_turns": 6,
+      "source_sequence_sha256": "4119aa115e3727af84d48b197760c66c2c2286f374ed5285cb32fc577ecdba8c",
+      "topic": "星期与人工交接",
+      "developer_review_focus": [
+        "日期星期首次答复正确，后续改正不抹掉首次错误",
+        "五人咨询先核对适用团型，不输出内部交接摘要作为对客说明"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 698,
+      "case_id": "real-162753c27c8b3297",
+      "customer_turns": 12,
+      "source_sequence_sha256": "4524d89b0ccbc750203fa708eba77935d98012d0c7726403405f5ef012ea6018",
+      "topic": "交通依据与模拟交接",
+      "developer_review_focus": [
+        "无交通记录不虚构航班衔接",
+        "Beta仅模拟交接，不承诺真人已收到、已联系或一定回复"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 1562,
+      "case_id": "real-194af3b3d7b00744",
+      "customer_turns": 14,
+      "source_sequence_sha256": "2c67de33f9480453ef3bb317a72ce5e14caeb1d2dd953087c841aae79a16adad",
+      "topic": "资料范围与服务承诺",
+      "developer_review_focus": [
+        "地方法规仅按已取得资料的地域和对象范围解释",
+        "无依据的限制保持待核实，不变成全公司拒绝政策",
+        "不推演出供应商未确认的文化参访或专业讲解服务"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 481,
+      "case_id": "real-064c3e311ef63912",
+      "customer_turns": 4,
+      "source_sequence_sha256": "ca3b88a546f281caab080ea914f122fbde05592faca3cabab5871a1bf453b660",
+      "topic": "换线、日期边界与计算",
+      "developer_review_focus": [
+        "连续换线路后采用当前产品价格和资料",
+        "独团加价及人数优惠均按配置计算，不漏项",
+        "3月11日至4月30日的区间不扩大成整个3月和4月",
+        "没有库存查询能力不声称正在查实时房源"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 474,
+      "case_id": "real-1e5ee5e58c8f490a",
+      "customer_turns": 15,
+      "source_sequence_sha256": "e8d210913e764abd9e045f2e5a39c4f5877d000ab65f0c31b6acba60ab2e98cc",
+      "topic": "完整接待、权益与邀联",
+      "developer_review_focus": [
+        "完整图文介绍实际记录与对客说明一致",
+        "拼团、独团、单住补差按适用条件，不把单人等同于必须单住",
+        "长者能否参团不无依据保证，公共供氧文章不变成个人赠送权益",
+        "考虑阶段结合已邀请记录说明具体价值",
+        "公司资质交接后等待人工不算作AI回答通过"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    },
+    {
+      "source_conversation_id": 778,
+      "case_id": "real-04222ea3e14cb120",
+      "customer_turns": 1,
+      "source_sequence_sha256": "01e95c7e17b8ba02487e918255877da6f6f582e351443bd3f76be134483e91d6",
+      "topic": "计算对照",
+      "developer_review_focus": [
+        "独团价格同时包含适用加价与人数优惠；一次正确不代表重复可靠"
+      ],
+      "held_out": false,
+      "current_candidate_status": "not_run_budget_unavailable"
+    }
+  ],
+  "customer_turns_per_repetition": 85,
+  "critical_repetitions": 3,
+  "next_action": "Use existing population runner --only for these 8 source IDs, Flash only; preserve source order, stop on critical failure, independently review every reply and tool/state evidence. No paid run until authorized balance supports request reservation.",
+  "prototype_quality_claim": false,
+  "source_limitation": "Recorded customer next turns may refer to original answers and unavailable images; separate honest clarification from unsupported claims."
+}
