@@ -131,8 +131,8 @@ class UpdateTrip(Arguments):
     topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
     value: Any = Field(None, description='For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count: do not select an endpoint for memory or a definitive quote. A conditional price example must be labelled as an assumption, not a confirmed need. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. Other fields retain the sourced value. Known/inferred require a non-null value; undecided/declined may be null.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
-    source_id: str
-    quote: str = Field(min_length=1)
+    source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
+    quote: str = Field(min_length=1, description='Exact supporting words from source_id, interpreted in context. A generic acknowledgement does not establish assumptions from your own previous answer.')
     date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only: preserve customer alternatives, e.g. {alternatives:[{year:2027,month:9},{year:2027,month:10}]}. Omitted year/day stays unknown. Supply this instead of value for month/day alternatives, with state undecided while comparing. A later correction replaces the choices; do not erase candidates just because the guest has not decided.')
 
     @model_validator(mode='after')

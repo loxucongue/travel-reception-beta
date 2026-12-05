@@ -12,7 +12,7 @@ from beta.business_clock import business_now
 from beta.providers import Provider, release_provider
 from beta.execution_guard import current
 from beta.context import source_context, consultation_state
-from beta.evidence_projection import compact_evidence, reference_configured_rules
+from beta.evidence_projection import compact_evidence, reference_configured_rules, compact_tool_history
 from beta.scoped_rules import resolve_rules
 
 
@@ -216,7 +216,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             answer=''; calls=[]; continuation={}; round_first_text=None
             prefetched = {}
             closing_system = system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')
-            events=provider.stream(closing_system,messages,tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
+            events=provider.stream(closing_system,compact_tool_history(messages),tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
             # Closing calls cannot prefetch even if a provider ignores the disabled tool choice.
             stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
             async with aclosing(stream_events) as stream:
@@ -331,7 +331,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 return
                             db.commit()
                         model_result=reference_configured_rules(result,configured_rules)
-                        messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(compact_evidence(model_result),ensure_ascii=False)})
+                        messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:
                     with sessions() as db:

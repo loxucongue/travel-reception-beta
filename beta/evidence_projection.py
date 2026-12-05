@@ -6,6 +6,70 @@ unknown values and caller order are never selected or inferred by this function.
 from copy import deepcopy
 from datetime import date, timedelta
 import json
+from collections import Counter
+
+
+def compact_tool_history(messages):
+    """Index identical large tool values within this request, without dropping facts.
+
+    Every reference is defined in this or an earlier tool message still present
+    in the request. No external cache, semantic selection or history truncation.
+    Persisted results and user/assistant messages are untouched.
+    """
+    payloads = {}
+    counts = Counter()
+    reserved = {'tool_value_ref', 'tool_values_by_ref'}
+
+    def encoded(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+    def visit(value):
+        if isinstance(value, dict):
+            if reserved.intersection(value):
+                raise ValueError('Reference marker already present in source')
+            for item in value.values(): visit(item)
+        elif isinstance(value, list):
+            for item in value: visit(item)
+        if isinstance(value, (dict, list, str)):
+            key = encoded(value)
+            if len(key) >= 300: counts[key] += 1
+
+    try:
+        for index, message in enumerate(messages):
+            if message['role'] != 'tool': continue
+            payloads[index] = json.loads(message['content'])
+            visit(payloads[index])
+    except (ValueError, TypeError):
+        return deepcopy(messages)
+
+    references = {}
+
+    def project(value, definitions, *, register=True):
+        key = encoded(value) if isinstance(value, (dict, list, str)) else None
+        if register and counts.get(key, 0) > 1:
+            if key not in references:
+                ref = 'v' + str(len(references) + 1)
+                references[key] = ref
+                definitions[ref] = project(value, definitions, register=False)
+            return {'tool_value_ref': references[key]}
+        if isinstance(value, dict):
+            return {k: project(v, definitions) for k, v in value.items()}
+        if isinstance(value, list):
+            return [project(v, definitions) for v in value]
+        return value
+
+    result = deepcopy(messages)
+    for index, payload in payloads.items():
+        definitions = {}
+        data = project(payload, definitions)
+        result[index]['content'] = json.dumps({
+            'format': 'Exact tool-value references. Resolve tool_value_ref using tool_values_by_ref in this or earlier tool messages in this request. No facts, unknowns, scope or source evidence have been removed. Model-authored arguments remain unverified.',
+            'data': data, 'tool_values_by_ref': definitions}, ensure_ascii=False)
+    # Existing single-result source/date compression remains the fallback.
+    fallback = deepcopy(messages)
+    for index, payload in payloads.items():
+        fallback[index]['content'] = json.dumps(compact_evidence(payload), ensure_ascii=False)
+    return result if len(encoded(result)) < len(encoded(fallback)) else fallback
 
 
 def reference_configured_rules(payload, rules):
