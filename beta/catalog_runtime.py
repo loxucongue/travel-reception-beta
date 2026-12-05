@@ -11,7 +11,7 @@ from beta.db import Job, Record, put
 from beta.business_clock import business_now
 from beta.providers import Provider, release_provider
 from beta.execution_guard import current
-from beta.context import source_context, consultation_state, comparison_context
+from beta.context import source_context, consultation_state
 from beta.evidence_projection import compact_evidence, reference_configured_rules, compact_tool_history
 from beta.scoped_rules import resolve_rules
 
@@ -358,15 +358,6 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 return
                             db.commit()
                         model_result=reference_configured_rules(result,configured_rules)
-                        # The comparison already supplies sourced shared/different
-                        # activities and per-option dimensions. Reuse the same
-                        # focused view as cross-turn context; keep full schedules
-                        # in the audit record and expose exact detail reloads.
-                        view=comparison_context({'tool':call['name'],'result':model_result})
-                        if view is not None:
-                            projected={**view['result'],'context_view':view['context_view']}
-                            if len(json.dumps(projected,ensure_ascii=False))<len(json.dumps(model_result,ensure_ascii=False)):
-                                model_result=projected
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:
