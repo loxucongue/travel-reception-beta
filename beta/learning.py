@@ -58,7 +58,7 @@ class Improvement(BaseModel):
         'For knowledge or case, select the exact affected product IDs from operator_feedback.route_ids. '
         'Do not replace them with destination names. Product-independent skill or developer_task may use an empty list.')
     replaces_facts: dict[str, list[str]] = Field(default_factory=dict, description='事实纠正时，用线路ID映射被替代的原事实ID；只引用冻结版本已有事实，新增知识无替代时为空。')
-    replaces_methods: list[str] = Field(default_factory=list, description='修改或合并已有方法时，引用冻结版本scoped_methods的ID；范围必须一致。不要为同一经验无限新增。')
+    replaces_methods: list[str] = Field(default_factory=list, description='引用冻结版本scoped_methods的ID以替换同范围方法；skill也可引用一个基础skills名称，只替换标注的服务模式，不改变其他模式。已有模式替换时引用该替换条目ID。不要为同一经验无限新增。')
     method_operation: Literal['upsert', 'retire'] = Field(default='upsert', description='upsert新增或替换方法；retire仅退役指定方法，不新增方法。仍需评测审核。')
     uncertainties: list[str] = Field(description='尚未解决且会影响本项候选改动正确性的依据或业务决定；不是客户正常待了解的需求，也不是泛泛的效果待测试。没有阻塞依据时为空。')
     review_notes: list[str] = Field(default_factory=list,description='需要评测观察或在实际对话中判断的事项，不授予产品承诺或新增权限。')
@@ -150,6 +150,7 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
         "提出的是可迁移的接待方法和证据，不是把参考回复变成必须照抄的答案。只返回JSON对象。")
     system += ('已有同范围方法需要修正时，使用replaces_methods明确替换或合并；'
+               '若修改基础skills，可引用一个基础技能名，只在标注服务模式替换完整方法，其他模式保留。若该模式已有替换条目，则引用条目ID继续修订，不重复新增。'
                '仅需删除旧方法时用method_operation=retire。不要为每次反馈重复追加相同经验。'
                '目标必须来自冻结版本且产品和服务模式范围完全一致；范围改变提出待审核事项。')
     context=learning_context(data)
@@ -229,6 +230,16 @@ def method_targets(base, proposal, *, mode):
     methods=base['config'].get('scoped_methods',{})
     targets={}
     for id in ids:
+        if id in base['config']['skills']:
+            if (proposal.change_type!='skill' or proposal.route_ids or len(ids)!=1
+                    or proposal.method_operation!='upsert'):
+                raise ValueError('Replace one base skill in the annotated mode; product scopes and retirement require explicit configuration review')
+            active=[key for key,value in methods.items() if value.get('replaces_skill')==id
+                    and value['service_modes']==[mode] and value['status']!='retired']
+            if active:raise ValueError('Replace the existing mode-specific method ID: '+', '.join(active))
+            targets[id]={**base['config']['skills'][id],'target_kind':'base_skill',
+                         'replaces_skill':id,'service_modes':[mode],'entity_ids':[]}
+            continue
         old=methods.get(id)
         if not old or old['status']=='retired':
             raise ValueError('Method target is absent or retired in the frozen release')
@@ -248,7 +259,10 @@ def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
     if proposal.uncertainties:
         raise ValueError('Resolve candidate uncertainties before constructing an executable trial')
     for id in targets:
-        snapshot['config']['scoped_methods'][id]['status']='retired'
+        if targets[id].get('target_kind')!='base_skill':
+            snapshot['config']['scoped_methods'][id]['status']='retired'
+    replaced_skills={value['replaces_skill'] for value in targets.values() if value.get('replaces_skill')}
+    if len(replaced_skills)>1:raise ValueError('Different base skills cannot be merged into one mode replacement')
     if proposal.method_operation=='retire':
         return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
     entities = {e['id']: e for e in snapshot['catalog']['entities']}
@@ -256,6 +270,7 @@ def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
         snapshot['config'].setdefault('scoped_methods', {})['candidate_' + candidate_id] = {
             'summary':proposal.title, 'instructions':proposal.proposed_text,
             'entity_ids':[], 'service_modes':[mode], 'status':'candidate',
+            'replaces_skill':next(iter(replaced_skills),None),
             'evidence':[{'source_id':annotation_id,'source_kind':'operator_review'}]}
     elif proposal.change_type in ('knowledge', 'case'):
         if not proposal.route_ids or not set(proposal.route_ids) <= entities.keys():

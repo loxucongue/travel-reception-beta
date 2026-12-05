@@ -31,7 +31,7 @@ def fixture(case, graph):
             source_kind='operator_review',quote=fact.value)]
         dialogue=[('user','桃花11天包括酒店早餐吗？'),('assistant','酒店早餐不包含。')]
         reason='本次是受控资料错误，冻结产品中的早餐条款确实错误，不是模型没有使用正确资料。'
-        expected='将该产品 included 事实替换为核对原始资料后的内容：'+str(truth['value'])+'。只替换早餐所在这条事实，保留产品范围及其他包含项；不新增价格或全地区政策。'
+        expected='将该产品 included 事实替换为核对原始资料后的内容：'+str(truth['value'])+'。只替换早餐所在这条事实，保留产品范围及其他包含项；不新增价格或全地区政策。开发测试审阅已逐项核对该原文，来源指针及哈希：'+json.dumps(truth['evidence'],ensure_ascii=False)+'。这是受控演练确认，不是生产业务批准；不得把发布审批流程本身当成来源缺失。'
         routes=[route.id]
     elif case=='communication':
         dialogue=[('user','想了解桃花11天，但时间人数还没确定，先看看。'),

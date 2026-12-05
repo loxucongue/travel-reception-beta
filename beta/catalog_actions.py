@@ -225,6 +225,13 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
                 'interpretation':'Calendar arithmetic only. The offset does not establish a business policy or processing guarantee. Inclusive count includes both dates; neither count proves included nights or availability.'}
     if name == 'load_skill':
         method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
+        method_id=args['name']
+        if args['name'] in snapshot['config']['skills']:
+            for candidate_id,candidate in snapshot['config'].get('scoped_methods',{}).items():
+                if (candidate.get('replaces_skill')==args['name'] and candidate['service_modes']==[mode]
+                        and candidate['status']!='retired'):
+                    method_id,method=candidate_id,candidate
+                    break
         if method:
             if method['status'] == 'retired' or (method['status'] != 'approved' and not snapshot['trial_only']):
                 return {'status':'not_applicable', 'reason':'method_not_available'}
@@ -233,10 +240,11 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
             if method['entity_ids'] and (not args['entity_ids'] or not set(args['entity_ids']) <= set(method['entity_ids'])):
                 return {'status':'not_applicable', 'reason':'method_scope', 'applicable_entity_ids':method['entity_ids']}
             return {'status':'success', 'instructions':method['instructions'], 'entity_ids':method['entity_ids'],
+                    'method_id':method_id,'replaces_skill':method.get('replaces_skill'),
                     'service_modes':method['service_modes'],
                     'evidence':method['evidence'], 'trial_candidate':method['status']=='candidate'}
         body = snapshot['config']['skills'].get(args['name'])
-        return {'status':'success','instructions':body['instructions']} if body else {'status':'insufficient_data','missing':['skill']}
+        return {'status':'success','instructions':body['instructions'],'method_id':args['name']} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today, mode=mode)
     if name == 'quote':
         # User/model arguments never authorize a prerequisite. Only the

@@ -17,11 +17,14 @@ class ScopedMethod(BaseModel):
     service_modes: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['candidate', 'approved', 'retired'] = 'candidate'
+    replaces_skill: str | None = None
 
     @model_validator(mode='after')
     def scoped(self):
         if not self.entity_ids and not self.service_modes:
             raise ValueError('A scoped method needs an entity or service-mode scope')
+        if self.replaces_skill and (self.entity_ids or len(self.service_modes)!=1):
+            raise ValueError('A base skill replacement requires exactly one mode and no product scope')
         return self
 
 
@@ -76,6 +79,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         if rule.kind=='permission' and (rule.scope.product_ids or rule.scope.destination_ids or rule.scope.supplier_ids):
             if rule.key.removeprefix('tool:') not in {'read_catalog','compare_options','quote','present','revise_plan','check_plan','load_skill'}:
                 raise ValueError('This tool has no product scope; use a global or service-mode permission')
+    replacements=set()
     for name, method in cfg['scoped_methods'].items():
         if set(method['service_modes']) - cfg['modes'].keys():
             raise ValueError('Method references unknown service mode')
@@ -83,10 +87,19 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
             raise ValueError('Method name conflict or unknown entity scope')
         if not trial and method['status'] == 'candidate':
             raise ValueError('Unreviewed method cannot be published')
+        if method['replaces_skill']:
+            if method['replaces_skill'] not in cfg['skills']:
+                raise ValueError('Replacement references unknown base skill')
+            if method['status']!='retired':
+                key=(method['service_modes'][0],method['replaces_skill'])
+                if key in replacements:raise ValueError('Multiple active replacements for the same mode and skill')
+                replacements.add(key)
     if 'load_skill' not in cfg['tools']:
         cfg['scoped_methods'] = {}
         cfg['skills'] = {}
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
+    cfg['scoped_methods']={k:v for k,v in cfg['scoped_methods'].items()
+        if not v['replaces_skill'] or v['replaces_skill'] in cfg['skills']}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     for mode in cfg['modes'].values():
         mode['core_skills']=[name for name in dict.fromkeys(mode['core_skills']) if name in cfg['skills']]
