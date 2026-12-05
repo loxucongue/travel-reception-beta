@@ -1,6 +1,6 @@
 {
   "scope": "Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.",
-  "source_commit": "f5266519f16be1e830781f302c29236697cd65ca",
+  "source_commit": "b2b14e0ffa2158e39b39528f3362328189f31654",
   "authorized_model": "deepseek-flash",
   "configuration": {
     "name": "旅游接待2.0 · 演练",

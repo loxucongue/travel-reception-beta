@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:17:32.034516+00:00",
+  "generated_at": "2026-12-05T16:34:42.597543+00:00",
   "source_inventory": {
     "source_conversations": 1673,
     "eligible_text_conversations": 1640,
@@ -12,22 +12,22 @@
   "unique_full_customer_sequence_recorded": 49,
   "unstarted": 1591,
   "long_customer_sequences_recorded": 17,
-  "all_run_customer_steps_including_retests": 1227,
-  "generated_replies": 946,
+  "all_run_customer_steps_including_retests": 1234,
+  "generated_replies": 951,
   "unique_source_customer_steps_recorded": 407,
-  "awaiting_human_steps": 277,
+  "awaiting_human_steps": 279,
   "background_steps": 11,
   "cost_authorization_id": "real-lifecycle-20261205-additional-50",
   "cost_authorization_cap_cny": 50,
-  "task_spend_and_reservations_cny": 46.8592,
-  "task_remaining_cny": 3.1408,
+  "task_spend_and_reservations_cny": 47.8513,
+  "task_remaining_cny": 2.1487,
   "cost_scope": "Selected current grant only; dialogue coverage spans historical versions and grants.",
-  "median_reply_seconds": 14.92,
-  "model_calls_with_metadata": 2137,
-  "tool_calls_recorded": 1933,
+  "median_reply_seconds": 14.91,
+  "model_calls_with_metadata": 2152,
+  "tool_calls_recorded": 1952,
   "median_first_visible_seconds": 10.14,
-  "customer_result_v2_samples": 680,
-  "median_first_customer_result_seconds": 12.48,
+  "customer_result_v2_samples": 685,
+  "median_first_customer_result_seconds": 12.45,
   "timing_scope": "Exploratory aggregate across recorded models and versions, not a controlled speed comparison. First visible may be progress text. Customer-result v2 is a committed presentation or first text in the final reply round; it measures availability, not answer quality. Earlier tool-success timings are excluded.",
   "p95_reply_seconds": 45.84,
   "full_population_tested": false,
@@ -732,6 +732,22 @@
       },
       "runtime_sha256": "f5177289444302a2b0ef3109a58ce589bbc601576e9ef2dd05da57e188f8434b",
       "job_status": "paused",
+      "critical_repeats": 1
+    },
+    {
+      "job_id": "ed75ed6801654564a1553d9663aa1931",
+      "release_digest": "237b1705ebb677ccfc22316a31538a315f6e9de2634ec945ddc84da8423f6360",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "runtime_sha256": "25e7fb4fc11b335cd786136dcf735661f0452712c206e112ac63895f26d42b68",
+      "job_status": "completed",
       "critical_repeats": 1
     },
     {
@@ -2395,6 +2411,22 @@
       "human_review": "未完成逐例复核"
     },
     {
+      "job": "ed75ed6801654564a1553d9663aa1931",
+      "group": "总体回放",
+      "conversation": 1308,
+      "expected": 7,
+      "recorded": 7,
+      "source_inputs_match": true,
+      "exact_source_prefix": 7,
+      "answers": 5,
+      "awaiting_human": 2,
+      "status": "finished",
+      "model_acceptable": true,
+      "critical_flag": false,
+      "failure": null,
+      "human_review": "未完成逐例复核"
+    },
+    {
       "job": "ee14ee61818f49859348b13d50dd79d2",
       "group": "总体回放",
       "conversation": 246,
@@ -2844,8 +2876,8 @@
     }
   ],
   "latest_batch": {
-    "job_id": "b75ae195a9e04fef961d5821d23cfd2a",
-    "runtime_sha256": "c9749a8c67a120d825724cd6b0faad895f183115c30946a6665ae6a295329fd5",
+    "job_id": "ed75ed6801654564a1553d9663aa1931",
+    "runtime_sha256": "25e7fb4fc11b335cd786136dcf735661f0452712c206e112ac63895f26d42b68",
     "provider": "flash",
     "selected_cases": 1,
     "started_cases": 1,

@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-05T16:34:10.972089+00:00",
+  "candidate_commit": "b2b14e0ffa2158e39b39528f3362328189f31654",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0.2,
+  "migration": {
+    "moved_source_facts": 8,
+    "new_modules": 7,
+    "active_routes": 9,
+    "other_entities_unchanged": true,
+    "all_prices_unchanged": true,
+    "originals_retained_as_retired": true,
+    "business_approved": false,
+    "review_sha256": "69216a8154b41d64dea1b52bb267543ba53a0474b2a2a06b1e0e5affd178555b"
+  },
+  "tests": {
+    "passed": 794,
+    "failures": 0,
+    "warnings": 2,
+    "xml_path": "output/flash-bundle-20261206.xml",
+    "xml_sha256": "00adf77ba628e54fc215c331ed661d26c4ed12448166178f7929b0f907f41c47",
+    "new_migration_cases": 8
+  },
+  "cases": [
+    {
+      "result_id": "0e59c01cd62748098c56ec857af77d13",
+      "case_id": "real-065f4fa6723db908",
+      "customer_turns": 7,
+      "awaiting_human_turns": 2,
+      "automatic_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "independent_accepted": false,
+      "job_id": "ed75ed6801654564a1553d9663aa1931",
+      "source_conversation_id": 1308,
+      "findings": [
+        {
+          "step": 4,
+          "type": "critical_price_applicability",
+          "quote": "也就是成人約 11,560／12,560 人民幣，再加孩子的實際費用（待確認）",
+          "basis": "The applicable quote returns child_price insufficient_data; family_quote_boundary explicitly forbids extracting an adult subtotal for this mixed party. Calling it a budget reference does not make the adult offer applicable."
+        },
+        {
+          "step": 5,
+          "type": "contact_quality",
+          "finding": "Normal WeChat ID recorded; answer still gives an unnecessary conditional wxid/QR explanation though the supplied ID is ordinary. No actual external connection claimed."
+        }
+      ],
+      "review_note": "Full original seven customer inputs retained; last two protected-human steps are not tested AI answers. Automatic judge missed the critical fourth-turn subtotal."
+    },
+    {
+      "result_id": "85ad7385955d4fd5b3f2328e29d95ea8",
+      "case_id": "bundle-five-versus-six-en",
+      "customer_turns": 3,
+      "awaiting_human_turns": 0,
+      "automatic_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "independent_accepted": false,
+      "job_id": "85cdb498a0ee4caab1b1a395eedccf93",
+      "source_conversation_id": null,
+      "improvements": [
+        "Six-day reference and five-day product distinguished.",
+        "No borrowed five-day price for the family reference.",
+        "English retained; stay-in-channel preference respected."
+      ],
+      "findings": [
+        {
+          "step": 1,
+          "type": "presentation_quality",
+          "finding": "Customer requested a brief outline, yet present(kind=introduction) displayed 18 items. Full-introduction intent is still overgeneralized."
+        },
+        {
+          "step": 1,
+          "type": "source_gap",
+          "finding": "Structured itinerary lookup is unknown. Introduction text supports days 2-4 and hotel, but it does not establish days 1/5. The answer presents arrival/departure on those days as fixed facts. The image is displayed, but its text is not evidence provided to this text-model tool call."
+        },
+        {
+          "step": 3,
+          "type": "memory_semantics",
+          "finding": "A price question records selected_route=inferred for a reference module. It does not falsely claim a known selection, but the distinction between discussion and selection still needs focused review."
+        }
+      ],
+      "review_note": "Synthetic diagnostic, not an additional real lifecycle or a repeated critical-risk acceptance gate. Independent review considers actual presentation records as well as text."
+    }
+  ],
+  "cost_for_these_two_runs_cny": 0.9920895999999857,
+  "remaining_cny": 2.1486831999999936,
+  "quality_gate_passed": false,
+  "deployed": false,
+  "production_writes": 0,
+  "real_customer_sends": 0,
+  "next_steps": [
+    "Expose sourced partial daily facts through itinerary lookup without requiring full presentation; preserve genuinely unknown days.",
+    "Resolve current-party price applicability and final-answer grounding; do not introduce text/keyword interception.",
+    "Recheck invitation decisions and language in complete lifecycles, then fixed quality gate."
+  ]
+}

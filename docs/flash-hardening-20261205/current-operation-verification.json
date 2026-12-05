@@ -1,6 +1,6 @@
 {
-  "candidate_commit": "f5266519f16be1e830781f302c29236697cd65ca",
-  "checked_at": "2026-12-05T16:18:55.511327+00:00",
+  "candidate_commit": "b2b14e0ffa2158e39b39528f3362328189f31654",
+  "checked_at": "2026-12-05T16:35:28.849860+00:00",
   "source_files": [
     {
       "path": "beta/catalog_runtime.py",
