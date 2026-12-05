@@ -1,0 +1,3422 @@
+{
+  "checked_at": "2026-12-05T07:21:02.965219+00:00",
+  "scope": "Read-only exact previously exported source files and source rows; not runtime active-version selection or business image-location approval",
+  "count": 213,
+  "all_match": true,
+  "total_bytes": 289865656,
+  "items": [
+    {
+      "id": "ali15_dangra_lake",
+      "source_asset_id": 194,
+      "sha256": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d",
+      "bytes": 620087,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_dangra_lake",
+        "knowledge_version_id": 4,
+        "file_hash": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d"
+      },
+      "expected_sha256": "f397cc51e4e78b922e2dfad1fb245e11c381a62157c7f6c92b213bdb4620fa4d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_earth_tree",
+      "source_asset_id": 170,
+      "sha256": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920",
+      "bytes": 3580542,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_earth_tree",
+        "knowledge_version_id": 4,
+        "file_hash": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920"
+      },
+      "expected_sha256": "0d9fd7ca434c180c3c96b69daebe4d3ad0fd8fd87dfc6b3f4994c5b787023920",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_followup_kora",
+      "source_asset_id": 180,
+      "sha256": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b",
+      "bytes": 2998180,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_followup_kora",
+        "knowledge_version_id": 4,
+        "file_hash": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b"
+      },
+      "expected_sha256": "27d81bad5b845cd5a23885c36d664fc184120e3a8b0bed91867168fa4b21f11b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_followup_murals",
+      "source_asset_id": 181,
+      "sha256": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8",
+      "bytes": 2815535,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_followup_murals",
+        "knowledge_version_id": 4,
+        "file_hash": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8"
+      },
+      "expected_sha256": "c3ec9ad3c2d254487a8d461ad8d2b2d6626bdbbbb5648e135948c16fb2e1f3c8",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_followup_stars",
+      "source_asset_id": 182,
+      "sha256": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819",
+      "bytes": 1673209,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_followup_stars",
+        "knowledge_version_id": 4,
+        "file_hash": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819"
+      },
+      "expected_sha256": "348229e116d09c33050e572634f9688e2579fbcfb1bd9c90335769d4a50ab819",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_followup_wenbu",
+      "source_asset_id": 195,
+      "sha256": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f",
+      "bytes": 2131070,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_followup_wenbu",
+        "knowledge_version_id": 4,
+        "file_hash": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f"
+      },
+      "expected_sha256": "c5f63c2777b3ee7910950e07dc9e25ba4243eb3d12763e22eefe147591a3880f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_followup_yaks",
+      "source_asset_id": 183,
+      "sha256": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4",
+      "bytes": 2087452,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_followup_yaks",
+        "knowledge_version_id": 4,
+        "file_hash": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4"
+      },
+      "expected_sha256": "8a3f522c5f7e83408e3c65cdb62eff03d135ae7693f3f92f4f310336fe8849f4",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_guest_review",
+      "source_asset_id": 174,
+      "sha256": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de",
+      "bytes": 143840,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_guest_review",
+        "knowledge_version_id": 4,
+        "file_hash": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de"
+      },
+      "expected_sha256": "8537d5fc4f1c93b67d8343fdbd0dfb9bc861101df7f3f51828e2b17ae38473de",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_guge",
+      "source_asset_id": 166,
+      "sha256": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a",
+      "bytes": 2894835,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_guge",
+        "knowledge_version_id": 4,
+        "file_hash": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a"
+      },
+      "expected_sha256": "79b945b4a211aee5f17a94715716ae4067846d6dfc0ca3e72a5bb396eef9793a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_kailash",
+      "source_asset_id": 178,
+      "sha256": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6",
+      "bytes": 1375538,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_kailash",
+        "knowledge_version_id": 4,
+        "file_hash": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6"
+      },
+      "expected_sha256": "aca8bb20bcd2639a488b446d23e6b56dceb82d1528797f6516ee7479d1c28cc6",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_manasarovar",
+      "source_asset_id": 176,
+      "sha256": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b",
+      "bytes": 2420557,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_manasarovar",
+        "knowledge_version_id": 4,
+        "file_hash": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b"
+      },
+      "expected_sha256": "02cef99b24f4de9a3a369ecba585993b436296accd1306c01601e3b830d0a31b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_map",
+      "source_asset_id": 175,
+      "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+      "bytes": 2164585,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_map",
+        "knowledge_version_id": 4,
+        "file_hash": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac"
+      },
+      "expected_sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_namtso",
+      "source_asset_id": 169,
+      "sha256": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d",
+      "bytes": 1786281,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_namtso",
+        "knowledge_version_id": 4,
+        "file_hash": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d"
+      },
+      "expected_sha256": "abd48228557f23ca4e1e8780c5b32cf3a284527df83074087928c025cfd9c94d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_oxygen",
+      "source_asset_id": 173,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_prayer_flags",
+      "source_asset_id": 177,
+      "sha256": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721",
+      "bytes": 298103,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_prayer_flags",
+        "knowledge_version_id": 4,
+        "file_hash": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721"
+      },
+      "expected_sha256": "b75166f9a7c750d32009621b9995d32363965c15e9e18b4ba61044e80761d721",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_rongbuk",
+      "source_asset_id": 171,
+      "sha256": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601",
+      "bytes": 1855889,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_rongbuk",
+        "knowledge_version_id": 4,
+        "file_hash": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601"
+      },
+      "expected_sha256": "250f916475e84d25e10954020c64b8addbff367b237e1b8a13e27e25b8a47601",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_trekkers",
+      "source_asset_id": 179,
+      "sha256": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525",
+      "bytes": 182885,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_trekkers",
+        "knowledge_version_id": 4,
+        "file_hash": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525"
+      },
+      "expected_sha256": "3946fca135cb1cc7d1676499ed5db5239fa4d83e0bf9860530470c1eab4f0525",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_vehicle",
+      "source_asset_id": 172,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_wenbu_manor",
+      "source_asset_id": 193,
+      "sha256": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9",
+      "bytes": 1960317,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_wenbu_manor",
+        "knowledge_version_id": 4,
+        "file_hash": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9"
+      },
+      "expected_sha256": "8c2beabf6530892c5cd01b55e83d0e1cb7b406c7d46a5ee9528ad166891442d9",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_wenbu_village",
+      "source_asset_id": 192,
+      "sha256": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b",
+      "bytes": 776411,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_wenbu_village",
+        "knowledge_version_id": 4,
+        "file_hash": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b"
+      },
+      "expected_sha256": "c14a700a04b5a5a9e494a0f739e11f8400d664b5b50bac57becdb66981075f5b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_wildlife",
+      "source_asset_id": 168,
+      "sha256": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343",
+      "bytes": 2348947,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_wildlife",
+        "knowledge_version_id": 4,
+        "file_hash": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343"
+      },
+      "expected_sha256": "663d4bf616feb7ed3a74ac310cefb41023d449cd47763819be9ac7bfde5f8343",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "ali15_wuma",
+      "source_asset_id": 167,
+      "sha256": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b",
+      "bytes": 1688169,
+      "error": null,
+      "source_row": {
+        "asset_key": "ali15_wuma",
+        "knowledge_version_id": 4,
+        "file_hash": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b"
+      },
+      "expected_sha256": "b40658fba5c2673488b1a3f5d6a477ce1c24b32e3a4ab725c5af20205b1b694b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_01",
+      "source_asset_id": 196,
+      "sha256": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627",
+      "bytes": 1555094,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_01",
+        "knowledge_version_id": 4,
+        "file_hash": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627"
+      },
+      "expected_sha256": "562edc0e79cc16a9046c614cde235b0a08993fe1c0398a01318a45e018f71627",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_02",
+      "source_asset_id": 197,
+      "sha256": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190",
+      "bytes": 50804,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_02",
+        "knowledge_version_id": 4,
+        "file_hash": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190"
+      },
+      "expected_sha256": "f222e1ea5770f95ae35068116bc5c4caa72447a25a13474d4da9b1a8571e6190",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_03",
+      "source_asset_id": 198,
+      "sha256": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348",
+      "bytes": 2927201,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_03",
+        "knowledge_version_id": 4,
+        "file_hash": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348"
+      },
+      "expected_sha256": "c478d40001fa69ffe1186b4b0541b8fcf1235de1dd76ed7d328c77035e6e4348",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_04",
+      "source_asset_id": 199,
+      "sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+      "bytes": 2066199,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_04",
+        "knowledge_version_id": 4,
+        "file_hash": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1"
+      },
+      "expected_sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_05",
+      "source_asset_id": 200,
+      "sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+      "bytes": 2548854,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_05",
+        "knowledge_version_id": 4,
+        "file_hash": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7"
+      },
+      "expected_sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_06",
+      "source_asset_id": 201,
+      "sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+      "bytes": 3254861,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_06",
+        "knowledge_version_id": 4,
+        "file_hash": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0"
+      },
+      "expected_sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_07",
+      "source_asset_id": 202,
+      "sha256": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9",
+      "bytes": 106341,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_07",
+        "knowledge_version_id": 4,
+        "file_hash": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9"
+      },
+      "expected_sha256": "e7a96081278fb2a9e4050637268b2cb652a4a130086dfc2306c281059dc128e9",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_08",
+      "source_asset_id": 203,
+      "sha256": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb",
+      "bytes": 62724,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_08",
+        "knowledge_version_id": 4,
+        "file_hash": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb"
+      },
+      "expected_sha256": "28c4b83b61d62b391e8615382653c47048e79ddfa3dbf9511ecdd984c2f32ddb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_09",
+      "source_asset_id": 204,
+      "sha256": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5",
+      "bytes": 2623322,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_09",
+        "knowledge_version_id": 4,
+        "file_hash": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5"
+      },
+      "expected_sha256": "0b8d75847f6a646f4bacb9889770089c2cb5a22646a4c271dd7f8bae3273b0b5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_10",
+      "source_asset_id": 205,
+      "sha256": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf",
+      "bytes": 2604904,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_10",
+        "knowledge_version_id": 4,
+        "file_hash": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf"
+      },
+      "expected_sha256": "e045912e6fc29c04cbcf4690f6d9d48a5a4aa5911322b32de21f0d64324e8faf",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_11",
+      "source_asset_id": 206,
+      "sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+      "bytes": 1817065,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_11",
+        "knowledge_version_id": 4,
+        "file_hash": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2"
+      },
+      "expected_sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_12",
+      "source_asset_id": 207,
+      "sha256": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d",
+      "bytes": 1767634,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_12",
+        "knowledge_version_id": 4,
+        "file_hash": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d"
+      },
+      "expected_sha256": "93068b7cd23fa0130258c6519a573929efc19b96ffdc061577a56382e58f308d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_13",
+      "source_asset_id": 208,
+      "sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+      "bytes": 1853677,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_13",
+        "knowledge_version_id": 4,
+        "file_hash": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe"
+      },
+      "expected_sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_14",
+      "source_asset_id": 209,
+      "sha256": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684",
+      "bytes": 1616183,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_14",
+        "knowledge_version_id": 4,
+        "file_hash": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684"
+      },
+      "expected_sha256": "f16aaee15f1ed06edd92e557d0917516f9c11af7771ed9fc75e5aeb449a01684",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_15",
+      "source_asset_id": 210,
+      "sha256": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68",
+      "bytes": 1847825,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_15",
+        "knowledge_version_id": 4,
+        "file_hash": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68"
+      },
+      "expected_sha256": "fd17d3ee93e37216c57e47f6f59d0b9dff88d22068edeaf7a2e73b989266be68",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_16",
+      "source_asset_id": 211,
+      "sha256": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa",
+      "bytes": 71727,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_16",
+        "knowledge_version_id": 4,
+        "file_hash": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa"
+      },
+      "expected_sha256": "bd142648f39c1bdd9297cf053e3a34624957a40ea50adbd9fa479facb6ded3fa",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_17",
+      "source_asset_id": 212,
+      "sha256": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb",
+      "bytes": 43465,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_17",
+        "knowledge_version_id": 4,
+        "file_hash": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb"
+      },
+      "expected_sha256": "33f359727b6af261328af916fab7a0715cbe3667b17f74ffe86552d3b157afdb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_18",
+      "source_asset_id": 213,
+      "sha256": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72",
+      "bytes": 75795,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_18",
+        "knowledge_version_id": 4,
+        "file_hash": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72"
+      },
+      "expected_sha256": "b4570f855d2b3b1da1f4d9157b9f273123fb04d99a09a97ec9fe4e159e8fbd72",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_19",
+      "source_asset_id": 214,
+      "sha256": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa",
+      "bytes": 54478,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_19",
+        "knowledge_version_id": 4,
+        "file_hash": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa"
+      },
+      "expected_sha256": "63359253ee44825b5f242ea0101de4b4796072c1caa2426a6ab9795e9df951aa",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_20",
+      "source_asset_id": 215,
+      "sha256": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7",
+      "bytes": 91378,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_20",
+        "knowledge_version_id": 4,
+        "file_hash": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7"
+      },
+      "expected_sha256": "fbc97b6122bf0c4063054880240af82bccae99576ccc8c1c947a47e5e48775e7",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_21",
+      "source_asset_id": 216,
+      "sha256": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16",
+      "bytes": 64559,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_21",
+        "knowledge_version_id": 4,
+        "file_hash": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16"
+      },
+      "expected_sha256": "51eb347e89946d2945439fd2da122aaf7b5f04d4b33fae6372b62e76b4e67a16",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_22",
+      "source_asset_id": 217,
+      "sha256": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61",
+      "bytes": 50049,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_22",
+        "knowledge_version_id": 4,
+        "file_hash": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61"
+      },
+      "expected_sha256": "243f9426df242f0a57ad73b8b1904ef8a6242c17c1ba356253c91a82f0e44e61",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_23",
+      "source_asset_id": 218,
+      "sha256": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0",
+      "bytes": 78460,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_23",
+        "knowledge_version_id": 4,
+        "file_hash": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0"
+      },
+      "expected_sha256": "5f28a43ab8a28ba9cde4bb0a32fa67abbf9dce84c01141e10ac18e027401bca0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_24",
+      "source_asset_id": 219,
+      "sha256": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435",
+      "bytes": 72748,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_24",
+        "knowledge_version_id": 4,
+        "file_hash": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435"
+      },
+      "expected_sha256": "c34ae4c8bd58b3790a04b0a4c4851b7c2c5f6f4b2df8261d39ea8aeea4b15435",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_25",
+      "source_asset_id": 220,
+      "sha256": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b",
+      "bytes": 71312,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_25",
+        "knowledge_version_id": 4,
+        "file_hash": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b"
+      },
+      "expected_sha256": "7b52756a413f8929d7a4a88f8523c31a6dd14e42b6e7a0982ae8151397de601b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_26",
+      "source_asset_id": 221,
+      "sha256": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919",
+      "bytes": 60818,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_26",
+        "knowledge_version_id": 4,
+        "file_hash": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919"
+      },
+      "expected_sha256": "1d0b5449acddfceaa1176e0ec6d526745c5aaae6dbb0f4adfa070cd3daf9b919",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_27",
+      "source_asset_id": 222,
+      "sha256": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6",
+      "bytes": 62205,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_27",
+        "knowledge_version_id": 4,
+        "file_hash": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6"
+      },
+      "expected_sha256": "24119e9a23a738b966fb9f13e0e9387cadbfd42c3d112858b95783a7c8f974b6",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_28",
+      "source_asset_id": 223,
+      "sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+      "bytes": 2400787,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_28",
+        "knowledge_version_id": 4,
+        "file_hash": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15"
+      },
+      "expected_sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_29",
+      "source_asset_id": 224,
+      "sha256": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb",
+      "bytes": 1401447,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_29",
+        "knowledge_version_id": 4,
+        "file_hash": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb"
+      },
+      "expected_sha256": "0bcff62646e2faca403ae5e9c799b9bd9c988ebecc26d2f46dc85403da702aeb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_30",
+      "source_asset_id": 225,
+      "sha256": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078",
+      "bytes": 1919022,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_30",
+        "knowledge_version_id": 4,
+        "file_hash": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078"
+      },
+      "expected_sha256": "07e4e82d49204c5dd40f2e4b01a3a90f6c5d1bd5539c5ffe52046fa138f02078",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_31",
+      "source_asset_id": 226,
+      "sha256": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78",
+      "bytes": 2000464,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_31",
+        "knowledge_version_id": 4,
+        "file_hash": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78"
+      },
+      "expected_sha256": "75de6cafa9d1020e8f3dae4e469598d66f0f34541277ae82f7676297012dbf78",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_32",
+      "source_asset_id": 227,
+      "sha256": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72",
+      "bytes": 3306985,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_32",
+        "knowledge_version_id": 4,
+        "file_hash": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72"
+      },
+      "expected_sha256": "581d12f86eaeaae6b73ed9fca83fec3b75bd658ca080f932abaf4ad3581ffc72",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_33",
+      "source_asset_id": 228,
+      "sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+      "bytes": 2450633,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_33",
+        "knowledge_version_id": 4,
+        "file_hash": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb"
+      },
+      "expected_sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_34",
+      "source_asset_id": 229,
+      "sha256": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612",
+      "bytes": 84237,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_34",
+        "knowledge_version_id": 4,
+        "file_hash": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612"
+      },
+      "expected_sha256": "04f906a63e82ec3d165c4ad5594b9070420e0b3f83851a90990196a874230612",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_35",
+      "source_asset_id": 230,
+      "sha256": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62",
+      "bytes": 1665838,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_35",
+        "knowledge_version_id": 4,
+        "file_hash": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62"
+      },
+      "expected_sha256": "71fbed5d5d1b5d58b666021bfd189c75a5e84a4334270ad8c719b3f8cb5b6a62",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_36",
+      "source_asset_id": 231,
+      "sha256": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c",
+      "bytes": 1953358,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_36",
+        "knowledge_version_id": 4,
+        "file_hash": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c"
+      },
+      "expected_sha256": "7bf504487ad3b43394d14df5134ca2bc935229fa44a25259621e175457b73c7c",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_37",
+      "source_asset_id": 232,
+      "sha256": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735",
+      "bytes": 1845594,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_37",
+        "knowledge_version_id": 4,
+        "file_hash": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735"
+      },
+      "expected_sha256": "a913926dfe9a240338b87a0c51e158f93441fb98ad807d73227ac05dfd0c8735",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_38",
+      "source_asset_id": 233,
+      "sha256": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834",
+      "bytes": 1405100,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_38",
+        "knowledge_version_id": 4,
+        "file_hash": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834"
+      },
+      "expected_sha256": "91af287066cf445d17af6d9f188da480bbe25dc0ea5a7c78b621c9b578e6c834",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_39",
+      "source_asset_id": 234,
+      "sha256": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc",
+      "bytes": 1824547,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_39",
+        "knowledge_version_id": 4,
+        "file_hash": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc"
+      },
+      "expected_sha256": "73e10639bd13889fc9ebfc341fb5316a879118d690aaa31d6e6a619f36b74bbc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "beijing_20261113_40",
+      "source_asset_id": 235,
+      "sha256": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423",
+      "bytes": 57113,
+      "error": null,
+      "source_row": {
+        "asset_key": "beijing_20261113_40",
+        "knowledge_version_id": 4,
+        "file_hash": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423"
+      },
+      "expected_sha256": "caf65ad9ecddb5edc996d72eda30453eba2afcdb1dd0d42d1ec29b260994f423",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "china2go-altitude-guide-v1",
+      "source_asset_id": 84,
+      "sha256": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f",
+      "bytes": 162456,
+      "error": null,
+      "source_row": {
+        "asset_key": "china2go-altitude-guide-v1",
+        "knowledge_version_id": 4,
+        "file_hash": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f"
+      },
+      "expected_sha256": "e4760c2ddb7f57bd55fd32630b364f1515d751d77d8e6d3c21c79535156cf70f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "img_847b006731d7f750",
+      "source_asset_id": 22,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "img_847b006731d7f750",
+        "knowledge_version_id": 2,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "img_f3a8572a1d90d993",
+      "source_asset_id": 15,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "img_f3a8572a1d90d993",
+        "knowledge_version_id": 2,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_ali_wuma",
+      "source_asset_id": 188,
+      "sha256": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8",
+      "bytes": 1078435,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_ali_wuma",
+        "knowledge_version_id": 4,
+        "file_hash": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8"
+      },
+      "expected_sha256": "46897f2072982838e14342be92ef99048aeccce26f72bda5cd28add618068bd8",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_basum",
+      "source_asset_id": 186,
+      "sha256": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516",
+      "bytes": 1269702,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_basum",
+        "knowledge_version_id": 4,
+        "file_hash": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516"
+      },
+      "expected_sha256": "292173bd6d6f22d05b122822f2abbc2f28db8d6aef7dee334784d6f978d04516",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_everest_guests",
+      "source_asset_id": 185,
+      "sha256": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704",
+      "bytes": 176492,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_everest_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704"
+      },
+      "expected_sha256": "d5fc2b79bbcb7aae399faef4b9f95a6853c98b109ba368c5ddb3fe39c7e3b704",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_everest_sunset",
+      "source_asset_id": 184,
+      "sha256": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826",
+      "bytes": 1579730,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_everest_sunset",
+        "knowledge_version_id": 4,
+        "file_hash": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826"
+      },
+      "expected_sha256": "7fe25727684d91298cfd2d52662d157b1e34c48d42349ce4f41a1b27d844f826",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_guests",
+      "source_asset_id": 191,
+      "sha256": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e",
+      "bytes": 140700,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e"
+      },
+      "expected_sha256": "edc0a25a00d377ec0fe5965aa064881c2f834ee4d54e2baf652cdd08e925003e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_peach_castle",
+      "source_asset_id": 187,
+      "sha256": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea",
+      "bytes": 4611279,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_peach_castle",
+        "knowledge_version_id": 4,
+        "file_hash": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea"
+      },
+      "expected_sha256": "2d3e8ffb72f242ce69c423dc0f9da690fab964c222423e57d887229a4b4267ea",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "private_winter_ice",
+      "source_asset_id": 189,
+      "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+      "bytes": 3178738,
+      "error": null,
+      "source_row": {
+        "asset_key": "private_winter_ice",
+        "knowledge_version_id": 4,
+        "file_hash": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b"
+      },
+      "expected_sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "rongbuk-bathroom-20261016",
+      "source_asset_id": 117,
+      "sha256": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97",
+      "bytes": 157872,
+      "error": null,
+      "source_row": {
+        "asset_key": "rongbuk-bathroom-20261016",
+        "knowledge_version_id": 4,
+        "file_hash": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97"
+      },
+      "expected_sha256": "bd20dd87b98e28d718bb80f80ce6ab7d8ec04b2dcf4598fda78888b249911e97",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-11d-itinerary",
+      "source_asset_id": 71,
+      "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+      "bytes": 3308784,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-11d-itinerary",
+        "knowledge_version_id": 4,
+        "file_hash": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83"
+      },
+      "expected_sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-9d-itinerary",
+      "source_asset_id": 72,
+      "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+      "bytes": 3154062,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-9d-itinerary",
+        "knowledge_version_id": 4,
+        "file_hash": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8"
+      },
+      "expected_sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-barkhor",
+      "source_asset_id": 82,
+      "sha256": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67",
+      "bytes": 1632270,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-barkhor",
+        "knowledge_version_id": 4,
+        "file_hash": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67"
+      },
+      "expected_sha256": "9c40203706537c89a8db01586ea3b032678177b370179136d7279dba701c0e67",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-hilton-oxygen",
+      "source_asset_id": 77,
+      "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "bytes": 392881,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-hilton-oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972"
+      },
+      "expected_sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-hilton-room",
+      "source_asset_id": 76,
+      "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "bytes": 489981,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-hilton-room",
+        "knowledge_version_id": 4,
+        "file_hash": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc"
+      },
+      "expected_sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-hotel-secondary",
+      "source_asset_id": 80,
+      "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+      "bytes": 431531,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-hotel-secondary",
+        "knowledge_version_id": 4,
+        "file_hash": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa"
+      },
+      "expected_sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-pabongka",
+      "source_asset_id": 74,
+      "sha256": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e",
+      "bytes": 3595230,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-pabongka",
+        "knowledge_version_id": 4,
+        "file_hash": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e"
+      },
+      "expected_sha256": "1d77ee41793b8cf8ef203e7bebe5f4c28d6992d88f78ed05478a0643e869aa0e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-potala",
+      "source_asset_id": 81,
+      "sha256": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3",
+      "bytes": 2344959,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-potala",
+        "knowledge_version_id": 4,
+        "file_hash": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3"
+      },
+      "expected_sha256": "4db76089c0af86f4fe492323a2a0c4dcfc84890f578ecac77ec8c560c978d8f3",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-rongbuk-room",
+      "source_asset_id": 73,
+      "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "bytes": 765730,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-rongbuk-room",
+        "knowledge_version_id": 4,
+        "file_hash": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d"
+      },
+      "expected_sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-vehicle",
+      "source_asset_id": 78,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-vehicle-oxygen",
+      "source_asset_id": 79,
+      "sha256": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+      "bytes": 1257717,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-vehicle-oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f"
+      },
+      "expected_sha256": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-xiuba-fort",
+      "source_asset_id": 75,
+      "sha256": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32",
+      "bytes": 1261888,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-xiuba-fort",
+        "knowledge_version_id": 4,
+        "file_hash": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32"
+      },
+      "expected_sha256": "a1afb18491cc4670770f1ae9bd6f6c4ade040f9f41b6424cdcf91275e7c7ca32",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "routes12-zhaji",
+      "source_asset_id": 83,
+      "sha256": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1",
+      "bytes": 1248580,
+      "error": null,
+      "source_row": {
+        "asset_key": "routes12-zhaji",
+        "knowledge_version_id": 4,
+        "file_hash": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1"
+      },
+      "expected_sha256": "59eb45bb76f1319c9cf88e1410628c92ae1939106e1e41eddc7f737a658b69c1",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-essence-guarantee-20261019",
+      "source_asset_id": 142,
+      "sha256": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f",
+      "bytes": 162828,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-essence-guarantee-20261019",
+        "knowledge_version_id": 4,
+        "file_hash": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f"
+      },
+      "expected_sha256": "e6eedf37178afde00bb5cf0fabc7533977db6e5e50d6ab519fa5c3788a97c11f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-everest-stars-20261019",
+      "source_asset_id": 141,
+      "sha256": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333",
+      "bytes": 177708,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-everest-stars-20261019",
+        "knowledge_version_id": 4,
+        "file_hash": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333"
+      },
+      "expected_sha256": "42190b64fd95b807484c5bb8d0a3aa5f15c67856fba943af24f676d98a3a3333",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-everest-stars-20261025",
+      "source_asset_id": 161,
+      "sha256": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732",
+      "bytes": 141158,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-everest-stars-20261025",
+        "knowledge_version_id": 4,
+        "file_hash": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732"
+      },
+      "expected_sha256": "e2ebf522d2f79eda915c0aa7f40b1cd4a6ea3357a9e435a6db19016c99fbe732",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-golden-mountains-20261025",
+      "source_asset_id": 162,
+      "sha256": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e",
+      "bytes": 215596,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-golden-mountains-20261025",
+        "knowledge_version_id": 4,
+        "file_hash": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e"
+      },
+      "expected_sha256": "682bb776684bf62a28e318fa789a69598c52be815bcb5e894266992ac96cb34e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-potala-garden-20261025",
+      "source_asset_id": 163,
+      "sha256": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013",
+      "bytes": 662354,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-potala-garden-20261025",
+        "knowledge_version_id": 4,
+        "file_hash": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013"
+      },
+      "expected_sha256": "ee9ed1dee966d7e6689430dd53479c9b4773b407b65728942b147b9ee90ff013",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-potala-tea-20261019",
+      "source_asset_id": 140,
+      "sha256": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+      "bytes": 3504019,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-potala-tea-20261019",
+        "knowledge_version_id": 4,
+        "file_hash": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c"
+      },
+      "expected_sha256": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-yak-food-20261025",
+      "source_asset_id": 165,
+      "sha256": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e",
+      "bytes": 196642,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-yak-food-20261025",
+        "knowledge_version_id": 4,
+        "file_hash": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e"
+      },
+      "expected_sha256": "e729dbe747b43af6773a5d389d1d0f2210d54213769d63cd05a76a7c55bf331e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet-followup-zaki-souvenir-20261025",
+      "source_asset_id": 164,
+      "sha256": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58",
+      "bytes": 135409,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet-followup-zaki-souvenir-20261025",
+        "knowledge_version_id": 4,
+        "file_hash": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58"
+      },
+      "expected_sha256": "84372ab8a5616caccafaaaf401ca156bdfc1e704dbfb236f86f8103023869d58",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_barkhor",
+      "source_asset_id": 91,
+      "sha256": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde",
+      "bytes": 1883158,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_barkhor",
+        "knowledge_version_id": 4,
+        "file_hash": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde"
+      },
+      "expected_sha256": "1a887ee1cff7282069c578df3086fc3c1e91b86300f1f7aa6e94a8eb0d617fde",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_everest",
+      "source_asset_id": 85,
+      "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+      "bytes": 1842835,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_everest",
+        "knowledge_version_id": 4,
+        "file_hash": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e"
+      },
+      "expected_sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_guests",
+      "source_asset_id": 87,
+      "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+      "bytes": 2168019,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a"
+      },
+      "expected_sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_hotel_1",
+      "source_asset_id": 93,
+      "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "bytes": 489981,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_hotel_1",
+        "knowledge_version_id": 4,
+        "file_hash": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc"
+      },
+      "expected_sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_hotel_2",
+      "source_asset_id": 94,
+      "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "bytes": 392881,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_hotel_2",
+        "knowledge_version_id": 4,
+        "file_hash": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972"
+      },
+      "expected_sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_itinerary",
+      "source_asset_id": 89,
+      "sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+      "bytes": 2022963,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_itinerary",
+        "knowledge_version_id": 4,
+        "file_hash": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4"
+      },
+      "expected_sha256": "659a33f0da04f1bf4000fae1092369bc2525a857b93a532227a75826c9b753b4",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_potala",
+      "source_asset_id": 90,
+      "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+      "bytes": 3499407,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_potala",
+        "knowledge_version_id": 4,
+        "file_hash": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0"
+      },
+      "expected_sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_railway",
+      "source_asset_id": 98,
+      "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "bytes": 1390327,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_railway",
+        "knowledge_version_id": 4,
+        "file_hash": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300"
+      },
+      "expected_sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_rongbuk",
+      "source_asset_id": 86,
+      "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "bytes": 765730,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_rongbuk",
+        "knowledge_version_id": 4,
+        "file_hash": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d"
+      },
+      "expected_sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_sakya",
+      "source_asset_id": 97,
+      "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+      "bytes": 2553249,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_sakya",
+        "knowledge_version_id": 4,
+        "file_hash": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485"
+      },
+      "expected_sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_sera",
+      "source_asset_id": 92,
+      "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+      "bytes": 2989329,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_sera",
+        "knowledge_version_id": 4,
+        "file_hash": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834"
+      },
+      "expected_sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_vehicle",
+      "source_asset_id": 95,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_vehicle_oxygen",
+      "source_asset_id": 88,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_vehicle_oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_essence_8d_zaki",
+      "source_asset_id": 96,
+      "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+      "bytes": 1281908,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_essence_8d_zaki",
+        "knowledge_version_id": 4,
+        "file_hash": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf"
+      },
+      "expected_sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_basum",
+      "source_asset_id": 154,
+      "sha256": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19",
+      "bytes": 2094141,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_basum",
+        "knowledge_version_id": 4,
+        "file_hash": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19"
+      },
+      "expected_sha256": "a09c70f44cfbde770baff8543418191576cd0da09f17c99760cf50787ec57d19",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_chicken",
+      "source_asset_id": 159,
+      "sha256": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d",
+      "bytes": 2438282,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_chicken",
+        "knowledge_version_id": 4,
+        "file_hash": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d"
+      },
+      "expected_sha256": "4336fc3c6a6787d0639baee45acc3ae54d9639e751e87b460426bd975fb3863d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_flags",
+      "source_asset_id": 156,
+      "sha256": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f",
+      "bytes": 2698683,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_flags",
+        "knowledge_version_id": 4,
+        "file_hash": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f"
+      },
+      "expected_sha256": "bb481a80cb97bd0d5daae07dc9f098378e395bf60723395b55f48e0a2e00887f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_forest",
+      "source_asset_id": 160,
+      "sha256": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d",
+      "bytes": 2241248,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_forest",
+        "knowledge_version_id": 4,
+        "file_hash": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d"
+      },
+      "expected_sha256": "7b5a8705956863f3ac121d08e2f7d3752533e52523f16f316f0fefbead3fb37d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_lulang",
+      "source_asset_id": 155,
+      "sha256": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0",
+      "bytes": 2956616,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_lulang",
+        "knowledge_version_id": 4,
+        "file_hash": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0"
+      },
+      "expected_sha256": "e7f73fd7e27e9556ccfb2f10dc86583acf7bb46ff0d44d6671e924a33dc1ddd0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_railway",
+      "source_asset_id": 158,
+      "sha256": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6",
+      "bytes": 1927016,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_railway",
+        "knowledge_version_id": 4,
+        "file_hash": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6"
+      },
+      "expected_sha256": "a8cc273ff404ebd1d4f90498d9f8cd77d6ef8f5698c8011c67c72c5503a7a1a6",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_tashilhunpo",
+      "source_asset_id": 157,
+      "sha256": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2",
+      "bytes": 235144,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_followup_tashilhunpo",
+        "knowledge_version_id": 4,
+        "file_hash": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2"
+      },
+      "expected_sha256": "81acdc1f66dc32db654ff7aa3d1b32397fac2c9fc4197d6b750c9d24b8d822e2",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_guests",
+      "source_asset_id": 151,
+      "sha256": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f",
+      "bytes": 2544767,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f"
+      },
+      "expected_sha256": "18391a0b7953562c9471e137ddcef0a7bf7b5b74392026a83a6890a366de7c6f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_hotel",
+      "source_asset_id": 148,
+      "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "bytes": 392881,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_hotel",
+        "knowledge_version_id": 4,
+        "file_hash": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972"
+      },
+      "expected_sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_itinerary",
+      "source_asset_id": 143,
+      "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+      "bytes": 2027260,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_itinerary",
+        "knowledge_version_id": 4,
+        "file_hash": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3"
+      },
+      "expected_sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_jokhang",
+      "source_asset_id": 145,
+      "sha256": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1",
+      "bytes": 2436507,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_jokhang",
+        "knowledge_version_id": 4,
+        "file_hash": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1"
+      },
+      "expected_sha256": "941a5d70c284cb59b76754bd3378db9d88751526d45f2b886ea6650c0663c0e1",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_lulang_guests",
+      "source_asset_id": 153,
+      "sha256": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2",
+      "bytes": 2069106,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_lulang_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2"
+      },
+      "expected_sha256": "abf8668c084dc54c52074dd47e5cedc7dc492d2fa547a3c8599e98b028cfd8c2",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_namcha",
+      "source_asset_id": 152,
+      "sha256": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f",
+      "bytes": 1349606,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_namcha",
+        "knowledge_version_id": 4,
+        "file_hash": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f"
+      },
+      "expected_sha256": "38b861de3e62dfd97416aa7ec64fbc79a60d855e3af26b53f16496eec1f1ab7f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_oxygen",
+      "source_asset_id": 150,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_potala",
+      "source_asset_id": 144,
+      "sha256": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e",
+      "bytes": 2529987,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_potala",
+        "knowledge_version_id": 4,
+        "file_hash": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e"
+      },
+      "expected_sha256": "87e2edc0a087d7ef0ac780e51bf84a15834c151da5cdca2fd46f06a9ed70532e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_railway",
+      "source_asset_id": 147,
+      "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "bytes": 1390327,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_railway",
+        "knowledge_version_id": 4,
+        "file_hash": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300"
+      },
+      "expected_sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_tashilhunpo",
+      "source_asset_id": 146,
+      "sha256": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc",
+      "bytes": 1740706,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_tashilhunpo",
+        "knowledge_version_id": 4,
+        "file_hash": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc"
+      },
+      "expected_sha256": "66626e014c77b2c4022ff2216669ba45c25f2c6106211f9f46ae07b97af3f8cc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_linzhi_8d_vehicle",
+      "source_asset_id": 149,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_linzhi_8d_vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_basum",
+      "source_asset_id": 108,
+      "sha256": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc",
+      "bytes": 1907264,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_basum",
+        "knowledge_version_id": 4,
+        "file_hash": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc"
+      },
+      "expected_sha256": "a3daacc72716fdaa92c31a8ae6bbc28460762ec076d5de491de61ca586b6ecbc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_castle",
+      "source_asset_id": 109,
+      "sha256": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b",
+      "bytes": 2935975,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_castle",
+        "knowledge_version_id": 4,
+        "file_hash": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b"
+      },
+      "expected_sha256": "36afc7256ac396640ff0cbc5a98e93d06200ebab2c0fa0075a935fa5b410424b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_everest",
+      "source_asset_id": 105,
+      "sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+      "bytes": 1842835,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_everest",
+        "knowledge_version_id": 4,
+        "file_hash": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e"
+      },
+      "expected_sha256": "1badf794d9ffa705ff5920372e3064e6fb3ab7b953d27fd63d94c8247332c53e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_guests_1",
+      "source_asset_id": 99,
+      "sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+      "bytes": 2168019,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_guests_1",
+        "knowledge_version_id": 4,
+        "file_hash": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a"
+      },
+      "expected_sha256": "af2c69b69a526a74bc23c170191d02a1e9d85155e079bdf1414cd48782bb0d2a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_guests_2",
+      "source_asset_id": 100,
+      "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+      "bytes": 3008113,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_guests_2",
+        "knowledge_version_id": 4,
+        "file_hash": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6"
+      },
+      "expected_sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_guests_3",
+      "source_asset_id": 101,
+      "sha256": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96",
+      "bytes": 2360321,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_guests_3",
+        "knowledge_version_id": 4,
+        "file_hash": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96"
+      },
+      "expected_sha256": "da98d5b51a37cb3d33eba729938330460589fa62001901b755d1aa7ae5630a96",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_hotel_1",
+      "source_asset_id": 102,
+      "sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "bytes": 489981,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_hotel_1",
+        "knowledge_version_id": 4,
+        "file_hash": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc"
+      },
+      "expected_sha256": "550f0d06696a9b1289569d3b55f1943797c2d71ca3207f1334d7a61668b3a1bc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_hotel_2",
+      "source_asset_id": 103,
+      "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "bytes": 392881,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_hotel_2",
+        "knowledge_version_id": 4,
+        "file_hash": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972"
+      },
+      "expected_sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_itinerary",
+      "source_asset_id": 107,
+      "sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+      "bytes": 2316527,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_itinerary",
+        "knowledge_version_id": 4,
+        "file_hash": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3"
+      },
+      "expected_sha256": "da11a085dedc268770fb3cc6f8453bfc034ff1268e0821b178354a9689fe98d3",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_lulang_guests",
+      "source_asset_id": 106,
+      "sha256": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674",
+      "bytes": 2239035,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_lulang_guests",
+        "knowledge_version_id": 4,
+        "file_hash": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674"
+      },
+      "expected_sha256": "65c52a0c2a0a23416921f8c201316f9325dc2ac842ef7baee2f32871c13eb674",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_potala",
+      "source_asset_id": 112,
+      "sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+      "bytes": 3499407,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_potala",
+        "knowledge_version_id": 4,
+        "file_hash": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0"
+      },
+      "expected_sha256": "417b07aabaf8fb7292a6c52cd12fd8b40ceeec561fa5ad17ce8e2ea65c8444e0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_railway",
+      "source_asset_id": 116,
+      "sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "bytes": 1390327,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_railway",
+        "knowledge_version_id": 4,
+        "file_hash": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300"
+      },
+      "expected_sha256": "ed2f4f78199f964e8fb234dcc393adcf8164d725e6dac5384837e2a9c0b00300",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_rongbuk",
+      "source_asset_id": 111,
+      "sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "bytes": 765730,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_rongbuk",
+        "knowledge_version_id": 4,
+        "file_hash": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d"
+      },
+      "expected_sha256": "647c1d2962263336c00ad477316837cb5abf4f2071b2c7f3ab385ecc0d2e4a4d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_sakya",
+      "source_asset_id": 115,
+      "sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+      "bytes": 2553249,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_sakya",
+        "knowledge_version_id": 4,
+        "file_hash": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485"
+      },
+      "expected_sha256": "9a52750a73016c0f496f21142c2600a91d7b76cd15c77b5bb618599dd21ae485",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_sera",
+      "source_asset_id": 114,
+      "sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+      "bytes": 2989329,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_sera",
+        "knowledge_version_id": 4,
+        "file_hash": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834"
+      },
+      "expected_sha256": "05b85356c7dd91fd16c6fe96f3b6b44c236d3f407c793cd4680447a7f1549834",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_vehicle",
+      "source_asset_id": 110,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_vehicle_oxygen",
+      "source_asset_id": 104,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_vehicle_oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_overview_10d_zaki",
+      "source_asset_id": 113,
+      "sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+      "bytes": 1281908,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_overview_10d_zaki",
+        "knowledge_version_id": 4,
+        "file_hash": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf"
+      },
+      "expected_sha256": "8fd954becbcefd37b20edd4d8fc11a1168f98ee9536459e5b54d111791c9efcf",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_barkhor",
+      "source_asset_id": 135,
+      "sha256": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405",
+      "bytes": 1597749,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_barkhor",
+        "knowledge_version_id": 4,
+        "file_hash": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405"
+      },
+      "expected_sha256": "c0534d1dba075caff0dea5f0066a4cbaccbdde6a5d64343423785bb4e2159405",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_basum",
+      "source_asset_id": 123,
+      "sha256": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b",
+      "bytes": 1464336,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_basum",
+        "knowledge_version_id": 4,
+        "file_hash": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b"
+      },
+      "expected_sha256": "5d6bc8dc9d2d590e39b18ca9ab40219ec72edffaaa98868e8ccbf0429d93976b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_guide",
+      "source_asset_id": 134,
+      "sha256": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47",
+      "bytes": 389996,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_guide",
+        "knowledge_version_id": 4,
+        "file_hash": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47"
+      },
+      "expected_sha256": "98a7ffb60ae1a23b9b1d69f99a8f95bc9b916beece2c723018b324b87b0c1b47",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_hotel-a",
+      "source_asset_id": 129,
+      "sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+      "bytes": 431531,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_hotel-a",
+        "knowledge_version_id": 4,
+        "file_hash": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa"
+      },
+      "expected_sha256": "77a897f4abf8c013e2ea1fcd9a22285e7d2eda6c623443733f41b6488122f7fa",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_hotel-b",
+      "source_asset_id": 130,
+      "sha256": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091",
+      "bytes": 433502,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_hotel-b",
+        "knowledge_version_id": 4,
+        "file_hash": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091"
+      },
+      "expected_sha256": "3d4e15e05510a587666179318649053faedca9721c2077fab1d193b32c940091",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_namcha",
+      "source_asset_id": 119,
+      "sha256": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947",
+      "bytes": 904003,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_namcha",
+        "knowledge_version_id": 4,
+        "file_hash": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947"
+      },
+      "expected_sha256": "da3568eb2751fefdc9c1b71bf0e02b78fb069cb71027b6ffd68c951716795947",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_oxygen",
+      "source_asset_id": 132,
+      "sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "bytes": 2045772,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_oxygen",
+        "knowledge_version_id": 4,
+        "file_hash": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814"
+      },
+      "expected_sha256": "f3a8572a1d90d99333bab716a20cc78b54665e69947b19a7d56187a075eb9814",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_potala",
+      "source_asset_id": 124,
+      "sha256": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7",
+      "bytes": 2608190,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_potala",
+        "knowledge_version_id": 4,
+        "file_hash": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7"
+      },
+      "expected_sha256": "2853ddad15bb7ce328ee020ea1f02558a8d0fa2cb102b77d44d07a297b4990c7",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_potala-guest",
+      "source_asset_id": 139,
+      "sha256": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc",
+      "bytes": 2086846,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_potala-guest",
+        "knowledge_version_id": 4,
+        "file_hash": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc"
+      },
+      "expected_sha256": "f2ff01390e81a24aab3be47733b103ea487732ea02366487d04b5d13de4eb1bc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-a",
+      "source_asset_id": 125,
+      "sha256": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d",
+      "bytes": 3043994,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_qiayang-a",
+        "knowledge_version_id": 4,
+        "file_hash": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d"
+      },
+      "expected_sha256": "3d7e97f01dd01d3b66a999c8b94ecc02391a0b028568414cfc25843c7dbd009d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-b",
+      "source_asset_id": 126,
+      "sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+      "bytes": 3178738,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_qiayang-b",
+        "knowledge_version_id": 4,
+        "file_hash": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b"
+      },
+      "expected_sha256": "d9805ff149af96603118fbaebae243ae640a9c6ac32b95691ae8549fb622439b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-guests",
+      "source_asset_id": 127,
+      "sha256": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc",
+      "bytes": 2558048,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_qiayang-guests",
+        "knowledge_version_id": 4,
+        "file_hash": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc"
+      },
+      "expected_sha256": "2c70390b3d09adf1e4afd40e4c0dac561c9451c1596fd6143eb9b5d5180260cc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-guests-rest",
+      "source_asset_id": 128,
+      "sha256": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51",
+      "bytes": 3064218,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_qiayang-guests-rest",
+        "knowledge_version_id": 4,
+        "file_hash": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51"
+      },
+      "expected_sha256": "2842bc6027e6929f8ed06de5f9e2eec571e3ec4e58a9ba0e432d41c905de8e51",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_ranwu",
+      "source_asset_id": 120,
+      "sha256": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9",
+      "bytes": 1833172,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_ranwu",
+        "knowledge_version_id": 4,
+        "file_hash": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9"
+      },
+      "expected_sha256": "8bdbce95374f46e55201edbdcf2ff915816030533627483b1a455a1c4f7b3aa9",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_ranwu-guests",
+      "source_asset_id": 121,
+      "sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+      "bytes": 3008113,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_ranwu-guests",
+        "knowledge_version_id": 4,
+        "file_hash": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6"
+      },
+      "expected_sha256": "c020786bb92ed278503aa55427947dbf3b657506e8021b29087591ffb96175a6",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_vehicle",
+      "source_asset_id": 131,
+      "sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "bytes": 2261882,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_vehicle",
+        "knowledge_version_id": 4,
+        "file_hash": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5"
+      },
+      "expected_sha256": "847b006731d7f7506eae9a6a13ac7b4e6aa96af4af14145ca64529c6f33e9ec5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_winter-guests",
+      "source_asset_id": 133,
+      "sha256": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3",
+      "bytes": 2112118,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_winter-guests",
+        "knowledge_version_id": 4,
+        "file_hash": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3"
+      },
+      "expected_sha256": "55de40584d556c79c679edb290b6a3314373f8f69c1634d72390089d9041f4e3",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_winter-namcha",
+      "source_asset_id": 137,
+      "sha256": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562",
+      "bytes": 208721,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_winter-namcha",
+        "knowledge_version_id": 4,
+        "file_hash": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562"
+      },
+      "expected_sha256": "20b30831f70c9ec0b79a1f336542044e76f43692fca26f35d355dda659ab3562",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_winter-potala",
+      "source_asset_id": 136,
+      "sha256": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc",
+      "bytes": 3050619,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_winter-potala",
+        "knowledge_version_id": 4,
+        "file_hash": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc"
+      },
+      "expected_sha256": "f363489493081ccbab87d33cf9ec3691764fb8658e12a6122feabd4f877cd4fc",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "tibet_winter_8d_yamdrok",
+      "source_asset_id": 138,
+      "sha256": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403",
+      "bytes": 1954306,
+      "error": null,
+      "source_row": {
+        "asset_key": "tibet_winter_8d_yamdrok",
+        "knowledge_version_id": 4,
+        "file_hash": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403"
+      },
+      "expected_sha256": "d6e20379cef5606c5a7e88a54c90c867c0046e8dc13b473a77b2d4c25006d403",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_1",
+      "source_asset_id": 278,
+      "sha256": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5",
+      "bytes": 442532,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_follow_yn_1",
+        "knowledge_version_id": 4,
+        "file_hash": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5"
+      },
+      "expected_sha256": "7e9ebf58cfa0fa92502e1393c82edc2947593fd16f0a35c4a0109bf5d9f04ea5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_2",
+      "source_asset_id": 279,
+      "sha256": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370",
+      "bytes": 249183,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_follow_yn_2",
+        "knowledge_version_id": 4,
+        "file_hash": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370"
+      },
+      "expected_sha256": "bad143878509ea0aaeba199bc23468398a79b405dbe556e8afac67fcfdb0b370",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_3",
+      "source_asset_id": 280,
+      "sha256": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41",
+      "bytes": 360854,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_follow_yn_3",
+        "knowledge_version_id": 4,
+        "file_hash": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41"
+      },
+      "expected_sha256": "927acd49ae3fb23bb506870c006b7ea19ca1847ea675cea0a9e75ac808650c41",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_5",
+      "source_asset_id": 281,
+      "sha256": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c",
+      "bytes": 151121,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_follow_yn_5",
+        "knowledge_version_id": 4,
+        "file_hash": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c"
+      },
+      "expected_sha256": "47ebe11c7c653a81796b9ffa8bb518a10b6a3b57ffcabe0dc3114f89f6fa0f3c",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_1",
+      "source_asset_id": 282,
+      "sha256": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709",
+      "bytes": 343502,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_food_yn_1",
+        "knowledge_version_id": 4,
+        "file_hash": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709"
+      },
+      "expected_sha256": "b319117e484729d5c555ce1191cb6e8b7b4d7099cf016f3b538667c12f5d0709",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_2",
+      "source_asset_id": 283,
+      "sha256": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38",
+      "bytes": 322187,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_food_yn_2",
+        "knowledge_version_id": 4,
+        "file_hash": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38"
+      },
+      "expected_sha256": "9e44561e1101514ab985b2cbb079c4781faba0d860bb7bfcfc2c6e4148ff6e38",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_3",
+      "source_asset_id": 284,
+      "sha256": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb",
+      "bytes": 190324,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_food_yn_3",
+        "knowledge_version_id": 4,
+        "file_hash": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb"
+      },
+      "expected_sha256": "03e0c3c778e0bbe8d574899854225aa2075243860b88908f170ad68c777261fb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_03",
+      "source_asset_id": 274,
+      "sha256": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a",
+      "bytes": 330804,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_month_yn_03",
+        "knowledge_version_id": 4,
+        "file_hash": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a"
+      },
+      "expected_sha256": "86270237fe57446df7fca790a14f19ac1cb381616556b9dc2578000b771c8c2a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_04",
+      "source_asset_id": 275,
+      "sha256": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8",
+      "bytes": 670197,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_month_yn_04",
+        "knowledge_version_id": 4,
+        "file_hash": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8"
+      },
+      "expected_sha256": "657b2fdca5cb6cd037991b851c53b1e29e66297fe8f9b070f2f0d46a1733e0b8",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_05",
+      "source_asset_id": 276,
+      "sha256": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531",
+      "bytes": 336614,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_month_yn_05",
+        "knowledge_version_id": 4,
+        "file_hash": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531"
+      },
+      "expected_sha256": "6508e359164e48679f4ce352d11ca29ae989d3329fe739007de7d2cdd318a531",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_06",
+      "source_asset_id": 277,
+      "sha256": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f",
+      "bytes": 321106,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_month_yn_06",
+        "knowledge_version_id": 4,
+        "file_hash": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f"
+      },
+      "expected_sha256": "925c45e6966c686ee074eec61861ea0ee236f5288f96aed226edd27cc82dda7f",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_1",
+      "source_asset_id": 265,
+      "sha256": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d",
+      "bytes": 307852,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_1",
+        "knowledge_version_id": 4,
+        "file_hash": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d"
+      },
+      "expected_sha256": "44c7480fa1d054240b997ad11e9983e2b0b8c7b39e3ff01656142940938b903d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_10",
+      "source_asset_id": 257,
+      "sha256": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4",
+      "bytes": 675456,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_10",
+        "knowledge_version_id": 4,
+        "file_hash": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4"
+      },
+      "expected_sha256": "22d1042347b9b5293f25aeb584b5741d67544926f17dd1d3ee63ec1decd0dfc4",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_11",
+      "source_asset_id": 258,
+      "sha256": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca",
+      "bytes": 791066,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_11",
+        "knowledge_version_id": 4,
+        "file_hash": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca"
+      },
+      "expected_sha256": "9d2865de0c6ec77d4a605ac693b69e7f2b87ea1ebf465b26032d19bbb649ccca",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_12",
+      "source_asset_id": 259,
+      "sha256": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d",
+      "bytes": 534110,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_12",
+        "knowledge_version_id": 4,
+        "file_hash": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d"
+      },
+      "expected_sha256": "32cb2af56b82ea51f0a3d9abd200c389c100ec7156ac4d874225a4ddf6d3a89d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_13",
+      "source_asset_id": 260,
+      "sha256": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb",
+      "bytes": 572700,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_13",
+        "knowledge_version_id": 4,
+        "file_hash": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb"
+      },
+      "expected_sha256": "76fd21498778264f25b25cd6b9861de7a3999955823d74834239e90b258f12fb",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_14",
+      "source_asset_id": 261,
+      "sha256": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0",
+      "bytes": 429402,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_14",
+        "knowledge_version_id": 4,
+        "file_hash": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0"
+      },
+      "expected_sha256": "2cdcbb9514b6470f46475caefb5b283a153597287a2daea8c8b6a71f085245e0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_15",
+      "source_asset_id": 262,
+      "sha256": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829",
+      "bytes": 468675,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_15",
+        "knowledge_version_id": 4,
+        "file_hash": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829"
+      },
+      "expected_sha256": "370b9f70cf45a684bae9f9ae101731a54d3071dfbb3a2205ea58488dba50a829",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_16",
+      "source_asset_id": 263,
+      "sha256": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee",
+      "bytes": 828529,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_16",
+        "knowledge_version_id": 4,
+        "file_hash": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee"
+      },
+      "expected_sha256": "08575f50192090b1e71cb487cb877c1307e45bdfb7820f3de394f0a946a798ee",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_17",
+      "source_asset_id": 264,
+      "sha256": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5",
+      "bytes": 507019,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_17",
+        "knowledge_version_id": 4,
+        "file_hash": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5"
+      },
+      "expected_sha256": "2fd41bd601c8569c90f69b8612c36edc14609fbfbc603e40cbd47295a80387b5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_2",
+      "source_asset_id": 266,
+      "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+      "bytes": 310328,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_2",
+        "knowledge_version_id": 4,
+        "file_hash": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19"
+      },
+      "expected_sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_3",
+      "source_asset_id": 267,
+      "sha256": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2",
+      "bytes": 279622,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_3",
+        "knowledge_version_id": 4,
+        "file_hash": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2"
+      },
+      "expected_sha256": "896138ae485fc688570b9125dd14a946c13785340a3d0b07daf05501dccd9ee2",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_4",
+      "source_asset_id": 268,
+      "sha256": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d",
+      "bytes": 408730,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_4",
+        "knowledge_version_id": 4,
+        "file_hash": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d"
+      },
+      "expected_sha256": "c10caf74cee17c8b00205d38428c9445d72d5824ac5f9ab704a1867edc38137d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_5",
+      "source_asset_id": 269,
+      "sha256": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913",
+      "bytes": 403874,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_5",
+        "knowledge_version_id": 4,
+        "file_hash": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913"
+      },
+      "expected_sha256": "893a6d2b1be85191e9cc6fd2956e28f722b6b9cddcf45d1f956e4ab05a1ed913",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_6",
+      "source_asset_id": 270,
+      "sha256": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2",
+      "bytes": 339835,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_6",
+        "knowledge_version_id": 4,
+        "file_hash": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2"
+      },
+      "expected_sha256": "f689919aa7bb46ac86d219f7d3a604e7dc26a46d1b3f4fade890d8091e4d6ae2",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_7",
+      "source_asset_id": 271,
+      "sha256": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08",
+      "bytes": 466846,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_7",
+        "knowledge_version_id": 4,
+        "file_hash": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08"
+      },
+      "expected_sha256": "1f7bcec24c36458e02d4daef14955e3a04f814c2aa61163ebe367f3d84bf8c08",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_8",
+      "source_asset_id": 272,
+      "sha256": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015",
+      "bytes": 400279,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_8",
+        "knowledge_version_id": 4,
+        "file_hash": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015"
+      },
+      "expected_sha256": "695af1c8d7a10ca031b9cb0a839be5f174159a9f1c1f42f4dbab3ebf3c8b7015",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_9",
+      "source_asset_id": 273,
+      "sha256": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71",
+      "bytes": 880180,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_season_yn_9",
+        "knowledge_version_id": 4,
+        "file_hash": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71"
+      },
+      "expected_sha256": "5453a13710e981352d526fca6b02c6d9e54a020d1ddbe265b6bf8c7a6d9aeb71",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_10",
+      "source_asset_id": 236,
+      "sha256": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69",
+      "bytes": 489788,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_10",
+        "knowledge_version_id": 4,
+        "file_hash": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69"
+      },
+      "expected_sha256": "b069cb2c0953b69cf7fe9eb61ba44d2c51e553e24d595abed13f5683963d0c69",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_11",
+      "source_asset_id": 237,
+      "sha256": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0",
+      "bytes": 252529,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_11",
+        "knowledge_version_id": 4,
+        "file_hash": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0"
+      },
+      "expected_sha256": "1a189265e1d15f2580860df6177197f7bc1940d58181f55b96ed07252d2d09f0",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_12",
+      "source_asset_id": 238,
+      "sha256": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25",
+      "bytes": 386663,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_12",
+        "knowledge_version_id": 4,
+        "file_hash": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25"
+      },
+      "expected_sha256": "38320623e8fc9dfcc022575b88bb3c0ad5275be29192a19b0f86eef58bed4d25",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_13",
+      "source_asset_id": 239,
+      "sha256": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211",
+      "bytes": 697417,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_13",
+        "knowledge_version_id": 4,
+        "file_hash": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211"
+      },
+      "expected_sha256": "b0c7042124034dee31367b7ef55f6ac50c4f181842a66a04eee33194d1c3d211",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_14",
+      "source_asset_id": 240,
+      "sha256": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553",
+      "bytes": 498069,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_14",
+        "knowledge_version_id": 4,
+        "file_hash": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553"
+      },
+      "expected_sha256": "7db6b70a47343a83924df4e42a8c9771462e180d4b59475a752190d8d8eea553",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_15",
+      "source_asset_id": 241,
+      "sha256": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a",
+      "bytes": 180885,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_15",
+        "knowledge_version_id": 4,
+        "file_hash": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a"
+      },
+      "expected_sha256": "88dbfa31fbd859ec0efce98f38c7fb1913ba1dcaa4a0df95cb5496f07ee5941a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_16",
+      "source_asset_id": 242,
+      "sha256": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4",
+      "bytes": 499319,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_16",
+        "knowledge_version_id": 4,
+        "file_hash": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4"
+      },
+      "expected_sha256": "586c4456bb47cd14bad021fc831cc9cdffeeb6e27b9b1d3bd0bf93443bb382f4",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_17",
+      "source_asset_id": 243,
+      "sha256": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867",
+      "bytes": 89366,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_17",
+        "knowledge_version_id": 4,
+        "file_hash": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867"
+      },
+      "expected_sha256": "355645652ba2214dc65ca445d96b9d3a28a94ce68c66b17bf0e63b9c80100867",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_18",
+      "source_asset_id": 244,
+      "sha256": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068",
+      "bytes": 165291,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_18",
+        "knowledge_version_id": 4,
+        "file_hash": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068"
+      },
+      "expected_sha256": "3c15ef428044409931a04a0d6e1ac2190cdb5ba780fe4b58607e51a2ebccd068",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_19",
+      "source_asset_id": 245,
+      "sha256": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d",
+      "bytes": 43334,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_19",
+        "knowledge_version_id": 4,
+        "file_hash": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d"
+      },
+      "expected_sha256": "e922cfcf25815d627316fbaa50ae35194a0919cab401cb36da1781a672487a9d",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_2",
+      "source_asset_id": 246,
+      "sha256": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96",
+      "bytes": 533206,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_2",
+        "knowledge_version_id": 4,
+        "file_hash": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96"
+      },
+      "expected_sha256": "7b21c2329129f1790608a1ba38b80833995acadd3e1775c80e4fbc06a9191e96",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_3",
+      "source_asset_id": 248,
+      "sha256": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a",
+      "bytes": 519892,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_3",
+        "knowledge_version_id": 4,
+        "file_hash": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a"
+      },
+      "expected_sha256": "d6aeda1e1cda708ca93e035ec66cb9c64ae748126f50df098398fe1105ff5a8a",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_3_2",
+      "source_asset_id": 247,
+      "sha256": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9",
+      "bytes": 624443,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_3_2",
+        "knowledge_version_id": 4,
+        "file_hash": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9"
+      },
+      "expected_sha256": "a043d44d95bcea93ab055873b334e895247dc75a361a082b7f51d28fcd0e00c9",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_4",
+      "source_asset_id": 249,
+      "sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+      "bytes": 310328,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_4",
+        "knowledge_version_id": 4,
+        "file_hash": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19"
+      },
+      "expected_sha256": "294b460d845fc4edcbf0a0b24b2c8c31423c6cc0c17e719a178b5387b66f1a19",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_5",
+      "source_asset_id": 250,
+      "sha256": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4",
+      "bytes": 248481,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_5",
+        "knowledge_version_id": 4,
+        "file_hash": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4"
+      },
+      "expected_sha256": "4c455d11a034600f3264235e6ac8b84fcc0e5a91a1b7e4daa753858f26bf5cd4",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_6",
+      "source_asset_id": 251,
+      "sha256": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76",
+      "bytes": 471108,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_6",
+        "knowledge_version_id": 4,
+        "file_hash": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76"
+      },
+      "expected_sha256": "a775a5fe83e84216ec5a62ab66b7788a609c4746a5bdbbd356efca0d2850ed76",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_7",
+      "source_asset_id": 252,
+      "sha256": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e",
+      "bytes": 468397,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_7",
+        "knowledge_version_id": 4,
+        "file_hash": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e"
+      },
+      "expected_sha256": "0c85b2358a6a9d29dd6c1b64438d3ebe64aa7caa4fff78579cb564af8a99332e",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_8",
+      "source_asset_id": 253,
+      "sha256": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5",
+      "bytes": 357305,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_8",
+        "knowledge_version_id": 4,
+        "file_hash": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5"
+      },
+      "expected_sha256": "a8be0514f4cab9062d97e237f701c10ca0466655a8ddad1ad8cf24eb774d87f5",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_9",
+      "source_asset_id": 255,
+      "sha256": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b",
+      "bytes": 523289,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_9",
+        "knowledge_version_id": 4,
+        "file_hash": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b"
+      },
+      "expected_sha256": "0c3e6de3210382f8c2e85677124ccf278d6f43619cc1c2cd6043308410c4843b",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_9_2",
+      "source_asset_id": 254,
+      "sha256": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190",
+      "bytes": 547019,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_9_2",
+        "knowledge_version_id": 4,
+        "file_hash": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190"
+      },
+      "expected_sha256": "23639268624fefe1c62f134fe0bc697c2c624d43b626c66332011fd070248190",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    },
+    {
+      "id": "yunnan_tw_8d_yn_guarantee",
+      "source_asset_id": 256,
+      "sha256": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c",
+      "bytes": 55659,
+      "error": null,
+      "source_row": {
+        "asset_key": "yunnan_tw_8d_yn_guarantee",
+        "knowledge_version_id": 4,
+        "file_hash": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c"
+      },
+      "expected_sha256": "cc2d1d923c5f278126670b44390c0f3da9c77e2bc52f24bebfef20aadf02a35c",
+      "local_hash_matches": true,
+      "remote_hash_matches": true,
+      "source_row_matches": true
+    }
+  ],
+  "production_writes": 0,
+  "customer_messages": 0,
+  "paid_calls": 0,
+  "unique_blobs": 183,
+  "unique_total_bytes": 238331328
+}

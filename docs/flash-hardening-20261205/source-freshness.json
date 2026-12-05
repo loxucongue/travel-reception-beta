@@ -8,5 +8,7 @@
   "route_config_equal": true,
   "published_sources_equal": true,
   "new_source_manifest_sha256": "115a8e62ec727142e16d278e85559b2079bd1d2f9456e5bcb1fc838fd871b65a",
-  "scope": "Text product files, reception configuration and published knowledge only; not fresh media bytes or execution code"
+  "scope": "Text product files, reception configuration and published knowledge only; not fresh media bytes or execution code",
+  "material_verification": "material-freshness.json",
+  "material_scope": "Separate later verification: all 213 exported references / 183 unique source blobs and exact source rows match local hashes; not a fresh audit of current active-version selection"
 }
