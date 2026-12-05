@@ -8,6 +8,18 @@ from sqlalchemy import select
 from beta.db import Job, Record, put
 from beta.providers import Provider, release_provider
 
+METHOD_CATEGORIES = ('communication', 'retrieval', 'planning')
+
+
+def validate_change_layer(proposal):
+    """Validate mutation authority; the model still diagnoses the actual cause."""
+    if proposal.change_type == 'knowledge' and proposal.category != 'fact':
+        raise ValueError('Only factual corrections may change product knowledge')
+    if proposal.change_type == 'skill' and (proposal.route_ids or proposal.category not in METHOD_CATEGORIES):
+        raise ValueError('Mode-scoped skills require product-independent communication, retrieval or planning methods')
+    if proposal.category in ('context', 'execution', 'display') and proposal.change_type != 'developer_task':
+        raise ValueError('Context, execution and display defects require developer_task, not product or method patches')
+
 
 class Variant(BaseModel):
     model_config = ConfigDict(extra='forbid')
@@ -25,12 +37,17 @@ class Variant(BaseModel):
 
 class Improvement(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    category: Literal["fact", "context", "communication", "planning", "execution"]
+    category: Literal['fact', 'retrieval', 'context', 'communication', 'planning', 'execution', 'display'] = Field(
+        description='Diagnose the failing layer from evidence: fact=source content; retrieval=finding/retrieving it; '
+        'context=memory assembly/update; communication=conversation method; planning=planning method; '
+        'execution=action/state handling; display=presentation/rendering. Planning is a method subtype. '
+        'For retrieval distinguish choosing an unsuitable query (method) from a tool/index defect (developer_task).')
     title: str = Field(max_length=160)
     explanation: str = Field(max_length=2000)
     change_type: Literal["knowledge", "skill", "case", "developer_task"] = Field(description=
         'knowledge: product facts themselves are missing or wrong; case: product-scoped experience in using existing correct facts; '
-        'skill: product-independent communication method in this service mode; developer_task: investigate context, planning or execution code. '
+        'skill: product-independent communication, retrieval or planning method in this service mode; '
+        'developer_task: investigate retrieval, context, planning, execution or display code. '
         'Choose the actual changed layer, not the symptom label. A factually wrong answer does not by itself mean the knowledge needs changing.')
     proposed_text: str = Field(max_length=5000,description=
         'For knowledge, only the new/corrected product fact and its applicability. For case/skill, explain the useful method and tradeoff, '
@@ -49,6 +66,7 @@ class Improvement(BaseModel):
 
     @model_validator(mode='after')
     def different_tests(self):
+        validate_change_layer(self)
         if {v.kind for v in self.validation_variants} != {'paraphrase','counterexample'}:
             raise ValueError('Both paraphrase and counterexample tests are required')
         return self
@@ -86,6 +104,7 @@ def learning_context(data):
 
 
 def validate_improvement(improvement, data):
+    validate_change_layer(improvement)
     frozen=data["snapshot"]
     context=learning_context(data)
     method_targets(frozen['release']['data'], improvement, mode=annotation_mode(data))
@@ -102,12 +121,8 @@ def validate_improvement(improvement, data):
         raise ValueError('route_ids must stay inside the operator selected products')
     if frozen['release']['data']['catalog']['entities'] and improvement.category=='fact' and improvement.change_type!='developer_task' and not improvement.route_ids:
         raise ValueError('Product facts require explicit operator-selected route_ids; otherwise make a developer_task for review')
-    if improvement.change_type=='skill' and (improvement.route_ids or improvement.category!='communication'):
-        raise ValueError('Mode-scoped skills are for product-independent communication; product-specific changes use knowledge or cases')
     if not improvement.source_event_ids or not set(improvement.source_event_ids) <= allowed:
         raise ValueError('source_event_ids must reference frozen event IDs')
-    if improvement.category in ('execution','context') and improvement.change_type!='developer_task':
-        raise ValueError('Execution and memory defects require developer_task')
 
 
 async def learn(sessions, job_id, provider_factory=Provider):
@@ -128,6 +143,8 @@ async def learn(sessions, job_id, provider_factory=Provider):
         "归因后提出一项最小改进，不把差评变成全局禁令。不改变价格、权限、预算或执行代码。"
         "先比较冻结知识、对话及工具证据，区分资料本身错误与正确资料未被恰当使用；选择实际需要改动的层。"
         "知识已正确时保留原事实，可提炼有产品范围的案例或提出待调查的开发任务。"
+        "检索没取对资料时，区分查询与选材方法不当，还是索引或工具实现缺陷；前者修订方法，后者生成开发调查任务。"
+        "上下文、执行及展示的程序缺陷不能靠修改产品事实或追加对客禁令掩盖。没有证据时只列待调查假设。"
         "事实纠正必须保留产品范围、来源和待核实项；记忆/执行缺陷生成开发任务。"
         "沟通方法与案例在标注会话的服务模式内试验，遵循该模式目标；语言不是服务模式。"
         "生成至少一条换说法和一条不该应用这项经验的反例；不要接触或改写保留评测集。"
@@ -185,7 +202,7 @@ def improvement_review(base, proposal, *, mode):
             'replaced_facts':[f for f in entity['facts'] if f['id'] in replaced],
             'retained_fact_ids':[f['id'] for f in entity['facts'] if f['id'] not in replaced]})
     targets=method_targets(base, proposal, mode=mode)
-    return {'base_digest':base['digest'],'change_type':proposal.change_type,
+    return {'base_digest':base['digest'],'category':proposal.category,'change_type':proposal.change_type,
         'method_changes':{'operation':proposal.method_operation,'replaced':targets},
         'proposed_text':proposal.proposed_text,'products':products,
         'service_modes':{mode:base['config']['modes'][mode]},
@@ -221,6 +238,7 @@ def method_targets(base, proposal, *, mode):
 
 def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
     """Apply only to an isolated trial snapshot; never mutate approved records."""
+    validate_change_layer(proposal)
     from beta.catalog_release import compile_catalog_release
     snapshot = json.loads(json.dumps(base))
     targets=method_targets(base, proposal, mode=mode)
@@ -233,8 +251,6 @@ def compile_improvement(base, proposal, annotation_id, candidate_id, *, mode):
         return compile_catalog_release(snapshot['config'], snapshot['catalog'], trial=True)
     entities = {e['id']: e for e in snapshot['catalog']['entities']}
     if proposal.change_type == 'skill':
-        if proposal.category != 'communication' or proposal.route_ids:
-            raise ValueError('Route-independent communication methods cannot change product facts')
         snapshot['config'].setdefault('scoped_methods', {})['candidate_' + candidate_id] = {
             'summary':proposal.title, 'instructions':proposal.proposed_text,
             'entity_ids':[], 'service_modes':[mode], 'status':'candidate',

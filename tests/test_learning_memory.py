@@ -15,7 +15,8 @@ def store(tmp_path):
     e,s=factory('sqlite:///'+str(tmp_path/'learn.db'));Base.metadata.create_all(e);return s
 
 
-@pytest.mark.parametrize('category,change',[('fact','knowledge'),('communication','skill'),('context','developer_task')])
+@pytest.mark.parametrize('category,change',[('fact','knowledge'),('communication','skill'),('context','developer_task'),
+    ('retrieval','skill'),('planning','skill'),('retrieval','developer_task'),('execution','developer_task'),('display','developer_task')])
 def test_learning_routes_to_reviewable_changes(store,category,change):
     with store() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('c'),{'entities':[{'id':'r','kind':'route','names':{'zh':'西藏'},'evidence':[{'source_id':'source','source_kind':'business_document'}],'source_version':'v1','status':'approved'}]}))

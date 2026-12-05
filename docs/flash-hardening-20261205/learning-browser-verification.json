@@ -1,0 +1,46 @@
+{
+  "fixture": "private\\learning-review-c4903d59b8064f3c8960a71e51def899.db",
+  "checks": [
+    "authenticated reviewer",
+    "retrieval skill saved",
+    "display developer task saved",
+    "diagnosis preserved across action change",
+    "old proposals retained",
+    "reload"
+  ],
+  "candidates": [
+    {
+      "id": "learning-review-fixture",
+      "status": "superseded",
+      "category": "retrieval",
+      "type": "skill"
+    },
+    {
+      "id": "813d6f5b96774cfeb0251e68c6c2e461",
+      "status": "superseded",
+      "category": "retrieval",
+      "type": "skill"
+    },
+    {
+      "id": "33fbd5c968b54615a2497ee3579c6ede",
+      "status": "awaiting_evaluation",
+      "category": "display",
+      "type": "developer_task"
+    }
+  ],
+  "jobs": [
+    {
+      "kind": "candidate_check",
+      "status": "queued"
+    },
+    {
+      "kind": "candidate_check",
+      "status": "queued"
+    }
+  ],
+  "model_cost_records": 0,
+  "deployments": 0,
+  "real_model": false,
+  "first_browser_attempt": "locator timeout after first save; resumed without rewriting history",
+  "screenshot_sha256": "6a0694b74a6e3ce6757b910cd1f05dacbbeeaf82abce0b45998b97b0ec25353a"
+}

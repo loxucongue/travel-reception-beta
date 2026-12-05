@@ -32,7 +32,9 @@ export function CandidateRevision({doc,error,onSaved}:{doc:any,error:(s:string)=
  if(!proposal||!['awaiting_evaluation','evaluation_required','review_required'].includes(doc.data.status))return null;
  const update=(key:string,value:any)=>setProposal({...proposal,[key]:value});
  return <section><CandidateComparison id={doc.id}/><h3>修订候选并重新评测</h3><p>保留原标注来源，生成新候选。旧候选和评测保留，新内容必须重新检查、评测和审核。</p>
- <label>改进类型<select value={proposal.change_type} onChange={e=>{const kind=e.target.value;setProposal({...proposal,change_type:kind,category:kind==='knowledge'?'fact':kind==='developer_task'?'context':'communication',route_ids:kind==='skill'?[]:doc.data.proposal.route_ids,replaces_facts:kind==='knowledge'?doc.data.proposal.replaces_facts:{}})}}><option value="knowledge">产品事实</option><option value="skill">当前服务模式沟通方法</option><option value="case">限定范围的案例</option><option value="developer_task">开发调查任务</option></select></label>
+ <label>问题归因<select aria-label="问题归因" value={proposal.category} onChange={e=>update('category',e.target.value)}><option value="fact">资料事实</option><option value="retrieval">资料检索</option><option value="context">上下文与记忆</option><option value="communication">沟通方法</option><option value="planning">规划方法</option><option value="execution">执行与状态</option><option value="display">内容展示</option></select></label>
+ <label>改进类型<select value={proposal.change_type} onChange={e=>{const kind=e.target.value;setProposal({...proposal,change_type:kind,route_ids:kind==='skill'?[]:doc.data.proposal.route_ids,replaces_facts:kind==='knowledge'?doc.data.proposal.replaces_facts:{}})}}><option value="knowledge">产品事实</option><option value="skill">当前服务模式接待方法</option><option value="case">限定范围的案例</option><option value="developer_task">开发调查任务</option></select></label>
+ <p>归因说明问题出在哪一层，改进类型说明准备改哪里。检索方法可修订技能；检索工具、上下文、执行或展示缺陷应交开发调查，不改写正确的产品资料。修改类型不会自动改掉归因。</p>
  <p>产品范围：{proposal.route_ids.join('、')||'不绑定具体产品'}；来源沿用原标注，不能在这里扩大。</p>
  <label>标题<input value={proposal.title} onChange={e=>update('title',e.target.value)}/></label>
  <label>归因与依据<textarea value={proposal.explanation} onChange={e=>update('explanation',e.target.value)}/></label>

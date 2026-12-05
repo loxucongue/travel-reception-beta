@@ -75,6 +75,26 @@ def test_method_changes_skill_not_product():
     assert result['config']['skills']==source['config']['skills']
 
 
+@pytest.mark.parametrize('category', ['retrieval', 'planning'])
+def test_retrieval_and_planning_methods_preserve_facts_and_mode(category):
+    source=base()
+    p=proposal(category=category,change_type='skill',route_ids=[],replaces_facts={})
+    result=compile_improvement(source,p,'annotation','method',mode='platform')
+    assert result['catalog']==source['catalog']
+    assert result['config']['scoped_methods']['candidate_method']['service_modes']==['platform']
+    assert improvement_review(source,p,mode='platform')['category']==category
+
+
+@pytest.mark.parametrize('category,change', [('retrieval','knowledge'),('communication','knowledge'),
+    ('context','case'),('execution','knowledge'),('display','skill'),('display','case')])
+def test_code_defects_cannot_rewrite_correct_facts_or_methods(category,change):
+    with pytest.raises(ValueError):
+        proposal(category=category,change_type=change,replaces_facts={})
+    # model_copy is used by internal callers and does not run pydantic validation.
+    invalid=proposal().model_copy(update={'category':category,'change_type':change,'replaces_facts':{}})
+    with pytest.raises(ValueError):compile_improvement(base(),invalid,'a','c',mode='sales')
+
+
 def test_annotation_method_is_available_only_in_frozen_service_mode():
     from beta.catalog_actions import read_call
     from beta.catalog_runtime import prompt
