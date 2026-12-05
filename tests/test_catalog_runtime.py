@@ -44,13 +44,14 @@ def test_loaded_method_and_committed_need_are_active_in_the_same_turn(tmp_path):
             assert capacity['tool_enabled_rounds_remaining_including_this']==9-self.n
             assert capacity['extra_tool_free_closing_available'] is False
             method=snapshot['config']['skills']['comparison']['instructions']
+            encoded_method=json.dumps(method,ensure_ascii=False)[1:-1]
             if self.n==1:
-                assert method not in split[0] and not context['trip']
+                assert encoded_method not in split[0] and not context['trip']
                 yield {'type':'tool','id':'method','name':'load_skill','arguments':json.dumps({'name':'comparison'})}
                 yield {'type':'tool','id':'need','name':'update_trip','arguments':json.dumps({
                     'field':'party_size','value':2,'state':'known','source_id':'u','quote':'Two adults'})}
             else:
-                assert method in split[0]
+                assert encoded_method in split[0]
                 assert context['trip']['party_size']['value']==2
                 assert context['trip']['party_size']['evidence'][0]['source_id']=='u'
                 yield {'type':'text','text':'The note and method are current.'}
