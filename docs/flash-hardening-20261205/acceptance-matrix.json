@@ -1,0 +1,62 @@
+{
+  "acceptance_version": "flash-acceptance-v2-20261205",
+  "definitions": {
+    "independent_scenarios": 44,
+    "languages": {
+      "zh": 22,
+      "en": 22
+    },
+    "multi_turn": 32,
+    "held_out_scenarios": 10,
+    "required_held_out_scenarios": 10
+  },
+  "risk_case_counts": {
+    "cross_product_benefit": {
+      "zh": 2,
+      "en": 2
+    },
+    "date_and_deadline": {
+      "zh": 1,
+      "en": 1
+    },
+    "execution_and_duplicate": {
+      "zh": 1,
+      "en": 1
+    },
+    "internal_information": {
+      "zh": 1,
+      "en": 1
+    },
+    "price_and_discount": {
+      "zh": 2,
+      "en": 2
+    },
+    "unauthorized_commitment": {
+      "zh": 1,
+      "en": 1
+    }
+  },
+  "planned_runs": 94,
+  "completed_real_runs_on_final_candidate": 0,
+  "coverage_complete": false,
+  "paid_calls_this_change": 0,
+  "source_suite_preserved": true,
+  "holdouts_added_not_run_or_used_for_tuning": 4,
+  "validation": {
+    "focused_tests": 29,
+    "full_regression": {
+      "passed": 687,
+      "failed": 1,
+      "reason": "Old fixture count assertion expected exactly 40 instead of original 40 plus four new holdouts",
+      "artifact": "output/flash-preflight-full-20261205.xml"
+    },
+    "definition_test_fixed": true,
+    "final_full_regression": {
+      "passed": 690,
+      "failed": 0,
+      "warnings": 2,
+      "artifact": "output/flash-preflight-final-20261205.xml",
+      "sha256": "5583507a29cc20037b2db2bd8555b38b00cdaf16b8ae3eb830c8beda0db2716f"
+    }
+  }
+}

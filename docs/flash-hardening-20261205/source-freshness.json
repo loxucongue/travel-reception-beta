@@ -1,0 +1,12 @@
+{
+  "previous": "private\\production-snapshots\\20261202T122527Z\\manifest.json",
+  "current": "private\\production-snapshots\\20261205T061930Z\\manifest.json",
+  "files": 67,
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "route_config_equal": true,
+  "published_sources_equal": true,
+  "new_source_manifest_sha256": "115a8e62ec727142e16d278e85559b2079bd1d2f9456e5bcb1fc838fd871b65a",
+  "scope": "Text product files, reception configuration and published knowledge only; not fresh media bytes or execution code"
+}

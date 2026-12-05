@@ -1,6 +1,7 @@
 """Local operator helper. Credentials stay in existing private note, never output."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 
@@ -8,16 +9,24 @@ import paramiko
 
 
 def connect():
-    note = Path("F:/xwechat_files/wxid_k49ju869xcg322_7250/temp/RWTemp/2026-10/801f832192ecb148de8362cb657a772b/HuangJZ .md").read_text(encoding="utf-8")
-    password = re.search(r"PW:\s*(\S+)", note)[1]
+    path=Path(os.environ.get('BETA_SSH_CREDENTIAL_NOTE',
+        'F:/xwechat_files/wxid_k49ju869xcg322_7250/msg/file/2026-10/HuangJZ .md'))
+    note=path.read_text(encoding='utf-8')
+    passwords=re.findall(r'PW:\s*(\S+)',note)
+    if '47.82.3.154' not in note or len(passwords)!=1:
+        raise ValueError('Test host credential note must identify the expected host and exactly one PW field')
     c = paramiko.SSHClient()
-    c.load_host_keys("E:/ai_code/travel_ai_Chatwoot/output/deploy/rujing2/known_hosts")
-    c.set_missing_host_key_policy(paramiko.RejectPolicy())
-    c.connect("47.82.3.154", username="root", password=password, look_for_keys=False, allow_agent=False, timeout=20)
-    _, out, _ = c.exec_command("hostname")
-    if out.read().decode().strip() != "iZt4n5duosw1toc8qionxnZ":
+    try:
+        c.load_host_keys("E:/ai_code/travel_ai_Chatwoot/output/deploy/rujing2/known_hosts")
+        c.set_missing_host_key_policy(paramiko.RejectPolicy())
+        c.connect("47.82.3.154", username="root", password=passwords[0], look_for_keys=False, allow_agent=False,
+                  timeout=20,banner_timeout=20,auth_timeout=20)
+        _, out, _ = c.exec_command("hostname",timeout=20)
+        if out.read().decode().strip() != "iZt4n5duosw1toc8qionxnZ":
+            raise RuntimeError("Host fingerprint mismatch")
+    except Exception:
         c.close()
-        raise RuntimeError("Host fingerprint mismatch")
+        raise
     return c
 
 

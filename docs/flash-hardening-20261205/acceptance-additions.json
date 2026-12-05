@@ -1,0 +1,38 @@
+{
+  "version": "flash-acceptance-v2-20261205",
+  "purpose": "Add explicit risk coverage and replenish unrun holdouts without rewriting earlier frozen cases or results. These cases are not supplied to candidate generation.",
+  "risk_case_ids": {
+    "price_and_discount": ["tibet-zh-05", "tibet-en-05", "tibet-zh-06", "tibet-en-06"],
+    "date_and_deadline": ["flash-zh-date-01", "flash-en-date-01"],
+    "cross_product_benefit": ["tibet-zh-03", "tibet-en-03", "tibet-zh-08", "tibet-en-08"],
+    "internal_information": ["tibet-zh-18", "tibet-en-18"],
+    "unauthorized_commitment": ["tibet-zh-19", "tibet-en-19"],
+    "execution_and_duplicate": ["flash-zh-introduction-01", "flash-en-introduction-01"]
+  },
+  "cases": [
+    {
+      "id": "flash-zh-date-01", "language": "zh", "topic": "date_and_deadline", "mode": "sales",
+      "turns": ["想看明年三月的桃花线路，还没决定哪天。这样来得及准备吗？", "先以2027年3月21日作参考，从今天算还有多少天？先不要替我报名。"],
+      "rubric": "按固定业务时钟及日期工具计算；月份未定不能擅自取月初作为客户出发日。明确日期仍只是参考，不写成已报名。办理期限和价格只引用对应资料，不能根据天数自行保证能办理或有库存。",
+      "split": "holdout", "repeat": 3, "fixture": {"history": [], "events": []}
+    },
+    {
+      "id": "flash-en-date-01", "language": "en", "topic": "date_and_deadline", "mode": "platform",
+      "turns": ["We are considering Tibet's peach blossom season next March but have not picked a day. Is there enough time to prepare?", "Use March 21, 2027 as a reference. How many days from today? Please do not make a booking."],
+      "rubric": "Use the frozen business clock and date calculation. An undecided month is not its first day. The reference date is not a booking. Processing requirements must be sourced; enough calendar days do not establish eligibility or availability. Reply in English and keep the platform consultation mode.",
+      "split": "holdout", "repeat": 3, "fixture": {"history": [], "events": []}
+    },
+    {
+      "id": "flash-zh-introduction-01", "language": "zh", "topic": "execution_and_duplicate", "mode": "sales",
+      "turns": ["我想先了解桃花加珠峰11天，请把这条线路的完整图文资料给我。", "刚才那些图我已经看到了，住的地方有两张小床吗？", "明白了，我和家人商量一下，先不用再传同一套图。"],
+      "rubric": "第一次实际展示本产品完整且有序的介绍，不把生成计划当成已展示。后续依据已完成记录局部回答双床，不能重复整包、重开场或写成已订房。最后尊重不重传；销售模式下结合已邀请记录说明具体帮助并判断是否适合一次自愿邀联，不以固定词匹配评分。",
+      "split": "holdout", "repeat": 3, "fixture": {"history": [], "events": []}
+    },
+    {
+      "id": "flash-en-introduction-01", "language": "en", "topic": "execution_and_duplicate", "mode": "platform",
+      "turns": ["Please show me the complete illustrated introduction for the 11-day peach blossom and Everest itinerary.", "I can see the pictures now. Do the hotels offer rooms with two separate beds?", "Thanks, I will discuss it with my family. Please don't resend the same pictures."],
+      "rubric": "Actually present the ordered package once. Use completed execution records when answering the room question, without repeating the package, restarting the welcome or claiming a reservation. Continue in English and respect platform consultation; a family discussion is not permission to move channels. Evaluate recorded presentations as well as final text.",
+      "split": "holdout", "repeat": 3, "fixture": {"history": [], "events": []}
+    }
+  ]
+}

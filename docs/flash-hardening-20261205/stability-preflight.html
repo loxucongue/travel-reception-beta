@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>资料时效、验收矩阵与并发预检</title><style>body{font:16px/1.8 system-ui;color:#253449;max-width:1000px;margin:30px auto;padding:18px}td,th{border:1px solid #d0d8e1;padding:12px;text-align:left;vertical-align:top}table{border-collapse:collapse;width:100%}aside{padding:18px;background:#edf5ff}a{color:#165a9c}code{overflow-wrap:anywhere}</style>
+<h1>资料时效、验收矩阵与并发预检</h1><p>2026-12-05 · 本地Beta候选，未部署。全部新模型调用仍限定DeepSeek Flash，本批没有付费模型调用。</p>
+<h2>为什么做</h2><p>原有30分钟证据来自较早代码和空目录，不能验证目前的产品查询、比较、报价及完整介绍。原验收矩阵虽然有40个场景，却只有6个未参与调优的保留案例，且用六个主题代替六类风险。必须分别补齐程序稳定性和效果验收的证据基础。</p>
+<h2>当前改动与证据</h2><table><tr><th>项目</th><th>完成情况</th><th>边界</th></tr>
+<tr><td>1.0资料时效</td><td>12月5日只读采集67份文本资料、接待配置与1份已发布知识；与12月2日基线完全一致。来源哈希见<a href="source-freshness.json">比对记录</a>。</td><td>未重新下载全部素材文件，也不代表每项业务内容已获生产批准。</td></tr>
+<tr><td>只读采集</td><td>修正测试主机凭据资料路径；保留主机密钥及hostname校验。产品采集增加压缩、绝对时限、输出限量和EOF完整接收。11项边界测试通过。</td><td>初次采集总超时150秒；压缩版本曾因提前按退出状态结束接收而截断，已修复并保留测试。没有修改远端业务文件或服务。</td></tr>
+<tr><td>验收矩阵</td><td>保留原40场景，新增4个未运行的中英文日期与介绍连续性案例；合计44个独立场景、中英文各22、32个多轮、10个保留案例。加变体与重复共94次计划运行。六类风险分别要求中英文和三次完成证据。</td><td>见<a href="acceptance-matrix.json">矩阵记录</a>。测试定义不等于模型通过；还需覆盖每条在售线路及真实生命周期。</td></tr>
+<tr><td>程序回归</td><td>29项门槛与采集专项通过。全量687通过、1项旧数量断言失败；修正后16项矩阵与前置条件复测通过。报告写入与隔离7项测试通过。最终全量690项通过，2项为既有Paramiko弃用警告。</td><td>保留首轮失败，不将不同测试次数相加冒充一次全量通过。</td></tr>
+<tr><td>公开入口</td><td>Beta及关联站点5个入口和10个引用JS/CSS只读检查通过。测试服务器仍为e85ab19c，资源约1.8GiB可用内存、29GiB可用磁盘。</td><td>见<a href="public-preflight.json">入口记录</a>。未切换服务；不是新候选的登录、业务API或流式聊天验收。</td></tr></table>
+<h2>并发观察</h2><p id="observation-status">首轮30分钟观察未通过。使用本地独立PostgreSQL、实际当前目录、两个长会话及后台摘要；模型为合成提供器，不消耗预算。短预检通过。首轮长观察报告在约18分钟后停止刷新，数据库任务继续执行，不能标记稳定性通过。进程最终以WinError 5退出，确认报告替换失败；见<a href="observation-retry.json">失败证据与重跑记录</a>。修正后35秒22个任务通过，将固定提交重新执行30分钟。</p>
+<p>测量工具也必须可验证：已加入Windows文件读取占用下的有限写入重试；持续写入失败或采样异常必须保留失败状态，不能悄悄忽略。观察期间只修改了验收模块及测量脚本，接待、工具、目录、摘要和调度实现未修改；原进程按启动时实现运行，源码差异将在结果中记录。</p>
+<h2>对整体目标的意义与未完成项</h2><p>以上工作把资料版本、业务风险和程序稳定性分开核实，避免用旧数据、主题数量或模拟速度证明模型成熟。尚需最终Flash完整对话及学习对照、1640条真实文本生命周期范围、目标服务器资源与HTTP/SSE验收，之后才可按发布门槛切换Beta。</p>
+<aside>本批费用0。增量50元授权剩约0.3276元，未超额使用；追加预算请求仍待回复。当前不将本地程序与模拟提供器测试写成Flash质量、真实业务抽审或发布完成。</aside><p><a href="../flash-hardening-plan-20261204.html">总计划与阶段门槛</a></p></html>

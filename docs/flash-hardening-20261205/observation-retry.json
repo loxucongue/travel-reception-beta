@@ -1,0 +1,29 @@
+{
+  "attempt": "private/catalogue-observation-full-20261205",
+  "exit_code": 1,
+  "accepted": false,
+  "reason": "Monitor report replacement PermissionError WinError 5; last continuous sample at 1058 seconds. Subsequent database activity does not replace missing resource samples.",
+  "last_sample_seconds": 1058.188000000082,
+  "final_database_counts": [
+    {
+      "kind": "summary",
+      "status": "completed",
+      "count": 179
+    },
+    {
+      "kind": "summary",
+      "status": "cancelled",
+      "count": 165
+    },
+    {
+      "kind": "reception",
+      "status": "completed",
+      "count": 898
+    }
+  ],
+  "source_commit": "77ed28dee81ead26867b745b320f8b0e74be9767",
+  "release_digest": "3925020f6b4e132b274637f0377bdd59050cf930f8210aa999da3bce10e68af8",
+  "retry": "private/catalogue-observation-retry-20261205",
+  "retry_state": "prepared",
+  "paid_calls": 0
+}

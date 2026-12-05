@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "url": "http://47.82.3.154/",
+      "status": 200,
+      "content_type": "text/html",
+      "assets": 2,
+      "assets_not_html": true
+    },
+    {
+      "url": "https://www.travlegu.com/",
+      "status": 200,
+      "content_type": "text/html",
+      "assets": 2,
+      "assets_not_html": true
+    },
+    {
+      "url": "https://preview.travlegu.com/",
+      "status": 200,
+      "content_type": "text/html",
+      "assets": 2,
+      "assets_not_html": true
+    },
+    {
+      "url": "https://desk-preview.travlegu.com/",
+      "status": 200,
+      "content_type": "text/html",
+      "assets": 2,
+      "assets_not_html": true
+    },
+    {
+      "url": "https://www.travlegu.com/__reception_beta/",
+      "status": 200,
+      "content_type": "text/html",
+      "assets": 2,
+      "assets_not_html": true
+    }
+  ],
+  "runtime_version": "e85ab19c2e4ea1d7936435275079f3ea86534799",
+  "deployed": false,
+  "authenticated_business_api_checked": false
+}

@@ -39,8 +39,10 @@ def test_judge_receives_same_public_service_context_without_unretrieved_facts():
 
 def test_frozen_suite_has_explicit_preconditions():
     suite=load_suite()
-    assert len({c['base_id'] for c in suite})==40
-    assert len(suite)==50
+    assert len({c['base_id'] for c in suite if c['id'].startswith('tibet-')})==40
+    assert len({c['base_id'] for c in suite})==44
+    assert len(suite)==54
+    assert sum(c['held_out'] and not c.get('variant') for c in suite)==10
     for case in suite:
         if case['id'] in ('tibet-zh-17','tibet-en-17'):
             assert case['split']=='holdout' and not case['held_out'] and case['holdout_exposure']

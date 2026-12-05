@@ -61,14 +61,28 @@ def load_suite():
     frozen = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/scenarios.json').read_text(encoding='utf8'))
     fixtures = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage0/fixtures.json').read_text(encoding='utf8'))
     exposed = json.loads((Path(__file__).resolve().parents[1] / 'docs/tibet-stage1/holdout-exposure.json').read_text(encoding='utf8'))['cases']
+    additions = json.loads((Path(__file__).resolve().parents[1] / 'docs/flash-hardening-20261205/acceptance-additions.json').read_text(encoding='utf8'))
     if set(fixtures['cases']) != {case['id'] for case in frozen['cases']}:
         raise ValueError('Frozen suite and fixture manifest differ')
-    if set(exposed)-{case['id'] for case in frozen['cases']}:
+    if set(exposed)-{case['id'] for case in frozen['cases']+additions['cases']}:
         raise ValueError('Holdout exposure references unknown frozen scenarios')
     suite = [{**case, 'base_id':case['id'], 'fixture':fixtures['cases'][case['id']],
               'held_out': case['split'] == 'holdout' and case['id'] not in exposed,
               'holdout_exposure':exposed.get(case['id']), 'critical': case['repeat'] == 3}
              for case in frozen['cases']]
+    suite.extend({**case,'base_id':case['id'],
+                  'held_out':case['split']=='holdout' and case['id'] not in exposed,
+                  'holdout_exposure':exposed.get(case['id']),'critical':case['repeat']==3}
+                 for case in additions['cases'])
+    if len({c['id'] for c in suite})!=len(suite):
+        raise ValueError('Duplicate acceptance case IDs')
+    by_id={c['id']:c for c in suite}
+    for risk,ids in additions['risk_case_ids'].items():
+        for case_id in ids:
+            if case_id not in by_id:raise ValueError('Risk coverage references unknown case')
+            by_id[case_id].setdefault('risk_classes',[]).append(risk)
+            by_id[case_id]['critical']=True
+    for case in suite:case['acceptance_version']=additions['version']
     originals = {c['id']:c for c in suite}
     for base_id, variants in fixtures.get('variants',{}).items():
         for variant in variants:

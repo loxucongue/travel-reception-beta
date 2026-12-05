@@ -92,6 +92,15 @@ def test_complete_suite_requires_actual_matrix_and_every_repetition():
     failed=[dict(r) for r in results]
     failed[0]['failure']='Model request failed'
     assert not coverage(suite,failed,3)['complete']
+    # Topic counts cannot substitute for explicit business-risk coverage.
+    unclassified=[{**c,'risk_classes':[]} for c in suite]
+    assert not coverage(unclassified,results,3)['complete']
+    assert len(coverage(unclassified,results,3)['missing_risks'])==12
+    exposed=[{**c,'held_out':False} if c['id']=='flash-zh-date-01' else c for c in suite]
+    assert coverage(exposed,results,3)['held_out_scenarios']==9
+    assert not coverage(exposed,results,3)['complete']
+    without_dates=[r for r in results if not(r['case_id']=='flash-en-date-01' and r['repeat']==2)]
+    assert ('date_and_deadline','en') in coverage(suite,without_dates,3)['missing_risks']
 
 
 def test_recorded_timer_coverage_compares_persisted_datetime_representation():

@@ -18,6 +18,19 @@ from beta.memory import summarize
 import beta.worker as scheduler
 
 
+def write_observation_report(output, report):
+    """Windows readers can briefly hold the destination; never discard a sample."""
+    temp=output/'report.tmp'
+    temp.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+    for attempt in range(6):
+        try:
+            temp.replace(output/'report.json')
+            return
+        except PermissionError:
+            if attempt==5:raise
+            time.sleep(.05)
+
+
 def observation_store(output, postgres_url=None):
     """Only a deliberately named local test DB; each run has its own schema."""
     if not postgres_url:
@@ -112,7 +125,7 @@ async def observe(seconds,output,postgres_url=None):
             *(['Not PostgreSQL concurrency'] if not postgres_url else ['Local isolated PostgreSQL, not target server resource acceptance'])]}
     def save():
         report.update(elapsed_seconds=time.monotonic()-started,samples=samples,latencies=latencies,errors=errors,submitted=len(submitted))
-        temp=output/'report.tmp';temp.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8');temp.replace(output/'report.json')
+        write_observation_report(output,report)
     async def customer(sid,route):
         turn=0
         while time.monotonic()<deadline:
@@ -194,9 +207,20 @@ async def observe(seconds,output,postgres_url=None):
                           and report['max_running_reception']<=2 and report['max_running_background']<=1
                           and report['observed_two_plus_background'])
     finally:
-        stop.set();await asyncio.wait_for(worker,30);await watch
+        stop.set();await asyncio.wait_for(worker,30)
+        monitor_results=await asyncio.gather(watch,return_exceptions=True)
+        for result in monitor_results:
+            if isinstance(result,BaseException):
+                errors.append({'stage':'monitor','error':type(result).__name__+': '+str(result)})
+                report['passed']=False;report['complete']=False
         scheduler.reception,scheduler._run_job=original_reception,original_dispatch
-        save();engine.dispose()
+        try:save()
+        except OSError as error:
+            report['passed']=False;report['complete']=False
+            report['report_write_error']=type(error).__name__
+            (output/('failed-report-'+uuid4().hex+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+            raise
+        finally:engine.dispose()
     print(json.dumps({k:v for k,v in report.items() if k not in ('samples','latencies','source_files')},ensure_ascii=False),flush=True)
 
 
