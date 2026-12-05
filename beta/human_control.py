@@ -7,7 +7,7 @@ from beta.business_clock import business_now
 from beta.communication import followup_block_reason
 from beta.followups import followup_window
 
-ADVISOR_TOOLS={'read_history','search_catalog','read_catalog','compare_options','quote','load_skill','calculate_dates','present','offer_contact','wait','handoff'}
+ADVISOR_TOOLS={'read_history','search_catalog','read_catalog','compare_options','quote','load_skill','calculate_dates','present','wait','handoff'}
 ACTIVE=['queued','running','scheduled','waiting_response','evaluation_pending']
 
 

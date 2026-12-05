@@ -104,9 +104,6 @@ class CatalogExecutor:
     def _write(self, name, args):
         db, session = self.db, self.session
         service = CatalogService(self.snapshot['catalog'],mode=session.payload['mode'])
-        if name == 'offer_contact':
-            from beta.contact_offers import prepare_offer
-            return prepare_offer(db,session,self.snapshot,args,db.get(Job,self.origin_job_id) if self.origin_job_id else None)
         if name == 'update_trip':
             trip = db.scalar(select(Record).where(Record.id == session.payload['trip_id'], Record.kind == 'trip').with_for_update())
             if not trip: raise ValueError('Missing trip')
