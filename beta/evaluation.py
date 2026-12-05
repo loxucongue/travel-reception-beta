@@ -53,8 +53,11 @@ async def assess_case(provider_factory,profile,case,fixture,outputs,snapshot,exp
     provider=provider_factory(profile)
     verify_profile(provider,profile,expected_model_spec or
                    (snapshot.get('model_spec') if profile==snapshot['config']['provider'] else None))
+    # DeepSeek counts reasoning in max_tokens. The previous 1800-token total
+    # could truncate an offline long-dialogue review before its JSON verdict.
+    output_limit=8192 if getattr(provider,'cfg',{}).get('thinking')=='enabled' else 3000
     return (await generate(provider,ASSESSMENT_PROMPT,compact_evidence(payload),
-                           Verdict.model_json_schema(),Verdict,1800)).model_dump()
+                           Verdict.model_json_schema(),Verdict,output_limit)).model_dump()
 
 
 def load_suite():
