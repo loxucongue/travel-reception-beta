@@ -36,9 +36,10 @@ class Search(Arguments):
 
 class Read(Arguments):
     ids: list[str] = Field(min_length=1, max_length=12)
+    detail_level: Literal['overview','complete'] = Field('overview', description='Default overview returns identity, known structure, applicable rules, available fact dimensions and introduction packages. Choose dimensions for the current question; complete explicitly requests all public facts and daily detail. An overview does not answer factual questions by itself.')
     departure: date | None = Field(None, description='Optional exact date to check against each product documented operating conditions. Omit for an unspecified month; never invent a day. The check does not confirm inventory or a price.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
-        description='Optional exact available_dimensions keys from search. Empty reads full details; choose relevant keys for a focused question. Use itinerary only when day-by-day information is useful.')
+        description='Exact available_dimensions keys from search or overview. Nonempty selects those dimensions regardless of detail_level. Empty returns overview by default; use detail_level=complete when the whole record is needed. Use itinerary only when day-by-day information is useful.')
 
 
 class Compare(Arguments):

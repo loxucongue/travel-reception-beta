@@ -134,7 +134,10 @@ class CatalogService:
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
                 'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Compare the sourced planning_conditions with known customer constraints before recommending suitability. Empty condition lists mean unknown, not unrestricted; read details for other relevant dimensions. This search has not verified dates, inventory or transport connections.'}
 
-    def read(self, ids, dimensions=None, departure=None):
+    def read(self, ids, dimensions=None, departure=None, detail_level='complete'):
+        # Internal catalogue operations can require the complete public object.
+        # The Agent tool explicitly defaults to overview in its versioned schema.
+        if detail_level not in ('overview','complete'): raise ValueError('Unknown detail level')
         if not ids or len(ids) > 12: raise ValueError('Read 1..12 catalogue items')
         dimensions = dimensions or []
         if len(dimensions) > 12 or any(not isinstance(d,str) or not d for d in dimensions):
@@ -164,11 +167,25 @@ class CatalogService:
                         omitted.append(dimension)
                 item['omitted_dimensions']=omitted
                 item['reload_omitted']={'tool':'read_catalog','ids':[id],'dimensions':omitted}
-            if schedule_dimensions(entity) and (not dimensions or 'itinerary' in dimensions):
+            if schedule_dimensions(entity) and ('itinerary' in dimensions or not dimensions and detail_level=='complete'):
                 item['itinerary']=self.itinerary(id)
             if departure is not None:
                 from beta.operating_dates import check_operating_date
                 item['departure_check']=check_operating_date(item['operating_conditions'],departure)
+            if not dimensions and detail_level=='overview':
+                # This is a declared index, not an abbreviated answer or source
+                # fact selection. All approved dimensions remain retrievable.
+                keep={'id','kind','names','aliases','summary','supplier_id','destination_ids',
+                      'themes','evidence','source_version','duration_days','start_place','end_place',
+                      'independent_sale','combination','available_dimensions','available_introductions',
+                      'applicable_rules','structural_dimensions','related_routes','availability','departure_check'}
+                item={k:v for k,v in item.items() if k in keep}
+                item.update({'view':'overview','facts':[],
+                    'coverage':'Index only. Product facts, prices, materials and daily schedules were not loaded. Omission is not absence or exclusion. Read relevant available_dimensions before making specific claims; use present(kind=introduction) for the configured ordered package when appropriate.',
+                    'omitted_dimensions':available,
+                    'reload_omitted':{'tool':'read_catalog','ids':[id],'detail_level':'complete'}})
+            else:
+                item['view']='focused' if dimensions else 'complete'
             items.append(item)
         return {'status': 'success' if all(i in self.entities for i in ids) else 'insufficient_data',
                 'items': items,

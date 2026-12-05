@@ -48,6 +48,10 @@ async def main(args):
         if args.candidate:
             for key, body in candidate['skills'].items():
                 cfg['skills'][key]['instructions'] = body
+            for mode, names in candidate.get('core_skills', {}).items():
+                if mode not in cfg['modes'] or any(name not in cfg['skills'] for name in names):
+                    raise ValueError('Candidate core method must exist in this mode configuration')
+                cfg['modes'][mode]['core_skills'] = names
         return cfg
 
     def fingerprint():

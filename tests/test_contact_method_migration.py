@@ -26,7 +26,7 @@ def test_channel_knowledge_and_method_are_reachable_in_both_modes(snapshot, mode
     response=read_call(snapshot,'search_catalog',{'query':'wxid_','kinds':['knowledge']},mode=mode)
     assert response['status']=='success'
     assert response['matches'][0]['entity']['id']=='knowledge-contact-options'
-    details=read_call(snapshot,'read_catalog',{'ids':['knowledge-contact-options']},mode=mode)
+    details=read_call(snapshot,'read_catalog',{'ids':['knowledge-contact-options'],'detail_level':'complete'},mode=mode)
     facts={f['key']:f['value'] for f in details['items'][0]['facts']}
     assert facts['brand_name']=='China2Go'
     assert facts['contact_channels']==['LINE','微信','电话','WhatsApp','Email']
@@ -69,7 +69,7 @@ def test_model_can_read_policy_then_commit_sourced_contact_without_forced_handof
             self.step+=1
             assert 'contact-channel-method' in system
             if self.step==1:
-                yield {'type':'tool','id':'read','name':'read_catalog','arguments':json.dumps({'ids':['knowledge-contact-options']})}
+                yield {'type':'tool','id':'read','name':'read_catalog','arguments':json.dumps({'ids':['knowledge-contact-options'],'dimensions':['wechat_original_id','contact_channels']})}
             elif self.step==2:
                 assert 'wechat_original_id' in json.dumps(messages)
                 assert 'configured_rule_id' in json.dumps(messages)
