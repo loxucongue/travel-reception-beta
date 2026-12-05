@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-05T07:52:47.699160+00:00",
+  "objective_complete": false,
+  "local_candidate_commit": "c4db46e2a61e04a7e0fce58151de53601ee0631d",
+  "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
+  "items": [
+    {
+      "requirement": "Unified facts, scoped tools, introduction execution, focused context and feedback routing",
+      "state": "implemented_candidate_not_semantically_accepted",
+      "evidence": [
+        "implementation.html",
+        "business-coverage.html",
+        "historical-feedback-coverage.html",
+        "final-runner-verification.json"
+      ],
+      "limitation": "714 deterministic tests do not establish final Flash response quality"
+    },
+    {
+      "requirement": "Current 1.0 product and material migration",
+      "state": "source_and_reference_checks_complete_for_captured_scope",
+      "evidence": [
+        "source-freshness.json",
+        "material-freshness.json",
+        "material-mapping-freshness.json",
+        "material-reference-coverage.json"
+      ],
+      "limitation": "Engineering trial assumptions are not production business approval; no real pending tasks imported"
+    },
+    {
+      "requirement": "30-minute two-session/background stability",
+      "state": "local_postgres_synthetic_passed",
+      "evidence": [
+        "observation-final.json",
+        "observation-retry.json"
+      ],
+      "limitation": "Not actual Flash latency or target-server HTTP/SSE/load acceptance; two earlier failures retained"
+    },
+    {
+      "requirement": "Current operational explanation and prompts/tools/skills",
+      "state": "current_static_export_complete",
+      "evidence": [
+        "current-operation.html",
+        "current-operation.json",
+        "current-operation-verification.json"
+      ],
+      "limitation": "Shows current local candidate, not deployed runtime or real customer request"
+    },
+    {
+      "requirement": "Known failures and fixed complete-dialogue quality gate",
+      "state": "prepared_not_run_for_current_candidate",
+      "evidence": [
+        "known-failure-regression.json",
+        "final-acceptance-runner.html"
+      ],
+      "remaining": "8 exposed complete tapes / 85 customer inputs first; 53 independent scenarios / 103 planned runs, zero critical errors and independent review >=90%"
+    },
+    {
+      "requirement": "Real fact/method/memory learning before-after evaluation",
+      "state": "incomplete_requires_paid_flash",
+      "evidence": [
+        "learning-review.html",
+        "learning-introduction.html"
+      ],
+      "remaining": "Real candidate generation, both-version dialogues and independent review; synthetic workflow checks are insufficient"
+    },
+    {
+      "requirement": "All frozen real customer lifecycles",
+      "state": "incomplete",
+      "evidence": [
+        "remaining-population.json"
+      ],
+      "remaining": "1640 conversations; only 47 exact full source sequences recorded across historical candidates, not quality passes; 1593 not fully recorded"
+    },
+    {
+      "requirement": "Test-server deployment and entrypoint validation",
+      "state": "not_deployed_current_candidate",
+      "evidence": [
+        "public-preflight.json"
+      ],
+      "remaining": "Only after quality gates: remote fixed commit, backup, lock, rolling cutover and actual login/API/SSE/static plus related-site validation"
+    }
+  ],
+  "blocker": {
+    "kind": "authorized_paid_budget_insufficient",
+    "authorization": "private/lifecycle-budget-20261204.json",
+    "remaining_cny": 0.3275908000001664,
+    "configured_minimum_request_reservation_cny": 1,
+    "cost_records": 4986,
+    "jobs": 2275,
+    "new_paid_calls": 0,
+    "previous_additional_budget_question": "unanswered",
+    "repeated_across_goal_turns": true
+  },
+  "external_changes": {
+    "production_writes": 0,
+    "real_customer_messages": 0,
+    "test_server_deployment": false,
+    "owned_local_postgres_stopped": true
+  },
+  "next_action_when_authorized": "Recheck cumulative ledger and any pending reserves; freeze candidate; run known failures with Flash, stop on critical failure and analyze before extending to the fixed gate and population. Do not claim a new increment guarantees all remaining cases."
+}

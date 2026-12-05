@@ -1,0 +1,116 @@
+{
+  "synthetic_provider": true,
+  "database": {
+    "type": "PostgreSQL",
+    "database": "beta_observation",
+    "schema": "beta_observation_3de4cab8c60d4df5b0c2efc18f464d03",
+    "isolated": true,
+    "retained_for_review": true
+  },
+  "seconds_requested": 1800,
+  "source_commit": "3d20325da69ff7860ae7e16d507a41ac2305238e",
+  "release_digest": "3925020f6b4e132b274637f0377bdd59050cf930f8210aa999da3bce10e68af8",
+  "workload": "Two long sessions: actual catalogue read, comparison, quote, first-turn introduction; background summaries",
+  "complete": true,
+  "limitations": [
+    "Not real model quality or latency",
+    "Not public HTTP/SSE acceptance",
+    "Local isolated PostgreSQL, not target server resource acceptance"
+  ],
+  "elapsed_seconds": 1807.4529999999795,
+  "errors": [],
+  "submitted": 1063,
+  "terminal_counts": {
+    "cancelled": 526,
+    "completed": 1063
+  },
+  "automatic_summary_jobs": 526,
+  "no_lost_tasks": true,
+  "expected_terminal_states": true,
+  "duplicate_replies": false,
+  "completed_without_reply": [],
+  "introduction_count": 2,
+  "introductions_complete_once_per_session": true,
+  "max_running_reception": 2,
+  "max_running_background": 1,
+  "observed_two_plus_background": true,
+  "peak_rss_bytes": 158183424,
+  "peak_queued": 4,
+  "synthetic_latency_seconds": {
+    "50": 3.155999999959022,
+    "95": 4.203999999910593,
+    "99": 5.202999999979511
+  },
+  "passed": true,
+  "checked_at": "2026-12-05T07:45:59.342382+00:00",
+  "report_path": "private\\catalogue-observation-capacity-full-20261205\\report.json",
+  "report_sha256": "ae8ff947402c29083d74c732e17672219513a99b88458e9ebf14e6f1b3c4521b",
+  "runtime_files_changed": [],
+  "independent_database_counts": [
+    {
+      "kind": "reception",
+      "status": "completed",
+      "n": 886
+    },
+    {
+      "kind": "summary",
+      "status": "cancelled",
+      "n": 526
+    },
+    {
+      "kind": "summary",
+      "status": "completed",
+      "n": 177
+    }
+  ],
+  "pending_jobs_after_exit": 0,
+  "duplicate_reply_groups": 0,
+  "queue_windows": [
+    {
+      "start_minutes": 0,
+      "mean_queue": 1.295,
+      "max_queue": 3,
+      "mean_process_cpu_percent": 47.155
+    },
+    {
+      "start_minutes": 5,
+      "mean_queue": 1.584,
+      "max_queue": 3,
+      "mean_process_cpu_percent": 51.937
+    },
+    {
+      "start_minutes": 10,
+      "mean_queue": 1.551,
+      "max_queue": 3,
+      "mean_process_cpu_percent": 56.961
+    },
+    {
+      "start_minutes": 15,
+      "mean_queue": 1.477,
+      "max_queue": 3,
+      "mean_process_cpu_percent": 60.555
+    },
+    {
+      "start_minutes": 20,
+      "mean_queue": 1.994,
+      "max_queue": 4,
+      "mean_process_cpu_percent": 66.821
+    },
+    {
+      "start_minutes": 25,
+      "mean_queue": 1.731,
+      "max_queue": 4,
+      "mean_process_cpu_percent": 67.775
+    }
+  ],
+  "max_sample_gap_seconds": 4.811999999918044,
+  "last_sample_seconds": 1802.905999999959,
+  "accepted_local_synthetic_observation": true,
+  "public_or_real_flash_acceptance": false,
+  "paid_calls": 0,
+  "cleanup": {
+    "owned_local_postgres_stopped": true,
+    "retained_schema_and_data": true,
+    "other_services_modified": false
+  }
+}

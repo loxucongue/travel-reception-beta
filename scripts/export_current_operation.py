@@ -1,0 +1,102 @@
+"""Export the current trial configuration and contracts without model credentials."""
+import ast
+import hashlib
+import html
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from beta.catalog_actions import CONTRACTS,PURE_READS
+from beta.catalog_release import compile_catalog_release,default_configuration
+from beta.catalog_runtime import system_text
+from scripts.lifecycle_catalog import lifecycle_catalog
+
+
+def main():
+    graph,_=lifecycle_catalog()
+    cfg=default_configuration('current-operation-documentation');cfg['provider']='flash'
+    release=compile_catalog_release(cfg,graph,trial=True)
+    cfg=release['config']
+    tools={name:{'description':CONTRACTS[name][1],
+        'arguments':CONTRACTS[name][0].model_json_schema(),
+        'parallel_read':name in PURE_READS} for name in cfg['tools']}
+    files=['beta/catalog_runtime.py','beta/catalog_release.py','beta/catalog_actions.py',
+        'beta/catalog_execution.py','beta/context.py','beta/memory.py','beta/learning.py',
+        'beta/evaluation.py','beta/structured.py','beta/worker.py','beta/providers.py','beta/catalog.py']
+    prompt_sources={}
+    for filename in ['beta/memory.py','beta/learning.py','beta/evaluation.py','beta/structured.py']:
+        source=(ROOT/filename).read_text(encoding='utf8');tree=ast.parse(source)
+        statements=[]
+        for node in ast.walk(tree):
+            targets=node.targets if isinstance(node,ast.Assign) else [node.target] if isinstance(node,ast.AugAssign) else []
+            if any(isinstance(t,ast.Name) and t.id in ('system','prompt','ASSESSMENT_PROMPT') for t in targets):
+                statements.append({'line':node.lineno,'source':ast.get_source_segment(source,node)})
+        prompt_sources[filename]=sorted(statements,key=lambda x:x['line'])
+    document={'scope':'Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.',
+        'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        'authorized_model':'deepseek-flash','configuration':cfg,'tools':tools,
+        'static_system_prompts':{mode:system_text(release,mode,{}) for mode in cfg['modes']},
+        'background_prompt_source':prompt_sources,
+        'source_files':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files}}
+    output=ROOT/'docs/flash-hardening-20261205';output.mkdir(parents=True,exist_ok=True)
+    (output/'current-operation.json').write_text(json.dumps(document,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    def details(label,value):
+        return '<details><summary>'+html.escape(label)+'</summary><pre>'+html.escape(value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,indent=2))+'</pre></details>'
+    descriptions={'calculate_dates':'计算日期间隔或前后推日期，不替客户决定出发日。',
+        'check_plan':'核对参考方案的时长、衔接和已知条件，列出资料缺项。',
+        'compare_options':'比较客户关注的差异，分别返回共有、不同和未知资料。',
+        'handoff':'记录演练交接和必要的对客说明，停止后续自动动作，不发送真实顾问通知。',
+        'load_skill':'读取适用接待方法，产品事实仍从产品库查询。',
+        'present':'展示推荐、比较、方案或有序图文介绍；保存实际展示进度。',
+        'quote':'按适用人数、日期和团型计算；参考价格和待确认条件独立显示。',
+        'read_catalog':'读取所需产品/服务事实、适用范围、来源与未知项。',
+        'read_history':'读取本会话较早原话，不能跨客户查询，也不把旧AI答复当产品依据。',
+        'revise_plan':'建立或局部修改参考方案，不等同于订位或承诺组合可售。',
+        'schedule_followup':'安排后续评估时机；到期仍由模型判断是否值得跟进。',
+        'search_catalog':'从模糊或明确需求寻找目的地、体验、模块、线路和知识候选。',
+        'update_communication':'记录已邀请、拒联、已提供联系方式等沟通变化及依据。',
+        'update_trip':'保存带客户原话依据的需求、未定信息和更正。',
+        'wait':'结束当前主动动作并等待，不强制追加一句邀联。'}
+    assert set(descriptions)==set(tools)
+    rows=''.join('<tr><td><code>'+html.escape(name)+'</code></td><td>'+html.escape(descriptions[name])+'</td><td>'+('独立只读，可并行' if item['parallel_read'] else '由会话执行器处理；写入按序校验')+'</td></tr>' for name,item in tools.items())
+    page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>当前接待如何运行</title>
+<style>body{font:16px/1.8 system-ui;background:#f4f6fa;color:#23344a;margin:0}main{max-width:1100px;padding:30px;margin:auto;background:white}h1,h2{line-height:1.45}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d4deea;padding:10px;vertical-align:top;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:16px;font-size:13px}details{margin:15px 0}summary{cursor:pointer;font-weight:600}aside{background:#fff3d6;padding:16px}a{color:#165ca5}@media(max-width:700px){main{padding:16px}table{display:block;overflow:auto}}</style><main>
+<h1>当前AI如何接待：一个主循环，按需调用能力</h1><p>2026-12-05 · 当前本地Beta候选说明。不是线上已部署版本，也不是Flash效果已通过的证明。</p>
+<aside>主接待、摘要、学习、评分均限定DeepSeek Flash。项目宪法与部署规范是开发约束，不整篇注入对客提示。模拟测试只验证执行，真实模型效果须另行验收。</aside>
+<h2>用一位客户串起来</h2><p>以下是解释实现方式的示例路径，不是已经通过的真实对话：客户说“想了解桃花11日，我们两位，日期还没定”。</p>
+<ol><li><strong>保存原话并建立本轮任务。</strong>保留消息ID、会话版本与发布版本。客户补话或顾问接管后，旧执行结果必须重新核对权限和版本。</li>
+<li><strong>准备Flash输入。</strong>组合身份与目标、服务模式、有效规则、基础技能、最近对话、带来源的需求、已展示与联系方式状态，以及仍适用的已查资料。不会先让另一个模型固定分类一遍。</li>
+<li><strong>Flash决定下一步。</strong>它可以直接回答，也可以查桃花11日详情。需要额外接待方法时调用load_skill；不要求每条消息先加载全部技能。</li>
+<li><strong>程序执行模型选择的能力。</strong>read_catalog返回资料、适用范围与未知项；若需要了解日期区间报价，quote按配置计算。日期未定保持未定，不替客户选一天。</li>
+<li><strong>Flash读工具结果后继续判断。</strong>确实需要完整介绍时选择present的introduction；程序按顺序展示图文并保存完成进度。仅询价或比较时，模型可先回答局部问题。</li>
+<li><strong>继续咨询与邀联。</strong>模型结合问题、顾虑和已邀请记录，说明可提供的具体帮助，判断是否邀请联系方式。拒绝换平台后仍可正常回答。推荐线路不是报名，提供联系方式也不是已经加上好友。</li>
+<li><strong>保存已完成结果。</strong>更新需求须引用客户原话；回答和工具执行分别记录。长对话摘要放后台，客户已更正导致版本变化时，过期摘要不能覆盖新状态。</li></ol>
+<p>模型调用次数随任务变化：可以一次直接答复，也可能查资料后再调用一次，复杂任务可继续调用工具。没有固定“第一次分类、第二次回答”的流水线。记录输入、输出、工具、依据及必要说明，不要求保存完整内部思考过程。</p>
+<h2>上下文如何保存和压缩</h2><table><tr><th>内容</th><th>当前处理</th></tr>
+<tr><td>原始历史</td><td>数据库完整保留；本轮默认提供最近40条原始消息，早期内容可通过read_history分页读取。历史助手说过的话不是产品事实依据。</td></tr>
+<tr><td>客户需求与沟通状态</td><td>人数、日期范围、偏好、未定、更正与来源分开；已邀请、拒联、提供联系方式、确认加上及人工控制独立记录。</td></tr>
+<tr><td>资料缓存</td><td>按当前问题及版本恢复可用查询结果，正文容量16000字符。比较结果保留关键共有/差异、未知与依据；省略逐日细节时给出重查入口。该容量不是整轮模型输入长度。</td></tr>
+<tr><td>摘要</td><td>累计40条消息后具备生成条件，距上次摘要至少增加20条才安排。只总结客户原话，保留来源；新消息和需求更正优先。摘要无法替代报价、实际展示或交接记录。</td></tr>
+<tr><td>执行记录</td><td>图文介绍、报价、参考方案、联系与交接按实际提交记录读取；不靠模型自称“已经发过”确认完成。</td></tr></table>
+<h2>产品与规则怎样配置</h2><p>目的地、体验、模块、标准线路、价格、素材和介绍包是资料对象，不是一条线路一个工具。线路保存供应商/版本、模块关联、带来源事实、范围和未知项；价格独立保存币种、计价单位、日期/人数/团型条件、计算及参考价待确认项；介绍包保存有序文字事实引用与图片引用。</p>
+<p>全局、供应商、地区、产品及服务模式条件编入同一冻结发布版本。模型判断自然语言是否适用，程序执行明确权限、范围、有效价格、版本与计算。冲突需要审核，不能靠文档先后顺序静默覆盖。语言影响表达，不自动切换销售/原平台模式，也不能据语言推断国籍或导游服务语言。</p>
+<h2>有哪些工具与技能</h2>'''
+    page+=f'<p>当前默认启用{len(tools)}个通用工具、{len(cfg["skills"])}项基础技能；本次配置另有{len(cfg.get("scoped_methods",{}))}项限定范围方法。数量不是效果指标。</p>'
+    page+='<table><tr><th>工具</th><th>实际契约说明</th><th>执行方式</th></tr>'+rows+'</table>'
+    page+=details('基础技能完整正文',cfg['skills'])+details('限定范围方法',cfg.get('scoped_methods',{}))
+    page+='''<h2>完整提示与技术配置</h2><p>下面直接来自当前配置及提示构造函数，不是重新编写的一套话术。静态版本未放入真实客户上下文；后台提示以源码表达式显示，实际执行还会附带输入、字段结构及校验反馈。</p>'''
+    for mode,prompt in document['static_system_prompts'].items():page+=details(mode+'模式：静态系统提示',prompt)
+    page+=details('完整配置（无模型密钥）',cfg)+details('工具参数结构',tools)+details('摘要、学习与评测提示来源',prompt_sources)
+    page+='''<h2>业务反馈怎样改进</h2><p>业务维护产品事实、权益、适用范围、介绍顺序、素材及接待方法；管理员维护模式和执行权限。标注会冻结当时版本：资料错误形成对应事实候选，方法问题修订技能/案例，上下文和程序缺陷形成开发任务。候选先测试、再人工审核发布，旧版本保留；不能将一次差评直接变成全局禁止句。</p>
+<p>目前程序、资料、图文与后台执行已有免费验证。新候选的完整Flash回答效果、三类运营学习的真实模型前后对照、1640条生命周期全量及测试服务器发布仍未完成。当前0.33元左右余额不足以启动完整付费验收。</p>
+<p><a href="current-operation.json">机器可读配置、完整契约与源码哈希</a> · <a href="../flash-hardening-plan-20261204.html">阶段计划</a> · <a href="observation-final.json">本地30分钟运行证据</a></p></main></html>'''
+    (output/'current-operation.html').write_text(page,encoding='utf8')
+    assert set(tools)==set(cfg['tools']) and len(document['static_system_prompts'])==len(cfg['modes'])
+    print(json.dumps({'tools':len(tools),'skills':len(cfg['skills']),'scoped_methods':len(cfg.get('scoped_methods',{})),
+        'paid_calls':0,'output':str(output/'current-operation.html')},ensure_ascii=False))
+
+
+if __name__=='__main__':main()
