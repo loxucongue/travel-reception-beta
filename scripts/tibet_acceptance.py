@@ -122,8 +122,20 @@ async def run(args):
     from scripts.lifecycle_catalog import lifecycle_catalog
     graph,source_manifest=lifecycle_catalog()
     suite=final_suite(graph)
+    selected=set(getattr(args,'case',None) or [])
+    if selected:
+        unknown=selected-{c['id'] for c in suite}
+        if unknown:raise ValueError('Unknown diagnostic cases: '+', '.join(sorted(unknown)))
+        suite=[c for c in suite if c['id'] in selected]
+    cfg=default_configuration('current-final-acceptance');cfg['provider']='flash'
+    cfg['policy']['budget_closing_response']=getattr(args,'budget_closing_response',False)
+    if getattr(args,'max_rounds',None) is not None:cfg['policy']['max_rounds']=args.max_rounds
+    from beta.config import Policy
+    cfg['policy']=Policy.model_validate(cfg['policy']).model_dump(mode='json')
     budget=budget_state(args.budget_file)
     manifest={'kind':'current-catalogue-final-acceptance','authorized_model':'deepseek-flash',
+        'scope':'diagnostic_subset' if selected else 'full_matrix',
+        'execution_policy':cfg['policy'],
         'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,
         'catalogue_digest':digest(graph.model_dump(mode='json')),
         'suite_digest':digest(suite),'runtime':fingerprint(),'budget':budget,
@@ -156,13 +168,12 @@ async def run(args):
     judge={**flash,'thinking':args.judge_thinking}
     if args.judge_thinking=='enabled':judge['reasoning_effort']='low'
     os.environ['MODEL_PROFILES']=json.dumps({'flash':flash,'judge':judge})
-    cfg=default_configuration('current-final-acceptance');cfg['provider']='flash'
     snapshot=compile_catalog_release(cfg,graph,trial=True)
     if args.resume:
         if len(args.resume)!=32 or any(c not in '0123456789abcdef' for c in args.resume):
             raise ValueError('Invalid evaluation ID')
         receipt=json.loads((output/(args.resume+'.json')).read_text(encoding='utf8'))
-        for key in ('catalogue_digest','suite_digest','runtime','thinking','judge_thinking','temperature'):
+        for key in ('catalogue_digest','suite_digest','runtime','thinking','judge_thinking','temperature','execution_policy','scope'):
             if receipt[key]!=manifest[key]:raise ValueError('Candidate or matrix changed; create a new evaluation')
         if receipt['model_spec']!=snapshot['model_spec'] or receipt['judge_model_spec']!=public_profile('judge'):
             raise ValueError('Model settings changed; create a new evaluation')
@@ -207,5 +218,8 @@ if __name__=='__main__':
     parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
     parser.add_argument('--judge-thinking',choices=['enabled','disabled'],default='disabled')
     parser.add_argument('--temperature',type=float,default=None)
+    parser.add_argument('--case',action='append',help='Explicit diagnostic subset; never reported as full-matrix acceptance')
+    parser.add_argument('--budget-closing-response',action='store_true',help='Isolated trial of a tool-free final response; production default stays disabled')
+    parser.add_argument('--max-rounds',type=int,choices=range(1,9),help='Explicit diagnostic round budget, frozen with the candidate')
     parser.add_argument('--budget-file',type=Path,default=ROOT/'private/lifecycle-budget-20261204.json')
     asyncio.run(run(parser.parse_args()))

@@ -36,7 +36,8 @@ def setup(tmp_path,monkeypatch):
     async def evaluate(store,jid):
         import beta.evaluation as module
         cases=module.load_suite()
-        assert len(cases)==3 and {c.get('route_id') for c in cases if c.get('route_id')}=={'route-a','route-b'}
+        expected=set(args.case) if getattr(args,'case',None) else {'core','current-route-route-a','current-route-route-b'}
+        assert {c['id'] for c in cases}==expected
         with store() as db:
             job=db.get(Job,jid);release=db.get(Record,job.payload['release_id'])
             assert release.payload['model_spec']['model']=='deepseek-flash'
@@ -90,3 +91,26 @@ def test_running_evaluation_prevents_competing_batch(setup):
     args.run=True
     with pytest.raises(ValueError,match='Another evaluation'):asyncio.run(runner.run(args))
     assert calls==['environment']
+
+
+def test_diagnostic_subset_and_round_policy_are_frozen(setup):
+    root,sessions,calls,args,_=setup
+    args.run=True;args.case=['core'];args.max_rounds=1;args.budget_closing_response=True
+    asyncio.run(runner.run(args));jid=calls[-1]
+    receipt=json.loads((root/f'private/final-flash-acceptance/{jid}.json').read_text())
+    assert receipt['scope']=='diagnostic_subset' and receipt['independent_scenarios']==1
+    assert receipt['runs']==3
+    assert receipt['execution_policy']['max_rounds']==1
+    with sessions() as db:
+        release=db.get(Record,db.get(Job,jid).payload['release_id'])
+        assert release.payload['config']['policy']==receipt['execution_policy']
+    args.run=False;args.resume=jid;args.budget_closing_response=False
+    with pytest.raises(ValueError,match='matrix changed'):asyncio.run(runner.run(args))
+    assert runner.default_configuration('test')['policy']['budget_closing_response'] is False
+
+
+def test_unknown_subset_stops_before_credentials(setup):
+    _,_,calls,args,_=setup
+    args.run=True;args.case=['misspelled']
+    with pytest.raises(ValueError,match='Unknown diagnostic'):asyncio.run(runner.run(args))
+    assert calls==[]
