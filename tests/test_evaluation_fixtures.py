@@ -32,6 +32,9 @@ def test_judge_receives_same_public_service_context_without_unretrieved_facts():
             assert 'INTERNAL_VALUE_NOT_READ' not in messages[0]['content']
             assert 'PUBLIC_FACT_NOT_READ' not in messages[0]['content']
             assert data['release_digest']==snapshot['digest']
+            methods=data['configured_method_context']['methods']
+            assert [m['name'] for m in methods]==['consultation']
+            assert methods[0]['instructions']==snapshot['config']['skills']['consultation']['instructions']
             yield {'type':'text','text':json.dumps({'acceptable':True,'critical_failure':False,
                 'evidence':[],'explanation':'Context plumbing only; not a real quality verdict'})}
     asyncio.run(assess_case(Judge,'test',case,{},[],snapshot))

@@ -14,7 +14,7 @@ from beta.db import Record, Job, put, uid
 from beta.catalog_runtime import prompt
 from beta.config import digest
 from beta.evaluation import ASSESSMENT_PROMPT
-from beta.evaluation_evidence import assessment_view
+from beta.evaluation_evidence import assessment_view, configured_methods
 from beta.evaluation_review import DialogueReview, REVIEW_METHOD, validate_review, review_verdict
 from beta.evidence_projection import compact_evidence
 from beta.providers import Provider, public_profile
@@ -42,7 +42,8 @@ async def main(args):
             inputs.append({'source_result_id':rid,'source_digest':digest(case),'mode':session.payload['mode'],
                 'old_assessment':case['model_assessment'],'view':assessment_view(case['dialogue']),
                 'fixture':case['fixture'],'release_digest':snapshot['digest'],
-                'reception_context':prompt(snapshot,session.payload['mode'])})
+                'reception_context':prompt(snapshot,session.payload['mode']),
+                'configured_method_context':configured_methods(snapshot,session.payload['mode'],case['dialogue'])})
     receipt={'id':uid(),'budget_before':budget,'model_spec':public_profile('flash'),
         'review_code_sha256':hashlib.sha256((ROOT/'beta/evaluation_review.py').read_bytes()).hexdigest(),
         'inputs':[{'source_result_id':x['source_result_id'],'source_digest':x['source_digest']} for x in inputs],

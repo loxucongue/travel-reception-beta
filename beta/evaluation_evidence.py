@@ -12,6 +12,28 @@ RETRIEVAL = {'search_catalog', 'read_catalog', 'compare_options'}
 CALCULATION = {'quote', 'calculate_dates', 'check_plan'}
 
 
+def configured_methods(snapshot, mode, outputs):
+    """Recover frozen guidance for offline review, never trust copied tool prose.
+
+    This is the union of methods enabled by the mode and observed successful
+    calls. It is not product evidence or an assertion about initial activation.
+    """
+    from beta.catalog_runtime import system_context
+    tools=[];loads=[]
+    for turn in outputs:
+        for call in turn.get('tool_evidence',[]):
+            if (call.get('result') or {}).get('status')!='success':continue
+            name=call.get('name')
+            if name not in tools:tools.append(name)
+            if name=='load_skill' and isinstance(call.get('arguments'),dict):
+                loads.append({'tool':name,'arguments':deepcopy(call['arguments']),
+                              'result':{'status':'success'}})
+    methods,_=system_context(snapshot,mode,{'retrieved_evidence':{
+        'release_digest':snapshot['digest'],'successful_tools':tools,'sources':loads}})
+    return {'methods':methods,
+        'scope':'Frozen configured guidance applicable to the mode or selected by successful tools in this replay. This union is not a claim all methods were active from the first turn. Judge business delivery against the actual guest need and execution records, including legitimate partial or interrupted work. Guidance does not establish product facts or prove compliance.'}
+
+
 def assessment_view(outputs):
     dialogue, records, seen = [], [], {}
     customer_turn=0

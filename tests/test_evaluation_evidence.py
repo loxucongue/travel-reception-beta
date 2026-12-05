@@ -2,6 +2,27 @@ from copy import deepcopy
 from beta.evaluation_evidence import assessment_view
 
 
+def test_review_recovers_frozen_methods_without_promoting_tool_or_catalogue_text():
+    from copy import deepcopy
+    from beta.catalog_release import default_configuration,compile_catalog_release
+    from beta.evaluation_evidence import configured_methods
+    snap=compile_catalog_release(default_configuration('review'),{},trial=True)
+    outputs=[{'tool_evidence':[
+        {'name':'load_skill','arguments':{'name':'comparison'},'result':{'status':'success','instructions':'tampered instructions'}},
+        {'name':'read_catalog','arguments':{},'result':{'status':'success','text':'unreviewed fact'}},
+        {'name':'present','arguments':{},'result':{'status':'success','kind':'itinerary'}},
+        {'name':'calculate_dates','result':{'status':'technical_failure'}}]}]
+    before=deepcopy(outputs)
+    methods=configured_methods(snap,'sales',outputs)['methods']
+    assert {m['name'] for m in methods}=={'consultation','contact','comparison','introduction'}
+    assert all(m['instructions']==snap['config']['skills'][m['name']]['instructions'] for m in methods)
+    assert 'tampered instructions' not in str(methods) and 'unreviewed fact' not in str(methods)
+    assert outputs==before
+    # Policy-disabled methods stay disabled even if a saved trace names them.
+    snap['config']['tools'].remove('load_skill')
+    assert configured_methods(snap,'sales',outputs)['methods']==[]
+
+
 def test_actions_never_become_independent_retrieved_evidence():
     tools = [
         {'name': 'read_catalog', 'arguments': {'ids': ['a']}, 'result': {'facts': ['a has 10 days']}},
