@@ -81,6 +81,21 @@ def test_material_pixels_and_associations_are_preserved(reviewed):
     assert new['evidence'][:-1]==old['evidence']
 
 
+def test_ali_accommodation_exception_is_part_of_the_same_public_claim(reviewed):
+    graph,manifest,service=reviewed
+    facts=service.read(['tibet_ali_15d'],['accommodation'])['items'][0]['facts']
+    assert len(facts)==1
+    decision=next(d for d in manifest['claim_review']['decisions']
+        if d.get('product_id')=='tibet_ali_15d' and d['new_fact']['key']=='accommodation')
+    assert facts[0]['value']==decision['new_fact']['value']
+    assert len(decision['originals'])==5
+    intro=service.introduce(['tibet_ali_15d'])
+    assert any(item.get('value')==facts[0]['value'] for item in intro['items'])
+    # No other product inherits this supplier/product exception.
+    for product in ('peach_11d_2027','peach_9d_2027'):
+        assert facts[0]['id'] not in {f['id'] for f in service.read([product])['items'][0]['facts']}
+
+
 @pytest.mark.parametrize('change',['hash','duplicate','scope','date','empty'])
 def test_invalid_review_is_atomic(monkeypatch,change):
     # Reconstruct the pre-review graph without changing source files.

@@ -313,6 +313,35 @@
           "sha256": "6cb9cef48274528b89d26e0ecf17535277bf05475bd403c4581039949cb0b6a0"
         }
       ]
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "id": "tibet_ali_15d:reviewed:accommodation:complete",
+      "key": "accommodation",
+      "value": "轉山D7住止熱寺多人間，當晚沒有供氧；本線不是全程供氧或全程單間。其餘住宿資料安排供氧酒店，日喀則升級一晚希爾頓；珠峰段安排帶獨立衛浴與供氧的絨布旅館，房源須確認。具體房型及變更按該日期安排確認。",
+      "reason": "測試資料歸一：將住宿總述、D7例外與重複介紹合併為同一個有範圍的事實；介紹與答疑引用同一條，保留原始資料及來源，不新增供氧性能、可售庫存或單間保證。",
+      "sources": [
+        {
+          "id": "tibet_ali_15d.accommodation-0",
+          "sha256": "8f4be5bf3ca8029b575dbee96e97dd130cf66c12413593c4a634f78b12bb8b17"
+        },
+        {
+          "id": "tibet_ali_15d.accommodation-1",
+          "sha256": "e79e9dc9cfc620f1ea01549ab7b5c06853e4dece9eae32959b925b96072616b8"
+        },
+        {
+          "id": "tibet_ali_15d.accommodation-2",
+          "sha256": "46e4dc98a30089b59663619681975b9ca2f003809569d44de73e7e316aa3dfbd"
+        },
+        {
+          "id": "tibet_ali_15d.accommodation-3",
+          "sha256": "aff9194566bc20e5d135c26676efaf5535dac990565e83f50fd2edd67a3d5213"
+        },
+        {
+          "id": "tibet_ali_15d-intro-accommodation",
+          "sha256": "f4a91d41b9b027f7a95f28b0d5891adfcb28e655ada8abe3710138931febc201"
+        }
+      ]
     }
   ],
   "materials": [

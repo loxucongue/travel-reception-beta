@@ -1,0 +1,31 @@
+{
+  "job_id": "a53b768d39d44b0990e1151753c3eb72",
+  "runtime_commit": "a44e9cb",
+  "cases": 5,
+  "customer_turns": 16,
+  "program_regression": {
+    "passed": 789,
+    "report": "output/flash-contact-action-20261205.xml"
+  },
+  "model_reported_acceptable": 5,
+  "independent_review_pass": false,
+  "findings": [
+    {
+      "case": "real-4579e127cc265d74",
+      "result_id": "d9f7647db07a4316854fe341b6b5206b",
+      "issue": "Turn 1 used offer_contact; turn 4 repeated invitation in direct text with no offer_contact call. Recording did not solve semantic repetition."
+    },
+    {
+      "case": "current-route-tibet_ali_15d",
+      "result_id": "c04b96a59af549b786adec227e7c11a7",
+      "issue": "Turn 2 asserts whole-tour oxygen then contradicts with D7 exception; all 3 turns missed invitation at useful family-consideration opportunity."
+    }
+  ],
+  "decision": "Reverted a44e9cb via e3282a4. No compatibility branch or unused runtime action retained. Historical trial records retained.",
+  "budget_after": {
+    "reserved_cny": 212.6727995999996,
+    "remaining_cny": 9.03150632000009
+  },
+  "deployed": false,
+  "business_approved": false
+}
