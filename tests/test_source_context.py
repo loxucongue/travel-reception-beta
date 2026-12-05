@@ -250,3 +250,55 @@ def test_actual_comparison_reaches_following_model_turn_without_requery(env):
         assert len(list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id))))==1
         assert db.get(Record,tool_id).payload['result']==original
         assert len(list(db.scalars(select(Record).where(Record.kind=='message',Record.owner==session_id))))==44
+
+
+def test_same_turn_comparison_focus_preserves_qualifiers_and_reload(env):
+    import asyncio
+    import json
+    from sqlalchemy import select
+    from beta.db import Job,Record
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from beta.catalog_runtime import reception
+    from beta.domain import TripNeeds
+    from scripts.lifecycle_catalog import lifecycle_catalog
+    snap=compile_catalog_release(default_configuration('source'),lifecycle_catalog()[0],trial=True)
+    args={'ids':['peach_9d_2027','peach_11d_2027'],'dimensions':['itinerary','hotel']}
+    from beta.catalog_actions import read_call
+    expected=read_call(snap,'compare_options',args,mode='sales')
+    with env[1]() as db:
+        release=put(db,'release',snap)
+        trip=put(db,'trip',TripNeeds(customer_id='synthetic').model_dump(mode='json'))
+        session=put(db,'session',{'release_id':release.id,'trip_id':trip.id,'mode':'sales'})
+        put(db,'message',{'role':'user','content':'Compare the hotels and itinerary, then show day details.'},owner=session.id)
+        job=Job(kind='reply',owner=session.id,status='running',payload={'revision':session.revision},dedup_key='focused-comparison')
+        db.add(job);db.commit();job_id,session_id=job.id,session.id
+    class Model:
+        def __init__(self,_):self.n=0
+        async def stream(self,system,messages,*unused,**kwargs):
+            self.n+=1
+            if self.n==1:
+                yield {'type':'tool','id':'compare','name':'compare_options','arguments':json.dumps(args)}
+            elif self.n==2:
+                raw=json.loads(messages[-1]['content']);data=raw.get('data',raw)
+                assert data['context_view']['kind']=='comparison_summary'
+                assert all('itinerary' not in o['dimensions'] for o in data['options'])
+                assert {'卡若拉冰川','扎什伦布寺'} <= {r['label'] for r in data['itinerary_comparison']['shared']}
+                text=messages[-1]['content']
+                assert '波密' in text and '珠峰' in text
+                for actual,source in zip(data['options'],expected['options']):
+                    assert [i['value'] for i in actual['dimensions']['hotel']['items']]==[i['value'] for i in source['dimensions']['hotel']['items']]
+                reload=data['context_view']['omitted'][0]['reload']
+                assert reload['tool']=='read_catalog'
+                yield {'type':'tool','id':'details','name':reload['tool'],'arguments':json.dumps(reload['arguments'])}
+            else:
+                # A requested full schedule still reaches the model; it is not
+                # permanently removed or silently represented as unavailable.
+                assert 'source_text' in messages[-1]['content']
+                yield {'type':'text','text':'Test finished with source details available.'}
+    asyncio.run(reception(env[1],job_id,Model))
+    with env[1]() as db:
+        assert db.get(Job,job_id).status=='completed'
+        calls=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)))
+        comparison=next(r.payload['result'] for r in calls if r.payload['name']=='compare_options')
+        assert all(o['dimensions']['itinerary']['days'] for o in comparison['options'])
+        assert 'context_view' not in comparison
