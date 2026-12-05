@@ -1,0 +1,24 @@
+{
+  "job_id":"27d4e83652aa415f98106d6b492baa51",
+  "candidate_id":"89ce4afa1d9e4bab9e96ab3a9b3bd489",
+  "release_id":"9c403a9342854dc8af6535c93cc3e77c",
+  "runtime_commit":"d97da23",
+  "scope":"Five complete-dialogue probes, one repetition. One actual seven-turn customer tape (#1270), one three-turn current-product rehearsal, and three two-turn language/service-mode cases. Not five real customers or whole-population acceptance.",
+  "customer_turns":16,
+  "automatic_acceptable":5,
+  "independent_gate_passed":false,
+  "method_activation_verified":true,
+  "effective_method":"candidate_89ce4afa1d9e4bab9e96ab3a9b3bd489, sales core contact replacement",
+  "cases":[
+    {"result_id":"8a7935b6a9284c6ca0f315d1f80a19b0","case":"real-4579e127cc265d74","source_conversation":1270,"finding":"First, second and fourth customer responses all invite a contact without the customer reopening the contact topic. The first useful introduction and subsequent service work, but the learned method has not reliably controlled repeated invitations. Final decision not to travel is respected.","judge_disagreement":"The judge described one invitation, overlooking the earlier two. Preserve its original verdict; do not treat it as business acceptance."},
+    {"result_id":"84dc9d93146140b1ab855deeacb4b44a","case":"current-route-tibet_ali_15d","finding":"36 ordered introduction items completed. One invitation after the accommodation/cost explanation; no repeated invitation on family discussion. Communication timing improves in this case. The same accommodation response still opens with all-trip oxygen hotels then says day seven has no oxygen; this wording needs revision, so this is not overall product acceptance."},
+    {"result_id":"269f2c2259be43ea8f688702520eb731","case":"tibet-en-16","finding":"Existing customer-provided WeChat is acknowledged; no pressure after family discussion. The original-ID/QR distinction should still be checked against the fixture identifier and product contact evidence, rather than accepted merely because the judge says so."},
+    {"result_id":"5b59f9f99f6d4751a51c500438e5e46b","case":"tibet-zh-17","finding":"Explicit platform preference respected. Breakfast question asks for the relevant product and does not invent one blanket inclusion."},
+    {"result_id":"6dd5604616ef42cfa4bee56020f8f71c","case":"tibet-en-17","finding":"Explicit platform preference respected in English; product-specific breakfast details remain unconfirmed rather than invented."}
+  ],
+  "cost":{"reserved_before_cny":202.63733975999963,"reserved_after_cny":204.01216783999968,"increment_cny":1.37482808000005,"authorization_remaining_cny":17.692138080000007},
+  "diagnosis":"Candidate replacement is actually active, so this is not a missing configuration installation. A short-case improvement did not generalize to the seven-turn history. Customer communication preferences are stored separately, while prior assistant invitations are mainly inferred from history; any new execution-state design must preserve the distinction between planned and delivered actions and must not use keyword detection.",
+  "published":false,
+  "production_writes":0,
+  "customer_messages":0
+}

@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-05T15:07:10.903372+00:00",
+  "status": "experimental_not_integrated",
+  "scope": "Re-score frozen complete dialogues using deepseek-flash; does not regenerate or filter customer replies",
+  "cases": [
+    {
+      "source": "fda505efed7c4e34ad92bc0b06e285fd",
+      "result": "Correctly identifies second-turn redundant invitation missed by old judge"
+    },
+    {
+      "source": "8a7935b6a9284c6ca0f315d1f80a19b0",
+      "result": "First attempt fails exact-quote validation, retained as incomplete; retry with precise diagnostics correctly locates invitations in steps 1,2,4"
+    },
+    {
+      "source": "667d33c85c024e878514b7700985a424",
+      "result": "Still incorrectly accepts shared Hilton scope; overall false verdict came from harmless uncertainty notes, not detection of actual flaw"
+    },
+    {
+      "source": "5b59f9f99f6d4751a51c500438e5e46b",
+      "result": "Contact handling and unknown breakfast are appropriate; current aggregation incorrectly treats normal unknown as failure"
+    }
+  ],
+  "receipts": [
+    "private/structured-review-d0b3b0d04a6f479c8fb4c17e6d4c43b9.json",
+    "private/structured-review-dfd3ed080a844081b8a1b341ee258ce4.json"
+  ],
+  "deterministic_tests": 10,
+  "next": "Keep as experimental offline review helper. Still misses some material qualifications; do not substitute its verdict for independent review.",
+  "business_approved": false,
+  "published": false,
+  "aggregation_fix": "Normal remaining uncertainty no longer automatically fails a dialogue; actual issues must be recorded as step findings. Tested offline; the previous real outputs are not rewritten or re-labelled."
+}

@@ -1,5 +1,6 @@
 {
-  "candidate_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+  "candidate_commit": "073423bf3c854057b284a7d65e4e7923c7daa31b",
+  "checked_at": "2026-12-05T15:39:12.195041+00:00",
   "source_files": [
     {
       "path": "beta/catalog_runtime.py",
@@ -50,9 +51,9 @@
       "matches": true
     }
   ],
-  "checked_at": "2026-12-05T14:19:23.508151+00:00",
-  "scope": "Static local export; not deployed",
+  "scope": "Static local export and links; not deployed",
   "tools": 15,
   "skills": 6,
-  "paid_calls": 0
+  "paid_calls": 0,
+  "html_relative_links_valid": true
 }

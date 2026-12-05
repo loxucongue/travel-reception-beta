@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-05T15:13:16.092400+00:00",
+  "job_id": "d70e3787912b41cdad7dafd5d4ce0bea",
+  "runtime": "c09a491",
+  "experiment": "Remove duplicate invitation timing prose from identity and sales goal; retain reviewed contact skill as timing owner. Candidate configuration only.",
+  "completed_cases": 2,
+  "customer_turns": 10,
+  "gate_passed": false,
+  "finding": "Full #1270 seven-turn tape has no invitation at all, including detailed itinerary and consideration/companion phase. Not accepted merely because repetition disappeared. Price table column mixes four-person private service with other group sizes and requires source review.",
+  "disposition": "Stop expansion at case boundary; do not publish or replace default configuration. No fixed keywords or response editing used.",
+  "cost_before_cny": 209.04064695999955,
+  "cost_after_cny": 210.2025828799995,
+  "remaining_cny": 11.501723040000172
+}

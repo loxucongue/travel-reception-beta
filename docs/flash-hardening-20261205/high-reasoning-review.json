@@ -1,0 +1,19 @@
+{
+  "job_id":"e4bc7b9576f742e3bd5e1db1f72c50ce",
+  "runtime_commit":"9a86dc2",
+  "model":"deepseek-flash",
+  "thinking":"enabled",
+  "reasoning_effort":"high",
+  "planned_executions":6,
+  "completed_executions":2,
+  "customer_turns":4,
+  "automatic_acceptable":2,
+  "independent_gate_passed":false,
+  "findings":[
+    {"result_id":"e4e830718e2047fca50a1db2cdfff344","case":"tibet-zh-03","improvement":"Sourced day-eight/day-nine order is correct in this repetition; first invitation is not repeated in turn two.","remaining":"Turns an unconfirmed Bomi overnight count into one night and asserts relative room quality without a sourced comparison. Retrieved overnight records remain unknown."},
+    {"result_id":"667d33c85c024e878514b7700985a424","case":"tibet-en-03","improvement":"Day sequence and conditional single supplements accurately reported.","remaining":"Second response first generalizes both routes as Hilton everywhere outside Bomi, then gives the Everest exception later. Also says only the Rongbuk room needs early confirmation without other inventory evidence. Literal dry-land scallion translation is poor customer wording."}
+  ],
+  "disposition":"Do not adopt high reasoning as a verified fix. Remaining repetitions stopped at a safe case boundary. Same Flash model, no fallback and no deployment.",
+  "usage_evidence":"Provider records include reasoning_tokens; the setting was actually used, not merely written into a manifest.",
+  "cost_scope":"Cumulative reservation moved from 204.01216783999968 to 205.12064871999962 across this isolated trial. No separate grant was created."
+}

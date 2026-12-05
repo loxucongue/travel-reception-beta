@@ -1,0 +1,15 @@
+{
+  "authorization_id": "real-lifecycle-20261205-additional-50",
+  "authorization_cny": 50,
+  "used_and_reserved_cny": 42.07612631999996,
+  "remaining_cny": 7.923873680000042,
+  "settled_usage_estimate_cny": 40.66228832,
+  "unknown_usage_reservations_cny": 1.4138380000000002,
+  "requests": 1199,
+  "models": [
+    "deepseek-flash"
+  ],
+  "reconciles": true,
+  "boundary_utc": "2026-12-05 11:03:00.470487",
+  "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
+}

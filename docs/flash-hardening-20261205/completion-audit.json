@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T14:18:55.270491+00:00",
+  "checked_at": "2026-12-05T15:38:45.812344+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+  "local_candidate_commit": "073423bf3c854057b284a7d65e4e7923c7daa31b",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -13,7 +13,7 @@
         "historical-feedback-coverage.html",
         "final-runner-verification.json"
       ],
-      "limitation": "764 full regression passed at ea86971 runtime. Complete nine-route/27-turn rehearsal showed 216 ordered items displayed, but five conversations need independent quality improvements. Two targeted display-memory retests improved hotel source continuity; contact timing still not accepted."
+      "limitation": "Retained runtime: 776 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -53,7 +53,7 @@
         "final-acceptance-runner.html",
         "funded-review.json"
       ],
-      "remaining": "53-case/103-run final gate remains unaccepted. Language diagnostic: all 18 replies in 12 runs correct, but 6/12 acceptable overall. Hotel exceptions, day sequence and personal leave interpretation still fail. Low reasoning and same-turn schedule omission did not solve these; latter reverted."
+      "remaining": "53-case/103-run gate remains unaccepted. Additional comparisons, reviewed contact skill, high reasoning, tool-value locality, method placement and contact action experiments failed independent review. Ineffective runtime trials reverted. See followup-review.html."
     },
     {
       "requirement": "Real fact/method/memory learning before-after evaluation",
@@ -61,7 +61,7 @@
       "evidence": [
         "funded-review.json"
       ],
-      "remaining": "Actual contact feedback ran five before/after cases, target third invitation improved; wider first-invitation timing, fact interpretation and final quality remain unaccepted. See recorded-contact-learning-review.json. No candidate published."
+      "remaining": "Broader five-case/16-turn learned contact tests still repeat or miss invitations. Structured offline review detects some errors but is not adopted as reliable acceptance."
     },
     {
       "requirement": "All frozen real customer lifecycles",
@@ -84,7 +84,7 @@
     "kind": "quality_gate_not_met",
     "budget_authorized": true,
     "authorization": "private/lifecycle-budget-20261205.json",
-    "details": "See funded-review.json. Paid diagnosis and fixes resumed; not a request for more money."
+    "details": "Not waiting for budget approval. 7.92 CNY remains. Independent dialogue review still fails invitation timing and qualified factual conclusions. No deployment."
   },
   "external_changes": {
     "production_writes": 0,
@@ -92,7 +92,7 @@
     "test_server_deployment": false,
     "owned_local_postgres_stopped": true
   },
-  "next_action_when_authorized": "Already authorized and funded: improve general comparison method and source-backed presentation; keep no keyword veto or answer rewriting. Integrate the actual feedback contact candidate into a trial configuration and run wider complete-dialogue checks; publish only after gates.",
+  "next_action_when_authorized": "Authorization already exists: address known whole-dialogue semantic failures, then run fixed gates within remaining budget; do not broaden a known-failing candidate or claim completion.",
   "history": [
     {
       "checked_at": "2026-12-05T07:52:47.699160+00:00",
@@ -108,8 +108,47 @@
         "previous_additional_budget_question": "unanswered",
         "repeated_across_goal_turns": true
       }
+    },
+    {
+      "checked_at": "2026-12-05T14:18:55.270491+00:00",
+      "local_candidate_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+      "blocker": {
+        "kind": "quality_gate_not_met",
+        "budget_authorized": true,
+        "authorization": "private/lifecycle-budget-20261205.json",
+        "details": "See funded-review.json. Paid diagnosis and fixes resumed; not a request for more money."
+      }
     }
   ],
   "current_runtime_equivalent_to": "949ecdd",
-  "current_full_regression": "764 passed at identical beta/tests content; rejected experimental 765 run is not a new accepted version"
+  "current_full_regression": "764 passed at identical beta/tests content; rejected experimental 765 run is not a new accepted version",
+  "latest_evidence": [
+    "followup-review.html",
+    "followup-cost.json",
+    "selected-materials-review.json",
+    "contact-action-review.json",
+    "accommodation-scope-review.json"
+  ],
+  "free_regression": {
+    "passed": 776,
+    "failed": 0,
+    "warnings": 2,
+    "report": "output/flash-retained-20261205.xml",
+    "scope": "retained runtime + experimental offline review helper; not model effect acceptance"
+  },
+  "budget": {
+    "authorization_id": "real-lifecycle-20261205-additional-50",
+    "authorization_cny": 50,
+    "used_and_reserved_cny": 42.07612631999996,
+    "remaining_cny": 7.923873680000042,
+    "settled_usage_estimate_cny": 40.66228832,
+    "unknown_usage_reservations_cny": 1.4138380000000002,
+    "requests": 1199,
+    "models": [
+      "deepseek-flash"
+    ],
+    "reconciles": true,
+    "boundary_utc": "2026-12-05 11:03:00.470487",
+    "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
+  }
 }

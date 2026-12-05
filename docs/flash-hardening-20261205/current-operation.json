@@ -1,6 +1,6 @@
 {
   "scope": "Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.",
-  "source_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+  "source_commit": "073423bf3c854057b284a7d65e4e7923c7daa31b",
   "authorized_model": "deepseek-flash",
   "configuration": {
     "name": "旅游接待2.0 · 演练",
@@ -353,6 +353,15 @@
             },
             "maxItems": 12,
             "title": "Dimensions",
+            "type": "array"
+          },
+          "material_ids": {
+            "description": "For recommendation/comparison/itinerary cards, choose relevant approved material IDs from the selected products. Empty means text/fact cards only; the full image gallery is not added automatically. Read the materials dimension when image choices are needed. Introduction uses its complete configured package instead, so leave this empty.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Material Ids",
             "type": "array"
           }
         },
@@ -1060,9 +1069,9 @@
   },
   "source_files": {
     "beta/catalog_runtime.py": "d4fc34aba8a6997645138376dee9d72be1c2850c26e8741c837357ada5cf12aa",
-    "beta/catalog_release.py": "40ae599f43aed0e65f9fbca3e24538c5e068d097f6df77214989e565a410afe9",
-    "beta/catalog_actions.py": "e8c3e0d5d0fc26040a212f6fa0fc84b3f9fbaf4671ec2e53384a57313e312d58",
-    "beta/catalog_execution.py": "549f6b166599ea909c9aa6631a1aeb3b41acd1db37eef8c15e9152bdc3575aff",
+    "beta/catalog_release.py": "b697ea958bfa02ad103ac7b442987fa05427c311bd25179d4340a8defd7ef360",
+    "beta/catalog_actions.py": "c914b69a620d0fb5bf217bed320c869789e36de48fd9c1db218461a4ccbb9df7",
+    "beta/catalog_execution.py": "b007ebb25eb6d63a6f29f87ff379949847914fd6961e470972366201b829de1a",
     "beta/context.py": "50036d81f13917a6acc862a0a75a6af10123fdddcb0ec822ba51f85acb442ecd",
     "beta/memory.py": "ac97003d4a6d8d5d2daf148283b5a886a26b2d1b8e22a8e65de78e002f27799d",
     "beta/learning.py": "d4b9fc5dd967b6c7aec2f27878cf05d5787f548858f982c0c9a2b57f234b0fa8",

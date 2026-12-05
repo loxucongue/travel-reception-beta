@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-12-05T15:06:00.205455+00:00",
+  "runtime_commit": "c09a491",
+  "runner_commit": "4903c99",
+  "change": "Explicit model-selected approved product-linked material IDs; no automatic whole-gallery attachment on comparison/recommendation. Full ordered introduction unchanged.",
+  "program_tests": {
+    "passed": 765,
+    "failed": 0,
+    "xml": "output/flash-selected-materials-20261205.xml",
+    "warnings": "2 pre-existing Paramiko TripleDES deprecations"
+  },
+  "payload_measurement": {
+    "scope": "same two-product hotel comparison tool result; not latency benchmark",
+    "before_chars": 20290,
+    "after_chars": 4361,
+    "before_materials": 33,
+    "after_materials": 0
+  },
+  "real_model": {
+    "job": "4c8b5f38e6e3452f83933f58974bd9ac",
+    "model": "deepseek-flash",
+    "thinking": "disabled",
+    "cases": 2,
+    "customer_turns": 6,
+    "tool_selection_passed": true,
+    "selected_images": [
+      "routes12-rongbuk-room",
+      "rongbuk-bathroom-20261016"
+    ],
+    "introduction_items_each": 21,
+    "automatic_accepted": 2,
+    "independent_whole_dialogue_accepted": false,
+    "remaining": [
+      "Chinese replies invite contact in consecutive turns without customer reopening.",
+      "English sales conversation does not demonstrate contact conversion; whole consultation quality not accepted.",
+      "Claims must still be checked beyond tool selection."
+    ]
+  },
+  "browser": {
+    "scope": "local real renderer and actual approved blobs; synthetic executor fixture, no model credentials",
+    "login": true,
+    "widths": [
+      390,
+      1440
+    ],
+    "horizontal_overflow": false,
+    "presentations": [
+      {
+        "images": 0,
+        "purpose": "hotel comparison"
+      },
+      {
+        "images": 2,
+        "purpose": "requested room and bathroom"
+      },
+      {
+        "images": 10,
+        "purpose": "21-item complete introduction"
+      }
+    ],
+    "all_images_loaded": true,
+    "console_error": "Expected unauthenticated /api/me 401 before login; authenticated resources succeeded",
+    "fixture": "scripts/selected_material_ui_fixture.py",
+    "owned_browser_closed": true,
+    "owned_server_stopped": true,
+    "screenshots": [
+      {
+        "path": "output/playwright/selected-materials-mobile-card.png",
+        "sha256": "94468bb7a8913a5bf9dbf8951d26f56dfbfb65ade6a524739c377af8cc38765f"
+      },
+      {
+        "path": "output/playwright/selected-materials-desktop-card.png",
+        "sha256": "fc5d6e1df912908b2621d3853c8c06d7708ce45d8d1e211a2d47464d621f7935"
+      }
+    ]
+  },
+  "published": false,
+  "real_customer_messages": 0,
+  "production_writes": 0
+}

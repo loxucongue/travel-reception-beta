@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-05T15:22:15.140846+00:00",
+  "job_id": "5f8e467b5a8d4ef7a5005f1c97ee7311",
+  "trial_commit": "3fe20a0",
+  "revert_commit": "ba62e3f",
+  "experiment": "Move existing active methods after runtime evidence, without new method wording.",
+  "completed_cases": 3,
+  "customer_turns": 12,
+  "independent_gate_passed": false,
+  "finding": "Full #1270 still invites in customer turns 1,4,5. Other rooming/transport claims require evidence review. Correct day ordering or language does not compensate for repeated invitations.",
+  "disposition": "Fully reverted; no alternate ordering branch retained.",
+  "budget_after_cny": 211.30794903999958,
+  "remaining_cny": 10.396356880000098
+}

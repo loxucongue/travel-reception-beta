@@ -1,0 +1,22 @@
+{
+  "job_id":"34240d37de2e42d295776b7476f8322a",
+  "trial_commit":"f3f9ac0",
+  "revert_commit":"8b0ad90",
+  "model":"deepseek-flash",
+  "thinking":"disabled",
+  "planned_executions":6,
+  "completed_executions":5,
+  "customer_turns":10,
+  "independent_gate_passed":false,
+  "experiment":"Retained all business values locally within each tool result rather than cross-message indexing. Source indexing still lossless; no facts dropped.",
+  "results":[
+    {"id":"9e44236781244b9488f572b0bf8ca761","finding":"Says routes split on day seven then describes day seven as shared. Accommodation quality inference still unsupported."},
+    {"id":"d2968fe2f9604dddb8808e080a50ace7","finding":"Galang lake/palace becomes Guxiang in English. Invents a definite Bomi night count and uses it to rank whole-trip accommodation."},
+    {"id":"bfd2395935324a409f608b6ea59b5ca4","finding":"Still concludes no lower-quality night despite unverified Bomi details; adds unsupported camp-level accommodation description."},
+    {"id":"9134a6d958d44c7b87466eab65eb7cf2","finding":"Again reverses Gyatso La/Sakya and Ula/Rongbuk order; describes both products as Hilton outside Bomi before later exception."},
+    {"id":"32149977d4b84d5184b46f87d069ac86","finding":"More precise daily order, but accommodation quality still inferred and customer holiday fit suggested from local duration without travel allowance."}
+  ],
+  "disposition":"Reverted completely. No unused runtime compatibility branch. This did not establish that projection was the cause; do not report it as a successful optimization.",
+  "free_checks":"24 related tests and five projection tests passed, including actual current catalogue field/order preservation; semantic quality still failed.",
+  "next_evidence":"Independent concrete issue: a hotel-only comparison presentation automatically included 33 materials (20,290 characters versus 4,361 with no image gallery). Address through model-selected material IDs, not keyword routing."
+}

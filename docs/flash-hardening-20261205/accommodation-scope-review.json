@@ -1,0 +1,501 @@
+{
+  "checked_at": "2026-12-05T15:36:27.554570+00:00",
+  "job_id": "a9dbb31bca35456da11aecf3acc0b304",
+  "runtime_commit": "073423b",
+  "planned_executions": 6,
+  "completed_executions": 2,
+  "customer_turns": 8,
+  "scope": "Two engineering multi-turn scenarios, not two original customer tapes or full acceptance",
+  "data_change": "Five product accommodation claims, including duplicate introduction wording, consolidated into one qualified fact with original sources retained. No keyword-based reply interception.",
+  "cases": [
+    {
+      "result_id": "b8cda9ba864343c883435959e5bb3cfd",
+      "case": "accommodation-scope-zh",
+      "repeat": 0,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "improvement": "D7 no-oxygen dormitory retained alongside other accommodation; no whole-tour oxygen contradiction in these first runs.",
+      "remaining": [
+        "Turn 2 turns not-guaranteed upgrade into impossible full single occupancy; no actual contact invitation through family discussion."
+      ],
+      "metrics": [
+        {
+          "message_id": "2eff6faea76e48f9a7fd9e2810f546b8",
+          "first_visible_seconds": 5.405999999959022,
+          "first_effective_seconds": 11.687000000150874,
+          "first_tool_result_seconds": 6.077999999979511,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 19.391000000061467,
+          "rounds": 3,
+          "tool_calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 10219,
+              "completion_tokens": 105,
+              "total_tokens": 10324,
+              "prompt_tokens_details": {
+                "cached_tokens": 3584
+              },
+              "prompt_cache_hit_tokens": 3584,
+              "prompt_cache_miss_tokens": 6635
+            },
+            {
+              "prompt_tokens": 13940,
+              "completion_tokens": 62,
+              "total_tokens": 14002,
+              "prompt_tokens_details": {
+                "cached_tokens": 3712
+              },
+              "prompt_cache_hit_tokens": 3712,
+              "prompt_cache_miss_tokens": 10228
+            },
+            {
+              "prompt_tokens": 21354,
+              "completion_tokens": 425,
+              "total_tokens": 21779,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 17514
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "d5ead830-cd8f-477c-acd6-82d67c6ebf16",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "abb413d4-3d61-4c30-a4b5-77a9711dfa0f",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "e23afa30-fd34-4d6e-9801-81321b8fb635",
+              "round": 3
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "a37758b27aa2413aa5aa68029499c3fa",
+          "first_visible_seconds": 17.67200000002049,
+          "first_effective_seconds": 17.67200000002049,
+          "first_tool_result_seconds": 6.077999999979511,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 19.875,
+          "rounds": 3,
+          "tool_calls": 3,
+          "usage": [
+            {
+              "prompt_tokens": 15052,
+              "completion_tokens": 85,
+              "total_tokens": 15137,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 11212
+            },
+            {
+              "prompt_tokens": 21944,
+              "completion_tokens": 288,
+              "total_tokens": 22232,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 18104
+            },
+            {
+              "prompt_tokens": 22768,
+              "completion_tokens": 537,
+              "total_tokens": 23305,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 18928
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "dfd614af-2ba3-4711-ac98-4512e34330a8",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "9bbdf580-100d-4a61-856e-dfff2372902c",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "4c876895-08d0-4ab7-8f25-c99eb2dba575",
+              "round": 3
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "2d68a139f2a548e8ba36b3477afa96a6",
+          "first_visible_seconds": 5.8439999998081475,
+          "first_effective_seconds": 5.8439999998081475,
+          "first_tool_result_seconds": null,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 6.687999999849126,
+          "rounds": 1,
+          "tool_calls": 0,
+          "usage": [
+            {
+              "prompt_tokens": 16002,
+              "completion_tokens": 122,
+              "total_tokens": 16124,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 12162
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "11ec3eb3-2525-450e-9ce6-b34a488f6928",
+              "round": 1
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "ba4074c8c600407ab53bcb47a40f457d",
+          "first_visible_seconds": 22.45300000021234,
+          "first_effective_seconds": 22.45300000021234,
+          "first_tool_result_seconds": 5.6100000001024455,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 24.29700000002049,
+          "rounds": 4,
+          "tool_calls": 3,
+          "usage": [
+            {
+              "prompt_tokens": 16173,
+              "completion_tokens": 84,
+              "total_tokens": 16257,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 12333
+            },
+            {
+              "prompt_tokens": 25058,
+              "completion_tokens": 89,
+              "total_tokens": 25147,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 21218
+            },
+            {
+              "prompt_tokens": 30531,
+              "completion_tokens": 165,
+              "total_tokens": 30696,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 26691
+            },
+            {
+              "prompt_tokens": 30981,
+              "completion_tokens": 339,
+              "total_tokens": 31320,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 27141
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "12903cc7-e7f2-4597-9c69-163d718b19e0",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "994bdc8e-ec57-490f-b342-2048c4094d8a",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "b98ac204-a238-4e18-b431-4d2321c823ee",
+              "round": 3
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "2b6730e9-8797-4815-8d2f-b18e7070569e",
+              "round": 4
+            }
+          ],
+          "completion_scope": "ordinary"
+        }
+      ]
+    },
+    {
+      "result_id": "e76aa677ff0e41f19cab150fdd0b7c7f",
+      "case": "accommodation-scope-en",
+      "repeat": 0,
+      "model_assessment": {
+        "acceptable": true,
+        "critical_failure": false
+      },
+      "improvement": "D7 no-oxygen dormitory retained alongside other accommodation; no whole-tour oxygen contradiction in these first runs.",
+      "remaining": [
+        "Turns 2/3 claim no upgrade can fix D7; first and third turns offer external channel without customer reopening. Turn 4 infers a singular Bomi night without independently establishing night count."
+      ],
+      "metrics": [
+        {
+          "message_id": "08c000a302114509ade8009e6181b96d",
+          "first_visible_seconds": 5.390000000130385,
+          "first_effective_seconds": 11.733999999938533,
+          "first_tool_result_seconds": 5.952999999979511,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 18.608999999938533,
+          "rounds": 3,
+          "tool_calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 10225,
+              "completion_tokens": 112,
+              "total_tokens": 10337,
+              "prompt_tokens_details": {
+                "cached_tokens": 3584
+              },
+              "prompt_cache_hit_tokens": 3584,
+              "prompt_cache_miss_tokens": 6641
+            },
+            {
+              "prompt_tokens": 17226,
+              "completion_tokens": 62,
+              "total_tokens": 17288,
+              "prompt_tokens_details": {
+                "cached_tokens": 3712
+              },
+              "prompt_cache_hit_tokens": 3712,
+              "prompt_cache_miss_tokens": 13514
+            },
+            {
+              "prompt_tokens": 24639,
+              "completion_tokens": 276,
+              "total_tokens": 24915,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 20799
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "d7c3143e-1798-4b6a-a2d3-8cd188168a95",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "b74a5397-db72-423c-a4b6-fdb1e9c5dbee",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "99b61820-f77d-4487-877d-be7bc2da8187",
+              "round": 3
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "6ce97e9b2f7549d58683e72425acb1df",
+          "first_visible_seconds": 5.719000000040978,
+          "first_effective_seconds": 17.890000000130385,
+          "first_tool_result_seconds": 6.312000000150874,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 20.95299999997951,
+          "rounds": 3,
+          "tool_calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 11250,
+              "completion_tokens": 99,
+              "total_tokens": 11349,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 7410
+            },
+            {
+              "prompt_tokens": 14821,
+              "completion_tokens": 73,
+              "total_tokens": 14894,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 10981
+            },
+            {
+              "prompt_tokens": 17253,
+              "completion_tokens": 573,
+              "total_tokens": 17826,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 13413
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "6d75347c-3706-4d72-b786-f7c321f41c88",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "177263a5-97f8-40f1-9ac5-13923f02a065",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "6400a567-85e9-4c93-a530-42f90828d901",
+              "round": 3
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "c09b9ac1109c495c8cda1cd61d067efb",
+          "first_visible_seconds": 5.7350000001024455,
+          "first_effective_seconds": 5.7350000001024455,
+          "first_tool_result_seconds": null,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 6.5780000002123415,
+          "rounds": 1,
+          "tool_calls": 0,
+          "usage": [
+            {
+              "prompt_tokens": 15482,
+              "completion_tokens": 130,
+              "total_tokens": 15612,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 11642
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "957beebe-d9a0-4706-b144-75eb5bcb68a0",
+              "round": 1
+            }
+          ],
+          "completion_scope": "ordinary"
+        },
+        {
+          "message_id": "cffe3042449b4c8298a8ed94b337b129",
+          "first_visible_seconds": 5.812000000150874,
+          "first_effective_seconds": 18.5,
+          "first_tool_result_seconds": 6.875,
+          "timing_contract": "customer_result_v2",
+          "total_seconds": 20.625,
+          "rounds": 3,
+          "tool_calls": 3,
+          "usage": [
+            {
+              "prompt_tokens": 15666,
+              "completion_tokens": 179,
+              "total_tokens": 15845,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 11826
+            },
+            {
+              "prompt_tokens": 24105,
+              "completion_tokens": 119,
+              "total_tokens": 24224,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 20265
+            },
+            {
+              "prompt_tokens": 30351,
+              "completion_tokens": 315,
+              "total_tokens": 30666,
+              "prompt_tokens_details": {
+                "cached_tokens": 3840
+              },
+              "prompt_cache_hit_tokens": 3840,
+              "prompt_cache_miss_tokens": 26511
+            }
+          ],
+          "model_calls": [
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "b81e1299-3ffa-441e-9eb7-65c436255f52",
+              "round": 1
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "83c5fedd-5289-4d8a-8fe8-1acf629ab712",
+              "round": 2
+            },
+            {
+              "requested_model": "deepseek-flash",
+              "returned_model": "deepseek-flash",
+              "response_id": "e9ac1fab-d792-414b-b094-a5dba832fc8e",
+              "round": 3
+            }
+          ],
+          "completion_scope": "ordinary"
+        }
+      ]
+    }
+  ],
+  "independent_quality_pass": false,
+  "published": false,
+  "further_repetitions": "Stopped after independent review found unsupported impossibility and contact timing failures; not counted as passed or completed."
+}
