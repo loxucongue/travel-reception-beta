@@ -261,6 +261,10 @@ class CatalogService:
 
     def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=()):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
+        if party_size is None or children is None or group_type is None:
+            from beta.conditional_quotes import conditional_quotes
+            return conditional_quotes(self, product_id, departure, party_size, children,
+                                      group_type, departure_window, verified_acknowledgements)
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
         if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')

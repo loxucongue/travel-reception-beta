@@ -57,9 +57,9 @@ class Quote(Arguments):
     departure: str = ''
     departure_window: TravelDateWindow | None = Field(None,
         description='Inclusive query interval when a month or period is known but the exact day is undecided. Use instead of departure; e.g. September 2027 is start 2027-09-01, end 2027-09-30. This filters reference fares and calculates eligible dates, never selects a day. If the year is unknown, keep a queried year explicitly conditional in the answer.')
-    party_size: int = Field(ge=1, le=99, strict=True)
-    children: int = Field(ge=0, le=99, strict=True)
-    group_type: Literal['shared', 'private', 'custom']
+    party_size: int | None = Field(None, ge=1, le=99, strict=True, description='Known exact party size, or omit/null while unsettled. Unknown inputs return conditional price bands without a customer total; do not invent a count to make a query.')
+    children: int | None = Field(None, ge=0, le=99, strict=True, description='Known child count, including explicit zero, or omit/null if not known. Conditional adult examples do not establish a child fare.')
+    group_type: Literal['shared', 'private', 'custom'] | None = Field(None, description='Requested service type, or omit/null to inspect available price conditions without choosing one for the guest.')
     acknowledgements: list[PriceAcknowledgement] = Field(default_factory=list,max_length=12,
         description='Only for previously returned customer prerequisites that were explained and explicitly confirmed. Do not infer confirmation from the original date request, silence, your own text or a generic thanks. Reassess after customer corrections; no permanent consent is stored.')
 

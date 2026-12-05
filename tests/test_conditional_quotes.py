@@ -1,0 +1,70 @@
+from copy import deepcopy
+from datetime import date
+import json
+
+from beta.catalog_actions import Quote
+from beta.catalog_service import CatalogService
+from test_reference_prices import graph
+
+
+def call(g, **changes):
+    args = dict(product_id='r', departure='2027-03-10', party_size=None,
+                children=None, group_type=None)
+    args.update(changes)
+    return CatalogService(g, today=date(2026, 12, 5)).quote(**args)
+
+
+def test_unknown_customer_inputs_return_scoped_bands_not_invented_totals():
+    g = graph(); original = deepcopy(g.model_dump(mode='json'))
+    result = call(g)
+    assert result['status'] == 'success'
+    assert result['offers'] == result['references'] == []
+    offer = result['conditional_references'][0]
+    assert offer['amount'] == '7580'
+    assert offer['applies_when']['party_min'] == 2
+    assert offer['applies_when']['party_max'] == 6
+    assert offer['applies_when']['children'] == 0
+    assert all(k not in offer for k in ('total', 'reference_total', 'party_size'))
+    assert result['unresolved_customer_inputs'] == ['party_size', 'children', 'group_type']
+    assert g.model_dump(mode='json') == original
+    assert 'PRIVATE' not in json.dumps(result)
+    assert Quote(product_id='r').party_size is None
+
+
+def test_known_children_and_party_constraints_cannot_use_adult_reference():
+    assert not call(graph(), children=1)['conditional_references']
+    assert not call(graph(), party_size=7)['conditional_references']
+    assert not call(graph(), group_type='private')['conditional_references']
+
+
+def test_internal_expired_unreviewed_and_unmet_prerequisites_stay_out():
+    for patch in ({'audience':'internal'}, {'status':'imported'},
+                  {'valid_from':'2025-01-01','valid_until':'2025-12-31'},
+                  {'reference_terms':None}):
+        assert not call(graph(**patch))['conditional_references']
+
+
+def test_known_inputs_keep_existing_arithmetic_and_no_inferred_notes():
+    result = call(graph(), party_size=2, children=0, group_type='shared')
+    assert result['references'][0]['reference_total'] == '15160'
+    assert result['unresolved_customer_inputs'] == []
+
+
+def test_retail_bands_keep_distinct_party_conditions_and_prerequisites():
+    from test_price_prerequisites import graph as protected_graph
+    g = protected_graph()
+    result = call(g, departure='2027-10-10')
+    assert result['status'] == 'needs_customer_confirmation'
+    assert result['conditional_offers'] == []
+    assert result['customer_prerequisites']
+    g.prices[0].prerequisites = []
+    g.prices[0].party_max = 3
+    larger = g.prices[0].model_copy(deep=True)
+    larger.id = 'four-plus'; larger.party_min = 4; larger.party_max = 6
+    larger.amount = larger.amount - 200
+    g.prices.append(larger)
+    result = call(g, departure='2027-10-10', children=0, group_type='shared')
+    assert {p['amount'] for p in result['conditional_offers']} == {'7300', '7100'}
+    assert {p['applies_when']['party_min'] for p in result['conditional_offers']} == {1, 4}
+    assert result['unresolved_customer_inputs'] == ['party_size']
+    assert all('total' not in p for p in result['conditional_offers'])
