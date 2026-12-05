@@ -46,17 +46,27 @@ def operate(db,session,actor_id,body):
         return previous.payload['result']
     if session.revision!=body['revision']:raise ValueError('Conversation changed; refresh before applying control')
     action=body['action'];content=body.get('content','').strip()
-    if action=='advisor_reply' and not content:raise ValueError('Advisor reply needs content')
+    if action in ('advisor_reply','advisor_supplement') and not content:raise ValueError('Advisor reply needs content')
+    if action=='advisor_supplement':
+        if session.payload.get('handoff'):raise ValueError('Human control is active; explicitly resume AI before using a supplement')
+        customer=db.scalar(select(Record).where(Record.owner==session.id,Record.kind=='message',
+            Record.payload['role'].as_string()=='user').order_by(Record.created_at.desc(),Record.id.desc()).limit(1))
+        if customer is None:raise ValueError('A supplement needs a customer conversation')
     cancel_active(db,session)
     session.revision+=1
     session.payload={**session.payload,'followup':None,'advisor_followup':None}
     result={'action':action,'revision':session.revision,'rehearsal_only':True,'job_id':None}
     if action in ('takeover','advisor_reply'):
         session.payload={**session.payload,'handoff':'Operator advisor control'}
-    if action=='advisor_reply':
+    if action in ('advisor_reply','advisor_supplement'):
         message=put(db,'message',{'role':'assistant','actor':'advisor','content':content,'actor_id':actor_id,
             'occurred_at':business_now().isoformat(),'revision':session.revision,'rehearsal_only':True},owner=session.id)
         result['message_id']=message.id
+    if action=='advisor_supplement':
+        job=Job(kind='reception',owner=session.id,dedup_key='advisor-supplement:'+event_id,
+            payload={'revision':session.revision,'message_id':customer.id,'trigger':'advisor_supplement','advisor_message_id':message.id})
+        db.add(job);db.flush();result['job_id']=job.id
+    elif action=='advisor_reply':
         policy=db.get(Record,session.payload['release_id']).payload['config']['policy']
         due=business_now()+timedelta(minutes=policy.get('advisor_followup_delay_minutes',30))
         reason=followup_block_reason(session.payload,'advisor_followup',policy)

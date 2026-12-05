@@ -252,22 +252,31 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                         continue
                     with sessions() as db:
                         session = db.get(Record, sid)
-                        due = Job(kind='followup',dedup_key=uid(),owner=sid,status='running',available_at=business_now(),
-                            payload={'revision':session.revision,'purpose':event['purpose']})
+                        supplement=event['kind']=='advisor_supplement'
+                        payload={'revision':session.revision,'purpose':event.get('purpose')}
+                        if supplement:
+                            payload.update(trigger='advisor_supplement',advisor_message_id=session.payload['replay_history_ids'][event['advisor_history_index']])
+                        due = Job(kind='evaluation_turn' if supplement else 'followup',dedup_key=uid(),owner=sid,status='running',available_at=business_now(),payload=payload)
                         db.add(due)
                         db.flush()
-                        if event['purpose']=='advisor_followup':
+                        if event.get('purpose')=='advisor_followup':
                             source=session.payload['replay_history_ids'][event['advisor_history_index']]
                             session.payload={**session.payload,'handoff':'Replayed advisor ownership','advisor_followup':{
                                 'job_id':due.id,'revision':session.revision,'advisor_message_id':source}}
                         from beta.evaluation_fixtures import apply_intervention
                         apply_intervention(db,session,event)
                         db.flush()
-                        save(db, key, job_id, pending={"kind":"followup", "job_id":due.id,
+                        if supplement:
+                            from beta.execution_guard import current,Superseded
+                            try:current(db,due.id)
+                            except Superseded:
+                                due.status='cancelled';due.result={'sent':False,'reason':'operator_continuation_superseded'}
+                        supplement_ready=supplement and due.status=='running'
+                        save(db, key, job_id, pending={"kind":"operator" if supplement else "followup", "job_id":due.id,
                                                       "event":event,"business_time":business_now().isoformat()})
                         db.commit();due_id=due.id
                     try:
-                        if prepare_followup(sessions, due_id):
+                        if supplement_ready or (not supplement and prepare_followup(sessions, due_id)):
                             await reception(sessions, due_id, provider_factory)
                         with sessions() as db:
                             due=db.get(Job,due_id)

@@ -48,6 +48,17 @@ class ReplaySource(BaseModel):
     quote: str = Field(min_length=1)
 
 
+class AdvisorSupplementEvent(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    kind: Literal['advisor_supplement']
+    advisor_history_index: int = Field(ge=0)
+    advance_minutes: int = Field(gt=0,le=10080)
+    business_time: datetime | None = None
+    intervention: Literal['none','customer_message','handoff','declined','already_followed'] = 'none'
+    content: str = ''
+    expected_status: Literal['cancelled','evaluation_pending'] | None = None
+
+
 class ReplayClaim(BaseModel):
     model_config = ConfigDict(extra='forbid')
     domain: Literal['trip', 'communication']
@@ -62,7 +73,7 @@ class ScenarioFixture(BaseModel):
     model_config = ConfigDict(extra='forbid')
     history: list[HistoryMessage] = Field(default_factory=list)
     communication: list[CommunicationFixture] = Field(default_factory=list)
-    events: list[DueEvent] = Field(default_factory=list)
+    events: list[DueEvent | AdvisorSupplementEvent] = Field(default_factory=list)
     replay_claims: list[ReplayClaim] = Field(default_factory=list)
     replay_plans: list[TravelPlan] = Field(default_factory=list)
     plan_constraint_sources: dict[str, dict[str, list[ReplaySource]]] = Field(default_factory=dict)
@@ -139,7 +150,7 @@ def install_fixture(db, session, data):
     if set(fixture.plan_constraint_sources)-{p.id for p in fixture.replay_plans}:
         raise ValueError('Constraint source mapping references an absent replay plan')
     for event in fixture.events:
-        if event.purpose=='advisor_followup':
+        if event.kind=='advisor_supplement' or event.purpose=='advisor_followup':
             idx=event.advisor_history_index
             if idx is None or idx>=len(messages) or messages[idx].payload.get('actor')!='advisor' or messages[idx].payload['role']!='assistant':
                 raise ValueError('Advisor replay requires a frozen advisor reply source')

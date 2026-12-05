@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-05",
+  "baseline": "115c805",
+  "scope": "local Beta candidate, synthetic browser, no paid models",
+  "tests": {
+    "focused": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "77",
+      "time": "37.373",
+      "timestamp": "2026-12-05T12:22:47.418465+08:00",
+      "hostname": "luo"
+    },
+    "full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "597",
+      "time": "160.241",
+      "timestamp": "2026-12-05T12:25:19.326372+08:00",
+      "hostname": "luo"
+    }
+  },
+  "browser": {
+    "old_delay": 60,
+    "new_delay": 90,
+    "invitation_delay": 5,
+    "actions": [
+      "advisor_supplement",
+      "takeover",
+      "resume_ai"
+    ],
+    "supplement_cancelled_by_takeover": true
+  },
+  "model_calls": 0,
+  "deployed": false,
+  "artifacts": {
+    "output/flash-supplement-second-20261205.xml": "ad27a7fbf1dae5290c0822ee14da015affc4143e1bfec3e627724bb8d5717908",
+    "output/flash-supplement-full-20261205.xml": "e0e6232f7bf40cb28bb84dc6ed3424bb2840b6558d805116beed197e0e8497ee",
+    "output/playwright/flash-supplement-config.png": "6bb09f4a41cea1a1979e104ac46b22d1f6f96eac4781a20c4615162f379c7e5b",
+    "output/playwright/flash-supplement-mobile.png": "43cb77c806fec6df5d6df0cad7fd09e464ed47c66a91498360754d1d5b3860c4",
+    "output/playwright/flash-supplement-api-evidence.txt": "52aec622b3627842911d7db1265240679742e56f8c8264ea78cc0660493b3763",
+    "frontend/dist/assets/index-BeFXO3GF.js": "08760dbccf44db4d55a3e363bd09b6df4a2b19265013c5e532593fce4427869f"
+  }
+}

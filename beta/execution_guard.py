@@ -14,6 +14,10 @@ def current(db, job_id):
     session = db.get(Record, job.owner, populate_existing=True)
     if session is None or session.revision != job.payload["revision"]:
         raise Superseded()
+    if job.payload.get('trigger')=='advisor_supplement':
+        source=db.get(Record,job.payload.get('advisor_message_id'))
+        if not source or source.owner!=session.id or source.kind!='message' or source.payload.get('actor')!='advisor':
+            raise Superseded('advisor_supplement_source_missing')
     if session.payload.get('handoff'):
         from beta.human_control import permitted_followup
         if not permitted_followup(db,session,job):raise Superseded()

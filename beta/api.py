@@ -372,7 +372,7 @@ def create_app(url=None):
 
     class OperatorAction(BaseModel):
         model_config=ConfigDict(extra='forbid')
-        action: str = Field(pattern='^(takeover|advisor_reply|resume_ai)$')
+        action: str = Field(pattern='^(takeover|advisor_reply|advisor_supplement|resume_ai)$')
         content: str = Field('',max_length=10000)
         revision: int = Field(ge=1)
         request_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{8,64}$')

@@ -16,7 +16,8 @@ def due_time(args, policy, at, last_followup_at=None):
         if value.tzinfo is None or value<=at:raise ValueError('Future time with timezone required')
         return value
     if timing=='after_response':
-        return at+timedelta(minutes=policy.get('followup_reply_delay_minutes',Policy.model_fields['followup_reply_delay_minutes'].default))
+        key='followup_alternative_delay_minutes' if args['purpose']=='alternative_introduction' else 'followup_reply_delay_minutes'
+        return at+timedelta(minutes=policy.get(key,Policy.model_fields[key].default))
     local=at.astimezone(ZoneInfo(policy.get('timezone','Asia/Taipei')))
     hour,minute=map(int,policy.get('followup_daily_at',Policy.model_fields['followup_daily_at'].default).split(':'))
     value=local.replace(hour=hour,minute=minute,second=0,microsecond=0)

@@ -24,6 +24,7 @@ class Policy(BaseModel):
     stop_followups_after_contact_added: bool = Field(True, description='Stop proactive tasks after the customer reports adding an external contact. Providing an ID alone is different; ordinary inbound questions remain answerable unless human control applies.')
     followup_horizon_days: int = Field(7, ge=1, le=365, description='Business limit from the last customer message, not a guarantee of channel availability. At the deadline proactive evaluation and output stop.')
     followup_reply_delay_minutes: int = Field(5, ge=1, le=1440, description='Delay after a successfully committed reply, when the model selects after_response timing. Does not automatically classify a reply as a quote or create a task.')
+    followup_alternative_delay_minutes: int = Field(60, ge=1, le=1440, description='Delay after a completed reply when the agent selects alternative_introduction with after_response timing. Applies to reference introductions across products, not a destination keyword trigger.')
     followup_daily_at: str = Field('20:00', pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$', description='Local policy time for the next daily evaluation selected by the model. Due means evaluate, not necessarily send.')
     advisor_followup_enabled: bool = True
     advisor_followup_delay_minutes: int = Field(30,ge=1,le=1440,description='After an authenticated advisor reply, allow one limited followup evaluation. Human ownership remains in effect.')

@@ -50,7 +50,7 @@ def recover_pending(db, key, parent_id):
         output=collect_background(db,job.id,row.payload['session_id'],pending['event'],pending['business_time'])
         save(db,key,parent_id,dialogue=[*row.payload['dialogue'],output],pending=None)
         return True
-    if (job and pending['kind'] == 'followup'
+    if (job and pending['kind'] in ('followup','operator')
             and job.status in ('completed', 'cancelled', 'evaluation_pending')):
         event = pending['event']
         output = collect_followup(db,job.id,row.payload['session_id'],event,pending['business_time'])

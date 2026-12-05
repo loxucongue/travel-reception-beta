@@ -17,22 +17,26 @@ def annotated_case(annotation):
         if start is None:
             raise ValueError('Scheduled decision boundary is absent from the frozen snapshot')
         trigger=events[start]['data']
-        if trigger.get('kind')!='followup' or trigger.get('job_id')!=events[target]['data'].get('job_id'):
+        if trigger.get('kind') not in ('followup','advisor_supplement') or trigger.get('job_id')!=events[target]['data'].get('job_id'):
             raise ValueError('Scheduled decision boundary does not match the annotated response')
         if any(e['kind']=='message' and e['data']['role']=='user' for e in events[start+1:target]):
             raise ValueError('Customer message superseded the scheduled decision')
         if snapshot.get('release') and trigger.get('release_id')!=snapshot['release']['id']:
             raise ValueError('Scheduled decision release differs from frozen release')
-        from beta.evaluation_fixtures import DueEvent
+        from beta.evaluation_fixtures import DueEvent,AdvisorSupplementEvent
         advisor_index=None
-        if trigger['purpose']=='advisor_followup':
+        if trigger['kind']=='advisor_supplement' or trigger['purpose']=='advisor_followup':
             prior=[e for e in events[:start] if e['kind']=='message']
             advisor_index=next((i for i,e in enumerate(prior) if e['id']==trigger.get('advisor_message_id')
                 and e['data'].get('actor')=='advisor' and e['data']['role']=='assistant'),None)
             if advisor_index is None:raise ValueError('Scheduled advisor permission source is absent')
-        due=DueEvent(kind='followup',purpose=trigger['purpose'],advance_minutes=1,
-                     advisor_history_index=advisor_index,
-                     business_time=trigger['business_time'])
+        if trigger['kind']=='advisor_supplement':
+            due=AdvisorSupplementEvent(kind='advisor_supplement',advance_minutes=1,
+                advisor_history_index=advisor_index,business_time=trigger['business_time'])
+        else:
+            due=DueEvent(kind='followup',purpose=trigger['purpose'],advance_minutes=1,
+                         advisor_history_index=advisor_index,
+                         business_time=trigger['business_time'])
         if due.business_time is None or due.business_time.tzinfo is None:
             raise ValueError('Scheduled replay requires an explicit timezone')
     else:

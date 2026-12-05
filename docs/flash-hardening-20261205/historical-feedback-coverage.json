@@ -34,10 +34,10 @@
     "不迁移隐瞒身份要求": 1,
     "历史频率设想，不叠加生效": 1,
     "程序时机具备，模型选择未验收": 1,
-    "发现操作缺口，需确认协作语义": 1,
+    "补充操作已实现，待真实效果验证": 1,
     "非核心接待本批范围": 1,
     "程序时间具备，旧配置冲突待闭环": 1,
-    "能力可表达，缺简明配置与效果验证": 1,
+    "独立时间配置已实现，待真实效果验证": 1,
     "保留业务期限，修正日期理解": 1,
     "资料与带回复交接具备，待效果验证": 1,
     "状态可表达，具体知识待核对": 1,
@@ -95,7 +95,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -273,7 +274,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -513,7 +515,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -706,7 +709,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1178,7 +1182,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -1240,7 +1245,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -1397,7 +1403,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1543,7 +1550,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1866,7 +1874,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1921,7 +1930,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -2222,7 +2232,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -2293,7 +2304,8 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -2731,7 +2743,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -2969,7 +2982,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -3084,7 +3098,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -3112,7 +3127,7 @@
       ],
       "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
       "layer": "人工协作、权限、沟通状态",
-      "status": "发现操作缺口，需确认协作语义",
+      "status": "补充操作已实现，待真实效果验证",
       "implementation": [
         "beta/human_control.py",
         "beta/communication.py",
@@ -3125,14 +3140,15 @@
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
         "tests/test_communication.py",
-        "tests/test_contact_added_policy.py"
+        "tests/test_contact_added_policy.py",
+        "tests/test_advisor_supplement.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
         33
       ],
       "effect_acceptance": "未逐例验收",
-      "specific_finding": "新advisor_reply显式进入人工归属，未提供仅补充一句且AI继续的独立动作。不能把已完成的接管/交回测试当作本项通过；建议增加有区别的补充模式，不猜每条顾问话是否接管。"
+      "specific_finding": "advisor_supplement由鉴权顾问明确选择，保留AI归属、撤销旧生成，让同一主模型结合顾问补充继续或等待；已有人工接管不能借补充解除。标注重放保留操作事件，不伪装客户话；图文进度继续保留。"
     },
     {
       "id": "F103",
@@ -3230,7 +3246,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -3260,7 +3277,8 @@
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -3407,11 +3425,12 @@
       ],
       "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
       "layer": "技能、调度、素材",
-      "status": "能力可表达，缺简明配置与效果验证",
+      "status": "独立时间配置已实现，待真实效果验证",
       "implementation": [
         "beta/followup_schedule.py",
         "beta/followups.py",
-        "beta/config.py"
+        "beta/config.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "mechanism_tests": [
         "tests/test_followup_schedule.py",
@@ -3424,7 +3443,7 @@
         32
       ],
       "effect_acceptance": "未逐例验收",
-      "specific_finding": "explicit可安排1小时，但页面仅默认答复后5分钟/每日时间，未形成可维护的替代介绍时机。不可谎称所有桃花咨询已自动建任务。"
+      "specific_finding": "followup_alternative_delay_minutes默认60，页面可修改并编译冻结；从答复成功提交计时，与5分钟联系邀请独立。模型决定是否安排以及到期内容，不保证每次咨询都建任务，不将参考介绍写成选定线路。"
     },
     {
       "id": "F113",

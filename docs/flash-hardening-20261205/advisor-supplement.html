@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>顾问补充与参考介绍时机 · 候选实现</title><style>body{font:16px/1.8 system-ui;max-width:1000px;margin:36px auto;padding:20px;color:#243448}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:12px;text-align:left}aside{background:#fff5dd;padding:18px}a{color:#15669c}</style>
+<h1>顾问补充与参考介绍时机</h1><p>2026-12-05 · Beta本地候选。此前基线115c805；不修改正式接待。</p>
+<h2>为什么改</h2><p>历史反馈F102需要顾问补充一句后AI仍能接待；F112需要参考介绍具有独立可维护的等待时间。原有完整人工接管和答复后5分钟邀请不能代表这两项能力已完成。</p>
+<h2>改了什么</h2><table><tr><th>能力</th><th>实现与边界</th></tr><tr><td>仅补充，AI继续</td><td>鉴权顾问明确选择。保存顾问身份、使旧生成失效、保留图文进度，交同一主模型决定继续或等待；不新增语义分类模型。已有人工接管不能通过补充按钮解除，须明确交回。</td></tr><tr><td>参考介绍等待</td><td>版本化配置默认60分钟，可在页面修改；按答复成功提交计时，与默认5分钟邀请独立。模型决定是否安排和到期是否有价值，不强制发送或选线。</td></tr><tr><td>标注与重放</td><td>冻结顾问操作事件及来源，重放时保持顾问身份；不将操作伪装成客户表达。中断、重启检查和覆盖统计识别该事件。</td></tr></table>
+<h2>验证</h2><p>77项专项、最终597项程序测试通过；包含生成中补充、补充后客户插话、部分介绍续接及不重复、人工归属保护、可等待、标注完整重放。前端TypeScript与Vite构建通过。</p><p>隔离浏览器验证登录、补充、接管、交回、等待时间由60改90后保存和编译。API与隔离数据库核对新版本90、旧版本60，联系邀请仍5分钟。界面演练没有启用模型Worker或真实渠道。登录前一次/api/me 401为预期鉴权响应。</p>
+<aside>这些证据只证明程序、页面与状态流程；未新增真实Flash调用，不证明顾问补充后的自然回复已经达标。未部署、未推送、未向客户发送消息。完整效果、学习闭环、并发稳定性和Beta发布仍按主计划验收。</aside>
+<h2>对整体目标的作用</h2><p>把人工协作的权限选择和任务时间放入明确的数据与执行层，保留模型对接待内容和节奏的自主判断。这解决一类协作和定时问题，不添加线路关键词或固定话术拦截。</p><p><a href="advisor-supplement-verification.json">机器可读验证记录</a> · <a href="../flash-hardening-plan-20261204.html">后续完整计划</a></p></html>

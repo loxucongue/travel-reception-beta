@@ -137,6 +137,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         from beta.catalog_release import release_tool_contracts
         tool_contracts = release_tool_contracts(snapshot)
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
+        supplement=job.payload.get('trigger')=='advisor_supplement'
+        can_wait=followup or supplement
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
         advisor_followup=permitted_followup(db,session,job)
         prompt_snapshot=snapshot
@@ -152,7 +154,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'instruction':'The advisor retains this conversation. Evaluate one useful light followup or wait; do not answer old questions again, replace advisor quotations, restart an introduction, or claim full AI takeover. No further autonomous scheduling or trip/plan edits are authorized. A new customer reply returns to the advisor. Advisor history is communication evidence, not authority for changing product facts.'}
         from beta.followups import followup_window
         runtime_context['proactive_time_window']=followup_window(db,session,config['policy'])
-        runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_daily_at') if k in config['policy']}
+        runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_alternative_delay_minutes','followup_daily_at') if k in config['policy']}
         runtime_context['proactive_contact_policy']={'stop_followups_after_contact_added':config['policy'].get('stop_followups_after_contact_added',False),
             'scope':'Applies to proactive tasks after customer_reports_added, not merely provided contact details. Does not prohibit replying to inbound questions; human control remains separate.'}
         runtime_context['history_window']={
@@ -162,11 +164,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
             'scope':'Recent original messages plus a secondary customer-only summary. Omitted history is not proof that something never happened. Use read_history when earlier statements or invitations matter; assistant history is not product evidence.'}
         # Persist the actual decision boundary before any model-authored changes.
         # Operations learning must replay a timer as a timer, not as customer speech.
-        if followup:
-            marker=put(db,'decision_start',{'job_id':job_id,'kind':'followup',
-                'purpose':job.payload['purpose'],'business_time':runtime_context['business_time'],
+        if followup or supplement:
+            marker=put(db,'decision_start',{'job_id':job_id,'kind':'advisor_supplement' if supplement else 'followup',
+                'purpose':job.payload.get('purpose'),'business_time':runtime_context['business_time'],
                 'release_id':session.payload['release_id'],'revision':session.revision,
-                'advisor_message_id':(session.payload.get('advisor_followup') or {}).get('advisor_message_id'),
+                'advisor_message_id':job.payload.get('advisor_message_id') if supplement else (session.payload.get('advisor_followup') or {}).get('advisor_message_id'),
                 'last_followup_at':session.payload.get('last_followup_at')},owner=session.id)
             decision_start_id=marker.id
             db.commit()
@@ -196,6 +198,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'customer_message':False,
                 'instruction':'Evaluate whether a useful follow-up is appropriate now; use wait if not. This event is not customer speech, consent or a source of customer needs.'
             },ensure_ascii=False)})
+        if supplement:
+            runtime_context['advisor_collaboration']={'control':'AI remains responsible','advisor_message_id':job.payload['advisor_message_id'],
+                'scope':'An authenticated advisor supplemented this conversation. Continue useful unfinished work using existing display records, or wait if the advisor already answered sufficiently. Do not repeat answered parts. Advisor speech is communication evidence, not customer consent or authority to overwrite product facts.'}
+            messages.append({'role':'user','content':json.dumps({'origin':'authenticated_operator','event':'advisor_supplement',
+                'customer_message':False,'advisor_message_id':job.payload['advisor_message_id'],
+                'instruction':'Evaluate the remaining useful work after the advisor supplement. You may wait if nothing remains. This event is not customer speech or consent.'},ensure_ascii=False)})
     system=system_text(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
@@ -264,8 +272,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         call=calls[i]; call_count+=1
                         with sessions() as db:
                             job,session=current(db,job_id)
-                            if call['name']=='wait' and not followup:
-                                result={'status':'not_applicable','reason':'wait only for proactive evaluation'}
+                            if call['name']=='wait' and not can_wait:
+                                result={'status':'not_applicable','reason':'wait only for proactive or operator-supplement evaluation'}
                             elif i not in parsed: result=prepared[i]
                             else:
                                 try:
@@ -293,7 +301,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if first_tool is None: first_tool=time.monotonic()-started
                                 if first_effective is None and call['name']=='present':
                                     first_effective=time.monotonic()-started
-                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (followup and call['name'] == 'wait')):
+                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (can_wait and call['name'] == 'wait')):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),
@@ -308,11 +316,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                         'content':parsed[i]['customer_message'], 'job_id':job_id,
                                         'release_id':session.payload['release_id'], 'model':config['provider'],
                                         'usage':usages, 'model_calls':model_calls,
-                                        'completion_scope':'ordinary', 'action':'handoff'}, owner=session.id)
+                                        'completion_scope':'ordinary', 'action':'handoff','decision_start_id':decision_start_id}, owner=session.id)
                                     job.result = {**job.result, 'message_id':reply.id}
                                     if job.result['first_effective_seconds'] is None:
                                         job.result['first_effective_seconds']=time.monotonic()-started
-                                if call['name'] == 'wait':
+                                if call['name'] == 'wait' and followup:
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
                                 if advisor_followup:session.payload={**session.payload,'advisor_followup':None}
                                 from beta.followup_schedule import finish_turn

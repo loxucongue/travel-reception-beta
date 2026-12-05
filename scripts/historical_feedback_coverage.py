@@ -123,9 +123,11 @@ def build():
     override(86,'不迁移隐瞒身份要求','保留团队亲切表达；不能按业务旧建议伪称人工或否认自动化。')
     override(89,'历史频率设想，不叠加生效','后续F107明确每日20点。两天一次不作为第二个并行计时器；若要低频应明确配置而非暗藏提示。')
     override(97,'程序时机具备，模型选择未验收','after_response可按5分钟配置，在成功答复后计时；并非程序自动认定所有报价都要邀联。必须验证模型是否按业务目标安排。')
-    override(102,'发现操作缺口，需确认协作语义','新advisor_reply显式进入人工归属，未提供仅补充一句且AI继续的独立动作。不能把已完成的接管/交回测试当作本项通过；建议增加有区别的补充模式，不猜每条顾问话是否接管。')
+    override(102,'补充操作已实现，待真实效果验证','advisor_supplement由鉴权顾问明确选择，保留AI归属、撤销旧生成，让同一主模型结合顾问补充继续或等待；已有人工接管不能借补充解除。标注重放保留操作事件，不伪装客户话；图文进度继续保留。')
+    decisions['F102']['mechanism_tests'].append('tests/test_advisor_supplement.py')
     override(107,'程序时间具备，旧配置冲突待闭环','daily读取版本化20:00、每日上限及夜间窗口；由模型决定安排。旧间隔冲突和真实持续效果未通过。')
-    override(112,'能力可表达，缺简明配置与效果验证','explicit可安排1小时，但页面仅默认答复后5分钟/每日时间，未形成可维护的替代介绍时机。不可谎称所有桃花咨询已自动建任务。')
+    override(112,'独立时间配置已实现，待真实效果验证','followup_alternative_delay_minutes默认60，页面可修改并编译冻结；从答复成功提交计时，与5分钟联系邀请独立。模型决定是否安排以及到期内容，不保证每次咨询都建任务，不将参考介绍写成选定线路。')
+    decisions['F112']['implementation'].append('frontend/src/FollowupPolicyEditor.tsx')
     override(115,'保留业务期限，修正日期理解','业务最终维持原规则不代表认可整月小于30天。月区间与办理提前期分别读取/计算；原30天范围需在产品资料明确。')
     override(116,'资料与带回复交接具备，待效果验证','company_policy迁移公司口径，handoff支持先回复；逐问法、原平台模式和提交状态仍须完整测试。')
     override(117,'状态可表达，具体知识待核对','unusable与provided分开；工具无微信ID关键词拦截。模型需要可检索的原始ID知识与二维码补充方法，并测试正常ID反例。')
@@ -164,7 +166,7 @@ if __name__=='__main__':
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>142项历史业务反馈覆盖</title>
 <style>body{font:15px/1.8 system-ui;margin:26px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ced8e5;padding:10px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}aside{background:#fff5df;padding:16px}a{color:#195ca0}@media(max-width:700px){body{margin:14px}table{display:block;overflow:auto}}</style>
 <h1>142项历史业务反馈覆盖 · 2026-12-05</h1><p>对既有反馈摘要逐条映射，并复读关键冲突原文。此表用于安排开发和验收，不能当作运行时规则或已通过测试清单。配置序号对应<a href="business-coverage.html">92项配置表</a>；没有关联序号不代表遗漏，部分需求只存在于聊天反馈。</p>
-<aside>已加私讯停止普通追单的版本化政策已补程序实现，模型理解仍待验收。尚缺：顾问仅补充一句与接管的独立操作；替代介绍1小时的简明配置和效果验证。7/8人、180/360分钟与20点的旧配置冲突继续保留。免费程序测试不能替代Flash真实多轮验收。</aside>
+<aside>已加私讯停止普通追单、顾问仅补充且保留AI归属、参考介绍独立等待配置已补程序实现。三者的模型选择及实际回复效果仍待Flash验收。7/8人、180/360分钟与20点的旧配置冲突继续保留。免费程序测试不能替代Flash真实多轮验收。</aside>
 <p>142项均完成归属和待验收映射，本批新增真实模型通过数为0。226张群图未解密、3张转发图缺失，不能复原客户原话、AI原答或成功范例。事实资料、程序能力与回复效果分别验收。</p>
 <table><tr><th>来源</th><th>需求</th><th>归属与状态</th><th>处理判断</th><th>配置关联</th><th>实现及机制测试入口</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
     (DEST/'historical-feedback-coverage.html').write_text(page,encoding='utf-8')

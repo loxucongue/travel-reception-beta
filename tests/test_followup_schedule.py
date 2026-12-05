@@ -135,7 +135,28 @@ def test_schedule_policy_values_validated_at_release_boundary():
     for value in ['25:00','20:80','8pm']:
         with pytest.raises(ValueError):Policy(followup_daily_at=value)
     with pytest.raises(ValueError):Policy(followup_reply_delay_minutes=0)
-    assert due_time({'timing':'after_response'},{'followup_reply_delay_minutes':12},datetime.fromisoformat(START)).minute==12
+    assert due_time({'timing':'after_response','purpose':'contact_invitation'},{'followup_reply_delay_minutes':12},datetime.fromisoformat(START)).minute==12
+
+
+@pytest.mark.parametrize('minutes',[60,90])
+def test_alternative_introduction_uses_own_configured_delay_from_commit(tmp_path,minutes):
+    from beta.followup_schedule import finish_turn
+    sessions,jid,sid=origin(tmp_path)
+    with sessions() as db:
+        s=db.get(Record,sid);r=db.get(Record,s.payload['release_id'])
+        r.payload={**r.payload,'config':{**r.payload['config'],'policy':{**r.payload['config']['policy'],'followup_alternative_delay_minutes':minutes}}}
+        db.commit()
+    with frozen_business_time(START):result=invoke(sessions,jid,sid,{'purpose':'alternative_introduction','timing':'after_response'})
+    completed=datetime.fromisoformat(START)+timedelta(minutes=3)
+    with frozen_business_time(completed),sessions() as db:
+        s=db.get(Record,sid);policy=db.get(Record,s.payload['release_id']).payload['config']['policy']
+        job=db.get(Job,jid);job.status='completed'
+        finish_turn(db,job,s,policy,'reply')
+        task=db.get(Job,result['job_id'])
+        assert task.available_at==completed+timedelta(minutes=minutes)
+        assert task.payload['purpose']=='alternative_introduction'
+        assert not db.get(Record,s.payload['trip_id']).payload['selected_route']['value']
+        assert due_time({'purpose':'contact_invitation','timing':'after_response'},policy,completed)==completed+timedelta(minutes=5)
 
 
 def test_customer_refusal_cancels_staged_arrangement_before_activation(tmp_path):
