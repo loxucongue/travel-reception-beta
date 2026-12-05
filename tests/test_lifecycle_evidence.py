@@ -52,3 +52,23 @@ def test_date_tool_distinguishes_elapsed_from_inclusive_days():
     assert result['days']==0 and result['inclusive_calendar_days']==1
     result=read_call(snapshot,'calculate_dates',{'start':'2027-04-05','end':'2027-03-26'})
     assert result['days']==-10 and result['inclusive_calendar_days'] is None
+
+
+def test_repeated_applicable_rules_are_lossless_with_distinct_scopes_and_order():
+    shared={'key':'notice','value':'Conditional advice '*80,'scope':{'service_modes':['sales']},
+            'evidence':[{'source_id':'policy','quote':'source '*20}]}
+    exception={**deepcopy(shared),'scope':{'product_ids':['route-b']},'value':False}
+    raw={'options':[{'id':str(i),'applicable_rules':[shared,exception,shared],
+         'facts':[{'value':None,'state':'unknown','evidence':[{'source_id':'doc','pointer':'/p/1'}]}]} for i in range(5)]}
+    before=deepcopy(raw)
+    packed=compact_evidence(raw)
+    def expand(value):
+        if isinstance(value,list):return [expand(v) for v in value]
+        if isinstance(value,dict):
+            if set(value)=={'rule_ref'}:return packed['rules_by_ref'][value['rule_ref']]
+            if set(value)=={'evidence_ref'}:return packed['evidence_by_ref'][value['evidence_ref']]
+            return {k:expand(v) for k,v in value.items()}
+        return value
+    assert len(packed['rules_by_ref'])==2
+    assert expand(packed['data'])==before==raw
+    assert len(json.dumps(packed))<len(json.dumps(raw))/2

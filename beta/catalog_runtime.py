@@ -167,7 +167,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         summary=session.payload.get('summary')
         if summary and summary.get('release_id')==session.payload['release_id'] and summary.get('source_revision',0)<=session.revision:
             runtime_context['summary']={'priority':'secondary; newer customer messages and sourced needs take precedence',**summary}
-        source_results=source_context(db,session.id,snapshot,max_chars=12000)
+        source_results=source_context(db,session.id,snapshot)
         if source_results['sources'] or source_results['omitted_reload_if_needed']:
             runtime_context['retrieved_evidence']=source_results
         if followup:

@@ -1,0 +1,1215 @@
+{
+  "created_at": "2026-12-05T02:54:22.794915+00:00",
+  "runtime": {
+    "files": {
+      "beta/__init__.py": "6259326c90650a5fbdcf95edd641731c561b6b5ec716be2c6f55d1aa08bc1586",
+      "beta/annotation_replay.py": "7dc55d03c37d03849a11a0271090fb48db78689838c71893de7d8a2af9fda19f",
+      "beta/api.py": "a4ca0d6bdb3881cdb6298dfe9a54b62f532caac5670b1dac8636cb4e0b5374db",
+      "beta/auth.py": "8645b02e7638075a31853eaa06fd449d53de0c7da4e6089d66bb3323ef0de2d4",
+      "beta/bootstrap_catalog.py": "2889ea61718db95be99ba7a2d334d37fdcdaf656e3c1cdfc6bc220405e787f1e",
+      "beta/budget.py": "31d91dba41e1318546026a01df778fca87d6ac4d77815c386ab5f57acb16ea2c",
+      "beta/business_clock.py": "65c5122e547c7b214ebc653d9d30784b9135153bd17fd437c844a7f51df60d19",
+      "beta/catalog.py": "07e5fd057d4f6e94a2da513e8433147415dd136b024be6e187f109f82a523f54",
+      "beta/catalog_actions.py": "15c0c49e67e18d68e837e99422d86f35f2ebff6d22cfb54bfe49921f4b789885",
+      "beta/catalog_execution.py": "bee10ecde175c422317d23df034d1cc2668898f226d49d74d4adebe1a1eb9def",
+      "beta/catalog_import.py": "d4e4f76774a074fd37cd6c71c6d72821a785a007952e3bc3a73ab738042e6373",
+      "beta/catalog_release.py": "e26db131fd6e643aafcac2dc0fd92cb55b041d6938ee37fc6cd2637e19d248b1",
+      "beta/catalog_runtime.py": "ad7087cf44d8e0105d96e8f1441877abf9897e420a9f0d061081b09f2d15625f",
+      "beta/catalog_service.py": "6236b14a76c889b42e738e45d26f7265e3e3e6666c81e3a3e6f7f6ff0cacc775",
+      "beta/claim_audit.py": "1a59c5da97c3a5ec0082738a587e74e4d3d9744a4f2897081ee7c1d506a44d99",
+      "beta/cli.py": "cde413c34417101d3545ab97bb895c02c3971237f171f4d50647fc161e6b5009",
+      "beta/communication.py": "8b2b757fb88914e9156cc8e288349f9dad75ce45cc17a7f184e84f8a8be51dc9",
+      "beta/config.py": "b1f915077a5697964ef94866929497470b59bbd4672dbd0d44ceec07c5a20575",
+      "beta/context.py": "f6c0bcbf9bf04b2c5a3e6a1d34f35ba016af9560b66325369e821751f315dbee",
+      "beta/db.py": "d121042be2ebf812f4ca1af1a94b6e6b4f2c807e8ca598c940f30776c397028e",
+      "beta/domain.py": "90e868c8749ff520fc2d59ee29e15ddf29143f1442fe94d3d32cd10747752b4c",
+      "beta/domain_api.py": "b9327dfcd076e20ad453b6a20555608548c8acf179e5d8a0367c683ae8608c5c",
+      "beta/evaluation.py": "d084869c92c956c92ee45e466e19bebc74c2fbca8526b143f8336c515e198cf9",
+      "beta/evaluation_background.py": "59a84356d621eb040a1b4db898792e0db742029a9c9fb0245faa4fad97f7361a",
+      "beta/evaluation_checkpoint.py": "2af4297ee3616c1d3bc8f704591960877ce20a6a31833710d05326bc693606e9",
+      "beta/evaluation_coverage.py": "e19b2d5e208dda87bb2aa53fc68583f0914bcfbe16df978a7a52564cdf2bfae3",
+      "beta/evaluation_evidence.py": "57677e0696055ec4af183bad72a2ffc6d777bca9aa799bf92e141297375b55e2",
+      "beta/evaluation_fixtures.py": "e616f3eddadda5f8f187b8d05a9d87944b4568e92b5bc1c3d5e9915404e9bbea",
+      "beta/evidence_projection.py": "27339a90b72d61eeb1b3005a99b5168d31aeabdafb6ef9032887c09b57aaec10",
+      "beta/execution_guard.py": "4d447c5eb81f537ba59c7bd29d162ac839597962f25340d2be4f9d8801aacfb8",
+      "beta/followups.py": "710407fe170e0f4656cf58598abc9605697e4978d14d8cca06c5a509dc30a3e0",
+      "beta/importer.py": "056d13bf5c4053934292e607489fed5dc8363aa51aad769502b8116b3998a874",
+      "beta/learning.py": "d1e826e8361aad9f538a6a67672a90ec0a4756e868a92b65006b59d6dcbb0f1b",
+      "beta/memory.py": "ac97003d4a6d8d5d2daf148283b5a886a26b2d1b8e22a8e65de78e002f27799d",
+      "beta/operating_dates.py": "8ab22839ef601c9ba9e3dbeee1d5ebce6b2eec2854bed6d59e92f45efc328f40",
+      "beta/price_import.py": "a9f1f4fbbf0e5b18d3068f48a4d54871816880fd8eb1c4c372bebada938e7f4c",
+      "beta/pricing.py": "4eb9fbe26aae146e3597fee03da4d56f80a35dfcf636a17599e96e4a81c742c0",
+      "beta/product_sources.py": "ae03d1a7ec14af8f398e244983ee38a1a428b8dd24d919b9a4205102c0bbd250",
+      "beta/providers.py": "5561f0bbfa7fdad750b9eb8f341d2dae530603c446abcaa284bec43bb725b08d",
+      "beta/route_scenarios.py": "f504cdf3bd01789bd3731d67c725fe19e60d1612370f00c633d3e83d22558b1a",
+      "beta/scoped_rules.py": "93f8c9e664d2eaaa57dfa630945df0b47c8829d03d865bc8bb52bb00b9443598",
+      "beta/structured.py": "6d7132a74fac455b9dd616a77d5f77aea56a9fc1ecf23772d30132b1fcfdd841",
+      "beta/worker.py": "00660e02e4f64f6ed84e1cb20b96faa6a7ab31c244451a0b506c5876a18d9ac8",
+      "E:/ai_code/travel-reception-beta/scripts/run_lifecycle_population.py": "93b0ad002b4ae5813d4b97a2f5e9c334081f35ddc79131ff285c8b4fabedabf7",
+      "scripts/lifecycle_catalog.py": "413cf6a2124f2679cc3118327183d25e7e08343461a77d62c5f0206670fb830c",
+      "scripts/lifecycle_knowledge.py": "ef911bd649ce2518fae074bd9c90a28bac2df3491609f2504339ba6e9d2b5e24",
+      "scripts/lifecycle_schedule.py": "3a6531decc91de76b1c401658e8cb58972b5223635c9f37c9218d27e09addc88",
+      "scripts/development_catalog.py": "2ed5a4f49f74a81fb092a9466d04cd8b09854bbe728658da1fdd63490fc5efd6",
+      "scripts/rehearsal_environment.py": "848c3eb3291fd17befabc4feffc374eeeb1404390f8a3d0f46bfc45958ed7476",
+      "scripts/lifecycle_price_rules.py": "1f9899f8851c74b020f66fbaf95b1c3733531606c482989a76e93c066ba6b0fd",
+      "scripts/lifecycle_activity_review.py": "9bd6b968c70cc1807449bcb36fd58e429bed1fd46ac67356c22c147c7ae057c2",
+      "docs/flash-hardening-20261205/activity-review.json": "32c75d97f984a610bc0df9d51c642ed5f9ff06b93675dc8d4bba7fa330ddadff",
+      "docs/lifecycle-20261204/knowledge-additions.json": "ab12c6cad99d3200004d2b2685b6470ace1b4d6d777e154dcf5384b56ec0aec8",
+      "docs/lifecycle-20261204/content-review.json": "38caa257bb43cac79b24ca5b5d4ccf727572c99f2daae1bf2f9aea3ac5f233c4"
+    },
+    "sha256": "445b409868b0f5baf46180da057d24e13dc4b80120e6fd95e1a3d22151e14fa4"
+  },
+  "authorized_model": "deepseek-flash",
+  "live_model_validation": "not_run_this_stage",
+  "free_tests": {
+    "tests": 512,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "path": "output\\flash-cross-turn-final-20261205-tests.xml",
+    "sha256": "4fd30c81e88e9a18610199078825b8fad622e4eeb2b090504818f7a92d911aea"
+  },
+  "earlier_failure": {
+    "path": "output/flash-hardening-20261205-tests-first-failed.xml",
+    "reason": "new notice calculation leaked original evidence quote; fixed positive projection, original regression retained"
+  },
+  "initial_actual_source_probe": {
+    "shared_labels": 0,
+    "reason": "Current migrated modules lacked activity_labels although old diagnostic catalogue had them",
+    "fix": "20 daily modules reviewed against exact original spans and source hashes; actual migration regression added",
+    "review": "docs/flash-hardening-20261205/activity-review.json"
+  },
+  "source_sha256": "196a7fadaa90c296c4068b19ab35c6149d92e3e83f1c81e98c0820f9fb3eb324",
+  "price_coverage": [
+    {
+      "route": "peach_11d_2027",
+      "records": 8,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "peach_9d_2027",
+      "records": 8,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "tibet_essence_8d",
+      "records": 36,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "tibet_linzhi_8d",
+      "records": 24,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "tibet_overview_10d",
+      "records": 38,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "tibet_winter_8d",
+      "records": 18,
+      "unresolved_conditions": 0,
+      "missing_validity": 0
+    },
+    {
+      "route": "tibet_ali_15d",
+      "records": 23,
+      "unresolved_conditions": 1,
+      "missing_validity": 0
+    },
+    {
+      "route": "beijing_micro_5d",
+      "records": 18,
+      "unresolved_conditions": 18,
+      "missing_validity": 0
+    },
+    {
+      "route": "yunnan_tw_8d",
+      "records": 2,
+      "unresolved_conditions": 2,
+      "missing_validity": 2
+    }
+  ],
+  "cross_turn_context_probe": {
+    "source_date": "2026-12-05",
+    "stored_comparison_chars": 44956,
+    "projected_complete_comparison_chars": 26147,
+    "retained_evidence_chars_with_three_method_selections": 15871,
+    "evidence_cap_chars": 16000,
+    "retained_comparison": "all shared/different occurrences, coverage, qualifiers and source evidence",
+    "omitted_day_tables": [
+      {
+        "path": [
+          "options",
+          0,
+          "dimensions",
+          "itinerary"
+        ],
+        "reload": {
+          "tool": "read_catalog",
+          "arguments": {
+            "ids": [
+              "peach_9d_2027"
+            ],
+            "dimensions": [
+              "itinerary"
+            ]
+          }
+        }
+      },
+      {
+        "path": [
+          "options",
+          1,
+          "dimensions",
+          "itinerary"
+        ],
+        "reload": {
+          "tool": "read_catalog",
+          "arguments": {
+            "ids": [
+              "peach_11d_2027"
+            ],
+            "dimensions": [
+              "itinerary"
+            ]
+          }
+        }
+      }
+    ],
+    "original_unchanged": true,
+    "local_sqlite_cache_ms": {
+      "samples": 10,
+      "median": 14.04,
+      "maximum": 17.668
+    },
+    "not_measured": "Flash latency, PostgreSQL load, 30-minute stability",
+    "next_business_day": "comparison requires re-query; configured methods remain selected"
+  },
+  "actual_catalogue_probe": {
+    "shared_stops": [
+      {
+        "label": "从日喀则乘拉日铁路返回拉萨",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 8,
+              "source_label": "从日喀则乘拉日铁路返回拉萨",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 10,
+              "source_label": "从日喀则乘拉日铁路返回拉萨",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "八廓街",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 5,
+              "source_label": "八廓街",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 5,
+              "source_label": "八廓街",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "南迦巴瓦峰",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 2,
+              "source_label": "南迦巴瓦峰",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 2,
+              "source_label": "南迦巴瓦峰",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "卡若拉冰川",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 7,
+              "source_label": "卡若拉冰川",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 7,
+              "source_label": "卡若拉冰川",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "嘎拉桃花村",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 1,
+              "source_label": "嘎拉桃花村",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 1,
+              "source_label": "嘎拉桃花村",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "嘎朗湖",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 3,
+              "source_label": "嘎朗湖",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 3,
+              "source_label": "嘎朗湖",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "嘎朗王宫",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 3,
+              "source_label": "嘎朗王宫",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 3,
+              "source_label": "嘎朗王宫",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "四季拉山口",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 2,
+              "source_label": "四季拉山口",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 2,
+              "source_label": "四季拉山口",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "大昭寺",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 5,
+              "source_label": "大昭寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 5,
+              "source_label": "大昭寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "巴松措",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 4,
+              "source_label": "巴松措",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 4,
+              "source_label": "巴松措",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "布达拉宫",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 5,
+              "source_label": "布达拉宫",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 5,
+              "source_label": "布达拉宫",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "扎什伦布寺",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 8,
+              "source_label": "扎什伦布寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 10,
+              "source_label": "扎什伦布寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "扎基寺",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 6,
+              "source_label": "扎基寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 6,
+              "source_label": "扎基寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "拉萨",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 4,
+              "source_label": "拉萨",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 4,
+              "source_label": "拉萨",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "拉萨桃花秘境",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 6,
+              "source_label": "拉萨桃花秘境",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 6,
+              "source_label": "拉萨桃花秘境",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "拉萨送机或送火车",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 9,
+              "source_label": "拉萨送机或送火车",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 11,
+              "source_label": "拉萨送机或送火车",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "日喀则",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 7,
+              "source_label": "日喀则",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 7,
+              "source_label": "日喀则",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            },
+            {
+              "day": 9,
+              "source_label": "日喀则",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "林芝接机",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 1,
+              "source_label": "林芝接机",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 1,
+              "source_label": "林芝接机",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "波堆桃花谷",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 3,
+              "source_label": "波堆桃花谷",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 3,
+              "source_label": "波堆桃花谷",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "波密桃花沟",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 3,
+              "source_label": "波密桃花沟",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 3,
+              "source_label": "波密桃花沟",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "白居寺",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 7,
+              "source_label": "白居寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 7,
+              "source_label": "白居寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "秀巴古堡",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 4,
+              "source_label": "秀巴古堡",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 4,
+              "source_label": "秀巴古堡",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "羊卓雍湖",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 7,
+              "source_label": "羊卓雍湖",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 7,
+              "source_label": "羊卓雍湖",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "色拉寺",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 6,
+              "source_label": "色拉寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 6,
+              "source_label": "色拉寺",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "鲁朗",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 3,
+              "source_label": "鲁朗",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 3,
+              "source_label": "鲁朗",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "label": "鲁朗林海",
+        "experience_id": null,
+        "occurrences": {
+          "peach_9d_2027": [
+            {
+              "day": 2,
+              "source_label": "鲁朗林海",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_9d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ],
+          "peach_11d_2027": [
+            {
+              "day": 2,
+              "source_label": "鲁朗林海",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/peach_11d_2027/route-package.json",
+                  "pointer": "/knowledge_facts/4",
+                  "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+                  "source_kind": "legacy_release"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "comparison_payload_chars": 42094,
+    "model_projection_chars": 24451,
+    "dimension_comparison": [
+      {
+        "dimension": "duration_days",
+        "state": "different_recorded_values",
+        "values": {
+          "peach_9d_2027": 9,
+          "peach_11d_2027": 11
+        },
+        "unknown_options": [],
+        "multiple_record_options": []
+      }
+    ],
+    "march_notice": [
+      {
+        "offer": "peach_11d_2027:shared-2027-0-2",
+        "notice": {
+          "as_of": "2026-12-05",
+          "minimum_notice_days": 30,
+          "days_basis": "elapsed_calendar_days",
+          "cutoff_by_departure": {
+            "2027-03-20": "2027-02-18",
+            "2027-03-21": "2027-02-19",
+            "2027-03-22": "2027-02-20",
+            "2027-03-26": "2027-02-24",
+            "2027-03-27": "2027-02-25",
+            "2027-03-28": "2027-02-26",
+            "2027-03-29": "2027-02-27"
+          },
+          "evidence": [
+            {
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/party_pricing",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b"
+            }
+          ],
+          "meaning": "Last calendar date satisfying this recorded fare notice condition. Not an independently verified permit deadline, confirmed departure, inventory hold or guaranteed booking."
+        }
+      }
+    ],
+    "availability": {
+      "state": "unknown",
+      "basis": "static_catalogue",
+      "confirmed_departures": false
+    },
+    "business_approved": false
+  },
+  "budget": {
+    "authorization": "real-lifecycle-20261204-additional-50",
+    "cap": 50,
+    "charged": 49.67240919999999,
+    "unsettled": 0,
+    "remaining": 0.3275908000001664
+  },
+  "this_stage_paid_requests": 0,
+  "deployed": false,
+  "production_modified": false,
+  "overall_goal_complete": false,
+  "pending": [
+    "facts and business coverage audit",
+    "context and methods",
+    "real-model feedback diagnosis and candidate effect verification",
+    "final Flash multi-turn quality gates",
+    "all real customer lifecycles",
+    "final 30-minute concurrent observation",
+    "test-server release and ingress acceptance"
+  ]
+}

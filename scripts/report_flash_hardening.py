@@ -12,12 +12,66 @@ from scripts.lifecycle_catalog import lifecycle_catalog
 from scripts.run_lifecycle_population import runtime_fingerprint
 
 
+def context_probe(graph):
+    """Isolated real catalogue probe; no live database writes or model calls."""
+    from time import perf_counter
+    from statistics import median
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import Session
+    from beta.db import Base,put
+    from beta.business_clock import frozen_business_time
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from beta.catalog_actions import read_call
+    from beta.context import source_context,SOURCE_CONTEXT_CHARS
+    from beta.evidence_projection import compact_evidence
+    engine=create_engine('sqlite://')
+    Base.metadata.create_all(engine)
+    snapshot=compile_catalog_release(default_configuration('report-only'),graph,trial=True)
+    try:
+        with Session(engine) as db, frozen_business_time('2026-12-05T12:00:00+08:00'):
+            for name in ('consultation','contact','comparison'):
+                args={'name':name}
+                put(db,'tool',{'name':'load_skill','arguments':args,'release_digest':snapshot['digest'],
+                    'result':read_call(snapshot,'load_skill',args,mode='sales')},owner='probe')
+            args={'ids':['peach_9d_2027','peach_11d_2027'],'dimensions':['itinerary','duration_days']}
+            original=read_call(snapshot,'compare_options',args,mode='sales')
+            call=put(db,'tool',{'name':'compare_options','arguments':args,'release_digest':snapshot['digest'],
+                'result':original},owner='probe')
+            db.commit()
+            elapsed=[]
+            for _ in range(10):
+                started=perf_counter()
+                context=source_context(db,'probe',snapshot)
+                elapsed.append(perf_counter()-started)
+            entry=next(e for e in context['sources'] if e['source_call_id']==call.id)
+            assert entry['result']['itinerary_comparison']==original['itinerary_comparison']
+            assert call.payload['result']==original
+            assert not context['omitted_reload_if_needed']
+            assert len(entry['context_view']['omitted'])==2
+            size=len(json.dumps(compact_evidence(context['sources']),ensure_ascii=False))
+            assert size<=SOURCE_CONTEXT_CHARS
+            report={'source_date':original['source_as_of'],'stored_comparison_chars':len(json.dumps(original,ensure_ascii=False)),
+                'projected_complete_comparison_chars':len(json.dumps(compact_evidence(original),ensure_ascii=False)),
+                'retained_evidence_chars_with_three_method_selections':size,'evidence_cap_chars':SOURCE_CONTEXT_CHARS,
+                'retained_comparison':'all shared/different occurrences, coverage, qualifiers and source evidence',
+                'omitted_day_tables':entry['context_view']['omitted'],'original_unchanged':True,
+                'local_sqlite_cache_ms':{'samples':len(elapsed),'median':round(median(elapsed)*1000,3),
+                    'maximum':round(max(elapsed)*1000,3)},'not_measured':'Flash latency, PostgreSQL load, 30-minute stability'}
+        with Session(engine) as db, frozen_business_time('2026-12-06T00:01:00+08:00'):
+            context=source_context(db,'probe',snapshot)
+            assert all(e['tool']=='load_skill' for e in context['sources'])
+            assert context['omitted_reload_if_needed'][0]['reason'].startswith('business_date_changed_or_unknown')
+            report['next_business_day']='comparison requires re-query; configured methods remain selected'
+        return report
+    finally:
+        engine.dispose()
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--tests',default='output/flash-hardening-20261205-tests.xml')
     parser.add_argument('--out',default='docs/flash-hardening-20261205/verification.json')
     args=parser.parse_args()
-    target=Path('docs/flash-hardening-20261205')
     output=Path(args.out)
     if output.exists():raise ValueError('Evidence already exists; choose a new filename to retain the old result')
     test_path=Path(args.tests)
@@ -60,6 +114,7 @@ def main():
             'fix':'20 daily modules reviewed against exact original spans and source hashes; actual migration regression added',
             'review':'docs/flash-hardening-20261205/activity-review.json'},
         'source_sha256':manifest['source_sha256'],'price_coverage':price_coverage,
+        'cross_turn_context_probe':context_probe(graph),
         'actual_catalogue_probe':{'shared_stops':list(shared.values()),
             'comparison_payload_chars':len(json.dumps(comparisons,ensure_ascii=False)),
             'model_projection_chars':len(json.dumps(compact_evidence(comparisons),ensure_ascii=False)),
@@ -70,7 +125,7 @@ def main():
             'unsettled':unsettled,'remaining':authorization['task_stop_at_reserved_cny']-budget['reserved_cny']},
         'this_stage_paid_requests':0,'deployed':False,'production_modified':False,
         'overall_goal_complete':False,'pending':['facts and business coverage audit','context and methods',
-            'feedback attribution','final Flash multi-turn quality gates','all real customer lifecycles',
+            'real-model feedback diagnosis and candidate effect verification','final Flash multi-turn quality gates','all real customer lifecycles',
             'final 30-minute concurrent observation','test-server release and ingress acceptance']}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

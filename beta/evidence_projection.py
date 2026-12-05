@@ -11,6 +11,7 @@ import json
 def compact_evidence(payload):
     references, identifiers = {}, {}
     date_lists, date_identifiers = {}, {}
+    rule_records, rule_identifiers = {}, {}
 
     def date_ranges(values):
         if not isinstance(values,list) or len(values)<4 or not all(isinstance(v,str) for v in values):
@@ -44,6 +45,16 @@ def compact_evidence(payload):
                     date_identifiers[encoded]=ref
                     date_lists[ref]={'inclusive_ranges':ranges,'count':len(item)}
                 result[key]={'date_list_ref':date_identifiers[encoded]}
+            elif key == 'applicable_rules' and isinstance(item, list) and item:
+                refs=[]
+                for rule in item:
+                    encoded=json.dumps(rule,sort_keys=True,ensure_ascii=False)
+                    if encoded not in rule_identifiers:
+                        ref='rule-'+str(len(rule_records)+1)
+                        rule_identifiers[encoded]=ref
+                        rule_records[ref]=deepcopy(rule)
+                    refs.append({'rule_ref':rule_identifiers[encoded]})
+                result[key]=refs
             elif key == 'evidence' and isinstance(item, list) and item:
                 refs = []
                 for evidence in item:
@@ -59,11 +70,14 @@ def compact_evidence(payload):
         return result
 
     projected = walk(payload)
-    if not references and not date_lists:
+    if not references and not date_lists and not rule_records:
         return deepcopy(payload)
     wrapped = {'data': projected, 'evidence_by_ref': references,
                'format': 'Each evidence_ref resolves to the exact source record in evidence_by_ref. Each date_list_ref resolves in date_lists_by_ref: expand each inclusive [start,end] range in order to recover every original date. Facts, dates and unknowns are unchanged.'}
     if date_lists:
         wrapped['date_lists_by_ref']=date_lists
+    if rule_records:
+        wrapped['rules_by_ref']=rule_records
+        wrapped['format']+=' Each rule_ref resolves to its exact complete applicable rule in rules_by_ref, retaining scope, conditions, sources and original order. An indexed rule has unchanged authority.'
     # A small result need not carry an index when it saves no input.
     return wrapped if len(json.dumps(wrapped)) < len(json.dumps(payload)) else deepcopy(payload)

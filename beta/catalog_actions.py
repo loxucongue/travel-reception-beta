@@ -222,8 +222,7 @@ def read_call(snapshot, name, arguments, today=None, mode=None):
         body = snapshot['config']['skills'].get(args['name'])
         return {'status':'success','instructions':body['instructions']} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today, mode=mode)
-    if name == 'search_catalog': return service.search(**args)
-    if name == 'read_catalog': return service.read(**args)
-    if name == 'compare_options': return service.compare(**args)
-    if name == 'quote': return service.quote(**args)
-    raise ValueError('Not a pure read capability')
+    readers={'search_catalog':service.search,'read_catalog':service.read,
+             'compare_options':service.compare,'quote':service.quote}
+    if name not in readers:raise ValueError('Not a pure read capability')
+    return {**readers[name](**args),'source_as_of':service.today.isoformat()}

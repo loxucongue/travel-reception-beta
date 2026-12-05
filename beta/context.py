@@ -1,9 +1,14 @@
 """Carry source results across turns without treating assistant prose as evidence."""
 import json
+from copy import deepcopy
 from sqlalchemy import select, or_, and_
 from beta.db import Record
+from beta.evidence_projection import compact_evidence
+from beta.business_clock import business_now
 
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates'}
+SOURCE_CONTEXT_CHARS=16000
+DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
 
 def read_history(db, session_id, before_event_id='', limit=10):
@@ -49,7 +54,31 @@ def consultation_state(trip, communication):
             'state_note': 'These are persisted notes as of their evidence and revision, not an interpretation of the latest dialogue. Reconcile new customer statements and active alternatives with update_trip before describing them as recorded. A product year is not a customer-confirmed year. Omitted fields have no recorded information. Undecided, declined and inferred claims remain explicit; do not infer a customer preference from missing data.'}
 
 
-def source_context(db,session_id,snapshot,max_chars=12000):
+def comparison_context(entry):
+    """Keep the complete comparison summary; mark omitted day tables explicitly.
+
+    This is a context view, not a modified tool result. No row, source, qualifier
+    or option inside the retained comparison is truncated or reinterpreted.
+    """
+    if entry['tool'] != 'compare_options' or not entry['result'].get('itinerary_comparison'):
+        return None
+    view=deepcopy(entry)
+    omitted=[]
+    for index,option in enumerate(view['result'].get('options',[])):
+        dimensions=option.get('dimensions',{})
+        if 'itinerary' in dimensions:
+            del dimensions['itinerary']
+            omitted.append({'path':['options',index,'dimensions','itinerary'],
+                            'reload':{'tool':'read_catalog','arguments':{'ids':[option['id']],'dimensions':['itinerary']}}})
+    if not omitted:return None
+    view['context_view']={'kind':'comparison_summary','omitted':omitted,
+        'meaning':'The full shared/different comparison and other dimensions are retained with their source evidence and unknowns. '
+        'Detailed day schedules at the listed paths are NOT in this context; omission does not mean no itinerary or service. '
+        'Use the reload calls when day-level detail is needed. The original complete tool result remains recorded under source_call_id.'}
+    return view
+
+
+def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS):
     # Most recent value per tool arguments; bounded indexed per-session query.
     rows=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
         .order_by(Record.created_at.desc(),Record.id.desc()).limit(100)))
@@ -57,7 +86,13 @@ def source_context(db,session_id,snapshot,max_chars=12000):
     # silently evict them. Within each group keep recency order; this does not
     # infer relevance or select a product on the model's behalf.
     rows.sort(key=lambda row: row.payload.get('name') != 'load_skill')
-    seen=set();entries=[];omitted=[];used=0
+    seen=set();entries=[];omitted=[]
+
+    def fits(entry):
+        # The runtime uses this exact lossless source projection, not the much
+        # larger raw storage shape. Count the combined list (including its index).
+        return len(json.dumps(compact_evidence([*entries,entry]),ensure_ascii=False))<=max_chars
+
     for row in rows:
         p=row.payload
         if p.get('name') not in SOURCE_TOOLS or p.get('result',{}).get('status')!='success':continue
@@ -65,8 +100,23 @@ def source_context(db,session_id,snapshot,max_chars=12000):
         key=json.dumps([p['name'],p['arguments']],sort_keys=True)
         if key in seen:continue
         seen.add(key)
+        if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_now().date().isoformat():
+            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,
+                'reason':'business_date_changed_or_unknown; reload to check current validity and price notice conditions'})
+            continue
         entry={'tool':p['name'],'arguments':p['arguments'],'result':p['result'],'source_call_id':row.id}
-        size=len(json.dumps(entry,ensure_ascii=False))
-        if used+size>max_chars:omitted.append({'tool':p['name'],'arguments':p['arguments']});continue
-        used+=size;entries.append(entry)
+        if p['name']=='load_skill':
+            # system_context reloads the authorized frozen method; saved text
+            # is never policy. Preserve selection without duplicating its body.
+            entry={**entry,'result':{'status':'success'},'context_view':{'kind':'method_selection',
+                'meaning':'Instructions are reloaded from the current frozen configuration with permission and mode checks.'}}
+        if fits(entry):
+            entries.append(entry)
+            continue
+        view=comparison_context(entry)
+        if view is not None and fits(view):
+            entries.append(view)
+        else:
+            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,
+                'reason':'context_capacity; repeat a focused source query when needed'})
     return {'release_digest':snapshot['digest'],'sources':entries,'omitted_reload_if_needed':omitted}
