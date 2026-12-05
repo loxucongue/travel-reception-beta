@@ -22,7 +22,7 @@ def unpack(messages):
     return result
 
 
-def test_repeated_material_and_fact_data_stay_local_in_order_without_mutation():
+def test_repeated_material_and_fact_data_roundtrip_in_order_without_mutation():
     fact = {'text': 'same sourced product statement ' * 80,
             'evidence': [{'source_id': 'supplier-A', 'pointer': '/conditions'}],
             'unknown': None, 'allowed': False}
@@ -36,12 +36,8 @@ def test_repeated_material_and_fact_data_stay_local_in_order_without_mutation():
     assert messages == original
     assert projected[0] == messages[0]
     assert [m['tool_call_id'] for m in projected[1:]] == ['0', '1', '2']
-    # Readability trial deliberately retains business values in each message.
-    for message in projected[1:]:
-        body=json.loads(message['content'])
-        assert 'tool_values_by_ref' not in body
-        assert fact['text'] in message['content']
-    # Each result is independent of earlier messages.
+    assert len(json.dumps(projected)) < len(json.dumps(messages)) / 2
+    # A new request must carry its own definitions; no process-global pool.
     assert unpack(compact_tool_history(messages[-1:])) == payloads[-1:]
 
 
@@ -63,28 +59,3 @@ def test_small_results_and_non_tool_history_remain_unchanged():
     messages = [{'role': 'assistant', 'content': 'answer', 'tool_calls': []},
                 {'role': 'tool', 'content': json.dumps({'status': 'not_applicable', 'reason': 'unknown'})}]
     assert compact_tool_history(messages) == messages
-
-
-def test_current_comparison_keeps_each_hotel_value_and_complete_days_locally():
-    from scripts.lifecycle_catalog import lifecycle_catalog
-    from beta.catalog_service import CatalogService
-    graph,_=lifecycle_catalog()
-    service=CatalogService(graph)
-    comparison=service.compare(['peach_9d_2027','peach_11d_2027'],['hotel','itinerary'])
-    messages=[{'role':'tool','content':json.dumps(comparison,ensure_ascii=False)}]*2
-    original=deepcopy(messages)
-    for message in compact_tool_history(messages):
-        wrapped=json.loads(message['content'])
-        body=wrapped['data'] if 'evidence_by_ref' in wrapped else wrapped
-        assert 'tool_values_by_ref' not in wrapped
-        for actual,expected in zip(body['options'],comparison['options']):
-            assert actual['id']==expected['id']
-            assert [f['value'] for f in actual['dimensions']['hotel']['items']]==[
-                f['value'] for f in expected['dimensions']['hotel']['items']]
-            days=actual['dimensions']['itinerary']['days']
-            source=expected['dimensions']['itinerary']['days']
-            assert [d['day'] for d in days]==[d['day'] for d in source]
-            assert [[a['value'] for a in d['activity_labels']] for d in days]==[
-                [a['value'] for a in d['activity_labels']] for d in source]
-            assert [d['overnight']['state'] for d in days]==[d['overnight']['state'] for d in source]
-    assert messages==original
