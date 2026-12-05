@@ -19,7 +19,17 @@ def test_promotion_requires_exact_trial_and_never_auto_deploys(env):
     c=client(env)
     assert c.post('/api/candidates/'+cid+'/approve').status_code==409
     with env[1]() as db:
-        evaluation=db.get(Record,eid);evaluation.payload={**evaluation.payload,'digest':snapshot['digest'],'candidate_id':cid};db.commit()
+        evaluation=db.get(Record,eid);evaluation.payload={**evaluation.payload,'digest':snapshot['digest'],'candidate_id':cid,
+            'complete_suite':True,'held_out_completed':True,'business_review':'pending','cases':[
+                {'case_id':'one','repeat':0,'failure':None,'dialogue':[{'input':'Question','output':'Answer'}],
+                 'model_assessment':{'acceptable':True,'critical_failure':False}}]};db.commit()
+    assert c.post('/api/candidates/'+cid+'/approve').status_code==409
+    with env[1]() as db:
+        r=put(db,'evaluation_review',{'case_id':'one','repeat':0,'acceptable':True,'critical_failure':False,
+            'reason':'Isolated fixture for promotion boundary','reviewer':'reviewer'},owner=eid)
+        e=db.get(Record,eid);p=e.payload
+        p['cases'][0]['human_assessment']={**r.payload,'review_id':r.id}
+        e.payload={**p,'business_review':'approved'};db.commit()
     response=c.post('/api/candidates/'+cid+'/approve')
     assert response.status_code==200,response.text
     approved_id=response.json()['data']['approved_release_id']
@@ -49,7 +59,7 @@ def test_candidate_original_must_pass_and_matching_baseline_is_required(env):
         base=put(db,'release',compile_catalog_release(default_configuration('c'),{}))
         candidate=put(db,'candidate',{'base_release_id':base.id,'proposal':{'validation_variants':[]}})
         trial=put(db,'release',{**base.payload,'candidate_id':candidate.id})
-        cases=[{'case_id':'annotated-original','repeat':i,'failure':None,
+        cases=[{'case_id':'annotated-original','repeat':i,'failure':None,'dialogue':[{'input':'Q','output':'A'}],
                 'model_assessment':{'acceptable':True,'critical_failure':False}} for i in range(3)]
         cases[0]['model_assessment']['acceptable']=False
         payload={'candidate_id':candidate.id,'digest':trial.payload['digest'],'complete_suite':True,
@@ -79,4 +89,20 @@ def test_candidate_original_must_pass_and_matching_baseline_is_required(env):
     assert c.post(url,json={'revision':1}).status_code==409
     with env[1]() as db:
         db.get(Record,eid).payload=complete;db.commit()
-    assert c.post(url,json={'revision':1}).status_code==200
+    assert c.post(url,json={'revision':1}).status_code==409  # model verdict alone never grants approval
+    revision=1
+    for repeat in range(3):
+        reviewed=c.post('/api/evaluations/'+eid+'/cases/review',json={'revision':revision,
+            'case_id':'annotated-original','repeat':repeat,'acceptable':True,'critical_failure':False,
+            'reason':'Independently checked original answer and frozen evidence.'})
+        assert reviewed.status_code==200,reviewed.text
+        revision=reviewed.json()['revision']
+    with env[1]() as db:
+        baseline=db.get(Record,baseline_id)
+        baseline.payload={**baseline.payload,'suite_digest':'different-suite'};db.commit()
+    rejected=c.post(url,json={'revision':revision})
+    assert rejected.status_code==409 and 'baseline' in rejected.json()['detail']
+    with env[1]() as db:
+        baseline=db.get(Record,baseline_id)
+        baseline.payload={**baseline.payload,'suite_digest':'same-suite'};db.commit()
+    assert c.post(url,json={'revision':revision}).status_code==200

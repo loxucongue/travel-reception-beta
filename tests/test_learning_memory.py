@@ -53,6 +53,51 @@ def test_learning_routes_to_reviewable_changes(store,category,change):
         assert not db.scalar(select(Record).where(Record.kind=='deployment'))
 
 
+@pytest.mark.parametrize('change', ['knowledge','skill'])
+def test_generated_candidate_runs_original_and_variants_on_both_versions(store,monkeypatch,change):
+    # Small suite proves orchestration only; it must never qualify for release.
+    from beta.evaluation import evaluate
+    from beta.learning import Improvement
+    from test_catalog_learning import base,proposal
+    monkeypatch.setattr('beta.evaluation.load_suite',lambda:[])
+    with store() as db:
+        release=put(db,'release',base())
+        session=put(db,'session',{'mode':'sales','release_id':release.id})
+        question=put(db,'message',{'role':'user','content':'Breakfast included?'},owner=session.id)
+        answer=put(db,'message',{'role':'assistant','content':'Unverified answer'},owner=session.id)
+        a=put(db,'annotation',{'message_id':answer.id,'rating':'problem','reason':'Check product facts',
+            'expected':'Use correct evidence','scope':['西藏'],'route_ids':['r'],
+            'snapshot':{'release':public(release),'session':public(session),'events':[public(question),public(answer)]}})
+        p=proposal() if change=='knowledge' else proposal(category='communication',change_type='skill',route_ids=[],replaces_facts={})
+        candidate=put(db,'candidate',{'annotation_id':a.id,'status':'awaiting_evaluation','proposal':p.model_dump(),
+            'base_digest':release.payload['digest']},owner=a.id)
+        job=Job(kind='candidate_check',dedup_key='check',owner=candidate.id,status='running',payload={})
+        db.add(job);db.commit();jid=job.id;cid=candidate.id
+    check_candidate(store,jid)
+    with store() as db:
+        jobs=list(db.scalars(select(Job).where(Job.kind=='evaluation')))
+        assert len(jobs)==2
+        for job in jobs:job.status='running'
+        db.commit();ids=[job.id for job in jobs]
+    class Model:
+        def __init__(self,_):pass
+        async def stream(self,system,*args):
+            text=json.dumps({'acceptable':True,'critical_failure':False,'evidence':['Synthetic orchestration only'],
+                'explanation':'Not a real quality judgement'}) if system.startswith('评估接待演练') else 'Check the relevant product details.'
+            yield {'type':'text','text':text}
+    for id in ids:asyncio.run(evaluate(store,id,Model))
+    with store() as db:
+        results=list(db.scalars(select(Record).where(Record.kind=='evaluation')))
+        assert len(results)==2
+        for result in results:
+            p=result.payload
+            assert not p['eligible'] and not p['complete_suite']
+            assert p['candidate_id']==cid and len(p['cases'])==9
+            assert all(not case['failure'] and case['dialogue'] for case in p['cases'])
+            assert {c['case_id'] for c in p['cases']}=={'annotated-original','candidate-paraphrase-0','candidate-counterexample-1'}
+            assert all(not c['held_out'] for c in p['cases'])
+
+
 def test_late_summary_cannot_overwrite_correction(store):
     with store() as db:
         release=put(db,'release',compile_catalog_release(default_configuration('catalog'), {}))

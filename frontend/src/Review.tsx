@@ -6,7 +6,7 @@ export function CaseReview({doc,error,onUpdate}:{doc:any,error:(s:string)=>void,
  const cases=doc.data.cases||[],item=cases[index];
  useEffect(()=>{const verdict=item?.human_assessment;setAcceptable(!!verdict?.acceptable);setCritical(!!verdict?.critical_failure);setReason('')},[doc.id,doc.revision,index]);
  if(!item)return null;
- return <section><h3>逐例复核自动评审</h3><p>模型评审可能误判。请依据完整原话及工具记录填写判断和理由；原评分保留，复核有审计记录。运行失败或缺失回复不能直接改为通过。</p>
+ return <section><h3>逐例复核自动评审</h3><p>已复核 {cases.filter((c:any)=>!!c.human_assessment).length} / {cases.length}。每例均需独立复核，模型全判通过也不能跳过。请依据完整原话及工具记录填写判断和理由；原评分保留。运行失败或缺失回复不能直接改为通过。</p>
  <label>场景<select aria-label="复核场景" value={index} onChange={e=>{setIndex(Number(e.target.value));setReason('')}}>{cases.map((c:any,i:number)=><option key={i} value={i}>{c.case_id} · 第{c.repeat+1}次</option>)}</select></label>
  <details><summary>原始对话、工具和自动评审</summary><pre>{JSON.stringify(item,null,2)}</pre></details>
  {item.human_assessment&&<p>已复核：{item.human_assessment.reason}</p>}
@@ -23,8 +23,9 @@ export function ReleaseReview({releases,error}:{releases:any[],error:(s:string)=
 export function ReviewAction({doc,error,refresh}:{doc:any,error:(s:string)=>void,refresh:()=>Promise<void>}){
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const path=doc.kind==='evaluation'?`/evaluations/${doc.id}/approve`:doc.kind==='candidate'?`/candidates/${doc.id}/approve`:null;
+ const unreviewed=doc.kind==='evaluation'&&(!(doc.data.cases||[]).length||doc.data.cases.some((c:any)=>!c.human_assessment));
  if(!path)return null;
- return <div><p>请核对完整来源、适用范围及失败项。结构检查通过不代表业务效果通过。</p><button disabled={busy||doc.data.business_review==='approved'||doc.data.status==='approved'} onClick={async()=>{setBusy(true);try{await api(path,doc.kind==='evaluation'?{revision:doc.revision}:undefined);setNotice('审核已记录。');await refresh();error('')}catch(e){error(String(e))}finally{setBusy(false)}}}>确认已核对，批准此项</button><button disabled={busy} onClick={async()=>{setBusy(true);try{await refresh();error('');setNotice('已重新读取最新审核记录。')}catch(e){error(String(e))}finally{setBusy(false)}}}>重新读取此项</button>{notice&&<p>{notice}</p>}</div>
+ return <div><p>请核对完整来源、适用范围及失败项。结构检查通过不代表业务效果通过。</p><button disabled={busy||unreviewed||doc.data.business_review==='approved'||doc.data.status==='approved'} onClick={async()=>{setBusy(true);try{await api(path,doc.kind==='evaluation'?{revision:doc.revision}:undefined);setNotice('审核已记录。');await refresh();error('')}catch(e){error(String(e))}finally{setBusy(false)}}}>确认已核对，批准此项</button><button disabled={busy} onClick={async()=>{setBusy(true);try{await refresh();error('');setNotice('已重新读取最新审核记录。')}catch(e){error(String(e))}finally{setBusy(false)}}}>重新读取此项</button>{notice&&<p>{notice}</p>}</div>
 }
 
 export function CandidateRevision({doc,error,onSaved}:{doc:any,error:(s:string)=>void,onSaved:(d:any)=>void}){

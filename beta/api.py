@@ -162,7 +162,8 @@ def create_app(url=None):
             if candidate.payload.get('status') != 'approved':
                 raise HTTPException(409, 'Learning candidate has not been reviewed')
         results = list(db.scalars(select(Record).where(Record.kind == "evaluation", Record.owner == id)))
-        if not any(r.payload.get("eligible") is True and r.payload.get("digest") == release.payload["digest"]
+        from beta.evaluation_acceptance import reviewed_pass
+        if not any(reviewed_pass(db,r) and r.payload.get("digest") == release.payload["digest"]
                    and r.payload.get("candidate_id") == release.payload.get("candidate_id") for r in results):
             raise HTTPException(409, "No passing evaluation for this exact release")
         r = put(db, "deployment", {"release_id": id, "digest": release.payload["digest"], "reviewer": actor.id}, owner=actor.id)
@@ -222,7 +223,8 @@ def create_app(url=None):
         trial = record(db, c.payload['trial_release_id'], 'release')
         current_contract(trial)
         evaluations = list(db.scalars(select(Record).where(Record.kind == 'evaluation', Record.owner == trial.id)))
-        if not any(e.payload.get('eligible') and e.payload.get('digest') == trial.payload['digest']
+        from beta.evaluation_acceptance import reviewed_pass
+        if not any(reviewed_pass(db,e) and e.payload.get('digest') == trial.payload['digest']
                    and e.payload.get('candidate_id') == id for e in evaluations):
             raise HTTPException(409, 'Exact trial evaluation and business review must pass first')
         config = json.loads(json.dumps(trial.payload['config']))
@@ -306,7 +308,10 @@ def create_app(url=None):
             raise HTTPException(409, 'Evaluation changed; reload before approval')
         if r.payload.get('business_review') == 'approved':
             raise HTTPException(409, 'Evaluation already approved')
-        p = r.payload
+        from beta.evaluation_acceptance import reviewed_metrics
+        try:metrics=reviewed_metrics(db,r)
+        except ValueError as exc:raise HTTPException(409,str(exc))
+        p = {**r.payload,**metrics}
         if not p.get("complete_suite") or not p.get("held_out_completed") or p.get("critical_failures", 1) or p.get("acceptance_rate", 0) < 0.9:
             raise HTTPException(409, "Evaluation does not meet release threshold")
         if p.get('candidate_id'):
@@ -335,7 +340,8 @@ def create_app(url=None):
             'source_revision':r.revision,'digest':p.get('digest'),
             'acceptance_rate':p.get('acceptance_rate'),
             'critical_failures':p.get('critical_failures')}, owner=actor.id)
-        r.payload = {**p, "eligible": True, "business_review": "approved", "reviewer": actor.id}
+        r.payload = {**p, "eligible": True, "business_review": "approved", "reviewer": actor.id,
+                     "model_assessment_only": False}
         r.revision += 1
         db.commit()
         return public(r)

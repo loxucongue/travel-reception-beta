@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-05",
+  "baseline": "e8ec764",
+  "new_model_calls": 0,
+  "deployed": false,
+  "tests": {
+    "focused": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "54",
+      "time": "22.463",
+      "timestamp": "2026-12-05T13:02:10.227836+08:00",
+      "hostname": "luo"
+    },
+    "final_full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "632",
+      "time": "181.307",
+      "timestamp": "2026-12-05T13:03:25.021369+08:00",
+      "hostname": "luo"
+    }
+  },
+  "frontend_build": "tsc and vite passed",
+  "browser": {
+    "isolated": true,
+    "model_worker": false,
+    "unreviewed_approval_disabled": true,
+    "partly_reviewed_approval_disabled": true,
+    "fully_reviewed_incomplete_suite_rejected": 409,
+    "eligible": false,
+    "model_verdicts_preserved": true,
+    "visual_inspection": "desktop and 390px mobile"
+  },
+  "diagnosis_correction": "Initial suspicion about missing held_out was disproved; no change to evaluator variant construction",
+  "limitations": [
+    "Synthetic providers prove orchestration, not Flash effect quality",
+    "Real learning, fixed-version lifecycle and stability gates remain incomplete"
+  ],
+  "sha256": {
+    "beta/api.py": "d7e11dd414a944e1fea3634e9d1b833f6cd7bf1d0dddc1e434ec2543465a39dc",
+    "beta/evaluation_acceptance.py": "fe34d53bdfe46733097b25000c5bbeabbb168644fbd7e00fbb2cbf5e73a8db95",
+    "frontend/src/Review.tsx": "1e2b2004ffa237acf2ac9fc5661a277653324ef6507ad76716983da00e60f805",
+    "tests/test_independent_review_gate.py": "a7d31ef40c54f627ddb2ed50a9556d008eeb2bd688a5e3cffab913c29bdeb394",
+    "tests/test_learning_memory.py": "77a317fdbbc55e5ff974cd147a94e75fa36a197580416ff24d9513dd80a62d1f",
+    "tests/test_candidate_promotion.py": "493c28191f09546539eb1f044ac30ea765347c16d878bcfe65b6bc95e910082a",
+    "output/learning-review-focused-20261205.xml": "e7924c9df3b07896c4729bcccdc859e70076f0739f96b233105f5f502055671e",
+    "output/learning-review-full-20261205.xml": "be81096b6f44fb225954b783fe40e926279d43f545f98ad2ea2e19eb45af4049",
+    "output/playwright/learning-review-partial.txt": "a20ec32024a92f74b868ac847dec3acd52291a4ca332c8a3a6d092be1f5dc511",
+    "output/playwright/learning-review-complete.txt": "985ec5bcdc302bf10e0c482d7915452b915947a1e7a371f54020d2e691665926",
+    "output/playwright/learning-review-check.txt": "0d6e64840a1be5688060b8d816bc4cb92218be35baa9e3d810b8b1a9323b6bf8",
+    "output/playwright/learning-review-desktop.png": "bb03fe246fe529346c3e2588513833610b73dba266c860e8ad9b021b1e4be770",
+    "output/playwright/learning-review-mobile.png": "22dd8844354e1953857441bd7c17c27b0c4f5a035c46c5289c6a28a3cfacbda9"
+  }
+}
