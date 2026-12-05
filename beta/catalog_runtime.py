@@ -153,6 +153,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         from beta.followups import followup_window
         runtime_context['proactive_time_window']=followup_window(db,session,config['policy'])
         runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_daily_at') if k in config['policy']}
+        runtime_context['proactive_contact_policy']={'stop_followups_after_contact_added':config['policy'].get('stop_followups_after_contact_added',False),
+            'scope':'Applies to proactive tasks after customer_reports_added, not merely provided contact details. Does not prohibit replying to inbound questions; human control remains separate.'}
         runtime_context['history_window']={
             'total_messages':len(history),'visible_messages':min(40,len(history)),
             'older_messages':max(0,len(history)-40),

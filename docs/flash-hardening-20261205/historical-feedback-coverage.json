@@ -22,7 +22,7 @@
     "程序流程具备，真实改进效果未闭环": 1,
     "按新宪法不迁移固定问卷等待": 1,
     "日期计算具备，业务期限需核对": 1,
-    "发现执行缺口": 1,
+    "执行缺口已补，待真实效果验证": 1,
     "事实和表达需分别验收": 7,
     "程序具备，场景待效果验证": 4,
     "与最新拒联边界冲突": 1,
@@ -698,12 +698,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1381,24 +1384,27 @@
       ],
       "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
       "layer": "人工协作、权限、沟通状态",
-      "status": "发现执行缺口",
+      "status": "执行缺口已补，待真实效果验证",
       "implementation": [
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
         16
       ],
       "effect_acceptance": "未逐例验收",
-      "specific_finding": "当前customer_reports_added只拦截再次邀联，尚未阻止value_followup。业务要求已加私讯不再追单，应与仅提供ID分开；客户主动问问题仍可承接。"
+      "specific_finding": "新增版本化stop_followups_after_contact_added政策；customer_reports_added停止所有主动任务，provided不等同已加上。排程、到期、在途提交与顾问跟进均检查；客户新问题仍可承接。模型如何理解已加上仍待Flash验证。"
     },
     {
       "id": "F046",
@@ -1529,12 +1535,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -1849,12 +1858,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -2202,12 +2214,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -2270,12 +2285,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [
@@ -3099,12 +3117,15 @@
         "beta/human_control.py",
         "beta/communication.py",
         "beta/execution_guard.py",
-        "frontend/src/AdvisorControls.tsx"
+        "frontend/src/AdvisorControls.tsx",
+        "beta/followup_schedule.py",
+        "beta/config.py"
       ],
       "mechanism_tests": [
         "tests/test_human_control.py",
         "tests/test_handoff_reply.py",
-        "tests/test_communication.py"
+        "tests/test_communication.py",
+        "tests/test_contact_added_policy.py"
       ],
       "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
       "configuration_links": [

@@ -114,7 +114,9 @@ def build():
         decisions[f'F{n:03}'].update(status=status,specific_finding=note)
     override(8,'历史时机已被后续方向替换，仍有配置冲突','F107提出每日20点；6小时不是额外再发一次。旧配置仍有180/360分钟，需明确各自场景后退役，不叠加运行。')
     override(38,'按新宪法不迁移固定问卷等待','90秒为旧人数按钮流程；2.0模型可以先提供参考，不能固定先问人数或等90秒。')
-    override(45,'发现执行缺口','当前customer_reports_added只拦截再次邀联，尚未阻止value_followup。业务要求已加私讯不再追单，应与仅提供ID分开；客户主动问问题仍可承接。')
+    override(45,'执行缺口已补，待真实效果验证','新增版本化stop_followups_after_contact_added政策；customer_reports_added停止所有主动任务，provided不等同已加上。排程、到期、在途提交与顾问跟进均检查；客户新问题仍可承接。模型如何理解已加上仍待Flash验证。')
+    decisions['F045']['implementation'].extend(['beta/followup_schedule.py','beta/config.py'])
+    decisions['F045']['mechanism_tests'].append('tests/test_contact_added_policy.py')
     override(56,'与最新拒联边界冲突','明确拒绝换平台不能不断更换理由索取；犹豫由模型理解。缺文件故障证据不得声称平台传不了。采用最新项目宪法，保留旧要求。')
     override(60,'人数门槛来源冲突','群反馈明确西藏7人以上先介绍再交接，冻结公共配置8人。尚未确认全部产品条件，不发布一个全局人数常量。')
     override(74,'状态区分具备，仍需验收','provided不自动handoff，人工未接管时可继续答疑；不能把F045已加私讯的主动追单限制扩为不回答。')
@@ -162,7 +164,7 @@ if __name__=='__main__':
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>142项历史业务反馈覆盖</title>
 <style>body{font:15px/1.8 system-ui;margin:26px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ced8e5;padding:10px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}aside{background:#fff5df;padding:16px}a{color:#195ca0}@media(max-width:700px){body{margin:14px}table{display:block;overflow:auto}}</style>
 <h1>142项历史业务反馈覆盖 · 2026-12-05</h1><p>对既有反馈摘要逐条映射，并复读关键冲突原文。此表用于安排开发和验收，不能当作运行时规则或已通过测试清单。配置序号对应<a href="business-coverage.html">92项配置表</a>；没有关联序号不代表遗漏，部分需求只存在于聊天反馈。</p>
-<aside>新发现的实质缺口：已加私讯仍可能收到普通追单；顾问仅补充一句与接管没有独立操作；替代介绍1小时只有通用显式调度，缺简明配置和效果验证。7/8人、180/360分钟与20点的旧配置冲突继续保留。免费程序测试不能替代Flash真实多轮验收。</aside>
+<aside>已加私讯停止普通追单的版本化政策已补程序实现，模型理解仍待验收。尚缺：顾问仅补充一句与接管的独立操作；替代介绍1小时的简明配置和效果验证。7/8人、180/360分钟与20点的旧配置冲突继续保留。免费程序测试不能替代Flash真实多轮验收。</aside>
 <p>142项均完成归属和待验收映射，本批新增真实模型通过数为0。226张群图未解密、3张转发图缺失，不能复原客户原话、AI原答或成功范例。事实资料、程序能力与回复效果分别验收。</p>
 <table><tr><th>来源</th><th>需求</th><th>归属与状态</th><th>处理判断</th><th>配置关联</th><th>实现及机制测试入口</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
     (DEST/'historical-feedback-coverage.html').write_text(page,encoding='utf-8')

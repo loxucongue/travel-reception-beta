@@ -33,7 +33,7 @@ def build():
     group([9,10,11,12,15],'按新宪法替换','需求发现技能','固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。',config,['tests/test_catalog_runtime.py'],'广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。')
     group([14],'部分覆盖','联系技能与调度','次日邀联可使用每日评估能力，是否安排由模型决定；不是每位客户自动次日邀联。',['beta/followup_schedule.py','beta/followups.py'],follow+['tests/test_followup_schedule.py'],'真实Flash次日需求/拒联/已邀联长对话待测。')
     group([22],'程序覆盖待效果验证','联系方法与调度','after_response使用已发布延迟（默认5分钟），本轮答复提交成功后才启用；语义是否应邀联仍交模型。',['beta/catalog_actions.py','beta/followup_schedule.py','beta/catalog_runtime.py'],follow+['tests/test_followup_schedule.py'],'模型能否在报价后合理安排仍待Flash验证；程序测试证明时机和取消，不证明邀联效果。')
-    group([16],'部分覆盖','联系方式状态与交接','已留资不重复索取；协助至顾问接手仍需与交接规则一起验证。',['beta/communication.py','beta/catalog_execution.py'],comm,'留资后正常答疑、人工介入后停止，不能留资即无条件闭嘴。')
+    group([16],'部分覆盖','联系方式状态与交接','已留资不重复索取；新增版本化已加私讯停止主动跟进政策，单纯provided不等于已加上。',['beta/communication.py','beta/catalog_execution.py','beta/config.py'],comm+['tests/test_contact_added_policy.py'],'留资后正常答疑、人工介入后停止；模型正确区分provided与customer_reports_added仍待真实长对话验证。')
     group([17,18,45,46],'部分覆盖','联系方法与渠道资料','保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。',config+['beta/communication.py'],comm,'逐个渠道及明确拒联回放；已提供地址不再索要。')
     group([23,24,35],'Beta范围排除','渠道执行','不接正式收件箱、不迁移真实发送开关；原配置只保留来源。',[],[],'将来接入真实渠道需单独授权和发送验收。')
     group([25],'资料已导入待效果','产品目录与介绍','九条线路已迁移；导入不等于每条业务效果通过。',['scripts/lifecycle_catalog.py','beta/catalog.py'],['tests/test_introduction_migration.py'],'逐条完整介绍、报价与局部答疑，保留停用/当前使用证据。')

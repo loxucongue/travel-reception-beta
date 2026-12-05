@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-05",
+  "final_program_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "586",
+    "time": "150.193",
+    "timestamp": "2026-12-05T12:13:44.104908+08:00",
+    "hostname": "luo"
+  },
+  "paid_calls": 0,
+  "deployed": false,
+  "real_flash_effect": "not_tested",
+  "browser": {
+    "isolated": true,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "default": true,
+    "candidate_after_save_compile": false,
+    "original_frozen_release_after_edit": true,
+    "expected_error": "401 before login"
+  },
+  "scope": "Added contact stop policy across scheduling, activation, due and inflight execution; sourced communication update cancellation; inbound reply preserved; advisor history identity preserved.",
+  "limitations": [
+    "Model interpretation not validated by fake-provider tests",
+    "No production channels",
+    "No PostgreSQL concurrency acceptance"
+  ],
+  "artifacts": [
+    {
+      "path": "output/flash-added-first-20261205.xml",
+      "sha256": "3e9ea0b3a42adb5d0041f269eb2a8671e3beada9f280446a267146845a441f3e"
+    },
+    {
+      "path": "output/flash-added-second-20261205.xml",
+      "sha256": "2c507d66e1c2eb953f8f87af6f0db7a94953e2fc91ef19d72b1337f836de3758"
+    },
+    {
+      "path": "output/flash-added-full-20261205.xml",
+      "sha256": "58b8e36175f676d162092acbe9089433368f4ab3d2797a72ba871a9e3ff2191a"
+    },
+    {
+      "path": "output/playwright/contact-added-config.js",
+      "sha256": "ebf9218483ff9d31e76454027fd5099a62de8a28e5844b288ce61ce5640a9fca"
+    },
+    {
+      "path": "output/playwright/contact-added-policy-mobile.png",
+      "sha256": "094057bc0a1542d79bf5c0109e4df3ab9aac3189a1b5a3fc3a3089a6e5a111be"
+    },
+    {
+      "path": "frontend/dist/assets/index-BUx0niKx.js",
+      "sha256": "b3d8554a5fe1f0feedff5057db818774398c478017aad777280fbbcb014f0556"
+    },
+    {
+      "path": "frontend/dist/assets/index-ed7h2Jz9.css",
+      "sha256": "322dcf02e812b570c0d2b797496e6caaf2f92d7768969a0dfb821da430606172"
+    }
+  ]
+}

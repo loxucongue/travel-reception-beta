@@ -17,11 +17,13 @@ def current(db, job_id):
     if session.payload.get('handoff'):
         from beta.human_control import permitted_followup
         if not permitted_followup(db,session,job):raise Superseded()
-    if job.kind == 'followup' and followup_block_reason(session.payload, job.payload['purpose']):
-        raise Superseded()
     if job.kind == 'followup':
         from beta.followups import followup_window
         release=db.get(Record,session.payload['release_id'])
-        window=followup_window(db,session,release.payload['config']['policy'])
+        if release is None or release.kind!='release':raise Superseded('followup_release_missing')
+        policy=release.payload['config']['policy']
+        reason=followup_block_reason(session.payload,job.payload['purpose'],policy)
+        if reason:raise Superseded(reason)
+        window=followup_window(db,session,policy)
         if not window['allowed']:raise Superseded(window['reason'])
     return job, session

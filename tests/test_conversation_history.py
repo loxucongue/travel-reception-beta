@@ -43,3 +43,16 @@ def test_history_scope_permission_and_repeated_calls(context):
     assert all(m['content']!='other customer private' for m in result['messages'])
     snapshot['config']['tools'].remove('read_history')
     assert execute(context,'read_history',{},'disabled')['reason']=='capability_disabled'
+
+
+def test_retrieved_old_advisor_reply_retains_actor_and_original_event_time(context):
+    factory,_=seed(context)
+    with factory() as db:
+        r=db.get(Record,'old-01')
+        r.payload={**r.payload,'actor':'advisor','occurred_at':'2019-12-31T23:30:00+08:00'}
+        db.commit()
+    page=execute(context,'read_history',{'before_event_id':'old-04','limit':4},'advisor-history')
+    message=next(m for m in page['messages'] if m['event_id']=='old-01')
+    assert message['actor']=='advisor'
+    assert message['occurred_at']=='2019-12-31T23:30:00+08:00'
+    assert 'actor' not in next(m for m in page['messages'] if m['event_id']=='old-03')

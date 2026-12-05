@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>已加私讯后的主动跟进政策</title>
+<style>body{font:16px/1.85 system-ui;background:#f3f6fa;color:#223047;margin:0}main{max-width:960px;background:white;margin:auto;padding:28px}td,th{border:1px solid #dbe3ed;padding:12px;text-align:left;vertical-align:top}table{border-collapse:collapse;width:100%}code{overflow-wrap:anywhere}a{color:#195ca0}@media(max-width:700px){main{padding:16px}table{display:block;overflow:auto}}</style>
+<main><h1>已加私讯后的主动跟进政策 · 2026-12-05</h1>
+<p>业务来源：历史F045要求“已加私讯不用AI跟进”；F074要求“留了联系方式、人工未回复时，AI仍可回答”。原实现只阻止再次索取联系方式，普通价值跟进仍允许，遗漏了这两种状态的差别。</p>
+<table><tr><th>状态</th><th>本批处理</th></tr><tr><td>仅提供ID或二维码</td><td>不再次索取；不自动当作已添加或人工接管。</td></tr><tr><td>客户表示已添加</td><td>按冻结版本的开关停止主动跟进；新版本默认开启该停止政策。</td></tr><tr><td>客户回来提问</td><td>仍按普通接待回答，除非实际人工接管生效。不能为了“停止追单”停止全部服务。</td></tr><tr><td>顾问接待后单次跟进</td><td>共同遵守已添加停止政策，既有待执行和在途权限会失效。</td></tr></table>
+<p>政策字段为<code>stop_followups_after_contact_added</code>，由同一发布版本提供给模型与执行器。配置页面可以修改；旧冻结版本不被草稿修改覆盖。判断“客户这句话是否表示已经加上”仍交模型，不新增中文或英文关键词拦截。客户自报添加并不代表平台已独立验证添加成功。</p>
+<p>程序检查覆盖新排程、答复提交后启用、到期运行、在途回复提交和沟通状态更新。状态更新取消所有未完成主动任务并撤销对应单次授权；不会恢复已取消旧任务。缺少发布版本时保留执行保护。</p>
+<p>同时检查长对话的旧消息读取：read_history现在保留顾问actor及occurred_at，避免窗口外顾问原话被误认成AI原话。摘要仍只抽取客户事件，不把顾问承诺当成产品事实。</p>
+<h2>验证</h2><p>首轮9项失败、32项通过，失败主要来自新测试缺少来源、未提交准备状态及旧测试未保存发布版本；补正后41项专项通过。随后补充旧消息来源测试，最终全量586项通过、0失败，用时150.27秒；见<a href="contact-added-verification.json">验证清单</a>，保留首次失败记录。</p>
+<p>构建通过。390px实际页面默认开关可见且无横向溢出；取消开关、保存、编译候选后回读为false，原版本仍为true。使用本地合成账号、原有素材的隔离SQLite环境，无Worker、无付费模型调用、无真实客户发送。</p>
+<h2>仍需完成</h2><p>真实Flash必须验证已加上、只给ID、wxid不可用、邀请过但未添加、拒联及回来问问题的完整对话。当前程序保护依赖有来源的沟通状态，不能证明模型每次都理解正确。顾问只补充一句的协作动作、一小时参考介绍配置、资料冲突、完整效果与稳定性验收仍未完成。本批未部署。</p>
+<p><a href="historical-feedback-coverage.html">142项反馈映射</a> · <a href="../flash-hardening-plan-20261204.html">完整计划</a></p></main></html>

@@ -6,6 +6,7 @@ export function FollowupPolicyEditor({value,onChange}:{value:any,onChange:(v:any
  return <fieldset><legend>跟进时间与边界</legend>
   <p>AI 根据对话决定是否安排跟进。这里设置的是评估时机；到期后仍可选择等待。修改草稿并发布新版本后生效。</p>
   <label className="check"><input type="checkbox" checked={!!policy.daily_followups} onChange={e=>set('daily_followups',e.target.checked?1:0)}/>允许主动跟进（每天最多一次）</label>
+  <label className="check"><input type="checkbox" checked={policy.stop_followups_after_contact_added??false} onChange={e=>set('stop_followups_after_contact_added',e.target.checked)}/>客户表示已加私讯后停止主动跟进（仍可回答新问题）</label>
   <label>答复完成后延迟（分钟）<input type="number" min="1" max="1440" value={policy.followup_reply_delay_minutes??5} onChange={e=>set('followup_reply_delay_minutes',Number(e.target.value))}/></label>
   <label>每日评估时间<input type="time" value={policy.followup_daily_at??'20:00'} onChange={e=>set('followup_daily_at',e.target.value)}/></label>
   <label className="check"><input type="checkbox" checked={policy.advisor_followup_enabled??true} onChange={e=>set('advisor_followup_enabled',e.target.checked)}/>顾问回复后允许一次轻量跟进评估</label>

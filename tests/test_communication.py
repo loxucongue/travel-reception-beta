@@ -74,7 +74,8 @@ def test_inflight_followup_cannot_commit_after_declined_permission(context):
     source=prepare(context,'Do not follow up.')
     execute(context,'update_communication',{**source,'field':'proactive_permission','value':'declined'})
     with context[0]() as db:
+        put(db,'release',context[1],id='release')
         session=db.get(Record,'session')
         db.add(Job(id='running',kind='followup',owner=session.id,status='running',dedup_key='running',
                    payload={'revision':session.revision,'purpose':'value_followup'}));db.commit()
-        with pytest.raises(Superseded):current(db,'running')
+        with pytest.raises(Superseded,match='customer_declined_proactive_contact'):current(db,'running')

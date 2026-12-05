@@ -51,7 +51,7 @@ def prepare_followup(sessions, job_id):
             quiet = (start <= local.hour < end) if start < end else (local.hour >= start or local.hour < end) if start != end else False
             last = session.payload.get('last_followup_at')
             same_day = last and datetime.fromisoformat(last).astimezone(local.tzinfo).date() == local.date()
-            blocked = followup_block_reason(session.payload, job.payload['purpose'])
+            blocked = followup_block_reason(session.payload, job.payload['purpose'],policy)
             window=followup_window(db,session,policy)
             if not window['allowed']:
                 job.status='cancelled';job.result={'sent':False,'reason':window['reason'],'window':window}

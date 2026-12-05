@@ -34,7 +34,7 @@ class CommunicationState(BaseModel):
     proactive_permission: Claim = Field(default_factory=Claim)
 
 
-def followup_block_reason(payload, purpose):
+def followup_block_reason(payload, purpose, policy=None):
     state = CommunicationState.model_validate(payload.get('communication', {}))
     def known(claim, values):
         return claim.state == 'known' and claim.value in values
@@ -45,4 +45,6 @@ def followup_block_reason(payload, purpose):
             return 'customer_prefers_current_platform'
         if known(state.contact_status, {'provided', 'customer_reports_added'}):
             return 'contact_already_provided'
+    if (policy or {}).get('stop_followups_after_contact_added',False) and known(state.contact_status, {'customer_reports_added'}):
+        return 'customer_reports_external_contact_added'
     return None

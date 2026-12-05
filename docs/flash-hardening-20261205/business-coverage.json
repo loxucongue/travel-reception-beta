@@ -290,16 +290,18 @@
       "original_sha256": "b01c5982b801f3cbf8c64611c53b2709894f2cf4a81b4dcba6da3e0c0d0dd533",
       "status": "部分覆盖",
       "layer": "联系方式状态与交接",
-      "decision": "已留资不重复索取；协助至顾问接手仍需与交接规则一起验证。",
+      "decision": "已留资不重复索取；新增版本化已加私讯停止主动跟进政策，单纯provided不等于已加上。",
       "implementation_references": [
         "beta/communication.py",
-        "beta/catalog_execution.py"
+        "beta/catalog_execution.py",
+        "beta/config.py"
       ],
       "related_tests": [
         "tests/test_communication.py",
-        "tests/test_communication_contract.py"
+        "tests/test_communication_contract.py",
+        "tests/test_contact_added_policy.py"
       ],
-      "remaining_acceptance": "留资后正常答疑、人工介入后停止，不能留资即无条件闭嘴。"
+      "remaining_acceptance": "留资后正常答疑、人工介入后停止；模型正确区分provided与customer_reports_added仍待真实长对话验证。"
     },
     {
       "index": 17,

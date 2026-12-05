@@ -150,13 +150,11 @@ class CatalogExecutor:
             session.payload = {**session.payload, 'communication': state}
             put(db, 'communication_change', {'field':args['field'], 'before':old, 'after':claim}, owner=session.id)
             for pending in db.scalars(select(Job).where(Job.owner == session.id, Job.kind == 'followup',
-                                                        Job.status.in_(['waiting_response', 'scheduled', 'queued', 'evaluation_pending']))):
-                reason = followup_block_reason(session.payload, pending.payload['purpose'])
+                                                        Job.status.in_(['waiting_response', 'scheduled', 'queued', 'running', 'evaluation_pending']))):
+                reason = followup_block_reason(session.payload, pending.payload['purpose'],self.snapshot['config']['policy'])
                 if reason:
-                    pending.status = 'cancelled'
-                    pending.result = {'sent':False, 'reason':reason}
-                    if (session.payload.get('followup') or {}).get('purpose') == pending.payload['purpose']:
-                        session.payload = {**session.payload, 'followup':None}
+                    from beta.followup_schedule import cancel
+                    cancel(db,pending,reason)
             return {'status':'success', 'claim':claim}
         if name == 'present':
             introduction_limit=args.pop('introduction_limit',None)

@@ -24,6 +24,8 @@ def read_history(db, session_id, before_event_id='', limit=10):
     page=rows[:limit]
     return {'status':'success','messages':[
         {'event_id':r.id,'role':r.payload['role'],'content':r.payload['content'],
+         **({'actor':r.payload['actor']} if r.payload.get('actor')=='advisor' else {}),
+         **({'occurred_at':r.payload['occurred_at']} if r.payload.get('occurred_at') else {}),
          'created_at':r.created_at.isoformat()} for r in reversed(page)],
         'has_older':more,'next_before_event_id':page[-1].id if more else None,
         'scope':'Current conversation messages only. Assistant statements prove prior communication, not product truth or completed external actions. Customer corrections take precedence over earlier needs.'}

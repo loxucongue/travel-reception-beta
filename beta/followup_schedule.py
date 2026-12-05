@@ -40,7 +40,7 @@ def arrange(db, session, snapshot, args, origin_job_id=None):
     config=snapshot['config'];policy=config['policy']
     if args['purpose']=='contact_invitation' and not config['modes'][session.payload['mode']]['proactive_contact']:
         return {'status':'not_applicable','reason':'service_mode_disallows_proactive_contact'}
-    reason=followup_block_reason(session.payload,args['purpose'])
+    reason=followup_block_reason(session.payload,args['purpose'],policy)
     if reason:return {'status':'not_applicable','reason':reason}
     if not policy['daily_followups']:return {'status':'not_applicable','reason':'followup_disabled'}
     if args.get('timing')=='after_response' and not origin_job_id:
@@ -80,7 +80,7 @@ def finish_turn(db, origin, session, policy, response_id=None):
         elif task.payload['schedule'].get('timing')=='after_response' and not response_id:
             reason='no_completed_reply_for_delay'
         else:
-            reason=followup_block_reason(session.payload,task.payload['purpose'])
+            reason=followup_block_reason(session.payload,task.payload['purpose'],policy)
         if reason:cancel(db,task,reason);continue
         try:when=due_time(task.payload['schedule'],policy,business_now(),session.payload.get('last_followup_at'))
         except ValueError:cancel(db,task,'explicit_time_elapsed_before_completion');continue

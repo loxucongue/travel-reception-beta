@@ -59,7 +59,7 @@ def operate(db,session,actor_id,body):
         result['message_id']=message.id
         policy=db.get(Record,session.payload['release_id']).payload['config']['policy']
         due=business_now()+timedelta(minutes=policy.get('advisor_followup_delay_minutes',30))
-        reason=followup_block_reason(session.payload,'advisor_followup')
+        reason=followup_block_reason(session.payload,'advisor_followup',policy)
         window=followup_window(db,session,policy,due)
         if not policy.get('advisor_followup_enabled',True) or not policy['daily_followups']:
             reason='advisor_followup_disabled'
