@@ -101,6 +101,9 @@ def lifecycle_catalog():
     from scripts.lifecycle_claim_review import apply_claim_review
     claim_review_path=ROOT/'docs/flash-hardening-20261205/claim-review.json'
     graph,claim_decisions=apply_claim_review(graph,json.loads(claim_review_path.read_text(encoding='utf8')))
+    from scripts.lifecycle_bundle_review import apply_bundle_review
+    bundle_review_path=ROOT/'docs/flash-hardening-20261205/bundle-review.json'
+    graph,bundle_decisions=apply_bundle_review(graph,json.loads(bundle_review_path.read_text(encoding='utf8')))
     graph=Catalog.model_validate(graph.model_dump(mode='json'))
     manifest={'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
               'trial_only':True,'business_approved':False,'decisions':decisions,
@@ -124,6 +127,8 @@ def lifecycle_catalog():
                                   'decisions':itinerary_decisions},
               'claim_review':{'sha256':hashlib.sha256(claim_review_path.read_bytes()).hexdigest(),
                               'decisions':claim_decisions},
+              'bundle_review':{'sha256':hashlib.sha256(bundle_review_path.read_bytes()).hexdigest(),
+                               'decisions':bundle_decisions},
               'routes':[e.id for e in graph.entities if e.kind=='route'],
               'limitations':['Status approval is an isolated engineering test assumption.',
                              'Current source product facts are not independently supplier-verified.',

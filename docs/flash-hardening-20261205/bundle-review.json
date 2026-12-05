@@ -1,0 +1,1180 @@
+{
+  "review_id": "beta-bundle-review-20261206",
+  "trial_only": true,
+  "business_approved": false,
+  "bundles": [
+    {
+      "source_product_id": "beijing_micro_5d",
+      "root_module_id": "beijing_family_6d_reference",
+      "sources": [
+        {
+          "id": "beijing_micro_5d.family-0",
+          "sha256": "660e0885cdd773a64596538f4666bc03c53bdccd2fb560024f7d721f669a24e8"
+        },
+        {
+          "id": "beijing_micro_5d.family-1",
+          "sha256": "0d219f809078466feea4e7ce86d43370abc5f45e56b53290c2ae5dd2717dc00a"
+        },
+        {
+          "id": "beijing_micro_5d.family-2",
+          "sha256": "a2daf3da89c7b83b930bb762c2030860d73d717abfc67ba8db0ff0bb6099a555"
+        },
+        {
+          "id": "beijing_micro_5d.family-3",
+          "sha256": "b15c79f00a96be3e13024a992fe0082ba362450e09389201d72704c0580476b4"
+        },
+        {
+          "id": "beijing_micro_5d.family-4",
+          "sha256": "fd3b20dcb77245c5abbc42d009cd0b944dd397bf8cee45e9ab8bee3446806bd5"
+        },
+        {
+          "id": "beijing_micro_5d.family-5",
+          "sha256": "daa4ca912aebe9f7ed49cbcab6a4165ac32caf43200a140fa7cabd64e83d1c1d"
+        },
+        {
+          "id": "beijing_micro_5d.family-6",
+          "sha256": "1eeec8516e335dd15de05f01a48b4ee02a85b1938aa62ffd0e700aed29eeb899"
+        },
+        {
+          "id": "beijing_micro_5d.family-7",
+          "sha256": "465a5dca50f003633fe8188b7208d6df6bb824dd8bde505bbb2e4e44373d9972"
+        }
+      ],
+      "entities": [
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference",
+          "kind": "module",
+          "names": {
+            "zh": "北京6日親子定制參考方案",
+            "en": "Beijing six-day family itinerary reference"
+          },
+          "aliases": [
+            "北京親子六日",
+            "北京亲子6天",
+            "Beijing family six days",
+            "古北水鎮環球影城親子方案"
+          ],
+          "summary": "古北水鎮、司馬台長城與環球影城的6日參考安排；獨立於標準5日，價格待核實。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference:scope",
+              "key": "variant_scope",
+              "value": "這是6日親子定制參考方案，不是標準5日的既定內容。現有資料沒有可直接使用的親子對客報價，成人及兒童費用、酒店變更均需依具體需求另行核實，不套用標準5日價格。",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "beta-bundle-review-20261206",
+                  "pointer": "/bundles/0/scope",
+                  "quote": "這是6日親子定制參考方案，不是標準5日的既定內容。現有資料沒有可直接使用的親子對客報價，成人及兒童費用、酒店變更均需依具體需求另行核實，不套用標準5日價格。",
+                  "sha256": "",
+                  "source_kind": "operator_review"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference:terms",
+              "key": "service_conditions",
+              "value": "導遊兼司機；出發前 3 個月預訂；環球影城只含接送、不含導遊",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "導遊兼司機；出發前 3 個月預訂；環球影城只含接送、不含導遊",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day1\n北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）\n古北水鎮大酒店（含溫泉券）",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            },
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day2\n司馬台長城（含纜車上下）、鳥巢與水立方（外觀）\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            },
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day3\n天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            },
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day4\n天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            },
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day5\n環球影城\n北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            },
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day6\n北京送機",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [
+            "beijing_family_6d_reference-day-1",
+            "beijing_family_6d_reference-day-2",
+            "beijing_family_6d_reference-day-3",
+            "beijing_family_6d_reference-day-4",
+            "beijing_family_6d_reference-day-5",
+            "beijing_family_6d_reference-day-6"
+          ],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 6,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day6",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-1",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第1天",
+            "en": "Beijing family reference day 1"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-1:raw",
+              "key": "raw_day_text",
+              "value": "Day1\n北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）\n古北水鎮大酒店（含溫泉券）",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day1\n北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）\n古北水鎮大酒店（含溫泉券）",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-1"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-1:activities",
+              "key": "activities",
+              "value": "北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-1"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day1\n北京接機、古北水鎮（司馬燒酒坊、八旗會館、鎮遠鏢局、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）\n古北水鎮大酒店（含溫泉券）",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day1",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": "古北水鎮大酒店（含溫泉券）",
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "古北水鎮大酒店（含溫泉券）",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-2",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第2天",
+            "en": "Beijing family reference day 2"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-2:raw",
+              "key": "raw_day_text",
+              "value": "Day2\n司馬台長城（含纜車上下）、鳥巢與水立方（外觀）\n北京朝陽潘家園美居酒店",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day2\n司馬台長城（含纜車上下）、鳥巢與水立方（外觀）\n北京朝陽潘家園美居酒店",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-2"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-2:activities",
+              "key": "activities",
+              "value": "司馬台長城（含纜車上下）、鳥巢與水立方（外觀）",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "司馬台長城（含纜車上下）、鳥巢與水立方（外觀）",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-2"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day2\n司馬台長城（含纜車上下）、鳥巢與水立方（外觀）\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day2",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": "北京朝陽潘家園美居酒店",
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "北京朝陽潘家園美居酒店",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-3",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第3天",
+            "en": "Beijing family reference day 3"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-3:raw",
+              "key": "raw_day_text",
+              "value": "Day3\n天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街\n北京朝陽潘家園美居酒店",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day3\n天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街\n北京朝陽潘家園美居酒店",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-3"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-3:activities",
+              "key": "activities",
+              "value": "天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-3"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day3\n天安門廣場、故宮、珍寶館、什剎海、荷花市場、三輪車胡同遊、煙袋斜街\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day3",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": "北京朝陽潘家園美居酒店",
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "北京朝陽潘家園美居酒店",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-4",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第4天",
+            "en": "Beijing family reference day 4"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-4:raw",
+              "key": "raw_day_text",
+              "value": "Day4\n天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊\n北京朝陽潘家園美居酒店",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day4\n天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊\n北京朝陽潘家園美居酒店",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-4"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-4:activities",
+              "key": "activities",
+              "value": "天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-4"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day4\n天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊\n北京朝陽潘家園美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day4",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": "北京朝陽潘家園美居酒店",
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "北京朝陽潘家園美居酒店",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-5",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第5天",
+            "en": "Beijing family reference day 5"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-5:raw",
+              "key": "raw_day_text",
+              "value": "Day5\n環球影城\n北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day5\n環球影城\n北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-5"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-5:activities",
+              "key": "activities",
+              "value": "環球影城",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "環球影城",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-5"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day5\n環球影城\n北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day5",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": "北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "北京朝陽潘家園美居酒店／北京朝陽門工體美居酒店",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        },
+        {
+          "schema_version": 2,
+          "id": "beijing_family_6d_reference-day-6",
+          "kind": "module",
+          "names": {
+            "zh": "北京親子參考方案第6天",
+            "en": "Beijing family reference day 6"
+          },
+          "aliases": [],
+          "summary": "六日親子參考方案的一天，不能據此認定可獨立出售或與標準5日報價共用。",
+          "supplier_id": "legacy-operator",
+          "destination_ids": [
+            "destination-68c77e155132565e1cbb"
+          ],
+          "themes": [],
+          "facts": [
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-6:raw",
+              "key": "raw_day_text",
+              "value": "Day6\n北京送機",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "Day6\n北京送機",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-6"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            },
+            {
+              "schema_version": 1,
+              "id": "beijing_family_6d_reference-day-6:activities",
+              "key": "activities",
+              "value": "北京送機",
+              "evidence": [
+                {
+                  "schema_version": 1,
+                  "source_id": "1/beijing_micro_5d/route-package.json",
+                  "pointer": "/knowledge_facts/12",
+                  "quote": "北京送機",
+                  "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                  "source_kind": "legacy_release"
+                }
+              ],
+              "scope": {
+                "schema_version": 1,
+                "supplier_ids": [],
+                "destination_ids": [],
+                "product_ids": [
+                  "beijing_family_6d_reference-day-6"
+                ],
+                "service_modes": []
+              },
+              "audience": "customer",
+              "status": "approved",
+              "valid_from": null,
+              "valid_until": null
+            }
+          ],
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/12",
+              "quote": "Day6\n北京送機",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "status": "approved",
+          "experience_ids": [],
+          "module_ids": [],
+          "material_ids": [],
+          "offer_ids": [],
+          "duration_days": {
+            "schema_version": 1,
+            "value": 1,
+            "state": "known",
+            "evidence": [
+              {
+                "schema_version": 1,
+                "source_id": "1/beijing_micro_5d/route-package.json",
+                "pointer": "/knowledge_facts/12",
+                "quote": "Day6",
+                "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+                "source_kind": "legacy_release"
+              }
+            ],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "start_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "end_place": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "overnight": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "transport": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          },
+          "independent_sale": "unknown",
+          "combination": "unknown",
+          "source_version": "2026-11-13.beijing-micro-v2-trial-family-split"
+        }
+      ],
+      "source_link": {
+        "schema_version": 1,
+        "id": "beijing_micro_5d:family-reference",
+        "key": "alternative_plan",
+        "value": {
+          "entity_id": "beijing_family_6d_reference",
+          "relationship": "separate_optional_reference",
+          "duration_days": 6,
+          "meaning": "另有6日親子參考方案。不是本標準5日的包含行程，且不共用標準5日報價；有需要可讀取該模組。"
+        },
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "beta-bundle-review-20261206",
+            "pointer": "/bundles/0/source_link",
+            "quote": "{\"entity_id\": \"beijing_family_6d_reference\", \"relationship\": \"separate_optional_reference\", \"duration_days\": 6, \"meaning\": \"另有6日親子參考方案。不是本標準5日的包含行程，且不共用標準5日報價；有需要可讀取該模組。\"}",
+            "sha256": "",
+            "source_kind": "operator_review"
+          }
+        ],
+        "scope": {
+          "schema_version": 1,
+          "supplier_ids": [],
+          "destination_ids": [],
+          "product_ids": [
+            "beijing_micro_5d"
+          ],
+          "service_modes": []
+        },
+        "audience": "customer",
+        "status": "approved",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "reason": "原family块明确Day1至Day6，却混入标准5日。拆成完整参考模块及逐日模块，不继承报价、素材或可售承诺；旧原文保留为retired，内部话术不进入对客事实。"
+    }
+  ]
+}
