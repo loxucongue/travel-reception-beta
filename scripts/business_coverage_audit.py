@@ -49,7 +49,7 @@ def build():
     group([47,48],'素材已导入待逐项核对','产品事实与素材','车辆、绒布浴室图片必须按对应产品/季节/房型取证，不能全西藏共用。',['beta/catalog.py','beta/catalog_service.py'],['tests/test_introduction_migration.py'],'逐张核对资产与原件；客户只问图片时不发送整套追单。')
     group([49,52,54,57,59],'候选权益纠正与检索验证','权益事实','原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。',['scripts/lifecycle_catalog.py','scripts/lifecycle_price_rules.py'],['tests/test_photography_migration.py'],'测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。')
     group([50,55,60,64,65,78,82],'素材已导入待逐项核对','景观事实与素材','星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。',['beta/catalog.py'],['tests/test_introduction_migration.py'],'真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。')
-    group([51,53,56,58,61,62],'条款待核对','合同与承诺事实','无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。',['beta/catalog.py'],[],'核对合同金额、条件、版本；报价比较不可贬损同行。')
+    group([51,53,56,58,61,62],'资料已统一待合同核对与效果','合同与承诺事实','九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。',['scripts/lifecycle_claim_review.py','docs/flash-hardening-20261205/claim-review.json'],['tests/test_claim_review_migration.py'],'仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。')
     group([63,66,67,68,69,70,71,72,73,74,75,76,77,79,80,81,83,84,85,86],
           '素材已导入待逐项核对','资料、素材与跟进方法','保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。',
           ['beta/catalog.py','beta/catalog_execution.py'],['tests/test_introduction_migration.py','tests/test_followup.py'],

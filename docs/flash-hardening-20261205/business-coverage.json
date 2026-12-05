@@ -899,14 +899,17 @@
       "source_section": "material_rules",
       "source_key": "4",
       "original_sha256": "e8a0a0d8db5e047e7828c0b0b8e33fe737e15ce64803eb6b019f01d670ec873a",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 52,
@@ -930,14 +933,17 @@
       "source_section": "material_rules",
       "source_key": "6",
       "original_sha256": "f3f8b740398b8490b88dc1af770f1cbe72cc50cd4c260aa4ea7e3bf0478e63ea",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 54,
@@ -977,14 +983,17 @@
       "source_section": "material_rules",
       "source_key": "9",
       "original_sha256": "794c50d4c00f90e8e6d6f0aff7357bc7079db99676bba3eaafafd05ae2f2a4b6",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 57,
@@ -1008,14 +1017,17 @@
       "source_section": "material_rules",
       "source_key": "11",
       "original_sha256": "e7f8c892ddda4889a79ada5e16be5a5a0943e34ee91ce9785170eb06f2ca1356",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 59,
@@ -1055,28 +1067,34 @@
       "source_section": "material_rules",
       "source_key": "14",
       "original_sha256": "0b837891e41ae3e179e2e118b3ffe324c1704649aa7770402d962239775cfe25",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 62,
       "source_section": "material_rules",
       "source_key": "15",
       "original_sha256": "69c3fd2f6d11eba1d5fd8b6713a7538c6477a4ecd4688359359b87f3ba0b451a",
-      "status": "条款待核对",
+      "status": "资料已统一待合同核对与效果",
       "layer": "合同与承诺事实",
-      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "decision": "九条线路的购物资料按产品合并来源，介绍与答疑共同引用；桃花未注明金额时不套其他线路5000元。供氧性能和票额预留未核实的表述已作测试取舍，原文留存。",
       "implementation_references": [
-        "beta/catalog.py"
+        "scripts/lifecycle_claim_review.py",
+        "docs/flash-hardening-20261205/claim-review.json"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+      "related_tests": [
+        "tests/test_claim_review_migration.py"
+      ],
+      "remaining_acceptance": "仍需核对正式合同金额、条件、版本；真实Flash验证比较不贬损同行、不把条件资料说成已预订或保证，程序通过不等于模型效果通过。"
     },
     {
       "index": 63,

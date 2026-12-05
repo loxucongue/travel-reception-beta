@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-05",
+  "baseline_commit": "9804cca",
+  "files": {
+    "scripts/lifecycle_claim_review.py": "3e9b2f9690fc57d529e4083d03b82b1450072e4ff93932b7e1514304ba4cd250",
+    "scripts/lifecycle_catalog.py": "9326e460cf52e2c6e83bcf2ee8d0f318fa6c1868df647953467c976f92bed11a",
+    "scripts/run_lifecycle_population.py": "7c5f547f385aea444c7023af88b46d92cd383c984c5917299a61abd4aaf4a535",
+    "scripts/business_coverage_audit.py": "b0d856d5acf6ca9bd636bf69e21d9b91719f9d349792bcee4d815261e9a73d45",
+    "tests/test_claim_review_migration.py": "339914ad547d9c17f2c54d8d4031e2084bce8d591252eabfa9357a01171cfab2",
+    "docs/flash-hardening-20261205/claim-review.json": "1d58351edec34a4101f33b844a8375a2c29c8c8fd388ec71c61c221ff2997984",
+    "docs/flash-hardening-20261205/claim-consistency.html": "efa11c26eead02cbd49fd2c75378544fea418860124a060dde43c8a6a72e143f",
+    "docs/flash-hardening-20261205/business-coverage.json": "3a0f72fdc521f4864c2778338127190755b1c5e1ab9609b177ac12e85f9aee35",
+    "docs/flash-hardening-20261205/business-coverage.html": "208bb6fc647b94053ad60f65c42e527e246dd1c7dd22b9c269d9f5b6c21224e0",
+    "docs/flash-hardening-plan-20261204.html": "e75fcae9375193560aacffa17777332c088a2daff8cd036de61ead96c1ab7b4d"
+  },
+  "tests": [
+    {
+      "path": "output/claim-review-focused-20261205.xml",
+      "sha256": "13c76d6be0587f34973c6265fe802a1e98ea5967dc567bc33e049f2a10789bed",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "31",
+          "time": "26.645",
+          "timestamp": "2026-12-05T13:43:22.239451+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output/claim-review-full-20261205.xml",
+      "sha256": "e7ea4b8531581b1e929fd29c5d717e0259c4182bfeab7bed97786e0afe5dac6b",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "671",
+          "time": "232.274",
+          "timestamp": "2026-12-05T13:43:58.249422+08:00",
+          "hostname": "luo"
+        }
+      ]
+    }
+  ],
+  "initial_focused_failure": {
+    "passed": 29,
+    "failed": 2,
+    "cause": "New tests incorrectly called nonexistent present_introduction; corrected tests to actual introduce([product_id]) API. No runtime workaround added."
+  },
+  "migration": {
+    "review_groups": 20,
+    "retired_fact_count": 33,
+    "new_fact_count": 20,
+    "introduction_reference_updates": 12,
+    "changed_introductions": 7,
+    "changed_material_captions": 1,
+    "unchanged_sections": [
+      "schema_version",
+      "prices",
+      "financial_terms",
+      "rules"
+    ],
+    "trial_only": true,
+    "business_approved": false,
+    "source_snapshot_date": "2026-12-02"
+  },
+  "audit_file": {
+    "path": "output/claim-review-migration-audit-20261205.json",
+    "sha256": "2523671c7c580eb5bb162b06f3ca72f6fc15ccf67894dcb32cc61baebf0b573e"
+  },
+  "budget": {
+    "task_cap_cny": 50,
+    "task_spent_and_reserved_cny": 49.67240919999982,
+    "task_remaining_cny": 0.3275908000001664,
+    "historical_unsettled_reserved_cny": 5.008193,
+    "current_increment_unsettled_reserved_cny": 0,
+    "note": "Historical reservations precede the 2026-12-04 authorization baseline; retained unchanged. Remaining allowance already includes cumulative reservation accounting."
+  },
+  "paid_calls": 0,
+  "deployed": false,
+  "business_approved": false,
+  "real_model_acceptance": false,
+  "visual_inspection": {
+    "image_count": 2,
+    "scope": "Appearance only; no supplier performance validation"
+  },
+  "limitations": [
+    "Frozen 2026-12-02 sources, no new production fetch",
+    "Contract terms and oxygen performance not independently verified",
+    "Engineering test decisions under user authorization, not production approval",
+    "No UI changes or browser acceptance in this batch",
+    "Final Flash 40-case multi-turn gate, held-out risk repetition, learning actual chain, 1640 lifecycle goal, soak and deployment incomplete"
+  ]
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>产品承诺与介绍包一致性核对</title><style>body{font:16px/1.8 system-ui;background:#f4f7fb;color:#243249;margin:0}main{max-width:980px;margin:auto;background:white;padding:32px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd6e2;padding:12px;text-align:left;vertical-align:top}a{color:#1855a0}.note{background:#eaf3ff;padding:16px}code{overflow-wrap:anywhere}@media(max-width:700px){main{padding:16px}table{display:block;overflow:auto}}</style><main>
+<h1>产品承诺与介绍包一致性核对</h1><p>2026-12-05 · 基线9804cca · 仅本地Beta候选</p>
+<p class="note">解决同一事实在问答与图文介绍中出现两套说法的问题。改动属于资料整理与引用更新，没有增加客户语义关键词拦截，也没有改变主模型循环。最终模型回复仍待Flash真实对话验收。</p>
+<h2>为什么做</h2><p>此前知识已经把部分性能参数标为未知，但介绍包仍引用另一份确定承诺；只修改知识回答无法修复实际展示。因此本批在迁移时合并明确的重复事实，并同步修改依赖它们的介绍引用。</p>
+<table><tr><th>范围</th><th>发现与处理</th><th>仍未验证</th></tr>
+<tr><td>桃花11日／9日供氧</td><td>保留各线路酒店范围和设备配置；将未补充核验的12小时、浓度及“移动氧舱”性能表述改成待确认。两条线路住宿例外分别保留。</td><td>仅查看房间／设备两张原图，图片不能提供性能验证。没有据此确认供应商实际供氧标准。</td></tr>
+<tr><td>九条线路购物说明</td><td>整合重复资料到各自产品的购物事实。桃花没有确定金额，不套其他线路的人民币5000元；其他线路保留冻结资料所写金额及条件待核实说明。</td><td>尚未取得完整有效合同。工程取舍不等于合同审查、业务批准或生产上线。</td></tr>
+<tr><td>云南缆车票</td><td>介绍及六组季节说明不再声称票额已留好，保留协助安排与其他产品事实。</td><td>没有票务库存或真实预订工具，不能以宣传原文当作已预订状态。</td></tr></table>
+<h2>实现与追溯</h2><p>20组取舍涉及33条旧事实，旧事实完整留存并退役，新建20条有来源的测试事实。7个介绍包的12处引用随之更新；原项目顺序、图片引用保持不变。1条素材说明更新，像素文件未修改。价格、财务条款、执行规则均未改变。</p>
+<p>每次迁移先核对完整来源对象哈希，再在副本执行；来源变化、范围不一致、重复来源或无有效日期交集时停止，不产生部分改动。原始说明、取舍原因、前后介绍版本均有记录。此校验发生在资料编译时，不判断客户表达。</p>
+<p>来源为2026-12-02冻结快照，不宣称本轮重新读取了最新线上资料。用户已允许开发测试阶段自行处理资料冲突，本批据此作测试取舍，全部标记未获生产业务批准。</p>
+<h2>验证证据</h2><p>测试结果及文件哈希见<a href="claim-review-verification.json">验证记录</a>；完整取舍见<a href="claim-review.json">资料清单</a>。程序测试验证读取、介绍引用、产品范围和迁移完整性，不以指定词句判断模型回答。</p>
+<h2>剩余目标</h2><p>继续按完整目标验证：需求发现、选线与适当介绍、准确答疑、自然邀联、拒联及改口承接。最终Flash冻结场景、完整生命周期、真实学习前后效果、双会话稳定性和测试发布仍未完成。本批未付费调用、未部署、未发送真实客户消息。</p>
+<p><a href="../flash-hardening-plan-20261204.html">返回整体计划</a></p></main></html>

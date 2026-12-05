@@ -1,0 +1,339 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "groups": [
+    {
+      "product_id": "peach_11d_2027",
+      "id": "peach_11d_2027:reviewed:hotel:0",
+      "key": "hotel",
+      "value": "除波密和珠峰地區外，其他住宿安排希爾頓系列飯店；資料記有供氧配置。具體供氧方式、時段及濃度尚待核實，照片是設備與房間參考，不代表性能或當次房況確認。",
+      "reason": "测试取舍：保留本线酒店范围及配置，原12小时、85–90%及最稳定没有补充核验，不作当前确定性能承诺；不得借其他线路推断本线。",
+      "sources": [
+        {
+          "id": "route.shared.hotel_reference-0",
+          "sha256": "3d2d2f70529a02da23519d8f7061b10cb5022ce84cf1dc96baaac71022898204"
+        },
+        {
+          "id": "peach_11d_2027-intro-hotel_reference",
+          "sha256": "45ad99fb34f1e2c475edb5db82913f1ff73926065f8c8087888f985dfeab41f7"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_11d_2027",
+      "id": "peach_11d_2027:reviewed:vehicle_oxygen:1",
+      "key": "vehicle_oxygen",
+      "value": "車輛資料列有緊急氧氣鋼瓶及供氧設備，照片供您了解配置；具體供應方式與條件仍需確認。有供氧設備不代表能避免高原反應。",
+      "reason": "测试取舍：设备照片仅展示外观，不能据此称车厢为移动氧舱或作医疗效果承诺；保留已记录设备信息。",
+      "sources": [
+        {
+          "id": "peach_11d_2027-intro-vehicle_oxygen",
+          "sha256": "937b87d9729d241f6c5624272615109f54c161638cd3ead960d72c26b7f8ec3f"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "id": "peach_9d_2027:reviewed:hotel:2",
+      "key": "hotel",
+      "value": "除波密地區外，其他住宿安排希爾頓系列飯店；資料記有供氧配置。具體供氧方式、時段及濃度尚待核實，照片是設備與房間參考，不代表性能或當次房況確認。",
+      "reason": "测试取舍：保留本线酒店范围及配置，原12小时、85–90%及最稳定没有补充核验，不作当前确定性能承诺；不得借其他线路推断本线。",
+      "sources": [
+        {
+          "id": "route.shared.hotel_reference-0",
+          "sha256": "9048b0b3c7b759ef777e784a2cee7eeda174d47b5e2d9acc119f770197aea1e2"
+        },
+        {
+          "id": "peach_9d_2027-intro-hotel_reference",
+          "sha256": "f2621b7b55fdbd45430f059ca5da214f7b9f852cd65f5d4288f8e0f61d11ce98"
+        },
+        {
+          "id": "route.shared.hotel_reference-1",
+          "sha256": "f9279427dcefec858fc24b2326913968baab55aa93b12df33d562891df4e366f"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "id": "peach_9d_2027:reviewed:vehicle_oxygen:3",
+      "key": "vehicle_oxygen",
+      "value": "車輛資料列有緊急氧氣鋼瓶及供氧設備，照片供您了解配置；具體供應方式與條件仍需確認。有供氧設備不代表能避免高原反應。",
+      "reason": "测试取舍：设备照片仅展示外观，不能据此称车厢为移动氧舱或作医疗效果承诺；保留已记录设备信息。",
+      "sources": [
+        {
+          "id": "peach_9d_2027-intro-vehicle_oxygen",
+          "sha256": "a17f0294522b5b8c8bf4a714e961e8baf6e144f565ddcde2b8d0221c9a38c4e3"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_11d_2027",
+      "id": "peach_11d_2027:reviewed:shopping:4",
+      "key": "shopping",
+      "value": "不進購物店的承諾寫入合約；違約賠償依合約約定，本資料未列明本線賠償金額。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "peach_11d_2027-intro-no_shopping",
+          "sha256": "84ccaa2670be1c1a3f47d0915c7350075ce33d886502a493b5530f3c15d5f36a"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "id": "peach_9d_2027:reviewed:shopping:5",
+      "key": "shopping",
+      "value": "不進購物店的承諾寫入合約；違約賠償依合約約定，本資料未列明本線賠償金額。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "peach_9d_2027-intro-no_shopping",
+          "sha256": "17a23f19952c423c0cd8c075b9f5b1b54a52a4afd921f7d3b732af57def1073c"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_essence_8d",
+      "id": "tibet_essence_8d:reviewed:shopping:6",
+      "key": "shopping",
+      "value": "無購物約定寫入合約，有購物違約依約賠償人民幣5,000元；具體觸發條件及處理以適用合約為準。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "tibet_essence_8d.shopping-0",
+          "sha256": "5ae6b9a4d62959fe7cad45dea4a43c9649d43f12a2c06f8bb4e253509159f0b5"
+        },
+        {
+          "id": "tibet_essence_8d-intro-no_shopping",
+          "sha256": "332cc8cf7bef3776cd7b8d7d422773987d8c81a881472c259aa5354fabfe83de"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_linzhi_8d",
+      "id": "tibet_linzhi_8d:reviewed:shopping:7",
+      "key": "shopping",
+      "value": "純玩無購物，無購物約定寫入合約，違約依約賠償人民幣5,000元；具體觸發條件及處理以適用合約為準。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "tibet_linzhi_8d.shopping-0",
+          "sha256": "7c719e6d23de437814e7559ba46478e7ed778162494f5ba22276b3f27b38bc93"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_overview_10d",
+      "id": "tibet_overview_10d:reviewed:shopping:8",
+      "key": "shopping",
+      "value": "無購物約定寫入合約，有購物違約依約賠償人民幣5,000元；具體觸發條件及處理以適用合約為準。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "tibet_overview_10d.shopping-0",
+          "sha256": "3a9c49b9dbff09e5f4fb53f596cf7e2f016f3a0ebd30ee3fcb5d2d3b626a36b5"
+        },
+        {
+          "id": "tibet_overview_10d-intro-no_shopping",
+          "sha256": "159866f67ca3c362f61afd41e76a406464f9dec5c92688c4127f854c83ae5f71"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_winter_8d",
+      "id": "tibet_winter_8d:reviewed:shopping:9",
+      "key": "shopping",
+      "value": "無購物約定寫入合約，有購物違約依約賠償人民幣5,000元；具體觸發條件及處理以適用合約為準。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "tibet_winter_8d.no_shopping-0",
+          "sha256": "1b089d2461ee235e407925edc3e804ad23f58ee248c0e423aab53e800e177247"
+        },
+        {
+          "id": "tibet_winter_8d-intro-no_shopping",
+          "sha256": "61cd3c0276b8f2dbe7945eb33549ebd966aca88b1e9775bf3c67afed9160952c"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "id": "tibet_ali_15d:reviewed:shopping:10",
+      "key": "shopping",
+      "value": "接待港澳台及海外旅客，純玩無購物；無購物約定及違規賠償人民幣5,000元寫入合約，具體觸發條件及處理以適用合約為準。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "tibet_ali_15d.no_shopping-0",
+          "sha256": "81754fc829ea50724fcbc7abe630415346fd824a3d6b9a46ed23a8864334d30f"
+        },
+        {
+          "id": "tibet_ali_15d-intro-no_shopping",
+          "sha256": "e6d9ff1c3f577c2ec12828d758149ead2ca8de6acb67bce53b3bff65e6ff97fd"
+        }
+      ]
+    },
+    {
+      "product_id": "beijing_micro_5d",
+      "id": "beijing_micro_5d:reviewed:shopping:11",
+      "key": "shopping",
+      "value": "全程持證導遊、純玩，不安排購物店及自費遊覽項目；資料列有違約賠償人民幣5,000元。具體觸發條件及處理須核對適用合約；未包含的餐食、機票和個人消費仍按費用清單。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "beijing_micro_5d.faq_4-0",
+          "sha256": "a4e05c4c1fcacd7687047508244fdc3812d9d83cb3fcc06ff36f7e166a3098a4"
+        },
+        {
+          "id": "beijing_micro_5d.followup_6-0",
+          "sha256": "91edf96c80fac2c0ae80d2fafbccb0b274e71a44029655fecdbfdbd6566752a4"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:shopping:12",
+      "key": "shopping",
+      "value": "全程純玩，不進購物店，也不安排自費遊覽項目。印象麗江、豬槽船、篝火晚會、玉龍雪山大索道列入團費；資料列有違約賠償人民幣5,000元，具體觸發條件及處理須核對適用合約。未包含費用仍按本線清單。",
+      "reason": "测试归一：按本产品原文保留不购物承诺、已有金额和包含内容；没有取得合同全文，不编造赔付对象、每人/每团、赔付程序或额外保障；不把其他线5000元扩到桃花。介绍包改用同一条事实。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.intro_12-0",
+          "sha256": "0c5f76e57622417edaf2be2ab27d35fa895ba250cdb348cc217244bbb8612dab"
+        },
+        {
+          "id": "yunnan_tw_8d.faq_8-0",
+          "sha256": "36cac6c00dedd10480811d473d3ceb98383b71bd6db3f636175a4e129e400f4a"
+        },
+        {
+          "id": "yunnan_tw_8d.faq_8-1",
+          "sha256": "0be589c75c4fb1fee07370d7b939726089be254b0804da38c8f683b88dd8244e"
+        },
+        {
+          "id": "yunnan_tw_8d.followup_6-0",
+          "sha256": "ad561054ff8c8cd1a401471a8b10fe842a48344845e9ea4928cbc28fd7652705"
+        },
+        {
+          "id": "yunnan_tw_8d-intro-intro_12",
+          "sha256": "1b7e93118fc340649897e8c86b9c186a437d1bca1bfdd5825ad76b64a2d17ee9"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:ticket_arrangement:13",
+      "key": "ticket_arrangement",
+      "value": "這趟最多人問的就是玉龍雪山大索道～\n玉龍雪山有三條索道，只有大索道能直上海拔4,680米的冰川公園，近距離看雪峰跟冰川；名額很少，旺季常常提前好幾週都搶不到。\n我們會協助安排大索道門票，名額須核實，尚未為本次諮詢鎖定名額。 實際開放以當天天氣和景區公告為準，不能保證一定上山。",
+      "reason": "测试取舍：保留线路索道介绍与代办价值，未来安排不能表述成本次咨询已经锁位；不新增库存工具或假库存。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.intro_2-1",
+          "sha256": "8a0c812751781315c7d8d81695e025fe81a36dad7ace168647a03a5d6c59bb10"
+        },
+        {
+          "id": "yunnan_tw_8d-intro-intro_2",
+          "sha256": "38c4b06a36045db4e906f31882e0af1ae19e3f658276e95ad74e9c890c437ae6"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_1_2:14",
+      "key": "season_1_2",
+      "value": "不管什麼時候來，都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_1_2-2",
+          "sha256": "f3013959678bb454f2c666b050347abe7e29468ebb51c136ca8b09aa42c3cbef"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_3_4:15",
+      "key": "season_3_4",
+      "value": "不管什麼時候來，都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_3_4-1",
+          "sha256": "5fe3593f3aff64f74e6515120a5dba44fad0bf00caac0acc0a0ca64039957962"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_5_6:16",
+      "key": "season_5_6",
+      "value": "不管什麼時候來，都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_5_6-1",
+          "sha256": "951699f14cfc31ee905136c63afbefc2c8eb088351b281d0f66cfb8a24c3b738"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_7_8:17",
+      "key": "season_7_8",
+      "value": "不管什麼時候來，都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_7_8-2",
+          "sha256": "43c22ddadc6baa4a386d8d70da4832fc8c335caa03982adf5bfb7bfc4bf098c2"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_9_10:18",
+      "key": "season_9_10",
+      "value": "都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_9_10-0",
+          "sha256": "db8c3acf3ced039a708d60a62db5c199f84029a029dc2c11d1939067077a5be2"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "id": "yunnan_tw_8d:reviewed:season_11_12:19",
+      "key": "season_11_12",
+      "value": "都是2位就出發的小團、精選四鑽酒店加一晚瀘沽湖湖景房，玉龍雪山大索道門票可協助安排，名額須核實，並非已為本次諮詢鎖位",
+      "reason": "保留季节原文其他内容，仅把先留好名额改为待确认安排，与同一产品索道事实一致。",
+      "sources": [
+        {
+          "id": "yunnan_tw_8d.season_11_12-0",
+          "sha256": "6cb9cef48274528b89d26e0ecf17535277bf05475bd403c4581039949cb0b6a0"
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "routes12-vehicle-oxygen",
+      "sha256": "83d4312faa6146ae8829c62b71c018afbad600ed7dab8a5d513234d0e9371e6e",
+      "caption": "車內供氧設備外觀參考；圖片不能證明整車彌散供氧效果或具體供應條件。",
+      "reason": "人工查看原图，仅可见设备和流量刻度，不能从照片推出原描述中的整车弥散方式。"
+    }
+  ],
+  "basis": "Explicit engineering review under authorized Beta data discretion. Original sources preserved; no supplier/contract/medical verification or production policy change.",
+  "visual_checks": [
+    {
+      "material_id": "routes12-hilton-oxygen",
+      "sha256": "3155c76200a2148e6e62ec5731bdf8b730395998ac92eb921e623adc97e9b972",
+      "finding": "Room and wall equipment visible; duration, concentration and hotel identity not proved by image."
+    },
+    {
+      "material_id": "routes12-vehicle-oxygen",
+      "sha256": "43a6bd86cba50578561890287fcdb42ac2d00b512359704d5f3d4e33469d2c3f",
+      "finding": "Device/flow-meter exterior visible; whole-cabin performance not established."
+    }
+  ]
+}
