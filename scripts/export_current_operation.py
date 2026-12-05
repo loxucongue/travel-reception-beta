@@ -25,7 +25,8 @@ def main():
         'parallel_read':name in PURE_READS} for name in cfg['tools']}
     files=['beta/catalog_runtime.py','beta/catalog_release.py','beta/catalog_actions.py',
         'beta/catalog_execution.py','beta/context.py','beta/memory.py','beta/learning.py',
-        'beta/evaluation.py','beta/structured.py','beta/worker.py','beta/providers.py','beta/catalog.py']
+        'beta/evaluation.py','beta/structured.py','beta/worker.py','beta/providers.py','beta/catalog.py',
+        'beta/catalog_service.py']
     prompt_sources={}
     for filename in ['beta/memory.py','beta/learning.py','beta/evaluation.py','beta/structured.py']:
         source=(ROOT/filename).read_text(encoding='utf8');tree=ast.parse(source)

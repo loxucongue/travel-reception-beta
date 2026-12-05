@@ -48,6 +48,27 @@ def test_six_day_evidence_exposes_actual_day_six_not_a_five_day_offer(reviewed):
     assert all(p.product_id!=REF for p in graph.prices)
 
 
+def test_reference_bundle_can_be_discovered_read_compared_and_presented_without_retail_rights(reviewed):
+    graph,_,service=reviewed
+    before=graph.model_dump_json()
+    matches=service.search('Beijing family six days',['module'],[],{}, {},12)['matches']
+    root=next(m for m in matches if m['entity']['id']==REF)
+    assert 'itinerary' in root['available_dimensions']
+    read=service.read([REF],['itinerary'])['items'][0]
+    assert 'itinerary' in read['available_dimensions'] and not read['unknown_dimensions']
+    assert len(read['itinerary']['days'])==6
+    compared=service.compare(['beijing_micro_5d',REF],['duration_days','itinerary','independent_sale'])
+    assert compared['options'][1]['dimensions']['itinerary']==read['itinerary']
+    assert compared['dimension_comparison'][0]['state']=='different_recorded_values'
+    assert compared['dimension_comparison'][1]['state']=='incomplete'
+    assert all(row['state']=='not_documented_for_all_options' for row in compared['itinerary_comparison']['differences'])
+    card=service.present([REF],{},'itinerary',['itinerary'])['cards'][0]
+    assert card['details']['itinerary']==read['itinerary'] and not card['material_ids']
+    leaf=service.read([REF+'-day-1'],['itinerary'])['items'][0]
+    assert 'itinerary' in leaf['unknown_dimensions'] and 'itinerary' not in leaf
+    assert graph.model_dump_json()==before
+
+
 @pytest.mark.parametrize('bad',['source','scope','price','association','sale','target'])
 def test_invalid_bundle_is_rejected_atomically(monkeypatch,bad):
     import scripts.lifecycle_bundle_review as module

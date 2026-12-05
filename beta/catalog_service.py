@@ -28,6 +28,14 @@ def same_value(left, right):
     return type(left) is type(right) and left == right
 
 
+def schedule_dimensions(entity):
+    # A sourced reference bundle can contain the same ordered day modules as a
+    # route. Exposing them neither creates a retail product nor grants sale or
+    # combination rights. Leaf experiences/modules do not acquire a schedule.
+    return {'itinerary'} if (entity['kind']=='route' or
+        entity['kind']=='module' and entity['module_ids']) else set()
+
+
 def itinerary_fact_view(fact):
     """Already-public facts: retain value, identity, source and nonempty applicability.
 
@@ -111,7 +119,7 @@ class CatalogService:
                             'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
                                 for key in ('operating_conditions','departure','service_language','traveler_eligibility')},
                             'related_routes':self.related_routes(entity['id']),
-                            'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
+                            'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|schedule_dimensions(entity)), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         eligible_count=len(matches)
@@ -136,7 +144,7 @@ class CatalogService:
             if id not in self.entities: continue
             entity=self.entities[id]
             structural = structural_dimensions(entity)
-            available=sorted(set(grouped_facts(entity)) | set(structural) | {'materials','financial_terms'} | ({'itinerary'} if entity['kind']=='route' else set()))
+            available=sorted(set(grouped_facts(entity)) | set(structural) | {'materials','financial_terms'} | schedule_dimensions(entity))
             item={**entity,'available_dimensions':available,
                   'coverage':'All documented facts available for this object; this is not an exhaustive list of services or exclusions. An absent fact remains unknown.',
                   'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
@@ -156,7 +164,7 @@ class CatalogService:
                         omitted.append(dimension)
                 item['omitted_dimensions']=omitted
                 item['reload_omitted']={'tool':'read_catalog','ids':[id],'dimensions':omitted}
-            if entity['kind']=='route' and (not dimensions or 'itinerary' in dimensions):
+            if schedule_dimensions(entity) and (not dimensions or 'itinerary' in dimensions):
                 item['itinerary']=self.itinerary(id)
             if departure is not None:
                 from beta.operating_dates import check_operating_date
@@ -237,8 +245,8 @@ class CatalogService:
             for key, value in structural_dimensions(entity).items():
                 # Preserve any separately sourced prose rather than silently overwriting it.
                 facts[key] = {**value, **({'items': facts[key]['items']} if key in facts else {})}
-            available=sorted(set(facts) | ({'itinerary'} if entity['kind']=='route' else set()))
-            if 'itinerary' in dimensions and entity['kind']=='route':
+            available=sorted(set(facts) | schedule_dimensions(entity))
+            if 'itinerary' in dimensions and schedule_dimensions(entity):
                 facts['itinerary']=self.itinerary(id)
             result.append({'id': id, 'names': entity['names'], 'available_dimensions':available,
                            'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
