@@ -1,4 +1,5 @@
 import asyncio,json
+import pytest
 from sqlalchemy import select
 from beta.db import Job,Record,put
 from beta.evaluation import evaluate
@@ -46,7 +47,8 @@ def test_summary_runs_before_window_drops_old_turns(env,monkeypatch):
         assert sum(t.get('background_task',{}).get('kind')=='summary' for t in result['dialogue'])==1
 
 
-def test_model_created_followup_runs_in_historical_gap_not_after_all_turns(env,monkeypatch):
+@pytest.mark.parametrize('schedule',[{'due_at':'2026-11-28T12:05:00+08:00'},{'timing':'after_response'}])
+def test_model_created_followup_runs_in_historical_gap_not_after_all_turns(env,monkeypatch,schedule):
     case={'id':'gap','mode':'sales','turns':['Hello','I returned'],
           'turn_times':['2026-11-28T12:00:00+08:00','2026-11-28T13:00:00+08:00'],
           'run_background':True,'rubric':'continuity','held_out':False}
@@ -62,7 +64,7 @@ def test_model_created_followup_runs_in_historical_gap_not_after_all_turns(env,m
                 yield {'type':'text','text':'A useful followup'}
             elif content.endswith('Hello'):
                 yield {'type':'tool','id':'later','name':'schedule_followup',
-                       'arguments':json.dumps({'purpose':'value_followup','due_at':'2026-11-28T12:05:00+08:00'})}
+                       'arguments':json.dumps({'purpose':'value_followup',**schedule})}
             else:yield {'type':'text','text':'Welcome'}
     asyncio.run(evaluate(env[1],jid,Model))
     with env[1]() as db:

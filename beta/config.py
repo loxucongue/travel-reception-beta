@@ -22,6 +22,8 @@ class Policy(BaseModel):
         description='Provider completion budget; reasoning-enabled models may spend this on reasoning as well as visible text. This is not a desired reply length.')
     daily_followups: int = Field(1, ge=0, le=1)
     followup_horizon_days: int = Field(7, ge=1, le=365, description='Business limit from the last customer message, not a guarantee of channel availability. At the deadline proactive evaluation and output stop.')
+    followup_reply_delay_minutes: int = Field(5, ge=1, le=1440, description='Delay after a successfully committed reply, when the model selects after_response timing. Does not automatically classify a reply as a quote or create a task.')
+    followup_daily_at: str = Field('20:00', pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$', description='Local policy time for the next daily evaluation selected by the model. Due means evaluate, not necessarily send.')
     timezone: str = "Asia/Taipei"
     quiet_start: int = Field(1, ge=0, le=23)
     quiet_end: int = Field(7, ge=0, le=23)

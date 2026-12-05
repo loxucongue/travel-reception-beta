@@ -383,7 +383,7 @@ def create_app(url=None):
         if previous:
             return {"job_id": previous.id}
         current_contract(record(db, s.payload['release_id'], 'release'))
-        for job in db.scalars(select(Job).where(Job.owner == id, Job.status.in_(["queued", "running", "scheduled"]))):
+        for job in db.scalars(select(Job).where(Job.owner == id, Job.status.in_(["queued", "running", "scheduled", "waiting_response", "evaluation_pending"]))):
             job.status = "cancelled"
         s.revision += 1
         s.payload = {**s.payload, "followup": None}

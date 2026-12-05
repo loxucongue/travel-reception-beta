@@ -78,6 +78,8 @@ async def worker(sessions, stop):
         with sessions() as db:
             # Lease > enforced model timeout. Unknown interrupted requests require explicit rerun.
             db.execute(update(Job).where(Job.status == "running", Job.lease_until < now()).values(status="interrupted", error="Worker lease expired; no automatic replay"))
+            from beta.followup_schedule import cancel_orphans
+            cancel_orphans(db)
             db.execute(update(Job).where(Job.status == "scheduled", Job.available_at <= now()).values(status="queued"))
             db.commit()
         active = {task for task in active if not task.done()}

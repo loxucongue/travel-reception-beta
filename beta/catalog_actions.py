@@ -161,7 +161,14 @@ class Handoff(Reason):
 
 class Followup(Arguments):
     purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
-    due_at: str
+    timing: Literal['explicit', 'after_response', 'daily'] = 'explicit'
+    due_at: str = Field('', description='Timezone-aware timestamp, required only for explicit timing. after_response uses the configured delay from completed reply; daily uses the configured local daily time.')
+
+    @model_validator(mode='after')
+    def one_timing(self):
+        if (self.timing=='explicit') != bool(self.due_at):
+            raise ValueError('Provide due_at only and always for explicit timing')
+        return self
 
 
 CONTRACTS = {
@@ -177,7 +184,7 @@ CONTRACTS = {
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),
     'update_trip': (UpdateTrip, 'Maintain travel notes in the turn where the guest adds or changes relevant needs, before describing them as saved. Use customer message evidence; a later correction supersedes earlier notes. Preserve ranges and alternatives, including an unsettled month or year, rather than filling missing details. Separate undecided, declined and inferred. Advertisement capacity is not party size. Updating the notes does not require asking the guest to repeat or reconfirm an already explicit statement.'),
     'load_skill': (Skill, 'Load a relevant consultation method on demand. Methods can be restricted to the current service mode and selected entities; both scopes apply. Skills contain methods, never product facts or permissions.'),
-    'schedule_followup': (Followup, 'Schedule rehearsal evaluation subject to service mode, contact policy and time windows. No real channel sends.'),
+    'schedule_followup': (Followup, 'Choose whether a later rehearsal evaluation would help. After providing a useful quote, consider contact_invitation with after_response timing if not already invited and contact is appropriate; the configured delay starts only after this reply completes. For later new-value follow-up, daily uses the next configured local daily time; explicit uses your justified timestamp. These are opportunities, not obligations to invite or send. In a model turn the arrangement is staged until successful completion; failed or superseded replies do not activate it. At due time you may wait instead of sending. Service mode, consent and time limits still apply. No real channel sends.'),
     'handoff': (Handoff, 'Record a rehearsal handoff with an optional substantive customer reply; no messages to real advisors. Missing catalogue details alone do not require ending the consultation.'),
     'wait': (Reason, 'For proactive tasks only: wait when there is no useful new contribution.'),
 }

@@ -252,18 +252,19 @@
       "source_section": "lead_capture",
       "source_key": "next_day_invitation_enabled",
       "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
-      "status": "未闭环",
+      "status": "部分覆盖",
       "layer": "联系技能与调度",
-      "decision": "次日邀联、报价后5分钟未形成经验证的完整调度链；只有schedule_followup通用能力不能宣称已迁移。",
+      "decision": "次日邀联可使用每日评估能力，是否安排由模型决定；不是每位客户自动次日邀联。",
       "implementation_references": [
-        "beta/catalog_execution.py",
+        "beta/followup_schedule.py",
         "beta/followups.py"
       ],
       "related_tests": [
         "tests/test_followup.py",
-        "tests/test_followup_horizon.py"
+        "tests/test_followup_horizon.py",
+        "tests/test_followup_schedule.py"
       ],
-      "remaining_acceptance": "明确展示报价后模型安排评估；客户回复取消旧任务；到期可等待、不必强发。"
+      "remaining_acceptance": "真实Flash次日需求/拒联/已邀联长对话待测。"
     },
     {
       "index": 15,
@@ -394,18 +395,20 @@
       "source_section": "lead_capture",
       "source_key": "post_quote_invitation_minutes",
       "original_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
-      "status": "未闭环",
-      "layer": "联系技能与调度",
-      "decision": "次日邀联、报价后5分钟未形成经验证的完整调度链；只有schedule_followup通用能力不能宣称已迁移。",
+      "status": "程序覆盖待效果验证",
+      "layer": "联系方法与调度",
+      "decision": "after_response使用已发布延迟（默认5分钟），本轮答复提交成功后才启用；语义是否应邀联仍交模型。",
       "implementation_references": [
-        "beta/catalog_execution.py",
-        "beta/followups.py"
+        "beta/catalog_actions.py",
+        "beta/followup_schedule.py",
+        "beta/catalog_runtime.py"
       ],
       "related_tests": [
         "tests/test_followup.py",
-        "tests/test_followup_horizon.py"
+        "tests/test_followup_horizon.py",
+        "tests/test_followup_schedule.py"
       ],
-      "remaining_acceptance": "明确展示报价后模型安排评估；客户回复取消旧任务；到期可等待、不必强发。"
+      "remaining_acceptance": "模型能否在报价后合理安排仍待Flash验证；程序测试证明时机和取消，不证明邀联效果。"
     },
     {
       "index": 23,
@@ -615,7 +618,7 @@
       "original_sha256": "921a5a9bcaf3d84c0eb2a3ad73d9853dd24583a10239d8db3f582db58cb0c67f",
       "status": "未闭环",
       "layer": "调度政策",
-      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "decision": "旧360/180分钟间隔仍需与20点业务要求逐项取舍，不把两套计时重复执行。",
       "implementation_references": [
         "beta/catalog_execution.py",
         "beta/config.py"
@@ -624,7 +627,7 @@
         "tests/test_followup.py",
         "tests/test_followup_horizon.py"
       ],
-      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+      "remaining_acceptance": "固定间隔是否保留需结合场景审核；不静默迁成额外强制发送。"
     },
     {
       "index": 37,
@@ -633,7 +636,7 @@
       "original_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
       "status": "未闭环",
       "layer": "调度政策",
-      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "decision": "旧360/180分钟间隔仍需与20点业务要求逐项取舍，不把两套计时重复执行。",
       "implementation_references": [
         "beta/catalog_execution.py",
         "beta/config.py"
@@ -642,7 +645,7 @@
         "tests/test_followup.py",
         "tests/test_followup_horizon.py"
       ],
-      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+      "remaining_acceptance": "固定间隔是否保留需结合场景审核；不静默迁成额外强制发送。"
     },
     {
       "index": 38,
@@ -651,7 +654,7 @@
       "original_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405",
       "status": "未闭环",
       "layer": "调度政策",
-      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "decision": "旧360/180分钟间隔仍需与20点业务要求逐项取舍，不把两套计时重复执行。",
       "implementation_references": [
         "beta/catalog_execution.py",
         "beta/config.py"
@@ -660,25 +663,26 @@
         "tests/test_followup.py",
         "tests/test_followup_horizon.py"
       ],
-      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+      "remaining_acceptance": "固定间隔是否保留需结合场景审核；不静默迁成额外强制发送。"
     },
     {
       "index": 39,
       "source_section": "silence",
       "source_key": "daily_at",
       "original_sha256": "2e0437c76878a02240f4cfc5eb118fb58cea3a34837108a16a266cf0900dcff9",
-      "status": "未闭环",
+      "status": "程序覆盖待效果验证",
       "layer": "调度政策",
-      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "decision": "daily使用发布版本中的本地时间（默认20点），已跟进当日改取次日。页面可编辑。",
       "implementation_references": [
-        "beta/catalog_execution.py",
-        "beta/config.py"
+        "beta/followup_schedule.py",
+        "frontend/src/FollowupPolicyEditor.tsx"
       ],
       "related_tests": [
         "tests/test_followup.py",
-        "tests/test_followup_horizon.py"
+        "tests/test_followup_horizon.py",
+        "tests/test_followup_schedule.py"
       ],
-      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+      "remaining_acceptance": "真实Flash选择及长期运行待验证；任务到期不等于强制发送。"
     },
     {
       "index": 40,

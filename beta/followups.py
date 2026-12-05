@@ -63,5 +63,8 @@ def prepare_followup(sessions, job_id):
                 job.status = 'evaluation_pending' if session.payload.get('evaluation') else 'scheduled'; job.available_at = (business_now() + timedelta(minutes=30)).astimezone(timezone.utc); job.lease_until = None
             else:
                 ready = True
+        if job.status=='cancelled':
+            from beta.followup_schedule import cancel
+            cancel(db,job,job.result['reason'])
         db.commit()
     return ready

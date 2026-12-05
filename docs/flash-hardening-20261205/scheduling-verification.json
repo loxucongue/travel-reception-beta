@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-05",
+  "scope": "Model-selected staged followup scheduling and configuration UI",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "567",
+    "time": "136.963",
+    "timestamp": "2026-12-05T11:42:58.348163+08:00",
+    "hostname": "luo"
+  },
+  "initial_full_result": {
+    "passed": 562,
+    "failed": 2,
+    "reason": "cancel helper discarded horizon evidence; repaired without weakening test"
+  },
+  "intermediate_full_passed": 565,
+  "paid_calls": 0,
+  "deployed": false,
+  "real_flash_quality": "not tested",
+  "build": "npm run build passed",
+  "browser": {
+    "local_only": true,
+    "desktop_width": 1366,
+    "mobile_width": 390,
+    "saved_draft_delay": 15,
+    "compiled_delay": 12,
+    "compiled_daily_at": "19:30",
+    "compiled_horizon_days": 5,
+    "frozen_releases_unchanged": true,
+    "visual_review": "Desktop form and mobile screenshot inspected; no horizontal overflow",
+    "console": "One expected pre-login /api/me 401; no subsequent console errors observed"
+  },
+  "artifacts": [
+    {
+      "path": "output/flash-schedule-final-20261205.xml",
+      "sha256": "4178f4ca3ab53abdfd1e003b67d27f5a4a23f96501a32b9abafc443da6acfd1d"
+    },
+    {
+      "path": "output/playwright/followup-policy-verify.js",
+      "sha256": "668e2b2eed64613bd24f34cc92e5863a5a1ea359132173bbd2356ba2c8167a0e"
+    },
+    {
+      "path": "output/playwright/followup-policy-desktop.png",
+      "sha256": "0ea0bcf3842d7a14ea59f188ba0de8bd694b3c0c7a1f0b9732a2796667347da0"
+    },
+    {
+      "path": "output/playwright/followup-policy-mobile.png",
+      "sha256": "dcbc7f0427915048bb2a674f19a436bddc0951a44603dcf154f6de3ab9f80a56"
+    },
+    {
+      "path": "frontend/dist/assets/index-CLWVi_zp.js",
+      "sha256": "623a18fe1c381bc9690a40de12d6337e760bf1fc5c83b69f4a72f9b8eceff859"
+    }
+  ],
+  "remaining": [
+    "Flash choice and multi-turn quality",
+    "Advisor reply 30-minute handback",
+    "Legacy 180/360 minute policy conflict",
+    "Historical feedback mapping",
+    "Full lifecycle corpus and final concurrent soak",
+    "Beta deployment gates"
+  ]
+}

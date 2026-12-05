@@ -1,11 +1,9 @@
 """Version-checked state changes. Reads run outside this transaction and are recorded centrally."""
-from datetime import datetime, timezone
 from sqlalchemy import select
 from beta.catalog import PlanItem, TravelPlan
 from beta.catalog_actions import CONTRACTS, PURE_READS, NeedReference, read_call
 from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
-from beta.business_clock import business_now
 from beta.domain import Claim, CountRange, Evidence, TripNeeds
 from beta.communication import CommunicationState, followup_block_reason
 
@@ -56,9 +54,10 @@ def plan_need_changes(plan, trip):
 
 
 class CatalogExecutor:
-    def __init__(self, db, session, snapshot, expected_revision):
+    def __init__(self, db, session, snapshot, expected_revision, origin_job_id=None):
         self.db, self.session, self.snapshot = db, session, snapshot
         self.expected_revision = expected_revision
+        self.origin_job_id = origin_job_id
 
     def execute(self, name, arguments, call_id, prepared_read=None):
         db, session = self.db, self.session
@@ -146,7 +145,7 @@ class CatalogExecutor:
             session.payload = {**session.payload, 'communication': state}
             put(db, 'communication_change', {'field':args['field'], 'before':old, 'after':claim}, owner=session.id)
             for pending in db.scalars(select(Job).where(Job.owner == session.id, Job.kind == 'followup',
-                                                        Job.status.in_(['scheduled', 'queued', 'evaluation_pending']))):
+                                                        Job.status.in_(['waiting_response', 'scheduled', 'queued', 'evaluation_pending']))):
                 reason = followup_block_reason(session.payload, pending.payload['purpose'])
                 if reason:
                     pending.status = 'cancelled'
@@ -240,26 +239,8 @@ class CatalogExecutor:
             else: put(db,'travel_plan',value,owner=session.id,id=id)
             return {'status':'success','plan':value}
         if name == 'schedule_followup':
-            config = self.snapshot['config']
-            mode = config['modes'][session.payload['mode']]
-            if args['purpose']=='contact_invitation' and not mode['proactive_contact']:
-                return {'status':'not_applicable','reason':'service_mode_disallows_proactive_contact'}
-            reason = followup_block_reason(session.payload, args['purpose'])
-            if reason: return {'status':'not_applicable','reason':reason}
-            when = datetime.fromisoformat(args['due_at'])
-            if when.tzinfo is None or when <= business_now(): raise ValueError('Future time with timezone required')
-            if not config['policy']['daily_followups']: return {'status':'not_applicable','reason':'followup_disabled'}
-            from beta.followups import followup_window
-            window=followup_window(db,session,config['policy'],when)
-            if not window['allowed']:
-                return {'status':'not_applicable','reason':window['reason'],'window':window}
-            if session.payload.get('followup',{} ) and session.payload['followup'].get('status')=='pending':
-                return {'status':'not_applicable','reason':'followup_already_pending'}
-            task={**args,'status':'pending','source_revision':session.revision,'rehearsal_only':True,'window':window}
-            session.payload={**session.payload,'followup':task}
-            db.add(Job(kind='followup',owner=session.id,status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled',available_at=when.astimezone(timezone.utc),
-                       dedup_key='followup:'+session.id+':'+str(session.revision),payload={'revision':session.revision,'purpose':args['purpose']}))
-            return {'status':'success',**task}
+            from beta.followup_schedule import arrange
+            return arrange(db,session,self.snapshot,args,self.origin_job_id)
         if name == 'handoff':
             session.payload={**session.payload,'handoff':args['reason'],'followup':None}
             return {'status':'success','rehearsal_only':True,'reason':args['reason']}

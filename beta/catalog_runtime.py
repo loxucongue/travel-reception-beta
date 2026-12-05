@@ -142,6 +142,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context={'business_time':business_now().isoformat()}
         from beta.followups import followup_window
         runtime_context['proactive_time_window']=followup_window(db,session,config['policy'])
+        runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_daily_at') if k in config['policy']}
         runtime_context['history_window']={
             'total_messages':len(history),'visible_messages':min(40,len(history)),
             'older_messages':max(0,len(history)-40),
@@ -255,7 +256,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             elif i not in parsed: result=prepared[i]
                             else:
                                 try:
-                                    result=CatalogExecutor(db,session,snapshot,job.payload['revision']).execute(call['name'],parsed[i],f'{job_id}:{round_index}:{i}',prepared.get(i))
+                                    result=CatalogExecutor(db,session,snapshot,job.payload['revision'],origin_job_id=job_id).execute(call['name'],parsed[i],f'{job_id}:{round_index}:{i}',prepared.get(i))
                                 except (ValueError,KeyError,TypeError) as exc:
                                     db.rollback();job,session=current(db,job_id)
                                     result=getattr(exc,'tool_result',{'status':'technical_failure','reason':str(exc)})
@@ -300,6 +301,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                         job.result['first_effective_seconds']=time.monotonic()-started
                                 if call['name'] == 'wait':
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
+                                from beta.followup_schedule import finish_turn
+                                finish_turn(db,job,session,config['policy'],job.result.get('message_id'))
                                 db.commit()
                                 return
                             db.commit()
@@ -336,6 +339,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 if followup:
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
                                        'last_followup_at': business_now().isoformat()}
+                from beta.followup_schedule import finish_turn
+                finish_turn(db,job,session,config['policy'],result.id)
                 from beta.memory import queue_summary
                 queue_summary(db,session)
                 db.commit()

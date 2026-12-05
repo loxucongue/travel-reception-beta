@@ -31,7 +31,8 @@ def build():
     group([4,13,19,20,21],'部分覆盖','模式与联系方法','先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。',config+['beta/communication.py'],comm,'真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。')
     group([8],'程序覆盖待效果验证','模型交接与执行','客户主动要求人工由模型理解；handoff记录交接并停止后续执行。',['beta/catalog_execution.py','beta/execution_guard.py'],['tests/test_catalog_terminal.py'],'多种表达及已接管情况下不抢答。')
     group([9,10,11,12,15],'按新宪法替换','需求发现技能','固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。',config,['tests/test_catalog_runtime.py'],'广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。')
-    group([14,22],'未闭环','联系技能与调度','次日邀联、报价后5分钟未形成经验证的完整调度链；只有schedule_followup通用能力不能宣称已迁移。',['beta/catalog_execution.py','beta/followups.py'],follow,'明确展示报价后模型安排评估；客户回复取消旧任务；到期可等待、不必强发。')
+    group([14],'部分覆盖','联系技能与调度','次日邀联可使用每日评估能力，是否安排由模型决定；不是每位客户自动次日邀联。',['beta/followup_schedule.py','beta/followups.py'],follow+['tests/test_followup_schedule.py'],'真实Flash次日需求/拒联/已邀联长对话待测。')
+    group([22],'程序覆盖待效果验证','联系方法与调度','after_response使用已发布延迟（默认5分钟），本轮答复提交成功后才启用；语义是否应邀联仍交模型。',['beta/catalog_actions.py','beta/followup_schedule.py','beta/catalog_runtime.py'],follow+['tests/test_followup_schedule.py'],'模型能否在报价后合理安排仍待Flash验证；程序测试证明时机和取消，不证明邀联效果。')
     group([16],'部分覆盖','联系方式状态与交接','已留资不重复索取；协助至顾问接手仍需与交接规则一起验证。',['beta/communication.py','beta/catalog_execution.py'],comm,'留资后正常答疑、人工介入后停止，不能留资即无条件闭嘴。')
     group([17,18,45,46],'部分覆盖','联系方法与渠道资料','保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。',config+['beta/communication.py'],comm,'逐个渠道及明确拒联回放；已提供地址不再索要。')
     group([23,24,35],'Beta范围排除','渠道执行','不接正式收件箱、不迁移真实发送开关；原配置只保留来源。',[],[],'将来接入真实渠道需单独授权和发送验收。')
@@ -42,7 +43,8 @@ def build():
     group([31,32],'部分覆盖','跟进技能与素材选择','模型结合兴趣和已展示内容选择资料；旧固定素材规则与固定次数不能直接搬成分支。',config+['beta/catalog_execution.py'],follow,'无需求客户不强问卷；已用素材不重复；主动联系是否有价值由模型判断。')
     group([33],'未闭环','人工交回与定时任务','顾问回复后跟进属于独立控制事件；Beta尚未证明完整30分钟流程。',['beta/followups.py','beta/execution_guard.py'],follow,'顾问继续回复重计时、客户回复取消、仅跟进权限与完整接待分开。')
     group([34,40,41,42],'程序覆盖待效果验证','执行政策','保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。',['beta/config.py','beta/followups.py'],follow,'冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。')
-    group([36,37,38,39],'未闭环','调度政策','多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。',['beta/catalog_execution.py','beta/config.py'],follow,'形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。')
+    group([36,37,38],'未闭环','调度政策','旧360/180分钟间隔仍需与20点业务要求逐项取舍，不把两套计时重复执行。',['beta/catalog_execution.py','beta/config.py'],follow,'固定间隔是否保留需结合场景审核；不静默迁成额外强制发送。')
+    group([39],'程序覆盖待效果验证','调度政策','daily使用发布版本中的本地时间（默认20点），已跟进当日改取次日。页面可编辑。',['beta/followup_schedule.py','frontend/src/FollowupPolicyEditor.tsx'],follow+['tests/test_followup_schedule.py'],'真实Flash选择及长期运行待验证；任务到期不等于强制发送。')
     group([43,44],'部分覆盖','邀联技能','家庭讨论和非当期日期可自然邀请一次；不使用关键词触发，不承诺保留房间。',config,comm,'考虑/致谢/拒联/已邀联长对话对照；当前技能框架不代表稳定效果。')
     group([47,48],'素材已导入待逐项核对','产品事实与素材','车辆、绒布浴室图片必须按对应产品/季节/房型取证，不能全西藏共用。',['beta/catalog.py','beta/catalog_service.py'],['tests/test_introduction_migration.py'],'逐张核对资产与原件；客户只问图片时不发送整套追单。')
     group([49,52,54,57,59],'冲突文案不迁移','权益事实','旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。',['scripts/lifecycle_catalog.py'],[],'逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。')
@@ -81,7 +83,7 @@ if __name__=='__main__':
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>1.0业务要求覆盖审计</title>
     <style>body{font:15px/1.7 system-ui;margin:28px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}</style>
     <h1>1.0业务要求覆盖审计 · 2026-12-05</h1><p>92项冻结配置逐项分类。实现引用和相关测试是核对入口，不能替代真实Flash效果验收。历史142项反馈的逐例映射仍未完成。</p>
-    <p>主要缺口：报价后5分钟/每日20点/顾问交回调度，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
+    <p>答复后延迟与每日时间已有配置和执行测试，模型选择效果仍待验收。主要缺口：顾问交回调度及旧间隔冲突，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
     <p>旧配置不直接成为运行规则。本报告不修改正式接待，也不批准任何未确认业务承诺。</p>
     <table><tr><th>序号</th><th>来源</th><th>状态</th><th>归属</th><th>处理判断</th><th>代码及相关测试</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
     (DEST/'business-coverage.html').write_text(page,encoding='utf-8')
