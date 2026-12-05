@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-05T07:22:16.934296+00:00",
+  "versions_unchanged": true,
+  "old_asset_keys": 271,
+  "current_asset_keys": 271,
+  "changed_latest_rows": [],
+  "new_asset_keys": [],
+  "removed_asset_keys": [],
+  "scope": "Knowledge-version rows and latest material mapping per key versus original business bundle; no message data or writes"
+}
