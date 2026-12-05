@@ -37,7 +37,7 @@ def test_unreviewed_unlinked_or_ambiguous_aliases_never_prove_equivalence():
         assert all(item['unknown_options'] for item in comparison['differences'])
 
 
-def test_dimension_summary_separates_difference_unknown_and_conflict():
+def test_dimension_summary_separates_difference_unknown_and_multiple_records():
     from beta.catalog import CatalogFact
     graph=linked_catalog()
     evidence=[{'source_id':'facts','source_kind':'business_document'}]
@@ -52,7 +52,40 @@ def test_dimension_summary_separates_difference_unknown_and_conflict():
     b.facts=[]
     assert result()['state']=='incomplete' and result()['unknown_options']==['b']
     b.facts=[fact('b-yes',True),fact('b-one',1)]
-    assert result()['state']=='conflicting_records' and result()['conflicting_options']==['b']
+    assert result()['state']=='multiple_records_require_interpretation' and result()['multiple_record_options']==['b']
+    b.facts=[fact('b-breakfast','breakfast'),fact('b-lunch','lunch')]
+    assert result()['state']=='multiple_records_require_interpretation'
+    records=CatalogService(graph).compare(['a','b'],['meal'])['options'][1]['dimensions']['meal']['items']
+    assert [r['value'] for r in records]==['breakfast','lunch']
+
+
+def test_nonroute_option_does_not_acquire_a_route_schedule():
+    result=CatalogService(linked_catalog()).compare(['a','lake'],['itinerary'])
+    assert result['options'][1]['dimensions']['itinerary']['state']=='unknown'
+    assert result['itinerary_comparison']['shared']==[]
+    assert all(item['unknown_options']==['lake'] for item in result['itinerary_comparison']['differences'])
+
+
+def test_itinerary_projection_retains_scopes_sources_and_meaningful_unknowns():
+    from datetime import date
+    from beta.catalog import Scope
+    from beta.domain import Claim
+    graph=linked_catalog()
+    module=next(e for e in graph.entities if e.id=='a-day')
+    fact=module.facts[0]
+    fact.scope=Scope(product_ids=['a-day'],service_modes=['sales'])
+    fact.valid_from=date(2026,1,1);fact.valid_until=date(2027,12,31)
+    module.overnight=Claim(state='unknown',evidence=fact.evidence,updated_event_revision=7)
+    before=graph.model_dump(mode='json')
+    result=CatalogService(graph,today=date(2026,12,5),mode='sales').itinerary('a')['days'][0]
+    projected=result['activity_labels'][0]
+    assert projected['id']==fact.id and projected['value']==fact.value
+    assert projected['scope']['product_ids']==['a-day'] and projected['scope']['service_modes']==['sales']
+    assert projected['valid_from']=='2026-01-01' and projected['valid_until']=='2027-12-31'
+    assert projected['evidence'][0]['source_id']=='reviewed-aliases'
+    assert result['overnight']['updated_event_revision']==7 and result['overnight']['evidence']
+    assert result['transport']=={'state':'unknown'}
+    assert graph.model_dump(mode='json')==before
 
 
 def test_shared_stops_and_actual_days_are_not_reported_as_unique_additions():
@@ -66,7 +99,7 @@ def test_shared_stops_and_actual_days_are_not_reported_as_unique_additions():
     distinct={item['label']:item['occurrences'] for item in result['differences']}
     assert distinct['珠峰大本营']['peach_11d_2027'][0]['day']==8
     assert distinct['珠峰大本营']['peach_9d_2027']==[]
-    assert all(day['overnight']['state']=='unknown' for day in result['schedules']['peach_11d_2027']['days'])
+    assert all(day['overnight']['state']=='unknown' for day in service.itinerary('peach_11d_2027')['days'])
 
 
 def test_unreviewed_day_keeps_position_without_leaking_activity():
@@ -85,7 +118,8 @@ def test_compare_itinerary_dimension_agrees_with_read_and_comparison_schedule():
         assert 'itinerary' in option['available_dimensions']
         expected=service.read([option['id']],['itinerary'])['items'][0]['itinerary']
         assert option['dimensions']['itinerary']==expected
-        assert result['itinerary_comparison']['schedules'][option['id']]==expected
+        assert 'schedules' not in result['itinerary_comparison']
+        assert result['itinerary_comparison']['schedule_location']=='options[].dimensions.itinerary'
         assert option['dimensions']['missing_dimension']['state']=='unknown'
     focused=service.compare(ids,['duration_days'])
     assert all('itinerary' not in option['dimensions'] for option in focused['options'])
@@ -100,7 +134,7 @@ def test_comparison_keeps_unreviewed_module_unknown_in_every_view():
     result=CatalogService(graph).compare(['peach_9d_2027',route.id],['itinerary'])
     day=result['options'][1]['dimensions']['itinerary']['days'][7]
     assert day['state']=='unknown' and day['activities']==[]
-    assert result['itinerary_comparison']['schedules'][route.id]['days'][7]==day
+    assert 'schedules' not in result['itinerary_comparison']
 
 
 def test_itinerary_coverage_separates_activities_from_missing_logistics():
@@ -144,7 +178,8 @@ def test_unsplit_daily_source_is_preserved_without_claiming_structured_logistics
     assert raw
     schedule=service.read([route],['itinerary'])['items'][0]['itinerary']
     day=schedule['days'][0]
-    assert day['source_text']==raw
+    assert [(f['id'],f['value'],f['evidence']) for f in day['source_text']]==[(f['id'],f['value'],f['evidence']) for f in raw]
+    assert [f for f in service.entities[original]['facts'] if f['key']=='raw_day_text']==raw
     assert day['coverage']['source_text']=='documented'
     assert day['coverage']['activities']=='unknown'
     assert day['coverage']['overnight']=='unknown'

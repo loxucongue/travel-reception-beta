@@ -28,6 +28,26 @@ def same_value(left, right):
     return type(left) is type(right) and left == right
 
 
+def itinerary_fact_view(fact):
+    """Already-public facts: retain value, identity, source and nonempty applicability.
+
+    The parent collection names the fact key. Approval and audience were checked
+    by customer_catalog; repeating storage defaults does not add evidence.
+    """
+    return {key:value for key,value in fact.items()
+            if key not in ('schema_version','status','audience','key')
+            and (key not in ('valid_from','valid_until') or value is not None)
+            and (key!='scope' or any(v for k,v in value.items() if k!='schema_version'))}
+
+
+def itinerary_claim_view(claim):
+    if (claim.get('state')=='unknown' and claim.get('value') is None
+            and not claim.get('evidence') and not claim.get('updated_event_revision')
+            and not claim.get('supersedes')):
+        return {'state':'unknown'}
+    return claim
+
+
 def structural_dimensions(entity):
     """Expose stored conditions consistently; unknown is neither yes nor no."""
     result = {'duration_days': entity['duration_days']}
@@ -141,11 +161,11 @@ class CatalogService:
         for day,module_id in enumerate(original.module_ids,1):
             module=self.entities.get(module_id)
             facts=grouped_facts(module) if module else {}
-            activities=facts.get('activities',[])
-            labels=facts.get('activity_labels',[])
-            source_text=facts.get('raw_day_text',[])
-            overnight=module['overnight'] if module else {'state':'unknown'}
-            transport=module['transport'] if module else {'state':'unknown'}
+            activities=[itinerary_fact_view(f) for f in facts.get('activities',[])]
+            labels=[itinerary_fact_view(f) for f in facts.get('activity_labels',[])]
+            source_text=[itinerary_fact_view(f) for f in facts.get('raw_day_text',[])]
+            overnight=itinerary_claim_view(module['overnight']) if module else {'state':'unknown'}
+            transport=itinerary_claim_view(module['transport']) if module else {'state':'unknown'}
             coverage={
                 'source_text': 'documented' if any(f['value'] not in (None,'',[]) for f in source_text) else 'unknown',
                 'activities': 'documented' if any(f['value'] not in (None,'',[]) for f in activities+labels) else 'unknown',
@@ -165,12 +185,11 @@ class CatalogService:
                         for key in ('source_text','activities','overnight','transport')},
                     'meaning':'Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability.'}}
 
-    def compare_itineraries(self,ids):
-        schedules={id:self.itinerary(id) for id in ids}
+    def compare_itineraries(self,ids,schedules):
         indexed={id:{} for id in ids}
         identities={}
         for id,schedule in schedules.items():
-            for day in schedule['days']:
+            for day in schedule.get('days',[]):
                 linked=set(self.entities[id]['experience_ids']) | set(self.entities.get(day['module_id'],{}).get('experience_ids',[]))
                 aliases={}
                 for experience_id in sorted(linked):
@@ -188,7 +207,8 @@ class CatalogService:
                         indexed[id].setdefault(key,[]).append({'day':day['day'],'source_label':label,'evidence':fact['evidence'],
                             **({'identity_evidence':experience['evidence']} if experience else {})})
         labels=sorted(set().union(*(set(items) for items in indexed.values())))
-        return {'schedules':schedules,'comparison_basis':'exact source labels, or a unique approved linked experience name/alias; no inferred equivalence',
+        return {'schedule_location':'options[].dimensions.itinerary',
+            'comparison_basis':'exact source labels, or a unique approved linked experience name/alias; no inferred equivalence',
             'coverage':'Only documented labels compared; absence is not proof of exclusion.',
             'shared':[{**identities[label],'occurrences':{id:indexed[id][label] for id in ids}} for label in labels if all(label in indexed[id] for id in ids)],
             'differences':[{**identities[label],'state':'not_documented_for_all_options',
@@ -216,7 +236,7 @@ class CatalogService:
         comparison=[]
         for dimension in dimensions:
             if dimension=='itinerary':continue
-            values={};unknown=[];conflicted=[]
+            values={};unknown=[];multiple=[]
             for option in result:
                 field=option['dimensions'][dimension]
                 if field.get('state') not in ('documented','known'):
@@ -226,16 +246,18 @@ class CatalogService:
                 if value is None:
                     unknown.append(option['id']);continue
                 if any(not same_value(value,item['value']) for item in items):
-                    conflicted.append(option['id']);continue
+                    multiple.append(option['id']);continue
                 values[option['id']]=value
-            state=('conflicting_records' if conflicted else 'incomplete' if unknown else
+            state=('multiple_records_require_interpretation' if multiple else 'incomplete' if unknown else
                    'shared_recorded_value' if all(same_value(v,next(iter(values.values()))) for v in values.values()) else 'different_recorded_values')
             comparison.append({'dimension':dimension,'state':state,'values':values,
-                               'unknown_options':unknown,'conflicting_options':conflicted})
+                               'unknown_options':unknown,'multiple_record_options':multiple})
         return {'status': 'success', 'dimension_comparison':comparison,
-                'comparison_scope':'Exact approved recorded values, not semantic equivalence or proof that an unrecorded service is excluded. Conflicting records require review.',
+                'comparison_scope':'Exact approved recorded values, not semantic equivalence or proof that an unrecorded service is excluded. Multiple records may complement each other or have different conditions; inspect them rather than assuming a conflict.',
                 'options': result,
-                'itinerary_comparison':self.compare_itineraries(ids) if 'itinerary' in dimensions else None}
+                'itinerary_comparison':self.compare_itineraries(ids,
+                    {option['id']:option['dimensions']['itinerary'] for option in result})
+                    if 'itinerary' in dimensions else None}
 
     def quote(self, product_id, departure, party_size, children, group_type, departure_window=None):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
