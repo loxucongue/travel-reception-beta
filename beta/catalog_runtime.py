@@ -11,7 +11,7 @@ from beta.db import Job, Record, put
 from beta.business_clock import business_now
 from beta.providers import Provider, release_provider
 from beta.execution_guard import current
-from beta.context import source_context, consultation_state
+from beta.context import source_context, consultation_state, introduction_context
 from beta.evidence_projection import compact_evidence, reference_configured_rules, compact_tool_history
 from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
@@ -191,11 +191,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             db.commit()
         trip=db.get(Record,session.payload['trip_id'])
         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
-        introductions=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)
-                                  .order_by(Record.created_at.desc()).limit(30)).all()
-        runtime_context['recorded_introductions']=[{
-            'id':p.id,**{k:p.payload.get(k) for k in ('product_id','package_id','package_version','release_id','execution_state','next_item_index','total_items','complete')}}
-            for p in introductions if p.payload.get('kind')=='introduction']
+        runtime_context.update(introduction_context(db,session.id))
         plans=[r.payload for r in db.scalars(select(Record).where(
             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
         if plans: runtime_context['reference_plans']=plans
@@ -368,11 +364,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication',{})))
                         runtime_context['reference_plans']=[r.payload for r in db.scalars(select(Record).where(
                             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
-                        presentations=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)
-                            .order_by(Record.created_at.desc()).limit(30)).all()
-                        runtime_context['recorded_introductions']=[{'id':p.id,**{k:p.payload.get(k) for k in
-                            ('product_id','package_id','package_version','release_id','execution_state','next_item_index','total_items','complete')}}
-                            for p in presentations if p.payload.get('kind')=='introduction']
+                        runtime_context.update(introduction_context(db,session.id))
                 if methods_changed or state_changed:
                     # Only committed state and release-owned methods change this
                     # instruction/context frame; arbitrary tool text never does.

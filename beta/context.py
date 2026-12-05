@@ -13,6 +13,26 @@ SOURCE_CONTEXT_CHARS=16000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
 
+def introduction_context(db, session_id):
+    """Keep actual introduction execution independent of other display traffic.
+
+    Filter before bounding the query. These are communication records, not
+    product facts or a judgement that a new introduction is appropriate.
+    """
+    rows=list(db.scalars(select(Record).where(
+        Record.kind=='presentation', Record.owner==session_id,
+        Record.payload['kind'].as_string()=='introduction')
+        .order_by(Record.created_at.desc(), Record.id.desc()).limit(31)))
+    return {'recorded_introductions':[
+        {'id':row.id, **{key:row.payload.get(key) for key in (
+            'product_id','package_id','package_version','release_id',
+            'execution_state','start_item_index','next_item_index','total_items',
+            'complete','repeat_source_id','repeat_reason')}} for row in rows[:30]],
+        'introduction_history':{'has_older':len(rows)>30,
+            'visible_executions':min(len(rows),30),
+            'scope':'Recent introduction executions only, newest first. Quote and recommendation cards do not evict this history. An omitted execution is not proof of no previous introduction. Partial execution is not completion. Release and package versions describe what was shown, not current product truth. The present tool checks full stored execution history for repeat prevention.'}}
+
+
 def read_history(db, session_id, before_event_id='', limit=10):
     query=select(Record).where(Record.owner==session_id,Record.kind=='message')
     if before_event_id:
