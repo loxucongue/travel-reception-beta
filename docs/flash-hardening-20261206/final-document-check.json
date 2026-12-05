@@ -1,0 +1,16 @@
+{
+  "verified_local_links": true,
+  "full_regression": {
+    "junit": "output/flash-final-free-20261206.xml",
+    "sha256": "890eb4affb4d193de163b5f73061fa08db461a4349f4d7b87aaeb621f3fdd4eb",
+    "tests": 876,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paid_calls_for_documentation": 0,
+  "remaining_cny": 0.31866288000045984,
+  "report_sha256": "14e72e05551096e548e6ffdd661d532338148165e60d5a891b940a63858db1ff",
+  "quality_accepted": false,
+  "deployed": false
+}

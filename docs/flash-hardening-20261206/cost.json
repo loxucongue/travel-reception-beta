@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-05T20:28:36.645208+00:00",
+  "checked_at": "2026-12-05T21:07:04.218181+00:00",
   "authorization_id": "real-lifecycle-20261206-additional-50",
   "cap_cny": 50,
-  "used_and_reserved_cny": 43.08130295999953,
-  "remaining_cny": 6.918697040000467,
-  "settled_estimate_cny": 43.08130295999998,
-  "unknown_usage_reservations_cny": 0,
-  "requests": 913,
+  "used_and_reserved_cny": 49.68133711999954,
+  "remaining_cny": 0.31866288000045984,
+  "settled_estimate_cny": 48.50602111999996,
+  "unknown_usage_reservations_cny": 1.175316,
+  "requests": 1028,
   "models": [
     "deepseek-flash"
   ],

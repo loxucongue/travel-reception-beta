@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T20:28:38.369240+00:00",
+  "checked_at": "2026-12-05T21:07:46.195312+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "9068ac4d25e6bc0e1366b41a263222d1ddec297d",
+  "local_candidate_commit": "979040bd14d511022c655695d00b1dd0ba2896e4",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -12,9 +12,10 @@
         "business-coverage.html",
         "historical-feedback-coverage.html",
         "final-runner-verification.json",
-        "../flash-hardening-20261206/party-binding-review.json"
+        "../flash-hardening-20261206/party-binding-review.json",
+        "../flash-hardening-20261206/duration-and-generalization.html"
       ],
-      "limitation": "Current program regression 856 passed. Typed party binding, source-bound supplements, accurate unpriced outcome, ordered introduction and local UI validated; final prose and contact cadence remain unstable across full dialogues."
+      "limitation": "876 program tests passed. Sourced duration basis, plan unknown boundaries, exact source-tape selection and truncated usage handling verified. Final answer grounding and contact cadence remain unstable; not semantically accepted."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -71,7 +72,7 @@
       "evidence": [
         "../flash-hardening-20261206/population-coverage.json"
       ],
-      "remaining": "1640 eligible source tapes; 50 exact full tapes recorded across versions, not quality passes; 1590 not fully recorded"
+      "remaining": "1640 eligible source tapes; 52 exact full tapes recorded across versions, containing 428 source inputs, not quality passes; 1588 not fully recorded"
     },
     {
       "requirement": "Test-server deployment and entrypoint validation",
@@ -83,9 +84,9 @@
     }
   ],
   "blocker": {
-    "kind": "quality_not_yet_met",
+    "kind": "quality_not_met_and_paid_budget_insufficient",
     "requires_user_input": false,
-    "detail": "Current-trip numeric binding and repairable tool errors implemented; final responses still fail room-fee scope, factual comparison, complete introduction and invitation repetition. Dec6 additional CNY50 grant is active, see ../flash-hardening-20261206/cost.json; no additional authorization required."
+    "detail": "Final answer grounding and repeated contact invitations remain unresolved. New paid requests stopped: Dec6 settled estimate 48.50602112 CNY plus unknown reservation 1.175316 CNY, remaining 0.31866288 CNY below minimum request reserve. No new budget request pending. Engineering work may continue without model calls; paid validation requires additional authorization. No quality-gate relaxation or deployment."
   },
   "external_changes": {
     "production_writes": 0,
@@ -175,6 +176,12 @@
       },
       "current_runtime_equivalent_to": "949ecdd",
       "current_full_regression": "764 passed at identical beta/tests content; rejected experimental 765 run is not a new accepted version"
+    },
+    {
+      "checked_at": "2026-12-05T21:07:46.195312+00:00",
+      "event": "duration_scope_and_unseen_dialogues",
+      "previous_report": "../flash-hardening-20261206/party-binding.html",
+      "current_report": "../flash-hardening-20261206/duration-and-generalization.html"
     }
   ],
   "current_runtime_equivalent_to": "138540dbd48b9a79ddde74d50ed2f036aeba1d5f",

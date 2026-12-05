@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash 人数、报价与长对话复核 · 2026-12-06</title><style>body{max-width:1020px;margin:40px auto;padding:0 22px;font:16px/1.75 system-ui;color:#183b43;background:#f7faf9}h1{font-size:28px}h2{margin-top:32px}table{border-collapse:collapse;width:100%;background:white}td,th{border:1px solid #d4dfdd;padding:12px;text-align:left;vertical-align:top}.notice{padding:18px;background:#fff3db;border-left:4px solid #bf7c12}a{color:#126b75}code{background:#e9eeee;padding:2px 5px}</style>
-<h1>Flash 人数、报价与长对话复核</h1>
+<p><strong>最新补充：</strong><a href="duration-and-generalization.html">时长范围与未见案例复核</a>：876项回归通过，覆盖更新为52/1640条完整原始序列；本批余额约0.32元，付费已停止。下方保留各次试验的历史状态。</p><h1>Flash 人数、报价与长对话复核</h1>
 <p class="notice"><strong>本地候选，未部署。程序测试通过不等于接待效果通过。</strong>结构化报价参数的改造已实现；最终回答仍有错误房费解释、住宿晚数和重复沟通，整体验收未通过。本报告不替代原有53场景/103次门槛，也不表示全量真实生命周期已完成。</p>
 <h2>为什么改：已知需求与计算参数脱节</h2>
 <p>真实北京会话中，模型记下“两大一小”，报价调用却能再次省略儿童参数，转为查询全成人参考。旧的人数构成主要是自由文字，程序无法可靠核对。新增更多禁止句、给相同 Flash 开启低/高推理，均未稳定解决最终答复错误。因此这次把明确数量放进可验证的数据结构，保留模型的推荐、询价和沟通选择权。</p>

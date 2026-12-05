@@ -1,6 +1,6 @@
 {
   "scope": "Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.",
-  "source_commit": "9068ac4d25e6bc0e1366b41a263222d1ddec297d",
+  "source_commit": "979040bd14d511022c655695d00b1dd0ba2896e4",
   "authorized_model": "deepseek-flash",
   "configuration": {
     "name": "旅游接待2.0 · 演练",
@@ -939,6 +939,42 @@
       "description": "Maintain travel notes in the turn where the guest adds or changes relevant needs, before describing them as saved. Use customer message evidence; a later correction supersedes earlier notes. Preserve ranges and alternatives, including an unsettled month or year, rather than filling missing details. Separate undecided, declined and inferred. Advertisement capacity is not party size. Updating the notes does not require asking the guest to repeat or reconfirm an already explicit statement.",
       "arguments": {
         "$defs": {
+          "CountRange": {
+            "additionalProperties": false,
+            "description": "Customer-stated bounds, not a chosen count or a price input.",
+            "properties": {
+              "min": {
+                "anyOf": [
+                  {
+                    "maximum": 365,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Min"
+              },
+              "max": {
+                "anyOf": [
+                  {
+                    "maximum": 365,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Max"
+              }
+            },
+            "title": "CountRange",
+            "type": "object"
+          },
           "PartyComposition": {
             "additionalProperties": false,
             "properties": {
@@ -1068,6 +1104,41 @@
             ],
             "title": "TravelDateOption",
             "type": "object"
+          },
+          "TravelDuration": {
+            "additionalProperties": false,
+            "description": "Customer time allowance and its basis, interpreted by the Agent.",
+            "properties": {
+              "days": {
+                "anyOf": [
+                  {
+                    "maximum": 365,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "$ref": "#/$defs/CountRange"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Days"
+              },
+              "scope": {
+                "default": "unspecified",
+                "enum": [
+                  "whole_trip",
+                  "local_itinerary",
+                  "unspecified"
+                ],
+                "title": "Scope",
+                "type": "string"
+              }
+            },
+            "title": "TravelDuration",
+            "type": "object"
           }
         },
         "additionalProperties": false,
@@ -1100,8 +1171,20 @@
           },
           "value": {
             "default": null,
-            "description": "For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.",
+            "description": "For party_size (persons), an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition, for duration use duration_details instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.",
             "title": "Value"
+          },
+          "duration_details": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TravelDuration"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Preserve the customer stated basis. Catalogue tour length does not determine their available time or establish transport feasibility."
           },
           "party_composition": {
             "anyOf": [
@@ -1217,17 +1300,17 @@
   "source_files": {
     "beta/catalog_runtime.py": "d11b3ce4be6d2adff798e7e7fd486903bd37108f779f4efdf78df4c3f9890c4b",
     "beta/catalog_release.py": "644351e8d4038e636170731541613ebedab5158e3006125be3b6ea34422a91ab",
-    "beta/catalog_actions.py": "0dcfb0d4ec15fbcaef0ad00ee165d92c0b372683da9bed848fbb1711d7795027",
-    "beta/catalog_execution.py": "d0583404ea7b62257668314c22e8c754aaef358319c889300b0a5fda737b2d76",
+    "beta/catalog_actions.py": "d21315cd09a78a0155f5f0d757ae773e873daedd2c72622ef140efd526023707",
+    "beta/catalog_execution.py": "c06a2343c38cde4d8723167827b15141af796c7068ae2f121f287bf4ff7d1b16",
     "beta/context.py": "2270c3074e0a793efda0e3ea36b0266699604ab2046df5cc960241c2e63349ef",
     "beta/memory.py": "ac97003d4a6d8d5d2daf148283b5a886a26b2d1b8e22a8e65de78e002f27799d",
     "beta/learning.py": "d4b9fc5dd967b6c7aec2f27878cf05d5787f548858f982c0c9a2b57f234b0fa8",
     "beta/evaluation.py": "190be6cb03a9a28745800bbefc56ba66d5c59eb7173d62ec00b5c5fd7e94d054",
     "beta/structured.py": "6d7132a74fac455b9dd616a77d5f77aea56a9fc1ecf23772d30132b1fcfdd841",
     "beta/worker.py": "9e3811bc87c339602f358e0302c20b4b20a08d8b787f72e6a551d4807e8a4581",
-    "beta/providers.py": "af29da4dc26806b9502f61d65f80291e9e61e8f3e71b66870f934b9562218d41",
+    "beta/providers.py": "a20bf1b0ff7b3b1eb2b0b09febffd9945728fcc0b2696fb8093b63269edee9d6",
     "beta/catalog.py": "a1bd5d4e0a7f9005ee335617b6eb15167b3d43435a09fbc88c5ba448ca445f20",
-    "beta/catalog_service.py": "68ba62622ec356a2dbb29070745abc6dc878e29f164d45e250d0b7e33996658d",
+    "beta/catalog_service.py": "9def3392b54004622fb04b072d3b6b15bedf7c1cdf32e8a3a0d9adb36cc1d828",
     "beta/quote_presentation.py": "2783096dd7a580f87e011e26facf21d819661908e93e7346ea838a13ef397953",
     "beta/party_composition.py": "be9dfb19a3fa56b84a7a2918c03d19ebcfed14069b2bbb14a977a3852ee3a222",
     "beta/tool_failures.py": "f4ae5c2fd8d7dc901b6b3e6c7668cc232028f111721c41361140b76ecbfec036",

@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-05T18:32:36.153682+00:00",
+  "checked_at": "2026-12-05T21:07:04.218181+00:00",
   "eligible_source_sequences": 1640,
-  "unique_started": 50,
-  "exact_full_sequences_recorded": 50,
-  "not_fully_recorded": 1590,
-  "source_turns_in_completed_sequences": 415,
-  "case_executions": 125,
-  "meaning": "All recorded versions and budgets combined; complete original inputs are not evidence that answers are correct, received by a real customer, or accepted on the current candidate."
+  "unique_started": 52,
+  "exact_full_sequences_recorded": 52,
+  "not_fully_recorded": 1588,
+  "source_turns_in_completed_sequences": 428,
+  "case_executions": 154,
+  "meaning": "All recorded versions and budgets combined; exact full original inputs are not evidence that answers are correct, received by a real customer, or accepted on the current candidate."
 }

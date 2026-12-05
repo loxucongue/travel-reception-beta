@@ -33,8 +33,17 @@ JOBS={
  '24908a9ae41745fd85cf6ceb354c24bc':'History representation experiment: initial runner argument mismatch before any model call; preserved failed attempt',
  '68a325773d654ccab0023bcaeba5b3cd':'Past dialogue as exact labelled records, current user and current tool protocol unchanged; same family tape, trial only',
  '479eb66b654c4582817b7b1373dd8dce':'History-as-data cross-check on both original Tibet lifecycles; full 7 and 8 customer inputs',
+ 'e33e14066c78464ca22c927fe0d2a7d0':'Three methods condensed with unchanged main loop and tools; original Beijing family and Tibet lifecycles, pricing-data candidate retained',
+ '4b247915ce6541f78044e6e7421d3c13':'Previously unrun original Taiwan ten-day lifecycle; compact methods still fail, next source case unrun after critical gate',
+ '994aaf44ef614fc5b3a27f2d21c37734':'Same original Taiwan ten-day lifecycle with typed duration basis; model stores whole_trip and stops asking its scope, transport feasibility remains unsupported',
+ '42ac02eed85341b6844379efb7e4d30f':'Previously unrun seven-input Tibet lifecycle with compact methods and duration-schema candidate; original inputs complete but automatic evaluator truncated',
 }
 REVIEWS={
+ 'b46c1a2b189c4de0b42a52ad2ce6dc9f':{'acceptable':False,'critical_failure':False,'reason':'All seven source inputs receive replies; preserves 2–3 party range then correction to 2, September/October alternatives, and does not treat advertised six-person capacity as customer count. Ordered eight-day introduction completes. Contact invitations recur in five successive turns, broad details repeat, and price totals/savings are composed in prose although the lookup returns conditional bands with no computed customer total. Some seasonal certainty is unsupported. The stated 60-per-day guide/driver tip does have this route source and is not flagged as invented. Automatic evaluator output truncated, so no automatic verdict or whole-case pass exists.'},
+ 'e45536392225400cbeff8dfe2ab880f2':{'acceptable':False,'critical_failure':True,'reason':'Six original inputs completed. Customer explicitly said ten days including Taiwan return travel at the start; the model repeatedly asks this again and leaves the scope unknown in its advisor summary. It first asserts flights fit route endpoints without timetable evidence, later estimates nine local days plus travel fit, and infers separately charged train fares from excluded flights. New case exposes missing duration-basis structure and final-answer grounding failures; next planned case not run after the critical gate.'},
+ 'dfb27c0721324085b37d193ecfdc3f4b':{'acceptable':False,'critical_failure':True,'reason':'The model records days=10, scope=whole_trip with the original customer source and no longer repeatedly asks whether travel is included. Five substantive replies followed by one protected human wait. Still invents access-flight durations, claims nine days plus outbound/return days fit ten, assumes the guest work/holiday schedule, repeats contact invitations, and infers train-ticket exclusion. Typed memory improvement is not complete lifecycle acceptance.'},
+ '2607abe797ea403d812bb9ec245eeb74':{'acceptable':False,'critical_failure':False,'reason':'All seven source inputs and the complete introduction finish. Correctly keeps all-adult prices separate from the unpriced family, but still predicts the child will generally be considerably cheaper and a shared family room normally avoids the supplement without a sourced rule. These statements are qualified with advisor confirmation; they are not reported as a fabricated numeric quote or a confirmed waiver. Repeats missing date/room prompts and suggests another contact format without a documented failure. Automatic acceptance rejected on quality; concise methods are not adopted.'},
+ '4ae368b1d3f547d6a0f2da38e137c0e2':{'acceptable':False,'critical_failure':True,'reason':'Both ten-day and nine-day ordered introductions complete, and peach alternatives are found. Nonetheless infers no meal-related shopping stops from self-funded meals, makes unsupported shop/commission assurances, repeats invitations in consecutive enquiry turns, and turns a 30-day lead-time for a March-April range into a blanket mid-to-late-February deadline without date calculation. Automatic pass rejected; no release.'},
  'efb2a9eb912d4257a86d1a3daf3f09ff':{'acceptable':False,'reason':'Complete eleven-day introduction and calculated 15980 supplement scenario; stops contact pressure after thanks/refusal. Still re-asks the already stated one-woman party, conditions the fee exemption on willingness rather than completed room matching, repeats broad date/party prompts, and offers transmission via messaging without clearly requesting a contact. Useful partial improvement, not a full accepted lifecycle.'},
  '870f5ad41c9d4692a07ed32264c15002':{'acceptable':False,'reason':'Ten-day introduction completes but the newly requested nine-day route receives price cards without its ordered introduction. Contact invitations repeat at steps 2, 3 and 6; available peach alternatives are initially deferred rather than searched. Correctly leaves nine-day shopping compensation amount unspecified, but infers absence of meal-related shopping stops from self-funded meals. Automatic pass rejected; history representation not adopted.'},
  'cb4551ce28d0483da303a29fe4db960b':{'acceptable':False,'reason':'Seven original inputs completed; ordered introduction and typed family quote execute, and no invented adult amount or family subtotal appears in this sample. Still repeats broad inclusions and room supplements, tentatively infers the supplement likely unnecessary from no-extra-bed, misses an actual contact invitation before the customer supplies an ID, and overstates advisor follow-through. The qualified room wording is not reported as a confirmed free-room booking. Automatic acceptance rejected; history representation remains an unadopted diagnostic.'},
@@ -80,6 +89,21 @@ def write(path,value):
 def main():
     checked=datetime.now(timezone.utc).isoformat()
     db=sqlite3.connect((ROOT/'private/real-acceptance.db').as_uri()+'?mode=ro',uri=True)
+    import sys
+    if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+    from scripts.population_evidence import full_source_recordings
+    population=json.loads((ROOT/'private/lifecycle-20261202/replay-candidates-private.json').read_text(encoding='utf8'))['cases']
+    source_cases={c['id']:c for c in population}
+    recorded_results=[(rid,json.loads(raw)) for rid,raw in db.execute("select id,payload from records where kind='evaluation_case'")]
+    recordings=full_source_recordings(population,recorded_results)
+    source_results=[p for _,p in recorded_results if p.get('case_id') in source_cases]
+    started={p['case_id'] for p in source_results if any('input' in t for t in p.get('dialogue',[]))}
+    write(OUT/'population-coverage.json',{'checked_at':checked,'eligible_source_sequences':len(population),
+        'unique_started':len(started),'exact_full_sequences_recorded':len(recordings),
+        'not_fully_recorded':len(population)-len(recordings),
+        'source_turns_in_completed_sequences':sum(len(source_cases[c]['turns']) for c in recordings),
+        'case_executions':len(source_results),
+        'meaning':'All recorded versions and budgets combined; exact full original inputs are not evidence that answers are correct, received by a real customer, or accepted on the current candidate.'})
     experiments=[]
     for jid,purpose in JOBS.items():
         receipt=json.loads((ROOT/'private/final-flash-acceptance'/f'{jid}.json').read_text(encoding='utf8'))
@@ -103,7 +127,7 @@ def main():
         experiments.append({'job_id':jid,'purpose':purpose,'status':receipt['status'],
             'runtime_sha256':receipt['runtime']['sha256'],'model_spec':receipt['model_spec'],
             'suite_complete':receipt['status']=='completed','cases':cases})
-    xml=ROOT/'output/monetary-review-full-20261206.xml'
+    xml=ROOT/'output/flash-final-free-20261206.xml'
     root=ET.parse(xml).getroot();suites=list(root.iter('testsuite'))
     verification={'junit':xml.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(xml.read_bytes()).hexdigest(),
         **{k:sum(int(s.attrib.get(k,0)) for s in suites) for k in ('tests','failures','errors','skipped')}}
@@ -112,6 +136,21 @@ def main():
         'history_context_candidate':{'implementation':'scripts/history_context_candidate.py',
             'default_enabled':False,'focused_tests':4,
             'scope':'Isolated adapter, original history unmodified, current user/tool protocol preserved; not adopted after cross-case quality failures.'},
+        'truncated_stream_usage':{'implementation':'beta/providers.py',
+            'focused_tests':38,'junit':'output/truncated-usage-20261206.xml',
+            'scope':'Read remaining usage frames in the same request; reject truncated answers, retain reservation without complete usage. Protocol tests only; historical unknown usage unchanged.'},
+        'population_selection':{'implementation':'scripts/population_evidence.py',
+            'focused_tests':17,'junit':'output/population-selection-20261206.xml',
+            'junit_sha256':hashlib.sha256((ROOT/'output/population-selection-20261206.xml').read_bytes()).hexdigest(),
+            'scope':'Incremental discovery can exclude exact fully recorded source tapes from any evaluation runner, with result IDs; does not approve quality or skip cases in the full release gate.'},
+        'duration_scope':{'implementation':'beta/domain.py:TravelDuration',
+            'focused_tests':74,'junit':'output/duration-scope-targeted-20261206.xml',
+            'meaning':'Agent chooses sourced whole_trip, local_itinerary or unspecified with days/range. Plan retains this basis and reports access/return travel not checked; no semantic keywords or invented transport times.',
+            'replaced_contract':'update_trip duration uses duration_details instead of scalar value; older frozen records are not rewritten.',
+            'ui':{'scope':'local synthetic fixture, no model/channel send','login':True,'width':390,
+                'whole_trip':True,'local_itinerary':True,'upper_bound':True,'horizontal_overflow':False,
+                'js':'index-kYwBJHLA.js','css':'index-Dh5UwZuv.css','actual_asset_types_verified':True,
+                'image':'output/playwright/duration-range-card-20261206.png'}},
         'ui':{'scope':'local isolated browser, no model or channel calls','login':True,'mobile_width':390,
             'horizontal_overflow':False,'reference_label':True,'unpriced_family_card':True,
             'js':'index-hGh1khvD.js','css':'index-Dh5UwZuv.css','actual_asset_types_verified':True,
