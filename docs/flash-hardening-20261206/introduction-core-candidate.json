@@ -1,0 +1,9 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "purpose": "Controlled activation-only trial. The existing introduction method currently enters context after the first present call, too late to guide that initial choice. Make the unchanged method available at the beginning of sales consultations, alongside consultation and contact. The model still decides whether an introduction is relevant, with local-question, prior-display and interruption exceptions preserved. No new model, tool, keyword branch or forced output.",
+  "skills": {},
+  "core_skills": {
+    "sales": ["consultation", "contact", "introduction"]
+  }
+}

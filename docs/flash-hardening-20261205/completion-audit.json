@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T17:46:45.384475+00:00",
+  "checked_at": "2026-12-05T20:28:38.369240+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "31a03b6",
+  "local_candidate_commit": "9068ac4d25e6bc0e1366b41a263222d1ddec297d",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -11,9 +11,10 @@
         "implementation.html",
         "business-coverage.html",
         "historical-feedback-coverage.html",
-        "final-runner-verification.json"
+        "final-runner-verification.json",
+        "../flash-hardening-20261206/party-binding-review.json"
       ],
-      "limitation": "Retained runtime: 796 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
+      "limitation": "Current program regression 856 passed. Typed party binding, source-bound supplements, accurate unpriced outcome, ordered introduction and local UI validated; final prose and contact cadence remain unstable across full dialogues."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -54,7 +55,7 @@
         "final-acceptance-runner.html",
         "funded-review.json"
       ],
-      "remaining": "53-case/103-run gate remains unaccepted. Additional comparisons, reviewed contact skill, high reasoning, tool-value locality, method placement and contact action experiments failed independent review. Ineffective runtime trials reverted. See followup-review.html."
+      "remaining": "53-case/103-run gate remains unaccepted. Diagnostic method trials can complete introduction, supplementary calculation and invitation on one case but still miss introduction/contact on another; preserve failed trials. Product-scoped offline evidence indexing implemented; judge still requires independent review. Offline monetary source indexing is available, but auxiliary re-review still missed the invented numeric prices; independent review remains necessary."
     },
     {
       "requirement": "Real fact/method/memory learning before-after evaluation",
@@ -68,9 +69,9 @@
       "requirement": "All frozen real customer lifecycles",
       "state": "incomplete",
       "evidence": [
-        "population-coverage-current.json"
+        "../flash-hardening-20261206/population-coverage.json"
       ],
-      "remaining": "1640 source tapes; 49 exact full tapes recorded across candidates, not quality passes; 1591 not fully recorded"
+      "remaining": "1640 eligible source tapes; 50 exact full tapes recorded across versions, not quality passes; 1590 not fully recorded"
     },
     {
       "requirement": "Test-server deployment and entrypoint validation",
@@ -84,7 +85,7 @@
   "blocker": {
     "kind": "quality_not_yet_met",
     "requires_user_input": false,
-    "detail": "Final-answer comparison and known mixed-family pricing still fail independent review. 1.47 CNY remains. The fixed semantic gate, full population and target-server stability/release remain incomplete; free engineering work is still possible."
+    "detail": "Current-trip numeric binding and repairable tool errors implemented; final responses still fail room-fee scope, factual comparison, complete introduction and invitation repetition. Dec6 additional CNY50 grant is active, see ../flash-hardening-20261206/cost.json; no additional authorization required."
   },
   "external_changes": {
     "production_writes": 0,
@@ -92,7 +93,6 @@
     "test_server_deployment": false,
     "owned_local_postgres_stopped": true
   },
-  "next_action_when_authorized": "Authorization already exists: address known whole-dialogue semantic failures, then run fixed gates within remaining budget; do not broaden a known-failing candidate or claim completion.",
   "history": [
     {
       "checked_at": "2026-12-05T07:52:47.699160+00:00",
@@ -118,10 +118,67 @@
         "authorization": "private/lifecycle-budget-20261205.json",
         "details": "See funded-review.json. Paid diagnosis and fixes resumed; not a request for more money."
       }
+    },
+    {
+      "checked_at": "2026-12-05T18:35:05.014446+00:00",
+      "local_candidate_commit": "4a19c8d",
+      "latest_verification": {
+        "program_tests": 796,
+        "junit_path": "output/flash-module-schedules-20261206.xml",
+        "junit_sha256": "33d0e048bd05385bc6276435a0691551d180ccf5288e7f4141b96fc8a11b4b22",
+        "unique_real_customer_sequences_recorded": 49,
+        "unrecorded": 1591,
+        "independent_effect_acceptance": false,
+        "deployed": false,
+        "remaining_cny": 47.17880152000001,
+        "retained_changes": [
+          "Informational lookup gaps retained across turns",
+          "Normal contact identifiers accepted without invented QR prerequisite",
+          "Current-grant cost report validated against ledger authorization",
+          "Alternative six-day family reference isolated from standard five-day product",
+          "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved",
+          "Reference bundles share generic schedule search/read/compare/present without acquiring retail rights"
+        ],
+        "next_data_issue": "Price normalization candidate verified but not yet in default catalogue. Independent full-dialogue failures remain despite source/tool clarification; next verify source-bound quote presentation and final prose."
+      },
+      "latest_stage": {
+        "report": "../flash-hardening-20261206/quote-presentation.html",
+        "program_tests": 814,
+        "customer_steps_retested": 27,
+        "judge_calibration_cases": 6,
+        "semantic_pass": false,
+        "deployed": false,
+        "remaining_additional_budget_cny": 43.52636656
+      },
+      "free_regression": {
+        "passed": 776,
+        "failed": 0,
+        "warnings": 2,
+        "report": "output/flash-retained-20261205.xml",
+        "scope": "retained runtime + experimental offline review helper; not model effect acceptance"
+      },
+      "budget": {
+        "authorization_id": "real-lifecycle-20261206-additional-50",
+        "cap_cny": 50,
+        "used_and_reserved_cny": 2.821198479999964,
+        "remaining_cny": 47.17880152000001,
+        "settled_estimate_cny": 2.821198479999999,
+        "unknown_usage_reservations_cny": 0,
+        "requests": 76,
+        "models": [
+          "deepseek-flash"
+        ],
+        "reconciles": true,
+        "running_jobs": [],
+        "historical_costs_preserved": true,
+        "scope": "Configured rates, not provider invoice; historical unknown reserves remain in the cumulative baseline."
+      },
+      "current_runtime_equivalent_to": "949ecdd",
+      "current_full_regression": "764 passed at identical beta/tests content; rejected experimental 765 run is not a new accepted version"
     }
   ],
-  "current_runtime_equivalent_to": "949ecdd",
-  "current_full_regression": "764 passed at identical beta/tests content; rejected experimental 765 run is not a new accepted version",
+  "current_runtime_equivalent_to": "138540dbd48b9a79ddde74d50ed2f036aeba1d5f",
+  "current_full_regression": "849 passed; subsequent search-result index correction verified by all 9 evidence tests. Two existing Paramiko deprecation warnings. This does not validate response quality.",
   "latest_evidence": [
     "followup-review.html",
     "followup-cost.json",
@@ -130,58 +187,53 @@
     "accommodation-scope-review.json"
   ],
   "free_regression": {
-    "passed": 776,
+    "passed": 849,
     "failed": 0,
     "warnings": 2,
-    "report": "output/flash-retained-20261205.xml",
-    "scope": "retained runtime + experimental offline review helper; not model effect acceptance"
+    "report": "output/evidence-scope-full-20261206.xml",
+    "sha256": "50448ad6ebb4c9e016bf94aa699c6bdb162b17cd1a546376764cfe86b0b3cf2a",
+    "supplemental_targeted_tests": 9,
+    "scope": "Program regression; independent model quality remains unaccepted"
   },
   "budget": {
+    "checked_at": "2026-12-05T20:28:36.645208+00:00",
     "authorization_id": "real-lifecycle-20261206-additional-50",
     "cap_cny": 50,
-    "used_and_reserved_cny": 2.821198479999964,
-    "remaining_cny": 47.17880152000001,
-    "settled_estimate_cny": 2.821198479999999,
+    "used_and_reserved_cny": 43.08130295999953,
+    "remaining_cny": 6.918697040000467,
+    "settled_estimate_cny": 43.08130295999998,
     "unknown_usage_reservations_cny": 0,
-    "requests": 76,
+    "requests": 913,
     "models": [
       "deepseek-flash"
     ],
     "reconciles": true,
     "running_jobs": [],
     "historical_costs_preserved": true,
-    "scope": "Configured rates, not provider invoice; historical unknown reserves remain in the cumulative baseline."
+    "scope": "Configured upper-bound rates with reported usage, not provider invoice. Historical unknown reservations remain in the baseline; no new authorization created.",
+    "latest_snapshot": "../flash-hardening-20261206/cost.json"
   },
   "latest_verification": {
-    "program_tests": 796,
-    "junit_path": "output/flash-module-schedules-20261206.xml",
-    "junit_sha256": "33d0e048bd05385bc6276435a0691551d180ccf5288e7f4141b96fc8a11b4b22",
-    "unique_real_customer_sequences_recorded": 49,
-    "unrecorded": 1591,
+    "program_tests": 856,
+    "junit_path": "output/monetary-review-full-20261206.xml",
+    "junit_sha256": "feeafc25df2320d75d1a19a7a790cc0893b6803582b012ad1197440258b46c77",
+    "unique_real_customer_sequences_recorded": 50,
+    "unrecorded": 1590,
     "independent_effect_acceptance": false,
     "deployed": false,
-    "remaining_cny": 47.17880152000001,
-    "retained_changes": [
-      "Informational lookup gaps retained across turns",
-      "Normal contact identifiers accepted without invented QR prerequisite",
-      "Current-grant cost report validated against ledger authorization",
-      "Alternative six-day family reference isolated from standard five-day product",
-      "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved",
-      "Reference bundles share generic schedule search/read/compare/present without acquiring retail rights"
-    ],
-    "next_data_issue": "Price normalization candidate verified but not yet in default catalogue. Independent full-dialogue failures remain despite source/tool clarification; next verify source-bound quote presentation and final prose."
+    "scope": "Latest trials repeat known diagnostic cases; not new holdout coverage.",
+    "diagnostic_context_tests": 4
   },
   "latest_bundle_retest": "bundle-retest.json",
   "latest_partial_itinerary_retest": "partial-itinerary-retest.json",
   "latest_module_schedule_retest": "module-schedule-retest.json",
   "latest_incremental_review": "../flash-hardening-20261206/diagnostic-review.json",
   "latest_stage": {
-    "report": "../flash-hardening-20261206/quote-presentation.html",
-    "program_tests": 814,
-    "customer_steps_retested": 27,
-    "judge_calibration_cases": 6,
+    "report": "../flash-hardening-20261206/party-binding.html",
+    "evidence": "../flash-hardening-20261206/party-binding-review.json",
+    "program_tests": 856,
     "semantic_pass": false,
-    "deployed": false,
-    "remaining_additional_budget_cny": 43.52636656
-  }
+    "deployed": false
+  },
+  "next_action": "Continue with evidence-grounded final-answer and conversational progression diagnosis. High reasoning, extra examples and prior-dialogue-as-data did not pass cross-case checks; do not adopt or spend on unchanged repeats. Remaining Flash grant is active; no new authorization is pending. Fixed/holdout gates, population coverage, target-server observation and release remain unfinished."
 }

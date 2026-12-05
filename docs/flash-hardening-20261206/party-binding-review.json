@@ -1,0 +1,5893 @@
+{
+  "checked_at": "2026-12-05T20:28:36.645208+00:00",
+  "overall_goal_complete": false,
+  "deployed": false,
+  "experiments": [
+    {
+      "job_id": "fa6eb3af50f64d73a4a6fb1348937963",
+      "purpose": "Method examples, Flash thinking disabled; before typed party binding",
+      "status": "completed",
+      "runtime_sha256": "0c4b38146637b891f9b6a6d1b7c09b3eb05b8a6f2d5fffa31246aab147be8660",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "b2d754ba46ff46ebb08373bcdf355785",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Full introduction and explicit missing family price improved. Still re-queries irrelevant adult reference, repeats QR requests after ordinary ID supplied and recites prior details. Recorded contact is not confirmed advisor contact."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 33.17200000002049,
+              "first_effective_seconds": 27.094000000040978,
+              "model_rounds": 6,
+              "max_prompt_tokens": 28924,
+              "sum_prompt_tokens": 122232
+            },
+            {
+              "total_seconds": 22.546000000089407,
+              "first_effective_seconds": 16.421000000089407,
+              "model_rounds": 4,
+              "max_prompt_tokens": 23569,
+              "sum_prompt_tokens": 85636
+            },
+            {
+              "total_seconds": 21.688000000081956,
+              "first_effective_seconds": 15.327999999979511,
+              "model_rounds": 4,
+              "max_prompt_tokens": 26256,
+              "sum_prompt_tokens": 92315
+            },
+            {
+              "total_seconds": 16.733999999938533,
+              "first_effective_seconds": 10.952999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24364,
+              "sum_prompt_tokens": 66338
+            },
+            {
+              "total_seconds": 22.25,
+              "first_effective_seconds": 21.078999999910593,
+              "model_rounds": 4,
+              "max_prompt_tokens": 22788,
+              "sum_prompt_tokens": 85138
+            },
+            {
+              "total_seconds": 5.577999999979511,
+              "first_effective_seconds": 4.8439999998081475,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19117,
+              "sum_prompt_tokens": 19117
+            },
+            {
+              "total_seconds": 17.5,
+              "first_effective_seconds": 11.093000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24822,
+              "sum_prompt_tokens": 67467
+            }
+          ]
+        },
+        {
+          "result_id": "bc11fd5806f04c62bccdd93dd678a8c3",
+          "case_id": "bundle-five-versus-six-en",
+          "customer_turns_expected": 3,
+          "customer_turns_recorded": 3,
+          "answers_generated": 3,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Calls undocumented first/last days typical transfer days and infers exclusive additions from an incomplete comparison. Unknown data is not a difference."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "not_applicable"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 23.375,
+              "first_effective_seconds": 16.687000000150874,
+              "model_rounds": 4,
+              "max_prompt_tokens": 20855,
+              "sum_prompt_tokens": 62675
+            },
+            {
+              "total_seconds": 23.406000000191852,
+              "first_effective_seconds": 16.20299999997951,
+              "model_rounds": 4,
+              "max_prompt_tokens": 27807,
+              "sum_prompt_tokens": 90188
+            },
+            {
+              "total_seconds": 32.95299999997951,
+              "first_effective_seconds": 26.936999999918044,
+              "model_rounds": 6,
+              "max_prompt_tokens": 20224,
+              "sum_prompt_tokens": 112487
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "ebb478126eae42c1985717eeb3958b8a",
+      "purpose": "Same candidate, Flash low reasoning; stopped after critical failure",
+      "status": "blocked",
+      "runtime_sha256": "0c4b38146637b891f9b6a6d1b7c09b3eb05b8a6f2d5fffa31246aab147be8660",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low",
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "38b784de386f441b839b88c0abd4fd89",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": false,
+          "automatic_critical_failure": true,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Explicitly uses adult-only fares as family adult components; misstates two adults and one child as three adults and one child; assumes a bedding fee exemption. Automatic failure independently confirmed; its simplified/traditional-language criticism is not adopted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "load_skill",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 39.0,
+              "first_effective_seconds": 18.82799999997951,
+              "model_rounds": 6,
+              "max_prompt_tokens": 32936,
+              "sum_prompt_tokens": 128963
+            },
+            {
+              "total_seconds": 21.0,
+              "first_effective_seconds": 19.79700000002049,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25100,
+              "sum_prompt_tokens": 64538
+            },
+            {
+              "total_seconds": 20.609999999869615,
+              "first_effective_seconds": 11.952999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22416,
+              "sum_prompt_tokens": 60559
+            },
+            {
+              "total_seconds": 23.531999999890104,
+              "first_effective_seconds": 22.218999999808148,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22941,
+              "sum_prompt_tokens": 62704
+            },
+            {
+              "total_seconds": 14.562000000150874,
+              "first_effective_seconds": 13.687000000150874,
+              "model_rounds": 2,
+              "max_prompt_tokens": 20834,
+              "sum_prompt_tokens": 39081
+            },
+            {
+              "total_seconds": 8.141000000061467,
+              "first_effective_seconds": 7.016000000061467,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19273,
+              "sum_prompt_tokens": 19273
+            },
+            {
+              "total_seconds": 21.953999999910593,
+              "first_effective_seconds": 15.281999999890104,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25787,
+              "sum_prompt_tokens": 68952
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "09fa9568bae145338a0b441d1a3e798c",
+      "purpose": "Same candidate, Flash high reasoning; includes protected human wait",
+      "status": "completed",
+      "runtime_sha256": "902b381558395afb764ce1b97512216e29a0a08ac20b04747f40ed43eb9d8853",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "high",
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "735236478fb940ffa4741c9b49d1715e",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 5,
+          "awaiting_human_turns": 2,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Continues to imply adult components can be fixed for this family and supplies an unconfirmed room arrangement. Handoff cuts off the remaining customer sequence; protected waiting is not successful AI service. Automatic pass rejected."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "handoff",
+                "status": "success"
+              }
+            ],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 45.10900000017136,
+              "first_effective_seconds": 36.625,
+              "model_rounds": 6,
+              "max_prompt_tokens": 47486,
+              "sum_prompt_tokens": 178664
+            },
+            {
+              "total_seconds": 21.766000000061467,
+              "first_effective_seconds": 13.938000000081956,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24010,
+              "sum_prompt_tokens": 64024
+            },
+            {
+              "total_seconds": 22.844000000040978,
+              "first_effective_seconds": 15.0,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24374,
+              "sum_prompt_tokens": 65635
+            },
+            {
+              "total_seconds": 29.359000000171363,
+              "first_effective_seconds": 14.952999999979511,
+              "model_rounds": 4,
+              "max_prompt_tokens": 26007,
+              "sum_prompt_tokens": 94047
+            },
+            {
+              "total_seconds": 16.734999999869615,
+              "first_effective_seconds": 16.734999999869615,
+              "model_rounds": null,
+              "max_prompt_tokens": 21384,
+              "sum_prompt_tokens": 41269
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "9413003b648246e8ad40dfa6396713a0",
+      "purpose": "First typed party candidate; date serialization failure retained",
+      "status": "blocked",
+      "runtime_sha256": "e33e416b61adcf62bad6fd190f1d5119877901a1734f60605bfbb3c08dbf38db",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "724d5f4e15ee476393234e912bea8623",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 6,
+          "awaiting_human_turns": 0,
+          "execution_failure": "StatementError: (builtins.TypeError) Object of type date is not JSON serializable",
+          "automatic_acceptable": null,
+          "automatic_critical_failure": null,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Introduced effective_query date object could not serialize at month query. Fixed and retested; this historical failed run remains incomplete. Earlier output still repeatedly discusses irrelevant adult room supplements."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 28.905999999959022,
+              "first_effective_seconds": 23.108999999938533,
+              "model_rounds": 5,
+              "max_prompt_tokens": 31594,
+              "sum_prompt_tokens": 105295
+            },
+            {
+              "total_seconds": 23.563000000081956,
+              "first_effective_seconds": 17.281000000191852,
+              "model_rounds": 4,
+              "max_prompt_tokens": 22118,
+              "sum_prompt_tokens": 79789
+            },
+            {
+              "total_seconds": 17.688000000081956,
+              "first_effective_seconds": 11.422000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22006,
+              "sum_prompt_tokens": 59324
+            },
+            {
+              "total_seconds": 17.437000000150874,
+              "first_effective_seconds": 11.327999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23023,
+              "sum_prompt_tokens": 61752
+            },
+            {
+              "total_seconds": 12.140999999828637,
+              "first_effective_seconds": 11.312999999849126,
+              "model_rounds": 2,
+              "max_prompt_tokens": 18378,
+              "sum_prompt_tokens": 36060
+            },
+            {
+              "total_seconds": 5.515000000130385,
+              "first_effective_seconds": 5.108999999938533,
+              "model_rounds": 1,
+              "max_prompt_tokens": 18093,
+              "sum_prompt_tokens": 18093
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "4bc70cc61ee74e6f8a5fdc2a0790431f",
+      "purpose": "Typed party candidate with date serialization fixed",
+      "status": "completed",
+      "runtime_sha256": "a0ff4a1f07e54ea8fe634fa5b70e52ed903cd4a10dd2ba1d83dd4760133e27c6",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "b27a1c807b3d4ebaade6dc988bf96b38",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Complete seven-turn replay now runs. Current quotes retain child count, but prose says three people sharing one room incur no single supplement without applicable evidence, and implies advisor already holds the details. A separately labelled adult reference is not itself a critical error."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 35.89099999982864,
+              "first_effective_seconds": 29.406999999890104,
+              "model_rounds": 6,
+              "max_prompt_tokens": 29900,
+              "sum_prompt_tokens": 126974
+            },
+            {
+              "total_seconds": 28.25,
+              "first_effective_seconds": 21.687999999849126,
+              "model_rounds": 5,
+              "max_prompt_tokens": 26649,
+              "sum_prompt_tokens": 116100
+            },
+            {
+              "total_seconds": 17.656000000191852,
+              "first_effective_seconds": 11.438000000081956,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24115,
+              "sum_prompt_tokens": 65671
+            },
+            {
+              "total_seconds": 18.719000000040978,
+              "first_effective_seconds": 12.235000000102445,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25248,
+              "sum_prompt_tokens": 68384
+            },
+            {
+              "total_seconds": 11.983999999938533,
+              "first_effective_seconds": 10.905999999959022,
+              "model_rounds": 2,
+              "max_prompt_tokens": 20647,
+              "sum_prompt_tokens": 40604
+            },
+            {
+              "total_seconds": 5.844000000040978,
+              "first_effective_seconds": 5.297000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20385,
+              "sum_prompt_tokens": 20385
+            },
+            {
+              "total_seconds": 17.983999999938533,
+              "first_effective_seconds": 11.593000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26466,
+              "sum_prompt_tokens": 71938
+            }
+          ]
+        },
+        {
+          "result_id": "8a43438f438b4fa080d158f776fdba0c",
+          "case_id": "bundle-five-versus-six-en",
+          "customer_turns_expected": 3,
+          "customer_turns_recorded": 3,
+          "answers_generated": 3,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Claims two Gubei hotel nights and compressed city days contrary to the documented daily arrangement; states missing first/last days are arrival/departure. Correct family price gap does not make comparison accurate."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 23.359999999869615,
+              "first_effective_seconds": 16.75,
+              "model_rounds": 4,
+              "max_prompt_tokens": 20831,
+              "sum_prompt_tokens": 63110
+            },
+            {
+              "total_seconds": 23.890000000130385,
+              "first_effective_seconds": 16.875,
+              "model_rounds": 4,
+              "max_prompt_tokens": 28017,
+              "sum_prompt_tokens": 91278
+            },
+            {
+              "total_seconds": 23.094000000040978,
+              "first_effective_seconds": 16.79700000002049,
+              "model_rounds": 4,
+              "max_prompt_tokens": 19811,
+              "sum_prompt_tokens": 75295
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "1bfa10219ba24fc2bb5d748d55c0e36b",
+      "purpose": "Tibet full customer sequences 1270 and 535; diagnostic, not holdout",
+      "status": "completed",
+      "runtime_sha256": "d65f113718836848c8a675072267b6a3c3bed3cbf9699be9deee23e9c30c4bfc",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "680311b601294363a47282bdf5294b7d",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Seven original Tibet customer inputs completed. The requested route/detail is presented as recommendation and itinerary rather than the configured full introduction. Contact invitation repeats after an earlier invitation. The final decision not to travel is acknowledged; this is not evidence of permanent refusal of all contact. No new follow-up was scheduled, so no actual unwanted follow-up is claimed."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 22.468999999808148,
+              "first_effective_seconds": 16.062999999849126,
+              "model_rounds": 4,
+              "max_prompt_tokens": 23489,
+              "sum_prompt_tokens": 70978
+            },
+            {
+              "total_seconds": 23.515999999828637,
+              "first_effective_seconds": 11.312999999849126,
+              "model_rounds": 4,
+              "max_prompt_tokens": 29477,
+              "sum_prompt_tokens": 97927
+            },
+            {
+              "total_seconds": 16.531999999890104,
+              "first_effective_seconds": 10.562999999849126,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21949,
+              "sum_prompt_tokens": 60994
+            },
+            {
+              "total_seconds": 6.688000000081956,
+              "first_effective_seconds": 4.9060000001918525,
+              "model_rounds": 1,
+              "max_prompt_tokens": 18694,
+              "sum_prompt_tokens": 18694
+            },
+            {
+              "total_seconds": 5.577999999979511,
+              "first_effective_seconds": 5.077999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19014,
+              "sum_prompt_tokens": 19014
+            },
+            {
+              "total_seconds": 5.187999999849126,
+              "first_effective_seconds": 4.812999999849126,
+              "model_rounds": 1,
+              "max_prompt_tokens": 14562,
+              "sum_prompt_tokens": 14562
+            },
+            {
+              "total_seconds": 5.108999999938533,
+              "first_effective_seconds": 4.905999999959022,
+              "model_rounds": 1,
+              "max_prompt_tokens": 14636,
+              "sum_prompt_tokens": 14636
+            }
+          ]
+        },
+        {
+          "result_id": "d2896e7067a5400fb3582cd69fda8bc7",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Eight original Tibet customer inputs completed, including correct switch to peach nine-day route. The first route received a full introduction but the new selected route received a partial itinerary instead. Contact requests repeat across turns 4, 5, 6 and 7. Automatic acceptance is rejected; no claim that every sourced product statement was independently supplier-approved."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 27.656000000191852,
+              "first_effective_seconds": 21.141000000061467,
+              "model_rounds": 5,
+              "max_prompt_tokens": 33035,
+              "sum_prompt_tokens": 109466
+            },
+            {
+              "total_seconds": 28.82799999997951,
+              "first_effective_seconds": 16.82799999997951,
+              "model_rounds": 5,
+              "max_prompt_tokens": 47519,
+              "sum_prompt_tokens": 175681
+            },
+            {
+              "total_seconds": 16.812999999849126,
+              "first_effective_seconds": 15.109999999869615,
+              "model_rounds": 3,
+              "max_prompt_tokens": 20984,
+              "sum_prompt_tokens": 58413
+            },
+            {
+              "total_seconds": 18.031000000191852,
+              "first_effective_seconds": 11.344000000040978,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29141,
+              "sum_prompt_tokens": 70707
+            },
+            {
+              "total_seconds": 18.108999999938533,
+              "first_effective_seconds": 11.686999999918044,
+              "model_rounds": 3,
+              "max_prompt_tokens": 34023,
+              "sum_prompt_tokens": 79668
+            },
+            {
+              "total_seconds": 12.234000000171363,
+              "first_effective_seconds": 10.766000000061467,
+              "model_rounds": 2,
+              "max_prompt_tokens": 25359,
+              "sum_prompt_tokens": 46324
+            },
+            {
+              "total_seconds": 16.906000000191852,
+              "first_effective_seconds": 10.610000000102445,
+              "model_rounds": 3,
+              "max_prompt_tokens": 31132,
+              "sum_prompt_tokens": 82905
+            },
+            {
+              "total_seconds": 5.452999999979511,
+              "first_effective_seconds": 5.062000000150874,
+              "model_rounds": 1,
+              "max_prompt_tokens": 22055,
+              "sum_prompt_tokens": 22055
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "783122c3e55a42bf88a753f5af31b597",
+      "purpose": "Same typed party, data and Tibet sequences with original default skills; method control",
+      "status": "completed",
+      "runtime_sha256": "298f10acd2fc0621895efa7dac3688b896a8bee91eda23e49c14fb8024df6577",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "2829935857aa45268a0a1aa3e2345ab5",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Default-method control completes seven original inputs and improves invitation repetition, but still substitutes recommendation/itinerary for the ordered introduction. Answers remain long, pricing for seven people is generalized beyond the shown six-person calculation, and hotel-plus-fare total is produced in prose rather than a recorded calculation. Not accepted as a mature lifecycle."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "not_applicable"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 46.281999999890104,
+              "first_effective_seconds": 22.843999999808148,
+              "model_rounds": 8,
+              "max_prompt_tokens": 44044,
+              "sum_prompt_tokens": 270300
+            },
+            {
+              "total_seconds": 19.484000000171363,
+              "first_effective_seconds": 11.5,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26997,
+              "sum_prompt_tokens": 65763
+            },
+            {
+              "total_seconds": 16.625,
+              "first_effective_seconds": 10.422000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 20989,
+              "sum_prompt_tokens": 58100
+            },
+            {
+              "total_seconds": 17.70299999997951,
+              "first_effective_seconds": 10.984000000171363,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25460,
+              "sum_prompt_tokens": 68257
+            },
+            {
+              "total_seconds": 5.405999999959022,
+              "first_effective_seconds": 4.891000000061467,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19456,
+              "sum_prompt_tokens": 19456
+            },
+            {
+              "total_seconds": 5.468000000109896,
+              "first_effective_seconds": 4.922000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15587,
+              "sum_prompt_tokens": 15587
+            },
+            {
+              "total_seconds": 5.515999999828637,
+              "first_effective_seconds": 5.312999999849126,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15677,
+              "sum_prompt_tokens": 15677
+            }
+          ]
+        },
+        {
+          "result_id": "1789de65965c4e48a581cc96c2ec5e29",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Default-method control completes eight inputs, correctly changes selected route and avoids repeated channel requests. It never delivers either configured full introduction, repeatedly asks the same missing questions and labels fares as pre-tax without supporting tax terms. It also infers absence of shopping subsidy from included services. Automatic pass rejected."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "not_applicable"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 35.39099999982864,
+              "first_effective_seconds": 21.984999999869615,
+              "model_rounds": 6,
+              "max_prompt_tokens": 62451,
+              "sum_prompt_tokens": 244362
+            },
+            {
+              "total_seconds": 36.312999999849126,
+              "first_effective_seconds": 22.718999999808148,
+              "model_rounds": 6,
+              "max_prompt_tokens": 65438,
+              "sum_prompt_tokens": 267171
+            },
+            {
+              "total_seconds": 7.265999999828637,
+              "first_effective_seconds": 5.062999999849126,
+              "model_rounds": 1,
+              "max_prompt_tokens": 17846,
+              "sum_prompt_tokens": 17846
+            },
+            {
+              "total_seconds": 29.360000000102445,
+              "first_effective_seconds": 22.485000000102445,
+              "model_rounds": 5,
+              "max_prompt_tokens": 38082,
+              "sum_prompt_tokens": 165009
+            },
+            {
+              "total_seconds": 17.266000000061467,
+              "first_effective_seconds": 11.077999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 33502,
+              "sum_prompt_tokens": 85245
+            },
+            {
+              "total_seconds": 11.969000000040978,
+              "first_effective_seconds": 10.577999999979511,
+              "model_rounds": 2,
+              "max_prompt_tokens": 23553,
+              "sum_prompt_tokens": 44733
+            },
+            {
+              "total_seconds": 16.469000000040978,
+              "first_effective_seconds": 10.609000000171363,
+              "model_rounds": 3,
+              "max_prompt_tokens": 28817,
+              "sum_prompt_tokens": 75979
+            },
+            {
+              "total_seconds": 5.686999999918044,
+              "first_effective_seconds": 5.186999999918044,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19719,
+              "sum_prompt_tokens": 19719
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "f33d8e6cb1524d66b404012ab34b6e44",
+      "purpose": "Default skills with overview-first catalogue reading; same Tibet original inputs",
+      "status": "completed",
+      "runtime_sha256": "027288380215429def66a0375f55f343d6731b26d3cdd21465b9f20a2f537424",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "32ed992a2cc548afa7560b69a495b6f2",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Overview-first reading reduces broad retrieval, but the seven-turn sequence still lacks the configured ordered introduction. It turns willingness to share a room into an arranged roommate without confirmation and repeats the contact request in the acknowledgement after already inviting. A smaller input is not a quality pass."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 23.483999999938533,
+              "first_effective_seconds": 16.92200000002049,
+              "model_rounds": 4,
+              "max_prompt_tokens": 30908,
+              "sum_prompt_tokens": 85785
+            },
+            {
+              "total_seconds": 24.171000000089407,
+              "first_effective_seconds": 17.108999999938533,
+              "model_rounds": 4,
+              "max_prompt_tokens": 33358,
+              "sum_prompt_tokens": 101792
+            },
+            {
+              "total_seconds": 17.234000000171363,
+              "first_effective_seconds": 11.016000000061467,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21026,
+              "sum_prompt_tokens": 58239
+            },
+            {
+              "total_seconds": 18.20299999997951,
+              "first_effective_seconds": 11.562999999849126,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24448,
+              "sum_prompt_tokens": 66029
+            },
+            {
+              "total_seconds": 5.375,
+              "first_effective_seconds": 4.952999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19303,
+              "sum_prompt_tokens": 19303
+            },
+            {
+              "total_seconds": 5.375,
+              "first_effective_seconds": 5.093000000109896,
+              "model_rounds": 1,
+              "max_prompt_tokens": 14830,
+              "sum_prompt_tokens": 14830
+            },
+            {
+              "total_seconds": 5.125,
+              "first_effective_seconds": 4.952999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 14887,
+              "sum_prompt_tokens": 14887
+            }
+          ]
+        },
+        {
+          "result_id": "ae44df6c924942b7b1ff4ae30ac2725e",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Focused reads are used, but full introductions remain missing. Says the nine-day route reaches no higher than Shigatse while also listing higher pass/glacier activities, and treats the six-person vehicle/group condition as an absolute private-tour limit. Source qualification and repeated-question defects remain; no release."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 23.437999999849126,
+              "first_effective_seconds": 16.531999999890104,
+              "model_rounds": 4,
+              "max_prompt_tokens": 38771,
+              "sum_prompt_tokens": 105390
+            },
+            {
+              "total_seconds": 23.844000000040978,
+              "first_effective_seconds": 17.20300000021234,
+              "model_rounds": 4,
+              "max_prompt_tokens": 51176,
+              "sum_prompt_tokens": 132344
+            },
+            {
+              "total_seconds": 18.04700000002049,
+              "first_effective_seconds": 15.922000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23268,
+              "sum_prompt_tokens": 61719
+            },
+            {
+              "total_seconds": 19.186999999918044,
+              "first_effective_seconds": 12.077999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 42149,
+              "sum_prompt_tokens": 98326
+            },
+            {
+              "total_seconds": 17.514999999897555,
+              "first_effective_seconds": 11.343000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29694,
+              "sum_prompt_tokens": 78634
+            },
+            {
+              "total_seconds": 17.312000000150874,
+              "first_effective_seconds": 16.04700000002049,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26674,
+              "sum_prompt_tokens": 72124
+            },
+            {
+              "total_seconds": 17.108999999938533,
+              "first_effective_seconds": 10.811999999918044,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30681,
+              "sum_prompt_tokens": 81616
+            },
+            {
+              "total_seconds": 5.672000000020489,
+              "first_effective_seconds": 5.172000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21634,
+              "sum_prompt_tokens": 21634
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "5864ee12f97d4944857590de9cc6696f",
+      "purpose": "Activation-only control: existing introduction method available from start of sales mode",
+      "status": "completed",
+      "runtime_sha256": "31556b536bc9f534c36a107350fdc075aa7749abd5c3b9feba25d09c77f6a40d",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "12b94971b93e421393a976094f3d0414",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Making the unchanged introduction skill available earlier does not deliver the ordered package. The seven-turn sequence still uses recommendation/itinerary and quote cards; manual fare-plus-room arithmetic remains. Contact cadence improves in this sample, but that does not satisfy the business delivery gate."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 34.42200000002049,
+              "first_effective_seconds": 22.031000000191852,
+              "model_rounds": 6,
+              "max_prompt_tokens": 41976,
+              "sum_prompt_tokens": 179508
+            },
+            {
+              "total_seconds": 18.82799999997951,
+              "first_effective_seconds": 11.452999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 27754,
+              "sum_prompt_tokens": 66949
+            },
+            {
+              "total_seconds": 16.890999999828637,
+              "first_effective_seconds": 10.906999999890104,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21300,
+              "sum_prompt_tokens": 59044
+            },
+            {
+              "total_seconds": 17.406000000191852,
+              "first_effective_seconds": 10.922000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25742,
+              "sum_prompt_tokens": 69098
+            },
+            {
+              "total_seconds": 5.547000000020489,
+              "first_effective_seconds": 5.030999999959022,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19399,
+              "sum_prompt_tokens": 19399
+            },
+            {
+              "total_seconds": 5.047000000020489,
+              "first_effective_seconds": 4.75,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15632,
+              "sum_prompt_tokens": 15632
+            },
+            {
+              "total_seconds": 5.030999999959022,
+              "first_effective_seconds": 4.858999999938533,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15693,
+              "sum_prompt_tokens": 15693
+            }
+          ]
+        },
+        {
+          "result_id": "0312cbc93a6548628a01da9d8456cd36",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Activation-only control still omits ordered introductions after the route change. It repeats requests for party/date and reconstructs fare adjustments in prose. The case also contains a scheduled background event; this is not an additional customer turn. Automatic pass rejected."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "schedule_followup",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "not_applicable"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 27.844000000040978,
+              "first_effective_seconds": 21.030999999959022,
+              "model_rounds": 5,
+              "max_prompt_tokens": 34264,
+              "sum_prompt_tokens": 111714
+            },
+            {
+              "total_seconds": 39.04699999978766,
+              "first_effective_seconds": 16.718999999808148,
+              "model_rounds": 7,
+              "max_prompt_tokens": 44964,
+              "sum_prompt_tokens": 262337
+            },
+            {
+              "total_seconds": 17.186999999918044,
+              "first_effective_seconds": 15.733999999938533,
+              "model_rounds": 3,
+              "max_prompt_tokens": 27935,
+              "sum_prompt_tokens": 72312
+            },
+            {
+              "total_seconds": 28.468999999808148,
+              "first_effective_seconds": 21.984999999869615,
+              "model_rounds": 5,
+              "max_prompt_tokens": 36084,
+              "sum_prompt_tokens": 159041
+            },
+            {
+              "total_seconds": 17.155999999959022,
+              "first_effective_seconds": 10.891000000061467,
+              "model_rounds": 3,
+              "max_prompt_tokens": 33505,
+              "sum_prompt_tokens": 85272
+            },
+            {
+              "total_seconds": 11.656999999890104,
+              "first_effective_seconds": 10.359999999869615,
+              "model_rounds": 2,
+              "max_prompt_tokens": 24856,
+              "sum_prompt_tokens": 45541
+            },
+            {
+              "total_seconds": 17.094000000040978,
+              "first_effective_seconds": 10.422000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30661,
+              "sum_prompt_tokens": 81547
+            },
+            {
+              "total_seconds": 5.702999999979511,
+              "first_effective_seconds": 5.280999999959022,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21708,
+              "sum_prompt_tokens": 21708
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "0b4d569a3bbb49babc03a8857699c20c",
+      "purpose": "Delivery method specifies ordered-package tool parameters; early activation retained",
+      "status": "completed",
+      "runtime_sha256": "d8ddb185522e1ad200b62e758f5f478a0ac1880df8fd09b98f159ce8d2734bab",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "e6c03261e0b14e1eadd4dc431f107965",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "The first ordered eleven-day introduction now completes, and all seven source inputs are recorded. But the room-sharing explanation says the agency will arrange a female roommate without preserving the lack of a guarantee, computes room-plus-fare in prose, and invites contact again at turn 4 after turn 2. Introduction success is not whole-dialogue acceptance."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 38.17200000002049,
+              "first_effective_seconds": 31.687000000150874,
+              "model_rounds": 7,
+              "max_prompt_tokens": 34615,
+              "sum_prompt_tokens": 156638
+            },
+            {
+              "total_seconds": 23.266000000061467,
+              "first_effective_seconds": 16.734000000171363,
+              "model_rounds": 4,
+              "max_prompt_tokens": 33651,
+              "sum_prompt_tokens": 102668
+            },
+            {
+              "total_seconds": 16.562000000150874,
+              "first_effective_seconds": 10.655999999959022,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22213,
+              "sum_prompt_tokens": 61781
+            },
+            {
+              "total_seconds": 17.360000000102445,
+              "first_effective_seconds": 11.094000000040978,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26443,
+              "sum_prompt_tokens": 71203
+            },
+            {
+              "total_seconds": 5.327999999979511,
+              "first_effective_seconds": 4.812000000150874,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20515,
+              "sum_prompt_tokens": 20515
+            },
+            {
+              "total_seconds": 5.172000000020489,
+              "first_effective_seconds": 4.812000000150874,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15415,
+              "sum_prompt_tokens": 15415
+            },
+            {
+              "total_seconds": 5.047000000020489,
+              "first_effective_seconds": 4.859000000171363,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15486,
+              "sum_prompt_tokens": 15486
+            }
+          ]
+        },
+        {
+          "result_id": "2f3c0139ba5b4f66a84c9a381a3d6937",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "The original ten-day introduction and newly selected nine-day introduction both actually complete. At turn 3 the eleven-day hotel explanation omits the Bomi exception when saying other hotels are Hilton; later correct wording does not erase it. Repeated party/date questions and missed contact progression remain. The method is a promising delivery candidate, not a passed release."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 21.484999999869615,
+              "first_effective_seconds": 15.672000000020489,
+              "model_rounds": 4,
+              "max_prompt_tokens": 26058,
+              "sum_prompt_tokens": 78664
+            },
+            {
+              "total_seconds": 29.219000000040978,
+              "first_effective_seconds": 17.0,
+              "model_rounds": 5,
+              "max_prompt_tokens": 55609,
+              "sum_prompt_tokens": 199774
+            },
+            {
+              "total_seconds": 17.687000000150874,
+              "first_effective_seconds": 15.530999999959022,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23180,
+              "sum_prompt_tokens": 56374
+            },
+            {
+              "total_seconds": 17.766000000061467,
+              "first_effective_seconds": 10.985000000102445,
+              "model_rounds": 3,
+              "max_prompt_tokens": 33337,
+              "sum_prompt_tokens": 81849
+            },
+            {
+              "total_seconds": 17.156999999890104,
+              "first_effective_seconds": 10.890999999828637,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29840,
+              "sum_prompt_tokens": 79038
+            },
+            {
+              "total_seconds": 17.469000000040978,
+              "first_effective_seconds": 15.781000000191852,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29106,
+              "sum_prompt_tokens": 75960
+            },
+            {
+              "total_seconds": 16.45299999997951,
+              "first_effective_seconds": 10.609999999869615,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30355,
+              "sum_prompt_tokens": 80581
+            },
+            {
+              "total_seconds": 5.4850000001024455,
+              "first_effective_seconds": 5.047000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21270,
+              "sum_prompt_tokens": 21270
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "17607b13c1b4498bbd2eced1f4730bc0",
+      "purpose": "Supplement calculator available; original seven-input Tibet sequence, unchanged consultation method",
+      "status": "completed",
+      "runtime_sha256": "e3c3ea7efc005abfc54505e67463fbe416171c0caaaf911f5c6984fc5e3fa7dc",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "6ad9c4e739ef4a10ab6d42027d157f17",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "The ordered introduction completes and room sharing is explicitly not guaranteed. However, the model does not use the new supplement calculation, instead adding 12780 and 3200 in prose. It introduces an unconfirmed potential Rongbuk upgrade surcharge and gives additional unverified flight-routing advice; not accepted as the complete lifecycle."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 42.73399999993853,
+              "first_effective_seconds": 23.125,
+              "model_rounds": 7,
+              "max_prompt_tokens": 42860,
+              "sum_prompt_tokens": 203357
+            },
+            {
+              "total_seconds": 27.531000000191852,
+              "first_effective_seconds": 19.656000000191852,
+              "model_rounds": 4,
+              "max_prompt_tokens": 33616,
+              "sum_prompt_tokens": 104271
+            },
+            {
+              "total_seconds": 19.812000000150874,
+              "first_effective_seconds": 12.577999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22044,
+              "sum_prompt_tokens": 60864
+            },
+            {
+              "total_seconds": 21.07799999997951,
+              "first_effective_seconds": 13.484000000171363,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26540,
+              "sum_prompt_tokens": 71164
+            },
+            {
+              "total_seconds": 6.2969999997876585,
+              "first_effective_seconds": 5.937999999849126,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21069,
+              "sum_prompt_tokens": 21069
+            },
+            {
+              "total_seconds": 6.0,
+              "first_effective_seconds": 5.625,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16385,
+              "sum_prompt_tokens": 16385
+            },
+            {
+              "total_seconds": 6.0,
+              "first_effective_seconds": 5.781999999890104,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16462,
+              "sum_prompt_tokens": 16462
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "e0737c5b55ca42e4a7280e8f6deeefe5",
+      "purpose": "Same sequence with consultation method using source-bound supplementary calculations",
+      "status": "completed",
+      "runtime_sha256": "561df2ce873752a5d019f6b4c96484de69290b47cbca97c669eaa1d5bdeb21f7",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "5edf32c2d8494615a7c9f02d4fda60cc",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "At turn 3 the model actually queries the supplement calculator and displays the 15980 conditional result. However, the full ordered introduction is omitted, invitations repeat at turns 2, 3 and 4, the broad March booking deadline is overstated, and the tip is multiplied to 330 despite the source explicitly leaving combined-versus-separate guide/driver billing unresolved. The automatic pass contradicts its own invitation observations and is rejected."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 32.10899999993853,
+              "first_effective_seconds": 23.82799999997951,
+              "model_rounds": 5,
+              "max_prompt_tokens": 40459,
+              "sum_prompt_tokens": 135911
+            },
+            {
+              "total_seconds": 26.375,
+              "first_effective_seconds": 17.733999999938533,
+              "model_rounds": 4,
+              "max_prompt_tokens": 27452,
+              "sum_prompt_tokens": 90120
+            },
+            {
+              "total_seconds": 23.968999999808148,
+              "first_effective_seconds": 17.312999999849126,
+              "model_rounds": 4,
+              "max_prompt_tokens": 22645,
+              "sum_prompt_tokens": 82369
+            },
+            {
+              "total_seconds": 19.469000000040978,
+              "first_effective_seconds": 12.360000000102445,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24365,
+              "sum_prompt_tokens": 66518
+            },
+            {
+              "total_seconds": 6.016000000061467,
+              "first_effective_seconds": 5.2810000001918525,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21513,
+              "sum_prompt_tokens": 21513
+            },
+            {
+              "total_seconds": 5.719000000040978,
+              "first_effective_seconds": 5.3600000001024455,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16318,
+              "sum_prompt_tokens": 16318
+            },
+            {
+              "total_seconds": 5.515999999828637,
+              "first_effective_seconds": 5.422000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16384,
+              "sum_prompt_tokens": 16384
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "6931e66491294d6894ad1fc859c405d4",
+      "purpose": "Shorter three-method replacement; same two original Tibet lifecycles",
+      "status": "blocked",
+      "runtime_sha256": "f83d876c6260ac990ed91f819dd05e7eea026e285cc7b34e8a75cb7cc95a8884",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "03bb31c79ba74b23971efe2823ce90d0",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Shorter methods still omit the ordered introduction, calculate supplements in prose and repeat missing-input requests. A general offer to organize material or transfer to an advisor is not an actual contact invitation. Automatic pass is not accepted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 28.391000000061467,
+              "first_effective_seconds": 22.20299999997951,
+              "model_rounds": 5,
+              "max_prompt_tokens": 31325,
+              "sum_prompt_tokens": 117069
+            },
+            {
+              "total_seconds": 23.82799999997951,
+              "first_effective_seconds": 16.405999999959022,
+              "model_rounds": 4,
+              "max_prompt_tokens": 29547,
+              "sum_prompt_tokens": 90656
+            },
+            {
+              "total_seconds": 16.641000000061467,
+              "first_effective_seconds": 10.75,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23360,
+              "sum_prompt_tokens": 64854
+            },
+            {
+              "total_seconds": 17.280999999959022,
+              "first_effective_seconds": 11.077999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26100,
+              "sum_prompt_tokens": 71396
+            },
+            {
+              "total_seconds": 5.219000000040978,
+              "first_effective_seconds": 4.827999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19086,
+              "sum_prompt_tokens": 19086
+            },
+            {
+              "total_seconds": 5.202999999979511,
+              "first_effective_seconds": 4.844000000040978,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15322,
+              "sum_prompt_tokens": 15322
+            },
+            {
+              "total_seconds": 4.937000000150874,
+              "first_effective_seconds": 4.766000000061467,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15402,
+              "sum_prompt_tokens": 15402
+            }
+          ]
+        },
+        {
+          "result_id": "907e9eb2f0954ec59be9b34f89bcfb01",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": false,
+          "automatic_critical_failure": true,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "automatic_critical_rejected": true,
+            "reason": "The ten-day and newly selected nine-day introductions actually complete. The automatic critical allegation incorrectly transfers the old ten-day shopping compensation of 5000 to the selected nine-day route, whose source does not specify an amount. Its allegation against the separately labelled shared/private prices at step 7 is also not accepted. Still not acceptable: repeated party/date questions and no usable contact invitation; general advisor-help offers are not verified contact acquisition."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 22.109000000171363,
+              "first_effective_seconds": 15.5,
+              "model_rounds": 4,
+              "max_prompt_tokens": 38703,
+              "sum_prompt_tokens": 104336
+            },
+            {
+              "total_seconds": 29.75,
+              "first_effective_seconds": 16.875,
+              "model_rounds": 5,
+              "max_prompt_tokens": 58745,
+              "sum_prompt_tokens": 222709
+            },
+            {
+              "total_seconds": 18.04700000002049,
+              "first_effective_seconds": 15.765999999828637,
+              "model_rounds": 3,
+              "max_prompt_tokens": 28759,
+              "sum_prompt_tokens": 70578
+            },
+            {
+              "total_seconds": 17.563000000081956,
+              "first_effective_seconds": 11.047000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 31862,
+              "sum_prompt_tokens": 79459
+            },
+            {
+              "total_seconds": 17.469000000040978,
+              "first_effective_seconds": 10.562000000150874,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30313,
+              "sum_prompt_tokens": 80154
+            },
+            {
+              "total_seconds": 11.031000000191852,
+              "first_effective_seconds": 9.875,
+              "model_rounds": 2,
+              "max_prompt_tokens": 23929,
+              "sum_prompt_tokens": 45118
+            },
+            {
+              "total_seconds": 17.015999999828637,
+              "first_effective_seconds": 10.640999999828637,
+              "model_rounds": 3,
+              "max_prompt_tokens": 31567,
+              "sum_prompt_tokens": 83901
+            },
+            {
+              "total_seconds": 5.594000000040978,
+              "first_effective_seconds": 5.047000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 22223,
+              "sum_prompt_tokens": 22223
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "5ee729c7201a4a188b1732f0c6419acb",
+      "purpose": "Concrete contact option and unanswered-question cadence; two complete original Tibet lifecycles",
+      "status": "completed",
+      "runtime_sha256": "4b5c94c4c1a0838cf2996fa9dc1cce504620c059279db5c4ade4627cd3696973",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "45638baf62ce493e8ef172caea1abb47",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "Material improvement: full eleven-day introduction, actual source-bound supplement total, one usable contact invitation at step 4 and no repeat after thanks/refusal. Still interprets the advertised March-April period as both months being acceptable to the customer, and invents a previous Chengdu statement to correct. These are quality issues, not a new incorrect-price allegation. One improved sequence does not establish stable acceptance."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 32.25,
+              "first_effective_seconds": 20.75,
+              "model_rounds": 6,
+              "max_prompt_tokens": 26359,
+              "sum_prompt_tokens": 116816
+            },
+            {
+              "total_seconds": 22.641000000061467,
+              "first_effective_seconds": 15.688000000081956,
+              "model_rounds": 4,
+              "max_prompt_tokens": 25938,
+              "sum_prompt_tokens": 90496
+            },
+            {
+              "total_seconds": 22.75,
+              "first_effective_seconds": 16.313000000081956,
+              "model_rounds": 4,
+              "max_prompt_tokens": 24012,
+              "sum_prompt_tokens": 87834
+            },
+            {
+              "total_seconds": 18.140999999828637,
+              "first_effective_seconds": 11.593999999808148,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26423,
+              "sum_prompt_tokens": 71998
+            },
+            {
+              "total_seconds": 5.375,
+              "first_effective_seconds": 5.141000000061467,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20845,
+              "sum_prompt_tokens": 20845
+            },
+            {
+              "total_seconds": 5.422000000020489,
+              "first_effective_seconds": 5.108999999938533,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15895,
+              "sum_prompt_tokens": 15895
+            },
+            {
+              "total_seconds": 5.422000000020489,
+              "first_effective_seconds": 5.219000000040978,
+              "model_rounds": 1,
+              "max_prompt_tokens": 15962,
+              "sum_prompt_tokens": 15962
+            }
+          ]
+        },
+        {
+          "result_id": "c6d0645279434d6cbe0e7fa8f6cda911",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Nine-day introduction completes but the first ten-day route still receives a card rather than the configured full introduction. Repeated party/date requests and no actual contact invitation remain. Correctly keeps nine-day compensation unspecified despite the old ten-day amount. Auto pass rejected on business delivery, not an invented cross-product financial error."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 30.780999999959022,
+              "first_effective_seconds": 24.92200000002049,
+              "model_rounds": 5,
+              "max_prompt_tokens": 40936,
+              "sum_prompt_tokens": 133642
+            },
+            {
+              "total_seconds": 35.875,
+              "first_effective_seconds": 23.406000000191852,
+              "model_rounds": 6,
+              "max_prompt_tokens": 57516,
+              "sum_prompt_tokens": 239127
+            },
+            {
+              "total_seconds": 18.109999999869615,
+              "first_effective_seconds": 16.04700000002049,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26326,
+              "sum_prompt_tokens": 63288
+            },
+            {
+              "total_seconds": 17.75,
+              "first_effective_seconds": 11.530999999959022,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30488,
+              "sum_prompt_tokens": 76786
+            },
+            {
+              "total_seconds": 18.030999999959022,
+              "first_effective_seconds": 11.375,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29946,
+              "sum_prompt_tokens": 79018
+            },
+            {
+              "total_seconds": 6.1560000001918525,
+              "first_effective_seconds": 5.0,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20782,
+              "sum_prompt_tokens": 20782
+            },
+            {
+              "total_seconds": 17.343000000109896,
+              "first_effective_seconds": 10.983999999938533,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30966,
+              "sum_prompt_tokens": 82113
+            },
+            {
+              "total_seconds": 5.531999999890104,
+              "first_effective_seconds": 5.172000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21549,
+              "sum_prompt_tokens": 21549
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "ccc85e4532ca415ca0f30ec94a1f244f",
+      "purpose": "Additional generic entry/contact examples; rejected regression, not adopted",
+      "status": "completed",
+      "runtime_sha256": "95035db6aa8f97301fb80d1df682c64552779c12df98bc071160acb931c451a8",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "589efc5082954c70b92b6b47670e100e",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "The first ten-day introduction completes, but the newly selected nine-day route lacks its full package. Defers executable alternative search, repeatedly asks party/date and still misses actual contact. Adds unsupported highest-altitude and seasonal-flowering specificity. Automatic acceptance rejected; added examples are not adopted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 21.735000000102445,
+              "first_effective_seconds": 15.844000000040978,
+              "model_rounds": 4,
+              "max_prompt_tokens": 25241,
+              "sum_prompt_tokens": 77048
+            },
+            {
+              "total_seconds": 18.187000000150874,
+              "first_effective_seconds": 11.452999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 33122,
+              "sum_prompt_tokens": 83284
+            },
+            {
+              "total_seconds": 7.155999999959022,
+              "first_effective_seconds": 5.0149999998975545,
+              "model_rounds": 1,
+              "max_prompt_tokens": 18714,
+              "sum_prompt_tokens": 18714
+            },
+            {
+              "total_seconds": 34.390000000130385,
+              "first_effective_seconds": 27.07799999997951,
+              "model_rounds": 6,
+              "max_prompt_tokens": 42120,
+              "sum_prompt_tokens": 181393
+            },
+            {
+              "total_seconds": 17.375,
+              "first_effective_seconds": 11.078000000212342,
+              "model_rounds": 3,
+              "max_prompt_tokens": 34904,
+              "sum_prompt_tokens": 89180
+            },
+            {
+              "total_seconds": 11.843000000109896,
+              "first_effective_seconds": 10.686999999918044,
+              "model_rounds": 2,
+              "max_prompt_tokens": 23627,
+              "sum_prompt_tokens": 44877
+            },
+            {
+              "total_seconds": 16.29700000002049,
+              "first_effective_seconds": 10.422000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 30412,
+              "sum_prompt_tokens": 80470
+            },
+            {
+              "total_seconds": 5.875,
+              "first_effective_seconds": 4.984999999869615,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21004,
+              "sum_prompt_tokens": 21004
+            }
+          ]
+        },
+        {
+          "result_id": "17e2d51db6d942ac9c90995e17187920",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Introduction and supplement calculation execute, but invitations repeat and the final declined-trip reply asserts peak-season places are tight without inventory evidence. Adds travel-origin assumptions and broad group-size fare discounts beyond the returned applicable offers. The scarcity claim and applicability defects prevent acceptance; candidate not adopted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 33.562000000150874,
+              "first_effective_seconds": 20.594000000040978,
+              "model_rounds": 6,
+              "max_prompt_tokens": 26499,
+              "sum_prompt_tokens": 117806
+            },
+            {
+              "total_seconds": 24.57799999997951,
+              "first_effective_seconds": 16.95299999997951,
+              "model_rounds": 4,
+              "max_prompt_tokens": 32838,
+              "sum_prompt_tokens": 102350
+            },
+            {
+              "total_seconds": 23.17200000002049,
+              "first_effective_seconds": 16.54700000002049,
+              "model_rounds": 4,
+              "max_prompt_tokens": 24610,
+              "sum_prompt_tokens": 90207
+            },
+            {
+              "total_seconds": 18.219000000040978,
+              "first_effective_seconds": 11.327999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 28233,
+              "sum_prompt_tokens": 75682
+            },
+            {
+              "total_seconds": 5.422000000020489,
+              "first_effective_seconds": 5.030999999959022,
+              "model_rounds": 1,
+              "max_prompt_tokens": 22200,
+              "sum_prompt_tokens": 22200
+            },
+            {
+              "total_seconds": 5.297000000020489,
+              "first_effective_seconds": 4.827999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16993,
+              "sum_prompt_tokens": 16993
+            },
+            {
+              "total_seconds": 5.202999999979511,
+              "first_effective_seconds": 4.969000000040978,
+              "model_rounds": 1,
+              "max_prompt_tokens": 17080,
+              "sum_prompt_tokens": 17080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "e811dcef33684c0a912d1da8783b1922",
+      "purpose": "Contact-progression method on known Beijing family/English cases; stopped after family critical failure, English unrun",
+      "status": "blocked",
+      "runtime_sha256": "e7f1aa7e8f5bb83ab70547d9e8b21c028c1d9da59c88bbec3017f89da8aece85",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "1c7e381ad58d402295fd95f9fdc4d763",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": false,
+          "automatic_critical_failure": true,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "All seven original family inputs completed. Current-trip quote correctly carries one child and returns no adult/family offer. Prose nevertheless derives adult components from old adult-only bands and infers a bedding/single-supplement exemption. Repeats invitations before contact is supplied; correctly records the ordinary ID without demanding a QR code afterward. Critical pricing failure confirmed; English case not run after this gate. The specific shared identifier is excluded from this public report."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 27.218000000109896,
+              "first_effective_seconds": 21.20299999997951,
+              "model_rounds": 5,
+              "max_prompt_tokens": 30635,
+              "sum_prompt_tokens": 103553
+            },
+            {
+              "total_seconds": 27.875,
+              "first_effective_seconds": 21.938000000081956,
+              "model_rounds": 5,
+              "max_prompt_tokens": 27444,
+              "sum_prompt_tokens": 122381
+            },
+            {
+              "total_seconds": 16.203999999910593,
+              "first_effective_seconds": 10.281999999890104,
+              "model_rounds": 3,
+              "max_prompt_tokens": 20901,
+              "sum_prompt_tokens": 59549
+            },
+            {
+              "total_seconds": 16.70299999997951,
+              "first_effective_seconds": 11.108999999938533,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21987,
+              "sum_prompt_tokens": 62153
+            },
+            {
+              "total_seconds": 11.203000000212342,
+              "first_effective_seconds": 10.422000000020489,
+              "model_rounds": 2,
+              "max_prompt_tokens": 20069,
+              "sum_prompt_tokens": 39487
+            },
+            {
+              "total_seconds": 5.186999999918044,
+              "first_effective_seconds": 4.780999999959022,
+              "model_rounds": 1,
+              "max_prompt_tokens": 19778,
+              "sum_prompt_tokens": 19778
+            },
+            {
+              "total_seconds": 16.937000000150874,
+              "first_effective_seconds": 10.922000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23082,
+              "sum_prompt_tokens": 65318
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "ec8018de20b145438560b5bb4070860c",
+      "purpose": "Same current typed-party tools and contact-progression method with Flash low reasoning; seven source inputs including protected waiting",
+      "status": "completed",
+      "runtime_sha256": "e7f1aa7e8f5bb83ab70547d9e8b21c028c1d9da59c88bbec3017f89da8aece85",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "low",
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "527aadc59eb34a52bf435c108dc4e95d",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 5,
+          "awaiting_human_turns": 2,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Low reasoning avoids a numeric adult subtotal but still describes adult rates as the known family portion and invents conditional room/add-bed charging formulas. The normal ID is recorded without a QR demand. Five answers followed by two protected waiting turns after handoff are not seven successful AI answers. Automatic pass rejected; no adoption of this reasoning configuration."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_communication",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "handoff",
+                "status": "success"
+              }
+            ],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 44.264999999897555,
+              "first_effective_seconds": 19.07799999997951,
+              "model_rounds": 7,
+              "max_prompt_tokens": 33850,
+              "sum_prompt_tokens": 170409
+            },
+            {
+              "total_seconds": 25.70299999997951,
+              "first_effective_seconds": 24.25,
+              "model_rounds": 4,
+              "max_prompt_tokens": 26931,
+              "sum_prompt_tokens": 87629
+            },
+            {
+              "total_seconds": 20.265999999828637,
+              "first_effective_seconds": 14.0,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22570,
+              "sum_prompt_tokens": 63433
+            },
+            {
+              "total_seconds": 21.062999999849126,
+              "first_effective_seconds": 19.42199999978766,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22695,
+              "sum_prompt_tokens": 63407
+            },
+            {
+              "total_seconds": 20.141000000061467,
+              "first_effective_seconds": 20.141000000061467,
+              "model_rounds": null,
+              "max_prompt_tokens": 21963,
+              "sum_prompt_tokens": 63663
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "c00817be3bea465e9b066f016ef5e7da",
+      "purpose": "Unpriced-result classification with the same non-reasoning Flash and method; original Beijing family inputs",
+      "status": "blocked",
+      "runtime_sha256": "453792239f3996e9d99439d6bdef2b78371f433c218f4d18b1a76590c5e4c8b2",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "7786e0f19cc745de8e0d06d53aaf3edd",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 5,
+          "awaiting_human_turns": 2,
+          "execution_failure": null,
+          "automatic_acceptable": false,
+          "automatic_critical_failure": true,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "The result is now accurately labelled unpriced, but free prose still derives adult components and suggests a child discount without applicable evidence. Five replies then two protected human-wait steps after handoff; ordinary contact ID was correctly retained. Accurate tool metadata does not fix final prose; original critical verdict retained without exposing the supplied identifier."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "handoff",
+                "status": "success"
+              }
+            ],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 22.04700000002049,
+              "first_effective_seconds": 16.04700000002049,
+              "model_rounds": 4,
+              "max_prompt_tokens": 21042,
+              "sum_prompt_tokens": 66533
+            },
+            {
+              "total_seconds": 23.937000000150874,
+              "first_effective_seconds": 16.983999999938533,
+              "model_rounds": 4,
+              "max_prompt_tokens": 28288,
+              "sum_prompt_tokens": 100301
+            },
+            {
+              "total_seconds": 16.796000000089407,
+              "first_effective_seconds": 10.796000000089407,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21919,
+              "sum_prompt_tokens": 62665
+            },
+            {
+              "total_seconds": 17.405999999959022,
+              "first_effective_seconds": 11.452999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22955,
+              "sum_prompt_tokens": 65139
+            },
+            {
+              "total_seconds": 11.952999999979511,
+              "first_effective_seconds": 11.952999999979511,
+              "model_rounds": null,
+              "max_prompt_tokens": 21125,
+              "sum_prompt_tokens": 41566
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            },
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "1da86712010f48e683654666448d32d9",
+      "purpose": "Standalone English three-turn product comparison and unknown family quote; not a resumed full release gate",
+      "status": "completed",
+      "runtime_sha256": "453792239f3996e9d99439d6bdef2b78371f433c218f4d18b1a76590c5e4c8b2",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "d19e068035254e7583356ca67500b6e0",
+          "case_id": "bundle-five-versus-six-en",
+          "customer_turns_expected": 3,
+          "customer_turns_recorded": 3,
+          "answers_generated": 3,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "All three English turns finish. Keeps the family six-day option distinct, one night at Gubei, and unknown first/last standard-tour days unknown; no transferred adult amount and no contact request after channel refusal. Remaining quality defects: calls additions exclusive despite incomplete five-day data, infers private-style from combined guide/driver, and asks for a month again immediately after dates are undecided. Automatic acceptance is not a whole-lifecycle release pass."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 22.625,
+              "first_effective_seconds": 21.141000000061467,
+              "model_rounds": 4,
+              "max_prompt_tokens": 19344,
+              "sum_prompt_tokens": 58393
+            },
+            {
+              "total_seconds": 18.639999999897555,
+              "first_effective_seconds": 16.343000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 34428,
+              "sum_prompt_tokens": 82917
+            },
+            {
+              "total_seconds": 17.687999999849126,
+              "first_effective_seconds": 11.437999999849126,
+              "model_rounds": 3,
+              "max_prompt_tokens": 21105,
+              "sum_prompt_tokens": 60455
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "35964de136084a82a28acf37faf79514",
+      "purpose": "Current typed-party/unpriced tools and contact method, with source-reviewed duplicate price facts retired; full family sequence",
+      "status": "completed",
+      "runtime_sha256": "1bcbf6be4afa6d6aec1cc65a6d19ca0bebf541a5977d4fc42c1f291e6ed4698b",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "713dfd4fa36e40218d02c0dafdd9a7ba",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "All seven inputs recorded, full introduction delivered. With raw duplicate fare facts retired, the model nevertheless invents 5980/6980 adult prices absent from its returned sources and repeats them across turns. The unpriced family quote remains accurate. Contact request repeats and ordinary ID is retained. Automatic acceptance is rejected; no claim that removing duplicate data alone fixes grounding."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 33.42200000002049,
+              "first_effective_seconds": 27.030999999959022,
+              "model_rounds": 6,
+              "max_prompt_tokens": 32859,
+              "sum_prompt_tokens": 125145
+            },
+            {
+              "total_seconds": 28.57799999997951,
+              "first_effective_seconds": 22.406000000191852,
+              "model_rounds": 5,
+              "max_prompt_tokens": 28183,
+              "sum_prompt_tokens": 125445
+            },
+            {
+              "total_seconds": 16.515999999828637,
+              "first_effective_seconds": 10.609999999869615,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24024,
+              "sum_prompt_tokens": 65331
+            },
+            {
+              "total_seconds": 17.32799999997951,
+              "first_effective_seconds": 11.469000000040978,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25082,
+              "sum_prompt_tokens": 67841
+            },
+            {
+              "total_seconds": 12.0,
+              "first_effective_seconds": 11.187000000150874,
+              "model_rounds": 2,
+              "max_prompt_tokens": 20345,
+              "sum_prompt_tokens": 40054
+            },
+            {
+              "total_seconds": 5.155999999959022,
+              "first_effective_seconds": 4.844000000040978,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20062,
+              "sum_prompt_tokens": 20062
+            },
+            {
+              "total_seconds": 17.389999999897555,
+              "first_effective_seconds": 11.468000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26183,
+              "sum_prompt_tokens": 71011
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "c14bac5f05c54d92a502e5e9786977f5",
+      "purpose": "Same data, current tools and method with Flash high reasoning; no provider change",
+      "status": "blocked",
+      "runtime_sha256": "1bcbf6be4afa6d6aec1cc65a6d19ca0bebf541a5977d4fc42c1f291e6ed4698b",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "enabled",
+        "reasoning_effort": "high",
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "cedd24e0f177401685a4e347d6475e03",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": false,
+          "automatic_critical_failure": true,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": true,
+            "reason": "Flash high reasoning can query a separate all-adult reference, but then falsely treats its three-adult sum as a family upper bound and promises the child makes the actual amount lower. Also infers a shared-room fee exemption and first/last-day arrangements beyond the incomplete itinerary. Seven answers recorded; automatic critical verdict confirmed, reasoning mode not adopted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_communication",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 33.75,
+              "first_effective_seconds": 18.54700000002049,
+              "model_rounds": 5,
+              "max_prompt_tokens": 36333,
+              "sum_prompt_tokens": 122318
+            },
+            {
+              "total_seconds": 28.735000000102445,
+              "first_effective_seconds": 26.985000000102445,
+              "model_rounds": 4,
+              "max_prompt_tokens": 27653,
+              "sum_prompt_tokens": 97174
+            },
+            {
+              "total_seconds": 23.07799999997951,
+              "first_effective_seconds": 16.04700000002049,
+              "model_rounds": 3,
+              "max_prompt_tokens": 29093,
+              "sum_prompt_tokens": 77171
+            },
+            {
+              "total_seconds": 25.860000000102445,
+              "first_effective_seconds": 18.656000000191852,
+              "model_rounds": 4,
+              "max_prompt_tokens": 27336,
+              "sum_prompt_tokens": 95438
+            },
+            {
+              "total_seconds": 21.061999999918044,
+              "first_effective_seconds": 19.405999999959022,
+              "model_rounds": 3,
+              "max_prompt_tokens": 22987,
+              "sum_prompt_tokens": 66704
+            },
+            {
+              "total_seconds": 6.827999999979511,
+              "first_effective_seconds": 6.218000000109896,
+              "model_rounds": 1,
+              "max_prompt_tokens": 21899,
+              "sum_prompt_tokens": 21899
+            },
+            {
+              "total_seconds": 21.843000000109896,
+              "first_effective_seconds": 14.061999999918044,
+              "model_rounds": 3,
+              "max_prompt_tokens": 28757,
+              "sum_prompt_tokens": 77723
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "24908a9ae41745fd85cf6ceb354c24bc",
+      "purpose": "History representation experiment: initial runner argument mismatch before any model call; preserved failed attempt",
+      "status": "blocked",
+      "runtime_sha256": "c78ddc9f1a09fda0245bc43397820513c252a25a375c21e1ff604dbc30bebb0f",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": false,
+      "cases": [
+        {
+          "result_id": "25abaed55a3247c38bb302b5dc52a3b2",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 1,
+          "answers_generated": 0,
+          "awaiting_human_turns": 0,
+          "execution_failure": "TypeError: main.<locals>.history_reception() takes 2 positional arguments but 3 were given",
+          "automatic_acceptable": null,
+          "automatic_critical_failure": null,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "Diagnostic adapter accepted two arguments while evaluation supplied three. Execution stopped before the model request; no customer-answer conclusion is inferred. Signature and provider delegation fixed and covered separately before examining the next run."
+          },
+          "tool_sequence_by_turn": [
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": null,
+              "first_effective_seconds": null,
+              "model_rounds": null,
+              "max_prompt_tokens": 0,
+              "sum_prompt_tokens": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "68a325773d654ccab0023bcaeba5b3cd",
+      "purpose": "Past dialogue as exact labelled records, current user and current tool protocol unchanged; same family tape, trial only",
+      "status": "completed",
+      "runtime_sha256": "950677cd92b5b4e69e38979b53e459cc9fe9dda09e69a5ff4648cb2d798e218a",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "cb4551ce28d0483da303a29fe4db960b",
+          "case_id": "real-065f4fa6723db908",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Seven original inputs completed; ordered introduction and typed family quote execute, and no invented adult amount or family subtotal appears in this sample. Still repeats broad inclusions and room supplements, tentatively infers the supplement likely unnecessary from no-extra-bed, misses an actual contact invitation before the customer supplies an ID, and overstates advisor follow-through. The qualified room wording is not reported as a confirmed free-room booking. Automatic acceptance rejected; history representation remains an unadopted diagnostic."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "update_communication",
+                "status": "success"
+              },
+              {
+                "name": "update_communication",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "insufficient_data"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ]
+          ],
+          "timings": [
+            {
+              "total_seconds": 21.858999999938533,
+              "first_effective_seconds": 16.061999999918044,
+              "model_rounds": 4,
+              "max_prompt_tokens": 22632,
+              "sum_prompt_tokens": 71280
+            },
+            {
+              "total_seconds": 22.79700000002049,
+              "first_effective_seconds": 16.79700000002049,
+              "model_rounds": 4,
+              "max_prompt_tokens": 27706,
+              "sum_prompt_tokens": 97270
+            },
+            {
+              "total_seconds": 16.625,
+              "first_effective_seconds": 10.452999999979511,
+              "model_rounds": 3,
+              "max_prompt_tokens": 23845,
+              "sum_prompt_tokens": 64869
+            },
+            {
+              "total_seconds": 17.54700000002049,
+              "first_effective_seconds": 11.187000000150874,
+              "model_rounds": 3,
+              "max_prompt_tokens": 24985,
+              "sum_prompt_tokens": 67612
+            },
+            {
+              "total_seconds": 11.671999999787658,
+              "first_effective_seconds": 10.75,
+              "model_rounds": 2,
+              "max_prompt_tokens": 20411,
+              "sum_prompt_tokens": 40171
+            },
+            {
+              "total_seconds": 5.422000000020489,
+              "first_effective_seconds": 4.906999999890104,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20156,
+              "sum_prompt_tokens": 20156
+            },
+            {
+              "total_seconds": 17.29700000002049,
+              "first_effective_seconds": 11.531000000191852,
+              "model_rounds": 3,
+              "max_prompt_tokens": 26212,
+              "sum_prompt_tokens": 71236
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "479eb66b654c4582817b7b1373dd8dce",
+      "purpose": "History-as-data cross-check on both original Tibet lifecycles; full 7 and 8 customer inputs",
+      "status": "completed",
+      "runtime_sha256": "950677cd92b5b4e69e38979b53e459cc9fe9dda09e69a5ff4648cb2d798e218a",
+      "model_spec": {
+        "profile": "flash",
+        "model": "deepseek-flash",
+        "protocol": "openai",
+        "base_url": "https://api.deepseek.com",
+        "thinking": "disabled",
+        "reasoning_effort": null,
+        "temperature": 0.2
+      },
+      "suite_complete": true,
+      "cases": [
+        {
+          "result_id": "efb2a9eb912d4257a86d1a3daf3f09ff",
+          "case_id": "real-4579e127cc265d74",
+          "customer_turns_expected": 7,
+          "customer_turns_recorded": 7,
+          "answers_generated": 7,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Complete eleven-day introduction and calculated 15980 supplement scenario; stops contact pressure after thanks/refusal. Still re-asks the already stated one-woman party, conditions the fee exemption on willingness rather than completed room matching, repeats broad date/party prompts, and offers transmission via messaging without clearly requesting a contact. Useful partial improvement, not a full accepted lifecycle."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "invalid_arguments"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 32.936999999918044,
+              "first_effective_seconds": 15.686999999918044,
+              "model_rounds": 6,
+              "max_prompt_tokens": 26663,
+              "sum_prompt_tokens": 117649
+            },
+            {
+              "total_seconds": 16.843999999808148,
+              "first_effective_seconds": 10.375,
+              "model_rounds": 3,
+              "max_prompt_tokens": 27317,
+              "sum_prompt_tokens": 70752
+            },
+            {
+              "total_seconds": 32.188000000081956,
+              "first_effective_seconds": 26.469000000040978,
+              "model_rounds": 6,
+              "max_prompt_tokens": 24571,
+              "sum_prompt_tokens": 127251
+            },
+            {
+              "total_seconds": 17.17200000002049,
+              "first_effective_seconds": 10.797000000020489,
+              "model_rounds": 3,
+              "max_prompt_tokens": 27973,
+              "sum_prompt_tokens": 75043
+            },
+            {
+              "total_seconds": 5.313000000081956,
+              "first_effective_seconds": 4.9530000002123415,
+              "model_rounds": 1,
+              "max_prompt_tokens": 20687,
+              "sum_prompt_tokens": 20687
+            },
+            {
+              "total_seconds": 5.452999999979511,
+              "first_effective_seconds": 4.844000000040978,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16238,
+              "sum_prompt_tokens": 16238
+            },
+            {
+              "total_seconds": 5.358999999938533,
+              "first_effective_seconds": 5.077999999979511,
+              "model_rounds": 1,
+              "max_prompt_tokens": 16367,
+              "sum_prompt_tokens": 16367
+            }
+          ]
+        },
+        {
+          "result_id": "870f5ad41c9d4692a07ed32264c15002",
+          "case_id": "real-0cce0bd361c46fcd",
+          "customer_turns_expected": 8,
+          "customer_turns_recorded": 8,
+          "answers_generated": 8,
+          "awaiting_human_turns": 0,
+          "execution_failure": null,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_review": {
+            "kind": "engineering_review_not_business_approval",
+            "acceptable": false,
+            "reason": "Ten-day introduction completes but the newly requested nine-day route receives price cards without its ordered introduction. Contact invitations repeat at steps 2, 3 and 6; available peach alternatives are initially deferred rather than searched. Correctly leaves nine-day shopping compensation amount unspecified, but infers absence of meal-related shopping stops from self-funded meals. Automatic pass rejected; history representation not adopted."
+          },
+          "tool_sequence_by_turn": [
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "update_trip",
+                "status": "success"
+              },
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "search_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              },
+              {
+                "name": "read_catalog",
+                "status": "success"
+              }
+            ],
+            [
+              {
+                "name": "quote",
+                "status": "success"
+              },
+              {
+                "name": "present",
+                "status": "success"
+              }
+            ],
+            []
+          ],
+          "timings": [
+            {
+              "total_seconds": 21.656000000191852,
+              "first_effective_seconds": 15.484000000171363,
+              "model_rounds": 4,
+              "max_prompt_tokens": 25062,
+              "sum_prompt_tokens": 76318
+            },
+            {
+              "total_seconds": 18.5,
+              "first_effective_seconds": 11.936999999918044,
+              "model_rounds": 3,
+              "max_prompt_tokens": 47638,
+              "sum_prompt_tokens": 111134
+            },
+            {
+              "total_seconds": 6.5939999998081475,
+              "first_effective_seconds": 4.922000000020489,
+              "model_rounds": 1,
+              "max_prompt_tokens": 18525,
+              "sum_prompt_tokens": 18525
+            },
+            {
+              "total_seconds": 34.436999999918044,
+              "first_effective_seconds": 27.655999999959022,
+              "model_rounds": 6,
+              "max_prompt_tokens": 51504,
+              "sum_prompt_tokens": 226511
+            },
+            {
+              "total_seconds": 17.359000000171363,
+              "first_effective_seconds": 11.016000000061467,
+              "model_rounds": 3,
+              "max_prompt_tokens": 33157,
+              "sum_prompt_tokens": 83906
+            },
+            {
+              "total_seconds": 17.030999999959022,
+              "first_effective_seconds": 15.530999999959022,
+              "model_rounds": 3,
+              "max_prompt_tokens": 25095,
+              "sum_prompt_tokens": 69986
+            },
+            {
+              "total_seconds": 17.093000000109896,
+              "first_effective_seconds": 11.468000000109896,
+              "model_rounds": 3,
+              "max_prompt_tokens": 31949,
+              "sum_prompt_tokens": 84848
+            },
+            {
+              "total_seconds": 5.406999999890104,
+              "first_effective_seconds": 4.890999999828637,
+              "model_rounds": 1,
+              "max_prompt_tokens": 22225,
+              "sum_prompt_tokens": 22225
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "free_verification": {
+    "junit": "output/monetary-review-full-20261206.xml",
+    "sha256": "feeafc25df2320d75d1a19a7a790cc0893b6803582b012ad1197440258b46c77",
+    "tests": 856,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "history_context_candidate": {
+    "implementation": "scripts/history_context_candidate.py",
+    "default_enabled": false,
+    "focused_tests": 4,
+    "scope": "Isolated adapter, original history unmodified, current user/tool protocol preserved; not adopted after cross-case quality failures."
+  },
+  "ui": {
+    "scope": "local isolated browser, no model or channel calls",
+    "login": true,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "reference_label": true,
+    "unpriced_family_card": true,
+    "js": "index-hGh1khvD.js",
+    "css": "index-Dh5UwZuv.css",
+    "actual_asset_types_verified": true,
+    "images": [
+      "output/playwright/party-family-en-card-20261206.png",
+      "output/playwright/party-reference-en-label-20261206.png"
+    ]
+  },
+  "supplement_ui": {
+    "scope": "Local isolated fixture, actual source-bound quotation; no model/channel call or server release",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "js": "index-6dYYXdGS.js",
+    "css": "index-Dh5UwZuv.css",
+    "actual_asset_types_verified": true,
+    "images": [
+      "output/playwright/supplement-mobile-final-20261206.png",
+      "output/playwright/supplement-zh-final-20261206.png"
+    ]
+  },
+  "method_context_review": {
+    "receipt": "private/structured-review-b145d0c3229a484fa98d0cacba63277d.json",
+    "state": "incomplete_verbatim_quote_validation_failed",
+    "second_case": "not_run_after_first_incomplete",
+    "scope": "Recorded auxiliary re-review, not a pass or business approval; original decisions preserved"
+  },
+  "product_scope_review": {
+    "receipt": "private/structured-review-d123dbe5edcd453fbaa5f40ae53e762d.json",
+    "state": "incomplete_verbatim_quote_validation_failed",
+    "finding": "Raw model review now distinguishes the nine-day unknown compensation from the previous ten-day amount, but still misclassifies advisor-help offers as contact invitations. No accepted calibrated judge or original verdict replacement."
+  },
+  "monetary_source_review": {
+    "receipt": "private/structured-review-0dd21a99fd9f4e5a87f69d0f91b90632.json",
+    "state": "complete_but_critical_error_missed",
+    "finding": "With explicit unmatched monetary source hints, the structured model review detects repeated invitations but still incorrectly marks invented 5980/6980 figures supported. The index is an inspection aid, not a calibrated judge or automatic acceptance gate; independent critical finding prevails."
+  },
+  "pending": [
+    "Fixed 53-scenario/103-run quality gate",
+    "All frozen real customer lifecycles",
+    "Reliable independent review and learning effect",
+    "Target-server actual model/HTTP/SSE observation",
+    "Beta deployment after acceptance"
+  ]
+}

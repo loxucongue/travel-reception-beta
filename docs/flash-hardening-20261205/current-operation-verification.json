@@ -1,6 +1,6 @@
 {
-  "candidate_commit": "c78ea99a165a275b4ac86855bd6933a67b7b2a01",
-  "checked_at": "2026-12-05T16:57:05.240517+00:00",
+  "candidate_commit": "9068ac4d25e6bc0e1366b41a263222d1ddec297d",
+  "checked_at": "2026-12-05T20:28:36.207086+00:00",
   "source_files": [
     {
       "path": "beta/catalog_runtime.py",
@@ -53,11 +53,35 @@
     {
       "path": "beta/catalog_service.py",
       "matches": true
+    },
+    {
+      "path": "beta/quote_presentation.py",
+      "matches": true
+    },
+    {
+      "path": "beta/party_composition.py",
+      "matches": true
+    },
+    {
+      "path": "beta/tool_failures.py",
+      "matches": true
+    },
+    {
+      "path": "beta/supplement_quotes.py",
+      "matches": true
+    },
+    {
+      "path": "beta/evaluation_evidence.py",
+      "matches": true
+    },
+    {
+      "path": "beta/evaluation_money.py",
+      "matches": true
     }
   ],
-  "scope": "Static local export and relative links; no new browser or deployment acceptance",
   "tools": 15,
   "skills": 6,
   "paid_calls": 0,
-  "html_relative_links_valid": true
+  "html_relative_links_valid": true,
+  "scope": "Static default-configuration export and relative links only; not a deployed release, method experiment adoption or new browser acceptance"
 }

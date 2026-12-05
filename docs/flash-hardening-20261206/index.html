@@ -1,7 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash接待改造 · 12月6日增量验收</title><style>body{font:16px/1.75 system-ui,sans-serif;max-width:1040px;margin:40px auto;padding:0 22px;color:#263347;background:#fafbfc}table{border-collapse:collapse;width:100%;background:white}td,th{border:1px solid #d6dde6;padding:12px;text-align:left;vertical-align:top}h1,h2{line-height:1.35}a{color:#1e5aa8}.note{border-left:4px solid #c67d22;padding:12px;background:#fff5e6}</style>
-<h1>Flash接待改造：新增授权后的验证记录</h1><p><strong>后续进展：</strong>报价展示与历史计算失效已实现，又完成27轮完整对话和6个评分校准样例；最终答复仍未达标。累计使用6.47元，剩43.53元。<a href="quote-presentation.html">查看最新结果与剩余任务</a>。以下保留较早阶段记录。</p>
-<p class="note">本批追加上限50元已登记一次。当前支出估算2.82元，剩余47.18元。没有部署、没有发送真实客户消息。完整效果门槛仍未通过。</p>
-<h2>为什么继续改</h2><p>已发现的问题不是简单“没有查资料”：工具正确返回儿童价格不足，模型仍沿用成人表计算家庭中的成人小计；资料未记载的行程又被推断成固定安排。此次分别检验方法、资料组织和工具结果表达，避免同时修改后无法归因。</p>
+<h1>Flash接待改造：新增授权后的验证记录</h1><p class="note"><strong>当前本地代码9068ac4，未部署。</strong>结构化人数绑定、附加费用计算、概览读取与按产品归属的评测证据已实现。最新全量856项回归通过；真实对话的完整介绍与邀联已有局部改善，但尚不稳定。<a href="party-binding.html">最新归因及结果</a> · <a href="cost.json">动态费用快照</a>。</p><p>下方保留较早阶段的试验与当时判断，不能用历史费用或测试数量代替当前状态。新增50元授权仅登记一次，历史费用及未知用量预留保留。</p><h2>为什么继续改</h2><p>已发现的问题不是简单“没有查资料”：工具正确返回儿童价格不足，模型仍沿用成人表计算家庭中的成人小计；资料未记载的行程又被推断成固定安排。此次分别检验方法、资料组织和工具结果表达，避免同时修改后无法归因。</p>
 <table><tr><th>试验</th><th>做了什么</th><th>完整对话结果</th></tr>
 <tr><td>方法候选，10轮</td><td>替换通用咨询和比较方法，保留原资料、权限及计算规则。</td><td>自动评分两组均可接受；独立复核均未通过。英文仍将共有服务说成差异，并出现不合适的指责式表达。未采用。</td></tr>
 <tr><td>价格资料整理，7轮</td><td>18段重复价格问答转为原报价表＋一次包含/不含内容＋带来源条件的房差；原文保留。</td><td>模型开始通过报价工具查询，但仍给出不适用的成人小计。资料整理不能被宣称为效果修复。</td></tr>

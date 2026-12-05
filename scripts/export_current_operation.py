@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from datetime import datetime, timezone
+from html.parser import HTMLParser
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -26,7 +28,8 @@ def main():
     files=['beta/catalog_runtime.py','beta/catalog_release.py','beta/catalog_actions.py',
         'beta/catalog_execution.py','beta/context.py','beta/memory.py','beta/learning.py',
         'beta/evaluation.py','beta/structured.py','beta/worker.py','beta/providers.py','beta/catalog.py',
-        'beta/catalog_service.py','beta/quote_presentation.py']
+        'beta/catalog_service.py','beta/quote_presentation.py','beta/party_composition.py','beta/tool_failures.py',
+        'beta/supplement_quotes.py','beta/evaluation_evidence.py','beta/evaluation_money.py']
     prompt_sources={}
     for filename in ['beta/memory.py','beta/learning.py','beta/evaluation.py','beta/structured.py']:
         source=(ROOT/filename).read_text(encoding='utf8');tree=ast.parse(source)
@@ -52,28 +55,29 @@ def main():
         'handoff':'记录演练交接和必要的对客说明，停止后续自动动作，不发送真实顾问通知。',
         'load_skill':'读取适用接待方法，产品事实仍从产品库查询。',
         'present':'展示推荐、比较、方案、有序图文介绍或本会话报价记录；报价金额和条件由记录填入，客户新消息、需求或日期变化后需重新核对。局部展示由模型选择关联素材，保存实际展示进度。',
-        'quote':'按适用人数、日期和团型计算；参考价格和待确认条件独立显示。',
-        'read_catalog':'读取所需产品/服务事实、适用范围、来源与未知项。',
+        'quote':'当前客户报价绑定已记录的成人/儿童与总人数；独立条件查询用reference并明确不是本组报价。没有适用报价或参考时，结果类型为unpriced，保留缺项，不能当作已知成人部分加未知儿童费用。supplements可按已审核条款ID与数量计算团费加所选费用，核对价格关联、日期、币种与人数；没有计算结果不代表费用为零。计算情形不确认房间或拼房。',
+        'read_catalog':'默认返回概览、可查维度与介绍包；按dimensions取当前问题所需事实，或明确用complete读取全量资料。概览省略内容不代表服务不存在。',
         'read_history':'读取本会话较早原话，不能跨客户查询，也不把旧AI答复当产品依据。',
         'revise_plan':'建立或局部修改参考方案，不等同于订位或承诺组合可售。',
         'schedule_followup':'安排后续评估时机；到期仍由模型判断是否值得跟进。',
         'search_catalog':'从模糊或明确需求寻找目的地、体验、模块、线路和知识候选。',
         'update_communication':'按客户原话记录渠道偏好、拒联和联系方式状态；不会把AI自己发出的邀请记作客户事实。',
-        'update_trip':'保存带客户原话依据的需求、未定信息和更正。',
+        'update_trip':'保存带客户原话依据的需求、未定信息和更正。composition用成人数、儿童数、年龄及房间需求的结构化局部更新，不按年龄推定供应商收费类别。',
         'wait':'结束当前主动动作并等待，不强制追加一句邀联。'}
     assert set(descriptions)==set(tools)
     rows=''.join('<tr><td><code>'+html.escape(name)+'</code></td><td>'+html.escape(descriptions[name])+'</td><td>'+('独立只读，可并行' if item['parallel_read'] else '由会话执行器处理；写入按序校验')+'</td></tr>' for name,item in tools.items())
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>当前接待如何运行</title>
 <style>body{font:16px/1.8 system-ui;background:#f4f6fa;color:#23344a;margin:0}main{max-width:1100px;padding:30px;margin:auto;background:white}h1,h2{line-height:1.45}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d4deea;padding:10px;vertical-align:top;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:16px;font-size:13px}details{margin:15px 0}summary{cursor:pointer;font-weight:600}aside{background:#fff3d6;padding:16px}a{color:#165ca5}@media(max-width:700px){main{padding:16px}table{display:block;overflow:auto}}</style><main>
-<h1>当前AI如何接待：一个主循环，按需调用能力</h1><p>2026-12-05 · 当前本地Beta候选说明。不是线上已部署版本，也不是Flash效果已通过的证明。</p>
+<h1>当前AI如何接待：一个主循环，按需调用能力</h1><p>2026-12-06 · 当前本地Beta候选说明。不是线上已部署版本，也不是Flash效果已通过的证明。</p>
 <aside>主接待、摘要、学习、评分均限定DeepSeek Flash。项目宪法与部署规范是开发约束，不整篇注入对客提示。模拟测试只验证执行，真实模型效果须另行验收。</aside>
+<p>下方导出的是当前代码的默认配置。方法实验分别冻结自己的配置与对话，没有自动替换默认方法；完整介绍与附加费用方法的对照结果见<a href="../flash-hardening-20261206/party-binding.html">12月6日实验报告</a>。</p>
 <h2>用一位客户串起来</h2><p>以下是解释实现方式的示例路径，不是已经通过的真实对话：客户说“想了解桃花11日，我们两位，日期还没定”。</p>
 <ol><li><strong>保存原话并建立本轮任务。</strong>保留消息ID、会话版本与发布版本。客户补话或顾问接管后，旧执行结果必须重新核对权限和版本。</li>
 <li><strong>准备Flash输入。</strong>组合身份与目标、服务模式、有效规则、基础技能、最近对话、带来源的需求、已展示与联系方式状态，以及仍适用的已查资料。不会先让另一个模型固定分类一遍。</li>
 <li><strong>Flash决定下一步。</strong>它可以直接回答，也可以查桃花11日详情。需要额外接待方法时调用load_skill；不要求每条消息先加载全部技能。成功调用工具后，同一版本配置中与该工具关联的方法也会进入下一轮上下文：例如日期计算带入规划方法，提醒区分日历时长、门到门时间与客户实际请假。这由模型的工具选择带动，不根据客户关键词判定场景。</li>
 <li><strong>程序执行模型选择的能力。</strong>read_catalog返回资料、适用范围与未知项；若需要了解日期区间报价，quote按配置计算。日期未定保持未定，不替客户选一天。</li>
 <li><strong>Flash读工具结果后继续判断。</strong>确实需要完整介绍时选择present的introduction；程序按顺序展示图文并保存完成进度。仅询价或比较时，模型可先回答局部问题。</li>
-<li><strong>继续咨询与邀联。</strong>模型结合问题、顾虑和已邀请记录，说明可提供的具体帮助，判断是否邀请联系方式。拒绝换平台后仍可正常回答。推荐线路不是报名，提供联系方式也不是已经加上好友。</li>
+<li><strong>继续咨询与邀联。</strong>模型结合问题、顾虑和真实沟通历史，说明可提供的具体帮助，判断是否邀请联系方式。普通文字邀请目前仍依靠对话原文识别，没有可靠的独立邀请完成字段；重复邀联仍是未通过项。拒绝换平台后仍可正常回答。推荐线路不是报名，提供联系方式也不是已经加上好友。</li>
 <li><strong>保存已完成结果。</strong>更新需求须引用客户原话；回答和工具执行分别记录。长对话摘要放后台，客户已更正导致版本变化时，过期摘要不能覆盖新状态。</li></ol>
 <p>模型调用次数随任务变化：可以一次直接答复，也可能查资料后再调用一次，复杂任务可继续调用工具。没有固定“第一次分类、第二次回答”的流水线。记录输入、输出、工具、依据及必要说明，不要求保存完整内部思考过程。</p>
 <p>quote在人数、儿童或团型未定时可返回带适用条件的价格档位，不替客户填确定值、不计算虚假的客户总价。只有条件齐全时才做对应计算。模型仍可能转述错误，工具正确不等于最终答案正确。</p><h2>上下文如何保存和压缩</h2><table><tr><th>内容</th><th>当前处理</th></tr>
@@ -96,6 +100,20 @@ def main():
 <p><a href="current-operation.json">机器可读配置、完整契约与源码哈希</a> · <a href="../flash-hardening-plan-20261204.html">阶段计划</a> · <a href="observation-final.json">本地30分钟运行证据</a></p></main></html>'''
     (output/'current-operation.html').write_text(page,encoding='utf8')
     assert set(tools)==set(cfg['tools']) and len(document['static_system_prompts'])==len(cfg['modes'])
+    class Links(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            if tag!='a':return
+            href=dict(attrs).get('href','')
+            if href and not href.startswith(('http:','https:','#')):
+                assert (output/href.split('#')[0]).is_file(),href
+    Links().feed(page)
+    checks=[{'path':f,'matches':hashlib.sha256((ROOT/f).read_bytes()).hexdigest()==sha}
+            for f,sha in document['source_files'].items()]
+    assert all(c['matches'] for c in checks)
+    verification={'candidate_commit':document['source_commit'],'checked_at':datetime.now(timezone.utc).isoformat(),
+        'source_files':checks,'tools':len(tools),'skills':len(cfg['skills']),'paid_calls':0,
+        'html_relative_links_valid':True,'scope':'Static default-configuration export and relative links only; not a deployed release, method experiment adoption or new browser acceptance'}
+    (output/'current-operation-verification.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps({'tools':len(tools),'skills':len(cfg['skills']),'scoped_methods':len(cfg.get('scoped_methods',{})),
         'paid_calls':0,'output':str(output/'current-operation.html')},ensure_ascii=False))
 

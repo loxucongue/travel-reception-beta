@@ -1,0 +1,68 @@
+{
+  "scope": "Offline character counts after existing lossless projection; not provider tokens, response quality or speed acceptance. Snapshot uses default lifecycle data, not diagnostic price normalization.",
+  "items": [
+    {
+      "product_id": "peach_11d_2027",
+      "complete_chars": 60445,
+      "overview_chars": 9938,
+      "dimensions": 40,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "complete_chars": 55385,
+      "overview_chars": 9688,
+      "dimensions": 37,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "tibet_essence_8d",
+      "complete_chars": 62771,
+      "overview_chars": 9557,
+      "dimensions": 30,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "tibet_linzhi_8d",
+      "complete_chars": 57348,
+      "overview_chars": 9438,
+      "dimensions": 29,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "tibet_overview_10d",
+      "complete_chars": 73647,
+      "overview_chars": 9666,
+      "dimensions": 32,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "tibet_winter_8d",
+      "complete_chars": 47625,
+      "overview_chars": 9406,
+      "dimensions": 30,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "complete_chars": 79502,
+      "overview_chars": 10570,
+      "dimensions": 60,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "beijing_micro_5d",
+      "complete_chars": 104621,
+      "overview_chars": 11064,
+      "dimensions": 76,
+      "introduction_packages": 1
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "complete_chars": 111006,
+      "overview_chars": 11138,
+      "dimensions": 87,
+      "introduction_packages": 1
+    }
+  ]
+}

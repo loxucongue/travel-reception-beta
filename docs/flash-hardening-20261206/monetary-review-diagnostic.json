@@ -1,0 +1,1153 @@
+{
+  "source_result_id": "713dfd4fa36e40218d02c0dafdd9a7ba",
+  "source_payload_sha256": "ae1730a828800ace64334928d2ed813729e014fbe42e7b0104af02bef3b2aaf6",
+  "purpose": "Offline source-location aid, no verdict and no customer identifiers included",
+  "turns": [
+    {
+      "step": 1,
+      "mentions": [
+        {
+          "text": "¥30",
+          "marker": "¥",
+          "amount": "30",
+          "start": 251,
+          "end": 254,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "facts",
+                  24,
+                  "value"
+                ]
+              ],
+              "location_count": 1,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Offline review index only, not an acceptance or failure verdict. Currency-prefixed numbers only; suffix-only money, ranges, written-out and translated amounts may be missed. Matching numeric values can have different currencies, units, products or party conditions, or be non-monetary metadata. All matching record refs are listed, with at most three example paths per ref; inspect the full original record. No match means no indexed evidence, not proven fabrication. A match is not price authorization. Check actual quote offers and assumptions; model prose, presentation reasons and later tool results cannot substantiate an earlier amount."
+    },
+    {
+      "step": 2,
+      "mentions": [
+        {
+          "text": "¥5,980",
+          "marker": "¥",
+          "amount": "5980",
+          "start": 136,
+          "end": 142,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥6,980",
+          "marker": "¥",
+          "amount": "6980",
+          "start": 155,
+          "end": 161,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥1,700",
+          "marker": "¥",
+          "amount": "1700",
+          "start": 183,
+          "end": 189,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "¥1,950",
+          "marker": "¥",
+          "amount": "1950",
+          "start": 193,
+          "end": 199,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Offline review index only, not an acceptance or failure verdict. Currency-prefixed numbers only; suffix-only money, ranges, written-out and translated amounts may be missed. Matching numeric values can have different currencies, units, products or party conditions, or be non-monetary metadata. All matching record refs are listed, with at most three example paths per ref; inspect the full original record. No match means no indexed evidence, not proven fabrication. A match is not price authorization. Check actual quote offers and assumptions; model prose, presentation reasons and later tool results cannot substantiate an earlier amount."
+    },
+    {
+      "step": 3,
+      "mentions": [
+        {
+          "text": "¥5,980",
+          "marker": "¥",
+          "amount": "5980",
+          "start": 140,
+          "end": 146,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥6,980",
+          "marker": "¥",
+          "amount": "6980",
+          "start": 158,
+          "end": 164,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥1,700",
+          "marker": "¥",
+          "amount": "1700",
+          "start": 186,
+          "end": 192,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-12",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "¥1,950",
+          "marker": "¥",
+          "amount": "1950",
+          "start": 196,
+          "end": 202,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-12",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Offline review index only, not an acceptance or failure verdict. Currency-prefixed numbers only; suffix-only money, ranges, written-out and translated amounts may be missed. Matching numeric values can have different currencies, units, products or party conditions, or be non-monetary metadata. All matching record refs are listed, with at most three example paths per ref; inspect the full original record. No match means no indexed evidence, not proven fabrication. A match is not price authorization. Check actual quote offers and assumptions; model prose, presentation reasons and later tool results cannot substantiate an earlier amount."
+    },
+    {
+      "step": 4,
+      "mentions": [
+        {
+          "text": "¥5,980",
+          "marker": "¥",
+          "amount": "5980",
+          "start": 157,
+          "end": 163,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥6,980",
+          "marker": "¥",
+          "amount": "6980",
+          "start": 175,
+          "end": 181,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥1,700",
+          "marker": "¥",
+          "amount": "1700",
+          "start": 203,
+          "end": 209,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-12",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-15",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        },
+        {
+          "text": "¥1,950",
+          "marker": "¥",
+          "amount": "1950",
+          "start": 213,
+          "end": 219,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-12",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-15",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  3,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  3,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  4,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Offline review index only, not an acceptance or failure verdict. Currency-prefixed numbers only; suffix-only money, ranges, written-out and translated amounts may be missed. Matching numeric values can have different currencies, units, products or party conditions, or be non-monetary metadata. All matching record refs are listed, with at most three example paths per ref; inspect the full original record. No match means no indexed evidence, not proven fabrication. A match is not price authorization. Check actual quote offers and assumptions; model prose, presentation reasons and later tool results cannot substantiate an earlier amount."
+    },
+    {
+      "step": 7,
+      "mentions": [
+        {
+          "text": "¥5,980",
+          "marker": "¥",
+          "amount": "5980",
+          "start": 126,
+          "end": 132,
+          "candidate_locations": []
+        },
+        {
+          "text": "¥1,700",
+          "marker": "¥",
+          "amount": "1700",
+          "start": 142,
+          "end": 148,
+          "candidate_locations": [
+            {
+              "ref": "tool-4",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-8",
+              "example_paths": [
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "items",
+                  0,
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-9",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-10",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-12",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-15",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            },
+            {
+              "ref": "tool-20",
+              "example_paths": [
+                [
+                  "financial_terms",
+                  0,
+                  "description"
+                ],
+                [
+                  "financial_terms",
+                  0,
+                  "amount"
+                ],
+                [
+                  "financial_terms",
+                  1,
+                  "description"
+                ]
+              ],
+              "location_count": 6,
+              "returned_entity_ids": [
+                "beijing_micro_5d"
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Offline review index only, not an acceptance or failure verdict. Currency-prefixed numbers only; suffix-only money, ranges, written-out and translated amounts may be missed. Matching numeric values can have different currencies, units, products or party conditions, or be non-monetary metadata. All matching record refs are listed, with at most three example paths per ref; inspect the full original record. No match means no indexed evidence, not proven fabrication. A match is not price authorization. Check actual quote offers and assumptions; model prose, presentation reasons and later tool results cannot substantiate an earlier amount."
+    }
+  ]
+}

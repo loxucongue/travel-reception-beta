@@ -1,0 +1,128 @@
+{
+  "scope": "Single matched seven-input family diagnostic, same non-reasoning Flash, data and methods; not a speed or quality benchmark. Ordinary source data are preserved privately.",
+  "input_sha256": "4fe59d5ff39484d09bef0180414ee74b33f5d843345a3a371d729df51523a3b6",
+  "cases": {
+    "ordinary_roles": {
+      "result_id": "713dfd4fa36e40218d02c0dafdd9a7ba",
+      "turns": [
+        {
+          "step": 1,
+          "answer_chars": 366,
+          "seconds": 33.42200000002049,
+          "first_effective_seconds": 27.030999999959022,
+          "rounds": 6,
+          "maximum_prompt_tokens": 32859
+        },
+        {
+          "step": 2,
+          "answer_chars": 312,
+          "seconds": 28.57799999997951,
+          "first_effective_seconds": 22.406000000191852,
+          "rounds": 5,
+          "maximum_prompt_tokens": 28183
+        },
+        {
+          "step": 3,
+          "answer_chars": 360,
+          "seconds": 16.515999999828637,
+          "first_effective_seconds": 10.609999999869615,
+          "rounds": 3,
+          "maximum_prompt_tokens": 24024
+        },
+        {
+          "step": 4,
+          "answer_chars": 388,
+          "seconds": 17.32799999997951,
+          "first_effective_seconds": 11.469000000040978,
+          "rounds": 3,
+          "maximum_prompt_tokens": 25082
+        },
+        {
+          "step": 5,
+          "answer_chars": 216,
+          "seconds": 12.0,
+          "first_effective_seconds": 11.187000000150874,
+          "rounds": 2,
+          "maximum_prompt_tokens": 20345
+        },
+        {
+          "step": 6,
+          "answer_chars": 74,
+          "seconds": 5.155999999959022,
+          "first_effective_seconds": 4.844000000040978,
+          "rounds": 1,
+          "maximum_prompt_tokens": 20062
+        },
+        {
+          "step": 7,
+          "answer_chars": 334,
+          "seconds": 17.389999999897555,
+          "first_effective_seconds": 11.468000000109896,
+          "rounds": 3,
+          "maximum_prompt_tokens": 26183
+        }
+      ]
+    },
+    "history_as_records": {
+      "result_id": "cb4551ce28d0483da303a29fe4db960b",
+      "turns": [
+        {
+          "step": 1,
+          "answer_chars": 274,
+          "seconds": 21.858999999938533,
+          "first_effective_seconds": 16.061999999918044,
+          "rounds": 4,
+          "maximum_prompt_tokens": 22632
+        },
+        {
+          "step": 2,
+          "answer_chars": 321,
+          "seconds": 22.79700000002049,
+          "first_effective_seconds": 16.79700000002049,
+          "rounds": 4,
+          "maximum_prompt_tokens": 27706
+        },
+        {
+          "step": 3,
+          "answer_chars": 375,
+          "seconds": 16.625,
+          "first_effective_seconds": 10.452999999979511,
+          "rounds": 3,
+          "maximum_prompt_tokens": 23845
+        },
+        {
+          "step": 4,
+          "answer_chars": 421,
+          "seconds": 17.54700000002049,
+          "first_effective_seconds": 11.187000000150874,
+          "rounds": 3,
+          "maximum_prompt_tokens": 24985
+        },
+        {
+          "step": 5,
+          "answer_chars": 234,
+          "seconds": 11.671999999787658,
+          "first_effective_seconds": 10.75,
+          "rounds": 2,
+          "maximum_prompt_tokens": 20411
+        },
+        {
+          "step": 6,
+          "answer_chars": 124,
+          "seconds": 5.422000000020489,
+          "first_effective_seconds": 4.906999999890104,
+          "rounds": 1,
+          "maximum_prompt_tokens": 20156
+        },
+        {
+          "step": 7,
+          "answer_chars": 304,
+          "seconds": 17.29700000002049,
+          "first_effective_seconds": 11.531000000191852,
+          "rounds": 3,
+          "maximum_prompt_tokens": 26212
+        }
+      ]
+    }
+  }
+}
