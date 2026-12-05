@@ -1,0 +1,39 @@
+{
+  "scope": "Local isolated synthetic browser verification; no remote deployment or customer contact",
+  "origin": "http://127.0.0.1:8036/__reception_beta/",
+  "login": "synthetic admin, login and authenticated reload passed",
+  "checks": {
+    "adult_zh": "3 adults: source CNY5780 per person / reference total17340 and conditions visible",
+    "family_en": "No applicable quotation; no numeric family/component amount generated",
+    "unknown_party_en": "Conditional source bands visible; no customer total",
+    "mobile": {
+      "viewport_width": 390,
+      "document_scroll_width": 375,
+      "horizontal_overflow": false
+    },
+    "assets": [
+      {
+        "file": "index-BxoYYxiE.js",
+        "status": 200,
+        "content_type": "application/javascript",
+        "html_fallback": false
+      },
+      {
+        "file": "index-Dh5UwZuv.css",
+        "status": 200,
+        "content_type": "text/css; charset=utf-8",
+        "html_fallback": false
+      }
+    ]
+  },
+  "limitations": [
+    "Source clauses remain in original Chinese on English-labelled cards; no full translation claim.",
+    "The rehearsal UI contains operator tool traces as well as selected presentation cards.",
+    "Initial unauthenticated /api/me returned expected401; authenticated reload had no console errors.",
+    "Existing nested chat scrolling retained; no claim of full UI redesign."
+  ],
+  "artifacts": {
+    "output/playwright/quote-family-en-mobile-card-20261206.png": "88844646e8003684516a1df43c8c159b8ecfc7c7477765649ffafe65d7303b54",
+    "output/playwright/quote-family-en-desktop-20261206.png": "9b783e5b83779e917316f2792cfce8011aebda68430ac214daf46ce976d31f22"
+  }
+}

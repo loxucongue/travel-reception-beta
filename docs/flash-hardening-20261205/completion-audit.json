@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T16:57:05.240517+00:00",
+  "checked_at": "2026-12-05T17:46:45.384475+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "c78ea99a165a275b4ac86855bd6933a67b7b2a01",
+  "local_candidate_commit": "31a03b6",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -174,5 +174,14 @@
   "latest_bundle_retest": "bundle-retest.json",
   "latest_partial_itinerary_retest": "partial-itinerary-retest.json",
   "latest_module_schedule_retest": "module-schedule-retest.json",
-  "latest_incremental_review": "../flash-hardening-20261206/diagnostic-review.json"
+  "latest_incremental_review": "../flash-hardening-20261206/diagnostic-review.json",
+  "latest_stage": {
+    "report": "../flash-hardening-20261206/quote-presentation.html",
+    "program_tests": 814,
+    "customer_steps_retested": 27,
+    "judge_calibration_cases": 6,
+    "semantic_pass": false,
+    "deployed": false,
+    "remaining_additional_budget_cny": 43.52636656
+  }
 }

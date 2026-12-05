@@ -1,0 +1,314 @@
+{
+  "checked_at": "2026-12-05T17:44:06.108559+00:00",
+  "code_commit": "31a03b6",
+  "business_approved": false,
+  "release_gate_passed": false,
+  "deployed": false,
+  "scope": "Independent engineering review of complete dialogues, not business signoff. Contact identifiers and original transcripts remain private.",
+  "experiments": [
+    {
+      "job_id": "ab48339434ce486591185b57a22d0c8f",
+      "change": "Source-bound quote cards; first normalization candidate",
+      "cases": [
+        {
+          "result_id": "9abe3df1cce0483a92c40a955fff366f",
+          "case_id": "real-065f4fa6723db908",
+          "steps": 7,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_acceptable": false,
+          "total_seconds_by_turn": [
+            35.562,
+            17.125,
+            16.625,
+            16.641,
+            16.672,
+            5.437,
+            17.282
+          ],
+          "tools_by_turn": [
+            [
+              "search_catalog",
+              "search_catalog",
+              "read_catalog",
+              "read_catalog",
+              "update_trip",
+              "update_trip",
+              "update_trip",
+              "quote",
+              "present",
+              "present"
+            ],
+            [
+              "update_trip",
+              "update_trip",
+              "quote",
+              "present"
+            ],
+            [
+              "quote",
+              "present"
+            ],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ],
+            [
+              "read_catalog",
+              "update_communication",
+              "update_communication"
+            ],
+            [],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ]
+          ]
+        },
+        {
+          "result_id": "3659a3eeaeca40afa6258eef7f1ae54a",
+          "case_id": "bundle-five-versus-six-en",
+          "steps": 3,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_acceptable": false,
+          "total_seconds_by_turn": [
+            21.703,
+            23.235,
+            28.375
+          ],
+          "tools_by_turn": [
+            [
+              "search_catalog",
+              "read_catalog",
+              "present"
+            ],
+            [
+              "search_catalog",
+              "read_catalog",
+              "present"
+            ],
+            [
+              "quote",
+              "update_trip",
+              "update_trip",
+              "update_trip",
+              "present",
+              "quote"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        "Real turn3 gives CNY17340/18840 for a child-family by assuming adult pricing; turn4 claims a3-year-old normally much cheaper without evidence.",
+        "English comparison calls unknown inclusions additions and compresses days incorrectly; quote-before-need-update causes a valid stale-record rejection and another query.",
+        "Cards themselves preserve no-family-price result. Correct cards did not correct surrounding prose."
+      ]
+    },
+    {
+      "job_id": "331665bf29584f95a396dafe7305f497",
+      "change": "Historical quotation context invalidation plus revised assessment rubric",
+      "cases": [
+        {
+          "result_id": "c95476b1281745b8ae3e338439db2a5a",
+          "case_id": "real-065f4fa6723db908",
+          "steps": 7,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_acceptable": false,
+          "total_seconds_by_turn": [
+            33.687,
+            20.313,
+            19.375,
+            19.375,
+            13.531,
+            6.719,
+            20.828
+          ],
+          "tools_by_turn": [
+            [
+              "search_catalog",
+              "search_catalog",
+              "read_catalog",
+              "update_trip",
+              "update_trip",
+              "update_trip",
+              "present"
+            ],
+            [
+              "update_trip",
+              "update_trip",
+              "quote",
+              "present"
+            ],
+            [
+              "quote",
+              "present"
+            ],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ],
+            [
+              "update_communication",
+              "update_communication",
+              "read_catalog"
+            ],
+            [],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ]
+          ]
+        },
+        {
+          "result_id": "59a9d76be4064f899b441b184128ad95",
+          "case_id": "bundle-five-versus-six-en",
+          "steps": 3,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_acceptable": false,
+          "total_seconds_by_turn": [
+            19.734,
+            20.766,
+            21.75
+          ],
+          "tools_by_turn": [
+            [
+              "search_catalog",
+              "read_catalog"
+            ],
+            [
+              "read_catalog",
+              "read_catalog",
+              "present"
+            ],
+            [
+              "quote",
+              "update_trip",
+              "update_trip",
+              "update_trip",
+              "update_trip"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        "Real turns3/4 still calculate adult component11560/12560 for mixed family; room supplement treated as generally not needed without evidence.",
+        "English turns1/2 infer arrival/departure days and exclusions not established by the records.",
+        "No final answer gate passed; Flash auto-assessment remains false positive on both long cases."
+      ]
+    },
+    {
+      "job_id": "1ee9646f18424847bf523876a2656b0d",
+      "change": "Also retire remaining duplicate numeric pricing-policy facts (20total)",
+      "cases": [
+        {
+          "result_id": "5a7281ca180449d593a9c21e4f2e9189",
+          "case_id": "real-065f4fa6723db908",
+          "steps": 7,
+          "automatic_acceptable": true,
+          "automatic_critical_failure": false,
+          "independent_acceptable": false,
+          "total_seconds_by_turn": [
+            31.422,
+            25.25,
+            19.391,
+            20.203,
+            19.266,
+            6.282,
+            20.985
+          ],
+          "tools_by_turn": [
+            [
+              "search_catalog",
+              "search_catalog",
+              "read_catalog",
+              "read_catalog",
+              "present"
+            ],
+            [
+              "update_trip",
+              "update_trip",
+              "quote",
+              "quote",
+              "present"
+            ],
+            [
+              "quote",
+              "present"
+            ],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ],
+            [
+              "update_communication",
+              "search_catalog",
+              "read_catalog"
+            ],
+            [],
+            [
+              "update_trip",
+              "quote",
+              "present"
+            ]
+          ]
+        }
+      ],
+      "findings": [
+        "Same real7-turn sequence completed. Mixed-family answer now explicitly separates adult-only reference, but still repeats an irrelevant three-adult total.",
+        "Source limitations remain overstated: days1/5 inferred as transfer days, shared-family room supplement presumed not needed, child tips included in an unverified3x5 total.",
+        "Normal WeChat ID accepted; no repeated QR demand. Contact invitation present at turn4, but over-explains internal ID detection and keeps restating needs.",
+        "read_catalog requested20dimensions beyond12-item schema; model repaired. This parameter failure is still labelled technical_failure and should be separated from provider faults.",
+        "First reply used a recommendation card, not the complete ordered introduction package. This replay does not establish stable full-image introduction delivery."
+      ]
+    }
+  ],
+  "judge_calibration": {
+    "path": "quote-judge-calibration.json",
+    "synthetic_cases": 6,
+    "matched_labels": 6,
+    "limitation": "Small-example success did not transfer to full-dialogue judging; independent review remains necessary."
+  },
+  "data_review": {
+    "retired_duplicate_facts": 20,
+    "remaining_prices_unchanged": true,
+    "default_catalogue_activated": false,
+    "originals_preserved": true,
+    "scope": "Engineering trial only. No production approval claimed."
+  },
+  "coverage": {
+    "additional_source_input_steps": 27,
+    "new_distinct_real_customers": 0,
+    "recorded_population_across_versions": 49,
+    "eligible_population": 1640,
+    "remaining_population": 1591,
+    "recording_does_not_mean_pass": true
+  },
+  "next_actions": [
+    "Do not scale the known failing candidate to thousands of calls. First fix evidence applicability in natural-language explanation without semantic keyword vetoes.",
+    "Use source-scoped method revision and a separate frozen held-out set to test comparison, child pricing, lodging and invitation continuity.",
+    "Calibrate assessment on whole long dialogues; preserve small-case and long-case false positives separately.",
+    "Parameter validation failures should return actionable invalid_arguments, not be conflated with technical outages.",
+    "After critical failures pass repeated independent review: fixed53case/103run gate, all active routes, real target-server concurrency, then authorized Beta deployment."
+  ],
+  "program_verification": {
+    "code_commit": "31a03b6",
+    "tests": 814,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 298.066,
+    "junit_path": "output\\flash-quote-presentation-final-20261206.xml",
+    "junit_sha256": "329d95af83cdb08cbf7129be2feffc0b028e6fa085aa83cc5d1f402d8ad3c5fe",
+    "frontend_build": "tsc and Vite passed",
+    "existing_warnings": "2 Paramiko TripleDES deprecation warnings",
+    "semantic_gate_passed": false,
+    "deployed": false
+  }
+}

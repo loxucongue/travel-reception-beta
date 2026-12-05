@@ -26,7 +26,7 @@ def main():
     files=['beta/catalog_runtime.py','beta/catalog_release.py','beta/catalog_actions.py',
         'beta/catalog_execution.py','beta/context.py','beta/memory.py','beta/learning.py',
         'beta/evaluation.py','beta/structured.py','beta/worker.py','beta/providers.py','beta/catalog.py',
-        'beta/catalog_service.py']
+        'beta/catalog_service.py','beta/quote_presentation.py']
     prompt_sources={}
     for filename in ['beta/memory.py','beta/learning.py','beta/evaluation.py','beta/structured.py']:
         source=(ROOT/filename).read_text(encoding='utf8');tree=ast.parse(source)
@@ -51,7 +51,7 @@ def main():
         'compare_options':'比较客户关注的差异，分别返回共有、不同和未知资料。',
         'handoff':'记录演练交接和必要的对客说明，停止后续自动动作，不发送真实顾问通知。',
         'load_skill':'读取适用接待方法，产品事实仍从产品库查询。',
-        'present':'展示推荐、比较、方案或有序图文介绍；局部展示由模型显式选择产品关联素材，默认不附整套图库；保存实际展示进度。',
+        'present':'展示推荐、比较、方案、有序图文介绍或本会话报价记录；报价金额和条件由记录填入，客户新消息、需求或日期变化后需重新核对。局部展示由模型选择关联素材，保存实际展示进度。',
         'quote':'按适用人数、日期和团型计算；参考价格和待确认条件独立显示。',
         'read_catalog':'读取所需产品/服务事实、适用范围、来源与未知项。',
         'read_history':'读取本会话较早原话，不能跨客户查询，也不把旧AI答复当产品依据。',

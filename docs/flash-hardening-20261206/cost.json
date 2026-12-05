@@ -1,16 +1,17 @@
 {
+  "checked_at": "2026-12-05T17:45:19.219989+00:00",
   "authorization_id": "real-lifecycle-20261206-additional-50",
   "cap_cny": 50,
-  "used_and_reserved_cny": 2.821198479999964,
-  "remaining_cny": 47.17880152000001,
-  "settled_estimate_cny": 2.821198479999999,
+  "used_and_reserved_cny": 6.473633439999901,
+  "remaining_cny": 43.5263665600001,
+  "settled_estimate_cny": 6.4736334399999995,
   "unknown_usage_reservations_cny": 0,
-  "requests": 76,
+  "requests": 173,
   "models": [
     "deepseek-flash"
   ],
   "reconciles": true,
   "running_jobs": [],
   "historical_costs_preserved": true,
-  "scope": "Configured rates, not provider invoice; historical unknown reserves remain in the cumulative baseline."
+  "scope": "Configured upper-bound rates with reported usage, not provider invoice. Historical unknown reservations retained in cumulative baseline; no new authorization created."
 }

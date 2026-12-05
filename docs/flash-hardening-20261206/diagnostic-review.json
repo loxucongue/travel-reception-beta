@@ -75,18 +75,24 @@
     }
   ],
   "latest_program_verification": {
-    "candidate_full_tests": 799,
-    "candidate_commit": "48c4a15",
-    "junit_path": "output/flash-pricing-scope-20261206.xml",
-    "junit_sha256": "874acc11710bf69a6ccb633763a1f71c7f0f5d11e1971569426beab19f07d01d",
+    "code_commit": "31a03b6",
+    "tests": 814,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 298.066,
+    "junit_path": "output\\flash-quote-presentation-final-20261206.xml",
+    "junit_sha256": "329d95af83cdb08cbf7129be2feffc0b028e6fa085aa83cc5d1f402d8ad3c5fe",
+    "frontend_build": "tsc and Vite passed",
+    "existing_warnings": "2 Paramiko TripleDES deprecation warnings",
     "semantic_gate_passed": false,
-    "post_revert_related_tests": 43
+    "deployed": false
   },
-  "next_step": "Prototype source-bound quote presentation through the generic present capability; preserve model choice, verify source call ownership/revision/date and render amount/scope from the calculation record. Then evaluate whether final prose remains accurate. Cards do not by themselves guarantee correct prose.",
+  "next_step": "Quote display implemented but final-language evidence applicability still fails. See quote-presentation-review.json for three full-dialogue retests and remaining work; no release.",
   "real_population": {
     "distinct_recorded_across_versions": 49,
     "eligible_source_sequences": 1640,
     "not_recorded": 1591,
     "note": "This batch reruns a previously recorded real tape; new synthetic case does not increase real-customer coverage. Recording is not a quality pass."
-  }
+  },
+  "latest_followup": "quote-presentation-review.json"
 }
