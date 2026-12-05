@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
 from beta.domain import TravelDateChoices, TravelDateWindow
+from beta.party_composition import PartyComposition
 
 
 class Arguments(BaseModel):
@@ -54,6 +55,7 @@ class PriceAcknowledgement(Arguments):
 
 class Quote(Arguments):
     product_id: str
+    query_scope: Literal['current_trip','reference'] = Field('current_trip', description='current_trip binds known party/child counts from saved customer needs; save those needs first and omit redundant count parameters. reference queries a deliberately different example, clearly separate from this customer price; it cannot establish a component fare for their party.')
     departure: str = ''
     departure_window: TravelDateWindow | None = Field(None,
         description='Inclusive query interval when a month or period is known but the exact day is undecided. Use instead of departure; e.g. September 2027 is start 2027-09-01, end 2027-09-30. This filters reference fares and calculates eligible dates, never selects a day. If the year is unknown, keep a queried year explicitly conditional in the answer.')
@@ -143,7 +145,8 @@ class CheckPlan(Arguments):
 class UpdateTrip(Arguments):
     field: TripField
     topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
-    value: Any = Field(None, description='For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count: do not select an endpoint for memory or a definitive quote. A conditional price example must be labelled as an assumption, not a confirmed need. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. Other fields retain the sourced value as valid JSON: quote text as a JSON string (e.g. "2 adults and one child aged 6"), or use a JSON object for structured details. The supporting quote identifies evidence; it does not substitute for value. Known/inferred require a non-null value; undecided/declined may be null.')
+    value: Any = Field(None, description='For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.')
+    party_composition: PartyComposition | None = Field(None, description='For composition only, instead of value: patch customer-stated adults, children, child_ages or room_request. Omit unchanged components to retain them and their sources; explicit null clears a component. Record adults/children from the customer, never infer adult-only from silence or age thresholds. Qualitative family/solo is travel_party; private/shared purchase is service_mode. Room requests do not establish included bedding or a fee exemption.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Exact supporting words from source_id, interpreted in context. A generic acknowledgement does not establish assumptions from your own previous answer.')
@@ -151,6 +154,10 @@ class UpdateTrip(Arguments):
 
     @model_validator(mode='after')
     def recorded_value(self):
+        if self.party_composition is not None and (self.field!='composition' or self.value is not None or not self.party_composition.model_fields_set):
+            raise ValueError('party_composition is a nonempty patch for composition only and replaces value')
+        if self.field=='composition' and self.value is not None:
+            raise ValueError('Use typed party_composition for counts, ages and room requests')
         if self.date_choices is not None:
             if self.field!='dates' or self.value is not None:
                 raise ValueError('date_choices is for dates only and replaces value')
@@ -158,7 +165,7 @@ class UpdateTrip(Arguments):
                 raise ValueError('Declined date disclosure cannot contain alternatives')
             if self.state=='known' and len(self.date_choices.alternatives)>1:
                 raise ValueError('Multiple departure alternatives remain undecided or inferred')
-        if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None:
+        if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None and self.party_composition is None:
             raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
         return self
 
@@ -211,7 +218,7 @@ CONTRACTS = {
     'handoff': (Handoff, 'Record a rehearsal handoff with an optional substantive customer reply; no messages to real advisors. Missing catalogue details alone do not require ending the consultation.'),
     'wait': (Reason, 'For proactive or authenticated advisor-supplement evaluations: wait when there is no useful new contribution. Not a substitute for answering an inbound customer question.'),
 }
-PURE_READS = {'search_catalog', 'read_catalog', 'compare_options', 'quote', 'load_skill', 'calculate_dates'}
+PURE_READS = {'search_catalog', 'read_catalog', 'compare_options', 'load_skill', 'calculate_dates'}
 
 
 def schemas(enabled):
@@ -267,6 +274,7 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
         # User/model arguments never authorize a prerequisite. Only the
         # conversation executor can supply source-validated tokens.
         args.pop('acknowledgements')
+        args.pop('query_scope')
         return {**service.quote(**args,verified_acknowledgements=verified_acknowledgements),'source_as_of':service.today.isoformat()}
     readers={'search_catalog':service.search,'read_catalog':service.read,
              'compare_options':service.compare,'quote':service.quote}

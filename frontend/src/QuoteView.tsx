@@ -7,6 +7,7 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
  return <section aria-label={t('报价资料','Quotation evidence')}>
  <p>{t('以下金额与条件直接来自报价记录；不代表预订确认。','Amounts and conditions come directly from the quotation record; no booking is confirmed.')}</p>
+ {r?.party_context?.query_scope==='reference'&&<p role="note"><strong>{t('独立条件示例，并非您的同行组合报价，也不能作为您这组的成人或儿童分项价。','Separate illustrative scenario, not a quote or an adult/child component price for your party.')}</strong></p>}
  {!count&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
  {r?.offers?.map((o:any)=><section key={o.offer_id}>
  <h4>{o.reference_only?t('有条件团费参考','Conditional fare reference'):t('指定日期团费','Fare for the queried date')}</h4>

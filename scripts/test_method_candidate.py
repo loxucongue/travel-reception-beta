@@ -16,15 +16,18 @@ from scripts import lifecycle_catalog as catalog_module
 
 
 async def main(args):
-    path = ROOT / 'docs/flash-hardening-20261206/method-candidate.json'
+    path = (args.method_file or ROOT / 'docs/flash-hardening-20261206/method-candidate.json').resolve()
     candidate = json.loads(path.read_text(encoding='utf8'))
     if not candidate['trial_only'] or candidate['business_approved']:
         raise ValueError('Diagnostic candidate only')
     source_path = ROOT / 'private/lifecycle-20261202/replay-candidates-private.json'
     source = json.loads(source_path.read_text(encoding='utf8'))
-    original = next(c for c in population(source) if c['source_conversation_id'] == 1308)
-    original['held_out'] = False  # Previously exposed failure; never a holdout.
-    suite = [original, CASE]
+    selected_sources=args.source_conversation or [1308]
+    available={c['source_conversation_id']:c for c in population(source)}
+    if set(selected_sources)-available.keys():raise ValueError('Unknown source conversation')
+    suite=[available[source_id] for source_id in selected_sources]
+    for case in suite:case['held_out']=False  # Explicit diagnostic selection, never a holdout.
+    if not args.source_conversation:suite.append(CASE)
     if args.case:
         suite = [c for c in suite if c['id'] in args.case]
         if len(suite) != len(set(args.case)):
@@ -61,7 +64,7 @@ async def main(args):
         runner.fingerprint = fingerprint
         catalog_module.lifecycle_catalog = catalog
         await runner.run(argparse.Namespace(run=args.run, resume=None, case=[c['id'] for c in suite],
-            thinking=args.thinking, reasoning_effort='low', judge_thinking='disabled', temperature=.2,
+            thinking=args.thinking, reasoning_effort=args.reasoning_effort, judge_thinking='disabled', temperature=.2,
             budget_file=args.budget_file, max_rounds=None, budget_closing_response=False))
     finally:
         runner.final_suite, runner.default_configuration, runner.fingerprint = old_suite, old_cfg, old_fp
@@ -72,8 +75,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--candidate', action='store_true')
+    parser.add_argument('--method-file', type=Path)
     parser.add_argument('--pricing-candidate', action='store_true')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
+    parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')
     parser.add_argument('--case', action='append')
+    parser.add_argument('--source-conversation', type=int, action='append')
     parser.add_argument('--budget-file', type=Path, default=ROOT / 'private/lifecycle-budget-20261206.json')
     asyncio.run(main(parser.parse_args()))

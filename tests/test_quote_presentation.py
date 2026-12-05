@@ -17,7 +17,7 @@ def quoted(context):
 
 
 def query(ctx, children=0, id='price'):
-    return execute(ctx,'quote',{'product_id':'r','party_size':3,'children':children,'group_type':'shared'},id)
+    return execute(ctx,'quote',{'product_id':'r','party_size':3,'children':children,'group_type':'shared','query_scope':'reference'},id)
 
 
 def show(ctx, source='price', id='display', **more):

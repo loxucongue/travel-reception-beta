@@ -26,6 +26,9 @@ def test_failed_calls_preserve_input_and_result_without_changing_customer_state(
                 if name=='update_communication':
                     assert result['status']=='invalid_arguments'
                     assert result['code']=='invalid_customer_source' and result['state_changed'] is False
+                elif name=='read_catalog':
+                    assert result['status']=='invalid_arguments'
+                    assert result['reason']=='invalid_json_parameters' and result['state_changed'] is False
                 else:
                     assert result['status'] in ('technical_failure','not_applicable')
                 yield {'type':'text','text':'We can keep talking here.'}

@@ -14,6 +14,7 @@ from beta.execution_guard import current
 from beta.context import source_context, consultation_state
 from beta.evidence_projection import compact_evidence, reference_configured_rules, compact_tool_history
 from beta.scoped_rules import resolve_rules
+from beta.tool_failures import tool_failure, invalid_json
 
 
 def system_context(snapshot, mode, context):
@@ -75,7 +76,7 @@ async def prefetch_completed_reads(events, snapshot, mode, prepared):
         try:
             return await asyncio.to_thread(read_call, snapshot, name, arguments, mode=mode)
         except (ValueError, KeyError, TypeError) as exc:
-            return {'status': 'technical_failure', 'reason': str(exc)}
+            return tool_failure(exc)
 
     try:
         async for event in events:
@@ -278,7 +279,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 parsed={}; prepared=dict(prefetched)
                 for index,call in enumerate(calls):
                     try: parsed[index]=json.loads(call['arguments'])
-                    except (ValueError,TypeError): prepared[index]={'status':'technical_failure','reason':'Invalid JSON parameters; correct arguments'}
+                    except (ValueError,TypeError): prepared[index]=invalid_json()
                 # Only consecutive independent read runs may overlap. A preceding write is a barrier.
                 index=0
                 while index<len(calls):
@@ -288,7 +289,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         async def read_one(i):
                             if i in prepared:return
                             try: prepared[i]=await asyncio.to_thread(read_call,snapshot,calls[i]['name'],parsed[i],mode=mode)
-                            except (ValueError,KeyError,TypeError) as exc: prepared[i]={'status':'technical_failure','reason':str(exc)}
+                            except (ValueError,KeyError,TypeError) as exc: prepared[i]=tool_failure(exc)
                         await asyncio.gather(*(read_one(i) for i in range(index,end)))
                     else: end=index+1
                     for i in range(index,end):
@@ -303,7 +304,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     result=CatalogExecutor(db,session,snapshot,job.payload['revision'],origin_job_id=job_id).execute(call['name'],parsed[i],f'{job_id}:{round_index}:{i}',prepared.get(i))
                                 except (ValueError,KeyError,TypeError) as exc:
                                     db.rollback();job,session=current(db,job_id)
-                                    result=getattr(exc,'tool_result',{'status':'technical_failure','reason':str(exc)})
+                                    result=tool_failure(exc)
                             # The executor persists successful invocations. Rejected
                             # calls are equally important evidence for debugging and
                             # evaluation; preserve their exact input and outcome too.

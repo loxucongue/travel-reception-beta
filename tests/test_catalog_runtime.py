@@ -152,7 +152,8 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
             elif self.round==2:
                 result=json.loads(messages[-1]['content'])
                 if problem=='missing_value':
-                    assert result['status']=='technical_failure' and 'explicit value' in result['reason']
+                    assert result['status']=='invalid_arguments'
+                    assert any('explicit value' in field['message'] for field in result['fields'])
                 elif problem=='source_excerpt':
                     assert result['status']=='invalid_arguments'
                     assert result['source_excerpt']=='I care about accommodation.'

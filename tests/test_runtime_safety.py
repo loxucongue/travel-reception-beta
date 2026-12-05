@@ -63,7 +63,7 @@ def test_quote_only_returns_applicable_data(store,party,group,date_value,expecte
     with store() as db:
         trip=put(db,'trip',{})
         session=put(db,'session',{'mode':'sales','trip_id':trip.id})
-        result=executor(db,session,catalog).execute('quote',{'product_id':'route','party_size':party,
+        result=executor(db,session,catalog).execute('quote',{'product_id':'route','party_size':party,'query_scope':'reference',
             'children':0,'group_type':group,'departure':date_value},'q')
         assert [offer['total'] for offer in result['offers']]==([expected_total] if expected_total else [])
 

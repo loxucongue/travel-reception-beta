@@ -31,7 +31,10 @@ def prepare(context):
         warning.created_at=datetime(2026,12,5,1)
         customer=put(db,'message',{'role':'user','content':'Yes, I understand, still October 10.'},owner='session',id='acceptance')
         customer.created_at=warning.created_at+timedelta(minutes=1)
+        put(db,'message',{'role':'user','content':'Two adults, no children.'},owner='session',id='party-source')
         db.commit()
+    execute(context,'update_trip',{'field':'composition','party_composition':{'adults':2,'children':0},
+        'state':'known','source_id':'party-source','quote':'Two adults, no children.'},'record-party')
     p=graph().prices[0]
     return {'token':prerequisite_token(p,p.prerequisites[0]),'disclosure_source_id':'warning','customer_source_id':'acceptance','quote':'Yes, I understand, still October 10.'}
 
@@ -85,7 +88,11 @@ def test_customer_acknowledgement_does_not_bypass_other_price_conditions(context
     ack=prepare(context)
     with frozen_business_time('2026-12-05T09:00:00+08:00'):
         for i,patch in enumerate([{'children':1},{'departure':'2027-10-11'},{'party_size':6},{'group_type':'private'}]):
-            assert execute(context,'quote',{**ARGS,**patch,'acknowledgements':[ack]},'other-'+str(i))['offers']==[]
+            result=execute(context,'quote',{**ARGS,**patch,'acknowledgements':[ack]},'other-'+str(i))
+            if 'children' in patch or 'party_size' in patch:
+                assert result['reason']=='quote_counts_not_bound_to_customer' and 'offers' not in result
+            else:
+                assert result['offers']==[]
     with frozen_business_time('2027-10-01T09:00:00+08:00'):
         assert execute(context,'quote',{**ARGS,'acknowledgements':[ack]},'late')['offers']==[]
 

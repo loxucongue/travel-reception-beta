@@ -77,6 +77,10 @@ class CatalogExecutor:
         if name not in self.snapshot['config']['tools']:
             return {'status':'not_applicable','reason':'capability_disabled'}
         args = CONTRACTS[name][0].model_validate(arguments).model_dump()
+        if name=='update_trip' and arguments.get('party_composition') is not None:
+            # Preserve omitted-vs-null for a partial customer correction.
+            from beta.party_composition import PartyComposition
+            args['party_composition']=PartyComposition.model_validate(arguments['party_composition']).model_dump(exclude_unset=True)
         from beta.scoped_rules import permission_denied
         ids=args.get('ids',args.get('entity_ids',args.get('module_ids',[]))) or ([args['product_id']] if args.get('product_id') else [])
         if args.get('plan_id'):
@@ -89,11 +93,21 @@ class CatalogExecutor:
         elif name == 'read_history':
             from beta.context import read_history
             result=read_history(db,session.id,**args)
-        elif name == 'quote' and args['acknowledgements']:
+        elif name == 'quote':
             from beta.price_prerequisites import validate_acknowledgements
-            tokens=validate_acknowledgements(db,session,self.snapshot,args)
-            # Never reuse a speculative pure read as proof of customer consent.
-            result=read_call(self.snapshot,name,args,mode=session.payload['mode'],verified_acknowledgements=tokens)
+            from beta.party_composition import bind_quote_party
+            trip=db.get(Record,session.payload['trip_id'])
+            if not trip or trip.kind!='trip':raise ValueError('Missing trip')
+            effective,party_context,error=bind_quote_party(trip,args)
+            if error:
+                result=error
+            else:
+                tokens=validate_acknowledgements(db,session,self.snapshot,effective) if effective['acknowledgements'] else ()
+                # This read depends on preceding customer updates. Never prefetch
+                # it against an older party or trust a caller-prepared result.
+                result={**read_call(self.snapshot,name,effective,mode=session.payload['mode'],verified_acknowledgements=tokens),
+                        'party_context':party_context,
+                        'effective_query':CONTRACTS['quote'][0].model_validate(effective).model_dump(mode='json')}
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:
@@ -135,7 +149,14 @@ class CatalogExecutor:
                 old_source = db.get(Record, evidence['source_id'])
                 if old_source and old_source.created_at > source.created_at:
                     raise ValueError('Older evidence cannot overwrite newer needs')
-            claim = Claim(value=value, state=args['state'], evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=args['quote'])],
+            evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=args['quote'])]
+            if args.get('party_composition') is not None:
+                from beta.party_composition import merge_party
+                previous=old.get('value') if old.get('state')==args['state'] else None
+                value=merge_party(previous,args['party_composition'])
+                if previous:
+                    evidence=[*(Evidence.model_validate(e) for e in old.get('evidence',[])),*evidence]
+            claim = Claim(value=value, state=args['state'], evidence=evidence,
                           updated_event_revision=session.revision).model_dump(mode='json')
             updated = {**trip.payload,args['field']:({**trip.payload.get(args['field'],{}),args['topic']:claim} if grouped else claim)}
             TripNeeds.model_validate(updated)
