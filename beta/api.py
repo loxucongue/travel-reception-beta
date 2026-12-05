@@ -475,7 +475,7 @@ def create_app(url=None):
             raise HTTPException(422,'Annotation route is outside this conversation release')
         if not set(body.scope)<={name for e in release.payload['catalog']['entities'] if e['kind']=='destination' for name in e['names'].values()}:
             raise HTTPException(422,'Annotation destination is outside this release')
-        frozen = [public(r) for r in db.scalars(select(Record).where(Record.owner == s.id, Record.kind.in_(["message", "tool", "need_change", "communication_change", "progress", "model_call", "decision_start"])).order_by(Record.created_at,Record.id))]
+        frozen = [public(r) for r in db.scalars(select(Record).where(Record.owner == s.id, Record.kind.in_(["message", "tool", "need_change", "communication_change", "progress", "model_call", "decision_start", "memory_checkpoint"])).order_by(Record.created_at,Record.id))]
         trip=db.get(Record,s.payload['trip_id']) if s.payload.get('trip_id') else None
         snapshot={"events":frozen,"session":public(s),"release":public(release),
             'trip_at_annotation':public(trip) if trip else None,
