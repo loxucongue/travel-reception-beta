@@ -1,0 +1,92 @@
+{
+  "scope": "Local isolated PostgreSQL catalogue/scheduler probe; no real model or target server claim",
+  "paid_calls": 0,
+  "attempts": [
+    {
+      "path": "private\\catalogue-observation-short-20261205\\report.json",
+      "sha256": "8a77d5128fa26356e2ef60c6cd8267720c980431a77439866c14457454672614",
+      "seconds_requested": 20,
+      "elapsed_seconds": 20.016000000061467,
+      "passed": false,
+      "submitted": 12,
+      "terminal_counts": {
+        "failed": 10,
+        "completed": 2
+      },
+      "max_running_reception": 0,
+      "max_running_background": 1,
+      "observed_two_plus_background": false,
+      "introduction_count": null,
+      "introductions_complete_once_per_session": null,
+      "duplicate_replies": true,
+      "no_lost_tasks": false,
+      "expected_terminal_states": null,
+      "peak_rss_bytes": 114446336,
+      "peak_queued": null
+    },
+    {
+      "path": "private\\catalogue-observation-short-v2-20261205\\report.json",
+      "sha256": "619c3c54002fcd34b955aceefc082406aced80c25f177351f1b9122021298514",
+      "seconds_requested": 25,
+      "elapsed_seconds": 27.57799999997951,
+      "passed": false,
+      "submitted": 17,
+      "terminal_counts": {
+        "failed": 14,
+        "completed": 3
+      },
+      "max_running_reception": 2,
+      "max_running_background": 1,
+      "observed_two_plus_background": true,
+      "introduction_count": 2,
+      "introductions_complete_once_per_session": true,
+      "duplicate_replies": false,
+      "no_lost_tasks": true,
+      "expected_terminal_states": false,
+      "peak_rss_bytes": 151871488,
+      "peak_queued": 2
+    },
+    {
+      "path": "private\\catalogue-observation-short-v3-20261205\\report.json",
+      "sha256": "5f550a70ecb12340e2f69db8b81512ff7720a7d6e216915e2a051f93e7b36a22",
+      "seconds_requested": 30,
+      "elapsed_seconds": 31.406000000191852,
+      "passed": true,
+      "submitted": 19,
+      "terminal_counts": {
+        "completed": 19
+      },
+      "max_running_reception": 2,
+      "max_running_background": 1,
+      "observed_two_plus_background": true,
+      "introduction_count": 2,
+      "introductions_complete_once_per_session": true,
+      "duplicate_replies": false,
+      "no_lost_tasks": true,
+      "expected_terminal_states": true,
+      "peak_rss_bytes": 152756224,
+      "peak_queued": 2
+    }
+  ],
+  "diagnosis": [
+    "First probe forgot runtime event-id prefix in synthetic input; fixed probe, not application",
+    "Second probe failed to read compact evidence envelope despite successful stored tool results; fixed probe",
+    "Final short probe passed after preserving actual tool protocol"
+  ],
+  "isolation_tests": {
+    "sha256": "7989a2ff3baa9ebb24dd80a070464d6cc4848bc444b49aae1ccb58f317faa86f",
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "5",
+        "time": "1.011",
+        "timestamp": "2026-12-05T14:02:19.056887+08:00",
+        "hostname": "luo"
+      }
+    ]
+  },
+  "full_observation": "Not started at preflight; see separately retained final report"
+}

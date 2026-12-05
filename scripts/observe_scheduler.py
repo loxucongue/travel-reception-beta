@@ -48,13 +48,30 @@ class SyntheticProvider:
             events=data['recent_events']
             yield {'type':'text','text':json.dumps({'summary':'Synthetic scheduler observation only.',
                 'event_ids':[events[-1]['id']]})}
-        elif self.round==1:
+            return
+        wire=next(m['content'] for m in reversed(messages) if m['role']=='user')
+        assert wire.startswith('[event_id=')
+        request=json.loads(wire.split('] ',1)[1])
+        route=request['route'];turn=request['turn']
+        if self.round==1:
             await asyncio.sleep(1.2)
-            yield {'type':'tool','id':uid(),'name':'calculate_dates',
-                'arguments':json.dumps({'start':'2027-01-01','end':'2027-01-03'})}
+            calls=[('read_catalog',{'ids':[route],'dimensions':['hotel','shopping']}),
+                   ('compare_options',{'ids':['peach_11d_2027','peach_9d_2027'],'dimensions':['hotel']}),
+                   ('quote',{'product_id':route,'departure':'2027-03-21','party_size':2,'children':0,'group_type':'shared'})]
+            for name,args in calls:yield {'type':'tool','id':uid(),'name':name,'arguments':json.dumps(args)}
+        elif self.round==2 and turn==0:
+            yield {'type':'tool','id':uid(),'name':'present',
+                'arguments':json.dumps({'kind':'introduction','ids':[route]})}
         else:
-            assert json.loads(messages[-1]['content'])['days']==2
-            yield {'type':'text','text':'Synthetic observation: two calendar days.'}
+            # Inspect actual returned tools, not just whether the job ended.
+            current=[]
+            for m in reversed(messages):
+                if m['role']=='user':break
+                if m['role']=='tool':
+                    value=json.loads(m['content'])
+                    current.append(value['data'] if 'evidence_by_ref' in value else value)
+            assert current and all(r.get('status')=='success' for r in current), 'Synthetic probe tool failed'
+            yield {'type':'text','text':'Synthetic catalogue observation only; not an evaluated customer answer.'}
 
 
 async def observe(seconds,output,postgres_url=None):
@@ -65,7 +82,10 @@ async def observe(seconds,output,postgres_url=None):
     engine,sessions,database=observation_store(output,postgres_url)
     Base.metadata.create_all(engine)
     with sessions() as db:
-        release=put(db,'release',compile_catalog_release(default_configuration('empty-observation'),{}))
+        from scripts.lifecycle_catalog import lifecycle_catalog
+        graph,_=lifecycle_catalog()
+        release=put(db,'release',compile_catalog_release(default_configuration('catalogue-observation'),graph,trial=True))
+        release_digest=release.payload['digest']
         ids=[]
         for i in range(3):
             trip=put(db,'trip',TripNeeds(customer_id='synthetic-'+str(i)).model_dump(mode='json'))
@@ -85,18 +105,21 @@ async def observe(seconds,output,postgres_url=None):
     process.cpu_percent()
     report={'synthetic_provider':True,'database':database,'seconds_requested':seconds,
         'source_commit':__import__('subprocess').check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        'release_digest':release_digest,'workload':'Two long sessions: actual catalogue read, comparison, quote, first-turn introduction; background summaries',
+        'source_files':{str(p):__import__('hashlib').sha256(p.read_bytes()).hexdigest()
+            for p in [*sorted(Path('beta').glob('*.py')),Path(__file__)]},
         'complete':False,'pid':os.getpid(),'limitations':['Not real model quality or latency','Not public HTTP/SSE acceptance',
             *(['Not PostgreSQL concurrency'] if not postgres_url else ['Local isolated PostgreSQL, not target server resource acceptance'])]}
     def save():
         report.update(elapsed_seconds=time.monotonic()-started,samples=samples,latencies=latencies,errors=errors,submitted=len(submitted))
         temp=output/'report.tmp';temp.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8');temp.replace(output/'report.json')
-    async def customer(sid):
+    async def customer(sid,route):
         turn=0
         while time.monotonic()<deadline:
             begin=time.monotonic()
             with sessions() as db:
                 session=db.get(Record,sid);session.revision+=1
-                message=put(db,'message',{'role':'user','content':'Synthetic date calculation, turn '+str(turn)},owner=sid)
+                message=put(db,'message',{'role':'user','content':json.dumps({'probe':'synthetic','turn':turn,'route':route})},owner=sid)
                 job=Job(kind='reception',owner=sid,dedup_key=uid(),payload={'revision':session.revision,'message_id':message.id})
                 db.add(job);db.commit();jid=job.id;submitted.append(jid)
             while True:
@@ -104,7 +127,11 @@ async def observe(seconds,output,postgres_url=None):
                 with sessions() as db:
                     job=db.get(Job,jid)
                     if job.status in ('completed','failed','cancelled','interrupted'):
-                        latencies.append({'kind':'reception','seconds':time.monotonic()-begin,'status':job.status})
+                        latencies.append({'kind':'reception','seconds':time.monotonic()-begin,'status':job.status,
+                            'first_effective_seconds':job.result.get('first_effective_seconds'),
+                            'first_visible_seconds':job.result.get('first_visible_seconds'),
+                            'first_tool_result_seconds':job.result.get('first_tool_result_seconds'),
+                            'tool_calls':job.result.get('tool_calls'),'rounds':job.result.get('rounds')})
                         if job.status!='completed':errors.append({'job':jid,'status':job.status,'error':job.error})
                         break
                 if time.monotonic()-begin>25:raise RuntimeError('Interactive task did not terminate')
@@ -128,7 +155,7 @@ async def observe(seconds,output,postgres_url=None):
             except TimeoutError:pass
     worker=asyncio.create_task(scheduler.worker(sessions,stop));watch=asyncio.create_task(monitor())
     try:
-        await asyncio.gather(background(),customer(ids[0]),customer(ids[1]))
+        await asyncio.gather(background(),customer(ids[0],'peach_11d_2027'),customer(ids[1],'peach_9d_2027'))
         drain=time.monotonic()+30
         while True:
             with sessions() as db:
@@ -141,24 +168,36 @@ async def observe(seconds,output,postgres_url=None):
             report['terminal_counts']={status:sum(j.status==status for j in jobs) for status in {j.status for j in jobs}}
             report['automatic_summary_jobs']=sum(j.id not in submitted and j.kind=='summary' for j in jobs)
             report['no_lost_tasks']=(set(submitted)<={j.id for j in jobs} and all(
-                j.status=='completed' or (j.id not in submitted and j.kind=='summary' and j.status=='cancelled') for j in jobs))
-            report['duplicate_replies']=any(db.scalar(select(func.count()).select_from(Record).where(Record.owner==sid,Record.kind=='message')) != 2*sum(j.owner==sid and j.kind=='reception' for j in jobs) for sid in ids[:2])
+                j.status in ('completed','failed','cancelled','interrupted') for j in jobs))
+            report['expected_terminal_states']=all(j.status=='completed' or
+                (j.id not in submitted and j.kind=='summary' and j.status=='cancelled') for j in jobs)
+            replies=list(db.scalars(select(Record).where(Record.owner.in_(ids[:2]),Record.kind=='message')))
+            counts={j.id:sum(r.payload.get('role')=='assistant' and r.payload.get('job_id')==j.id for r in replies)
+                    for j in jobs if j.kind=='reception'}
+            report['duplicate_replies']=any(n>1 for n in counts.values())
+            report['completed_without_reply']=[j.id for j in jobs if j.kind=='reception' and j.status=='completed' and counts[j.id]==0]
+            presentations=list(db.scalars(select(Record).where(Record.owner.in_(ids[:2]),Record.kind=='presentation')))
+            report['introduction_count']=len(presentations)
+            report['introductions_complete_once_per_session']=(len(presentations)==2 and
+                {p.owner for p in presentations}==set(ids[:2]) and all(p.payload.get('complete') for p in presentations))
         running=[{j['kind']:j['count'] for j in sample['jobs'] if j['status']=='running'} for sample in samples]
         report['max_running_reception']=max((r.get('reception',0) for r in running),default=0)
         report['max_running_background']=max((r.get('summary',0) for r in running),default=0)
         report['observed_two_plus_background']=any(r.get('reception')==2 and r.get('summary')==1 for r in running)
         report['peak_rss_bytes']=max((s['rss_bytes'] for s in samples),default=0)
+        report['peak_queued']=max((sum(j['count'] for j in s['jobs'] if j['status']=='queued') for s in samples),default=0)
         values=sorted(v['seconds'] for v in latencies)
         report['synthetic_latency_seconds']={str(p):values[min(len(values)-1,int((len(values)-1)*p/100))] for p in (50,95,99)} if values else {}
         report['complete']=True
-        report['passed']=(report['no_lost_tasks'] and not report['duplicate_replies'] and not errors
+        report['passed']=(report['no_lost_tasks'] and report['expected_terminal_states'] and not report['duplicate_replies']
+                          and not report['completed_without_reply'] and report['introductions_complete_once_per_session'] and not errors
                           and report['max_running_reception']<=2 and report['max_running_background']<=1
                           and report['observed_two_plus_background'])
     finally:
         stop.set();await asyncio.wait_for(worker,30);await watch
         scheduler.reception,scheduler._run_job=original_reception,original_dispatch
         save();engine.dispose()
-    print(json.dumps({k:v for k,v in report.items() if k not in ('samples','latencies')},ensure_ascii=False),flush=True)
+    print(json.dumps({k:v for k,v in report.items() if k not in ('samples','latencies','source_files')},ensure_ascii=False),flush=True)
 
 
 if __name__=='__main__':
