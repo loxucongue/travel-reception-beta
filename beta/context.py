@@ -109,6 +109,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
     from beta.evidence_projection import reference_configured_rules
     from beta.scoped_rules import resolve_rules
     configured_rules=resolve_rules(snapshot.get('rules',[]),mode=mode) if mode is not None else []
+    session=db.get(Record,session_id)
 
     def fits(entry):
         # The runtime uses this exact lossless source projection, not the much
@@ -124,14 +125,27 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         # success. Technical/permission failures are not catalogue evidence.
         if status!='success' and not (p['name'] in INFORMATIONAL_TOOLS and status in INFORMATIONAL_STATUSES):continue
         if p.get('release_digest')!=snapshot['digest']:continue
-        if p['name']=='present' and not (p['result'].get('items') or p['result'].get('cards')):continue
+        if p['name']=='present' and not (p['result'].get('items') or p['result'].get('cards') or p['result'].get('quotation')):continue
         # Identical arguments can show disjoint parts of one introduction.
         # A later empty/idempotent call must not erase previously shown facts.
         key=row.id if p['name']=='present' else json.dumps([p['name'],p['arguments']],sort_keys=True)
         if key in seen:continue
         seen.add(key)
-        reload=({'reload':{'tool':'read_catalog','arguments':{'ids':p['arguments'].get('ids',[])}}}
+        price_source=row if p['name']=='quote' else (
+            db.get(Record,p['result'].get('quote_source_id',''))
+            if p['name']=='present' and p['result'].get('kind')=='quote' else None)
+        reload=({'reload':{'tool':'quote','arguments':price_source.payload['arguments']},
+                 'reload_scope':'Previous query only; reassess its parameters against the current customer request.'}
+                if price_source else {'reload':{'tool':'read_catalog','arguments':{'ids':p['arguments'].get('ids',[])}}}
                 if p['name']=='present' else {})
+        if price_source and session:
+            from beta.quote_presentation import pricing_context
+            binding=price_source.payload.get('quote_binding',{})
+            if (binding.get('source_revision')!=session.revision or
+                    binding.get('pricing_context')!=pricing_context(db,session)):
+                omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
+                    'reason':'historical_quote_context; figures remain in original history, not current pricing evidence. Query current conditions before sharing a price.'})
+                continue
         if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_now().date().isoformat():
             omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
                 'reason':'business_date_changed_or_unknown; reload to check current validity and price notice conditions'})

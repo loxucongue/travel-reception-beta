@@ -73,7 +73,9 @@ class Quote(Arguments):
 class Present(Arguments):
     ids: list[str] = Field(min_length=1, max_length=12)
     reasons: dict[str, str] = {}
-    kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction']
+    kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote']
+    quote_source_id: str = Field('', description='For kind=quote, copy quote_record_id from a quote result in this conversation. The program renders the saved amounts, conditions and gaps; do not supply amounts yourself. Refresh quote after a new customer turn or a change to pricing-related needs.')
+    display_language: Literal['zh', 'en'] = Field('zh', description='Quotation card labels only; choose the guest language. Source terms stay verbatim and must be explained accurately in the guest language.')
     repeat_source_id: str = Field('', description='For an introduction explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
     repeat_reason: str = Field('', description='Brief reason for repeating the introduction; the model interprets the customer request.')
     introduction_limit: int | None = Field(None, ge=1, le=50, description='Omit for the complete remaining ordered introduction. Set only when intentionally choosing a shorter part for this conversation. The result records exactly what was presented and whether anything remains.')
@@ -81,6 +83,16 @@ class Present(Arguments):
         description='Exact catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
     material_ids: list[str] = Field(default_factory=list,max_length=30,
         description='For recommendation/comparison/itinerary cards, choose relevant approved material IDs from the selected products. Empty means text/fact cards only; the full image gallery is not added automatically. Read the materials dimension when image choices are needed. Introduction uses its complete configured package instead, so leave this empty.')
+
+    @model_validator(mode='after')
+    def quote_fields(self):
+        if self.kind == 'quote':
+            if (len(self.ids)!=1 or not self.quote_source_id or self.reasons or self.dimensions or
+                    self.material_ids or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
+                raise ValueError('Quote display requires one product and a quote source; no generated amounts, reasons, media or introduction options')
+        elif self.quote_source_id:
+            raise ValueError('Quote source is only for kind=quote')
+        return self
 
 
 TripField = Literal['current_priority', 'origin', 'destination', 'dates', 'duration', 'party_size', 'composition',
@@ -189,7 +201,7 @@ CONTRACTS = {
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use itinerary for shared/different documented activities and day schedules, stored once at options[].dimensions.itinerary. dimension_comparison distinguishes identical records, different records, missing data and multiple records needing interpretation; different wording is not proof of a different service or a contradiction. Missing activities are not proven exclusions. Interpret source evidence, not assumed overnight altitude or travel time.'),
     'quote': (Quote, 'Read or calculate approved customer prices. Omit unknown party size, child count or group type to get conditional price bands without a customer total. Each amount belongs to its own offer_id, group_type, party range and date conditions; never combine one offer price with another offer service type. With known inputs, offers contain calculated fares; references remain illustrative amounts with unresolved applicability. Use departure_window for an unsettled period. Eligible dates do not confirm departures or inventory. Totals cover fare only; financial terms are separate, not automatic charges or discounts. A missing child price cannot use an adult total. Querying conditions does not save or confirm customer needs.'),
-    'present': (Present, 'Render recommendation/comparison/itinerary cards or a configured ordered introduction for one route. Read available_introductions first. Choose a full introduction when the conversation calls for it; a local question or comparison alone does not require it. Already recorded introductions are not repeated. Factual fields come from approved records; reasons are model recommendations, not verified product facts.'),
+    'present': (Present, 'Render recommendation/comparison/itinerary cards, a configured ordered introduction, or a quotation from quote_record_id. Quotation amounts, conditions and missing data are copied from that calculation, including an unpriced result; use this to share price evidence and explain its implications without recalculating the displayed numbers. Source terms remain verbatim; explain them in the guest language. Read available_introductions first for introductions; a local question or comparison alone does not require the full package. Already recorded content is not repeated. Factual fields come from records; recommendation reasons are model advice, not verified facts.'),
     'revise_plan': (RevisePlan, 'Create or locally change a reference plan. Bind relevant recorded customer needs; update_constraints refreshes selected needs without altering itinerary items. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),

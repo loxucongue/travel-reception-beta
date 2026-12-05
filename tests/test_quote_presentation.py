@@ -1,0 +1,141 @@
+from copy import deepcopy
+import pytest
+from sqlalchemy import select
+from beta.business_clock import frozen_business_time
+from beta.db import Record, put
+from beta.catalog_actions import Present
+from test_catalog_execution import context, execute
+from test_reference_prices import graph
+
+
+@pytest.fixture
+def quoted(context):
+    context[1]['catalog']=graph().model_dump(mode='json')
+    context[1]['config']['tools'].append('quote')
+    with frozen_business_time('2026-12-06T12:00:00+08:00'):
+        yield context
+
+
+def query(ctx, children=0, id='price'):
+    return execute(ctx,'quote',{'product_id':'r','party_size':3,'children':children,'group_type':'shared'},id)
+
+
+def show(ctx, source='price', id='display', **more):
+    return execute(ctx,'present',{'kind':'quote','ids':['r'],'quote_source_id':source,**more},id)
+
+
+def test_exact_source_numbers_conditions_and_unpriced_party(quoted):
+    priced=query(quoted)
+    assert priced['quote_record_id']=='price'
+    shown=show(quoted)
+    assert shown['quotation']==priced and shown['delivery_confirmed'] is False
+    assert shown['quotation']['references'][0]['reference_total']=='22740'
+    missing=query(quoted,children=1,id='family')
+    shown=show(quoted,'family','family-display',display_language='en')
+    assert shown['quotation']==missing
+    assert not shown['quotation']['references'] and not shown['quotation']['offers']
+    assert shown['display_language']=='en' and 'child_price' in shown['quotation']['missing']
+
+
+def test_new_call_ids_and_restart_do_not_repeat_quote(quoted):
+    query(quoted);first=show(quoted)
+    again=show(quoted,id='new-id')
+    assert again['already_presented'] and 'quotation' not in again
+    assert again['presentation_id']==first['presentation_id']
+    with quoted[0]() as db:
+        assert len(list(db.scalars(select(Record).where(Record.kind=='presentation'))))==1
+
+
+@pytest.mark.parametrize('change',['revision','needs','date','release','handoff'])
+def test_changed_context_requires_new_quote(quoted,change):
+    query(quoted)
+    with quoted[0]() as db:
+        session=db.get(Record,'session')
+        if change=='revision':session.revision+=1
+        if change=='handoff':session.payload={**session.payload,'handoff':'advisor'}
+        if change=='needs':
+            trip=db.get(Record,'trip');trip.payload={**trip.payload,'composition':{'state':'known','value':'2 adults and a child'}}
+        db.commit()
+    if change=='release':quoted[1]['digest']='new-release'
+    if change=='date':
+        with frozen_business_time('2026-12-07T12:00:00+08:00'):result=show(quoted)
+    else:result=show(quoted)
+    assert result['status']=='not_applicable' and 'quotation' not in result
+    with quoted[0]() as db:
+        assert not db.scalar(select(Record).where(Record.kind=='presentation'))
+
+
+def test_irrelevant_preference_does_not_invalidate_price(quoted):
+    query(quoted)
+    with quoted[0]() as db:
+        trip=db.get(Record,'trip');trip.payload={**trip.payload,'interests':{'food':{'value':'noodles'}}};trip.revision+=1;db.commit()
+    assert show(quoted)['status']=='success'
+
+
+def test_foreign_or_unknown_source_has_same_non_disclosing_response(quoted):
+    query(quoted)
+    with quoted[0]() as db:
+        source=db.get(Record,'price')
+        put(db,'tool',deepcopy(source.payload),owner='someone-else',id='foreign');db.commit()
+    a=show(quoted,'foreign','bad-foreign');b=show(quoted,'nonexistent','bad-unknown')
+    assert a==b and 'quotation' not in a
+    with quoted[0]() as db:
+        original=db.get(Record,'price');original.payload={**original.payload,'quote_binding':None};db.commit()
+    assert show(quoted,id='unbound')==b
+
+
+def test_wrong_product_or_disabled_presentation_rejected(quoted):
+    query(quoted)
+    assert show(quoted,ids=['other'])['status']=='not_applicable'
+    quoted[1]['config']['tools'].remove('present')
+    assert show(quoted,id='disabled')['reason']=='capability_disabled'
+
+
+def test_model_cannot_submit_replacement_amounts_or_generated_price_reason():
+    base={'kind':'quote','ids':['r'],'quote_source_id':'price'}
+    for patch in ({'amount':1},{'reasons':{'r':'Guaranteed discount'}},{'material_ids':['image']},
+                  {'dimensions':['price']},{'repeat_source_id':'message'},{'quote_source_id':''}):
+        with pytest.raises(ValueError):Present.model_validate({**base,**patch})
+
+
+def test_known_unknown_party_query_stays_conditional(quoted):
+    result=execute(quoted,'quote',{'product_id':'r'},'conditional')
+    shown=show(quoted,'conditional')
+    assert shown['quotation']==result and result['conditional_references']
+    assert all('scenario_total' not in o and 'total' not in o for o in result['conditional_references'])
+
+
+def test_quotation_evidence_survives_context_without_representing(quoted):
+    from beta.context import source_context
+    query(quoted);shown=show(quoted)
+    with quoted[0]() as db:
+        data=source_context(db,'session',quoted[1])
+    entry=next(e for e in data['sources'] if e['tool']=='present')
+    assert entry['result']['quotation']==shown['quotation']
+
+
+def test_old_quotes_and_cards_are_historical_not_current_price_evidence(quoted):
+    from beta.context import source_context, read_history
+    query(quoted);show(quoted)
+    with quoted[0]() as db:
+        put(db,'message',{'role':'assistant','content':'Earlier adult reference'},owner='session')
+        session=db.get(Record,'session');session.revision+=1
+        data=source_context(db,'session',quoted[1])
+        assert not data['sources']
+        assert len(data['omitted_reload_if_needed'])==2
+        for old in data['omitted_reload_if_needed']:
+            assert old['reload']['tool']=='quote'
+            assert old['reload']['arguments']['product_id']=='r'
+            assert 'reassess' in old['reload_scope']
+            assert 'historical_quote_context' in old['reason']
+        assert db.get(Record,'price').payload['result']['references'][0]['reference_total']=='22740'
+        assert any(m['content']=='Earlier adult reference' for m in read_history(db,'session')['messages'])
+
+
+def test_expired_quote_card_reload_uses_quote_not_product_details(quoted):
+    from beta.context import source_context
+    query(quoted);show(quoted)
+    with quoted[0]() as db, frozen_business_time('2026-12-07T12:00:00+08:00'):
+        data=source_context(db,'session',quoted[1])
+        assert not data['sources']
+        assert all(e['reload']['tool']=='quote' for e in data['omitted_reload_if_needed'])

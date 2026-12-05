@@ -1,5 +1,5 @@
 import React from 'react';
-import {ConditionalFare} from './ConditionalFare';
+import {QuoteView} from './QuoteView';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
 const dimensionLabel=(key:string)=>({included:'费用包含',excluded:'费用不含',fee_exclusions:'费用不含',hotel:'住宿安排',hotel_reference:'住宿参考',accommodation:'住宿安排',scope:'适用范围',departure:'出发安排',duration_days:'行程天数',long_drive_rest:'交通与休息',rooming:'房型与拼房',vehicle_reference:'车辆参考',group:'团型',applicability:'适用条件'} as Record<string,string>)[key]||'补充资料';
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认');
@@ -42,26 +42,8 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {r.itinerary_comparison&&[...r.itinerary_comparison.shared,...r.itinerary_comparison.differences].map((row:any)=><tr key={row.label}><th>{row.label}</th>{r.options.map((o:any)=><td key={o.id}>{row.occurrences[o.id]?.length?row.occurrences[o.id].map((v:any)=>'第'+v.day+'天').join('、'):'未列入已核对活动；不等于确定不含'}</td>)}</tr>)}
  </tbody></table></div>}
  {r?.itinerary_comparison&&<p>以上按原文活动逐项比较；没有交通和住宿依据时不推测车程、住宿地点或海拔。完整逐日原文见执行记录。</p>}
- {tool==='quote'&&<><p>报价依据 · 不代表预订确认</p>{r?.offers?.map((o:any)=><section key={o.offer_id}>
- <p><strong>{o.reference_only?'有条件参考价 · 出发日期未定':'指定日期团费'}</strong><br/>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；团费合计 {o.currency} {o.total} · {o.party_size}人{o.departure&&' · '+o.departure}</p>
- <p>适用日期：{o.valid_from} 至 {o.valid_until}
- {!!o.eligibility?.weekdays?.length&&'；出发日：'+o.eligibility.weekdays.map((d:number)=>['周一','周二','周三','周四','周五','周六','周日'][d]).join('、')}
- {!!o.eligibility?.minimum_notice_days&&'；该价格提前条件：'+o.eligibility.minimum_notice_days+'天'}
- {!!o.eligibility?.excluded_dates?.length&&'；不适用日期：'+o.eligibility.excluded_dates.join('、')}</p>
- <p>仅为上述条件下的团费，不包含尚未确定的额外费用，不代表名额或预订已确认。</p></section>)}
- {r?.customer_prerequisites?.map((p:any)=><section key={p.token} aria-label="报价前待客户确认"><h4>报价前需说明并确认</h4><p>{p.description}</p><p>此方案尚未返回金额。说明条件后，由客户确认是否继续考虑；不代表预订或库存确认。</p></section>)}
- {r?.references?.map((o:any)=><section key={o.offer_id} aria-label="待确认参考价">
- <h4>参考价 · 适用条件尚未全部确认</h4>
- <p>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；按{o.party_size}人估算团费 {o.currency} {o.reference_total}，非已确认报价。</p>
- <p>{o.description}</p>
- <p>{o.validity_state==='year_unconfirmed'?'资料未注明有效年份':'资料日期范围：'+o.valid_from+' 至 '+o.valid_until}{!!o.months?.length&&'；参考月份：'+o.months.join('、')}</p>
- {o.requested_departure&&<p>查询日期：{o.requested_departure}；不代表该日期适用此价。</p>}
- <p>不适用条件：{o.excluded_conditions.join('；')||'未列出，仍须核实完整条件'}</p>
- <p>待确认：{o.unconfirmed_conditions.join('；')}</p>
- <p>估算仅按上述单价与人数计算，不含未确认附加费用；未确认名额或预订。</p>
- </section>)}
- {[...(r?.conditional_offers||[]),...(r?.conditional_references||[])].map((o:any)=><ConditionalFare key={o.offer_id} offer={o}/>)}
- {r?.financial_terms_pending&&<p>附加费用或合同条件仍待审核，团费合计不代表全部旅行支出。</p>}{!!r?.missing?.length&&<p>报价仍有待核实资料；没有返回金额不代表服务不可提供，详情见执行记录。</p>}</>}
+ {tool==='quote'&&<QuoteView result={r}/>}
+ {tool==='present'&&r?.kind==='quote'&&<section><h3>{r.display_language==='en'?(r.names?.en||r.names?.zh||'Quotation'):(r.names?.zh||r.names?.en||'报价')}</h3>{r.already_presented?<p>{r.display_language==='en'?'This quotation has already been shown.':'本报价已经展示，本次不重复显示。'}</p>:<QuoteView result={r.quotation} language={r.display_language}/>}</section>}
  {tool==='check_plan'&&<><p>已知行程时长 {r?.known_days} 天 / 客户可用时间 {r?.holiday_days==null?'未确认':r.holiday_days+' 天'}；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>
  {!!r?.customer_conditions?.length?<section><h4>方案关联的客户条件</h4>{r.customer_conditions.map((c:any)=><p key={c.field}>{({party_size:'同行人数',duration:'可用天数',dates:'日期',budget:'预算',accessibility:'无障碍需求'} as Record<string,string>)[c.field]||c.field}：{c.status==='changed'?'已发生变化，需要重新评估':c.status==='unchanged'?'与当前记录一致':'尚不能对应当前需求记录'}<br/>方案记录：{value(c.saved)}；当前记录：{value(c.current)}</p>)}<p>这里只核对已关联条件是否变化，不代表住宿、交通、价格或方案适合度已确认。</p></section>:<p>此方案尚未关联客户条件，不能据此判断已满足需求。</p>}</>}
  <details><summary>查看原始依据与执行记录</summary><pre>{JSON.stringify(event.data,null,2)}</pre></details>

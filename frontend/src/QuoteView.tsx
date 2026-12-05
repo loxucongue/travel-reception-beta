@@ -1,0 +1,36 @@
+import React from 'react';
+import {ConditionalFare} from './ConditionalFare';
+
+export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'en'}){
+ const t=(zh:string,en:string)=>language==='en'?en:zh;
+ const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v;
+ const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
+ return <section aria-label={t('报价资料','Quotation evidence')}>
+ <p>{t('以下金额与条件直接来自报价记录；不代表预订确认。','Amounts and conditions come directly from the quotation record; no booking is confirmed.')}</p>
+ {!count&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
+ {r?.offers?.map((o:any)=><section key={o.offer_id}>
+ <h4>{o.reference_only?t('有条件团费参考','Conditional fare reference'):t('指定日期团费','Fare for the queried date')}</h4>
+ <p><strong>{o.currency} {o.amount}</strong> / {unit(o.unit)} · {t('团费合计','Fare total')} {o.currency} {o.total}</p>
+ <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children} · {o.departure||t('出发日未定','Departure undecided')}</p>
+ <p>{t('资料日期范围','Recorded validity')}: {o.valid_from} – {o.valid_until}</p>
+ {!!o.eligibility?.weekday_names?.length&&<p>{t('参考出发日','Scheduled weekdays')}: {o.eligibility.weekday_names.join(', ')}</p>}
+ {!!o.eligibility?.minimum_notice_days&&<p>{t('此价格提前天数','Notice days for this fare')}: {o.eligibility.minimum_notice_days}</p>}
+ {!!o.eligibility?.excluded_dates?.length&&<details><summary>{t('不适用日期','Excluded dates')}</summary><p>{o.eligibility.excluded_dates.join(', ')}</p></details>}
+ </section>)}
+ {r?.references?.map((o:any)=><section key={o.offer_id} aria-label={t('待确认参考价','Unconfirmed reference fare')}>
+ <h4>{t('参考价 · 适用条件尚未全部确认','Reference fare · applicability requires confirmation')}</h4>
+ <p><strong>{o.currency} {o.amount}</strong> / {unit(o.unit)} · {t('按查询人数估算团费','Illustrative fare total for queried party')} {o.currency} {o.reference_total}</p>
+ <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children}</p>
+ <p>{o.validity_state==='year_unconfirmed'?t('有效年份未注明','Validity year unconfirmed'):`${o.valid_from} – ${o.valid_until}`}{!!o.months?.length&&` · ${t('月份','Months')}: ${o.months.join(', ')}`}</p>
+ {o.requested_departure&&<p>{t('查询日期；尚未确认适用','Requested date; applicability not confirmed')}: {o.requested_departure}</p>}
+ <p>{t('原始适用说明','Source terms (original wording)')}: {o.description}</p>
+ <p>{t('不适用条件','Exclusions (original wording)')}: {o.excluded_conditions.join('；')}</p>
+ <p>{t('待核实','Unconfirmed (original wording)')}: {o.unconfirmed_conditions.join('；')}</p>
+ </section>)}
+ {[...(r?.conditional_offers||[]),...(r?.conditional_references||[])].map((o:any)=><ConditionalFare key={o.offer_id} offer={o} language={language}/>)}
+ {r?.customer_prerequisites?.map((p:any)=><section key={p.token}><h4>{t('报价前需说明并确认','Conditions to discuss before quoting')}</h4><p>{p.description}</p><p>{t('此方案尚未返回金额，也不代表名额已确认。','No amount has been returned for this option, and availability is not confirmed.')}</p></section>)}
+ {!!r?.financial_terms?.length&&<details><summary>{t('附加费用及条件 · 未自动计入合计','Additional terms · not automatically added to totals')}</summary>{r.financial_terms.map((f:any)=><section key={f.id}><p>{f.description}{f.amount!=null&&` · ${f.currency} ${f.amount}`}</p><p>{f.conditions?.join('；')}</p></section>)}</details>}
+ {(r?.financial_terms_pending||!!r?.missing?.length)&&<p>{t('部分费用资料仍待核实，已列团费不代表全部旅行支出。','Some pricing data remains unconfirmed; listed fares do not establish the full trip cost.')}</p>}
+ <p>{t('仅适用于以上产品与条件，不确认团位、房间、机位或预订。','Applies only to the stated product and conditions; tour places, rooms, flights and bookings remain unconfirmed.')}</p>
+ </section>;
+}

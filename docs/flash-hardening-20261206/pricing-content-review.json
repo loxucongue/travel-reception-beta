@@ -4,7 +4,7 @@
   "entries": [
     {
       "product": "beijing_micro_5d",
-      "reason": "Single fare authority: retire duplicate unstructured fare answers after preserving their same amounts and applicability in existing typed reference offers. Preserve exact inclusion/exclusion once and sourced room-supplement conditions in financial terms. Original facts remain retained; no customer policy removed.",
+      "reason": "Single fare authority: retire duplicate unstructured fare answers after preserving their same amounts and applicability in existing typed reference offers. Preserve exact inclusion/exclusion once and sourced room-supplement conditions in financial terms. Original facts remain retained; no customer policy removed. Follow-up source review found the same fares and room supplements still duplicated in pricing_policy-1/2; retire these after verifying the existing typed offers and the sourced room terms above. Other policy clauses remain unchanged.",
       "retire": [
         {
           "id": "beijing_micro_5d.price_low_2_3-1",
@@ -77,6 +77,14 @@
         {
           "id": "beijing_micro_5d.price_high_6_6-0",
           "sha256": "15f5361d67a3b2a1d466108f350ac97571b2983ee385c75698aac978d82a7508"
+        },
+        {
+          "id": "beijing_micro_5d.pricing_policy-1",
+          "sha256": "53bb5c1784638ff8e91546786021249eaa7f2c170366eb1d3dbf89f45f39776d"
+        },
+        {
+          "id": "beijing_micro_5d.pricing_policy-2",
+          "sha256": "a951329f925ef94989bbf75c67426aaf5b1b98693e3c83b2701fbf1e169ed638"
         }
       ],
       "facts": [

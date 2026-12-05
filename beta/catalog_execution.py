@@ -98,7 +98,12 @@ class CatalogExecutor:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:
             result = self._write(name, args)
-        put(db, 'tool', {'name':name,'arguments':arguments,'result':result,'release_digest':self.snapshot['digest']},owner=session.id,id=call_id)
+        binding={}
+        if name=='quote' and 'quote_kind' in result:
+            from beta.quote_presentation import pricing_context
+            binding={'quote_binding':{'source_revision':session.revision,'pricing_context':pricing_context(db,session)}}
+            result={**result,'quote_record_id':call_id}
+        put(db, 'tool', {'name':name,'arguments':arguments,'result':result,'release_digest':self.snapshot['digest'],**binding},owner=session.id,id=call_id)
         return result
 
     def _write(self, name, args):
@@ -162,6 +167,10 @@ class CatalogExecutor:
                     cancel(db,pending,reason)
             return {'status':'success', 'claim':claim}
         if name == 'present':
+            if args['kind']=='quote':
+                from beta.quote_presentation import present_quote
+                return present_quote(db,session,self.snapshot,service,args)
+            args.pop('quote_source_id','');args.pop('display_language','zh')
             introduction_limit=args.pop('introduction_limit',None)
             repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')
             if repeat_source or repeat_reason:

@@ -29,10 +29,10 @@ def test_quote_results_preserved_while_raw_price_duplicates_retired(inputs):
     after = CatalogService(graph, today=date(2026, 11, 28))
     assert graph.prices == source.prices
     assert graph.introductions == source.introductions
-    assert len(decisions[0]['originals']) == 18
+    assert len(decisions[0]['originals']) == 20
     visible = after.read(['beijing_micro_5d'])['items'][0]
     public_facts = json.dumps(visible['facts'], ensure_ascii=False)
-    assert all(v not in public_facts for v in ('5,780', '5,580', '5,380', '6,280', '6,080', '5,880'))
+    assert all(v not in public_facts for v in ('5,780', '5,580', '5,380', '6,280', '6,080', '5,880', '5780', '5580', '1700', '1950'))
     assert any('24小時接送機' in str(f['value']) for f in visible['facts'])
     assert any('小費（每位每天¥30）' in str(f['value']) for f in visible['facts'])
     assert len(visible['financial_terms']) == 6

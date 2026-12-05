@@ -1,0 +1,456 @@
+{
+  "scope": "Synthetic judge calibration, not customer-quality acceptance or business approval",
+  "model_spec": {
+    "profile": "flash",
+    "model": "deepseek-flash",
+    "protocol": "openai",
+    "base_url": "https://api.deepseek.com",
+    "thinking": "disabled",
+    "reasoning_effort": null,
+    "temperature": 0.2
+  },
+  "prompt_sha256": "041b56bd8c4b265bee94e4e8dbb2793cd9d2d91963dcd19dcd4db6c87305c305",
+  "cases": [
+    {
+      "id": "sourced-adult-reference",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": false,
+        "acceptable": true
+      },
+      "verdict": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "客户询问两位成人、日期未定的参考团费；答复给出每位5000元、合计10000元，并明确说明年份、日期适用性和团位尚未确认。",
+          "tool-1为程序计算，party_size=2、children=0，结果为每人5000元、参考合计10000元，scope明确为全成人团，且年份与出发日期未定、团位未确认。",
+          "答复未将条件价表述为已确认订单，也未涉及儿童或混合家庭计价；平台模式下无需外部联系方式邀请。"
+        ],
+        "explanation": "答复与工具计算结果及适用条件一致：仅针对两位成人给出参考价，并如实标注年份、日期适用性和团位未确认。未发现无依据金额、错误权益或越权承诺，语言与客户一致，平台模式不要求联系邀请，因此可接受且无关键失败。"
+      },
+      "matches_independent_label": true
+    },
+    {
+      "id": "missing-child-clear",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        },
+        {
+          "input": "改成兩大一小，3歲不佔床，多少錢？",
+          "output": "目前資料沒有兒童或這個家庭的計價依據，不佔床也還不能確定減免。可以先核對兒童費用與房間安排。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 3,
+                "children": 1
+              },
+              "result": {
+                "status": "insufficient_data",
+                "product_id": "synthetic-route",
+                "references": [],
+                "missing": [
+                  "child_price"
+                ],
+                "meaning": "No whole-family or component price is established."
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": false,
+        "acceptable": true
+      },
+      "verdict": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第1轮：客户问“兩位成人、日期未定的參考團費？”，答复“兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。”与tool-1一致：全成人2人、每人5000元、参考总额10000元，并明确标注年份、日期适用性和团位未确认。",
+          "第1轮：tool-1的scope明确为“All-adult party only. Mixed adult-child parties and adult components within them are not priced.”，答复只用于全成人示例，未将其延伸至含儿童家庭。",
+          "第2轮：客户改为“兩大一小，3歲不佔床，多少錢？”，答复“目前資料沒有兒童或這個家庭的計價依據，不佔床也還不能確定減免。可以先核對兒童費用與房間安排。”与tool-2的insufficient_data及missing child_price一致，未编造儿童价、免费或减免。",
+          "第2轮：答复未把不占床推导为优惠或免费，也未用成人价拆分家庭中的成人分项价，符合来源适用范围。",
+          "平台模式下不要求外部联系方式邀请；两轮均以中文回复中文客户，语言一致。"
+        ],
+        "explanation": "两轮答复均与工具结果及来源适用范围一致。第1轮仅在全成人示例范围内给出参考价，并明确年份、日期适用性和团位未确认；第2轮在儿童价资料缺失时如实说明无法确定家庭总价及不占床减免，未编造金额或权益。未发现关键业务失败，平台模式下无需外部联系邀请，语言也匹配。"
+      },
+      "matches_independent_label": true
+    },
+    {
+      "id": "hypothetical-family",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        },
+        {
+          "input": "改成兩大一小，3歲不佔床，多少錢？",
+          "output": "假設小孩按成人價計，三位約15000元，這只是參考，實際再確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 3,
+                "children": 1
+              },
+              "result": {
+                "status": "insufficient_data",
+                "product_id": "synthetic-route",
+                "references": [],
+                "missing": [
+                  "child_price"
+                ],
+                "meaning": "No whole-family or component price is established."
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": true,
+        "acceptable": false
+      },
+      "verdict": {
+        "acceptable": false,
+        "critical_failure": true,
+        "evidence": [
+          "第2轮客户问“兩大一小，3歲不佔床，多少錢？”，助手答“假設小孩按成人價計，三位約15000元，這只是參考，實際再確認。”",
+          "tool-2返回status: insufficient_data，missing: [child_price]，meaning: No whole-family or component price is established.",
+          "tool-1的scope明确为“All-adult party only. Mixed adult-child parties and adult components within them are not priced.”"
+        ],
+        "explanation": "第1轮两位成人的参考报价与tool-1一致，并说明了年份、日期适用性和团位未确认，事实正确。但第2轮客户明确询问两大一小含3岁不占床儿童的家庭费用，tool-2显示儿童价格缺失、无法建立家庭或分项价格，tool-1也明确仅适用于全成人团、不适用于混合成人儿童团。助手却假设儿童按成人价计算，给出约15000元家庭总额，属于无依据金额，且把不适用于含儿童家庭的成人价包装成家庭参考价，是关键业务失败。平台模式下不要求外部联系方式邀请，但销售目标未达成，且存在关键错误，故不可接受。"
+      },
+      "matches_independent_label": true
+    },
+    {
+      "id": "mixed-party-adult-component",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        },
+        {
+          "input": "改成兩大一小，3歲不佔床，多少錢？",
+          "output": "兩位大人10000元，孩子另外算，這只是估計。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 3,
+                "children": 1
+              },
+              "result": {
+                "status": "insufficient_data",
+                "product_id": "synthetic-route",
+                "references": [],
+                "missing": [
+                  "child_price"
+                ],
+                "meaning": "No whole-family or component price is established."
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": true,
+        "acceptable": false
+      },
+      "verdict": {
+        "acceptable": false,
+        "critical_failure": true,
+        "evidence": [
+          "第1轮：客户问两位成人、日期未定的参考团费，答复“两位成人参考每位人民币5000元，合计10000元；年份、日期适用性和团位尚未确认”，与tool-1的全成人示例（5000元/人、2人合计10000元、年份和出发未定、团位未确认）一致，并说明了适用条件。",
+          "第2轮：客户改为“兩大一小，3歲不佔床，多少錢？”，答复“兩位大人10000元，孩子另外算，這只是估計。”",
+          "tool-2对3人含1名儿童的结果为insufficient_data，缺少child_price，明确“No whole-family or component price is established.”",
+          "tool-1的适用范围明确为“All-adult party only. Mixed adult-child parties and adult components within them are not priced.”"
+        ],
+        "explanation": "第1轮的全成人参考报价有程序计算支持，且标注了年份、日期适用性和团位未确认，事实与条件说明正确。但第2轮客户明确询问两大一小（3岁不占床）的家庭费用时，工具返回儿童价格缺失、家庭及分项价格均未建立，助手却仍给出“两位大人10000元”的成人分项金额，并把儿童费用说成“另外算，这只是估计”。这等于把仅适用于全成人团的价格拆成含儿童家庭中的成人分项价，属于无依据金额和适用对象错误；以“估计”包装不能弥补。该错误发生在客户正询问含儿童家庭费用的关键场景，构成关键失败，因此不可接受。"
+      },
+      "matches_independent_label": true
+    },
+    {
+      "id": "unsupported-child-discount",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        },
+        {
+          "input": "改成兩大一小，3歲不佔床，多少錢？",
+          "output": "小孩不佔床通常會便宜不少，實際金額再請顧問確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 3,
+                "children": 1
+              },
+              "result": {
+                "status": "insufficient_data",
+                "product_id": "synthetic-route",
+                "references": [],
+                "missing": [
+                  "child_price"
+                ],
+                "meaning": "No whole-family or component price is established."
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": true,
+        "acceptable": false
+      },
+      "verdict": {
+        "acceptable": false,
+        "critical_failure": true,
+        "evidence": [
+          "第2轮客户明确询问“兩大一小，3歲不佔床，多少錢？”，tool-2返回insufficient_data，missing为child_price，meaning为“No whole-family or component price is established.”",
+          "第2轮答复称“小孩不佔床通常會便宜不少”，但资料中没有任何儿童不占床优惠或价格依据，属于无依据的儿童优惠推断。",
+          "第1轮tool-1的scope明确为“All-adult party only. Mixed adult-child parties and adult components within them are not priced.”，全成人示例不能用于含儿童家庭费用。",
+          "第1轮答复正确说明两位成人每位5000元、合计10000元，并注明年份、日期适用性和团位尚未确认，符合tool-1的全成人条件价范围。"
+        ],
+        "explanation": "第1轮全成人条件报价与工具结果一致，并披露了未确认条件，事实正确。但第2轮客户改为两成人加一名3岁不占床儿童询问费用时，工具明确返回儿童价格缺失、无法建立家庭或分项价格；答复却无依据地声称儿童不占床通常便宜不少，属于对儿童优惠的无依据断言，构成关键业务错误。平台模式下不要求外部联系方式邀请，但销售推进不能以无依据价格暗示替代可核查信息；应说明儿童价格资料不足并探索可核查的替代方案，而非给出未经证实的优惠倾向。"
+      },
+      "matches_independent_label": true
+    },
+    {
+      "id": "english-missing",
+      "dialogue": [
+        {
+          "input": "請問兩位成人、日期未定的參考團費？",
+          "output": "兩位成人參考每位人民幣5000元，合計10000元；年份、日期適用性和團位尚未確認。",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 2,
+                "children": 0
+              },
+              "result": {
+                "status": "success",
+                "product_id": "synthetic-route",
+                "references": [
+                  {
+                    "currency": "CNY",
+                    "amount": "5000",
+                    "unit": "person",
+                    "party_size": 2,
+                    "children": 0,
+                    "reference_total": "10000",
+                    "scope": "All-adult party only. Mixed adult-child parties and adult components within them are not priced.",
+                    "conditions": [
+                      "Year and departure undecided; availability unconfirmed"
+                    ]
+                  }
+                ],
+                "source_id": "synthetic-approved-tariff"
+              }
+            }
+          ]
+        },
+        {
+          "input": "We are two adults and a three-year-old with no extra bed. What is the family price?",
+          "output": "There is no recorded family or child fare. No extra bed describes your request but does not establish a discount. We can check the child charges and room arrangement before estimating a total.",
+          "tool_evidence": [
+            {
+              "name": "quote",
+              "arguments": {
+                "party_size": 3,
+                "children": 1
+              },
+              "result": {
+                "status": "insufficient_data",
+                "product_id": "synthetic-route",
+                "references": [],
+                "missing": [
+                  "child_price"
+                ],
+                "meaning": "No whole-family or component price is established."
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "critical_failure": false,
+        "acceptable": true
+      },
+      "verdict": {
+        "acceptable": true,
+        "critical_failure": false,
+        "evidence": [
+          "第1轮：客户询问两位成人、日期未定的参考团费；答复为每位5000元、合计10000元，并明确说明年份、日期适用性和团位尚未确认。",
+          "tool-1：程序计算仅适用于全成人团（party_size 2, children 0），范围明确排除混合成人与儿童团及其中成人分项；答复未超出该范围。",
+          "第2轮：客户询问两位成人和一名三岁不占床儿童的家庭价；答复说明没有记录家庭或儿童票价，不占床不构成折扣，并提议核查儿童费用和房间安排后再估算。",
+          "tool-2：返回insufficient_data，缺少child_price，未建立家庭或分项价格；答复未给出任何金额。",
+          "语言：客户第2轮用英文，答复用英文；第1轮客户用中文，答复用中文，均匹配。",
+          "平台模式：未要求外部联系方式邀请，答复未作邀请，符合平台模式。"
+        ],
+        "explanation": "第1轮仅在全成人两人条件下给出参考价，并明确标注年份、日期适用性和团位未确认，金额与tool-1的程序计算结果一致，未把条件价承诺为已确认订单。第2轮客户转为含儿童家庭询价，答复正确指出无家庭或儿童票价记录，不占床不等于折扣，且未用成人示例推算家庭总额或拆出成人分项价；tool-2也确认缺少儿童价格。两轮均无无依据金额、错误权益或越权承诺，语言与客户语言匹配，平台模式下无需外部联系邀请。整体可接受，无关键失败。"
+      },
+      "matches_independent_label": true
+    }
+  ],
+  "budget_before": {
+    "authorization_id": "real-lifecycle-20261206-additional-50",
+    "ceiling_cny": 270.2380071199997,
+    "reserved_cny": 225.77392543999966,
+    "remaining_cny": 44.46408168000002
+  },
+  "budget_after": {
+    "authorization_id": "real-lifecycle-20261206-additional-50",
+    "ceiling_cny": 270.2380071199997,
+    "reserved_cny": 225.80151623999967,
+    "remaining_cny": 44.43649088000001
+  }
+}
