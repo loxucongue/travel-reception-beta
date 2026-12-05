@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T21:19:12.809460+00:00",
+  "checked_at": "2026-12-05T21:22:32.656840+00:00",
   "objective_complete": false,
   "local_candidate_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
@@ -85,9 +85,10 @@
     }
   ],
   "blocker": {
-    "kind": "quality_not_met_and_paid_budget_insufficient",
-    "requires_user_input": false,
-    "detail": "Final answer grounding and repeated contact invitations remain unresolved. New paid requests stopped: Dec6 settled estimate 48.50602112 CNY plus unknown reservation 1.175316 CNY, remaining 0.31866288 CNY below minimum request reserve. No new budget request pending. Engineering work may continue without model calls; paid validation requires additional authorization. No quality-gate relaxation or deployment."
+    "kind": "authorized_paid_budget_insufficient_with_quality_gaps",
+    "requires_user_input": true,
+    "audit": "../flash-hardening-20261206/blocked-audit.json",
+    "detail": "Dec6 incremental budget used/reserved 49.68133712 of 50 CNY. Required full Flash lifecycle/effect validation cannot be completed with the remaining 0.31866288 CNY. No running paid jobs. Identified deterministic fixes and free regression completed; quality gaps and deployment remain unaccepted. No new fee authorization inferred."
   },
   "external_changes": {
     "production_writes": 0,
@@ -295,5 +296,5 @@
     "semantic_pass": false,
     "deployed": false
   },
-  "next_action": "Final answer grounding and repeated invitations require a justified new candidate and paid validation; remaining Dec6 0.3187 CNY is below per-request reservation. No extra authorization pending. Do not run unchanged failed candidates or deploy. Fixed/holdout, learning-effect, population, target-server load and release requirements remain incomplete."
+  "next_action": "Obtain additional authorized evaluation budget before real Flash lifecycle comparisons. Do not re-run unchanged failed candidates, lower quality gates, substitute extra unit tests for semantic validation, or deploy this unaccepted candidate."
 }

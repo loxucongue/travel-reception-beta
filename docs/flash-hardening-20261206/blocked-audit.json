@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-05T21:20:53.591393+00:00",
+  "candidate_commit": "02e451302e6f19e7ea383d64877a6c8ee3dfadf3",
+  "authorization_id": "real-lifecycle-20261206-additional-50",
+  "increment_limit_cny": 50,
+  "increment_used_and_reserved_cny": 49.68133711999954,
+  "increment_remaining_cny": 0.3186628800004314,
+  "running_jobs": 0,
+  "new_paid_calls": 0,
+  "latest_full_junit_sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+  "blocking_condition": "Remaining 0.3187 CNY cannot fund the required complete Flash lifecycle comparison and quality gate; no currently running request or releasable usage evidence.",
+  "consecutive_goal_turns_with_same_budget_condition": 3,
+  "previous_turn_classification": "progress: introduction history code fix with failing-before/passing-after evidence; no paid progress possible",
+  "objective_complete": false,
+  "reservation_rule": "Actual reservation uses the UTF-8 request size, configured input rate and maximum output tokens when rates are present. max_request_cny=1 is a fallback, not a universal 1-CNY minimum.",
+  "remaining_verification": [
+    "Final-answer grounding and contact cadence on complete dialogues",
+    "53-case/103-run fixed gate and held-out regressions",
+    "Broader learning before/after effect acceptance",
+    "Remaining full source lifecycles",
+    "Actual target-server concurrent model/load and release acceptance after quality gate"
+  ],
+  "free_work_completed_before_blocking": [
+    "Typed duration scope and explicit unknown transport boundaries",
+    "Introduction execution history cannot be evicted by quote cards",
+    "Exact full-tape selection and truncated usage accounting",
+    "878 full program regression tests and source-linked current documentation"
+  ],
+  "next_dependency": "Additional authorized evaluation funds before further paid model work; no automatic fee grant or unchanged candidate reruns."
+}
