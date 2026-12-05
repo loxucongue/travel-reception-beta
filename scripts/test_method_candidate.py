@@ -34,6 +34,13 @@ async def main(args):
             raise ValueError('Unknown diagnostic case')
     old_suite, old_cfg, old_fp = runner.final_suite, runner.default_configuration, runner.fingerprint
     old_catalog = catalog_module.lifecycle_catalog
+    import beta.evaluation as evaluation_module
+    old_reception = evaluation_module.reception
+
+    async def history_reception(sessions, job_id, provider_factory):
+        from scripts.history_context_candidate import HistoryDataProvider
+        return await old_reception(sessions, job_id,
+            provider_factory=lambda profile: HistoryDataProvider(profile, provider_factory))
 
     def catalog():
         graph, manifest = old_catalog()
@@ -57,22 +64,27 @@ async def main(args):
     def fingerprint():
         base = old_fp()
         paths = [Path(__file__), path, source_path, ROOT / 'scripts/test_bundle_scope.py',
-                 ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json']
+                 ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json',
+                 ROOT / 'scripts/history_context_candidate.py']
         files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
         return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
-                'sha256': digest({'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate})}
+                'history_as_data': args.history_as_data,
+                'sha256': digest({'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
+                                 'history_as_data': args.history_as_data})}
 
     try:
         runner.final_suite = lambda graph: suite
         runner.default_configuration = configuration
         runner.fingerprint = fingerprint
         catalog_module.lifecycle_catalog = catalog
+        if args.history_as_data:evaluation_module.reception = history_reception
         await runner.run(argparse.Namespace(run=args.run, resume=None, case=[c['id'] for c in suite],
             thinking=args.thinking, reasoning_effort=args.reasoning_effort, judge_thinking='disabled', temperature=.2,
             budget_file=args.budget_file, max_rounds=None, budget_closing_response=False))
     finally:
         runner.final_suite, runner.default_configuration, runner.fingerprint = old_suite, old_cfg, old_fp
         catalog_module.lifecycle_catalog = old_catalog
+        evaluation_module.reception = old_reception
 
 
 if __name__ == '__main__':
@@ -81,6 +93,7 @@ if __name__ == '__main__':
     parser.add_argument('--candidate', action='store_true')
     parser.add_argument('--method-file', type=Path)
     parser.add_argument('--pricing-candidate', action='store_true')
+    parser.add_argument('--history-as-data', action='store_true', help='Isolated prior-dialogue representation experiment; no default runtime change')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
     parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')
     parser.add_argument('--case', action='append')
