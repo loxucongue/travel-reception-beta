@@ -2,6 +2,44 @@ from copy import deepcopy
 from beta.evaluation_evidence import assessment_view
 
 
+def test_changed_route_keeps_prior_evidence_scoped_not_transferred_or_removed():
+    old = {'name':'read_catalog','arguments':{'ids':['old']},
+           'result':{'status':'success','items':[{'id':'old','compensation':5000}]}}
+    new = {'name':'read_catalog','arguments':{'ids':['new']},
+           'result':{'status':'success','items':[{'id':'new','compensation':None}]}}
+    outputs = [{'input':'Show old','tool_evidence':[old]},
+               {'input':'Choose new','trip':{'selected_route':{'value':'new','evidence':['customer']}},
+                'tool_evidence':[new]}, {'input':'Is shopping covered?','tool_evidence':[]}]
+    before = deepcopy(outputs)
+    view = assessment_view(outputs)
+    assert view['dialogue'][0]['evidence_by_entity'] == {'old':['tool-1']}
+    assert view['dialogue'][2]['evidence_by_entity'] == {'old':['tool-1'],'new':['tool-2']}
+    assert view['tool_records'][0]['result']['items'][0]['compensation'] == 5000
+    assert view['tool_records'][1]['result']['items'][0]['compensation'] is None
+    assert view['dialogue'][1]['trip'] == outputs[1]['trip']
+    assert outputs == before
+
+
+def test_compare_index_does_not_invent_customer_choice_or_promote_failed_arguments():
+    tools = [
+        {'name':'compare_options','result':{'options':[{'id':'a'},{'id':'b'}]}},
+        {'name':'read_catalog','arguments':{'ids':['missing']},'result':{'status':'technical_failure'}},
+        {'name':'quote','arguments':{'product_id':'unbound'},'result':{'effective_query':{'product_id':'a'}}}]
+    view=assessment_view([{'tool_evidence':tools}])
+    assert view['dialogue'][0]['evidence_by_entity']=={'a':['tool-1','tool-3'],'b':['tool-1']}
+    assert 'trip' not in view['dialogue'][0]
+    assert view['tool_records'][1]['returned_entity_ids']==[]
+    assert view['tool_records'][2]['returned_entity_ids']==['a']
+
+
+def test_search_indexes_returned_candidates_not_query_or_related_routes():
+    view=assessment_view([{'tool_evidence':[{'name':'search_catalog',
+        'arguments':{'query':'another route'},'result':{'matches':[
+            {'entity':{'id':'candidate'},'related_routes':[{'id':'not_returned'}]}]}}]}])
+    assert view['dialogue'][0]['evidence_by_entity']=={'candidate':['tool-1']}
+    assert 'trip' not in view['dialogue'][0]
+
+
 def test_review_recovers_frozen_methods_without_promoting_tool_or_catalogue_text():
     from copy import deepcopy
     from beta.catalog_release import default_configuration,compile_catalog_release
