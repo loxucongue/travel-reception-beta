@@ -49,12 +49,18 @@ async def _run_job(sessions, id):
                 await reception(sessions,id)
         else:
             raise ValueError("Unsupported job kind")
-    except Superseded:
+    except Superseded as exc:
         with sessions() as db:
             job = db.get(Job, id)
             if job and job.status == "running":
                 job.status = "cancelled"
-                job.result = {"sent": False, "reason": "conversation_superseded_or_handed_off"}
+                job.result = {"sent": False, "reason": str(exc) or "conversation_superseded_or_handed_off"}
+                session = db.get(Record, job.owner)
+                task = (session.payload.get('followup') or {}) if session else {}
+                if (job.kind == 'followup' and session and session.revision == job.payload['revision']
+                        and task.get('source_revision') == job.payload['revision'] and task.get('status') == 'pending'):
+                    session.payload = {**session.payload, 'followup': {**task, 'status': 'cancelled',
+                        'reason': job.result['reason']}}
                 db.commit()
     except Exception as exc:
         with sessions() as db:

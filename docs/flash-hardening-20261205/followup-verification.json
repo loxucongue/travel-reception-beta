@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-05",
+  "scope": "Followup horizon and frozen 92-setting coverage audit",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "549",
+    "time": "129.815",
+    "timestamp": "2026-12-05T11:29:44.304691+08:00",
+    "hostname": "luo"
+  },
+  "junit_path": "output\\flash-horizon-frozen-20261205.xml",
+  "junit_sha256": "a015a0fc5e6a9ef07cdf5de2ed6059e77c26c108501666eb6f71520c1893f9d2",
+  "initial_failed_run": "output/flash-horizon-final-20261205.xml",
+  "initial_result": {
+    "passed": 547,
+    "failed": 2
+  },
+  "paid_calls": 0,
+  "deployed": false,
+  "model_effect_acceptance": "pending",
+  "legacy_horizon_source": "E:/ai_code/travel_ai_Chatwoot/backend/app/reception_v3/followup_window.py",
+  "legacy_horizon_sha256": "e5bec22e9d99e40bf33360b70bb4df27698383df2139ccdb83168c96768c04d3",
+  "coverage_source_sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+  "coverage_entries": 92,
+  "historical_feedback_cross_mapping": "pending: 142 cases",
+  "ui_changes": false,
+  "new_policy_editing": "Existing configuration structure only; no new simple form field"
+}

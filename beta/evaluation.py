@@ -189,10 +189,14 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 except Exception as exc:
                     failure='Background '+type(exc).__name__+': '+str(exc)[:180]
                     break
+            from beta.business_clock import frozen_business_time, business_now
+            from zoneinfo import ZoneInfo
+            clock=(datetime.fromisoformat(case['turn_times'][turn_index]).astimezone(ZoneInfo(snapshot['config']['policy']['timezone']))
+                   if case.get('turn_times') else business_now())
             with sessions() as db:
                 s = db.get(Record, sid)
                 s.revision += 1
-                m = put(db, "message", {"role": "user", "content": turn}, owner=sid)
+                m = put(db, "message", {"role": "user", "content": turn,"occurred_at":clock.isoformat()}, owner=sid)
                 j = Job(kind="evaluation_turn", dedup_key=uid(), owner=sid, status="running", payload={"revision": s.revision, "message_id": m.id})
                 db.add(j); db.flush()
                 if case.get('run_background') and s.payload.get('handoff'):
@@ -208,10 +212,6 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 db.commit()
                 turn_id = j.id
             try:
-                from beta.business_clock import frozen_business_time, business_now
-                from zoneinfo import ZoneInfo
-                clock=(datetime.fromisoformat(case['turn_times'][turn_index]).astimezone(ZoneInfo(snapshot['config']['policy']['timezone']))
-                       if case.get('turn_times') else business_now())
                 with frozen_business_time(clock):
                     await reception(sessions, turn_id, provider_factory)
             except BudgetExhausted as exc:

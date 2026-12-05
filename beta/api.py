@@ -387,7 +387,9 @@ def create_app(url=None):
             job.status = "cancelled"
         s.revision += 1
         s.payload = {**s.payload, "followup": None}
-        m = put(db, "message", {"role": "user", "content": body.content, "revision": s.revision}, owner=id)
+        from beta.business_clock import business_now
+        m = put(db, "message", {"role": "user", "content": body.content, "revision": s.revision,
+                               "occurred_at":business_now().isoformat()}, owner=id)
         job = Job(kind="reception", dedup_key=key, owner=id, payload={"revision": s.revision, "message_id": m.id})
         db.add(job)
         db.commit()

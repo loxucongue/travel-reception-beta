@@ -21,6 +21,7 @@ class Policy(BaseModel):
     max_output_tokens: int = Field(4096, ge=100, le=16384,
         description='Provider completion budget; reasoning-enabled models may spend this on reasoning as well as visible text. This is not a desired reply length.')
     daily_followups: int = Field(1, ge=0, le=1)
+    followup_horizon_days: int = Field(7, ge=1, le=365, description='Business limit from the last customer message, not a guarantee of channel availability. At the deadline proactive evaluation and output stop.')
     timezone: str = "Asia/Taipei"
     quiet_start: int = Field(1, ge=0, le=23)
     quiet_end: int = Field(7, ge=0, le=23)

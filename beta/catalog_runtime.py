@@ -140,6 +140,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat()}
+        from beta.followups import followup_window
+        runtime_context['proactive_time_window']=followup_window(db,session,config['policy'])
         runtime_context['history_window']={
             'total_messages':len(history),'visible_messages':min(40,len(history)),
             'older_messages':max(0,len(history)-40),

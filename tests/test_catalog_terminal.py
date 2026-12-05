@@ -20,6 +20,7 @@ def test_terminal_decision_does_not_generate_or_commit_message(tmp_path, action,
         put(db,'release',compile_catalog_release(cfg,Catalog().model_dump(mode='json'),trial=True),id='r')
         put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'),id='t')
         session=put(db,'session',{'release_id':'r','trip_id':'t','mode':'sales'},id='s')
+        put(db,'message',{'role':'user','content':'I will consider the trip.'},owner='s')
         db.add(Job(id='j',kind=kind,owner='s',status='running',dedup_key='j',payload={'revision':session.revision,'purpose':'check'}))
         db.commit()
     class Model:
@@ -33,6 +34,6 @@ def test_terminal_decision_does_not_generate_or_commit_message(tmp_path, action,
     with sessions() as db:
         assert db.get(Job,'j').status=='completed'
         assert db.get(Job,'j').result['sent'] is False
-        assert not list(db.scalars(select(Record).where(Record.kind=='message')))
+        assert not list(db.scalars(select(Record).where(Record.kind=='message',Record.payload['role'].as_string()=='assistant')))
         assert not list(db.scalars(select(Record).where(Record.kind=='presentation')))
         assert len(list(db.scalars(select(Record).where(Record.kind=='tool'))))==1

@@ -16,4 +16,9 @@ def current(db, job_id):
         raise Superseded()
     if job.kind == 'followup' and followup_block_reason(session.payload, job.payload['purpose']):
         raise Superseded()
+    if job.kind == 'followup':
+        from beta.followups import followup_window
+        release=db.get(Record,session.payload['release_id'])
+        window=followup_window(db,session,release.payload['config']['policy'])
+        if not window['allowed']:raise Superseded(window['reason'])
     return job, session

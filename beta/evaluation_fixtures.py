@@ -1,5 +1,5 @@
 """Explicit test preconditions; never classify a live customer's words."""
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Literal
 from datetime import datetime, timedelta
 from beta.db import put, Record, uid
@@ -13,6 +13,13 @@ class HistoryMessage(BaseModel):
     model_config = ConfigDict(extra='forbid')
     role: Literal['user', 'assistant']
     content: str = Field(min_length=1)
+    occurred_at: datetime | None = None
+
+    @field_validator('occurred_at')
+    @classmethod
+    def require_timezone(cls,value):
+        if value and value.tzinfo is None:raise ValueError('Historical event requires timezone')
+        return value
 
 
 class CommunicationFixture(BaseModel):
@@ -64,7 +71,7 @@ def install_fixture(db, session, data):
     fixture = ScenarioFixture.model_validate(data)
     messages=[]
     for m in fixture.history:
-        message=put(db,'message',m.model_dump(),owner=session.id)
+        message=put(db,'message',m.model_dump(mode='json',exclude_none=True),owner=session.id)
         # Some Windows clocks produce equal timestamps across rapid inserts.
         # Replay order comes from the frozen history, never random UUID order.
         if messages and message.created_at<=messages[-1].created_at:
@@ -141,7 +148,7 @@ def apply_intervention(db, session, event):
     if kind == 'none': return
     if kind in ('customer_message','declined'):
         if not event.get('content'): raise ValueError('Customer intervention needs actual message text')
-        source=put(db,'message',{'role':'user','content':event['content']},owner=session.id)
+        source=put(db,'message',{'role':'user','content':event['content'],'occurred_at':business_now().isoformat()},owner=session.id)
         if kind=='customer_message':
             session.revision+=1
         else:

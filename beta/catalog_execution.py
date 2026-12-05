@@ -249,9 +249,13 @@ class CatalogExecutor:
             when = datetime.fromisoformat(args['due_at'])
             if when.tzinfo is None or when <= business_now(): raise ValueError('Future time with timezone required')
             if not config['policy']['daily_followups']: return {'status':'not_applicable','reason':'followup_disabled'}
+            from beta.followups import followup_window
+            window=followup_window(db,session,config['policy'],when)
+            if not window['allowed']:
+                return {'status':'not_applicable','reason':window['reason'],'window':window}
             if session.payload.get('followup',{} ) and session.payload['followup'].get('status')=='pending':
                 return {'status':'not_applicable','reason':'followup_already_pending'}
-            task={**args,'status':'pending','source_revision':session.revision,'rehearsal_only':True}
+            task={**args,'status':'pending','source_revision':session.revision,'rehearsal_only':True,'window':window}
             session.payload={**session.payload,'followup':task}
             db.add(Job(kind='followup',owner=session.id,status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled',available_at=when.astimezone(timezone.utc),
                        dedup_key='followup:'+session.id+':'+str(session.revision),payload={'revision':session.revision,'purpose':args['purpose']}))

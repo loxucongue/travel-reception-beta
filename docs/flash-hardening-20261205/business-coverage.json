@@ -1,0 +1,1553 @@
+{
+  "source": "private/catalog-v2/production-20261202/business-requirements.json",
+  "source_sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+  "scope": "2026-12-02冻结配置的92项人工分类。不是今天线上重采样，也不代表全部业务反馈。",
+  "test_semantics": "related_tests只定位相关机制；未逐条运行原场景前不能解释为该业务效果已通过。",
+  "historical_feedback": {
+    "path": "docs/business-feedback-20261129/feedback-register.json",
+    "cases": 142,
+    "status": "另一个历史集合，逐例交叉映射尚未完成；截图缺口保留。"
+  },
+  "additional_requirement": {
+    "name": "最后客户消息起七天停止主动跟进",
+    "source": "1.0 reception_v3/followup_window.py及既有业务约定",
+    "status": "已补程序边界；未进行新的Flash效果调用",
+    "tests": [
+      "tests/test_followup_horizon.py"
+    ],
+    "note": "调度许可期限，不代表渠道保证可发送；原平台答疑不受该主动跟进期限阻断。"
+  },
+  "entries": [
+    {
+      "index": 0,
+      "source_section": "reply",
+      "source_key": "opening_items",
+      "original_sha256": "57f702233e902431988bd37d4a6d8f9979c6a4720d080c0723782f89a770dbf8",
+      "status": "部分覆盖",
+      "layer": "模式与技能",
+      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+    },
+    {
+      "index": 1,
+      "source_section": "reply",
+      "source_key": "opening_messages",
+      "original_sha256": "7a54beca79b63604481e3a2bee8d7fd5f28e02739649d8692822462b8ab0c138",
+      "status": "部分覆盖",
+      "layer": "模式与技能",
+      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+    },
+    {
+      "index": 2,
+      "source_section": "reply",
+      "source_key": "opening_interval_seconds",
+      "original_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "旧实现待替换",
+      "layer": "展示与执行",
+      "decision": "发送间隔和固定字数上限属于旧实现；Beta不接真实渠道，不用固定字数裁剪回答。",
+      "implementation_references": [
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction.py"
+      ],
+      "remaining_acceptance": "未来接渠道时单独定义限速；本批验收实际内容完整性和长度适当性。"
+    },
+    {
+      "index": 3,
+      "source_section": "reply",
+      "source_key": "opening_message",
+      "original_sha256": "62208da82a7708cc1a6d618f22678ef7768ef9d039f44fd4c7b0d887e71fc5d7",
+      "status": "部分覆盖",
+      "layer": "模式与技能",
+      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+    },
+    {
+      "index": 4,
+      "source_section": "reply",
+      "source_key": "goal",
+      "original_sha256": "364a3095e71a9dfd2af4f1d21ed456e2edbc27f53b6eaec9d5de43eec86db44a",
+      "status": "部分覆盖",
+      "layer": "模式与联系方法",
+      "decision": "先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。"
+    },
+    {
+      "index": 5,
+      "source_section": "reply",
+      "source_key": "tone",
+      "original_sha256": "c9b39cc110f23eeb5e452d4f37de4b01be1a836a104f39f133af82bf3e623aef",
+      "status": "部分覆盖",
+      "layer": "模式与技能",
+      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+    },
+    {
+      "index": 6,
+      "source_section": "reply",
+      "source_key": "tone_guidance",
+      "original_sha256": "a17c25f9b6df0316399100f2806f9aff2cce22023eab8fe71a276f71dcbdcae3",
+      "status": "部分覆盖",
+      "layer": "模式与技能",
+      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+    },
+    {
+      "index": 7,
+      "source_section": "reply",
+      "source_key": "opening_character_limit",
+      "original_sha256": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+      "status": "旧实现待替换",
+      "layer": "展示与执行",
+      "decision": "发送间隔和固定字数上限属于旧实现；Beta不接真实渠道，不用固定字数裁剪回答。",
+      "implementation_references": [
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction.py"
+      ],
+      "remaining_acceptance": "未来接渠道时单独定义限速；本批验收实际内容完整性和长度适当性。"
+    },
+    {
+      "index": 8,
+      "source_section": "reply",
+      "source_key": "custom_guidance",
+      "original_sha256": "27d7430c6951be9ba77304326817d3eeb5479199aaf0e0d1960417b72dee28b3",
+      "status": "程序覆盖待效果验证",
+      "layer": "模型交接与执行",
+      "decision": "客户主动要求人工由模型理解；handoff记录交接并停止后续执行。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/execution_guard.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_terminal.py"
+      ],
+      "remaining_acceptance": "多种表达及已接管情况下不抢答。"
+    },
+    {
+      "index": 9,
+      "source_section": "intake",
+      "source_key": "enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "按新宪法替换",
+      "layer": "需求发现技能",
+      "decision": "固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。"
+    },
+    {
+      "index": 10,
+      "source_section": "intake",
+      "source_key": "question",
+      "original_sha256": "36296787c00f66f6e10777f1c099cec607a561c8fe0336404d31da62dffa0cb3",
+      "status": "按新宪法替换",
+      "layer": "需求发现技能",
+      "decision": "固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。"
+    },
+    {
+      "index": 11,
+      "source_section": "intake",
+      "source_key": "options",
+      "original_sha256": "a5e85d5a45f4bcd101873c3debcb0e9fcafd840bb883e5606d707475b7a3918d",
+      "status": "按新宪法替换",
+      "layer": "需求发现技能",
+      "decision": "固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。"
+    },
+    {
+      "index": 12,
+      "source_section": "intake",
+      "source_key": "wait_seconds",
+      "original_sha256": "69f59c273b6e669ac32a6dd5e1b2cb63333d8b004f9696447aee2d422ce63763",
+      "status": "按新宪法替换",
+      "layer": "需求发现技能",
+      "decision": "固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。"
+    },
+    {
+      "index": 13,
+      "source_section": "lead_capture",
+      "source_key": "enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "部分覆盖",
+      "layer": "模式与联系方法",
+      "decision": "先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。"
+    },
+    {
+      "index": 14,
+      "source_section": "lead_capture",
+      "source_key": "next_day_invitation_enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "未闭环",
+      "layer": "联系技能与调度",
+      "decision": "次日邀联、报价后5分钟未形成经验证的完整调度链；只有schedule_followup通用能力不能宣称已迁移。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "明确展示报价后模型安排评估；客户回复取消旧任务；到期可等待、不必强发。"
+    },
+    {
+      "index": 15,
+      "source_section": "lead_capture",
+      "source_key": "consultation_turn_threshold",
+      "original_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "status": "按新宪法替换",
+      "layer": "需求发现技能",
+      "decision": "固定人数问卷、等待90秒和咨询轮次门槛不迁移；按客户已有信息和本轮任务自主决定补问。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "广告人数不入需求、补问不重复、没有想法时先启发；需真实多轮验证。"
+    },
+    {
+      "index": 16,
+      "source_section": "lead_capture",
+      "source_key": "after_contact",
+      "original_sha256": "b01c5982b801f3cbf8c64611c53b2709894f2cf4a81b4dcba6da3e0c0d0dd533",
+      "status": "部分覆盖",
+      "layer": "联系方式状态与交接",
+      "decision": "已留资不重复索取；协助至顾问接手仍需与交接规则一起验证。",
+      "implementation_references": [
+        "beta/communication.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "留资后正常答疑、人工介入后停止，不能留资即无条件闭嘴。"
+    },
+    {
+      "index": 17,
+      "source_section": "lead_capture",
+      "source_key": "customer_initiated_channels",
+      "original_sha256": "d9879a580639eccbabd0edb3fc1a79174d09efc3afe5d767b8a3f058e006e185",
+      "status": "部分覆盖",
+      "layer": "联系方法与渠道资料",
+      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+    },
+    {
+      "index": 18,
+      "source_section": "lead_capture",
+      "source_key": "channels",
+      "original_sha256": "a2c1545b9a05e7286aecb65b57028bd8c4988466ae3251dfcecd812387240c02",
+      "status": "部分覆盖",
+      "layer": "联系方法与渠道资料",
+      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+    },
+    {
+      "index": 19,
+      "source_section": "lead_capture",
+      "source_key": "require_supported_route",
+      "original_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "status": "部分覆盖",
+      "layer": "模式与联系方法",
+      "decision": "先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。"
+    },
+    {
+      "index": 20,
+      "source_section": "lead_capture",
+      "source_key": "require_party_size",
+      "original_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "status": "部分覆盖",
+      "layer": "模式与联系方法",
+      "decision": "先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。"
+    },
+    {
+      "index": 21,
+      "source_section": "lead_capture",
+      "source_key": "require_departure_window",
+      "original_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "status": "部分覆盖",
+      "layer": "模式与联系方法",
+      "decision": "先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。"
+    },
+    {
+      "index": 22,
+      "source_section": "lead_capture",
+      "source_key": "post_quote_invitation_minutes",
+      "original_sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "status": "未闭环",
+      "layer": "联系技能与调度",
+      "decision": "次日邀联、报价后5分钟未形成经验证的完整调度链；只有schedule_followup通用能力不能宣称已迁移。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "明确展示报价后模型安排评估；客户回复取消旧任务；到期可等待、不必强发。"
+    },
+    {
+      "index": 23,
+      "source_section": "routing",
+      "source_key": "live_inbox_ids",
+      "original_sha256": "f08c3bcf9d92153814c75959feb239351db820dbd785fd116596df3b2a557a6d",
+      "status": "Beta范围排除",
+      "layer": "渠道执行",
+      "decision": "不接正式收件箱、不迁移真实发送开关；原配置只保留来源。",
+      "implementation_references": [],
+      "related_tests": [],
+      "remaining_acceptance": "将来接入真实渠道需单独授权和发送验收。"
+    },
+    {
+      "index": 24,
+      "source_section": "routing",
+      "source_key": "manual_inbox_ids",
+      "original_sha256": "2b04809263cae091b2a609c6337f68f80536b22824cc62dc8676801de381317a",
+      "status": "Beta范围排除",
+      "layer": "渠道执行",
+      "decision": "不接正式收件箱、不迁移真实发送开关；原配置只保留来源。",
+      "implementation_references": [],
+      "related_tests": [],
+      "remaining_acceptance": "将来接入真实渠道需单独授权和发送验收。"
+    },
+    {
+      "index": 25,
+      "source_section": "routing",
+      "source_key": "enabled_route_variants",
+      "original_sha256": "ff51dabdb490c01ccbd7c28870a59710e6da9524197080c752f02f9885deae26",
+      "status": "资料已导入待效果",
+      "layer": "产品目录与介绍",
+      "decision": "九条线路已迁移；导入不等于每条业务效果通过。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py",
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "逐条完整介绍、报价与局部答疑，保留停用/当前使用证据。"
+    },
+    {
+      "index": 26,
+      "source_section": "routing",
+      "source_key": "allow_route_switch",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "程序覆盖待效果验证",
+      "layer": "需求与介绍状态",
+      "decision": "允许换线；客户事实与选线、推荐分别保存，旧介绍不得重放。",
+      "implementation_references": [
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction.py",
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "多轮改口保留人数日期，已展示记录正确失效和续接。"
+    },
+    {
+      "index": 27,
+      "source_section": "routing",
+      "source_key": "preserve_profile_on_switch",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "程序覆盖待效果验证",
+      "layer": "需求与介绍状态",
+      "decision": "允许换线；客户事实与选线、推荐分别保存，旧介绍不得重放。",
+      "implementation_references": [
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction.py",
+        "tests/test_catalog_runtime.py"
+      ],
+      "remaining_acceptance": "多轮改口保留人数日期，已展示记录正确失效和续接。"
+    },
+    {
+      "index": 28,
+      "source_section": "routing",
+      "source_key": "outside_catalog_action",
+      "original_sha256": "5c627a43d81e92366d8b3bb42c19d5cba37e3f8beabdc64582db23b190f78c65",
+      "status": "需政策复核",
+      "layer": "承接范围与方法",
+      "decision": "目录外不统一等于转人工；应区分确实不能承接与缺少可推荐资料。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "审核旧consult_advisor与自主发现能力的适用边界，之后加反例。"
+    },
+    {
+      "index": 29,
+      "source_section": "handoff",
+      "source_key": "large_group_enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "来源冲突",
+      "layer": "产品适用条件与交接",
+      "decision": "页面8人、既有线路流程7人冲突；不选择一个数写进全局代码。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "按产品确认阈值及先介绍后交接顺序；未审核不宣称统一。"
+    },
+    {
+      "index": 30,
+      "source_section": "handoff",
+      "source_key": "large_group_minimum",
+      "original_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3",
+      "status": "来源冲突",
+      "layer": "产品适用条件与交接",
+      "decision": "页面8人、既有线路流程7人冲突；不选择一个数写进全局代码。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "按产品确认阈值及先介绍后交接顺序；未审核不宣称统一。"
+    },
+    {
+      "index": 31,
+      "source_section": "silence",
+      "source_key": "undecided_followup",
+      "original_sha256": "3ba74a19b23437ba7c548f6b021529972e2bcc62310420c71715e4abc15cc55a",
+      "status": "部分覆盖",
+      "layer": "跟进技能与素材选择",
+      "decision": "模型结合兴趣和已展示内容选择资料；旧固定素材规则与固定次数不能直接搬成分支。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "无需求客户不强问卷；已用素材不重复；主动联系是否有价值由模型判断。"
+    },
+    {
+      "index": 32,
+      "source_section": "silence",
+      "source_key": "material_selection",
+      "original_sha256": "07ca6ce0cb2b73bf4598ab776603e05d92ae4e6f4165f6788c560852e103408c",
+      "status": "部分覆盖",
+      "layer": "跟进技能与素材选择",
+      "decision": "模型结合兴趣和已展示内容选择资料；旧固定素材规则与固定次数不能直接搬成分支。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "无需求客户不强问卷；已用素材不重复；主动联系是否有价值由模型判断。"
+    },
+    {
+      "index": 33,
+      "source_section": "silence",
+      "source_key": "advisor_reply_followup_enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "未闭环",
+      "layer": "人工交回与定时任务",
+      "decision": "顾问回复后跟进属于独立控制事件；Beta尚未证明完整30分钟流程。",
+      "implementation_references": [
+        "beta/followups.py",
+        "beta/execution_guard.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "顾问继续回复重计时、客户回复取消、仅跟进权限与完整接待分开。"
+    },
+    {
+      "index": 34,
+      "source_section": "silence",
+      "source_key": "enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "程序覆盖待效果验证",
+      "layer": "执行政策",
+      "decision": "保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。",
+      "implementation_references": [
+        "beta/config.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。"
+    },
+    {
+      "index": 35,
+      "source_section": "silence",
+      "source_key": "live_enabled",
+      "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "status": "Beta范围排除",
+      "layer": "渠道执行",
+      "decision": "不接正式收件箱、不迁移真实发送开关；原配置只保留来源。",
+      "implementation_references": [],
+      "related_tests": [],
+      "remaining_acceptance": "将来接入真实渠道需单独授权和发送验收。"
+    },
+    {
+      "index": 36,
+      "source_section": "silence",
+      "source_key": "intervals_minutes",
+      "original_sha256": "921a5a9bcaf3d84c0eb2a3ad73d9853dd24583a10239d8db3f582db58cb0c67f",
+      "status": "未闭环",
+      "layer": "调度政策",
+      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/config.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+    },
+    {
+      "index": 37,
+      "source_section": "silence",
+      "source_key": "initial_checkpoints_minutes",
+      "original_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "未闭环",
+      "layer": "调度政策",
+      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/config.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+    },
+    {
+      "index": 38,
+      "source_section": "silence",
+      "source_key": "recurring_interval_minutes",
+      "original_sha256": "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405",
+      "status": "未闭环",
+      "layer": "调度政策",
+      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/config.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+    },
+    {
+      "index": 39,
+      "source_section": "silence",
+      "source_key": "daily_at",
+      "original_sha256": "2e0437c76878a02240f4cfc5eb118fb58cea3a34837108a16a266cf0900dcff9",
+      "status": "未闭环",
+      "layer": "调度政策",
+      "decision": "多个旧间隔与20点固定时间并存，不能靠模型任意生成时间宣称迁移完成。",
+      "implementation_references": [
+        "beta/catalog_execution.py",
+        "beta/config.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "形成单一可编辑的评估时间政策；模型仍决定是否发送。冲突需单列。"
+    },
+    {
+      "index": 40,
+      "source_section": "silence",
+      "source_key": "active_start",
+      "original_sha256": "033c64067913d67db41f19361f61125a9f597adef741c900fda035b97aba51c8",
+      "status": "程序覆盖待效果验证",
+      "layer": "执行政策",
+      "decision": "保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。",
+      "implementation_references": [
+        "beta/config.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。"
+    },
+    {
+      "index": 41,
+      "source_section": "silence",
+      "source_key": "active_end",
+      "original_sha256": "3db8e918be1362daca7fdaf32891471945e6ca578d69f33d160e94fe60bdb7a0",
+      "status": "程序覆盖待效果验证",
+      "layer": "执行政策",
+      "decision": "保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。",
+      "implementation_references": [
+        "beta/config.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。"
+    },
+    {
+      "index": 42,
+      "source_section": "silence",
+      "source_key": "max_proactive_messages_per_day",
+      "original_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "status": "程序覆盖待效果验证",
+      "layer": "执行政策",
+      "decision": "保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。",
+      "implementation_references": [
+        "beta/config.py",
+        "beta/followups.py"
+      ],
+      "related_tests": [
+        "tests/test_followup.py",
+        "tests/test_followup_horizon.py"
+      ],
+      "remaining_acceptance": "冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。"
+    },
+    {
+      "index": 43,
+      "source_section": "common_scripts",
+      "source_key": "0",
+      "original_sha256": "eaa892499f0286f6a2aeab90fde045f00f0d22e158069612dd6dd7b7748e1cd3",
+      "status": "部分覆盖",
+      "layer": "邀联技能",
+      "decision": "家庭讨论和非当期日期可自然邀请一次；不使用关键词触发，不承诺保留房间。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "考虑/致谢/拒联/已邀联长对话对照；当前技能框架不代表稳定效果。"
+    },
+    {
+      "index": 44,
+      "source_section": "common_scripts",
+      "source_key": "1",
+      "original_sha256": "7c3eb9202407f44ae0b7fb8a5d66904ed7e849988122a43d8db43b206dd62649",
+      "status": "部分覆盖",
+      "layer": "邀联技能",
+      "decision": "家庭讨论和非当期日期可自然邀请一次；不使用关键词触发，不承诺保留房间。",
+      "implementation_references": [
+        "beta/catalog_release.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "考虑/致谢/拒联/已邀联长对话对照；当前技能框架不代表稳定效果。"
+    },
+    {
+      "index": 45,
+      "source_section": "common_scripts",
+      "source_key": "2",
+      "original_sha256": "67c7cef6cfebe614bc3dd6c5ebe610ed60e28ab76507c3b97f485b6bbc5e0abc",
+      "status": "部分覆盖",
+      "layer": "联系方法与渠道资料",
+      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+    },
+    {
+      "index": 46,
+      "source_section": "common_scripts",
+      "source_key": "3",
+      "original_sha256": "7ed322b36e6e6895967878fdce97548421ef6b33729830a05144c40c1ebe777a",
+      "status": "部分覆盖",
+      "layer": "联系方法与渠道资料",
+      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "implementation_references": [
+        "beta/catalog_release.py",
+        "beta/communication.py"
+      ],
+      "related_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py"
+      ],
+      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+    },
+    {
+      "index": 47,
+      "source_section": "material_rules",
+      "source_key": "0",
+      "original_sha256": "997f4fd96acde42a73943679d526b61b973be6c64339a6edb60e1410b7e632a5",
+      "status": "素材已导入待逐项核对",
+      "layer": "产品事实与素材",
+      "decision": "车辆、绒布浴室图片必须按对应产品/季节/房型取证，不能全西藏共用。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_service.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "逐张核对资产与原件；客户只问图片时不发送整套追单。"
+    },
+    {
+      "index": 48,
+      "source_section": "material_rules",
+      "source_key": "1",
+      "original_sha256": "8c91d1c0565287324e7152d0b08265d5d38834ff44190bd8d58765081e45fb23",
+      "status": "素材已导入待逐项核对",
+      "layer": "产品事实与素材",
+      "decision": "车辆、绒布浴室图片必须按对应产品/季节/房型取证，不能全西藏共用。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_service.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "逐张核对资产与原件；客户只问图片时不发送整套追单。"
+    },
+    {
+      "index": 49,
+      "source_section": "material_rules",
+      "source_key": "2",
+      "original_sha256": "068948e7638bfa24bbf385d5d287a72835a62d9e9af573882bfb2ae0e4bdb4e5",
+      "status": "冲突文案不迁移",
+      "layer": "权益事实",
+      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+    },
+    {
+      "index": 50,
+      "source_section": "material_rules",
+      "source_key": "3",
+      "original_sha256": "2d1f32dbb854cd780baccfa8cb6c66e6a058deb95cd49e012bd08b7728733afa",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 51,
+      "source_section": "material_rules",
+      "source_key": "4",
+      "original_sha256": "e8a0a0d8db5e047e7828c0b0b8e33fe737e15ce64803eb6b019f01d670ec873a",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 52,
+      "source_section": "material_rules",
+      "source_key": "5",
+      "original_sha256": "bb76dfb5a492dca3f6eb60334b92efc9e334c0e5a477ed3048a6a109263e29e8",
+      "status": "冲突文案不迁移",
+      "layer": "权益事实",
+      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+    },
+    {
+      "index": 53,
+      "source_section": "material_rules",
+      "source_key": "6",
+      "original_sha256": "f3f8b740398b8490b88dc1af770f1cbe72cc50cd4c260aa4ea7e3bf0478e63ea",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 54,
+      "source_section": "material_rules",
+      "source_key": "7",
+      "original_sha256": "1e057d16db44c8158f4dfb84c69f2b695450c313d00b07e40035484ee63d49d4",
+      "status": "冲突文案不迁移",
+      "layer": "权益事实",
+      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+    },
+    {
+      "index": 55,
+      "source_section": "material_rules",
+      "source_key": "8",
+      "original_sha256": "8ef1542ed25021eccec1cd0908304db182702476920b9dcf4b6d4d56f1e113fa",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 56,
+      "source_section": "material_rules",
+      "source_key": "9",
+      "original_sha256": "794c50d4c00f90e8e6d6f0aff7357bc7079db99676bba3eaafafd05ae2f2a4b6",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 57,
+      "source_section": "material_rules",
+      "source_key": "10",
+      "original_sha256": "a3e4c1c998487bc2ca793c78f77000899d80e7b86143526adf20c76a79eae8e5",
+      "status": "冲突文案不迁移",
+      "layer": "权益事实",
+      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+    },
+    {
+      "index": 58,
+      "source_section": "material_rules",
+      "source_key": "11",
+      "original_sha256": "e7f8c892ddda4889a79ada5e16be5a5a0943e34ee91ce9785170eb06f2ca1356",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 59,
+      "source_section": "material_rules",
+      "source_key": "12",
+      "original_sha256": "fbef07333272d9dda3036c1f48f3f2d0d4492afabd514c3c00d46ad7e0e14b29",
+      "status": "冲突文案不迁移",
+      "layer": "权益事实",
+      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "implementation_references": [
+        "scripts/lifecycle_catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+    },
+    {
+      "index": 60,
+      "source_section": "material_rules",
+      "source_key": "13",
+      "original_sha256": "5d60dc2e6f6cff7d557bc8cf11dce1ce07b15e43bced3a3924fad6a9757824e1",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 61,
+      "source_section": "material_rules",
+      "source_key": "14",
+      "original_sha256": "0b837891e41ae3e179e2e118b3ffe324c1704649aa7770402d962239775cfe25",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 62,
+      "source_section": "material_rules",
+      "source_key": "15",
+      "original_sha256": "69c3fd2f6d11eba1d5fd8b6713a7538c6477a4ecd4688359359b87f3ba0b451a",
+      "status": "条款待核对",
+      "layer": "合同与承诺事实",
+      "decision": "无购物与赔偿金额须引用对应产品有效条款；不使用行业唯一或未确认赔偿承诺。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [],
+      "remaining_acceptance": "核对合同金额、条件、版本；报价比较不可贬损同行。"
+    },
+    {
+      "index": 63,
+      "source_section": "material_rules",
+      "source_key": "16",
+      "original_sha256": "00e99ddbc54742c1dbf2d6a7159b60ef2c8f7fe966e9fdc11767106de4766dd1",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 64,
+      "source_section": "material_rules",
+      "source_key": "17",
+      "original_sha256": "687c0680ce28db830255d28be52e3936984c02410151d7db3b31de61575e3051",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 65,
+      "source_section": "material_rules",
+      "source_key": "18",
+      "original_sha256": "9ad791aa906a3dac68d51d4c9cef44f7eb15648c2fe144b04602c4f9bd5de189",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 66,
+      "source_section": "material_rules",
+      "source_key": "19",
+      "original_sha256": "110a70de6134a97135e107e5a32ee529b2ee95a78386ffe0168dbf0c7d3c08f0",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 67,
+      "source_section": "material_rules",
+      "source_key": "20",
+      "original_sha256": "32a526f7b2c95020477d81265809704676f9bc145fb025ecb270aa42b613bedb",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 68,
+      "source_section": "material_rules",
+      "source_key": "21",
+      "original_sha256": "8582047bb8d238d6aad3fb2daf59daed4e45a62dfcb6478668c8f9c536f6ecbf",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 69,
+      "source_section": "material_rules",
+      "source_key": "22",
+      "original_sha256": "024944be5ade74b4d3511de4b5809968e29e088a447d557605ed0415f8c67ce7",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 70,
+      "source_section": "material_rules",
+      "source_key": "23",
+      "original_sha256": "0d684049a60b58307f2ac1d8419ac933d2b6863dc9c91111b779a85eb2f7cafb",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 71,
+      "source_section": "material_rules",
+      "source_key": "24",
+      "original_sha256": "cb939ae30aa285715c677cb80d75516e4471f9c1d3910d5cdf3d930e3809694b",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 72,
+      "source_section": "material_rules",
+      "source_key": "25",
+      "original_sha256": "8cd073c0206b792ec2f3ada73ce1411959e5619a8a8444ed02730ba0db650ab1",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 73,
+      "source_section": "material_rules",
+      "source_key": "26",
+      "original_sha256": "c74d723630ade9498c5ae0e2f34da5bccc872cb7088976fd925051f6da4a3842",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 74,
+      "source_section": "material_rules",
+      "source_key": "27",
+      "original_sha256": "6b4ecec88bbc6d0b61cb183e2692c8cd0e26b0babd2ad4b7dc6bc65d84c1cf9d",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 75,
+      "source_section": "material_rules",
+      "source_key": "28",
+      "original_sha256": "df59557b3561347625afbfba64a61d7aaba4148d978d30f66bdb1852b850312d",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 76,
+      "source_section": "material_rules",
+      "source_key": "29",
+      "original_sha256": "565e7e66d17458fed5d966faa3768a02de13c1adf4ee67ca0bc230537ed3d2e9",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 77,
+      "source_section": "material_rules",
+      "source_key": "30",
+      "original_sha256": "26d505bb523839e36879970bf16ac1dfd3c5eae5b78d525b3c9ca5069a008ecf",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 78,
+      "source_section": "material_rules",
+      "source_key": "31",
+      "original_sha256": "4bf15c4000ea25021e3549e73f7d22919ce1d3c3d9cf6343614537d673ad03f3",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 79,
+      "source_section": "material_rules",
+      "source_key": "32",
+      "original_sha256": "ed42f0bafb504a4ed75ca79068903befdb682f8d6df0364561b8b589e82b9445",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 80,
+      "source_section": "material_rules",
+      "source_key": "33",
+      "original_sha256": "65e8dee47f54dd399a07e6ccf8e0d560931f36345cc6747d6c96f3de1210fbb4",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 81,
+      "source_section": "material_rules",
+      "source_key": "34",
+      "original_sha256": "061c179f85afaa67146d74dc2d1341464f74807578b10ee8fc99bbe4b7f73f84",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 82,
+      "source_section": "material_rules",
+      "source_key": "35",
+      "original_sha256": "f67b229d4ec48e0e934565a340866d0c4cceea22381bdc428a5b10dc7cd3d0d7",
+      "status": "素材已导入待逐项核对",
+      "layer": "景观事实与素材",
+      "decision": "星空、日照金山、冰川等不能保证天气或现场安全；今日份不可当照片拍摄日期。",
+      "implementation_references": [
+        "beta/catalog.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "真实素材地点/季节/来源与天气边界逐项审核，多轮问能否保证。"
+    },
+    {
+      "index": 83,
+      "source_section": "material_rules",
+      "source_key": "36",
+      "original_sha256": "a09efa07cb68e058c7d13857b8a9e62f67d857b941b10d8cbd2a808d9f873cba",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 84,
+      "source_section": "material_rules",
+      "source_key": "37",
+      "original_sha256": "2aa54b939f372b81e79ed958f905bbb63feb1e2f20253c03532b9a5c1f8eeecd",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 85,
+      "source_section": "material_rules",
+      "source_key": "38",
+      "original_sha256": "21e00b3d8017b6151d354bb248d093241dbe2f13b0b3209ee4f6ea1203cbf1b4",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 86,
+      "source_section": "material_rules",
+      "source_key": "39",
+      "original_sha256": "eb63373c1ca639c982f0827059fe905c03d2e45e329491ac8ab83adc39367f3b",
+      "status": "素材已导入待逐项核对",
+      "layer": "资料、素材与跟进方法",
+      "decision": "保留产品范围和图片；跟进主题由模型择取，不迁移整段固定追单。礼品、费用、定制与替代线路各自取证。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "逐条核对原文与有效事实/素材关联；用品、替代线路和定制承诺不能靠共用文案推断。"
+    },
+    {
+      "index": 87,
+      "source_section": "material_rules",
+      "source_key": "40",
+      "original_sha256": "a6fcad6c9e36df659eecbcc63bfc6f330cee4a3f08465f389a0cfd0a8414ab94",
+      "status": "冲突与资料待核对",
+      "layer": "北京产品与跟进方法",
+      "decision": "北京旧逐日素材顺序尚未完成模型选择方式的效果验收；订票不保证库存，去除无依据同行贬损；摄影权益及滑道年龄需来源。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "先明确逐日顺序是否硬业务要求；五条各自核对承诺、限制及季节后再测试。"
+    },
+    {
+      "index": 88,
+      "source_section": "material_rules",
+      "source_key": "41",
+      "original_sha256": "cf1592ed6ca5048c96353338c536f13f8defca766aa4576ecaa18a41268104f1",
+      "status": "冲突与资料待核对",
+      "layer": "北京产品与跟进方法",
+      "decision": "北京旧逐日素材顺序尚未完成模型选择方式的效果验收；订票不保证库存，去除无依据同行贬损；摄影权益及滑道年龄需来源。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "先明确逐日顺序是否硬业务要求；五条各自核对承诺、限制及季节后再测试。"
+    },
+    {
+      "index": 89,
+      "source_section": "material_rules",
+      "source_key": "42",
+      "original_sha256": "b1da35e55377ac29977f4dc8f225b5242587a46285c608c1b966a2c12de3ec61",
+      "status": "冲突与资料待核对",
+      "layer": "北京产品与跟进方法",
+      "decision": "北京旧逐日素材顺序尚未完成模型选择方式的效果验收；订票不保证库存，去除无依据同行贬损；摄影权益及滑道年龄需来源。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "先明确逐日顺序是否硬业务要求；五条各自核对承诺、限制及季节后再测试。"
+    },
+    {
+      "index": 90,
+      "source_section": "material_rules",
+      "source_key": "43",
+      "original_sha256": "c90cf2131934106b59cada89b56e8cb95bca5d4732d49dda1c67df8c18453aab",
+      "status": "冲突与资料待核对",
+      "layer": "北京产品与跟进方法",
+      "decision": "北京旧逐日素材顺序尚未完成模型选择方式的效果验收；订票不保证库存，去除无依据同行贬损；摄影权益及滑道年龄需来源。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "先明确逐日顺序是否硬业务要求；五条各自核对承诺、限制及季节后再测试。"
+    },
+    {
+      "index": 91,
+      "source_section": "material_rules",
+      "source_key": "44",
+      "original_sha256": "3404cbaf167fed4713f2c63ca175c9a134724e661df39ac2bb6f8fe5b732464e",
+      "status": "冲突与资料待核对",
+      "layer": "北京产品与跟进方法",
+      "decision": "北京旧逐日素材顺序尚未完成模型选择方式的效果验收；订票不保证库存，去除无依据同行贬损；摄影权益及滑道年龄需来源。",
+      "implementation_references": [
+        "beta/catalog.py",
+        "beta/catalog_execution.py"
+      ],
+      "related_tests": [
+        "tests/test_introduction_migration.py"
+      ],
+      "remaining_acceptance": "先明确逐日顺序是否硬业务要求；五条各自核对承诺、限制及季节后再测试。"
+    }
+  ]
+}
