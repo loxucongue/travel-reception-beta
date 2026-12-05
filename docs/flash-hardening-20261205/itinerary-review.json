@@ -4,89 +4,237 @@
   "items": [
     {
       "product_id": "yunnan_tw_8d",
-      "fact_id": "yunnan_tw_8d.daily_itinerary-0",
-      "fact_sha256": "cc3ee95c381bd62fdf0e8b7a0e140a590b222687f3fc2b26a495972cf375e220",
       "reason": "Explicit D1-D8 source converted to ordered day modules. Do not infer nightly hotels, travel durations, independent sale or combinability. Original note retained.",
       "days": [
         {
           "day": 1,
-          "source_span": "D1昆明接機",
-          "activities": "昆明接機",
-          "labels": [
-            "昆明接機"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D1昆明接機",
+              "activities": "昆明接機",
+              "labels": [
+                "昆明接機"
+              ]
+            }
           ]
         },
         {
           "day": 2,
-          "source_span": "D2昆明—洱海生態廊道—鳳陽邑—大理古城",
-          "activities": "昆明—洱海生態廊道—鳳陽邑—大理古城",
-          "labels": [
-            "昆明",
-            "洱海生態廊道",
-            "鳳陽邑",
-            "大理古城"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D2昆明—洱海生態廊道—鳳陽邑—大理古城",
+              "activities": "昆明—洱海生態廊道—鳳陽邑—大理古城",
+              "labels": [
+                "昆明",
+                "洱海生態廊道",
+                "鳳陽邑",
+                "大理古城"
+              ]
+            }
           ]
         },
         {
           "day": 3,
-          "source_span": "D3大理—喜洲—沙溪",
-          "activities": "大理—喜洲—沙溪",
-          "labels": [
-            "大理",
-            "喜洲",
-            "沙溪"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D3大理—喜洲—沙溪",
+              "activities": "大理—喜洲—沙溪",
+              "labels": [
+                "大理",
+                "喜洲",
+                "沙溪"
+              ]
+            }
           ]
         },
         {
           "day": 4,
-          "source_span": "D4沙溪—瀘沽湖—篝火晚會",
-          "activities": "沙溪—瀘沽湖—篝火晚會",
-          "labels": [
-            "沙溪",
-            "瀘沽湖",
-            "篝火晚會"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D4沙溪—瀘沽湖—篝火晚會",
+              "activities": "沙溪—瀘沽湖—篝火晚會",
+              "labels": [
+                "沙溪",
+                "瀘沽湖",
+                "篝火晚會"
+              ]
+            }
           ]
         },
         {
           "day": 5,
-          "source_span": "D5瀘沽湖—里格半島—黑龍潭—麗江古城",
-          "activities": "瀘沽湖—里格半島—黑龍潭—麗江古城",
-          "labels": [
-            "瀘沽湖",
-            "里格半島",
-            "黑龍潭",
-            "麗江古城"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D5瀘沽湖—里格半島—黑龍潭—麗江古城",
+              "activities": "瀘沽湖—里格半島—黑龍潭—麗江古城",
+              "labels": [
+                "瀘沽湖",
+                "里格半島",
+                "黑龍潭",
+                "麗江古城"
+              ]
+            }
           ]
         },
         {
           "day": 6,
-          "source_span": "D6玉龍雪山—藍月谷—印象麗江—束河古鎮",
-          "activities": "玉龍雪山—藍月谷—印象麗江—束河古鎮",
-          "labels": [
-            "玉龍雪山",
-            "藍月谷",
-            "印象麗江",
-            "束河古鎮"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D6玉龍雪山—藍月谷—印象麗江—束河古鎮",
+              "activities": "玉龍雪山—藍月谷—印象麗江—束河古鎮",
+              "labels": [
+                "玉龍雪山",
+                "藍月谷",
+                "印象麗江",
+                "束河古鎮"
+              ]
+            }
           ]
         },
         {
           "day": 7,
-          "source_span": "D7麗江搭動車回昆明—昆明老街",
-          "activities": "麗江搭動車回昆明—昆明老街",
-          "labels": [
-            "麗江搭動車回昆明",
-            "昆明老街"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D7麗江搭動車回昆明—昆明老街",
+              "activities": "麗江搭動車回昆明—昆明老街",
+              "labels": [
+                "麗江搭動車回昆明",
+                "昆明老街"
+              ]
+            }
           ]
         },
         {
           "day": 8,
-          "source_span": "D8昆明送機",
-          "activities": "昆明送機",
-          "labels": [
-            "昆明送機"
+          "segments": [
+            {
+              "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+              "source_span": "D8昆明送機",
+              "activities": "昆明送機",
+              "labels": [
+                "昆明送機"
+              ]
+            }
           ]
         }
+      ],
+      "sources": [
+        {
+          "fact_id": "yunnan_tw_8d.daily_itinerary-0",
+          "sha256": "cc3ee95c381bd62fdf0e8b7a0e140a590b222687f3fc2b26a495972cf375e220"
+        }
       ]
+    },
+    {
+      "product_id": "beijing_micro_5d",
+      "sources": [
+        {
+          "fact_id": "beijing_micro_5d.intro_3-0",
+          "sha256": "7ff2a627ab0afc8ba50f37389b344d821029daf26a254abe7f2731cd270b2deb"
+        },
+        {
+          "fact_id": "beijing_micro_5d.intro_3-2",
+          "sha256": "0d5ccc46cee604c86510b9e52f3798db4b0e54a5de50879198a5b679146423d4"
+        },
+        {
+          "fact_id": "beijing_micro_5d.intro_4-0",
+          "sha256": "3ce8f46e03ad5b62ead10fa4055a5e48be653bd2bb2f2f2586f50e65ff3afbf1"
+        },
+        {
+          "fact_id": "beijing_micro_5d.intro_4-1",
+          "sha256": "b7775d68fc3a9356ff4f44e2ce4ba66cd7f62c6c71acad27edbdd18b8d102508"
+        },
+        {
+          "fact_id": "beijing_micro_5d.intro_5-0",
+          "sha256": "8b0b935944508351683dec78287726db98d91de2a2662a071e4635c63c2f218e"
+        },
+        {
+          "fact_id": "beijing_micro_5d.intro_6-0",
+          "sha256": "30f281dd70dc7d4873843d5484ca0ae0b1132a5f123601aeef30591f2bfb22cd"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "segments": []
+        },
+        {
+          "day": 2,
+          "segments": [
+            {
+              "fact_id": "beijing_micro_5d.intro_3-0",
+              "source_span": "第二天去故宮～",
+              "activities": "第二天去故宮～",
+              "labels": [
+                "第二天去故宮～"
+              ]
+            },
+            {
+              "fact_id": "beijing_micro_5d.intro_3-2",
+              "source_span": "我們還多送【故宮珍寶館】的門票",
+              "activities": "我們還多送【故宮珍寶館】的門票",
+              "labels": [
+                "我們還多送【故宮珍寶館】的門票"
+              ]
+            },
+            {
+              "fact_id": "beijing_micro_5d.intro_4-0",
+              "source_span": "下午坐老北京的三輪車鑽胡同、看四合院",
+              "activities": "下午坐老北京的三輪車鑽胡同、看四合院",
+              "labels": [
+                "下午坐老北京的三輪車鑽胡同、看四合院"
+              ]
+            },
+            {
+              "fact_id": "beijing_micro_5d.intro_4-1",
+              "source_span": "再散步到什剎海、煙袋斜街，吃吃小吃、逛逛小店",
+              "activities": "再散步到什剎海、煙袋斜街，吃吃小吃、逛逛小店",
+              "labels": [
+                "再散步到什剎海、煙袋斜街，吃吃小吃、逛逛小店"
+              ]
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "segments": [
+            {
+              "fact_id": "beijing_micro_5d.intro_5-0",
+              "source_span": "第三天去慕田峪長城",
+              "activities": "第三天去慕田峪長城",
+              "labels": [
+                "第三天去慕田峪長城"
+              ]
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "segments": [
+            {
+              "fact_id": "beijing_micro_5d.intro_6-0",
+              "source_span": "第四天是天壇跟頤和園，下午還安排了【宮事頤庭下午茶】",
+              "activities": "第四天是天壇跟頤和園，下午還安排了【宮事頤庭下午茶】",
+              "labels": [
+                "第四天是天壇跟頤和園，下午還安排了【宮事頤庭下午茶】"
+              ]
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "segments": []
+        }
+      ],
+      "reason": "Partial standard schedule from explicit day 2/3/4 introduction facts. Afternoon hutong notes follow day 2 in the ordered original introduction. Day 1 and day 5 remain empty unknown slots; no inferred pickup, departure, hotel-night assignment, transit or Universal Studios. Shared source facts retained, not copied into a second editorial standard."
     }
-  ]
+  ],
+  "schema_version": 2
 }

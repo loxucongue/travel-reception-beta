@@ -56,8 +56,19 @@ def test_all_route_introductions_still_complete_and_unknown_days_stay_unknown(re
     for route in routes:
         result=s.introduce([route.id])
         assert result['status']=='success' and result['items']
-    for id in ('beijing_micro_5d','tibet_winter_8d'):
+    for id in ('tibet_winter_8d',):
         assert s.itinerary(id)['state']=='unknown' and s.itinerary(id)['days']==[]
+
+
+def test_partial_schedule_exposes_known_days_without_filling_empty_slots(reviewed):
+    graph,_=reviewed;s=CatalogService(graph)
+    schedule=s.read(['beijing_micro_5d'],['itinerary'])['items'][0]['itinerary']
+    assert len(schedule['days'])==5 and schedule['state']=='partial'
+    assert [d['coverage']['activities'] for d in schedule['days']]==['unknown','documented','documented','documented','unknown']
+    assert all(d['overnight']['state']==d['transport']['state']=='unknown' for d in schedule['days'])
+    assert schedule['days'][0]['activities']==schedule['days'][4]['activities']==[]
+    assert all(f['evidence'] for d in schedule['days'][1:4] for f in d['activities'])
+    assert len(s.itinerary('beijing_family_6d_reference')['days'])==6
 
 
 @pytest.mark.parametrize('fault',['changed_source','reordered_days','missing_day','invented_label','existing_modules'])
@@ -66,11 +77,12 @@ def test_review_never_silently_replaces_or_infers_source_days(reviewed,fault):
     route=next(e for e in g.entities if e.id=='yunnan_tw_8d')
     g.entities=[e for e in g.entities if e.id not in route.module_ids];route.module_ids=[]
     review=json.loads(Path('docs/flash-hardening-20261205/itinerary-review.json').read_text(encoding='utf8'))
+    review['items']=review['items'][:1]
     row=review['items'][0]
-    if fault=='changed_source':row['fact_sha256']='changed'
+    if fault=='changed_source':row['sources'][0]['sha256']='changed'
     elif fault=='reordered_days':row['days'][0],row['days'][1]=row['days'][1],row['days'][0]
     elif fault=='missing_day':row['days'].pop()
-    elif fault=='invented_label':row['days'][0]['labels']=['Invented hotel']
+    elif fault=='invented_label':row['days'][0]['segments'][0]['labels']=['Invented hotel']
     elif fault=='existing_modules':route.module_ids=['old-module']
     before=g.model_dump()
     with pytest.raises(ValueError):apply_itinerary_review(g,review)
