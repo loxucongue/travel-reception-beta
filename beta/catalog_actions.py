@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
-from beta.domain import TravelDateChoices, TravelDateWindow
+from beta.domain import TravelDateChoices, TravelDateWindow, TravelDuration
 from beta.party_composition import PartyComposition
 
 
@@ -156,7 +156,8 @@ class CheckPlan(Arguments):
 class UpdateTrip(Arguments):
     field: TripField
     topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
-    value: Any = Field(None, description='For duration (days) or party_size (persons), preserve precision: an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.')
+    value: Any = Field(None, description='For party_size (persons), an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition, for duration use duration_details instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.')
+    duration_details: TravelDuration | None = Field(None, description='For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Preserve the customer stated basis. Catalogue tour length does not determine their available time or establish transport feasibility.')
     party_composition: PartyComposition | None = Field(None, description='For composition only, instead of value: patch customer-stated adults, children, child_ages or room_request. Omit unchanged components to retain them and their sources; explicit null clears a component. Record adults/children from the customer, never infer adult-only from silence or age thresholds. Qualitative family/solo is travel_party; private/shared purchase is service_mode. Room requests do not establish included bedding or a fee exemption.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
@@ -165,6 +166,13 @@ class UpdateTrip(Arguments):
 
     @model_validator(mode='after')
     def recorded_value(self):
+        if self.duration_details is not None and (self.field!='duration' or self.value is not None):
+            raise ValueError('duration_details is for duration only and replaces value')
+        if self.field=='duration':
+            if self.value is not None:
+                raise ValueError('Use duration_details to preserve days and whole-trip/local-itinerary scope')
+            if self.state in ('known','inferred') and (self.duration_details is None or self.duration_details.days is None):
+                raise ValueError('Known duration requires sourced days and their scope in duration_details')
         if self.party_composition is not None and (self.field!='composition' or self.value is not None or not self.party_composition.model_fields_set):
             raise ValueError('party_composition is a nonempty patch for composition only and replaces value')
         if self.field=='composition' and self.value is not None:
@@ -176,7 +184,7 @@ class UpdateTrip(Arguments):
                 raise ValueError('Declined date disclosure cannot contain alternatives')
             if self.state=='known' and len(self.date_choices.alternatives)>1:
                 raise ValueError('Multiple departure alternatives remain undecided or inferred')
-        if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None and self.party_composition is None:
+        if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None and self.party_composition is None and self.duration_details is None:
             raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
         return self
 

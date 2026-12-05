@@ -142,7 +142,7 @@ def test_customer_count_range_survives_plan_and_later_exact_correction(context):
     plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a'],'bind_needs':[{'field':'party_size'}]},'range-plan')['plan']
     assert plan['constraints']['party_size']['value']=={'min':2,'max':3}
     assert execute(context,'update_trip',{'field':'duration','state':'known','source_id':'bounds',
-        'quote':'at most 10 days','value':{'min':None,'max':10}},'duration-range')['claim']['value']=={'min':None,'max':10}
+        'quote':'at most 10 days','duration_details':{'days':{'min':None,'max':10}}},'duration-range')['claim']['value']=={'days':{'min':None,'max':10},'scope':'unspecified'}
     with factory() as db:
         put(db,'message',{'role':'user','content':'Now confirmed, two people.'},owner='session',id='exact')
         db.commit()
@@ -199,6 +199,66 @@ def test_missing_need_does_not_create_a_plan_or_invent_a_customer_condition(cont
     factory,_=context
     with factory() as db:
         assert not list(db.scalars(select(Record).where(Record.kind=='travel_plan')))
+
+
+def test_whole_trip_time_scope_survives_context_plan_and_customer_correction(context):
+    from beta.context import consultation_state
+    factory,_=context
+    original='10 days including travel from Taiwan and back'
+    with factory() as db:
+        put(db,'message',{'role':'user','content':original},owner='session',id='whole-trip')
+        db.commit()
+    args={'field':'duration','state':'known','source_id':'whole-trip','quote':original,
+          'duration_details':{'days':10,'scope':'whole_trip'}}
+    claim=execute(context,'update_trip',args,'whole-duration')['claim']
+    assert claim['value']=={'days':10,'scope':'whole_trip'}
+    with factory() as db:
+        projected=consultation_state(db.get(Record,'trip').payload,{})
+        assert projected['trip']['duration']==claim
+    plan=execute(context,'revise_plan',{'operation':'create','module_ids':['a'],
+        'bind_needs':[{'field':'duration'}]},'whole-plan')['plan']
+    check=execute(context,'check_plan',{'plan_id':plan['id'],'holiday_days':10},'whole-check')
+    journey=check['checks']['journey_to_and_from_itinerary']
+    assert journey['status']=='not_checked' and journey['customer_duration']==claim
+    assert not check['needs_reassessment']
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'Actually 10 days locally; flights are extra days'},owner='session',id='local-only')
+        db.commit()
+    changed={**args,'source_id':'local-only','quote':'10 days locally; flights are extra days',
+             'duration_details':{'days':10,'scope':'local_itinerary'}}
+    execute(context,'update_trip',changed,'local-duration')
+    result=execute(context,'check_plan',{'plan_id':plan['id'],'holiday_days':10},'after-correction')
+    assert result['needs_reassessment']
+    assert result['customer_conditions'][0]['current']['value']['scope']=='local_itinerary'
+    assert result['customer_conditions'][0]['saved']['value']['scope']=='whole_trip'
+    with pytest.raises(ValueError,match='Older evidence'):
+        execute(context,'update_trip',args,'stale-whole-duration')
+
+
+@pytest.mark.parametrize('details',[
+    {'days':True}, {'days':'10'}, {'days':0}, {'days':366},
+    {'days':{'min':11,'max':9}}, {'days':10,'scope':'assume_same_day_flight'},
+])
+def test_invalid_duration_structure_cannot_change_customer_state(context,details):
+    with pytest.raises(ValueError):
+        execute(context,'update_trip',{'field':'duration','state':'known','source_id':'message',
+            'quote':'3 adults','duration_details':details},'bad-duration')
+    factory,_=context
+    with factory() as db:assert db.get(Record,'trip').payload['duration']['state']=='unknown'
+
+
+def test_duration_contract_preserves_unknown_basis_and_does_not_reuse_old_scalar(context):
+    from beta.catalog_actions import UpdateTrip
+    base={'field':'duration','state':'known','source_id':'m','quote':'ten days'}
+    assert UpdateTrip(**base,duration_details={'days':10}).duration_details.scope=='unspecified'
+    with pytest.raises(ValueError,match='duration_details'):
+        UpdateTrip(**base,value=10)
+    with pytest.raises(ValueError):
+        UpdateTrip(**base,duration_details={'days':None,'scope':'whole_trip'})
+    pending=UpdateTrip(**{**base,'state':'undecided'},duration_details={'days':None,'scope':'whole_trip'})
+    assert pending.duration_details.days is None
+    with pytest.raises(ValueError):
+        UpdateTrip(**{**base,'field':'party_size'},duration_details={'days':10})
 
 
 def test_plan_does_not_promote_inferred_preference_to_hard_customer_fact(context):

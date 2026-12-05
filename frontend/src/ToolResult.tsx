@@ -2,7 +2,14 @@ import React from 'react';
 import {QuoteView} from './QuoteView';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
 const dimensionLabel=(key:string)=>({included:'费用包含',excluded:'费用不含',fee_exclusions:'费用不含',hotel:'住宿安排',hotel_reference:'住宿参考',accommodation:'住宿安排',scope:'适用范围',departure:'出发安排',duration_days:'行程天数',long_drive_rest:'交通与休息',rooming:'房型与拼房',vehicle_reference:'车辆参考',group:'团型',applicability:'适用条件'} as Record<string,string>)[key]||'补充资料';
-const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认');
+const durationValue=(v:any):string|null=>{
+ const labels:Record<string,string>={whole_trip:'含往返总时长',local_itinerary:'当地行程时长',unspecified:'时长范围未说明'};
+ if(!v||typeof v!=='object'||!('days' in v)||!labels[v.scope])return null;
+ const d=v.days;
+ const days=typeof d==='number'?`${d}天`:d&&typeof d==='object'?d.min!=null&&d.max!=null?`${d.min}–${d.max}天`:d.min!=null?`至少${d.min}天`:d.max!=null?`不超过${d.max}天`:'天数未定':'天数未定';
+ return `${labels[v.scope]}：${days}`;
+};
+const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
 function Material({id,reference,releaseId}:{id:string,reference:any,releaseId:string}){
  return <figure style={{margin:'16px 0'}}><img style={{maxWidth:'100%'}}
  src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'}
@@ -45,6 +52,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {tool==='quote'&&<QuoteView result={r}/>}
  {tool==='present'&&r?.kind==='quote'&&<section><h3>{r.display_language==='en'?(r.names?.en||r.names?.zh||'Quotation'):(r.names?.zh||r.names?.en||'报价')}</h3>{r.already_presented?<p>{r.display_language==='en'?'This quotation has already been shown.':'本报价已经展示，本次不重复显示。'}</p>:<QuoteView result={r.quotation} language={r.display_language}/>}</section>}
  {tool==='check_plan'&&<><p>已知行程时长 {r?.known_days} 天 / 客户可用时间 {r?.holiday_days==null?'未确认':r.holiday_days+' 天'}；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>
+ {r?.checks?.journey_to_and_from_itinerary?.status==='not_checked'&&<p>尚未核实出发地与行程起终点之间的往返交通，不能仅凭线路天数判断全程是否排得下。</p>}
  {!!r?.customer_conditions?.length?<section><h4>方案关联的客户条件</h4>{r.customer_conditions.map((c:any)=><p key={c.field}>{({party_size:'同行人数',duration:'可用天数',dates:'日期',budget:'预算',accessibility:'无障碍需求'} as Record<string,string>)[c.field]||c.field}：{c.status==='changed'?'已发生变化，需要重新评估':c.status==='unchanged'?'与当前记录一致':'尚不能对应当前需求记录'}<br/>方案记录：{value(c.saved)}；当前记录：{value(c.current)}</p>)}<p>这里只核对已关联条件是否变化，不代表住宿、交通、价格或方案适合度已确认。</p></section>:<p>此方案尚未关联客户条件，不能据此判断已满足需求。</p>}</>}
  <details><summary>查看原始依据与执行记录</summary><pre>{JSON.stringify(event.data,null,2)}</pre></details>
  </article>

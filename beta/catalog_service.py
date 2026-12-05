@@ -514,13 +514,16 @@ class CatalogService:
             'documented_overnight':check_result({'overnight_arrangement'}),
             'adjacent_place_continuity':check_result({'connection_transport'}),
             'holiday_duration_fit':{'status':holiday_fit,'available_days':holiday_days},
+            'journey_to_and_from_itinerary':{'status':'not_checked',
+                'customer_duration':plan.constraints['duration'].model_dump(mode='json') if 'duration' in plan.constraints else None,
+                'meaning':'Module days and internal connections only. No independent origin-to-first-module or last-module-to-home journey, flight timetable or same-day overlap check was performed. Local days fitting an allowance does not establish whole-trip feasibility.'},
         }
         return {'status': 'not_applicable' if conflicts else ('insufficient_data' if unknown else 'success'),
                 'known_days': known_days, 'holiday_days': holiday_days, 'unknown': unknown,
                 'duration_complete':duration_complete,'holiday_fit':holiday_fit,
                 'conflicts': conflicts, 'reference_only': True, 'inventory_confirmed': False,
                 'checks':checks,
-                'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price',
+                'not_checked':['calendar_date_availability', 'accommodation_availability', 'final_price', 'journey_to_and_from_itinerary',
                     *(['holiday_duration_fit'] if holiday_days is None else [])],
                 'result_scope':'Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.'}
 

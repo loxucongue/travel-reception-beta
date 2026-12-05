@@ -45,6 +45,17 @@ with sessions() as db, frozen_business_time('2026-12-06T12:00:00+08:00'):
             'quote_source_id':quoted['quote_record_id'],'display_language':language},'display-'+name)
         assert shown['status']=='success',shown
         put(db,'message',{'role':'assistant','content':'Synthetic UI check only; no customer message, model call or booking.'},owner=session.id)
+    module_id=next(e.id for e in graph.entities if e.kind=='module' and e.status=='approved')
+    for name,days,scope in [('whole',10,'whole_trip'),('local',10,'local_itinerary'),('range',{'min':None,'max':10},'whole_trip')]:
+        trip=put(db,'trip',TripNeeds(customer_id='synthetic-duration').model_dump(mode='json'),owner=actor.id)
+        session=put(db,'session',{'mode':'sales','release_id':release.id,'trip_id':trip.id},owner=actor.id,id='duration-'+name)
+        source=put(db,'message',{'role':'user','content':f'Synthetic UI duration {days}, scope {scope}; no real customer.'},owner=session.id)
+        executor=CatalogExecutor(db,session,snapshot,session.revision)
+        executor.execute('update_trip',{'field':'duration','duration_details':{'days':days,'scope':scope},
+            'state':'known','source_id':source.id,'quote':source.payload['content']},'duration-source-'+name)
+        plan=executor.execute('revise_plan',{'operation':'create','module_ids':[module_id],
+            'bind_needs':[{'field':'duration'}]},'duration-plan-'+name)['plan']
+        executor.execute('check_plan',{'plan_id':plan['id'],'holiday_days':10},'duration-check-'+name)
     db.commit()
 app=FastAPI()
 core=create_app(url)

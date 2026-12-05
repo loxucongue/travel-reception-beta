@@ -4,7 +4,7 @@ These schemas validate structure and provenance, never interpret customer intent
 Model judgments remain claims supported by customer events, not keyword rules.
 """
 from datetime import date
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -34,6 +34,13 @@ class CountRange(BaseModel):
         if self.min is not None and self.max is not None and self.min > self.max:
             raise ValueError('Count bounds must be ordered')
         return self
+
+
+class TravelDuration(BaseModel):
+    """Customer time allowance and its basis, interpreted by the Agent."""
+    model_config = ConfigDict(extra='forbid')
+    days: Annotated[int, Field(strict=True, ge=1, le=365)] | CountRange | None = None
+    scope: Literal['whole_trip', 'local_itinerary', 'unspecified'] = 'unspecified'
 
 
 class TravelDateOption(BaseModel):

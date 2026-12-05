@@ -133,8 +133,10 @@ class CatalogExecutor:
             grouped = args['field'] in ('interests','concerns')
             if bool(args['topic']) != grouped: raise ValueError('Topic is only required for interests and concerns')
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
+            if args.get('duration_details') is not None:
+                value=args['duration_details']
             if args['state'] == 'known':
-                if args['field'] in ('party_size','duration'):
+                if args['field'] == 'party_size':
                     if isinstance(value,dict):
                         value = CountRange.model_validate(value).model_dump()
                     elif type(value) is not int or not 1 <= value <= 365:
