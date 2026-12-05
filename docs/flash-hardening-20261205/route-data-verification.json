@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-05",
+  "baseline": "11660dd",
+  "purpose": "Source-bound itinerary and fee migration plus all-route read-only tool audit",
+  "files": {
+    "scripts/lifecycle_itinerary_review.py": "7275f83718cd99b8c2737e280249fd4dbce68fed13aa259dbc70df727dc15703",
+    "scripts/lifecycle_catalog.py": "c1ce2d601da5844899bb7964ac9fe475541a72293db6c14616ca6531baa30f0f",
+    "scripts/run_lifecycle_population.py": "2f5afe7650ab3a814d33dbccc9998b3d5e1e72564f9033da7b2b99769d98c1c8",
+    "scripts/audit_route_readiness.py": "e27f384ca956cdd983f010a5c545417169314611cd7d35faa66b101aa7f9a8f7",
+    "tests/test_route_data_completion.py": "e111b381cff97710798a193b90a0d2e6500d9270dca6665ee572f3a2dd6b8eb6",
+    "docs/lifecycle-20261204/content-review.json": "d09576a9c1a0fb6ea28ab078311b0a714843dbad9ff7d830cb68c41e26f13c38",
+    "docs/flash-hardening-20261205/itinerary-review.json": "6b5c83da6968d7c77c521b6f12c69b7bd661b8fd21c2a52f80d8e4050008723b",
+    "docs/flash-hardening-20261205/route-readiness.json": "24427572b9ab22d10454a4a1ea735e1e0637506531950e58b0173ae93247b3fb",
+    "docs/flash-hardening-20261205/route-readiness.html": "58cec9928827605f3d7abaaba2e351cd74aaf63d0d5dfe18942e2dd7197c47f2",
+    "docs/flash-hardening-20261205/route-data-completion.html": "41891af79d5d5e15514510a40179f7f8faa5379414b6962d1d3ee0e7fcb97f94",
+    "docs/flash-hardening-plan-20261204.html": "072c6bd162c16927aae6c91987ca5ac671d91d8d05540c856c7d556801515110"
+  },
+  "tests": [
+    {
+      "path": "output\\route-data-focused-20261205.xml",
+      "sha256": "e96809c5442a04f276b049c7b51576b4d2fb2c6c1756ebe6991ed74d40766e5f",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "2",
+          "skipped": "0",
+          "tests": "33",
+          "time": "18.151",
+          "timestamp": "2026-12-05T13:12:43.163131+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output\\route-data-focused-final-20261205.xml",
+      "sha256": "1d2565aa82b09d8ff264ee0812b328b6fec107b41c2a530a8aead1081edd3d61",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "33",
+          "time": "15.734",
+          "timestamp": "2026-12-05T13:13:26.301096+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output\\route-data-full-20261205.xml",
+      "sha256": "a8c0fca174e91e5f686bc2ef198b7d3e44e4dcbbe2e338f404bbd774b3510b5f",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "641",
+          "time": "204.132",
+          "timestamp": "2026-12-05T13:15:32.614701+08:00",
+          "hostname": "luo"
+        }
+      ]
+    }
+  ],
+  "paid_calls": 0,
+  "deployed": false,
+  "limitations": [
+    "Frozen 2026-12-02 source; not new production export.",
+    "One eligible query per price; not exhaustive condition combinations.",
+    "No new real Flash dialogue acceptance.",
+    "No frontend changes or browser acceptance in this batch.",
+    "Supplier facts and unknown logistics not independently verified."
+  ]
+}

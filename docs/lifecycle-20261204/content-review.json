@@ -228,6 +228,120 @@
           "excerpt": "小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。"
         }
       ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "reason": "2026-12-05: Reviewed FAQ facts split by exact source spans into fee coverage and separate assistance/conditions; no change to entitlements or promise of availability.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.faq_1-0",
+          "sha256": "e8d0d9068d3eb033f9c2bdf901027136d2a92774f6c9bcaf46270bc3a71f6105"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d.faq_1-0:excluded",
+          "key": "excluded",
+          "source": "beijing_micro_5d.faq_1-0",
+          "excerpt": "團費沒有包含機票喔～"
+        },
+        {
+          "id": "beijing_micro_5d.faq_1-0:flight_assistance",
+          "key": "flight_assistance",
+          "source": "beijing_micro_5d.faq_1-0",
+          "excerpt": "不過我們可以幫您推薦適合的航班，也可以協助代訂！"
+        }
+      ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "reason": "2026-12-05: Reviewed FAQ facts split by exact source spans into fee coverage and separate assistance/conditions; no change to entitlements or promise of availability.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.faq_2-0",
+          "sha256": "308106bfe8e72d01375f228f2c6570c8558169206bc7d9ac139f756fa6503b3d"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d.faq_2-0:excluded",
+          "key": "excluded",
+          "source": "beijing_micro_5d.faq_2-0",
+          "excerpt": "台胞證要麻煩您自己辦理喔，沒有包含在團費裡～"
+        },
+        {
+          "id": "beijing_micro_5d.faq_2-0:travel_documents",
+          "key": "travel_documents",
+          "source": "beijing_micro_5d.faq_2-0",
+          "excerpt": "出發前記得確認效期！"
+        }
+      ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "reason": "2026-12-05: Reviewed FAQ facts split by exact source spans into fee coverage and separate assistance/conditions; no change to entitlements or promise of availability.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.faq_3-0",
+          "sha256": "25914a3ad5f33e22c8d203177e5ddfa5829fba7a05309f9bc486c12e4c18b96c"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d.faq_3-0:included",
+          "key": "included",
+          "source": "beijing_micro_5d.faq_3-0",
+          "excerpt": "行程有含酒店早餐，"
+        },
+        {
+          "id": "beijing_micro_5d.faq_3-0:excluded",
+          "key": "excluded",
+          "source": "beijing_micro_5d.faq_3-0",
+          "excerpt": "午餐跟晚餐沒有包含，"
+        },
+        {
+          "id": "beijing_micro_5d.faq_3-0:meal_arrangement",
+          "key": "meal_arrangement",
+          "source": "beijing_micro_5d.faq_3-0",
+          "excerpt": "可以自己品嘗更多北京美食～想吃什麼跟導遊說，他都可以幫您推薦或安排！"
+        }
+      ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "reason": "2026-12-05: Reviewed FAQ facts split by exact source spans into fee coverage and separate assistance/conditions; no change to entitlements or promise of availability.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.faq_6-0",
+          "sha256": "81f78fb2e400de1a6b60334ca4e445211674522339f41cfc4db999c437ef488b"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d.faq_6-0:included",
+          "key": "included",
+          "source": "beijing_micro_5d.faq_6-0",
+          "excerpt": "長城上下山有兩種方式，二選一，費用都已經含在裡面：\n① 搭纜車上山、纜車下山\n② 搭索道上山、溜滑道下山"
+        }
+      ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "reason": "2026-12-05: Reviewed FAQ facts split by exact source spans into fee coverage and separate assistance/conditions; no change to entitlements or promise of availability.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.faq_6-1",
+          "sha256": "b243ce42bb7f631d55498691e91859dd047c08bbe67877bc3ab08cf1df7449f8"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d.faq_6-1:cableway_choice",
+          "key": "cableway_choice",
+          "source": "beijing_micro_5d.faq_6-1",
+          "excerpt": "到現場就不能臨時換囉！同一團的人可以分開選"
+        }
+      ]
     }
   ]
 }

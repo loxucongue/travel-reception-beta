@@ -22,6 +22,8 @@ def runtime_fingerprint():
         Path('scripts/development_catalog.py'), Path('scripts/rehearsal_environment.py'),Path('scripts/lifecycle_price_rules.py'),
         Path('scripts/lifecycle_activity_review.py'),Path('docs/flash-hardening-20261205/activity-review.json'),
         Path('scripts/lifecycle_reference_review.py'),Path('docs/flash-hardening-20261205/reference-price-review.json'),
+        Path('scripts/lifecycle_prerequisite_review.py'),Path('docs/flash-hardening-20261205/price-prerequisite-review.json'),
+        Path('scripts/lifecycle_itinerary_review.py'),Path('docs/flash-hardening-20261205/itinerary-review.json'),
         Path('docs/lifecycle-20261204/knowledge-additions.json'),
         Path('docs/lifecycle-20261204/content-review.json')]
     files={str(p).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}

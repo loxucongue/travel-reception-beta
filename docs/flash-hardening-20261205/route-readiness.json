@@ -1,0 +1,4881 @@
+{
+  "as_of": "2026-12-05",
+  "baseline_commit": "11660ddb9375afb92e12ded150c1cacc2bb8fbee",
+  "candidate_runtime_fingerprint": {
+    "files": {
+      "beta/__init__.py": "6259326c90650a5fbdcf95edd641731c561b6b5ec716be2c6f55d1aa08bc1586",
+      "beta/annotation_replay.py": "a16b65bba8c74738dc315ae8ae683ab047f5e0607c71d7e333d3fb00b2abe6c0",
+      "beta/api.py": "d7e11dd414a944e1fea3634e9d1b833f6cd7bf1d0dddc1e434ec2543465a39dc",
+      "beta/auth.py": "8645b02e7638075a31853eaa06fd449d53de0c7da4e6089d66bb3323ef0de2d4",
+      "beta/bootstrap_catalog.py": "2889ea61718db95be99ba7a2d334d37fdcdaf656e3c1cdfc6bc220405e787f1e",
+      "beta/budget.py": "31d91dba41e1318546026a01df778fca87d6ac4d77815c386ab5f57acb16ea2c",
+      "beta/business_clock.py": "65c5122e547c7b214ebc653d9d30784b9135153bd17fd437c844a7f51df60d19",
+      "beta/catalog.py": "3e1dd5280f463687288163bbcabb6c1cffb9016b03728cc454fd44e92169801a",
+      "beta/catalog_actions.py": "e9bd8e2c4c75db6463f3d20ff9fcac284760fd84b482766f950b681bc00f35f0",
+      "beta/catalog_execution.py": "2e5dae9b32ac53508ccb927664c0c1232c8e69e4ffcdedea3a4946a360594344",
+      "beta/catalog_import.py": "d4e4f76774a074fd37cd6c71c6d72821a785a007952e3bc3a73ab738042e6373",
+      "beta/catalog_release.py": "e1e6bcc729b3f3d496e22bb95e915ee56b4fe559889ad757796cf66be28fc46d",
+      "beta/catalog_runtime.py": "178ac5f492310b517d4ec09d4b512830a110d4b0c40cc8a1f5692d9d59a03d93",
+      "beta/catalog_service.py": "c5ea756475af96b485cd6eb6e8b33163ccff4e66ba263c769b517b61b1a8cda8",
+      "beta/claim_audit.py": "1a59c5da97c3a5ec0082738a587e74e4d3d9744a4f2897081ee7c1d506a44d99",
+      "beta/cli.py": "cde413c34417101d3545ab97bb895c02c3971237f171f4d50647fc161e6b5009",
+      "beta/communication.py": "915210e79002dc6db2d4a9154ca9afec978bd13aa940727ae716eb2fb3cbf9b4",
+      "beta/config.py": "c297fe0003877624221357bd32cda82dc34b5f46c53e31a2ae02244fcd0b8688",
+      "beta/context.py": "a0d15ca9e8d613120424db19d3103bce6b22addc29401f20e55b6cf5b31b2ca9",
+      "beta/db.py": "d121042be2ebf812f4ca1af1a94b6e6b4f2c807e8ca598c940f30776c397028e",
+      "beta/domain.py": "90e868c8749ff520fc2d59ee29e15ddf29143f1442fe94d3d32cd10747752b4c",
+      "beta/domain_api.py": "b48e650d53a9015ea2f6de4a8ea32cb679f5f9af293f722405c20ff516fd18ce",
+      "beta/evaluation.py": "297bbb74896db2bd3edd92ee8fe449d12050126dad84fb5e033e44fa1c8141de",
+      "beta/evaluation_acceptance.py": "fe34d53bdfe46733097b25000c5bbeabbb168644fbd7e00fbb2cbf5e73a8db95",
+      "beta/evaluation_background.py": "59a84356d621eb040a1b4db898792e0db742029a9c9fb0245faa4fad97f7361a",
+      "beta/evaluation_checkpoint.py": "1753c2c37adb7304c9571561e3e536c7aa1f876d49d8425e93cfde3bfab9ec03",
+      "beta/evaluation_coverage.py": "b98847c6c522b6d0f3d5971eca395b13c70b8b3e3d22457bae88d20c55b07644",
+      "beta/evaluation_evidence.py": "57677e0696055ec4af183bad72a2ffc6d777bca9aa799bf92e141297375b55e2",
+      "beta/evaluation_fixtures.py": "4d4816d08a6d83e4a2ca117e4f6ddcbdc34dd38c16d5a77446c0368da092a581",
+      "beta/evidence_projection.py": "27339a90b72d61eeb1b3005a99b5168d31aeabdafb6ef9032887c09b57aaec10",
+      "beta/execution_guard.py": "303d36d457d54cc168f9722fc39bc89764db6a286d27c0bd581bb58df874b2ca",
+      "beta/followup_schedule.py": "36235e212bf78190398312691302f0639b6d5a7450265a63dbf18477671a7a5a",
+      "beta/followups.py": "e9ce500d4278c0953e6b5bd1327ab04749c3190ced31d66a11d6bcc3b34dab01",
+      "beta/human_control.py": "4c0d5361ab2f9478b0bb04f317690e8dc1677e02cc51d50ea973d3ee6156b626",
+      "beta/importer.py": "056d13bf5c4053934292e607489fed5dc8363aa51aad769502b8116b3998a874",
+      "beta/learning.py": "d1e826e8361aad9f538a6a67672a90ec0a4756e868a92b65006b59d6dcbb0f1b",
+      "beta/memory.py": "ac97003d4a6d8d5d2daf148283b5a886a26b2d1b8e22a8e65de78e002f27799d",
+      "beta/operating_dates.py": "8ab22839ef601c9ba9e3dbeee1d5ebce6b2eec2854bed6d59e92f45efc328f40",
+      "beta/price_import.py": "a9f1f4fbbf0e5b18d3068f48a4d54871816880fd8eb1c4c372bebada938e7f4c",
+      "beta/price_prerequisites.py": "a46e2ea9e57cfdc445339690425d04ed3749927853d1b59039843de1a87136fc",
+      "beta/pricing.py": "4eb9fbe26aae146e3597fee03da4d56f80a35dfcf636a17599e96e4a81c742c0",
+      "beta/product_sources.py": "ae03d1a7ec14af8f398e244983ee38a1a428b8dd24d919b9a4205102c0bbd250",
+      "beta/providers.py": "5561f0bbfa7fdad750b9eb8f341d2dae530603c446abcaa284bec43bb725b08d",
+      "beta/reference_prices.py": "5b547030cf3fee608f6ff16fde476c09682d081dd92512a747edb62d4492319a",
+      "beta/route_scenarios.py": "f504cdf3bd01789bd3731d67c725fe19e60d1612370f00c633d3e83d22558b1a",
+      "beta/scoped_rules.py": "93f8c9e664d2eaaa57dfa630945df0b47c8829d03d865bc8bb52bb00b9443598",
+      "beta/structured.py": "6d7132a74fac455b9dd616a77d5f77aea56a9fc1ecf23772d30132b1fcfdd841",
+      "beta/worker.py": "90f5a9003f9b7b0e9e0105c5e8f5b8c525080f48f6c18624b068e7d06ce8f642",
+      "E:/ai_code/travel-reception-beta/scripts/run_lifecycle_population.py": "2f5afe7650ab3a814d33dbccc9998b3d5e1e72564f9033da7b2b99769d98c1c8",
+      "scripts/lifecycle_catalog.py": "c1ce2d601da5844899bb7964ac9fe475541a72293db6c14616ca6531baa30f0f",
+      "scripts/lifecycle_knowledge.py": "ef911bd649ce2518fae074bd9c90a28bac2df3491609f2504339ba6e9d2b5e24",
+      "scripts/lifecycle_schedule.py": "3a6531decc91de76b1c401658e8cb58972b5223635c9f37c9218d27e09addc88",
+      "scripts/development_catalog.py": "2ed5a4f49f74a81fb092a9466d04cd8b09854bbe728658da1fdd63490fc5efd6",
+      "scripts/rehearsal_environment.py": "848c3eb3291fd17befabc4feffc374eeeb1404390f8a3d0f46bfc45958ed7476",
+      "scripts/lifecycle_price_rules.py": "1f9899f8851c74b020f66fbaf95b1c3733531606c482989a76e93c066ba6b0fd",
+      "scripts/lifecycle_activity_review.py": "9bd6b968c70cc1807449bcb36fd58e429bed1fd46ac67356c22c147c7ae057c2",
+      "docs/flash-hardening-20261205/activity-review.json": "32c75d97f984a610bc0df9d51c642ed5f9ff06b93675dc8d4bba7fa330ddadff",
+      "scripts/lifecycle_reference_review.py": "623df2b4c366a68c9cc2012c4721c4b8190d493bc19c3702491500199f5dbda3",
+      "docs/flash-hardening-20261205/reference-price-review.json": "58fbf4b8f8323bbab4bb4a45db849770f50393cbbbab91a9aec86d510dbf9e70",
+      "scripts/lifecycle_prerequisite_review.py": "21440354da704a729c4dc49881b13fdcc75da43731711577a7c7a502d5a23704",
+      "docs/flash-hardening-20261205/price-prerequisite-review.json": "54180507e7b70056c4b5d54cee133949689a6dd69386323c392854d0a5bb4808",
+      "scripts/lifecycle_itinerary_review.py": "7275f83718cd99b8c2737e280249fd4dbce68fed13aa259dbc70df727dc15703",
+      "docs/flash-hardening-20261205/itinerary-review.json": "6b5c83da6968d7c77c521b6f12c69b7bd661b8fd21c2a52f80d8e4050008723b",
+      "docs/lifecycle-20261204/knowledge-additions.json": "ab12c6cad99d3200004d2b2685b6470ace1b4d6d777e154dcf5384b56ec0aec8",
+      "docs/lifecycle-20261204/content-review.json": "d09576a9c1a0fb6ea28ab078311b0a714843dbad9ff7d830cb68c41e26f13c38"
+    },
+    "sha256": "6c08e9ecbb385145764e643ef37ffd9a4c7e38c9b1246a44e8ea12380b436746"
+  },
+  "scope": "Current local rehearsal graph from 2026-12-02 production snapshot plus explicit test reviews; not a fresh live export or supplier approval.",
+  "catalogue_sha256": "7f541174585d1a22da14b1780a7d95d0accd54b2dbb5c0dc941553b1b2cbbee8",
+  "production_source_sha256": "196a7fadaa90c296c4068b19ab35c6149d92e3e83f1c81e98c0820f9fb3eb324",
+  "routes": [
+    {
+      "id": "peach_11d_2027",
+      "names": {
+        "zh": "2027 林芝桃花＋珠峰 11 日"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "tips": 1,
+        "scope": 2,
+        "applicability": 1,
+        "overview": 2,
+        "days": 1,
+        "rongbuk": 1,
+        "departure": 1,
+        "hotel_reference": 1,
+        "vehicle_reference": 3,
+        "brand_positioning": 1,
+        "zhaji": 1,
+        "potala_culture": 1,
+        "barkhor_culture": 1,
+        "pricing_policy": 8,
+        "fee_exclusions": 1,
+        "basum_tsozong": 4,
+        "followup_20261019_tea": 1,
+        "followup_20261019_stars": 2,
+        "followup_20261019_trust": 3,
+        "departure_group_policy": 5,
+        "long_drive_rest": 4,
+        "private_introduction": 3,
+        "introduction_advisor_greeting": 1,
+        "introduction_itinerary_overview": 1,
+        "introduction_peach_highlights": 1,
+        "introduction_hotel_reference": 1,
+        "introduction_rongbuk_upgrade": 1,
+        "introduction_rongbuk_reference": 1,
+        "introduction_peach_culture": 1,
+        "introduction_vehicle_reference": 1,
+        "introduction_vehicle_oxygen": 1,
+        "introduction_accommodation_summary": 1,
+        "introduction_no_shopping": 1,
+        "included": 2,
+        "excluded": 2
+      },
+      "facts_with_sources": 63,
+      "visible_facts": 63,
+      "introduction": {
+        "status": "success",
+        "items": 21,
+        "text": 11,
+        "images": 10,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 11,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 11,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "peach_11d_2027:shared-2027-0-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 8
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "peach_9d_2027",
+      "names": {
+        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "tips": 2,
+        "scope": 3,
+        "applicability": 1,
+        "overview": 3,
+        "days": 1,
+        "departure": 1,
+        "peach_highlights": 1,
+        "hotel_reference": 2,
+        "vehicle_reference": 3,
+        "landmarks": 1,
+        "brand_positioning": 1,
+        "zhaji": 1,
+        "potala_culture": 1,
+        "barkhor_culture": 1,
+        "pricing_policy": 9,
+        "fee_exclusions": 1,
+        "basum_tsozong": 4,
+        "followup_20261019_tea": 1,
+        "followup_20261019_trust": 2,
+        "departure_group_policy": 5,
+        "long_drive_rest": 4,
+        "private_introduction": 2,
+        "introduction_advisor_greeting": 1,
+        "introduction_itinerary_overview": 1,
+        "introduction_peach_highlights": 1,
+        "introduction_hotel_reference": 1,
+        "introduction_vehicle_reference": 1,
+        "introduction_vehicle_oxygen": 1,
+        "introduction_accommodation_summary": 1,
+        "introduction_no_shopping": 1,
+        "included": 2,
+        "excluded": 2
+      },
+      "facts_with_sources": 62,
+      "visible_facts": 62,
+      "introduction": {
+        "status": "success",
+        "items": 16,
+        "text": 8,
+        "images": 8,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 9,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 9,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "peach_9d_2027:shared-2027-0-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-20",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 8
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "tibet_essence_8d",
+      "names": {
+        "zh": "西藏精華8天・拉薩＋珠峰"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "scope": 1,
+        "accommodation": 1,
+        "itinerary": 1,
+        "included": 2,
+        "excluded": 2,
+        "group": 1,
+        "hotel": 3,
+        "booking": 4,
+        "shopping": 1,
+        "cny_departure": 1,
+        "followup_20261019_tea": 1,
+        "followup_20261019_stars": 2,
+        "followup_20261019_trust": 3,
+        "departure_group_policy": 5,
+        "long_drive_rest": 4,
+        "private_introduction": 2,
+        "introduction_itinerary_overview": 1,
+        "introduction_lhasa": 1,
+        "introduction_everest": 1,
+        "introduction_rongbuk": 1,
+        "introduction_hotel_reference": 1,
+        "introduction_vehicle_reference": 1,
+        "introduction_vehicle_oxygen": 1,
+        "introduction_company": 1,
+        "introduction_no_shopping": 1,
+        "operating_conditions": 1
+      },
+      "facts_with_sources": 44,
+      "visible_facts": 44,
+      "introduction": {
+        "status": "success",
+        "items": 21,
+        "text": 9,
+        "images": 12,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 8,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 8,
+            "overnight": 7,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-04",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-0-2027-1-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-21",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-1-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-11",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-2-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:band-3-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_essence_8d:special_departures-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-06",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 36
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "tibet_linzhi_8d",
+      "names": {
+        "zh": "不上珠峰・林芝入藏8日"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "scope": 2,
+        "itinerary": 8,
+        "hotel": 3,
+        "altitude": 4,
+        "group": 4,
+        "included": 3,
+        "excluded": 1,
+        "booking": 4,
+        "shopping": 1,
+        "departure_group_policy": 2,
+        "long_drive_rest": 4,
+        "private_introduction": 3,
+        "introduction_itinerary_overview": 1,
+        "introduction_altitude": 1,
+        "introduction_lulang": 1,
+        "introduction_castle": 1,
+        "introduction_basum": 1,
+        "introduction_lhasa": 1,
+        "introduction_shigatse": 1,
+        "introduction_railway": 1,
+        "introduction_hotel_reference": 1,
+        "introduction_vehicle_reference": 1,
+        "introduction_company": 1,
+        "operating_conditions": 1
+      },
+      "facts_with_sources": 51,
+      "visible_facts": 51,
+      "introduction": {
+        "status": "success",
+        "items": 23,
+        "text": 11,
+        "images": 12,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 8,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 8,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-0-2027-1-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-1-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_linzhi_8d:band-2-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 24
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "tibet_overview_10d",
+      "names": {
+        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "scope": 1,
+        "accommodation": 1,
+        "itinerary": 1,
+        "included": 2,
+        "excluded": 2,
+        "group": 4,
+        "hotel": 3,
+        "booking": 3,
+        "shopping": 1,
+        "cny_departure": 1,
+        "basum_tsozong": 3,
+        "followup_20261019_stars": 2,
+        "followup_20261019_trust": 2,
+        "departure_group_policy": 5,
+        "long_drive_rest": 4,
+        "private_introduction": 1,
+        "transport": 2,
+        "introduction_itinerary_overview": 1,
+        "introduction_nyingchi": 1,
+        "introduction_lhasa": 1,
+        "introduction_hotel_reference": 1,
+        "introduction_vehicle_reference": 1,
+        "introduction_vehicle_oxygen": 1,
+        "introduction_everest": 1,
+        "introduction_rongbuk": 1,
+        "introduction_company": 1,
+        "introduction_no_shopping": 1,
+        "operating_conditions": 1
+      },
+      "facts_with_sources": 49,
+      "visible_facts": 49,
+      "introduction": {
+        "status": "success",
+        "items": 24,
+        "text": 10,
+        "images": 14,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 10,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 10,
+            "overnight": 9,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-02",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-0-0-4:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-01",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-0-0-6:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-03-01",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-0-2027-1-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-19",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-1-0-4:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-15",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-0-2027-1-0-6:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-10-15",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-1-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-11",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-1-2027-0-0-4:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-1-2027-0-0-6:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-06",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:band-2-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-06",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-2-2027-0-0-4:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:private-band-2-2027-0-0-6:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_overview_10d:special_departures-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-10",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 38
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "tibet_winter_8d",
+      "names": {
+        "zh": "冬遊西藏｜冰川藍冰8天"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "itinerary": 1,
+        "hotel": 1,
+        "group": 1,
+        "included": 3,
+        "equipment": 1,
+        "booking": 1,
+        "no_shopping": 1,
+        "cny_departure": 1,
+        "basum_tsozong": 1,
+        "excluded": 1,
+        "followup_20261019_trust": 3,
+        "departure_group_policy": 2,
+        "long_drive_rest": 4,
+        "private_introduction": 3,
+        "introduction_itinerary": 1,
+        "introduction_nyingchi": 1,
+        "introduction_ranwu": 1,
+        "introduction_laigu": 1,
+        "introduction_basum": 1,
+        "introduction_lhasa": 1,
+        "introduction_qiayang": 1,
+        "introduction_hotel": 1,
+        "introduction_vehicle": 1,
+        "introduction_oxygen": 1,
+        "introduction_no_shopping": 1,
+        "operating_conditions": 1
+      },
+      "facts_with_sources": 36,
+      "visible_facts": 36,
+      "introduction": {
+        "status": "success",
+        "items": 24,
+        "text": 11,
+        "images": 13,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "unknown",
+        "coverage": {
+          "scheduled_days": 0,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 0,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2026-1-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:band-0-2027-0-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-01-07",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_winter_8d:special_departures-0:party-6",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-02-05",
+            "party": 6,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "no_future_date_under_recorded_conditions": 6,
+        "calculated_fare": 12
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "tibet_ali_15d",
+      "names": {
+        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "itinerary_overview": 1,
+        "holy_lakes": 2,
+        "kora": 1,
+        "prayer_flags": 1,
+        "trekkers": 1,
+        "guge": 1,
+        "wuma": 1,
+        "wildlife": 1,
+        "earth_tree": 1,
+        "accommodation": 4,
+        "vehicle": 1,
+        "guests": 1,
+        "no_shopping": 1,
+        "daily_itinerary": 1,
+        "rooming": 1,
+        "fitness": 4,
+        "seasons": 5,
+        "equipment": 3,
+        "alternatives": 3,
+        "followup_murals": 1,
+        "followup_yaks": 1,
+        "followup_equipment": 1,
+        "followup_alternative": 1,
+        "private_introduction": 4,
+        "north_central_loop": 1,
+        "wenbu_village": 2,
+        "wenbu_manor": 1,
+        "wenbu_sunset": 1,
+        "north_central_lakes": 1,
+        "dangra_lake": 1,
+        "followup_wenbu": 1,
+        "wildlife_faq": 1,
+        "shopping_faq": 1,
+        "party_intake": 2,
+        "introduction_itinerary_overview": 1,
+        "introduction_north_central_loop": 1,
+        "introduction_wenbu_village": 1,
+        "introduction_wenbu_manor": 1,
+        "introduction_wenbu_sunset": 1,
+        "introduction_holy_lakes": 1,
+        "introduction_kora": 1,
+        "introduction_prayer_flags": 1,
+        "introduction_trekkers": 1,
+        "introduction_guge": 1,
+        "introduction_north_central_lakes": 1,
+        "introduction_wuma": 1,
+        "introduction_dangra_lake": 1,
+        "introduction_wildlife": 1,
+        "introduction_earth_tree": 1,
+        "introduction_accommodation": 1,
+        "introduction_vehicle": 1,
+        "introduction_guests": 1,
+        "introduction_no_shopping": 1,
+        "operating_conditions": 1,
+        "included": 1,
+        "excluded": 1
+      },
+      "facts_with_sources": 76,
+      "visible_facts": 76,
+      "introduction": {
+        "status": "success",
+        "items": 36,
+        "text": 19,
+        "images": 17,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 15,
+          "documented_days_by_dimension": {
+            "source_text": 14,
+            "activities": 1,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "tibet_ali_15d:departures-0:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-0:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-05-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-1:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-06-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-1:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-06-10",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-1:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-06-10",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-1:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-06-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-1:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-06-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-2:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-2:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-10",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-2:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-10",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-2:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-2:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-07-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-3:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-08-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-3:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-08-10",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-3:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-08-10",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-3:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-08-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-3:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-08-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-4:party-1",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-09-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-4:party-2",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-09-10",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-4:party-3",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-09-10",
+            "party": 3,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-4:party-4",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-09-10",
+            "party": 4,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-4:party-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "calculated_fare",
+          "probe": {
+            "date": "2027-09-10",
+            "party": 5,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": null
+        },
+        {
+          "id": "tibet_ali_15d:departures-5",
+          "kind": "retail",
+          "status": "approved",
+          "source_count": 1,
+          "result": "customer_confirmation_required",
+          "probe": {
+            "date": "2027-10-10",
+            "party": 1,
+            "group_type": "shared"
+          },
+          "tool_status": "needs_customer_confirmation",
+          "missing": [],
+          "unconfirmed": null
+        }
+      ],
+      "price_results": {
+        "calculated_fare": 22,
+        "customer_confirmation_required": 1
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "beijing_micro_5d",
+      "names": {
+        "zh": "北京VIP微包團精華5天"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "intro_1": 2,
+        "intro_2": 3,
+        "intro_3": 4,
+        "intro_4": 2,
+        "intro_5": 3,
+        "intro_6": 1,
+        "intro_7": 1,
+        "intro_8": 1,
+        "intro_9": 1,
+        "seasons": 9,
+        "toboggan": 4,
+        "family": 8,
+        "history": 3,
+        "faq_4": 1,
+        "faq_5": 3,
+        "faq_7": 4,
+        "faq_10": 1,
+        "faq_11": 1,
+        "faq_12": 1,
+        "faq_13": 2,
+        "faq_14": 5,
+        "faq_15": 1,
+        "faq_16": 1,
+        "faq_17": 8,
+        "asset_beijing_20261113_02": 1,
+        "asset_beijing_20261113_03": 1,
+        "asset_beijing_20261113_04": 1,
+        "asset_beijing_20261113_05": 1,
+        "asset_beijing_20261113_06": 1,
+        "asset_beijing_20261113_07": 1,
+        "asset_beijing_20261113_08": 1,
+        "asset_beijing_20261113_30": 1,
+        "asset_beijing_20261113_31": 1,
+        "asset_beijing_20261113_32": 1,
+        "asset_beijing_20261113_33": 1,
+        "asset_beijing_20261113_34": 1,
+        "asset_beijing_20261113_35": 1,
+        "asset_beijing_20261113_36": 1,
+        "asset_beijing_20261113_37": 1,
+        "asset_beijing_20261113_39": 1,
+        "asset_beijing_20261113_40": 1,
+        "followup_1": 2,
+        "followup_2": 1,
+        "followup_3": 1,
+        "followup_4": 2,
+        "followup_6": 1,
+        "price_low_2_3": 3,
+        "price_low_4_5": 3,
+        "price_low_6_6": 3,
+        "price_high_2_3": 3,
+        "price_high_4_5": 3,
+        "price_high_6_6": 3,
+        "pricing_policy": 5,
+        "family_quote_boundary": 1,
+        "concise_custom_quote": 1,
+        "conversation_precision": 1,
+        "introduction_intro_1": 1,
+        "introduction_intro_2": 1,
+        "introduction_intro_3": 1,
+        "introduction_intro_4": 1,
+        "introduction_intro_5": 1,
+        "introduction_intro_6": 1,
+        "introduction_intro_7": 1,
+        "introduction_intro_8": 1,
+        "introduction_intro_9": 1,
+        "excluded": 3,
+        "flight_assistance": 1,
+        "travel_documents": 1,
+        "included": 2,
+        "meal_arrangement": 1,
+        "cableway_choice": 1
+      },
+      "facts_with_sources": 138,
+      "visible_facts": 138,
+      "introduction": {
+        "status": "success",
+        "items": 18,
+        "text": 9,
+        "images": 9,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "unknown",
+        "coverage": {
+          "scheduled_days": 0,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 0,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2026-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2026-12-05",
+            "party": 2,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-01-01",
+            "party": 2,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_2_3-2027-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-09-01",
+            "party": 2,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2026-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2026-12-05",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-01-01",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5-2027-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-09-01",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2026-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2026-12-05",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-01-01",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6-2027-1",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-09-01",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 2,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 4,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6-2026-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "no_future_date_under_recorded_conditions"
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6-2027-0",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 6,
+            "group_type": "private"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "供應商節假日期間及所詢日期是否適用；最終價格需確認。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        }
+      ],
+      "price_results": {
+        "no_future_date_under_recorded_conditions": 6,
+        "conditional_reference": 12
+      },
+      "pending_financial_terms": []
+    },
+    {
+      "id": "yunnan_tw_8d",
+      "names": {
+        "zh": "七彩雲南・昆大麗＋瀘沽湖8天"
+      },
+      "customer_visible": true,
+      "dimensions": {
+        "intro_1": 3,
+        "intro_2": 2,
+        "intro_3": 2,
+        "intro_4": 2,
+        "intro_5": 1,
+        "intro_6": 1,
+        "intro_7": 4,
+        "intro_8": 2,
+        "intro_9": 2,
+        "intro_10": 1,
+        "intro_11": 2,
+        "intro_12": 1,
+        "price_policy": 1,
+        "rules": 3,
+        "daily_itinerary": 1,
+        "faq_1": 2,
+        "faq_2": 1,
+        "faq_3": 1,
+        "faq_4": 3,
+        "faq_5": 3,
+        "faq_6": 3,
+        "faq_7": 3,
+        "faq_8": 3,
+        "faq_9": 1,
+        "faq_10": 4,
+        "faq_11": 2,
+        "faq_12": 2,
+        "faq_13": 1,
+        "faq_14": 2,
+        "faq_16": 1,
+        "faq_18": 1,
+        "faq_20": 1,
+        "faq_21": 1,
+        "faq_22": 1,
+        "followup_2": 1,
+        "followup_3": 1,
+        "followup_5": 1,
+        "followup_6": 1,
+        "season_1_2": 3,
+        "season_3_4": 2,
+        "season_5_6": 2,
+        "season_7_8": 3,
+        "season_9_10": 1,
+        "season_11_12": 1,
+        "material_season_yn_10": 1,
+        "material_season_yn_11": 1,
+        "material_season_yn_12": 1,
+        "material_season_yn_13": 1,
+        "material_season_yn_14": 1,
+        "material_season_yn_15": 1,
+        "material_season_yn_16": 1,
+        "material_season_yn_17": 1,
+        "material_season_yn_1": 1,
+        "material_season_yn_2": 1,
+        "material_season_yn_3": 1,
+        "material_season_yn_4": 1,
+        "material_season_yn_5": 1,
+        "material_season_yn_6": 1,
+        "material_season_yn_7": 1,
+        "material_season_yn_8": 1,
+        "material_season_yn_9": 1,
+        "material_month_yn_03": 1,
+        "material_month_yn_04": 1,
+        "material_month_yn_05": 1,
+        "material_month_yn_06": 1,
+        "inclusions": 5,
+        "shared_scope": 5,
+        "introduction_intro_1": 1,
+        "introduction_intro_2": 1,
+        "introduction_intro_3": 1,
+        "introduction_intro_4": 1,
+        "introduction_intro_5": 1,
+        "introduction_intro_6": 1,
+        "introduction_intro_7": 1,
+        "introduction_intro_8": 1,
+        "introduction_intro_9": 1,
+        "introduction_intro_10": 1,
+        "introduction_intro_11": 1,
+        "introduction_intro_12": 1,
+        "introduction_intro_13": 1,
+        "included": 1,
+        "excluded": 1,
+        "tips": 1
+      },
+      "facts_with_sources": 127,
+      "visible_facts": 127,
+      "introduction": {
+        "status": "success",
+        "items": 33,
+        "text": 13,
+        "images": 20,
+        "missing": []
+      },
+      "itinerary": {
+        "state": "partial",
+        "coverage": {
+          "scheduled_days": 8,
+          "documented_days_by_dimension": {
+            "source_text": 0,
+            "activities": 8,
+            "overnight": 0,
+            "transport": 0
+          },
+          "meaning": "Coverage of approved records only. source_text retains unsplit daily notes, not verified structured activities or logistics. Missing information is not an excluded service; documented fields do not confirm operational feasibility or availability."
+        }
+      },
+      "prices": [
+        {
+          "id": "yunnan_tw_8d:low",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2026-12-05",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "報價有效年份及所詢日期的實際團費。",
+            "供應商節假日期間。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        },
+        {
+          "id": "yunnan_tw_8d:high",
+          "kind": "reference",
+          "status": "approved",
+          "source_count": 1,
+          "result": "conditional_reference",
+          "probe": {
+            "date": "2027-07-01",
+            "party": 2,
+            "group_type": "shared"
+          },
+          "tool_status": "success",
+          "missing": [],
+          "unconfirmed": [
+            "報價有效年份及所詢日期的實際團費。",
+            "供應商節假日期間。",
+            "名額及實際可預訂狀態未確認。"
+          ]
+        }
+      ],
+      "price_results": {
+        "conditional_reference": 2
+      },
+      "pending_financial_terms": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "ali15_dangra_lake",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_earth_tree",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_followup_kora",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_followup_murals",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_followup_stars",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_followup_wenbu",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_followup_yaks",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_guest_review",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_guge",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_kailash",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_manasarovar",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_map",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_namtso",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_prayer_flags",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_rongbuk",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_trekkers",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_wenbu_manor",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_wenbu_village",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_wildlife",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "ali15_wuma",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_01",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_02",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_03",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_04",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_05",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_06",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_07",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_08",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_09",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_10",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_11",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_12",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_13",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_14",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_15",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_16",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_17",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_18",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_19",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_20",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_21",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_22",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_23",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_24",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_25",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_26",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_27",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_28",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_29",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_30",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_31",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_32",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_33",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_34",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_35",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_36",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_37",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_38",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_39",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "beijing_20261113_40",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "china2go-altitude-guide-v1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "img_847b006731d7f750",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "img_f3a8572a1d90d993",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_ali_wuma",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_basum",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_everest_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_everest_sunset",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_peach_castle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "private_winter_ice",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "rongbuk-bathroom-20261016",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-11d-itinerary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-9d-itinerary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-barkhor",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-hilton-oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-hilton-room",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-hotel-secondary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-pabongka",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-rongbuk-room",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-vehicle-oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-xiuba-fort",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "routes12-zhaji",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-essence-guarantee-20261019",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-everest-stars-20261019",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-everest-stars-20261025",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-golden-mountains-20261025",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-potala-garden-20261025",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-potala-tea-20261019",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-yak-food-20261025",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet-followup-zaki-souvenir-20261025",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_barkhor",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_everest",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_hotel_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_hotel_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_itinerary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_railway",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_rongbuk",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_sakya",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_sera",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_vehicle_oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_essence_8d_zaki",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_basum",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_chicken",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_flags",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_forest",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_lulang",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_railway",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_followup_tashilhunpo",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_hotel",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_itinerary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_jokhang",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_lulang_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_namcha",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_railway",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_tashilhunpo",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_linzhi_8d_vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_basum",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_castle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_everest",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_guests_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_guests_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_guests_3",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_hotel_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_hotel_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_itinerary",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_lulang_guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_railway",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_rongbuk",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_sakya",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_sera",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_vehicle_oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_overview_10d_zaki",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_barkhor",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_basum",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_guide",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_hotel-a",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_hotel-b",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_namcha",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_oxygen",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_potala-guest",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-a",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-b",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_qiayang-guests-rest",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_ranwu",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_ranwu-guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_vehicle",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_winter-guests",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_winter-namcha",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_winter-potala",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "tibet_winter_8d_yamdrok",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_3",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_follow_yn_5",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_food_yn_3",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_03",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_04",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_05",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_month_yn_06",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_1",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_10",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_11",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_12",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_13",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_14",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_15",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_16",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_17",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_3",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_4",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_5",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_6",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_7",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_8",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_season_yn_9",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_10",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_11",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_12",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_13",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_14",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_15",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_16",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_17",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_18",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_19",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_3",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_3_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_4",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_5",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_6",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_7",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_8",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_9",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_9_2",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    },
+    {
+      "id": "yunnan_tw_8d_yn_guarantee",
+      "status": "approved",
+      "blob_verified": true,
+      "location_state": "unknown",
+      "season_state": "unknown"
+    }
+  ],
+  "summary": {
+    "routes": 9,
+    "complete_introduction_packages": 9,
+    "introduction_items": 216,
+    "materials": 213,
+    "verified_materials": 213,
+    "price_probe_results": {
+      "calculated_fare": 148,
+      "no_future_date_under_recorded_conditions": 12,
+      "customer_confirmation_required": 1,
+      "conditional_reference": 14
+    }
+  },
+  "limitations": [
+    "One valid query per price is a reachability check, not exhaustive price acceptance.",
+    "Activity records do not prove overnight, transport, independent sale or composition feasibility.",
+    "Source existence is not supplier verification; original quotes and trial decisions remain separate.",
+    "No model calls or real-customer delivery; complete dialogue acceptance remains pending."
+  ]
+}
