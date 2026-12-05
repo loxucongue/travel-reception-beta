@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>顾问接待与单次AI跟进</title>
+<style>body{font:16px/1.85 system-ui;background:#f3f6fa;color:#223047;margin:0}main{max-width:1000px;background:white;margin:auto;padding:30px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dbe3ed;padding:12px;text-align:left;vertical-align:top}a{color:#195ca0}code{overflow-wrap:anywhere}@media(max-width:700px){main{padding:16px}table{display:block;overflow:auto}}</style>
+<main><h1>顾问接待与单次AI跟进 · 2026-12-05</h1>
+<p>为什么做：原Beta只有停止接待的handoff标记，缺少真实可操作的顾问事件。仅清除该标记会把“允许跟进一次”错误扩大为“全面恢复AI”，也无法准确回放顾问介入后的行为。</p>
+<h2>本批实现</h2><table><tr><th>事件</th><th>程序结果</th><th>模型空间</th></tr>
+<tr><td>人工接管</td><td>鉴权且带会话修订和请求ID的操作；取消旧任务，保留人工归属。</td><td>不允许普通接待继续生成和提交。</td></tr>
+<tr><td>顾问回复</td><td>保存为顾问公开演练消息；按发布版本等待30分钟（可改或关闭）。重复请求不重复消息、不重启计时；新的顾问回复重新计时。</td><td>到期评估一次有无新的帮助；无价值可以等待。</td></tr>
+<tr><td>单次跟进</td><td>权限仅绑定该任务、该会话修订和顾问消息来源；不清除人工归属。限制修改需求、改方案、完整介绍和继续排任务。</td><td>读取资料、查看上下文、提供轻量参考，或不发回复；不得重答旧问题、改写顾问报价。</td></tr>
+<tr><td>客户新消息</td><td>取消待执行/在途旧任务及单次权限，消息留给顾问；不偷偷恢复AI。</td><td>等待明确交回。</td></tr>
+<tr><td>恢复完整AI</td><td>仅鉴权操作可恢复；处理最新未回复客户消息；已有顾问或AI答复的不补发。保留操作审计。</td><td>恢复普通接待目标与工具能力。</td></tr></table>
+<p>七天期限、夜间暂停、每日上限及拒联仍共同生效。这里只添加权限和控制事件，没有添加关键词意图判断或自动改写客户回复。operator接口不能被模型调用，标注员不能冒充顾问。</p>
+<h2>业务演练与标注</h2><p>演练页面增加人工接管、记录顾问回复、恢复完整AI；状态明确显示人工归属与一次跟进机会。配置页增加顾问回复后跟进开关和等待分钟数。顾问消息与AI消息分开显示，顾问原话不能当作AI输出标注。</p>
+<p>AI跟进回复的标注保存决策边界和顾问消息依据；重放保留顾问身份、原时间与单次授权，在隔离会话中重建关联。缺少顾问来源时拒绝伪造权限，不把这类标注误测为普通接待。</p>
+<h2>验证证据</h2><p>控制链首批8项测试通过，第一轮全量575项通过。补齐标注重放后，38项相关测试通过。最终代码全量577项通过、0失败，用时159.71秒，包含重放期间再次接管撤销旧授权。最终冻结回归结果见<a href="human-control-verification.json">验证清单</a>。全部使用模拟模型验证程序，没有付费调用。</p>
+<p>桌面与390px窄屏实测了接管、记录顾问、客户插话取消、再次记录及明确恢复；顾问消息正确显示，已答问题没有补发。使用本地合成账号和资料，不连接正式Chatwoot。登录前api/me返回401属于预期鉴权，后续操作正常。</p>
+<p>配置页面实测将等待从30分钟改为45分钟并关闭顾问跟进，保存、编译候选后回读数据确认生效；原冻结版本仍为开启、30分钟。构建成功，页面实际加载了本批JS/CSS。验收结束已关闭本地浏览器和隔离服务。</p>
+<h2>尚未完成的边界</h2><p>未验证真实Flash在长对话中是否持续选择恰当轻量内容、避免改顾问报价；已有程序权限不能保证每句话的语义都正确。没有正式顾问分配、通知或真实渠道发送。完整生命周期全量回放、运营学习真实候选效果、资料与旧政策冲突及最终并发发布门槛继续保留。</p>
+<p>本轮仅本地候选、未部署。默认deepseek-flash约定不变，没有新增费用。<a href="business-coverage.html">业务覆盖表</a> · <a href="../flash-hardening-plan-20261204.html">总体计划</a></p></main></html>

@@ -24,7 +24,14 @@ def annotated_case(annotation):
         if snapshot.get('release') and trigger.get('release_id')!=snapshot['release']['id']:
             raise ValueError('Scheduled decision release differs from frozen release')
         from beta.evaluation_fixtures import DueEvent
+        advisor_index=None
+        if trigger['purpose']=='advisor_followup':
+            prior=[e for e in events[:start] if e['kind']=='message']
+            advisor_index=next((i for i,e in enumerate(prior) if e['id']==trigger.get('advisor_message_id')
+                and e['data'].get('actor')=='advisor' and e['data']['role']=='assistant'),None)
+            if advisor_index is None:raise ValueError('Scheduled advisor permission source is absent')
         due=DueEvent(kind='followup',purpose=trigger['purpose'],advance_minutes=1,
+                     advisor_history_index=advisor_index,
                      business_time=trigger['business_time'])
         if due.business_time is None or due.business_time.tzinfo is None:
             raise ValueError('Scheduled replay requires an explicit timezone')
@@ -81,6 +88,7 @@ def annotated_case(annotation):
         'rubric': annotation['reason'] + '\n' + annotation['expected'],
         'critical': True, 'held_out': False,
         'fixture': {'history': [{'role':e['data']['role'], 'content':e['data']['content'],
+                                **({'actor':'advisor'} if e['data'].get('actor')=='advisor' else {}),
                                 **({'occurred_at':e['data']['occurred_at']} if e['data'].get('occurred_at') else {})} for e in history],
                     'replay_claims': list(claims.values()), 'replay_plans':list(plans.values()),
                     'plan_constraint_sources':plan_sources,

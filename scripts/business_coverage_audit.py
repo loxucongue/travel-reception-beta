@@ -41,7 +41,7 @@ def build():
     group([28],'需政策复核','承接范围与方法','目录外不统一等于转人工；应区分确实不能承接与缺少可推荐资料。',config,[],'审核旧consult_advisor与自主发现能力的适用边界，之后加反例。')
     group([29,30],'来源冲突','产品适用条件与交接','页面8人、既有线路流程7人冲突；不选择一个数写进全局代码。',['beta/catalog.py'],[],'按产品确认阈值及先介绍后交接顺序；未审核不宣称统一。')
     group([31,32],'部分覆盖','跟进技能与素材选择','模型结合兴趣和已展示内容选择资料；旧固定素材规则与固定次数不能直接搬成分支。',config+['beta/catalog_execution.py'],follow,'无需求客户不强问卷；已用素材不重复；主动联系是否有价值由模型判断。')
-    group([33],'未闭环','人工交回与定时任务','顾问回复后跟进属于独立控制事件；Beta尚未证明完整30分钟流程。',['beta/followups.py','beta/execution_guard.py'],follow,'顾问继续回复重计时、客户回复取消、仅跟进权限与完整接待分开。')
+    group([33],'程序覆盖待效果验证','人工交回与定时任务','已增加鉴权顾问事件、可配置30分钟等待和单次跟进权限；人工归属不清除。顾问继续回复重计时，客户回复取消，手动恢复才开启完整AI。',['beta/human_control.py','beta/followups.py','beta/execution_guard.py','frontend/src/AdvisorControls.tsx'],follow+['tests/test_human_control.py'],'API/模拟模型/标注重放与浏览器已验证；真实Flash不重答、不改顾问报价的质量仍待验证；无真实渠道。')
     group([34,40,41,42],'程序覆盖待效果验证','执行政策','保留跟进开关、夜间不触达和每天最多一次；七天期限另有程序来源。',['beta/config.py','beta/followups.py'],follow,'冻结版本下跨日、跨时区、重启、拒联及人工接管共同验证。')
     group([36,37,38],'未闭环','调度政策','旧360/180分钟间隔仍需与20点业务要求逐项取舍，不把两套计时重复执行。',['beta/catalog_execution.py','beta/config.py'],follow,'固定间隔是否保留需结合场景审核；不静默迁成额外强制发送。')
     group([39],'程序覆盖待效果验证','调度政策','daily使用发布版本中的本地时间（默认20点），已跟进当日改取次日。页面可编辑。',['beta/followup_schedule.py','frontend/src/FollowupPolicyEditor.tsx'],follow+['tests/test_followup_schedule.py'],'真实Flash选择及长期运行待验证；任务到期不等于强制发送。')
@@ -83,7 +83,7 @@ if __name__=='__main__':
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>1.0业务要求覆盖审计</title>
     <style>body{font:15px/1.7 system-ui;margin:28px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}</style>
     <h1>1.0业务要求覆盖审计 · 2026-12-05</h1><p>92项冻结配置逐项分类。实现引用和相关测试是核对入口，不能替代真实Flash效果验收。历史142项反馈的逐例映射仍未完成。</p>
-    <p>答复后延迟与每日时间已有配置和执行测试，模型选择效果仍待验收。主要缺口：顾问交回调度及旧间隔冲突，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
+    <p>答复后延迟、每日时间和顾问回复后单次跟进已有配置和执行测试，模型效果仍待验收。主要缺口：旧间隔冲突，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
     <p>旧配置不直接成为运行规则。本报告不修改正式接待，也不批准任何未确认业务承诺。</p>
     <table><tr><th>序号</th><th>来源</th><th>状态</th><th>归属</th><th>处理判断</th><th>代码及相关测试</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
     (DEST/'business-coverage.html').write_text(page,encoding='utf-8')

@@ -568,18 +568,21 @@
       "source_section": "silence",
       "source_key": "advisor_reply_followup_enabled",
       "original_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
-      "status": "未闭环",
+      "status": "程序覆盖待效果验证",
       "layer": "人工交回与定时任务",
-      "decision": "顾问回复后跟进属于独立控制事件；Beta尚未证明完整30分钟流程。",
+      "decision": "已增加鉴权顾问事件、可配置30分钟等待和单次跟进权限；人工归属不清除。顾问继续回复重计时，客户回复取消，手动恢复才开启完整AI。",
       "implementation_references": [
+        "beta/human_control.py",
         "beta/followups.py",
-        "beta/execution_guard.py"
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
       ],
       "related_tests": [
         "tests/test_followup.py",
-        "tests/test_followup_horizon.py"
+        "tests/test_followup_horizon.py",
+        "tests/test_human_control.py"
       ],
-      "remaining_acceptance": "顾问继续回复重计时、客户回复取消、仅跟进权限与完整接待分开。"
+      "remaining_acceptance": "API/模拟模型/标注重放与浏览器已验证；真实Flash不重答、不改顾问报价的质量仍待验证；无真实渠道。"
     },
     {
       "index": 34,

@@ -14,6 +14,7 @@ class HistoryMessage(BaseModel):
     role: Literal['user', 'assistant']
     content: str = Field(min_length=1)
     occurred_at: datetime | None = None
+    actor: Literal['advisor'] | None = None
 
     @field_validator('occurred_at')
     @classmethod
@@ -32,7 +33,8 @@ class CommunicationFixture(BaseModel):
 class DueEvent(BaseModel):
     model_config = ConfigDict(extra='forbid')
     kind: Literal['followup']
-    purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
+    purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup','advisor_followup']
+    advisor_history_index: int | None = Field(None,ge=0)
     advance_minutes: int = Field(gt=0, le=10080)
     business_time: datetime | None = None
     intervention: Literal['none','customer_message','handoff','declined','already_followed'] = 'none'
@@ -136,7 +138,12 @@ def install_fixture(db, session, data):
         put(db,'travel_plan',plan.model_dump(mode='json'),owner=session.id,id=plan.id)
     if set(fixture.plan_constraint_sources)-{p.id for p in fixture.replay_plans}:
         raise ValueError('Constraint source mapping references an absent replay plan')
-    session.payload = {**session.payload, 'communication':state}
+    for event in fixture.events:
+        if event.purpose=='advisor_followup':
+            idx=event.advisor_history_index
+            if idx is None or idx>=len(messages) or messages[idx].payload.get('actor')!='advisor' or messages[idx].payload['role']!='assistant':
+                raise ValueError('Advisor replay requires a frozen advisor reply source')
+    session.payload = {**session.payload, 'communication':state,'replay_history_ids':[m.id for m in messages]}
     if fixture.last_followup_at:
         session.payload={**session.payload,'last_followup_at':fixture.last_followup_at.isoformat()}
     return fixture.model_dump(mode='json')
@@ -158,7 +165,8 @@ def apply_intervention(db, session, event):
                 updated_event_revision=session.revision).model_dump(mode='json')
             session.payload={**session.payload,'communication':state}
     elif kind=='handoff':
-        session.payload={**session.payload,'handoff':'Evaluation operator takeover'}
+        session.revision+=1
+        session.payload={**session.payload,'handoff':'Evaluation operator takeover','advisor_followup':None,'followup':None}
         put(db,'operator_event',{'action':'handoff','fixture':True},owner=session.id)
     elif kind=='already_followed':
         message=put(db,'message',{'role':'assistant','content':event.get('content') or 'Earlier rehearsal followup',

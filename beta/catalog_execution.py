@@ -62,8 +62,13 @@ class CatalogExecutor:
     def execute(self, name, arguments, call_id, prepared_read=None):
         db, session = self.db, self.session
         db.refresh(session, with_for_update=True)
-        if session.revision != self.expected_revision or session.payload.get('handoff'):
+        from beta.human_control import permitted_followup, ADVISOR_TOOLS
+        origin=db.get(Job,self.origin_job_id) if self.origin_job_id else None
+        limited=permitted_followup(db,session,origin)
+        if session.revision != self.expected_revision or (session.payload.get('handoff') and not limited):
             return {'status':'not_applicable','reason':'conversation_superseded_or_handed_off'}
+        if limited and (name not in ADVISOR_TOOLS or (name=='present' and arguments.get('kind')=='introduction')):
+            return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
         previous = db.get(Record, call_id)
         if previous:
             if previous.kind != 'tool' or previous.owner != session.id or previous.payload['name'] != name or previous.payload['arguments'] != arguments:

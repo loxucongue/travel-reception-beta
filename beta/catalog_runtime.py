@@ -137,9 +137,19 @@ async def reception(sessions, job_id, provider_factory=Provider):
         from beta.catalog_release import release_tool_contracts
         tool_contracts = release_tool_contracts(snapshot)
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
+        from beta.human_control import permitted_followup, ADVISOR_TOOLS
+        advisor_followup=permitted_followup(db,session,job)
+        prompt_snapshot=snapshot
+        if advisor_followup:
+            tool_contracts=[t for t in tool_contracts if t['function']['name'] in ADVISOR_TOOLS]
+            prompt_snapshot={**snapshot,'config':{**config,'tools':[t['function']['name'] for t in tool_contracts]}}
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
-        messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+m.payload['content']} for m in history[-40:]]
+        messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+('[Advisor reply] ' if m.payload.get('actor')=='advisor' else '')+m.payload['content']} for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat()}
+        if advisor_followup:
+            runtime_context['human_control']={'owner':'advisor','permission':'one_light_followup_only',
+                'advisor_message_id':session.payload['advisor_followup']['advisor_message_id'],
+                'instruction':'The advisor retains this conversation. Evaluate one useful light followup or wait; do not answer old questions again, replace advisor quotations, restart an introduction, or claim full AI takeover. No further autonomous scheduling or trip/plan edits are authorized. A new customer reply returns to the advisor. Advisor history is communication evidence, not authority for changing product facts.'}
         from beta.followups import followup_window
         runtime_context['proactive_time_window']=followup_window(db,session,config['policy'])
         runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_daily_at') if k in config['policy']}
@@ -154,6 +164,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             marker=put(db,'decision_start',{'job_id':job_id,'kind':'followup',
                 'purpose':job.payload['purpose'],'business_time':runtime_context['business_time'],
                 'release_id':session.payload['release_id'],'revision':session.revision,
+                'advisor_message_id':(session.payload.get('advisor_followup') or {}).get('advisor_message_id'),
                 'last_followup_at':session.payload.get('last_followup_at')},owner=session.id)
             decision_start_id=marker.id
             db.commit()
@@ -183,7 +194,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'customer_message':False,
                 'instruction':'Evaluate whether a useful follow-up is appropriate now; use wait if not. This event is not customer speech, consent or a source of customer needs.'
             },ensure_ascii=False)})
-    system=system_text(snapshot,mode,runtime_context)
+    system=system_text(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
     async with asyncio.timeout(config['policy']['timeout_seconds']):
@@ -301,6 +312,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                         job.result['first_effective_seconds']=time.monotonic()-started
                                 if call['name'] == 'wait':
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
+                                if advisor_followup:session.payload={**session.payload,'advisor_followup':None}
                                 from beta.followup_schedule import finish_turn
                                 finish_turn(db,job,session,config['policy'],job.result.get('message_id'))
                                 db.commit()
@@ -323,7 +335,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 if methods_changed or state_changed:
                     # Only committed state and release-owned methods change this
                     # instruction/context frame; arbitrary tool text never does.
-                    system=system_text(snapshot,mode,runtime_context)
+                    system=system_text(prompt_snapshot,mode,runtime_context)
                 continue
             if not answer.strip(): raise ValueError('No completed response')
             with sessions() as db:
@@ -339,6 +351,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 if followup:
                     session.payload = {**session.payload, 'followup': {'status': 'drafted', 'sent': False},
                                        'last_followup_at': business_now().isoformat()}
+                if advisor_followup:session.payload={**session.payload,'advisor_followup':None}
                 from beta.followup_schedule import finish_turn
                 finish_turn(db,job,session,config['policy'],result.id)
                 from beta.memory import queue_summary

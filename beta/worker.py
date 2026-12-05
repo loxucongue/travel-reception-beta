@@ -72,6 +72,14 @@ async def _run_job(sessions, id):
                 db.commit()
 
 
+    with sessions() as db:
+        job=db.get(Job,id)
+        if job and job.kind=='followup' and job.status in ('failed','cancelled','completed','interrupted'):
+            from beta.human_control import retire_grant
+            retire_grant(db,job)
+            db.commit()
+
+
 async def worker(sessions, stop):
     active = set()
     while not stop.is_set():

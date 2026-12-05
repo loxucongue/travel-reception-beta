@@ -370,6 +370,24 @@ def create_app(url=None):
             raise HTTPException(403)
         return r
 
+    class OperatorAction(BaseModel):
+        model_config=ConfigDict(extra='forbid')
+        action: str = Field(pattern='^(takeover|advisor_reply|resume_ai)$')
+        content: str = Field('',max_length=10000)
+        revision: int = Field(ge=1)
+        request_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{8,64}$')
+
+    @app.post('/api/sessions/{id}/operator')
+    def operator_action(id:str,body:OperatorAction,actor=Depends(user),db=Depends(db_session)):
+        require(actor,('admin','reviewer'))
+        s=own_session(db,id,actor)
+        current_contract(record(db,s.payload['release_id'],'release'))
+        from beta.human_control import operate
+        try:result=operate(db,s,actor.id,body.model_dump())
+        except ValueError as exc:raise HTTPException(409,str(exc))
+        db.commit()
+        return result
+
     class Message(BaseModel):
         content: str = Field(min_length=1, max_length=10000)
         request_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{8,64}$")
@@ -386,11 +404,13 @@ def create_app(url=None):
         for job in db.scalars(select(Job).where(Job.owner == id, Job.status.in_(["queued", "running", "scheduled", "waiting_response", "evaluation_pending"]))):
             job.status = "cancelled"
         s.revision += 1
-        s.payload = {**s.payload, "followup": None}
+        s.payload = {**s.payload, "followup": None, "advisor_followup":None}
         from beta.business_clock import business_now
         m = put(db, "message", {"role": "user", "content": body.content, "revision": s.revision,
                                "occurred_at":business_now().isoformat()}, owner=id)
         job = Job(kind="reception", dedup_key=key, owner=id, payload={"revision": s.revision, "message_id": m.id})
+        if s.payload.get('handoff'):
+            job.status='completed';job.result={'sent':False,'held_for_advisor':True,'reason':'human_control'}
         db.add(job)
         db.commit()
         return {"job_id": job.id}
@@ -442,7 +462,7 @@ def create_app(url=None):
     def annotate(body: Annotation, actor=Depends(user), db=Depends(db_session)):
         s = own_session(db, body.session_id, actor)
         m = record(db, body.message_id, "message")
-        if m.owner != s.id or m.payload["role"] != "assistant":
+        if m.owner != s.id or m.payload["role"] != "assistant" or m.payload.get('actor')=='advisor':
             raise HTTPException(422, "Choose an assistant response")
         release = record(db, s.payload["release_id"], "release")
         if not set(body.route_ids)<={e['id'] for e in release.payload['catalog']['entities']}:

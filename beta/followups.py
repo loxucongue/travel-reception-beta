@@ -39,7 +39,8 @@ def prepare_followup(sessions, job_id):
         if not job or job.kind != 'followup' or job.status != 'running':
             return False
         session = db.get(Record, job.owner)
-        if not session or session.revision != job.payload['revision'] or session.payload.get('handoff'):
+        from beta.human_control import permitted_followup
+        if not session or session.revision != job.payload['revision'] or (session.payload.get('handoff') and not permitted_followup(db,session,job)):
             job.status = 'cancelled'
             job.result = {'sent':False, 'reason':'conversation_superseded_or_handed_off'}
         else:

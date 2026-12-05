@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "scope": "Authenticated human control and single-task advisor followup in isolated Beta",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "577",
+    "time": "159.638",
+    "timestamp": "2026-12-05T11:59:33.985104+08:00",
+    "hostname": "luo"
+  },
+  "browser": {
+    "desktop_width": 1366,
+    "mobile_width": 390,
+    "checks": [
+      "takeover retains human ownership",
+      "advisor reply creates scoped scheduled permission",
+      "customer message cancels permission and prior task",
+      "new advisor reply restarts waiting",
+      "explicit full resume does not replay answered messages",
+      "advisor messages are not AI annotation targets",
+      "no horizontal mobile overflow",
+      "save and compile disabled advisor followup with 45 minute delay",
+      "original release remains enabled with 30 minute delay"
+    ],
+    "expected_console_error": "401 before authentication",
+    "model_calls": 0,
+    "environment": "local synthetic SQLite fixture, no worker or channel credentials"
+  },
+  "build": "passed",
+  "paid_calls": 0,
+  "deployed": false,
+  "real_flash_quality": "not_tested",
+  "artifacts": [
+    {
+      "path": "output/flash-human-frozen-20261205.xml",
+      "sha256": "520ea9c3c1f31e649b8b770c3581a09f9c644ba4ac94c2e8641576e6820888cc",
+      "bytes": 79152
+    },
+    {
+      "path": "output/playwright/human-control-verify.js",
+      "sha256": "8bc1d25523ebc192b9c88b7601aae20abf5ab545614d1fe1450261cd69217ead",
+      "bytes": 2738
+    },
+    {
+      "path": "output/playwright/human-config-verify.js",
+      "sha256": "5d884fc45438a4f7833d28cc559cc4b91ef92c061793ea9b277a189e6083ebc8",
+      "bytes": 816
+    },
+    {
+      "path": "output/playwright/human-control-desktop.png",
+      "sha256": "5c43c9f654c3699d2b49f5e643d1877c9acd02d78b2ff56244aae78f4cff2899",
+      "bytes": 26168
+    },
+    {
+      "path": "output/playwright/human-control-mobile.png",
+      "sha256": "19a040ae376c805ee79562657884322460ddcaf5d9769a37b71e2d798e6000bc",
+      "bytes": 43053
+    },
+    {
+      "path": "frontend/dist/assets/index-zpqMtlRn.js",
+      "sha256": "cfaef5d395ff81f001e99a0d87facb4a8ef5b9da89de711831cb098a98823805",
+      "bytes": 285582
+    },
+    {
+      "path": "frontend/dist/assets/index-ed7h2Jz9.css",
+      "sha256": "322dcf02e812b570c0d2b797496e6caaf2f92d7768969a0dfb821da430606172",
+      "bytes": 4913
+    }
+  ],
+  "limitations": [
+    "No real Flash semantic acceptance for advisor followup",
+    "Full real lifecycle replay incomplete",
+    "No PostgreSQL concurrency or deployment validation in this batch"
+  ]
+}

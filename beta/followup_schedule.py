@@ -29,6 +29,8 @@ def due_time(args, policy, at, last_followup_at=None):
 
 def cancel(db, task, reason):
     task.status='cancelled';task.result={**(task.result or {}),'sent':False,'reason':reason}
+    from beta.human_control import retire_grant
+    retire_grant(db,task)
     session=db.get(Record,task.owner)
     if session and (session.payload.get('followup') or {}).get('job_id')==task.id:
         session.payload={**session.payload,'followup':{**session.payload['followup'],'status':'cancelled','reason':reason}}

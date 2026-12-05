@@ -8,6 +8,8 @@ export function FollowupPolicyEditor({value,onChange}:{value:any,onChange:(v:any
   <label className="check"><input type="checkbox" checked={!!policy.daily_followups} onChange={e=>set('daily_followups',e.target.checked?1:0)}/>允许主动跟进（每天最多一次）</label>
   <label>答复完成后延迟（分钟）<input type="number" min="1" max="1440" value={policy.followup_reply_delay_minutes??5} onChange={e=>set('followup_reply_delay_minutes',Number(e.target.value))}/></label>
   <label>每日评估时间<input type="time" value={policy.followup_daily_at??'20:00'} onChange={e=>set('followup_daily_at',e.target.value)}/></label>
+  <label className="check"><input type="checkbox" checked={policy.advisor_followup_enabled??true} onChange={e=>set('advisor_followup_enabled',e.target.checked)}/>顾问回复后允许一次轻量跟进评估</label>
+  <label>顾问回复后等待（分钟）<input type="number" min="1" max="1440" value={policy.advisor_followup_delay_minutes??30} onChange={e=>set('advisor_followup_delay_minutes',Number(e.target.value))}/></label>
   <label>最后客户消息后的有效天数<input type="number" min="1" max="365" value={policy.followup_horizon_days??7} onChange={e=>set('followup_horizon_days',Number(e.target.value))}/></label>
   <label>业务时区<input value={policy.timezone??'Asia/Taipei'} onChange={e=>set('timezone',e.target.value)}/></label>
   <label>夜间暂停开始（小时）<input type="number" min="0" max="23" value={policy.quiet_start??1} onChange={e=>set('quiet_start',Number(e.target.value))}/></label>

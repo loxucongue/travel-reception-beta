@@ -12,8 +12,11 @@ def current(db, job_id):
     if job is None or job.status != "running":
         raise Superseded()
     session = db.get(Record, job.owner, populate_existing=True)
-    if session is None or session.revision != job.payload["revision"] or session.payload.get("handoff"):
+    if session is None or session.revision != job.payload["revision"]:
         raise Superseded()
+    if session.payload.get('handoff'):
+        from beta.human_control import permitted_followup
+        if not permitted_followup(db,session,job):raise Superseded()
     if job.kind == 'followup' and followup_block_reason(session.payload, job.payload['purpose']):
         raise Superseded()
     if job.kind == 'followup':

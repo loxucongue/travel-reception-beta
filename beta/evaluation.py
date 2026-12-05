@@ -252,9 +252,14 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                         continue
                     with sessions() as db:
                         session = db.get(Record, sid)
-                        due = Job(kind='followup',dedup_key=uid(),owner=sid,status='running',
+                        due = Job(kind='followup',dedup_key=uid(),owner=sid,status='running',available_at=business_now(),
                             payload={'revision':session.revision,'purpose':event['purpose']})
                         db.add(due)
+                        db.flush()
+                        if event['purpose']=='advisor_followup':
+                            source=session.payload['replay_history_ids'][event['advisor_history_index']]
+                            session.payload={**session.payload,'handoff':'Replayed advisor ownership','advisor_followup':{
+                                'job_id':due.id,'revision':session.revision,'advisor_message_id':source}}
                         from beta.evaluation_fixtures import apply_intervention
                         apply_intervention(db,session,event)
                         db.flush()
