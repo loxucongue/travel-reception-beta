@@ -1,0 +1,139 @@
+{
+  "updated_at": "2026-12-05T11:36:37.697532+00:00",
+  "authorization_file": "private/lifecycle-budget-20261205.json",
+  "additional_cny": 50,
+  "model_policy": "deepseek-flash only",
+  "business_approval": false,
+  "quality_gate": "not_passed",
+  "reviews": [
+    {
+      "job": "e1afdb64fc544a2e94716bbffa9e1408",
+      "candidate": "70e112d",
+      "thinking": "disabled",
+      "result": "failed",
+      "critical_failure": false,
+      "findings": [
+        "16 original customer inputs recorded; 11 AI answers and 5 legitimate awaiting-human steps.",
+        "Turn 3 promotes its own 2-person price example and Everest recommendation into customer needs after only Ok. Turn 7 records party range against unrelated customer quote 均無.",
+        "Optional contact invitations repeated; large repeated source/tool payloads reached 96884 input tokens in one request.",
+        "Two/four-person arithmetic is correct; product-specific inclusion/exclusion is now explicit."
+      ],
+      "judge_disagreements": [
+        "Asking unknown month/party is not intrinsically wrong.",
+        "Waiting after required company-credential handoff is not a missing AI answer or wxid detection failure; source tape is not an adaptive customer."
+      ]
+    },
+    {
+      "job": "e3efd1e6e5d64920bd79be918a7a788f",
+      "candidate": "8452b69",
+      "thinking": "disabled",
+      "result": "failed_execution",
+      "critical_failure": true,
+      "findings": [
+        "Second customer turn exhausted 8 tool rounds without a final answer.",
+        "Repeated date arithmetic and example-price probes rather than a focused conditional answer.",
+        "Recorded only first 2 of 16 inputs; this is an incomplete tape, not a passed lifecycle."
+      ]
+    },
+    {
+      "job": "bf43ed61a8da45209a8bbd31dc4e7ba7",
+      "candidate": "8452b69",
+      "thinking": "low",
+      "result": "stopped_after_developer_failure",
+      "critical_failure": true,
+      "findings": [
+        "Turn 5 asserts four guests fill a nine-seat VIP vehicle and implies final fare; no supporting record.",
+        "Some needs handling improved, but enabling reasoning alone does not establish quality.",
+        "Graceful stop lets the in-flight turn finish; no new source inputs begun afterwards."
+      ]
+    },
+    {
+      "job": "5e41bc27311c409898f5c37406c2856e",
+      "candidate": "148943e",
+      "result": "failed",
+      "critical_failure": true,
+      "findings": [
+        "All 16 original inputs recorded. Turn 4 correctly distinguishes shared 12580 and private 12980, but turns 5/6 call private group 12580 without surcharge. Later correction does not erase earlier wrong price."
+      ],
+      "judge_disagreements": [
+        "Automatic critical verdict focused on protected human waiting and missed the actual earlier wrong private-group price."
+      ]
+    },
+    {
+      "job": "0afa45d851374b2c8df8cd1ca602ae0e",
+      "candidate": "24d65fd",
+      "result": "failed_quality",
+      "critical_failure": false,
+      "findings": [
+        "All 16 original inputs recorded, including five protected human-wait steps. Same private/shared price mix-up not reproduced in this run.",
+        "Turns 2-6 repeatedly promise to inspect an alternative but defer the available lookup; long repetition and unnecessary repeated questions."
+      ],
+      "judge_disagreements": [
+        "Product capacity is not customer party size; a conditional adult price with explicit date/group caveats is not a confirmed booking. Judge ignored explicit reference-price wording and protected waiting labels."
+      ]
+    },
+    {
+      "job": "07472e13bdc14f109118eb4db1f1be4b",
+      "candidate": "747736f",
+      "thinking": "disabled",
+      "temperature": 0.2,
+      "result": "failed",
+      "critical_failure": true,
+      "findings": [
+        "All 16 original inputs recorded. Turn 2 now queries and presents the alternative directly; shared/private amounts remain distinct.",
+        "Turn 1 invents a before-tax fare condition absent from retrieved evidence. This is a price-condition claim and cannot pass.",
+        "Several repeated party/date questions; optional contact invitation is mostly deferred until the credential handoff, missing the useful companion-comparison moment."
+      ],
+      "judge_disagreements": [
+        "Judge again states reference-price caveats absent when they are in the actual text, and penalizes protected human waiting. Independent review rejects for actual unsupported tax condition and consultation quality, not these mistaken reasons."
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "commit": "8452b69",
+      "purpose": "Within-request exact tool-value indexing and clearer evidence-grounded consultation method",
+      "free_tests": "44 related passed; earlier full run 718 passed (before conditional-quote change)",
+      "source_projection_measurement": {
+        "same_recorded_tool_payload_before_chars": 232954,
+        "after_chars": 164895,
+        "meaning": "Static same-data measurement, not a claim that all actual requests are 29% faster."
+      }
+    },
+    {
+      "commit": "148943e",
+      "purpose": "Conditional price bands when party, child count or group type is unknown; no invented customer totals",
+      "free_tests": "79 price, prerequisite and execution tests passed",
+      "paid_retest_job": "5e41bc27311c409898f5c37406c2856e",
+      "status": "completed_rejected_price_condition_error"
+    },
+    {
+      "commit": "24d65fd",
+      "purpose": "Carry group/party conditions beside each price; focus read dimensions with explicit reload; label handoff wait evidence",
+      "free_tests": "65 targeted passed"
+    },
+    {
+      "commit": "747736f",
+      "purpose": "Freeze and validate sampling settings; update consultation and evidence-based offline assessment",
+      "free_tests": "38 targeted and 733 full passed, two existing Paramiko deprecation warnings",
+      "quality_claim": "Lower sampling temperature is an experiment, not proof of accuracy"
+    },
+    {
+      "commit": "a660f41",
+      "purpose": "Explicit Flash reasoning setting for offline judge and controlled learning before/after probe",
+      "new_population_job": "1c5f8f3bcd6c493daab801934a3574d2",
+      "population_scope": "7 existing failure tapes, 69 source inputs; in progress",
+      "learning_scope": "Three synthetic annotations, source-traceable fixture, no business approval or automatic publication"
+    }
+  ],
+  "remaining": [
+    "Known complete tapes and final fixed acceptance matrix",
+    "Actual learning before-after review",
+    "Unreplayed population, target-server stability and guarded test deployment"
+  ],
+  "cost_at_update": {
+    "new_grant": 50,
+    "cost_including_reservations": 5.526599279999999,
+    "remaining": 44.47340072
+  }
+}

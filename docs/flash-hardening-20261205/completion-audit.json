@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T07:52:47.699160+00:00",
+  "checked_at": "2026-12-05T11:36:37.701595+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "c4db46e2a61e04a7e0fce58151de53601ee0631d",
+  "local_candidate_commit": "a660f416c7a0602bb1484e4053464640a6455565",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -13,7 +13,7 @@
         "historical-feedback-coverage.html",
         "final-runner-verification.json"
       ],
-      "limitation": "714 deterministic tests do not establish final Flash response quality"
+      "limitation": "733 deterministic tests pass; final Flash semantic acceptance has not passed."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -47,10 +47,11 @@
     },
     {
       "requirement": "Known failures and fixed complete-dialogue quality gate",
-      "state": "prepared_not_run_for_current_candidate",
+      "state": "running_known_failures_not_passed",
       "evidence": [
         "known-failure-regression.json",
-        "final-acceptance-runner.html"
+        "final-acceptance-runner.html",
+        "funded-review.json"
       ],
       "remaining": "8 exposed complete tapes / 85 customer inputs first; 53 independent scenarios / 103 planned runs, zero critical errors and independent review >=90%"
     },
@@ -81,15 +82,10 @@
     }
   ],
   "blocker": {
-    "kind": "authorized_paid_budget_insufficient",
-    "authorization": "private/lifecycle-budget-20261204.json",
-    "remaining_cny": 0.3275908000001664,
-    "configured_minimum_request_reservation_cny": 1,
-    "cost_records": 4986,
-    "jobs": 2275,
-    "new_paid_calls": 0,
-    "previous_additional_budget_question": "unanswered",
-    "repeated_across_goal_turns": true
+    "kind": "quality_gate_not_met",
+    "budget_authorized": true,
+    "authorization": "private/lifecycle-budget-20261205.json",
+    "details": "See funded-review.json. Paid diagnosis and fixes resumed; not a request for more money."
   },
   "external_changes": {
     "production_writes": 0,
@@ -97,5 +93,22 @@
     "test_server_deployment": false,
     "owned_local_postgres_stopped": true
   },
-  "next_action_when_authorized": "Recheck cumulative ledger and any pending reserves; freeze candidate; run known failures with Flash, stop on critical failure and analyze before extending to the fixed gate and population. Do not claim a new increment guarantees all remaining cases."
+  "next_action_when_authorized": "Already authorized: continue Flash diagnosis, source-tape and fixed-suite acceptance, learning effect checks; deploy only after the quality gate.",
+  "history": [
+    {
+      "checked_at": "2026-12-05T07:52:47.699160+00:00",
+      "local_candidate_commit": "c4db46e2a61e04a7e0fce58151de53601ee0631d",
+      "blocker": {
+        "kind": "authorized_paid_budget_insufficient",
+        "authorization": "private/lifecycle-budget-20261204.json",
+        "remaining_cny": 0.3275908000001664,
+        "configured_minimum_request_reservation_cny": 1,
+        "cost_records": 4986,
+        "jobs": 2275,
+        "new_paid_calls": 0,
+        "previous_additional_budget_question": "unanswered",
+        "repeated_across_goal_turns": true
+      }
+    }
+  ]
 }
