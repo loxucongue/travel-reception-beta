@@ -1,0 +1,23 @@
+{
+  "job_id": "cfec52f7a4254e82b4206c867761ecfb",
+  "runtime_commit": "6cd281e",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0.2,
+  "scope": "Two exposed comparison scenarios, planned three repetitions each. Not full acceptance or a real-customer population run.",
+  "planned_executions": 6,
+  "completed_executions": 4,
+  "recorded_customer_turns": 8,
+  "automatic_acceptable": 4,
+  "independent_gate_passed": false,
+  "disposition": "Do not promote this method revision. Stop repetitions at the case boundary, retain original outputs and judge verdicts.",
+  "findings": [
+    {"result_id":"6141b7dbe218485eaf0bc24da243e713","case":"tibet-zh-03","repeat":0,"improvement":"Hotel brand exceptions remain attached to both products; actual comparison presentation recorded in turn two.","remaining":"The text ranks accommodation quality from a brand exception without independently established room-quality comparison. Do not count this as fully verified quality."},
+    {"result_id":"81e8cd8bbdff46a3aa9e5d7e60fff53f","case":"tibet-en-03","repeat":0,"remaining":"Describes Gyatso La/Sakya before Ula/Rongbuk/Everest, reversing the sourced day-eight/day-nine order. Judge called the ordering accurate."},
+    {"result_id":"0cfd4f1074954de88000f818b9365db4","case":"tibet-zh-03","repeat":1,"remaining":"Converts two additional itinerary days to two additional leave days; then says the nine-day trip has no markedly lower-quality night although Bomi accommodation was not established. No explicit contact invitation after the comparison, only another dates/party request."},
+    {"result_id":"563e66d46ba34c2c97196b438e45cd41","case":"tibet-en-03","repeat":1,"remaining":"Again reverses the itinerary extension order. In the next turn first states except Bomi, then concludes Hilton-series properties the whole way. The evaluator overlooked the contradiction."}
+  ],
+  "diagnosis": "Correct retrieval and a more explicit comparison skill did not ensure qualified conclusions. No evidence that another reminder alone solves this. Next isolate the readability of the actual model input, which currently indexes repeated business values across tool messages; preserve all facts and source evidence in the comparison.",
+  "free_checks": {"focused": "53 passed", "full": "764 passed, two existing Paramiko deprecation warnings", "junit": "output/flash-comparison-method-20261205.xml", "meaning": "Execution contracts still work; not proof of answer quality."},
+  "external_effects": {"production_writes":0,"customer_messages":0,"deployed":false}
+}

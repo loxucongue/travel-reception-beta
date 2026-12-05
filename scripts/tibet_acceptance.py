@@ -136,7 +136,8 @@ async def run(args):
     manifest={'kind':'current-catalogue-final-acceptance','authorized_model':'deepseek-flash',
         'scope':'diagnostic_subset' if selected else 'full_matrix',
         'execution_policy':cfg['policy'],
-        'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,
+        'thinking':args.thinking,'reasoning_effort':getattr(args,'reasoning_effort','low') if args.thinking=='enabled' else None,
+        'judge_thinking':args.judge_thinking,'temperature':args.temperature,
         'catalogue_digest':digest(graph.model_dump(mode='json')),
         'suite_digest':digest(suite),'runtime':fingerprint(),'budget':budget,
         'independent_scenarios':sum(not c.get('variant') for c in suite),
@@ -160,7 +161,7 @@ async def run(args):
     profiles=json.loads(os.environ['MODEL_PROFILES'])
     flash=profiles['flash'];require_authorized_model(flash)
     flash['thinking']=args.thinking
-    if args.thinking=='enabled':flash['reasoning_effort']='low'
+    if args.thinking=='enabled':flash['reasoning_effort']=getattr(args,'reasoning_effort','low')
     from beta.providers import sampling_temperature
     sampling_temperature({'temperature':args.temperature})
     flash['temperature']=args.temperature
@@ -216,6 +217,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Current nine-route Flash acceptance; dry run by default')
     parser.add_argument('--run',action='store_true');parser.add_argument('--resume')
     parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
+    parser.add_argument('--reasoning-effort',choices=['low','high'],default='low',help='Same authorized Flash model; frozen in model_spec and trial manifest')
     parser.add_argument('--judge-thinking',choices=['enabled','disabled'],default='disabled')
     parser.add_argument('--temperature',type=float,default=None)
     parser.add_argument('--case',action='append',help='Explicit diagnostic subset; never reported as full-matrix acceptance')
