@@ -1,0 +1,15 @@
+{
+  "synthetic_provider": true,
+  "paid_calls": 0,
+  "seconds": 120,
+  "interactive_summary_jobs": 14,
+  "interactive_summary_statuses": {
+    "cancelled": 14
+  },
+  "interactive_summary_provider_calls": 3,
+  "calls_without_committed_summary": 3,
+  "background_summary_provider_calls": 12,
+  "scope": "Fast synthetic dialogue: user turn every 4 seconds, summary response fixed at 3 seconds. Measures revision-cancellation mechanism, not production cancellation rate or Flash cost.",
+  "decision": "Retain revision guard; superseded summaries are expected cancellations, not customer reply failures. Measure Flash cost separately; synthetic cancellation rate is not a production claim.",
+  "cancelled_before_provider_call": 11
+}
