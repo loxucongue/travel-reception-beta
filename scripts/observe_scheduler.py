@@ -1,6 +1,7 @@
 """Isolated scheduler observation; synthetic provider, no paid calls or channels."""
 import argparse
 import asyncio
+from datetime import timezone
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ from uuid import uuid4
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from sqlalchemy import select,func
-from beta.db import Base,Job,Record,factory,put,uid
+from beta.db import Base,Job,Record,factory,put,uid,now
 from beta.catalog_release import compile_catalog_release,default_configuration
 from beta.catalog_runtime import reception
 from beta.domain import TripNeeds
@@ -206,6 +207,14 @@ async def observe(seconds,output,postgres_url=None):
                           and not report['completed_without_reply'] and report['introductions_complete_once_per_session'] and not errors
                           and report['max_running_reception']<=2 and report['max_running_background']<=1
                           and report['observed_two_plus_background'])
+    except Exception as error:
+        errors.append({'stage':'workload_or_drain','error':type(error).__name__+': '+str(error)})
+        report['passed']=False;report['complete']=False
+        with sessions() as db:
+            report['pending_at_failure']=[{'id':j.id,'kind':j.kind,'status':j.status,
+                'age_seconds':max(0,(now()-j.created_at.replace(tzinfo=timezone.utc)).total_seconds())}
+                for j in db.scalars(select(Job).where(Job.status.in_(['queued','running'])))]
+        raise
     finally:
         stop.set();await asyncio.wait_for(worker,30)
         monitor_results=await asyncio.gather(watch,return_exceptions=True)

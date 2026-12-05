@@ -100,12 +100,13 @@ async def worker(sessions, stop):
                     await asyncio.sleep(0.2)
                     continue
                 running = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind=='reception'))
-                if running >= 2:
-                    await asyncio.sleep(0.2)
-                    continue
-                job = db.scalar(select(Job).where(Job.status == "queued", Job.kind == "reception").order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
+                waiting = db.scalar(select(Job).where(Job.status == "queued", Job.kind == "reception").order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
+                job = waiting if running < 2 else None
                 backgrounds = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind.in_(['learning','candidate_check','evaluation','followup','summary'])))
-                if job is None and not active and not backgrounds and not running:
+                # Give queued customers priority, but running customers already
+                # have their own slots. Requiring complete idleness starves
+                # summaries under continuous traffic despite a free third slot.
+                if waiting is None and not backgrounds:
                     job = db.scalar(select(Job).where(Job.status == "queued", Job.kind.in_(["learning", "candidate_check", "evaluation", "followup", "summary"])).order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
                 if job:
                     job.status = "running"

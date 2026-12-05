@@ -24,6 +24,70 @@
   "source_commit": "77ed28dee81ead26867b745b320f8b0e74be9767",
   "release_digest": "3925020f6b4e132b274637f0377bdd59050cf930f8210aa999da3bce10e68af8",
   "retry": "private/catalogue-observation-retry-20261205",
-  "retry_state": "prepared",
-  "paid_calls": 0
+  "retry_state": "failed_queue_drain",
+  "paid_calls": 0,
+  "retry_evidence": {
+    "report": "private\\catalogue-observation-retry-20261205\\report.json",
+    "sha256": "26185759fa66c208d1db7cda2ad5396dffb09366a26b64521450d91a1c9eb740",
+    "exit_code": 1,
+    "accepted": false,
+    "error": "Queue did not drain after 30 seconds",
+    "remaining_queued_summaries": 5,
+    "windows": [
+      {
+        "start_minutes": 0,
+        "mean_queue": 1.781,
+        "max_queue": 4,
+        "mean_process_cpu_percent": 45.769
+      },
+      {
+        "start_minutes": 5,
+        "mean_queue": 3.106,
+        "max_queue": 5,
+        "mean_process_cpu_percent": 50.874
+      },
+      {
+        "start_minutes": 10,
+        "mean_queue": 4.737,
+        "max_queue": 6,
+        "mean_process_cpu_percent": 56.169
+      },
+      {
+        "start_minutes": 15,
+        "mean_queue": 4.505,
+        "max_queue": 7,
+        "mean_process_cpu_percent": 57.197
+      },
+      {
+        "start_minutes": 20,
+        "mean_queue": 8.362,
+        "max_queue": 14,
+        "mean_process_cpu_percent": 62.35
+      },
+      {
+        "start_minutes": 25,
+        "mean_queue": 14.479,
+        "max_queue": 17,
+        "mean_process_cpu_percent": 66.724
+      }
+    ],
+    "cause": "Worker only started background work when all interactive work was idle, leaving its dedicated background slot unused under continuous traffic. Regression reproduces starvation before fix.",
+    "source_difference_during_run": [
+      "beta/evaluation.py changed, not invoked by this observation"
+    ]
+  },
+  "fix": {
+    "policy": "Queued customer work first; when none are queued, allow one background alongside up to two running receptions.",
+    "queue_drain_timeout_changed": false,
+    "pre_fix_regression": "1 failed, 2 passed; new background-after-two-receptions test timed out",
+    "post_fix_regression": "12 passed, including single and two overlapping workers",
+    "short_postgres_observation": {
+      "path": "private/catalogue-observation-capacity-check-20261205/report.json",
+      "seconds": 45,
+      "submitted": 29,
+      "passed": true
+    },
+    "full_observation": "pending",
+    "paid_calls": 0
+  }
 }
