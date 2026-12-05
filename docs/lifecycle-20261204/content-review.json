@@ -53,7 +53,17 @@
           "excerpt": "一個人住一間須補單房差人民幣3,200元",
           "amount": 3200,
           "currency": "CNY",
-          "unit": "person_trip"
+          "unit": "person_trip",
+          "calculation_offer_ids": [
+            "peach_11d_2027:shared-2027-0-1",
+            "peach_11d_2027:shared-2027-0-2",
+            "peach_11d_2027:shared-2027-0-3",
+            "peach_11d_2027:shared-2027-0-4",
+            "peach_11d_2027:private-2027-0-4",
+            "peach_11d_2027:shared-2027-0-5",
+            "peach_11d_2027:shared-2027-0-6",
+            "peach_11d_2027:private-2027-0-6"
+          ]
         }
       ]
     },
@@ -92,7 +102,17 @@
           "excerpt": "一個人住一間須補單房差人民幣2,700元",
           "amount": 2700,
           "currency": "CNY",
-          "unit": "person_trip"
+          "unit": "person_trip",
+          "calculation_offer_ids": [
+            "peach_9d_2027:shared-2027-0-1",
+            "peach_9d_2027:shared-2027-0-2",
+            "peach_9d_2027:shared-2027-0-3",
+            "peach_9d_2027:shared-2027-0-4",
+            "peach_9d_2027:private-2027-0-4",
+            "peach_9d_2027:shared-2027-0-5",
+            "peach_9d_2027:shared-2027-0-6",
+            "peach_9d_2027:private-2027-0-6"
+          ]
         }
       ]
     },
@@ -343,5 +363,13 @@
         }
       ]
     }
-  ]
+  ],
+  "supplement_calculation_review": {
+    "scope": "Engineering-only rehearsal review. Original single-occupancy excerpts explicitly apply to these products; bind only the frozen same-product retail fares. This does not establish room availability, roommate matching or a child fare.",
+    "changed_term_ids": [
+      "peach_11d_2027.single-occupancy",
+      "peach_9d_2027.single-occupancy"
+    ],
+    "business_approved": false
+  }
 }

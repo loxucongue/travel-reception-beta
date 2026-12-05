@@ -62,7 +62,9 @@ def apply_content_review(graph, review):
                 conditions=[c['excerpt'] for c in conditions] or [item['excerpt']],
                 valid_from=min(p.valid_from for p in applicable),
                 valid_until=max(p.valid_until for p in applicable),evidence=proof,
-                audience='customer',status='approved'))
+                audience='customer',status='approved',
+                calculation={'offer_ids':item['calculation_offer_ids'],'evidence':proof,'status':'approved'}
+                    if item.get('calculation_offer_ids') else None))
         if ({f.id for f in new_facts}&set(facts) or
                 {t.id for t in terms}&{t.id for t in graph.financial_terms}):
             raise ValueError('Reviewed extraction ID collision')
@@ -133,7 +135,8 @@ def convert_prices(graph):
                 kind='room_supplement',description='Source single-room supplement; not included in the fare calculation.',
                 amount=Decimal(str(supplement)),currency=price.currency,unit='person_trip',
                 conditions=['Only when this price and a single room apply; do not add automatically.'],
-                valid_from=price.valid_from,valid_until=price.valid_until,evidence=proof,audience='customer',status='approved'))
+                valid_from=price.valid_from,valid_until=price.valid_until,evidence=proof,audience='customer',status='approved',
+                calculation={'offer_ids':[p.id for p in outputs],'evidence':proof,'status':'approved'}))
         decisions.append({'price':price.id,'status':'compiled_for_trial','original':original,
             'outputs':[p.id for p in outputs],'excluded_dates':len(excluded),'supplier_approved':False})
     graph.prices=converted

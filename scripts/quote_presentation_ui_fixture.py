@@ -26,7 +26,8 @@ with sessions() as db, frozen_business_time('2026-12-06T12:00:00+08:00'):
     put(db,'catalog',graph.model_dump(mode='json'),id='fixture',owner=actor.id)
     release=put(db,'release',snapshot,id='quote-fixture',owner=actor.id)
     for name,language,party,children in [('adult-zh','zh',3,0),('family-zh','zh',3,1),
-            ('conditional-en','en',None,0),('family-en','en',3,1),('reference-en','en',3,0)]:
+            ('conditional-en','en',None,0),('family-en','en',3,1),('reference-en','en',3,0),
+            ('supplement-zh','zh',1,0),('supplement-en','en',1,0)]:
         trip=put(db,'trip',TripNeeds(customer_id='synthetic').model_dump(mode='json'),owner=actor.id)
         session=put(db,'session',{'mode':'sales','release_id':release.id,'trip_id':trip.id},owner=actor.id,id='quote-'+name)
         source=put(db,'message',{'role':'user','content':f'Synthetic party: adults={None if party is None else party-children}, children={children}. '+name},owner=session.id)
@@ -34,10 +35,13 @@ with sessions() as db, frozen_business_time('2026-12-06T12:00:00+08:00'):
         executor.execute('update_trip',{'field':'composition','party_composition':{'adults':None if party is None else party-children,'children':children},
             'state':'known','source_id':source.id,'quote':source.payload['content']},'party-'+name)
         query={'product_id':'beijing_micro_5d','children':children,'group_type':'private'}
+        if name.startswith('supplement-'):
+            query={'product_id':'peach_11d_2027','departure':'2027-03-20','group_type':'shared',
+                'supplements':[{'term_id':'peach_11d_2027.single-occupancy','quantity':1}]}
         if name=='reference-en':query['query_scope']='reference'
         if party is not None:query['party_size']=party
         quoted=executor.execute('quote',query,'source-'+name)
-        shown=executor.execute('present',{'kind':'quote','ids':['beijing_micro_5d'],
+        shown=executor.execute('present',{'kind':'quote','ids':[query['product_id']],
             'quote_source_id':quoted['quote_record_id'],'display_language':language},'display-'+name)
         assert shown['status']=='success',shown
         put(db,'message',{'role':'assistant','content':'Synthetic UI check only; no customer message, model call or booking.'},owner=session.id)

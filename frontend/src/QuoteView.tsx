@@ -3,7 +3,7 @@ import {ConditionalFare} from './ConditionalFare';
 
 export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'en'}){
  const t=(zh:string,en:string)=>language==='en'?en:zh;
- const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v;
+ const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v==='person_trip'?t('人／全程','person / trip'):v==='room'?t('间','room'):v;
  const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
  return <section aria-label={t('报价资料','Quotation evidence')}>
  <p>{t('以下金额与条件直接来自报价记录；不代表预订确认。','Amounts and conditions come directly from the quotation record; no booking is confirmed.')}</p>
@@ -31,6 +31,17 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  {[...(r?.conditional_offers||[]),...(r?.conditional_references||[])].map((o:any)=><ConditionalFare key={o.offer_id} offer={o} language={language}/>)}
  {r?.customer_prerequisites?.map((p:any)=><section key={p.token}><h4>{t('报价前需说明并确认','Conditions to discuss before quoting')}</h4><p>{p.description}</p><p>{t('此方案尚未返回金额，也不代表名额已确认。','No amount has been returned for this option, and availability is not confirmed.')}</p></section>)}
  {!!r?.financial_terms?.length&&<details><summary>{t('附加费用及条件 · 未自动计入合计','Additional terms · not automatically added to totals')}</summary>{r.financial_terms.map((f:any)=><section key={f.id}><p>{f.description}{f.amount!=null&&` · ${f.currency} ${f.amount}`}</p><p>{f.conditions?.join('；')}</p></section>)}</details>}
+ {r?.supplement_scenarios&&<section aria-label={t('所选附加费用试算','Selected charge scenario')}>
+ <h4>{t('团费加所选附加费用 · 条件试算','Fare plus selected charges · conditional calculation')}</h4>
+ {r.supplement_scenarios.calculations.map((c:any)=><section key={c.offer_id}>
+ <p>{t('团费','Fare')}: {c.currency} {c.fare_total}</p>
+ {c.selected_charges.map((i:any)=><p key={i.term_id}>{i.description} · {i.currency} {i.unit_amount} × {i.quantity} ({unit(i.unit)}) = {i.amount}</p>)}
+ <p><strong>{t('以上所列合计','Total of listed items')}: {c.currency} {c.fare_plus_selected_charges}</strong></p>
+ <p>{t('试算适用日期','Scenario dates')}: {c.date_scope.start} – {c.date_scope.end}</p>
+ </section>)}
+ {!r.supplement_scenarios.calculations.length&&<p>{t('条件或价格资料不足，尚未计算附加费用合计。','Conditions or pricing records are incomplete; no combined charge total is calculated.')}</p>}
+ <p>{t('这只是所选条件下的计算，不代表已订房、已拼房、未选费用可免除或全部旅行支出。','This calculation does not confirm a room, a roommate, a waiver for unselected charges or the full trip cost.')}</p>
+ </section>}
  {(r?.financial_terms_pending||!!r?.missing?.length)&&<p>{t('部分费用资料仍待核实，已列团费不代表全部旅行支出。','Some pricing data remains unconfirmed; listed fares do not establish the full trip cost.')}</p>}
  <p>{t('仅适用于以上产品与条件，不确认团位、房间、机位或预订。','Applies only to the stated product and conditions; tour places, rooms, flights and bookings remain unconfirmed.')}</p>
  </section>;

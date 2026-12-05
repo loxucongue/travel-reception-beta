@@ -171,6 +171,19 @@ class CatalogPrice(Document):
         return self
 
 
+class SupplementCalculation(Document):
+    """Reviewed linkage, not authority to infer whether a guest wants a room."""
+    offer_ids: list[str] = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported','approved','conflict','retired'] = 'imported'
+
+    @model_validator(mode='after')
+    def unique_offers(self):
+        if len(set(self.offer_ids)) != len(self.offer_ids):
+            raise ValueError('Duplicate supplement offer')
+        return self
+
+
 class FinancialTerm(Document):
     """Sourced non-fare terms, reviewed independently from descriptive product facts."""
     id: str
@@ -186,11 +199,16 @@ class FinancialTerm(Document):
     evidence: list[Evidence] = Field(min_length=1)
     audience: Literal['customer','internal'] = 'internal'
     status: Literal['imported','approved','conflict','retired'] = 'imported'
+    calculation: SupplementCalculation | None = None
 
     @model_validator(mode='after')
     def interval(self):
         if self.valid_from and self.valid_until and self.valid_from>self.valid_until:
             raise ValueError('Invalid financial term validity')
+        if self.calculation and (self.kind not in ('room_supplement','optional_charge') or
+                self.unit not in ('person_trip','room') or self.amount is None or
+                not self.currency or not self.valid_from or not self.valid_until):
+            raise ValueError('Supplement arithmetic needs a dated charge, currency and supported quantity unit')
         return self
 
 
@@ -318,6 +336,10 @@ class Catalog(Document):
                     raise ValueError('Introduction material outside product')
         if len(financial_terms)!=len(self.financial_terms):raise ValueError('Duplicate financial term ID')
         if any(t.product_id not in entities for t in self.financial_terms):raise ValueError('Missing financial term product')
+        for term in self.financial_terms:
+            if term.calculation and any(i not in prices or prices[i].product_id != term.product_id
+                                       for i in term.calculation.offer_ids):
+                raise ValueError('Supplement price outside product')
         for mapping, items in ((entities, self.entities), (prices, self.prices), (materials, self.materials)):
             if len(mapping) != len(items): raise ValueError('Duplicate catalogue ID')
         for entity in self.entities:
@@ -359,6 +381,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
         value['financial_terms']=[t.model_dump(mode='json') for t in catalog.financial_terms
             if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'
             and (not t.valid_until or t.valid_until>=today)]
+        for term in value['financial_terms']:
+            if term['calculation']:
+                term['calculation']['offer_ids']=[i for i in term['calculation']['offer_ids'] if i in public_prices]
         value['material_ids'] = [i for i in entity.material_ids if i in public_materials]
         value['material_references'] = [{'id':m.id,'caption':m.caption,
             'location':m.location.model_dump(mode='json'),'season':m.season.model_dump(mode='json'),

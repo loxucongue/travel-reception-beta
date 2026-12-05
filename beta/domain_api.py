@@ -314,6 +314,8 @@ def install(app,user,db_session):
         if target is None:raise HTTPException(404)
         if body.decision=='approved':
             nested=([target]+target.get('conditions',[])+target.get('prerequisites',[])+[target[k] for k in ('eligibility','calculation','reference_terms') if target.get(k)]) if collection=='prices' else [target]
+            if collection=='financial_terms' and target.get('calculation'):
+                nested.append(target['calculation'])
             if any(item['status'] in ('conflict','retired') for item in nested):
                 raise HTTPException(409,'Resolve disputed content before approval')
             if collection=='materials':

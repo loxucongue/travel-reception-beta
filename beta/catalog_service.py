@@ -295,7 +295,16 @@ class CatalogService:
                     {option['id']:option['dimensions']['itinerary'] for option in result})
                     if 'itinerary' in dimensions else None}
 
-    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=()):
+    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), supplements=None):
+        result=self._quote(product_id,departure,party_size,children,group_type,departure_window,
+                           verified_acknowledgements=verified_acknowledgements)
+        if supplements:
+            from beta.supplement_quotes import supplement_scenarios
+            result={**result,'supplement_scenarios':supplement_scenarios(
+                result,supplements,product_id,departure,departure_window,party_size,self.today)}
+        return result
+
+    def _quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=()):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
         if party_size is None or children is None or group_type is None:
             from beta.conditional_quotes import conditional_quotes
