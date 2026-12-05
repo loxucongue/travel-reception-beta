@@ -68,3 +68,8 @@ def test_retail_bands_keep_distinct_party_conditions_and_prerequisites():
     assert {p['applies_when']['party_min'] for p in result['conditional_offers']} == {1, 4}
     assert result['unresolved_customer_inputs'] == ['party_size']
     assert all('total' not in p for p in result['conditional_offers'])
+    # Same amount or party count must not hide which service type was priced.
+    exact = call(g, departure='2027-10-10', party_size=4, children=0, group_type='shared')
+    assert exact['offers'][0]['group_type'] == 'shared'
+    assert exact['offers'][0]['party_min'] == 4
+    assert exact['offers'][0]['party_max'] == 6

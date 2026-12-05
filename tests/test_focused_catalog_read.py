@@ -28,3 +28,17 @@ def test_itinerary_and_unknown_dimensions_are_explicit():
     assert result['facts']==[]
     missing=service.read(['nonexistent'],['itinerary'])
     assert missing['status']=='insufficient_data' and missing['items']==[]
+
+
+def test_focused_questions_skip_unrequested_media_and_financial_details_with_reload():
+    service=CatalogService(diagnostic_catalog());product='peach_11d_2027'
+    full=service.read([product])['items'][0]
+    focused=service.read([product],['itinerary'])['items'][0]
+    assert 'material_references' not in focused and 'financial_terms' not in focused
+    assert focused['omitted_dimensions']==['materials','financial_terms']
+    restored=service.read([product],focused['reload_omitted']['dimensions'])['items'][0]
+    assert restored['material_references']==full['material_references']
+    assert restored['financial_terms']==full['financial_terms']
+    card=service.present([product],{},'itinerary',['itinerary'])['cards'][0]
+    assert card['material_references']==full['material_references']
+    assert card['details']['itinerary']==focused['itinerary']

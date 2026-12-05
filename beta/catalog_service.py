@@ -109,7 +109,7 @@ class CatalogService:
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
                             'related_routes':self.related_routes(entity['id']),
-                            'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
+                            'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|({'itinerary'} if entity['kind']=='route' else set())), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         eligible_count=len(matches)
@@ -134,7 +134,7 @@ class CatalogService:
             if id not in self.entities: continue
             entity=self.entities[id]
             structural = structural_dimensions(entity)
-            available=sorted(set(grouped_facts(entity)) | set(structural) | ({'itinerary'} if entity['kind']=='route' else set()))
+            available=sorted(set(grouped_facts(entity)) | set(structural) | {'materials','financial_terms'} | ({'itinerary'} if entity['kind']=='route' else set()))
             item={**entity,'available_dimensions':available,
                   'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
                   'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
@@ -145,6 +145,14 @@ class CatalogService:
             if dimensions:
                 item['facts']=[f for f in entity['facts'] if f['key'] in dimensions]
                 item['coverage']='Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.'
+                omitted=[]
+                for dimension, fields in [('materials',('material_ids','material_references')),
+                                           ('financial_terms',('financial_terms',))]:
+                    if dimension not in dimensions:
+                        for field in fields: item.pop(field,None)
+                        omitted.append(dimension)
+                item['omitted_dimensions']=omitted
+                item['reload_omitted']={'tool':'read_catalog','ids':[id],'dimensions':omitted}
             if entity['kind']=='route' and (not dimensions or 'itinerary' in dimensions):
                 item['itinerary']=self.itinerary(id)
             if departure is not None:
@@ -341,6 +349,8 @@ class CatalogService:
             total = p.amount * (Decimal(party_size) if p.unit == 'person' else 1)
             offers.append({'offer_id': p.id, 'amount': str(p.amount), 'currency': p.currency, 'unit': p.unit,
                            'total': str(total), 'total_scope':'fare_only', 'departure': departure, 'party_size': party_size,
+                           'group_type':p.group_type, 'children':children,
+                           'party_min':p.party_min, 'party_max':p.party_max,
                            'calculation': {'base_amount':str(p.calculation.base_amount),
                                'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in p.calculation.evidence]} if p.calculation else None,
@@ -471,7 +481,9 @@ class CatalogService:
             return self.introduce(ids)
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
         dimensions = dimensions or []
-        data = self.read(ids, dimensions)
+        # Rendering still needs the actual material references, even when the
+        # model only selected a few factual dimensions for the displayed card.
+        data = self.read(ids, [*dimensions,'materials'] if dimensions else [])
         def details(entity):
             fields = {key: {'state': 'documented', 'items': [
                 {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence']}

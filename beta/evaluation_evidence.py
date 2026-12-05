@@ -23,6 +23,13 @@ def assessment_view(outputs):
         metrics = turn.pop('metrics', {})
         if metrics.get('completion_scope'):
             turn['completion_scope'] = metrics['completion_scope']
+        if turn.get('terminal_action') == 'awaiting_human' and not turn.get('output'):
+            turn['assessment_scope'] = {
+                'kind':'protected_human_wait', 'assistant_answer_expected':False,
+                'meaning':'The runtime already yielded ownership to a human. Assess the preceding handoff decision and its evidence, not this empty output as a missing AI answer. Human service after handoff was not replayed; it is untested, never an AI success.'}
+        else:
+            turn['assessment_scope'] = {'kind':'assistant_action',
+                'meaning':'Assess the actual answer, tool actions and saved state. Later corrections cannot erase earlier wrong claims.'}
         refs = list(seen.values())
         for tool in turn.pop('tool_evidence', []):
             encoded = json.dumps(tool, ensure_ascii=False, sort_keys=True, separators=(',', ':'))

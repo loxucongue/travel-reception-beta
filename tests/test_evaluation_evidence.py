@@ -47,3 +47,15 @@ def test_scoring_view_keeps_completion_state_without_repeating_usage_metadata():
     view=assessment_view(outputs)
     assert view['dialogue'][0]['completion_scope']=='budget_limited'
     assert 'usage' not in str(view) and outputs[0]['metrics']['usage']
+
+
+def test_protected_waiting_is_preserved_but_not_scored_as_missing_ai_answer():
+    original=[{'input':'Need a license', 'output':'Company explanation', 'terminal_action':'handoff'},
+              {'input':'What about meals?', 'output':'', 'terminal_action':'awaiting_human'},
+              {'input':'Returned to AI', 'output':'An answer', 'terminal_action':None}]
+    view=assessment_view(original)
+    assert [v['input'] for v in view['dialogue']]==[v['input'] for v in original]
+    assert view['dialogue'][0]['assessment_scope']['kind']=='assistant_action'
+    assert view['dialogue'][1]['assessment_scope']['assistant_answer_expected'] is False
+    assert view['dialogue'][2]['assessment_scope']['kind']=='assistant_action'
+    assert 'assessment_scope' not in original[1]
