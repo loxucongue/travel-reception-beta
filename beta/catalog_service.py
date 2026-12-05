@@ -483,14 +483,21 @@ class CatalogService:
                     *(['holiday_duration_fit'] if holiday_days is None else [])],
                 'result_scope':'Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.'}
 
-    def present(self, ids, reasons, kind, dimensions=None):
+    def present(self, ids, reasons, kind, dimensions=None, material_ids=None):
+        material_ids=list(dict.fromkeys(material_ids or []))
         if kind == 'introduction':
+            if material_ids:raise ValueError('Introduction materials follow the configured ordered package')
             return self.introduce(ids)
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
         dimensions = dimensions or []
-        # Rendering still needs the actual material references, even when the
-        # model only selected a few factual dimensions for the displayed card.
-        data = self.read(ids, [*dimensions,'materials'] if dimensions else [])
+        data = self.read(ids, dimensions)
+        references={e['id']:{r['id']:r for r in self.entities[e['id']]['material_references']}
+                    for e in data['items']}
+        allowed={id for values in references.values() for id in values}
+        unavailable=[id for id in material_ids if id not in allowed]
+        if unavailable:
+            return {'status':'insufficient_data','unavailable_material_ids':unavailable,
+                    'reason':'Selected materials must be approved and linked to these catalogue items','cards':[]}
         def details(entity):
             fields = {key: {'state': 'documented', 'items': [
                 {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence']}
@@ -502,8 +509,9 @@ class CatalogService:
             return {key: fields.get(key, {'state': 'unknown', 'value': None}) for key in dimensions}
         return {'status': data['status'], 'kind': kind,
                 'cards': [{'id': e['id'], 'names': e['names'], 'summary': e['summary'],
-                           'duration_days': e['duration_days'], 'material_ids': e['material_ids'],
-                           'material_references': e['material_references'],
+                           'duration_days': e['duration_days'],
+                           'material_ids': [id for id in material_ids if id in references[e['id']]],
+                           'material_references': [references[e['id']][id] for id in material_ids if id in references[e['id']]],
                            'details': details(e),
                            'applicable_rules': e['applicable_rules'],
                            'coverage': 'Selected source dimensions only; omitted or unknown values do not mean excluded services.',

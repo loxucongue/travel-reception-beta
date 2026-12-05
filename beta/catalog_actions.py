@@ -79,6 +79,8 @@ class Present(Arguments):
     introduction_limit: int | None = Field(None, ge=1, le=50, description='Omit for the complete remaining ordered introduction. Set only when intentionally choosing a shorter part for this conversation. The result records exactly what was presented and whether anything remains.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Exact catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
+    material_ids: list[str] = Field(default_factory=list,max_length=30,
+        description='For recommendation/comparison/itinerary cards, choose relevant approved material IDs from the selected products. Empty means text/fact cards only; the full image gallery is not added automatically. Read the materials dimension when image choices are needed. Introduction uses its complete configured package instead, so leave this empty.')
 
 
 TripField = Literal['current_priority', 'origin', 'destination', 'dates', 'duration', 'party_size', 'composition',

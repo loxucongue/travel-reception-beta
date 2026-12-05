@@ -169,6 +169,7 @@ class CatalogExecutor:
                 if args['kind']!='introduction' or not repeat_reason.strip() or not source or source.kind!='message' or source.owner!=session.id or source.payload.get('role')!='user':
                     raise ValueError('Repeat requires a customer message in this conversation and a reason')
             result = {**service.present(**args),'source_as_of':service.today.isoformat()}
+            if result['status']!='success':return result
             if args['kind']=='introduction' and result['status']=='success':
                 previous=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)).all()
                 matches=[r for r in previous if r.payload.get('kind')=='introduction'

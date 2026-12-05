@@ -40,5 +40,11 @@ def test_focused_questions_skip_unrequested_media_and_financial_details_with_rel
     assert restored['material_references']==full['material_references']
     assert restored['financial_terms']==full['financial_terms']
     card=service.present([product],{},'itinerary',['itinerary'])['cards'][0]
-    assert card['material_references']==full['material_references']
+    assert card['material_references']==[]
     assert card['details']['itinerary']==focused['itinerary']
+    chosen=[r['id'] for r in full['material_references'][:2]]
+    selected=service.present([product],{},'itinerary',['itinerary'],material_ids=chosen)['cards'][0]
+    assert selected['material_references']==full['material_references'][:2]
+    assert selected['material_ids']==chosen
+    rejected=service.present([product],{},'comparison',['hotel'],material_ids=['unavailable'])
+    assert rejected['status']=='insufficient_data' and rejected['cards']==[]

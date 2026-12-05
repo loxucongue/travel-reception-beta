@@ -254,6 +254,17 @@ def test_selected_presentation_fields_persist_once_with_release_and_revision(con
         assert cards[0].payload['cards']==result['cards']
 
 
+def test_unavailable_selected_material_does_not_record_a_presentation(context):
+    args={'ids':['a'],'reasons':{},'kind':'comparison','dimensions':['duration_days'],
+          'material_ids':['not-linked-to-this-product']}
+    result=execute(context,'present',args,'bad-material')
+    assert result['status']=='insufficient_data' and result['cards']==[]
+    assert execute(context,'present',args,'bad-material')==result
+    factory,_=context
+    with factory() as db:
+        assert not list(db.scalars(select(Record).where(Record.kind=='presentation')))
+
+
 @pytest.mark.parametrize('state',['known','inferred'])
 def test_missing_need_value_does_not_write_empty_memory(context,state):
     args={'field':'concerns','topic':'accommodation','state':state,
