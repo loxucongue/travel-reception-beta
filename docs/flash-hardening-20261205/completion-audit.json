@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T16:35:03.765850+00:00",
+  "checked_at": "2026-12-05T16:44:51.120080+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "b2b14e0ffa2158e39b39528f3362328189f31654",
+  "local_candidate_commit": "ecb3f03ad9c65b51e2612d08e8e6727c8e0df573",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -13,7 +13,7 @@
         "historical-feedback-coverage.html",
         "final-runner-verification.json"
       ],
-      "limitation": "Retained runtime: 794 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
+      "limitation": "Retained runtime: 795 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -25,7 +25,7 @@
         "material-reference-coverage.json",
         "bundle-retest.json"
       ],
-      "limitation": "Captured source/reference checks plus reviewed family alternative split; nine active routes unchanged. This is engineering trial data, not business approval. Standard Beijing day-level extraction remains incomplete."
+      "limitation": "Captured source/reference checks plus reviewed family alternative split; nine active routes unchanged. This is engineering trial data, not business approval. Standard Beijing days 2-4 now queryable; days 1/5 remain unknown without evidence."
     },
     {
       "requirement": "30-minute two-session/background stability",
@@ -84,7 +84,7 @@
   "blocker": {
     "kind": "quality_not_yet_met",
     "requires_user_input": false,
-    "detail": "Model still computes inapplicable adult subtotal and over-displays introductions; automatic judge misses errors. 2.15 CNY remains. Free data/retrieval improvements can continue. Full quality/stability/deployment gates remain incomplete."
+    "detail": "Price applicability and incomplete-fact comparison remain unreliable, and automatic judging misses errors. 1.82 CNY remains; independent free work can continue. No deployment."
   },
   "external_changes": {
     "production_writes": 0,
@@ -139,11 +139,11 @@
   "budget": {
     "authorization_id": "real-lifecycle-20261205-additional-50",
     "authorization_cny": 50,
-    "used_and_reserved_cny": 42.07612631999996,
-    "remaining_cny": 7.923873680000042,
-    "settled_usage_estimate_cny": 40.66228832,
+    "used_and_reserved_cny": 48.17711064000002,
+    "remaining_cny": 1.8228893599999765,
+    "settled_usage_estimate_cny": 46.76327264000001,
     "unknown_usage_reservations_cny": 1.4138380000000002,
-    "requests": 1199,
+    "requests": 1340,
     "models": [
       "deepseek-flash"
     ],
@@ -152,20 +152,23 @@
     "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
   },
   "latest_verification": {
-    "program_tests": 786,
-    "junit_path": "output/flash-context-20261206.xml",
-    "junit_sha256": "52c01f073047bd0a1c07914f41abc87cd3688744f9dfb7a55353df227119a655",
+    "program_tests": 795,
+    "junit_path": "output/flash-partial-itinerary-20261206.xml",
+    "junit_sha256": "d1191b1e0b422ab4fafc609135f1e256b17b05aa451ef8a78ac0cf4b519fd808",
     "unique_real_customer_sequences_recorded": 49,
     "unrecorded": 1591,
     "independent_effect_acceptance": false,
     "deployed": false,
-    "remaining_cny": 3.1407727999999793,
+    "remaining_cny": 1.8228893599999765,
     "retained_changes": [
       "Informational lookup gaps retained across turns",
       "Normal contact identifiers accepted without invented QR prerequisite",
-      "Current-grant cost report validated against ledger authorization"
+      "Current-grant cost report validated against ledger authorization",
+      "Alternative six-day family reference isolated from standard five-day product",
+      "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved"
     ],
-    "next_data_issue": "Beijing five-day standard and six-day family itinerary coexist under one product. Split scope without assigning standard price to family itinerary."
+    "next_data_issue": "Other routes still need source-scoped daily extraction where missing; never infer absent service. Current mixed-family adult subtotal and whole-dialogue invitation quality remain unresolved."
   },
-  "latest_bundle_retest": "bundle-retest.json"
+  "latest_bundle_retest": "bundle-retest.json",
+  "latest_partial_itinerary_retest": "partial-itinerary-retest.json"
 }

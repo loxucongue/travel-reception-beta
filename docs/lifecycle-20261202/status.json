@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:34:42.597543+00:00",
+  "generated_at": "2026-12-05T16:44:22.931485+00:00",
   "source_inventory": {
     "source_conversations": 1673,
     "eligible_text_conversations": 1640,
@@ -19,8 +19,8 @@
   "background_steps": 11,
   "cost_authorization_id": "real-lifecycle-20261205-additional-50",
   "cost_authorization_cap_cny": 50,
-  "task_spend_and_reservations_cny": 47.8513,
-  "task_remaining_cny": 2.1487,
+  "task_spend_and_reservations_cny": 48.1771,
+  "task_remaining_cny": 1.8229,
   "cost_scope": "Selected current grant only; dialogue coverage spans historical versions and grants.",
   "median_reply_seconds": 14.91,
   "model_calls_with_metadata": 2152,

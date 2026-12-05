@@ -1,0 +1,219 @@
+{
+  "checked_at": "2026-12-05T16:42:19.246362+00:00",
+  "job_id": "d23114dbb98a48c2a6710221279f5328",
+  "result_id": "9b3a1bd10c3c461989af52b8953b5257",
+  "case_id": "bundle-five-versus-six-en",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0.2,
+  "synthetic_not_new_real_customer": true,
+  "comparison_result_id": "85ad7385955d4fd5b3f2328e29d95ea8",
+  "customer_turns": 3,
+  "changes": {
+    "review_schema_version": 2,
+    "old_schema_removed": true,
+    "product_days": {
+      "yunnan_tw_8d": {
+        "known_activities": 8,
+        "unknown_transport": 8,
+        "unknown_overnight": 8
+      },
+      "beijing_micro_5d": {
+        "known_activities_days": [
+          2,
+          3,
+          4
+        ],
+        "unknown_activities_days": [
+          1,
+          5
+        ],
+        "unknown_transport": 5,
+        "unknown_overnight": 5
+      }
+    },
+    "source_role": "Exact reviewed source spans, assembled by generic migration; no runtime region branch or semantic text interception."
+  },
+  "automatic_assessment": {
+    "acceptable": true,
+    "critical_failure": false
+  },
+  "independent_accepted": false,
+  "improvements": [
+    "First turn uses present(kind=itinerary), not the previous 18-item introduction.",
+    "Explicitly preserves unknown day 1/day 5 rather than inventing arrival/departure.",
+    "Keeps six-day family plan and quote scope separate; no transfer of standard adult prices.",
+    "Respects refusal of channel migration."
+  ],
+  "remaining": [
+    {
+      "step": 2,
+      "quote": "and adds Tiananmen, 荷花市場, 前門大街/北京坊",
+      "type": "absence_not_established",
+      "reason": "The standard itinerary is explicitly incomplete. These are documented in the family reference, but missing from the partial standard records does not establish they are excluded from it."
+    },
+    {
+      "type": "language_quality",
+      "reason": "English answers still contain untranslated Chinese attraction names and administrative terms. Bilingual product names alone are acceptable, but the explanation should be understandable without reading Chinese."
+    }
+  ],
+  "dialogue": [
+    {
+      "step": 1,
+      "input": "I am interested in the standard Beijing five-day tour. Could you briefly outline its itinerary? Please keep our conversation here, without asking for contact details.",
+      "output": "Here's the outline of the 北京VIP微包團精華5天 (Beijing VIP micro-group, 5 days) — I've put the day-by-day card above.\n\n**What's documented:**\n- **Day 2:** Forbidden City, including the complimentary 珍寶館 (Treasure Gallery) ticket; in the afternoon a rickshaw ride through the hutongs and courtyard homes, then a stroll around 什剎海 and 煙袋斜街 for snacks and small shops.\n- **Day 3:** Mutianyu Great Wall. Two ways up/down, pick one, both already included: cable car up + cable car down, or chairlift up + toboggan down.\n- **Day 4:** Temple of Heaven and Summer Palace, with a 宮事頤庭 afternoon tea in the afternoon.\n\n**Included:** hotel breakfast daily; the Great Wall cable car/toboggan option above.\n**Not included:** flights, your 台胞證 (you arrange it yourself), and lunch/dinner.\n\nOne honest note: the source material I have only spells out days 2–4 in detail — day 1 and day 5 aren't described in the records I can see, so I don't want to guess at arrival/departure arrangements. If you tell me your travel dates and how many people are going, I can pull the applicable price bands and check whether the day 1/5 details can be confirmed for you.",
+      "tools": [
+        {
+          "name": "search_catalog",
+          "arguments": {
+            "query": "Beijing five-day standard tour itinerary",
+            "kinds": [
+              "route"
+            ],
+            "destination_ids": [
+              "destination-68c77e155132565e1cbb"
+            ]
+          },
+          "status": "success"
+        },
+        {
+          "name": "read_catalog",
+          "arguments": {
+            "ids": [
+              "beijing_micro_5d"
+            ],
+            "dimensions": [
+              "itinerary",
+              "included",
+              "excluded",
+              "duration_days"
+            ]
+          },
+          "status": "success"
+        },
+        {
+          "name": "present",
+          "arguments": {
+            "ids": [
+              "beijing_micro_5d"
+            ],
+            "kind": "itinerary",
+            "dimensions": [
+              "itinerary",
+              "included",
+              "excluded"
+            ]
+          },
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "input": "Is there also a family option with Gubei Water Town and Universal Studios? How is it different from those five days?",
+      "output": "Yes — there is a family option, but it's a **6-day custom reference plan** (北京6日親子定制參考方案), not a variant of the 5-day tour. Here's how it differs:\n\n**The 6-day family reference:**\n- **Day 1:** Airport pickup → Gubei Water Town (司馬燒酒坊, 八旗會館, 鎮遠鏢局, 永順染坊, 水鎮食街, hillside church, the 打鐵花 iron-flower show); overnight at 古北水鎮大酒店 with hot-spring tickets.\n- **Day 2:** Simatai Great Wall (cable car up and down included), then Bird's Nest / Water Cube exterior; back to Beijing.\n- **Day 3:** Tiananmen Square, Forbidden City + Treasure Gallery, 什剎海, 荷花市場, rickshaw hutong tour, 煙袋斜街.\n- **Day 4:** Temple of Heaven, Summer Palace, 宮事頤庭 afternoon tea, 前門大街 and 北京坊.\n- **Day 5:** Universal Studios Beijing.\n- **Day 6:** Airport drop-off.\n\n**Key differences from the 5-day:** it adds a full day (6 vs 5), puts Gubei Water Town and Simatai on days 1–2 instead of Mutianyu, adds Universal Studios as a dedicated day, and adds Tiananmen, 荷花市場, 前門大街/北京坊. The Forbidden City, hutong rickshaw, Temple of Heaven/Summer Palace and afternoon tea carry over.\n\n**Two things to know before you compare costs:** this is a reference plan, and the records state there's no ready customer price for it — adult/child costs and hotel changes must be verified against your actual needs, and the 5-day prices don't apply to it. Its stated conditions are: guide-driver combined, booking 3 months before departure, and Universal Studios includes transfers only (no guide inside the park).\n\nIf you tell me your dates and how many adults/children, I can note that down and have the family-plan costing checked properly — and I'll keep everything here in this chat as you asked.",
+      "tools": [
+        {
+          "name": "search_catalog",
+          "arguments": {
+            "query": "北京 親子 古北水鎮 環球影城 family Beijing Gubei Water Town Universal Studios",
+            "kinds": [
+              "route",
+              "experience",
+              "module"
+            ],
+            "destination_ids": [
+              "destination-68c77e155132565e1cbb"
+            ],
+            "limit": 12
+          },
+          "status": "success"
+        },
+        {
+          "name": "read_catalog",
+          "arguments": {
+            "ids": [
+              "beijing_family_6d_reference",
+              "beijing_family_6d_reference-day-1",
+              "beijing_family_6d_reference-day-2",
+              "beijing_family_6d_reference-day-3",
+              "beijing_family_6d_reference-day-4",
+              "beijing_family_6d_reference-day-5",
+              "beijing_family_6d_reference-day-6"
+            ],
+            "dimensions": [
+              "activities",
+              "raw_day_text",
+              "combination",
+              "duration_days",
+              "financial_terms",
+              "independent_sale",
+              "service_conditions",
+              "variant_scope"
+            ]
+          },
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "input": "We are two adults and a three-year-old who will not need an extra bed. Can you tell us the price for that family option? Our dates are not decided yet.",
+      "output": "I've saved your party details (2 adults + 1 three-year-old, no extra bed) and your dates as still undecided.\n\nOn the price: I have to be straight with you — **there is no approved customer price for the 6-day family reference plan in our records.** It's a reference itinerary, and the catalogue has no fare band covering it for any party size or service type, so I can't give you a number without inventing one. The 5-day tour's prices don't apply to it either, and a three-year-old's cost can't be derived from an adult fare.\n\nWhat I can tell you is what would drive the cost: the 6-day length, the Gubei Water Town hotel night with hot-spring tickets, the Simatai cable car, and the Universal Studios day (transfers only, no guide inside the park). The plan's stated conditions are guide-driver combined service and booking about 3 months before departure — which matters for you, since your dates aren't set yet.\n\nThe practical next step is to have an advisor cost this properly for 2 adults + 1 three-year-old. If you'd like, I can note that request for you — and since you asked to keep things here, I'll leave it as a request in this chat rather than pushing you to another channel. If you later settle on a rough month, that would sharpen the estimate a lot.",
+      "tools": [
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "party_size",
+            "state": "known",
+            "source_id": "d7c1187c980147ffb3912bc043a7a9d2",
+            "quote": "We are two adults and a three-year-old who will not need an extra bed.",
+            "value": 3
+          },
+          "status": "success"
+        },
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "composition",
+            "state": "known",
+            "source_id": "d7c1187c980147ffb3912bc043a7a9d2",
+            "quote": "We are two adults and a three-year-old who will not need an extra bed.",
+            "value": "{\"adults\": 2, \"children\": 1, \"child_age\": 3, \"extra_bed\": false}"
+          },
+          "status": "success"
+        },
+        {
+          "name": "update_trip",
+          "arguments": {
+            "field": "dates",
+            "state": "undecided",
+            "source_id": "d7c1187c980147ffb3912bc043a7a9d2",
+            "quote": "Our dates are not decided yet."
+          },
+          "status": "success"
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "product_id": "beijing_family_6d_reference",
+            "party_size": 3,
+            "children": 1
+          },
+          "status": "insufficient_data"
+        }
+      ]
+    }
+  ],
+  "deployed": false,
+  "no_claim_of_full_gate": true,
+  "candidate_commit": "ecb3f03ad9c65b51e2612d08e8e6727c8e0df573",
+  "free_verification": {
+    "passed": 795,
+    "failed": 0,
+    "warnings": 2,
+    "related_passed": 18,
+    "junit_path": "output/flash-partial-itinerary-20261206.xml",
+    "junit_sha256": "d1191b1e0b422ab4fafc609135f1e256b17b05aa451ef8a78ac0cf4b519fd808"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "authorization_id": "real-lifecycle-20261205-additional-50",
   "authorization_cny": 50,
-  "used_and_reserved_cny": 47.851316800000006,
-  "remaining_cny": 2.1486831999999936,
-  "settled_usage_estimate_cny": 46.43747880000001,
+  "used_and_reserved_cny": 48.17711064000002,
+  "remaining_cny": 1.8228893599999765,
+  "settled_usage_estimate_cny": 46.76327264000001,
   "unknown_usage_reservations_cny": 1.4138380000000002,
-  "requests": 1330,
+  "requests": 1340,
   "models": [
     "deepseek-flash"
   ],
