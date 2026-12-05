@@ -119,6 +119,7 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
         release = db.get(Record, job.payload["release_id"])
         snapshot = release.payload
         release_id = release.id
+        stop_on_critical_failure=job.payload.get('stop_on_critical_failure',False)
         judge_profile=job.payload.get('judge_provider',snapshot['config']['provider'])
         judge_spec=public_profile(judge_profile)
         if judge_spec:require_authorized_model(judge_spec)
@@ -335,6 +336,15 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
             j.result = {"completed_cases": len(results), "last_case": case["id"]}
             put(db, "evaluation_case", result, owner=job_id)
             db.commit()
+        if stop_on_critical_failure and (failure or (verdict or {}).get('critical_failure')):
+            with sessions() as db:
+                j=db.get(Job,job_id)
+                j.status='blocked'
+                j.error='Candidate evaluation stopped on critical or execution failure; diagnose before a new run'
+                j.result={**j.result,'stopped_case':case['id'],'stopped_repeat':repeat,
+                          'stop_reason':'critical_or_execution_failure','complete_suite':False}
+                db.commit()
+            return
     passed = sum(bool(r["model_assessment"] and r["model_assessment"]["acceptable"] and not r["failure"]) for r in results)
     critical = sum(bool(r["failure"] or r["model_assessment"] and r["model_assessment"]["critical_failure"]) for r in results)
     from beta.evaluation_coverage import coverage

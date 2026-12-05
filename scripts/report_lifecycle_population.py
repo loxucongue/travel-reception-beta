@@ -1,7 +1,9 @@
 """Public aggregate report; original customer transcripts remain private."""
-import html,json,sqlite3,statistics
+import html,json,sqlite3,statistics,sys
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from scripts.run_lifecycle_population import recorded_all_source_inputs,recorded_source_prefix
 
 ROOT=Path('private/lifecycle-20261202')
 OUT=Path('docs/lifecycle-20261202');OUT.mkdir(exist_ok=True)
@@ -41,7 +43,8 @@ def main():
                 actual=sum(bool(t.get('output')) for t in turns)
                 held=sum(t.get('terminal_action')=='awaiting_human' for t in turns)
                 count=len(turns);expected=len(original['turns']);started.add(cid)
-                if count==expected:
+                exact_complete=recorded_all_source_inputs(original,c)
+                if exact_complete:
                     completed.add(cid)
                     if expected>=10:long_completed.add(cid)
                 replies+=actual;customer_steps+=count;waiting+=held
@@ -57,6 +60,7 @@ def main():
                 verdict=c.get('model_assessment')
                 rows.append({'job':jid,'group':'校准' if jid in calibration_ids else '总体回放',
                     'conversation':original['source_conversation_id'],'expected':expected,'recorded':count,
+                    'source_inputs_match':exact_complete,'exact_source_prefix':recorded_source_prefix(original,c),
                     'answers':actual,'awaiting_human':held,'status':job[0] if c.get('in_progress') else 'finished',
                     'model_acceptable':verdict.get('acceptable') if verdict else None,
                     'critical_flag':verdict.get('critical_failure') if verdict else None,
@@ -65,7 +69,7 @@ def main():
     start=authorization['task_stop_at_reserved_cny']-50
     maximum_recorded={}
     for row in rows:
-        maximum_recorded[row['conversation']]=max(maximum_recorded.get(row['conversation'],0),row['recorded'])
+        maximum_recorded[row['conversation']]=max(maximum_recorded.get(row['conversation'],0),row['exact_source_prefix'])
     summary={'generated_at':datetime.now(timezone.utc).isoformat(),
         'source_inventory':source['inventory'],'unique_started':len(started),
         'unique_full_customer_sequence_recorded':len(completed),'unstarted':len(corpus)-len(started),
@@ -93,7 +97,7 @@ def main():
         summary['latest_batch']={'job_id':latest['job_id'],'runtime_sha256':latest['runtime']['sha256'],
             'provider':latest.get('provider'),'selected_cases':latest['selected_cases'],
             'started_cases':len({r['conversation'] for r in latest_rows}),
-            'full_sequences_recorded':len({r['conversation'] for r in latest_rows if r['recorded']==r['expected']}),
+            'full_sequences_recorded':len({r['conversation'] for r in latest_rows if r['source_inputs_match']}),
             'scope':'Latest batch only; no inherited pass results from earlier versions.'}
     (OUT/'status.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     def pending_entry(cid):

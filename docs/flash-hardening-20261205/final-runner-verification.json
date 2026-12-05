@@ -1,0 +1,18 @@
+{
+  "paid_requests": 0,
+  "tests": {
+    "full": {
+      "passed": 696,
+      "failed": 0,
+      "path": "output/final-acceptance-runner-full-20261205.xml",
+      "sha256": "1e505314373bf156aac0b136496d1bceb44510cfb2cdae3c6668c4406279149d"
+    },
+    "source_and_runner": {
+      "passed": 19,
+      "failed": 0,
+      "path": "output/acceptance-source-sequence-20261205.xml",
+      "sha256": "cec0d9753ee50780c602b50e4aa573e27e5d082b275817d05a012487b11464c7"
+    }
+  },
+  "scope": "Current catalogue admission, budget and version guards, critical failure stop, exact source replay coverage. Synthetic tests, not Flash response quality."
+}

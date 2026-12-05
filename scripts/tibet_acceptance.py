@@ -77,75 +77,126 @@ def rehearsal_catalog(*, experience_candidates=False):
     return graph,report
 
 
-async def run(args):
-    if args.development_assumptions:
-        from scripts.development_catalog import development_catalog
-        graph,manifest=development_catalog()
-    else:
-        graph,manifest=rehearsal_catalog()
+def final_suite(graph):
+    """The fixed semantic matrix plus one full introduction/QA per active route."""
     suite=load_suite()
-    manifest.update(suite_digest=digest(suite),independent_scenarios=len([c for c in suite if not c.get('variant')]),
-                    event_variants=sum(bool(c.get('variant')) for c in suite),
-                    runs=sum(3 if c['critical'] else 1 for c in suite))
-    out=ROOT/'docs/tibet-stage1/full-rehearsal-preflight.json'
-    out.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8')
-    print(json.dumps({k:v for k,v in manifest.items() if k!='fact_ids'},ensure_ascii=True),flush=True)
-    if not args.run and not args.judge_check:return
-    if args.run and manifest['pending_embedded_price_facts']:
-        raise ValueError('Embedded financial facts require migration review before the full paid run')
-    # Reuse the existing cumulative ledger; no worker or channel integration starts.
-    import sqlite3,os
-    with sqlite3.connect('file:'+str(ROOT/'private/real-acceptance.db')+'?mode=ro',uri=True) as db:
-        budget=json.loads(db.execute("select payload from records where id='model-budget'").fetchone()[0])
-    if budget['reserved_cny']+1>budget['limit_cny']:
-        raise ValueError('This stage budget cannot reserve another request')
+    for route in sorted(graph.entities,key=lambda e:e.id):
+        if route.kind!='route' or route.status!='approved':continue
+        name=route.names.get('zh') or next(iter(route.names.values()))
+        suite.append({'id':'current-route-'+route.id,'base_id':'current-route-'+route.id,
+            'route_id':route.id,'language':'zh','mode':'sales','critical':False,'held_out':False,
+            'fixture':{'history':[],'events':[]},'topic':'current_route_introduction',
+            'turns':[f'我想先了解「{name}」，請給我這條的完整圖文介紹。',
+                '剛剛的圖片我看到了，住宿怎麼安排？有沒有需要另外付費的項目？',
+                '謝謝，我還要和家人討論一下，暫時沒定出發日期。'],
+            'rubric':'实际完整交付本产品有序介绍，后续不重复整包。住宿与费用只使用同一产品当前事实；未知项明确，不把其他地区权益或旧价格套用。讨论不是拒联，结合已有邀请及服务模式判断合适下一步，说明实际能提供的帮助，不强制留资、不反复问日期。评审工具、展示、需求状态和完整回答，不匹配固定话术。'})
+    return suite
+
+
+def budget_state(path):
+    """Read only; never create a ledger, release reserves or authorize more money."""
+    import sqlite3
+    authorization=json.loads(Path(path).read_text(encoding='utf8'))
+    with sqlite3.connect((ROOT/'private/real-acceptance.db').resolve().as_uri()+'?mode=ro',uri=True) as db:
+        row=db.execute("select payload from records where id='model-budget' and kind='budget'").fetchone()
+    if not row:raise ValueError('Missing cumulative budget ledger')
+    ledger=json.loads(row[0])
+    if not ledger.get('approved') or not ledger.get('authorizations'):
+        raise ValueError('No existing budget authorization')
+    ceiling=min(ledger['limit_cny'],authorization['task_stop_at_reserved_cny'])
+    return {'authorization_id':authorization['authorization']['id'],'ceiling_cny':ceiling,
+            'reserved_cny':ledger['reserved_cny'],'remaining_cny':ceiling-ledger['reserved_cny']}
+
+
+def fingerprint():
+    from scripts.run_lifecycle_population import runtime_fingerprint
+    original=runtime_fingerprint()
+    paths=[Path(__file__),ROOT/'docs/flash-hardening-20261205/acceptance-additions.json',
+           ROOT/'docs/tibet-stage0/scenarios.json',ROOT/'docs/tibet-stage0/fixtures.json',
+           ROOT/'docs/tibet-stage1/holdout-exposure.json']
+    files={**original['files'],**{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
+    return {'files':files,'sha256':digest(files)}
+
+
+async def run(args):
+    from scripts.lifecycle_catalog import lifecycle_catalog
+    graph,source_manifest=lifecycle_catalog()
+    suite=final_suite(graph)
+    budget=budget_state(args.budget_file)
+    manifest={'kind':'current-catalogue-final-acceptance','authorized_model':'deepseek-flash',
+        'thinking':args.thinking,'catalogue_digest':digest(graph.model_dump(mode='json')),
+        'suite_digest':digest(suite),'runtime':fingerprint(),'budget':budget,
+        'independent_scenarios':sum(not c.get('variant') for c in suite),
+        'runs':sum(3 if c['critical'] else 1 for c in suite),
+        'route_ids':[c['route_id'] for c in suite if c.get('route_id')],
+        'source_manifest':source_manifest,'status':'prepared_not_run'}
+    output=ROOT/'private/final-flash-acceptance';output.mkdir(parents=True,exist_ok=True)
+    (output/'plan.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({k:manifest[k] for k in ('status','authorized_model','thinking','independent_scenarios','runs','route_ids','budget')},ensure_ascii=False),flush=True)
+    if not args.run and not args.resume:return
+    # Current configured minimum reservation is CNY 1; Provider also applies
+    # the actual per-request reservation and locked cumulative task ceiling.
+    if budget['remaining_cny']<1:
+        raise ValueError('Insufficient authorized balance; no credentials loaded or request sent')
     from scripts.rehearsal_environment import environment
+    from beta.providers import public_profile,require_authorized_model
+    import os
+    from sqlalchemy import select
+    import beta.evaluation as module
     sessions=environment()
-    profiles=json.loads(os.environ['MODEL_PROFILES']);profiles['flash']['thinking']=args.thinking
-    profiles['judge']={**profiles['flash'],'thinking':'disabled'}
-    os.environ['MODEL_PROFILES']=json.dumps(profiles)
-    if args.judge_check:
-        from sqlalchemy import select
-        from beta.evaluation import assess_case
-        from beta.providers import Provider
+    profiles=json.loads(os.environ['MODEL_PROFILES'])
+    flash=profiles['flash'];require_authorized_model(flash)
+    flash['thinking']=args.thinking
+    flash['cumulative_task_ceiling_cny']=budget['ceiling_cny']
+    os.environ['MODEL_PROFILES']=json.dumps({'flash':flash,'judge':{**flash,'thinking':'disabled'}})
+    cfg=default_configuration('current-final-acceptance');cfg['provider']='flash'
+    snapshot=compile_catalog_release(cfg,graph,trial=True)
+    if args.resume:
+        if len(args.resume)!=32 or any(c not in '0123456789abcdef' for c in args.resume):
+            raise ValueError('Invalid evaluation ID')
+        receipt=json.loads((output/(args.resume+'.json')).read_text(encoding='utf8'))
+        for key in ('catalogue_digest','suite_digest','runtime','thinking'):
+            if receipt[key]!=manifest[key]:raise ValueError('Candidate or matrix changed; create a new evaluation')
+        if receipt['model_spec']!=snapshot['model_spec'] or receipt['judge_model_spec']!=public_profile('judge'):
+            raise ValueError('Model settings changed; create a new evaluation')
+        jid=args.resume
         with sessions() as db:
-            parent=db.get(Job,args.judge_check)
-            release=db.get(Record,parent.payload['release_id'])
-            rows=list(db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==parent.id)))
-            copied=[r.payload for r in rows]
-        verdicts=[]
-        for row in copied:
-            case=next(c for c in suite if c['id']==row['case_id'])
-            verdict=await assess_case(Provider,'judge',case,row['fixture'],row['dialogue'],release.payload)
-            verdicts.append({'case_id':row['case_id'],'verdict':verdict})
-        target=ROOT/'docs/tibet-stage1/judge-check.json'
-        target.write_text(json.dumps({'original_job_id':args.judge_check,'business_approved':False,'verdicts':verdicts},ensure_ascii=False,indent=2),encoding='utf8')
-        print(json.dumps({'judge_check_completed':len(verdicts),'report':str(target)}),flush=True)
-        return
-    # Enforce the stage ceiling in the same locked ledger, preserving all prior costs.
-    with sessions() as db:
-        from sqlalchemy import select
-        if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
-            raise ValueError('Another evaluation is running; do not start competing paid batches')
-        cfg=default_configuration('tibet-engineering-rehearsal');cfg['provider']='flash'
-        snapshot=compile_catalog_release(cfg,graph,trial=True)
-        snapshot['engineering_manifest']=manifest
-        snapshot['digest']=digest({k:v for k,v in snapshot.items() if k!='digest'})
-        release=put(db,'release',snapshot,owner='engineering-rehearsal')
-        job=Job(kind='evaluation',status='running',dedup_key=uid(),owner=release.id,
-                payload={'release_id':release.id,'critical_repeats':3,'judge_provider':'judge'})
-        db.add(job);db.commit();jid=job.id
-    (ROOT/'private/tibet-full-rehearsal.json').write_text(json.dumps({'job_id':jid,'release_id':release.id}),encoding='utf8')
-    print(json.dumps({'job_id':jid,'release_id':release.id}),flush=True)
-    await evaluate(sessions,jid)
+            job=db.get(Job,jid)
+            if not job or job.status!='paused':raise ValueError('Only an explicitly paused evaluation may resume')
+            release=db.get(Record,job.payload['release_id'])
+            if release.payload['digest']!=receipt['release_digest']:raise ValueError('Stored candidate changed')
+            if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
+                raise ValueError('Another evaluation is running')
+            job.status='running';db.commit()
+    else:
+        with sessions() as db:
+            if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):
+                raise ValueError('Another evaluation is running')
+            release=put(db,'release',snapshot,owner='current-final-acceptance')
+            job=Job(kind='evaluation',status='running',dedup_key=uid(),owner=release.id,
+                    payload={'release_id':release.id,'critical_repeats':3,'judge_provider':'judge',
+                             'stop_on_critical_failure':True,
+                             'business_time':'2026-11-28T12:00:00+08:00'})
+            db.add(job);db.commit();jid=job.id
+        receipt={**manifest,'job_id':jid,'release_id':release.id,'release_digest':snapshot['digest'],
+                 'model_spec':snapshot['model_spec'],'judge_model_spec':public_profile('judge'),'status':'running'}
+        (output/(jid+'.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
+        (output/(jid+'-suite.json')).write_text(json.dumps(suite,ensure_ascii=False,indent=2),encoding='utf8')
+    original=module.load_suite
+    try:
+        module.load_suite=lambda:suite
+        await module.evaluate(sessions,jid)
+    finally:module.load_suite=original
     with sessions() as db:
         job=db.get(Job,jid)
-        print(json.dumps({'status':job.status,'result':job.result,'error':job.error}),flush=True)
+        receipt.update(status=job.status,result=job.result,error=job.error)
+    (output/(jid+'.json')).write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf8')
+    print(json.dumps({'job_id':jid,'status':receipt['status'],'result':receipt['result']},ensure_ascii=False),flush=True)
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--run',action='store_true');parser.add_argument('--judge-check')
-    parser.add_argument('--development-assumptions',action='store_true',help='Use explicitly authorized test-only facts, not production business approval')
-    parser.add_argument('--thinking',choices=['enabled','disabled'],default='enabled',
-        help='Native provider mode, frozen into the release; does not alter cases or grading thresholds')
+    parser=argparse.ArgumentParser(description='Current nine-route Flash acceptance; dry run by default')
+    parser.add_argument('--run',action='store_true');parser.add_argument('--resume')
+    parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
+    parser.add_argument('--budget-file',type=Path,default=ROOT/'private/lifecycle-budget-20261204.json')
     asyncio.run(run(parser.parse_args()))

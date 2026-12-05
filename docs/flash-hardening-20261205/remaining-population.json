@@ -1,0 +1,17 @@
+{
+  "frozen_text_population": 1640,
+  "unique_started": 48,
+  "unique_full_customer_sequence_recorded": 47,
+  "not_fully_recorded": 1593,
+  "source_customer_steps": 5338,
+  "recorded_unique_steps": 398,
+  "independent_reviews_on_recorded_population_rows": 0,
+  "scope": "All historical versions combined; recorded through the last customer input does not imply successful answering or acceptance. No inherited pass claim for current candidate.",
+  "current_final_candidate_paid_effect_runs": 0,
+  "cost_records_unchanged": 4986,
+  "remaining_cny": 0.3275908000001664,
+  "recorded_unique_exact_prefix_steps": 398,
+  "same_length_but_different_input_cases": 1,
+  "validation": "Full recording requires exact source input sequence, not just matching turn counts.",
+  "steps_by_count_only_before_input_check": 400
+}

@@ -1,0 +1,16 @@
+{
+  "blocked_before_credentials_and_provider": true,
+  "before": {
+    "reserved_cny": 171.70430591999968,
+    "cost_records": 4986,
+    "jobs": 2275
+  },
+  "after": {
+    "reserved_cny": 171.70430591999968,
+    "cost_records": 4986,
+    "jobs": 2275
+  },
+  "exit_code": 1,
+  "new_paid_requests": 0,
+  "reason": "remaining 0.3275908 is below the configured one-request reservation; ledger unchanged"
+}

@@ -113,3 +113,35 @@ def test_recorded_timer_coverage_compares_persisted_datetime_representation():
     assert coverage(suite,[row],1)['missing_event_runs']==[]
     row['dialogue']=[{'event':{**event,'business_time':'2026-11-29T15:05:00+08:00'}}]
     assert coverage(suite,[row],1)['missing_event_runs']==[['timer',0]]
+
+
+@pytest.mark.parametrize('technical',[False,True])
+def test_final_candidate_stops_spending_after_first_critical_or_execution_failure(env,monkeypatch,technical):
+    import beta.evaluation as module
+    cases=[{'id':str(n),'mode':'sales','language':'zh','turns':['Synthetic question'],
+            'rubric':'synthetic','critical':True,'held_out':False} for n in range(2)]
+    monkeypatch.setattr(module,'load_suite',lambda:cases)
+    calls=[]
+    async def reception(store,jid,provider_factory):
+        calls.append(jid)
+        if technical:raise RuntimeError('Synthetic execution failure')
+        with store() as db:
+            j=db.get(Job,jid);m=put(db,'message',{'role':'assistant','content':'Synthetic unsupported promise'},owner=j.owner)
+            j.status='completed';j.result={'message_id':m.id};db.commit()
+    monkeypatch.setattr(module,'reception',reception)
+    async def judge(*args,**kwargs):
+        return {'acceptable':False,'critical_failure':True,'evidence':['Synthetic failure'],
+                'explanation':'No paid model call'}
+    monkeypatch.setattr(module,'assess_case',judge)
+    with env[1]() as db:
+        r=put(db,'release',compile_catalog_release(default_configuration('test'),{},trial=True))
+        j=Job(kind='evaluation',status='running',owner=r.id,dedup_key='stop-'+str(technical),
+              payload={'release_id':r.id,'critical_repeats':3,'stop_on_critical_failure':True})
+        db.add(j);db.commit();jid=j.id
+    asyncio.run(module.evaluate(env[1],jid,object))
+    with env[1]() as db:
+        j=db.get(Job,jid)
+        assert j.status=='blocked' and j.result['stopped_case']=='0' and len(calls)==1
+        assert j.result['complete_suite'] is False
+        assert len(list(db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid))))==1
+        assert not list(db.scalars(select(Record).where(Record.kind=='evaluation',Record.owner==r.id)))

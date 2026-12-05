@@ -16,6 +16,21 @@ import beta.evaluation as evaluation
 ROOT=Path('private/lifecycle-20261202')
 
 
+def recorded_source_prefix(case,result):
+    """Count exact source inputs, not equal-length diagnostic rewrites."""
+    actual=[turn['input'] for turn in result.get('dialogue',[]) if 'input' in turn]
+    matched=0
+    for got,expected in zip(actual,case['turns']):
+        if got!=expected:break
+        matched+=1
+    return matched
+
+
+def recorded_all_source_inputs(case,result):
+    actual=[turn['input'] for turn in result.get('dialogue',[]) if 'input' in turn]
+    return bool(case['turns']) and actual==case['turns']
+
+
 def runtime_fingerprint():
     paths=sorted(Path('beta').glob('*.py'))+[Path(__file__),
         Path('scripts/lifecycle_catalog.py'), Path('scripts/lifecycle_knowledge.py'),Path('scripts/lifecycle_schedule.py'),
@@ -98,7 +113,7 @@ async def main():
                 for result in db.scalars(select(Record).where(Record.kind=='evaluation_case',Record.owner==previous['job_id'])):
                     payload=result.payload
                     matching=next((c for c in suite if c['id']==payload['case_id']),None)
-                    if matching and sum('input' in turn for turn in payload['dialogue'])==len(matching['turns']):
+                    if matching and recorded_all_source_inputs(matching,payload):
                         excluded.append(matching['id'])
         suite=[case for case in suite if case['id'] not in excluded]
     if args.limit:suite=suite[:args.limit]
