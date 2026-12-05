@@ -7,7 +7,10 @@
     {
       "job_id": "4a541f8d1df044efa4246ae5ad8440c1",
       "change": "Replace consultation/comparison methods only; existing catalogue and policy unchanged",
-      "result_ids": ["ac8df736f259492284428e504bab6bd8", "cb3caf25df774804b86069e13be8e1dd"],
+      "result_ids": [
+        "ac8df736f259492284428e504bab6bd8",
+        "cb3caf25df774804b86069e13be8e1dd"
+      ],
       "customer_steps": 10,
       "automatic_acceptable_cases": 2,
       "independent_acceptable_cases": 0,
@@ -22,7 +25,9 @@
     {
       "job_id": "ebafa016a35c48b1bef5624bbce6c273",
       "change": "Default methods with reviewed price-content normalization only",
-      "result_ids": ["50d4ffa902e845d19ca18a0d714c1a5e"],
+      "result_ids": [
+        "50d4ffa902e845d19ca18a0d714c1a5e"
+      ],
       "customer_steps": 7,
       "automatic_acceptable_cases": 1,
       "independent_acceptable_cases": 0,
@@ -37,7 +42,9 @@
     {
       "job_id": "c43721700dd84f8ebb25ff05775b6040",
       "change": "Normalized price content plus explicit whole-party versus component calculation coverage",
-      "result_ids": ["a656a6005ef44b46b3be264ef288eebd"],
+      "result_ids": [
+        "a656a6005ef44b46b3be264ef288eebd"
+      ],
       "customer_steps": 7,
       "independent_acceptable_cases": 0,
       "critical_failure": true,
@@ -45,7 +52,41 @@
         "Reply acknowledges that the whole requested party is unpriced but still supplies the inapplicable two-adult subtotal in the same answer.",
         "Adds an unsupported claim that the family sharing one room has no single supplement; capacity and child accommodation terms were not confirmed."
       ],
-      "disposition": "Coverage clarification alone is not an effective fix. Same-Flash low-reasoning comparison is pending."
+      "disposition": "Rejected as a semantic fix; runtime addition removed after preserving experiment commit 48c4a15.",
+      "automatic_acceptable_cases": 1
+    },
+    {
+      "job_id": "1e663b2871114636b003cf1b4a31260e",
+      "change": "Same Flash with low reasoning enabled, same normalized data and whole-party coverage",
+      "result_ids": [
+        "44d1c025f9e147a0a16e06558fd2cd98"
+      ],
+      "customer_steps": 7,
+      "independent_acceptable_cases": 0,
+      "critical_failure": true,
+      "findings": [
+        "Still provides inapplicable adult-only subtotals for mixed family.",
+        "Invents typical first/last-day transfer and flexible city time despite unknown daily arrangements.",
+        "Reuses single-room supplement as possible extra-bed or second-room pricing without an applicable calculation.",
+        "Repeated contact invitations in first and second replies."
+      ],
+      "disposition": "Not adopted; default remains Flash thinking disabled. Full source replies and model token usage retained privately.",
+      "automatic_acceptable_cases": 1
     }
-  ]
+  ],
+  "latest_program_verification": {
+    "candidate_full_tests": 799,
+    "candidate_commit": "48c4a15",
+    "junit_path": "output/flash-pricing-scope-20261206.xml",
+    "junit_sha256": "874acc11710bf69a6ccb633763a1f71c7f0f5d11e1971569426beab19f07d01d",
+    "semantic_gate_passed": false,
+    "post_revert_related_tests": 43
+  },
+  "next_step": "Prototype source-bound quote presentation through the generic present capability; preserve model choice, verify source call ownership/revision/date and render amount/scope from the calculation record. Then evaluate whether final prose remains accurate. Cards do not by themselves guarantee correct prose.",
+  "real_population": {
+    "distinct_recorded_across_versions": 49,
+    "eligible_source_sequences": 1640,
+    "not_recorded": 1591,
+    "note": "This batch reruns a previously recorded real tape; new synthetic case does not increase real-customer coverage. Recording is not a quality pass."
+  }
 }

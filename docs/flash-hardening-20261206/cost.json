@@ -1,0 +1,16 @@
+{
+  "authorization_id": "real-lifecycle-20261206-additional-50",
+  "cap_cny": 50,
+  "used_and_reserved_cny": 2.821198479999964,
+  "remaining_cny": 47.17880152000001,
+  "settled_estimate_cny": 2.821198479999999,
+  "unknown_usage_reservations_cny": 0,
+  "requests": 76,
+  "models": [
+    "deepseek-flash"
+  ],
+  "reconciles": true,
+  "running_jobs": [],
+  "historical_costs_preserved": true,
+  "scope": "Configured rates, not provider invoice; historical unknown reserves remain in the cumulative baseline."
+}

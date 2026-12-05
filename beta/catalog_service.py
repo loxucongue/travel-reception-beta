@@ -402,16 +402,6 @@ class CatalogService:
         from beta.operating_dates import check_operating_date
         operating=[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions']
         return {'status': 'success' if offers or references else ('needs_customer_confirmation' if prerequisites and not missing else ('not_applicable' if inapplicable and not missing else 'insufficient_data')), 'offers': offers,
-                'calculation_coverage':{
-                    'product_id':product_id,
-                    'requested_party':{'total':party_size,'children':children,'group_type':group_type},
-                    'state':'conditional_reference' if references and not offers else ('fare_calculated' if offers else 'unpriced'),
-                    'scope':'whole_requested_party',
-                    'separate_party_components':'not_calculated',
-                    'meaning':'The offers/references below concern this entire requested party under their stated conditions. '
-                        'A missing pricing rule leaves the entire requested-party fare unpriced when those lists are empty. '
-                        'It is not a partial quote with only the missing component left to add. '
-                        'No separate adult, child, room or other component price was calculated by this request.'},
                 'customer_prerequisites':prerequisites,
                 'references':references,
                 'departure_check':check_operating_date(operating,day) if day else None,

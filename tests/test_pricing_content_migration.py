@@ -45,14 +45,10 @@ def test_quote_results_preserved_while_raw_price_duplicates_retired(inputs):
         # Fare applicability, arithmetic and missing-child conditions are unchanged.
         for key in ('offers', 'references', 'missing', 'status'):
             assert old.get(key) == new.get(key)
-        coverage = new['calculation_coverage']
-        assert coverage['requested_party'] == {'total':party,'children':children,'group_type':'private'}
-        assert coverage['separate_party_components'] == 'not_calculated'
         if children:
-            assert coverage['state'] == 'unpriced'
             assert not new['offers'] and not new['references']
         else:
-            assert coverage['state'] == 'conditional_reference'
+            assert new['references']
 
 
 def test_unverified_supplement_condition_rejected_before_retirement(inputs):

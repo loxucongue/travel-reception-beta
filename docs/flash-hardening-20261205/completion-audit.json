@@ -137,19 +137,20 @@
     "scope": "retained runtime + experimental offline review helper; not model effect acceptance"
   },
   "budget": {
-    "authorization_id": "real-lifecycle-20261205-additional-50",
-    "authorization_cny": 50,
-    "used_and_reserved_cny": 48.533701200000024,
-    "remaining_cny": 1.4662987999999757,
-    "settled_usage_estimate_cny": 47.11986320000001,
-    "unknown_usage_reservations_cny": 1.4138380000000002,
-    "requests": 1351,
+    "authorization_id": "real-lifecycle-20261206-additional-50",
+    "cap_cny": 50,
+    "used_and_reserved_cny": 2.821198479999964,
+    "remaining_cny": 47.17880152000001,
+    "settled_estimate_cny": 2.821198479999999,
+    "unknown_usage_reservations_cny": 0,
+    "requests": 76,
     "models": [
       "deepseek-flash"
     ],
     "reconciles": true,
-    "boundary_utc": "2026-12-05 11:03:00.470487",
-    "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
+    "running_jobs": [],
+    "historical_costs_preserved": true,
+    "scope": "Configured rates, not provider invoice; historical unknown reserves remain in the cumulative baseline."
   },
   "latest_verification": {
     "program_tests": 796,
@@ -159,7 +160,7 @@
     "unrecorded": 1591,
     "independent_effect_acceptance": false,
     "deployed": false,
-    "remaining_cny": 1.4662987999999757,
+    "remaining_cny": 47.17880152000001,
     "retained_changes": [
       "Informational lookup gaps retained across turns",
       "Normal contact identifiers accepted without invented QR prerequisite",
@@ -168,9 +169,10 @@
       "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved",
       "Reference bundles share generic schedule search/read/compare/present without acquiring retail rights"
     ],
-    "next_data_issue": "Other routes still need source-scoped daily extraction where missing; never infer absent service. Current mixed-family adult subtotal and whole-dialogue invitation quality remain unresolved."
+    "next_data_issue": "Price normalization candidate verified but not yet in default catalogue. Independent full-dialogue failures remain despite source/tool clarification; next verify source-bound quote presentation and final prose."
   },
   "latest_bundle_retest": "bundle-retest.json",
   "latest_partial_itinerary_retest": "partial-itinerary-retest.json",
-  "latest_module_schedule_retest": "module-schedule-retest.json"
+  "latest_module_schedule_retest": "module-schedule-retest.json",
+  "latest_incremental_review": "../flash-hardening-20261206/diagnostic-review.json"
 }
