@@ -102,8 +102,14 @@ def main():
     for route in [e for e in graph.entities if e.kind=='route']:
         prices=[p for p in graph.prices if p.product_id==route.id]
         price_coverage.append({'route':route.id,'records':len(prices),
+            'reference_records':len([p for p in prices if p.kind=='reference' and p.reference_terms]),
             'unresolved_conditions':len([p for p in prices if p.conditions]),
             'missing_validity':len([p for p in prices if not p.valid_from or not p.valid_until])})
+    reference_probe=service.quote('yunnan_tw_8d','2027-07-15',2,0,'shared')
+    if (reference_probe['offers'] or len(reference_probe['references'])!=1 or
+            reference_probe['references'][0]['amount']!='8980' or
+            reference_probe['references'][0]['validity_state']!='year_unconfirmed'):
+        raise ValueError('Unknown-year reference price is missing or treated as confirmed')
     from beta.evidence_projection import compact_evidence
     report={'created_at':datetime.now(timezone.utc).isoformat(),'runtime':runtime_fingerprint(),
         'authorized_model':'deepseek-flash','live_model_validation':'not_run_this_stage',
@@ -114,6 +120,10 @@ def main():
             'fix':'20 daily modules reviewed against exact original spans and source hashes; actual migration regression added',
             'review':'docs/flash-hardening-20261205/activity-review.json'},
         'source_sha256':manifest['source_sha256'],'price_coverage':price_coverage,
+        'reference_price_probe':{'query':{'product_id':'yunnan_tw_8d','departure':'2027-07-15','party_size':2,'children':0,'group_type':'shared'},
+            'result':reference_probe,'converted_records':len(manifest['reference_price_review']['decisions']),
+            'review_sha256':manifest['reference_price_review']['sha256'],'business_approved':False,
+            'remaining':'Ali advisory departure requires explicit customer confirmation; not converted by this change'},
         'cross_turn_context_probe':context_probe(graph),
         'actual_catalogue_probe':{'shared_stops':list(shared.values()),
             'comparison_payload_chars':len(json.dumps(comparisons,ensure_ascii=False)),

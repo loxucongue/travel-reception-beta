@@ -164,6 +164,8 @@ def install(app,user,db_session):
         value=deepcopy(record.payload)
         target=next((item for item in value['prices'] if item['id']==item_id),None)
         if target is None:raise HTTPException(404)
+        if target['kind']=='reference':
+            raise HTTPException(409,'Reference prices require scope review, not executable fare calculation')
         from beta.domain import Evidence
         evidence=Evidence(source_id=actor.id,source_kind='operator_review',quote=body.note.strip())
         try:
@@ -311,7 +313,7 @@ def install(app,user,db_session):
         target=next((item for item in value.get(collection,[]) if item['id']==item_id),None)
         if target is None:raise HTTPException(404)
         if body.decision=='approved':
-            nested=([target]+target.get('conditions',[])+[target[k] for k in ('eligibility','calculation') if target.get(k)]) if collection=='prices' else [target]
+            nested=([target]+target.get('conditions',[])+[target[k] for k in ('eligibility','calculation','reference_terms') if target.get(k)]) if collection=='prices' else [target]
             if any(item['status'] in ('conflict','retired') for item in nested):
                 raise HTTPException(409,'Resolve disputed content before approval')
             if collection=='materials':

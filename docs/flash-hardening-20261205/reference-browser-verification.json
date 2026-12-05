@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-05T03:14:04.634498+00:00",
+  "scope": "Local browser, synthetic conversations with real migrated catalogue tool results; no model or live channels",
+  "checks": {
+    "desktop_reference_display": true,
+    "unknown_year_visible": true,
+    "requested_date_not_confirmed": true,
+    "illustrative_total": true,
+    "mobile_390px_no_overflow": true,
+    "edit_revokes_nested_approval": true,
+    "review_restores_nested_approval": true,
+    "frozen_release_unchanged": true,
+    "reload_preserves_edit": true,
+    "compact_month_editor": true
+  },
+  "initial_issues": [
+    {
+      "kind": "layout",
+      "detail": "Month checkboxes initially occupied one long column; scoped grid applied and visually rechecked."
+    },
+    {
+      "kind": "expected_auth",
+      "detail": "Unauthenticated /api/me returned 401 before login; no authenticated UI errors observed."
+    }
+  ],
+  "files": {
+    "output/playwright/reference-price-desktop.png": "420fb6b53b4430ec584f195c2a512ad44ee11bc067a8c3a7aa2644598c607fae",
+    "output/playwright/reference-price-editor-final.png": "5a36ea3697cc1bea86942fce92dabd849925f8fe9611a292dd66c52f62be3e7c",
+    "output/playwright/reference-price-editor-mobile.png": "78e7eb6010264f1b262bd01eb45ebb71bfcd55ae89f4ce75b1bbecb1da8164a4",
+    "output/playwright/reference-price-editor.png": "9ccaf3a968d64d9c4477acfa521d42b2e6220511917580178cdf5d165d63a914",
+    "output/playwright/reference-price-mobile.png": "3e1d280cfde740b0ba7a4779e7021b84b38b7d47ae4280618c3ae5ee16f73264",
+    "output/playwright/reference-price-display.js": "7d74d91858cb141d1f6d8b97665d4088667d5b5410f6e88fbfc80997ac5b49cd",
+    "output/playwright/reference-price-edit.js": "be67052c892adf6f6b1939c7b776d261c73b9ad08c2dc3523b8f1379a28a666c",
+    "output/playwright/reference-price-layout.js": "e3b4955ef7233188697fa2a62894b4252cd4f58b515bb6ad5d0a01249266bfeb",
+    "scripts/reference_price_ui_fixture.py": "e0f56e723443474da7cc820a2be5d5240bf10984d546bed7dd7b351a1072e469",
+    "frontend/dist/index.html": "500dd6805cb327b7edea7a1de78e675aa9b332cb6f60edb14d0f235b46c0608d",
+    "frontend/dist/assets/index-D-vKJfXX.js": "3ee25d1a40d137290dabc5988ae05124065f165fbe85e65764804160bcdadf83",
+    "frontend/dist/assets/index-ed7h2Jz9.css": "322dcf02e812b570c0d2b797496e6caaf2f92d7768969a0dfb821da430606172"
+  },
+  "deployed": false,
+  "paid_requests": 0
+}

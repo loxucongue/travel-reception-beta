@@ -48,6 +48,16 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {!!o.eligibility?.minimum_notice_days&&'；该价格提前条件：'+o.eligibility.minimum_notice_days+'天'}
  {!!o.eligibility?.excluded_dates?.length&&'；不适用日期：'+o.eligibility.excluded_dates.join('、')}</p>
  <p>仅为上述条件下的团费，不包含尚未确定的额外费用，不代表名额或预订已确认。</p></section>)}
+ {r?.references?.map((o:any)=><section key={o.offer_id} aria-label="待确认参考价">
+ <h4>参考价 · 适用条件尚未全部确认</h4>
+ <p>{o.currency} {o.amount} / {o.unit==='person'?'人':'团'}；按{o.party_size}人估算团费 {o.currency} {o.reference_total}，非已确认报价。</p>
+ <p>{o.description}</p>
+ <p>{o.validity_state==='year_unconfirmed'?'资料未注明有效年份':'资料日期范围：'+o.valid_from+' 至 '+o.valid_until}{!!o.months?.length&&'；参考月份：'+o.months.join('、')}</p>
+ {o.requested_departure&&<p>查询日期：{o.requested_departure}；不代表该日期适用此价。</p>}
+ <p>不适用条件：{o.excluded_conditions.join('；')||'未列出，仍须核实完整条件'}</p>
+ <p>待确认：{o.unconfirmed_conditions.join('；')}</p>
+ <p>估算仅按上述单价与人数计算，不含未确认附加费用；未确认名额或预订。</p>
+ </section>)}
  {r?.financial_terms_pending&&<p>附加费用或合同条件仍待审核，团费合计不代表全部旅行支出。</p>}{!!r?.missing?.length&&<p>尚缺：{r.missing.join('、')}</p>}</>}
  {tool==='check_plan'&&<><p>已知行程时长 {r?.known_days} 天 / 客户可用时间 {r?.holiday_days==null?'未确认':r.holiday_days+' 天'}；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>
  {!!r?.customer_conditions?.length?<section><h4>方案关联的客户条件</h4>{r.customer_conditions.map((c:any)=><p key={c.field}>{({party_size:'同行人数',duration:'可用天数',dates:'日期',budget:'预算',accessibility:'无障碍需求'} as Record<string,string>)[c.field]||c.field}：{c.status==='changed'?'已发生变化，需要重新评估':c.status==='unchanged'?'与当前记录一致':'尚不能对应当前需求记录'}<br/>方案记录：{value(c.saved)}；当前记录：{value(c.current)}</p>)}<p>这里只核对已关联条件是否变化，不代表住宿、交通、价格或方案适合度已确认。</p></section>:<p>此方案尚未关联客户条件，不能据此判断已满足需求。</p>}</>}

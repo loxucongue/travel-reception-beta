@@ -99,6 +99,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        if p.eligibility and p.eligibility.status != 'approved')
         pending.extend(p.id + ':calculation' for p in graph.prices
                        if p.calculation and p.calculation.status != 'approved')
+        pending.extend(p.id + ':reference_terms' for p in graph.prices if p.status == 'approved' and
+                       p.kind == 'reference' and (not p.reference_terms or p.reference_terms.status != 'approved'))
         pending.extend(m.id + ':usage' for m in graph.materials if m.status=='approved' and
                        (m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:

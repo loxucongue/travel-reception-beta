@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictInt, model_validator
 from beta.domain import Document, Evidence, Claim
 
 
@@ -102,6 +102,24 @@ class PriceCalculation(Document):
         return self.base_amount + sum((a.amount for a in self.adjustments), Decimal(0))
 
 
+class ReferencePriceTerms(Document):
+    """Reviewed customer-facing scope, not executable fare eligibility."""
+    months: list[StrictInt] = Field(default_factory=list)
+    description: str = Field(min_length=1)
+    exclusions: list[str] = Field(default_factory=list)
+    unconfirmed: list[str] = Field(min_length=1)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
+
+    @model_validator(mode='after')
+    def valid_terms(self):
+        if any(type(m) is not int or m not in range(1, 13) for m in self.months) or len(set(self.months)) != len(self.months):
+            raise ValueError('Reference months must be unique calendar months')
+        if not self.description.strip() or any(not s.strip() for s in self.exclusions + self.unconfirmed):
+            raise ValueError('Reference conditions cannot be blank')
+        return self
+
+
 class CatalogPrice(Document):
     schema_version: Literal[2] = 2
     id: str
@@ -121,6 +139,7 @@ class CatalogPrice(Document):
     conditions: list[CatalogFact] = Field(default_factory=list)
     eligibility: PriceEligibility | None = None
     calculation: PriceCalculation | None = None
+    reference_terms: ReferencePriceTerms | None = None
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
 
@@ -134,6 +153,8 @@ class CatalogPrice(Document):
             raise ValueError('Price calculation must equal final unit amount')
         if self.audience == 'customer' and self.kind == 'settlement':
             raise ValueError('Settlement prices must remain internal')
+        if self.reference_terms and self.kind != 'reference':
+            raise ValueError('Reference terms cannot authorize a retail fare')
         return self
 
 
@@ -306,7 +327,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
     entities = []
     visible_ids = {e.id for e in catalog.entities if e.status == 'approved'}
     public_prices = {p.id for p in catalog.prices if p.status == 'approved' and p.audience == 'customer'
-                     and p.kind == 'retail' and p.valid_from and p.valid_until and p.valid_until >= today}
+                     and ((p.kind == 'retail' and p.valid_from and p.valid_until and p.valid_until >= today)
+                          or (p.kind == 'reference' and p.reference_terms and p.reference_terms.status == 'approved'
+                              and (not p.valid_until or p.valid_until >= today)))}
     public_materials = {m.id for m in catalog.materials if m.status == 'approved'
                         and m.usage_permission.state == 'known' and m.usage_permission.value is True}
     for entity in catalog.entities:

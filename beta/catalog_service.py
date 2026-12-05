@@ -346,7 +346,10 @@ class CatalogService:
                                'excluded_dates':[d.isoformat() for d in eligibility.excluded_dates],
                                'evidence':[{'source_id':e.source_id,'pointer':e.pointer,'sha256':e.sha256} for e in eligibility.evidence]} if eligibility else None,
                            'evidence': [{'source_id': e.source_id, 'pointer': e.pointer, 'sha256': e.sha256} for e in p.evidence]})
-        missing_list=sorted(missing or ([] if offers or inapplicable else ['applicable_retail_price']))
+        from beta.reference_prices import reference_prices
+        references,reference_gaps=reference_prices(self.catalog.prices,product_id,self.today,day,window,party_size,children,group_type)
+        missing.update(reference_gaps)
+        missing_list=sorted(missing or ([] if offers or references or inapplicable else ['applicable_retail_price']))
         data_gaps={
             'conditional_price_confirmation':'Recorded price conditions are not validated for calculation. Supplying a departure date alone does not resolve this data gap; an advisor must verify the fare.',
             'child_price':'A usable child-pricing rule is missing for this offer; do not substitute adult prices.',
@@ -355,15 +358,18 @@ class CatalogService:
             'approved_price_calculation':'The calculation has not been approved.',
             'approved_price_eligibility':'The eligibility conditions have not been approved.',
             'amount_or_unit':'The price amount or billing unit is incomplete.',
+            'reference_terms_review':'Customer-facing reference scope and unresolved conditions have not been reviewed.',
+            'reference_condition_conversion':'The reference record still has executable or unstructured conditions that need explicit review; they cannot be silently dropped.',
             'applicable_retail_price':'No approved retail fare matches these inputs in the available records; this does not establish that the service is unavailable.'}
         from beta.operating_dates import check_operating_date
         operating=[f for f in self.entities[product_id]['facts'] if f['key']=='operating_conditions']
-        return {'status': 'success' if offers else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+        return {'status': 'success' if offers or references else ('not_applicable' if inapplicable and not missing else 'insufficient_data'), 'offers': offers,
+                'references':references,
                 'departure_check':check_operating_date(operating,day) if day else None,
-                'quote_kind':'dated_fare' if day else ('window_reference' if window else 'conditional_reference'),
+                'quote_kind':'unconfirmed_reference' if references and not offers else ('dated_fare' if day else ('window_reference' if window else 'conditional_reference')),
                 'departure_window':window.model_dump(mode='json') if window else None,
                 'availability':{'state':'unknown','basis':'static_catalogue','confirmed_departures':False},
-                'requires_confirmation':not bool(day), 'unresolved_customer_inputs':[] if day else ['departure_date'],
+                'requires_confirmation':not bool(day) or bool(references), 'unresolved_customer_inputs':[] if day else ['departure_date'],
                 'scope':'Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.',
                 'missing':missing_list,
                 'missing_details':[{'field':key,'origin':'catalogue_data','meaning':data_gaps[key]} for key in missing_list],
