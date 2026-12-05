@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-05T14:17:40.481248+00:00",
+  "experimental_commit": "2dd52e0",
+  "job_id": "92d71bfb152c47cc89b97dcc607a9eb3",
+  "status": "rejected_and_reverted",
+  "planned_runs": 6,
+  "completed_runs_at_review": 4,
+  "static_measurement": {
+    "before_chars": 35611,
+    "after_chars": 24314,
+    "scope": "One saved comparison payload; not measured whole-request or latency improvement"
+  },
+  "findings": [
+    {
+      "result": "ca94da39b66c4557afe657fbb2bde2a3",
+      "finding": "Hotel exception retained, but itinerary duration difference becomes personal leave assumption."
+    },
+    {
+      "result": "76a0f0cff8954688b35c6cabba85ff21",
+      "finding": "Hotel exceptions retained; day sequence/pass labels still not faithfully transferred."
+    },
+    {
+      "result": "ab8bf265d56f411c8b1f9d5d102b26af",
+      "finding": "Incorrectly expands Everest lodging exception to Shigatse day9; violates source product scope."
+    }
+  ],
+  "decision": "Reverted same-turn schedule omission. Earlier lossless deduplication and cross-turn source-memory features remain. Original experiment/results preserved.",
+  "quality_gate_passed": false,
+  "production_writes": 0,
+  "next_direction": "Retain full source evidence. Review comparison method and sourced present cards: exact product conditions should come from records, narrative should explain trade-offs without re-expanding conditional facts. Validate before adopting; do not add output phrase vetoes.",
+  "revert_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+  "completed_runs": 4,
+  "free_regression": "765 passed on rejected experimental code; retained code identical to 949ecdd with 764 full passed",
+  "remaining_paid_jobs": 0
+}

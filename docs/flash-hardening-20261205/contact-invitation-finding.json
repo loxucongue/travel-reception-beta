@@ -1,0 +1,10 @@
+{
+  "status": "confirmed_not_fixed",
+  "candidate": "062def6",
+  "case_result_id": "794f382714da4ba995614fd854c2a2cf",
+  "case_id": "current-route-tibet_overview_10d",
+  "observation": "All three replies contain an external-channel invitation although the customer only asked about accommodation then said they would discuss. Automated judge marked acceptable.",
+  "current_design": "CommunicationState records customer channel preference, contact status and proactive permission. No separately committed outgoing invitation event; model infers prior invitations from dialogue.",
+  "scope": "Do not solve with phrase matching, response rewriting or every-turn classifier. Need a reliable model-authored action record committed with actual delivered content, or a carefully validated method improvement. Any mandatory output-contract change must explain its general reason and keep streaming/cancellation/atomicity.",
+  "not_done": "No new invitation schema, classifier or prompt ban added in this investigation."
+}

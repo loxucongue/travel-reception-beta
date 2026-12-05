@@ -1,0 +1,26 @@
+{
+  "job_id": "e7d5397fad4a41a39a60a95f5142f14b",
+  "candidate": "ea86971",
+  "scope": "Two three-turn targeted conversations; not full release acceptance",
+  "rows": [
+    {
+      "result_id": "4940a7458ed0452c86ce92c027bd3a67",
+      "case_id": "current-route-peach_11d_2027",
+      "source_sha256": "a707b50d687e33a8efa769ef901a7a6e7d1ff7f3ce8781bac49e7e6cde3b2df2",
+      "customer_turns": 3,
+      "model_acceptable": true,
+      "independent_review": "targeted_source_continuity_improved",
+      "finding": "Hotel answer now names Rongbuk consistently; original contradictory unknown-hotel claim is absent. One sample is not general quality acceptance."
+    },
+    {
+      "result_id": "d29d29f9ef11422ab3c28becdc837226",
+      "case_id": "current-route-tibet_ali_15d",
+      "source_sha256": "2a756579bb89b8f4f039a313d7965e731beb5c44f5c97101bfeb1e38711e3df6",
+      "customer_turns": 3,
+      "model_acceptable": true,
+      "independent_review": "repeated_contact_invitation_not_accepted",
+      "finding": "Preserves D7 no-oxygen exception, but repeats email/WeChat offers in all three turns. Source-memory repair does not fix invitation timing."
+    }
+  ],
+  "publication_eligible": false
+}

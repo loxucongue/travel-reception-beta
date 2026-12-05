@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-05T12:20:49.929829+00:00",
+  "eligible": 1640,
+  "started": 48,
+  "full_source_sequence_recorded": 47,
+  "not_fully_recorded": 1593,
+  "unique_source_inputs_recorded": 398,
+  "scope": "Across historical candidates, includes protected human waiting; NOT final-version quality passes. Current candidate acceptance remains incomplete."
+}

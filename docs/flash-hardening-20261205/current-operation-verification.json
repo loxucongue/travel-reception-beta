@@ -1,9 +1,58 @@
 {
+  "candidate_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+  "source_files": [
+    {
+      "path": "beta/catalog_runtime.py",
+      "matches": true
+    },
+    {
+      "path": "beta/catalog_release.py",
+      "matches": true
+    },
+    {
+      "path": "beta/catalog_actions.py",
+      "matches": true
+    },
+    {
+      "path": "beta/catalog_execution.py",
+      "matches": true
+    },
+    {
+      "path": "beta/context.py",
+      "matches": true
+    },
+    {
+      "path": "beta/memory.py",
+      "matches": true
+    },
+    {
+      "path": "beta/learning.py",
+      "matches": true
+    },
+    {
+      "path": "beta/evaluation.py",
+      "matches": true
+    },
+    {
+      "path": "beta/structured.py",
+      "matches": true
+    },
+    {
+      "path": "beta/worker.py",
+      "matches": true
+    },
+    {
+      "path": "beta/providers.py",
+      "matches": true
+    },
+    {
+      "path": "beta/catalog.py",
+      "matches": true
+    }
+  ],
+  "checked_at": "2026-12-05T14:19:23.508151+00:00",
+  "scope": "Static local export; not deployed",
   "tools": 15,
   "skills": 6,
-  "source_hashes_match": true,
-  "paid_calls": 0,
-  "html_sha256": "edc09a34992a68f5b26823222f443d2c262af3b4c61936dfc4f5c6ebd4f05d24",
-  "json_sha256": "3cfbbec6fbf366a44ac0651f5a0cae55b88aa6d948ca1a4d6b3898fb1fae8ca7",
-  "scope": "Current local source export, not deployed runtime or passed model-quality claim"
+  "paid_calls": 0
 }

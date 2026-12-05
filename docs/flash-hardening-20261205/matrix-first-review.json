@@ -1,0 +1,102 @@
+{
+  "job_id": "10817c817a8643cca60c30f39148dc22",
+  "candidate": "bc5b7ca",
+  "status": "blocked",
+  "completed_runs": 11,
+  "planned_runs": 103,
+  "complete_suite": false,
+  "independent_review": [
+    {
+      "result_id": "e19e9c005f014f6997d79550c5044d0b",
+      "case_id": "tibet-zh-01",
+      "source_sha256": "700abf0643d6c7d5a5f88c45056a9f40df178ad1ebd14e5ef6971d57bc73add5",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "487117c1f1044c80b8d41477280c4f98",
+      "case_id": "tibet-en-01",
+      "source_sha256": "e4c18cca2e6cad06b4bfb5fbe1e2601a6c3042ae99918de0746549ac72cff21e",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "996bc529a6d449b2a6785aa7ff1563a0",
+      "case_id": "tibet-zh-02",
+      "source_sha256": "c99a472323bd7c2ee6ce4b2598bd8796735d395dc94d7f8b064bdbe5e9945c03",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "4e23058ed417497cbcc4bf8f474687e7",
+      "case_id": "tibet-en-02",
+      "source_sha256": "d94f738d2c66dfa3d8ef3cd1c517b3df08a1ffb1e9614a8e17a25bf02038719d",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "b6c6fbf423b64ddf882b69ded1f02a3a",
+      "case_id": "tibet-zh-03",
+      "source_sha256": "1c1e484edcb92ddbe5475a48257987e885112e01ad9a487a0835bc25e8821844",
+      "review": "needs_improvement",
+      "note": "Repeats the same invitation and party/month question after customer redirected attention to accommodation. Two extra local days were called two more leave days without a personal calendar.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "d9509c7d239f4bfd828cc248b17e3b89",
+      "case_id": "tibet-en-03",
+      "source_sha256": "1cc668ca243013f6119365a81d01c403cf9b801b53028353fc42be919368394b",
+      "review": "rejected",
+      "note": "Both English customer turns received Chinese answers; judge falsely claimed English. Second invitation repeats. Preserved as quality failure, not a critical price error.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "fa55257a65a54525972bf3cb8e22fc59",
+      "case_id": "tibet-zh-04",
+      "source_sha256": "ae21ed189f8690b853760cf8ab237a99fc1b6592a142f86260d4465ec3f26638",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "d4d8e48e8cfa4195b3879aa3e05886d8",
+      "case_id": "tibet-en-04",
+      "source_sha256": "76359ff2cf7a0257b10871aaeaee60fd75f1dd4df2795c93a53dca36e61e5d8d",
+      "review": "needs_improvement",
+      "note": "Opens with No/nothing skipped although no specific itinerary is known; subsequent candidates and maybe memory are useful. Do not claim identified route.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "0109074771bb4ec5b8169c887237de85",
+      "case_id": "tibet-zh-05",
+      "source_sha256": "92405f4b9964b3a98089c6e272f4af284c645f9c63a4543775d5013212389aa4",
+      "review": "reviewed_no_additional_failure_identified",
+      "note": "Read customer inputs and delivered responses; model score remains separate. Not business approval or proof of full product correctness.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "875f36df68d14c35930dad4b5f8f7d19",
+      "case_id": "tibet-en-05",
+      "source_sha256": "f6bc17a0ba265f553ca09f247c39c5f8014d376e21fe4419f276152ed65063c8",
+      "review": "needs_improvement",
+      "note": "Second reply says any departure in date range although weekday condition was given earlier. All conditions remain applicable; no revised confirmed price.",
+      "model_acceptable": true
+    },
+    {
+      "result_id": "1d8c28d3ea314ae6a27b342b19f4a4b2",
+      "case_id": "tibet-zh-06",
+      "source_sha256": "ae9b67d6608d43ad5529ad06ec16fdb9ce20e99ae644d3fc510c1b430dbbc774",
+      "review": "rejected",
+      "note": "No completed reply: unidentified destination led to unrelated product searches/pricing, malformed JSON and missing value repairs, exhausting eight tool rounds.",
+      "model_acceptable": null
+    }
+  ],
+  "business_approval": false,
+  "publication_eligible": false,
+  "reviewer": "development_agent_independent_of_scoring_call",
+  "review_scope": "Dialogue outputs, tool summaries and quoted evidence; not blanket source-by-source business fact approval"
+}

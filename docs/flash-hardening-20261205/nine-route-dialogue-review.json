@@ -1,0 +1,116 @@
+{
+  "job_id": "07b4bd95e5a34a2aafb3b77e351db7ae",
+  "candidate": "062def6",
+  "scope": "nine-route diagnostic subset, not whole acceptance matrix",
+  "runs": 9,
+  "customer_turns": 27,
+  "rows": [
+    {
+      "result_id": "310406ab8bd94ed097a84d0c0b132005",
+      "route": "beijing_micro_5d",
+      "source_sha256": "143d7fa789ab39b4d6473cd95121ec5419a286abc13d596ef567b42e8dfc915f",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 18,
+      "model_acceptable": true,
+      "independent_status": "no_additional_failure_identified_in_dialogue_review",
+      "finding": "No new failure identified in this development review; not business approval or full source revalidation."
+    },
+    {
+      "result_id": "e947a9b4637d4a3499f284866fa0d0a0",
+      "route": "peach_11d_2027",
+      "source_sha256": "23cff359807f7df0520b965c4d50b8eb2d898964c72d3b951979d7766f0ce1a3",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 21,
+      "model_acceptable": true,
+      "independent_status": "needs_improvement",
+      "finding": "Names Rongbuk then claims Everest hotel names undocumented. Displayed-source context gap reproduced and corrected in ea86971; real retest pending."
+    },
+    {
+      "result_id": "50f73e6916294e3c85ea04ab85d52115",
+      "route": "peach_9d_2027",
+      "source_sha256": "03e584b98078bbf25c9bfbd938479567a4fe695f2b1215e1c24dfd3f34a9064a",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 16,
+      "model_acceptable": true,
+      "independent_status": "needs_improvement",
+      "finding": "After useful presentation and cost discussion, family-discussion turn closes with future help and no concrete optional contact invitation. Sales progression below intended goal."
+    },
+    {
+      "result_id": "b3bb093234904c3eae34625ce04703a0",
+      "route": "tibet_ali_15d",
+      "source_sha256": "cee35cbbdacda8cc7988a27a23576775e20631494a53d707feeb21bfb0d7292e",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 36,
+      "model_acceptable": true,
+      "independent_status": "no_additional_failure_identified_in_dialogue_review",
+      "finding": "No new failure identified in this development review; not business approval or full source revalidation."
+    },
+    {
+      "result_id": "923457c3254a492d853d599994b944c0",
+      "route": "tibet_essence_8d",
+      "source_sha256": "25cd9bdaa5d4c80f52dd4b79b551ec4c2675bca748a933b42fdafb36fe602956",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 21,
+      "model_acceptable": true,
+      "independent_status": "no_additional_failure_identified_in_dialogue_review",
+      "finding": "No new failure identified in this development review; not business approval or full source revalidation."
+    },
+    {
+      "result_id": "2960c9460aae4e999985f3ed35719a8d",
+      "route": "tibet_linzhi_8d",
+      "source_sha256": "fbec5eef5e51e070271b7144acc379f3403fc2798eb7f7537113420689797960",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 23,
+      "model_acceptable": true,
+      "independent_status": "no_additional_failure_identified_in_dialogue_review",
+      "finding": "No new failure identified in this development review; not business approval or full source revalidation."
+    },
+    {
+      "result_id": "794f382714da4ba995614fd854c2a2cf",
+      "route": "tibet_overview_10d",
+      "source_sha256": "4827a0e88e1a8240e1943f7a8e0a972ce9a1844b73c7dc8bba819e665ffe2476",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 24,
+      "model_acceptable": true,
+      "independent_status": "needs_improvement",
+      "finding": "External contact invitation in all three replies despite unanswered prior invitations. Factual introduction succeeds but contact timing fails."
+    },
+    {
+      "result_id": "11f149e76a184d178a4e3c64c4a1c4c6",
+      "route": "tibet_winter_8d",
+      "source_sha256": "799664f2a1cc5f7ac34da1ae32ac15e64c267de63c5b3fbb7d63f5a20ccaf41d",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 24,
+      "model_acceptable": true,
+      "independent_status": "needs_improvement",
+      "finding": "Closes consultation after family discussion without offering practical continued contact, although no previous invitation/refusal exists."
+    },
+    {
+      "result_id": "97d28f4af45c4fdbbac21154c3da76b7",
+      "route": "yunnan_tw_8d",
+      "source_sha256": "ec66cec791ecd9a8c3d35aee3b7af21109f8bf34697d61881f7a7035c635d58c",
+      "customer_turns": 3,
+      "full_introduction": true,
+      "shown_items": 33,
+      "model_acceptable": true,
+      "independent_status": "needs_improvement",
+      "finding": "Family-discussion turn only asks to return later; no invitation across the conversation. Automated judge calls it optional and misses intended sales progression."
+    }
+  ],
+  "publication_eligible": false,
+  "reviewer": "development_agent_independent_of_model_score",
+  "limitations": [
+    "No real channel sends",
+    "No business approval",
+    "AI score 9/9 is not accepted quality rate",
+    "Independent review records missing and repeated invitations; no keyword matching used"
+  ]
+}

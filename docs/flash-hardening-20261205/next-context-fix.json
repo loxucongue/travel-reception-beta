@@ -1,0 +1,25 @@
+{
+  "status": "implemented_targeted_effect_verified_not_full_acceptance",
+  "baseline": "062def6",
+  "evidence_case": "e947a9b4637d4a3499f284866fa0d0a0",
+  "symptom": "The same response names Rongbuk hotel then says Everest hotel names are undocumented. Prior introduction had sourced Rongbuk facts.",
+  "confirmed_code_gap": "source_context excludes present; recorded_introductions only contains execution metadata. Presentation facts are not restored on later turns.",
+  "causal_limit": "This explains missing carried source evidence, but fixing it is not proof that the model stops contradicting itself. Repeat real conversations after repair.",
+  "planned_change": [
+    "Retain only sourced presentation fields, not generated reasons",
+    "Same release and business-date checks; source traces retained",
+    "Partial introduction calls retained independently; repeated empty display does not erase earlier facts",
+    "Capacity omissions point to read_catalog, never re-send introduction"
+  ],
+  "red_tests": "tests/test_present_source_context.py: 3 failures reproduced on baseline",
+  "must_preserve": [
+    "no real sends",
+    "no changed customer selection",
+    "no generated claim promoted to business fact",
+    "immutable source execution records"
+  ],
+  "fix_commit": "ea86971",
+  "tests": "764 full regression passed, two existing Paramiko dependency deprecation warnings",
+  "real_retest_job": "e7d5397fad4a41a39a60a95f5142f14b",
+  "real_review": "displayed-source-retest.json"
+}

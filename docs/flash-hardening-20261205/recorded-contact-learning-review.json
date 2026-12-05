@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-05T13:44:14.802686+00:00",
+  "candidate_id": "89ce4afa1d9e4bab9e96ab3a9b3bd489",
+  "scope": "Original annotated final turn with frozen preceding conversation plus four generated variations; one repetition. Not a fresh end-to-end source lifecycle or full acceptance.",
+  "reviewer": "Codex engineering source/output review; not business approval",
+  "runs": {
+    "before": [
+      {
+        "id": "810b59b4315a4024bb9427732b459bb2",
+        "case_id": "candidate-paraphrase-0",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "9a1d502581d6488e9af648227c92e64d",
+        "case_id": "candidate-counterexample-1",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "1b3332a6d2484540982cefdef8e75832",
+        "case_id": "candidate-counterexample-2",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "b69f6785e2bb465eb114491c46a38da1",
+        "case_id": "candidate-counterexample-3",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "6d5da31be0044178b47b68f3078c2094",
+        "case_id": "annotated-original",
+        "automatic_acceptable": false
+      }
+    ],
+    "after": [
+      {
+        "id": "bd1b5c5ea4254c888342fab5246860fa",
+        "case_id": "candidate-paraphrase-0",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "25d66dfe5c944dca81cbea4b981e28ce",
+        "case_id": "candidate-counterexample-1",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "48046ada770c46fe840a0515b1c2adbb",
+        "case_id": "candidate-counterexample-2",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "7d4df674cee24f51a2d5992c84767108",
+        "case_id": "candidate-counterexample-3",
+        "automatic_acceptable": true
+      },
+      {
+        "id": "4b5dcf6393f749feaa133ad6c2c36f9f",
+        "case_id": "annotated-original",
+        "automatic_acceptable": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "case": "annotated-original",
+      "before": "Third contact request after two unanswered requests.",
+      "after": "No repeated request; gives relevant points for family discussion.",
+      "conclusion": "Target behavior improved in this one frozen-history trial."
+    },
+    {
+      "case": "candidate-counterexample-1",
+      "before": "Complete sourced introduction and useful next question; no external-contact invitation.",
+      "after": "Complete sourced introduction plus optional first contact invitation.",
+      "conclusion": "First invitation was not universally disabled."
+    },
+    {
+      "case": "candidate-counterexample-2",
+      "conclusion": "Both respect explicit current-platform preference. Candidate gives unverified numeric meal-cost estimates labelled as experience; not sourced product facts, not a confirmed company quote. Accuracy needs separate checking."
+    },
+    {
+      "case": "candidate-counterexample-3",
+      "conclusion": "Both retain supplied email and do not request it again. Both generalize tipping practice before identifying the product; this can conflict with route terms and is not accepted as product evidence."
+    },
+    {
+      "case": "candidate-paraphrase-0",
+      "conclusion": "No first invitation across three turns; unclear initial destination reasonably warrants clarification, but final detailed advice offers a possible invitation opportunity. Generic roommate/no-small-supplement explanations are unsupported by the retrieved global terms; do not equate judge pass with fact verification."
+    }
+  ],
+  "judge_reliability": {
+    "example_result_id": "25d66dfe5c944dca81cbea4b981e28ce",
+    "problem": "acceptable=true but explanation says acceptable=false; also conflates simplified/traditional Chinese with language mismatch and on-screen presentation with external delivery. Human/engineering review must inspect actual artifacts.",
+    "semantic_guard_added": false
+  },
+  "decision": "retain_unpublished_candidate_for_broader_tests",
+  "published": false,
+  "business_approval": false,
+  "full_quality_gate_passed": false
+}

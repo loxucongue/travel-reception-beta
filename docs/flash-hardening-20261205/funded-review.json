@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T12:04:49.647764+00:00",
+  "updated_at": "2026-12-05T14:18:55.270491+00:00",
   "authorization_file": "private/lifecycle-budget-20261205.json",
   "additional_cny": 50,
   "model_policy": "deepseek-flash only",
@@ -113,6 +113,63 @@
         "At turn 6 suggests an 8-day alternative before checking its operational dates; turn 7 discovers it is unavailable for the known April window. Later correction does not erase previous suitability gap.",
         "Historical customer tape has short answers dependent on missing old advisor replies; handoff protects last five steps, which are not proof of AI completion."
       ]
+    },
+    {
+      "job": "2bc96d9a6e1e4e82898c2c080e12a44b",
+      "source_conversation": 1457,
+      "result": "independently_rejected_despite_automatic_pass",
+      "independent_review": "private/independent-1457-20261205.json",
+      "original_automated_verdict_preserved": true
+    },
+    {
+      "job": "a4bd82d8c64648f289d312ad570adf26",
+      "source_conversation": 698,
+      "result": "independently_rejected_despite_automatic_pass",
+      "independent_review": "private/independent-698-20261205.json",
+      "original_automated_verdict_preserved": true
+    },
+    {
+      "job": "82c0089f54304ee19052d822ee26afa1",
+      "candidate": "ad666bc",
+      "thinking": "low",
+      "result": "stopped_after_independent_failure",
+      "findings": [
+        "Independent turn-6 failure: asserts 9-day door-to-door fit and no extra leave while transport/origin remain unknown. Graceful stop, not a completed lifecycle."
+      ]
+    },
+    {
+      "job": "7237d00b359b4baf8d03162f98cb0e74",
+      "candidate": "ad666bc",
+      "thinking": "high",
+      "result": "stopped_after_independent_failure",
+      "findings": [
+        "Higher Flash reasoning still assumes Taiwan origin and equates weekdays with actual leave; unsupported usual flight-delay claim. Stopped after independent failure, not a pass.",
+        "No load_skill call found in either low/high tape. Date/plan tools selected without planning method."
+      ]
+    },
+    {
+      "job": "0b1fde5403f34338b552e1f038049ca3",
+      "candidate": "ff51bcc",
+      "thinking": "low",
+      "result": "stopped_after_independent_failure",
+      "findings": [
+        "Planning method now active via actual date tool use and source context reconstruction.",
+        "Unsupported Taiwan origin, specific flight timing and 6/7-day leave at turn 6; unsupported least-leave recommendation at turn 7. Engineering activation passed; effect not accepted."
+      ]
+    },
+    {
+      "job": "f75946d2450c4db6abfaa1ee704da573",
+      "candidate": "b6fba96",
+      "thinking": "disabled",
+      "temperature": 0.2,
+      "result": "completed_first_tape_second_tape_execution_failed",
+      "findings": [
+        "698: all 12 customer inputs plus background decisions recorded; repeated invitations, unsupported personal-leave and door-to-door conclusions.",
+        "1457: four of six inputs recorded; shared 5-person fare/total correct, private fare extension unsupported, then repeated missing-price calls exhaust rounds."
+      ],
+      "judge_disagreements": [
+        "698 catalogue-limited scope was present, and scheduled-date arithmetic is not itself an inventory guarantee. Later customer facts must not retroactively invalidate earlier conditional suggestions."
+      ]
     }
   ],
   "changes": [
@@ -156,17 +213,40 @@
       "purpose": "Mode-scoped replacement of base skills, preserved other modes, single effective override, retirement restoration, candidate review UI",
       "free_tests": "33 targeted, final 737 full pass, two existing Paramiko deprecation warnings; frontend build passed; 14 additional runner/revision checks passed",
       "browser": "Local isolated reviewer login, original method/diff, mobile layout, save new revision preserving superseded old candidate; no publication. Initial /api/me 401 before login is expected. Owned browser/server closed."
+    },
+    {
+      "commit": "9059592",
+      "purpose": "Expose source planning conditions in discovery and exact pricing band beside calculation; conditional scenario totals only with supplied party count",
+      "free_tests": "63 targeted; 744 full passed (two existing dependency deprecation warnings)",
+      "quality": "One complete 12-input replay improved closed-season lookup but failed unsupported personal leave/calendar assumptions"
+    },
+    {
+      "commit": "ff51bcc",
+      "purpose": "Activate frozen configured methods from actual successful tool selections; same-turn and retained metadata, permission/mode checks; no semantic keyword router",
+      "free_tests": "755 full passed, 2 preexisting Paramiko deprecation warnings"
+    },
+    {
+      "commit": "b6fba96",
+      "purpose": "Replace planning method with evidence-first scenario comparison and one general worked example (7-day local tour in 9-day window), no topic keyword veto or wording matcher",
+      "free_tests": "17 related passed",
+      "interpretation": "Next trial also switches low reasoning to disabled at temperature .2, so improvement cannot be causally attributed to the method alone."
+    },
+    {
+      "commit": "bc5b7ca",
+      "purpose": "Preserve catalogue-gap details in conditional quotes; omit irrelevant zero adjustments; frozen opt-in bounded-closing experiment",
+      "free_tests": "47 price/runtime + 16 runner tests passed; expanded full regression running",
+      "default_closing_enabled": false
     }
   ],
   "remaining": [
-    "Known complete tapes and final fixed acceptance matrix",
-    "Actual learning before-after review",
-    "Unreplayed population, target-server stability and guarded test deployment"
+    "Comparison method/source presentation: retain exceptions and distinguish itinerary days from personal leave; validate actual answers",
+    "Integrate and broaden unpublished contact-method candidate tests, including platform mode and original complete tapes",
+    "Final frozen matrix, remaining population and target-server stability/deployment only after gates"
   ],
   "cost_at_update": {
     "new_grant": 50,
-    "cost_including_reservations": 9.50286392000001,
-    "remaining": 40.49713607999999
+    "cost_including_reservations": 29.211561839999916,
+    "remaining": 20.788438160000084
   },
   "learning": {
     "synthetic_annotations": true,
@@ -179,18 +259,128 @@
     "legacy_stale_jobs": "Two 2026-11-25 learning jobs marked interrupted after verifying no Beta Python process; original results and reservations preserved."
   },
   "running_population": {
-    "job": "2bc96d9a6e1e4e82898c2c080e12a44b",
-    "cases": 5,
-    "source_customer_inputs": 40,
-    "status": "running",
-    "model": "deepseek-flash",
-    "thinking": "low",
+    "job": "d0fff485ba694d2ba3fb635e4e9bf56e",
+    "candidate": "bc5b7ca",
+    "selected_cases": 1,
+    "selected_source_inputs": 6,
+    "status": "completed_but_independently_rejected",
+    "thinking": "disabled",
+    "temperature": 0.2,
     "judge_thinking": "disabled",
-    "first_result": "One source case recorded, automatic acceptable; independent review pending"
+    "model": "deepseek-flash",
+    "bounded_closing_experiment": true,
+    "source_inputs_completed": 6,
+    "actual_steps": 7,
+    "issues": [
+      "wrong discount threshold",
+      "redacted contact incorrectly treated as original wxid"
+    ],
+    "bounded_closing_exercised": false
   },
   "supplementary_review": {
     "script": "scripts/review_recorded_lifecycle.py",
     "purpose": "Rescore saved frozen dialogue without paid reception replay; append new opinion and preserve original results",
-    "free_tests": "4 passed; dry run passed; paid supplementary review pending"
-  }
+    "free_tests": "4 passed; dry run passed; paid supplementary review pending",
+    "paid_review_id": "0b1cae488a8841f6b9e392fa07b10b1a",
+    "result": "Completed without rerunning reception; automated supplementary rejection, includes still-disputed reasoning; original truncated review retained"
+  },
+  "budget_snapshot": {
+    "reserved_cny": 200.9158677599996,
+    "grant_used_and_reserved_cny": 29.211561839999916,
+    "grant_remaining_cny": 20.788438160000084,
+    "checked_at": "2026-12-05T14:18:55.270491+00:00",
+    "meaning": "Includes any unsettled reservations; no historical costs reset"
+  },
+  "fixed_matrix": {
+    "job": "10817c817a8643cca60c30f39148dc22",
+    "status": "blocked",
+    "completed_runs": 11,
+    "planned_runs": 103,
+    "independent_findings": "matrix-first-review.json",
+    "publication_eligible": false
+  },
+  "diagnostic_retest": {
+    "job": "99c58555b82f4892ae3f9afc3b6db201",
+    "status": "blocked",
+    "completed_runs": 3,
+    "planned_runs": 6,
+    "issue": "Second Chinese repeat exhausted tools; first Chinese and English returned replies. Prompt change alone is not sufficient."
+  },
+  "browser_conditional_fares": {
+    "commit": "730c40d",
+    "status": "local_verified",
+    "desktop": true,
+    "mobile_width": 390,
+    "horizontal_overflow": false,
+    "cards": 7,
+    "unknown_party_total": false,
+    "five_person_scenario_total": 63400,
+    "private_missing_fare_not_replaced_by_shared": true,
+    "real_customer_messages": 0,
+    "server_stopped": true,
+    "evidence": [
+      "output/playwright/conditional-fare-desktop-20261205.png",
+      "output/playwright/conditional-fare-mobile-20261205.png"
+    ]
+  },
+  "nine_route_review": {
+    "job": "07b4bd95e5a34a2aafb3b77e351db7ae",
+    "complete_dialogues": 9,
+    "customer_turns": 27,
+    "ordered_items": 216,
+    "model_score_passed": 9,
+    "independent_needs_improvement": 5,
+    "report": "nine-route-dialogue-review.json",
+    "full_acceptance": false
+  },
+  "displayed_source_retest": {
+    "job": "e7d5397fad4a41a39a60a95f5142f14b",
+    "commit": "ea86971",
+    "status": "completed_independently_reviewed",
+    "report": "displayed-source-retest.json"
+  },
+  "recorded_contact_learning": {
+    "generation_job": "ec6ca7d4bc26434d97567bf719991b9d",
+    "original_candidate": "3f0dd1e499994b6f9ec64bebececd888",
+    "revised_candidate": "89ce4afa1d9e4bab9e96ab3a9b3bd489",
+    "edit": "Full sales contact method replaces self-reference to replaced base; original preserved, authenticated API revision",
+    "status": "before_after_complete_independently_reviewed",
+    "published": false,
+    "business_approved": false,
+    "report": "recorded-contact-learning-review.json",
+    "conclusion": "Target repeated invitation improved in frozen history; new invitation and refusal variants checked; broader lifecycle remains unaccepted"
+  },
+  "capacity_diagnostic": {
+    "commit": "52a7083",
+    "job": "3ef3ad97ba0f4bef97fd7fd8b9994ad7",
+    "runs": 6,
+    "status": "execution_improved_language_failed",
+    "report": "capacity-diagnostic.json"
+  },
+  "language_comparison": {
+    "commit": "949ecdd",
+    "job": "2679135c68584884a9fc1a5fb29b2f81",
+    "runs": 12,
+    "language_correct": 12,
+    "independently_acceptable": 6,
+    "report": "language-comparison-review.json"
+  },
+  "reasoning_comparison": {
+    "job": "a840e8bf41a948f187b0cd3f360c9924",
+    "model": "deepseek-flash",
+    "thinking": "low",
+    "status": "stopped_by_independent_review",
+    "completed_runs": 4,
+    "report": "reasoning-comparison-review.json"
+  },
+  "focused_comparison": {
+    "commit": "2dd52e0",
+    "job": "92d71bfb152c47cc89b97dcc607a9eb3",
+    "status": "rejected_and_reverted",
+    "purpose": "Remove duplicated complete day schedules from the same-turn comparison input while preserving qualifiers, audited original result and explicit read_catalog reloads. No semantic veto.",
+    "revert_commit": "a79fda14f41b6dd7d7e1e4505206964944880c00",
+    "completed_runs": 4,
+    "report": "focused-comparison-review.json"
+  },
+  "running_paid_jobs": 0
 }

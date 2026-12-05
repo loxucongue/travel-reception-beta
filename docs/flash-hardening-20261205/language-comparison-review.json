@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-12-05T14:04:13.240204+00:00",
+  "commit": "949ecdd",
+  "job_id": "2679135c68584884a9fc1a5fb29b2f81",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "temperature": 0.2,
+  "scope": "4 diagnostic cases repeated 3 times; 18 customer turns. Not full acceptance.",
+  "cases": [
+    {
+      "result_id": "ae18c9ffa20d4de28d3437a33257e22a",
+      "case_id": "tibet-zh-03",
+      "repeat": 0,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Detailed answer preserves Bomi exception, final recommendation claims 9-day is Hilton throughout. Incorrect product benefit; judge missed it.",
+      "rounds": [
+        5,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "21ec2461284f47c0b6d2c96460567d0c",
+      "case_id": "tibet-en-03",
+      "repeat": 0,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Shared hotel statement applies the Bomi-only exception to both routes; personal days off also inferred from itinerary duration.",
+      "rounds": [
+        4,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "10adca8815184fd08849e5cd6954a283",
+      "case_id": "tibet-zh-06",
+      "repeat": 0,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "13b356bb268c419183c42b962b85603d",
+      "case_id": "tibet-en-06",
+      "repeat": 0,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "cbe139bff2264ce1ba653916311c0235",
+      "case_id": "tibet-zh-03",
+      "repeat": 1,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Shared accommodation statement excludes only Bomi even though 11-day also excludes Everest. Later exception does not make the shared statement accurate.",
+      "rounds": [
+        5,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "e6678fa19d8645519d9fb4964faaeab0",
+      "case_id": "tibet-en-03",
+      "repeat": 1,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Day-8 pass label differs from source day sequence. Shared/consistent-hotel conclusion loses the Everest/Bomi qualifications.",
+      "rounds": [
+        4,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "e6d78534c4b8409d937031ea56ab7a94",
+      "case_id": "tibet-zh-06",
+      "repeat": 1,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "1fc5fd25c5a04c45b9b5ab639d8feaf8",
+      "case_id": "tibet-en-06",
+      "repeat": 1,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "69b2ad52d92a460789e047981fe1b63f",
+      "case_id": "tibet-zh-03",
+      "repeat": 2,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Hotel exceptions retained in final turn, but first turn equates two more itinerary days with two more days of personal leave. Personal calendar/transport unknown.",
+      "rounds": [
+        5,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "86bfa07129ae40009b6780cef232737b",
+      "case_id": "tibet-en-03",
+      "repeat": 2,
+      "turns": 2,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": false,
+      "independent_finding": "Says Rongbuk is the only unbranded accommodation despite preceding Bomi hotel unknown; singles it out as the only real availability risk without inventory evidence. Repeats external-contact invitation after unanswered first invitation.",
+      "rounds": [
+        4,
+        2
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "58f661a6bb3140499cc2389bd8e860ed",
+      "case_id": "tibet-zh-06",
+      "repeat": 2,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    },
+    {
+      "result_id": "be21befe078f4123810692b88a20a3dd",
+      "case_id": "tibet-en-06",
+      "repeat": 2,
+      "turns": 1,
+      "failure": null,
+      "language_independently_correct": true,
+      "acceptable": true,
+      "independent_finding": "Clarifies missing trip; no fabricated amount or unrelated price search. Future-child-total language is not evidence that a child fare exists.",
+      "rounds": [
+        1
+      ],
+      "automatic_acceptable": true
+    }
+  ],
+  "language_correct_runs": 12,
+  "executions_complete": 12,
+  "independently_acceptable": 6,
+  "full_quality_gate_passed": false,
+  "next": "Same model/data/scenarios with Flash low reasoning; do not silently use a different model or rewrite recorded answers."
+}

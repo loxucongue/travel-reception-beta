@@ -1,0 +1,16 @@
+{
+  "commit": "949ecdd",
+  "job_id": "a840e8bf41a948f187b0cd3f360c9924",
+  "model": "deepseek-flash",
+  "thinking": "enabled",
+  "reasoning_effort": "low",
+  "judge_thinking": "disabled",
+  "planned_runs": 12,
+  "completed_runs": 4,
+  "status": "stopped_by_independent_review",
+  "full_quality_gate_passed": false,
+  "finding": "First Chinese comparison says no night requires non-Hilton accommodation immediately after stating the Bomi exception. English comparison also overstates consistent lodging and introduces unverified permit/logistics advantage. Turning on reasoning did not fix source qualification.",
+  "reference_result": "88c5caba642a4aa49428ef7f811a6e0e",
+  "production_change": false,
+  "next": "Focus same-turn comparison results while retaining full audited schedules and explicit reloads; retest without assuming improvement."
+}

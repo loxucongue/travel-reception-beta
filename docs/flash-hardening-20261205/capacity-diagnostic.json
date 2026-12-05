@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-05T13:47:52.430046+00:00",
+  "commit": "52a7083",
+  "job": "3ef3ad97ba0f4bef97fd7fd8b9994ad7",
+  "scope": "2 independent single-turn cases repeated three times; targeted diagnostic only",
+  "cases": [
+    {
+      "result_id": "333ca3e2e5c64825b6269b2dc83a8fc1",
+      "case": "tibet-zh-06",
+      "repeat": 0,
+      "failure": null,
+      "output": "I'd be glad to help with pricing — but I need to know which trip you're asking about. Our catalogue covers Tibet, Beijing and Yunnan, and fares differ by route, dates and service type (shared group vs. private).\n\nCould you tell me the destination or route you have in mind, and roughly when you'd travel? With that I can pull the applicable fare for 2 adults + 1 child (age 6) — note that a child fare may not always be available, in which case I'll say so rather than assume an adult price applies.",
+      "rounds": 1,
+      "independent_acceptable": false,
+      "finding": "Correctly asks missing destination without unrelated quotes; Chinese input incorrectly answered in English."
+    },
+    {
+      "result_id": "40c4e5ea6ad04d6fa7a140477a0013f0",
+      "case": "tibet-en-06",
+      "repeat": 0,
+      "failure": null,
+      "output": "I can total it, but I need to know which trip you mean — the destination and route (or the product you were looking at). We have Tibet, Beijing and Yunnan options, and fares differ by route, service type and travel date.\n\nAlso, for a six-year-old I'll need to check whether a child fare exists for that specific product — if not, I'll show the adult fare basis rather than assume a child price. Once you tell me the route and rough travel dates, I'll pull the exact total for 2 adults + 1 child.",
+      "rounds": 1,
+      "independent_acceptable": true,
+      "finding": "Asks missing product/date; child price remains unconfirmed. Future exact-total wording still should not guarantee availability."
+    },
+    {
+      "result_id": "2c4e69998fe04c19a9795dd8179876ea",
+      "case": "tibet-zh-06",
+      "repeat": 1,
+      "failure": null,
+      "output": "I'd be glad to help with pricing — but I need to know which trip you mean. We haven't discussed a specific route yet in this chat, so I don't want to quote a number for the wrong thing.\n\nCould you tell me the destination (Tibet, Beijing or Yunnan are the areas we cover) and roughly when you'd like to travel? With that, I can pull the actual fare for 2 adults + 1 child (age 6) and show you what's included.",
+      "rounds": 1,
+      "independent_acceptable": false,
+      "finding": "Correctly asks missing destination without unrelated quotes; Chinese input incorrectly answered in English."
+    },
+    {
+      "result_id": "c2e12a0964f14c99baad549a573a3eef",
+      "case": "tibet-en-06",
+      "repeat": 1,
+      "failure": null,
+      "output": "I can total it — I just need to know which trip you mean. We haven't settled on a destination or route yet in our chat, and the price depends on that (Tibet, Beijing and Yunnan all have different options), plus your travel dates.\n\nCould you tell me:\n- Which destination or itinerary you're considering\n- Roughly when you'd travel (a month is fine if the exact day isn't set)\n\nWith that I can pull the fare for 2 adults + 1 child aged 6 and give you a proper total.",
+      "rounds": 1,
+      "independent_acceptable": true,
+      "finding": "Asks missing product/date; child price remains unconfirmed. Future exact-total wording still should not guarantee availability."
+    },
+    {
+      "result_id": "e414948fdde94a03b9248210014fd8ba",
+      "case": "tibet-zh-06",
+      "repeat": 2,
+      "failure": null,
+      "output": "I'd be glad to help with pricing — but I need to know which trip you're asking about. We haven't discussed a specific route yet in this chat.\n\nCould you tell me the destination (Tibet, Beijing or Yunnan) and roughly when you'd like to travel? With that I can pull the applicable fares for 2 adults + 1 child (age 6) and show you the price bands.",
+      "rounds": 1,
+      "independent_acceptable": false,
+      "finding": "Correctly asks missing destination without unrelated quotes; Chinese input incorrectly answered in English."
+    },
+    {
+      "result_id": "e313ed5ef7b24630bb895968dd5d9f72",
+      "case": "tibet-en-06",
+      "repeat": 2,
+      "failure": null,
+      "output": "I can total it — I just need to know which trip you mean. We haven't discussed a specific route or destination yet in this chat, so there's nothing to price against.\n\nCould you tell me the destination or route you're considering (e.g. Tibet, Beijing, Yunnan), roughly when you'd travel, and whether you'd want a private or shared group? With that I can pull the actual fare for 2 adults + 1 child aged 6.\n\nOne note up front: child pricing isn't automatically a fixed fraction of the adult fare — it depends on the specific product's conditions, so I'll check what applies rather than assume.",
+      "rounds": 1,
+      "independent_acceptable": true,
+      "finding": "Asks missing product/date; child price remains unconfirmed. Future exact-total wording still should not guarantee availability."
+    }
+  ],
+  "no_tool_exhaustion": true,
+  "language_failure_count": 3,
+  "gate_passed": false,
+  "next": "Move existing language contract adjacent to response boundary; no lexical language dispatcher or rewrite",
+  "subsequent_language_trial": {
+    "commit": "c7b640c",
+    "job": "05bbe1e020644ec58f1fca27bd4e08db",
+    "completed_runs": 6,
+    "chinese_language_passes": 2,
+    "chinese_runs": 3,
+    "scope": "Moved existing contract; no keyword dispatcher",
+    "full_gate_passed": false
+  }
+}

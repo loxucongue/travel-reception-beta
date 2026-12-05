@@ -1,0 +1,267 @@
+{
+  "job": "07b4bd95e5a34a2aafb3b77e351db7ae",
+  "scope": "27 generated rehearsal turns on nine actual product catalogues; sequential local runs, not concurrency or production benchmarks",
+  "first_effective_seconds": {
+    "count": 27,
+    "p50": 13.844000000040978,
+    "p95_nearest_rank": 21.594000000040978,
+    "max": 22.108999999938533
+  },
+  "complete_seconds": {
+    "count": 27,
+    "p50": 16.234000000171363,
+    "p95_nearest_rank": 26.655999999959022,
+    "max": 30.25
+  },
+  "rounds": {
+    "count": 27,
+    "p50": 2,
+    "p95_nearest_rank": 3,
+    "max": 4
+  },
+  "rows": [
+    {
+      "case_id": "current-route-beijing_micro_5d",
+      "turn": 1,
+      "first_effective_seconds": 14.968000000109896,
+      "total_seconds": 22.625,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 36713
+    },
+    {
+      "case_id": "current-route-beijing_micro_5d",
+      "turn": 2,
+      "first_effective_seconds": 13.766000000061467,
+      "total_seconds": 15.516000000061467,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 29451
+    },
+    {
+      "case_id": "current-route-beijing_micro_5d",
+      "turn": 3,
+      "first_effective_seconds": 7.594000000040978,
+      "total_seconds": 9.0,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 16727
+    },
+    {
+      "case_id": "current-route-peach_11d_2027",
+      "turn": 1,
+      "first_effective_seconds": 15.312000000150874,
+      "total_seconds": 26.655999999959022,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 49266
+    },
+    {
+      "case_id": "current-route-peach_11d_2027",
+      "turn": 2,
+      "first_effective_seconds": 21.594000000040978,
+      "total_seconds": 23.42200000002049,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 41556
+    },
+    {
+      "case_id": "current-route-peach_11d_2027",
+      "turn": 3,
+      "first_effective_seconds": 6.75,
+      "total_seconds": 7.984999999869615,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 15286
+    },
+    {
+      "case_id": "current-route-peach_9d_2027",
+      "turn": 1,
+      "first_effective_seconds": 14.952999999979511,
+      "total_seconds": 23.266000000061467,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 48630
+    },
+    {
+      "case_id": "current-route-peach_9d_2027",
+      "turn": 2,
+      "first_effective_seconds": 14.139999999897555,
+      "total_seconds": 16.25,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 40381
+    },
+    {
+      "case_id": "current-route-peach_9d_2027",
+      "turn": 3,
+      "first_effective_seconds": 7.327999999979511,
+      "total_seconds": 8.0,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 11549
+    },
+    {
+      "case_id": "current-route-tibet_ali_15d",
+      "turn": 1,
+      "first_effective_seconds": 14.546000000089407,
+      "total_seconds": 23.686999999918044,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 47197
+    },
+    {
+      "case_id": "current-route-tibet_ali_15d",
+      "turn": 2,
+      "first_effective_seconds": 13.859000000171363,
+      "total_seconds": 15.984000000171363,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 38244
+    },
+    {
+      "case_id": "current-route-tibet_ali_15d",
+      "turn": 3,
+      "first_effective_seconds": 7.0310000001918525,
+      "total_seconds": 8.063000000081956,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 16525
+    },
+    {
+      "case_id": "current-route-tibet_essence_8d",
+      "turn": 1,
+      "first_effective_seconds": 13.844000000040978,
+      "total_seconds": 21.57799999997951,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 48739
+    },
+    {
+      "case_id": "current-route-tibet_essence_8d",
+      "turn": 2,
+      "first_effective_seconds": 14.843000000109896,
+      "total_seconds": 16.843000000109896,
+      "rounds": 2,
+      "tool_calls": 2,
+      "prompt_tokens": 48529
+    },
+    {
+      "case_id": "current-route-tibet_essence_8d",
+      "turn": 3,
+      "first_effective_seconds": 6.859000000171363,
+      "total_seconds": 8.030999999959022,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 15751
+    },
+    {
+      "case_id": "current-route-tibet_linzhi_8d",
+      "turn": 1,
+      "first_effective_seconds": 14.733999999938533,
+      "total_seconds": 23.546000000089407,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 49338
+    },
+    {
+      "case_id": "current-route-tibet_linzhi_8d",
+      "turn": 2,
+      "first_effective_seconds": 13.844000000040978,
+      "total_seconds": 16.234000000171363,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 41133
+    },
+    {
+      "case_id": "current-route-tibet_linzhi_8d",
+      "turn": 3,
+      "first_effective_seconds": 6.547000000020489,
+      "total_seconds": 7.405999999959022,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 11610
+    },
+    {
+      "case_id": "current-route-tibet_overview_10d",
+      "turn": 1,
+      "first_effective_seconds": 14.077999999979511,
+      "total_seconds": 22.109000000171363,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 49159
+    },
+    {
+      "case_id": "current-route-tibet_overview_10d",
+      "turn": 2,
+      "first_effective_seconds": 21.17200000002049,
+      "total_seconds": 23.5,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 55636
+    },
+    {
+      "case_id": "current-route-tibet_overview_10d",
+      "turn": 3,
+      "first_effective_seconds": 6.702999999979511,
+      "total_seconds": 7.562999999849126,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 11662
+    },
+    {
+      "case_id": "current-route-tibet_winter_8d",
+      "turn": 1,
+      "first_effective_seconds": 14.797000000020489,
+      "total_seconds": 23.061999999918044,
+      "rounds": 3,
+      "tool_calls": 2,
+      "prompt_tokens": 49544
+    },
+    {
+      "case_id": "current-route-tibet_winter_8d",
+      "turn": 2,
+      "first_effective_seconds": 13.389999999897555,
+      "total_seconds": 14.875,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 36860
+    },
+    {
+      "case_id": "current-route-tibet_winter_8d",
+      "turn": 3,
+      "first_effective_seconds": 6.390999999828637,
+      "total_seconds": 6.953999999910593,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 11270
+    },
+    {
+      "case_id": "current-route-yunnan_tw_8d",
+      "turn": 1,
+      "first_effective_seconds": 22.108999999938533,
+      "total_seconds": 30.25,
+      "rounds": 4,
+      "tool_calls": 3,
+      "prompt_tokens": 72741
+    },
+    {
+      "case_id": "current-route-yunnan_tw_8d",
+      "turn": 2,
+      "first_effective_seconds": 13.547000000020489,
+      "total_seconds": 15.406000000191852,
+      "rounds": 2,
+      "tool_calls": 1,
+      "prompt_tokens": 35943
+    },
+    {
+      "case_id": "current-route-yunnan_tw_8d",
+      "turn": 3,
+      "first_effective_seconds": 7.031999999890104,
+      "total_seconds": 7.827999999979511,
+      "rounds": 1,
+      "tool_calls": 0,
+      "prompt_tokens": 15618
+    }
+  ]
+}

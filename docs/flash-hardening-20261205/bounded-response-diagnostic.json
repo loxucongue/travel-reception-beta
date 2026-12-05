@@ -1,0 +1,12 @@
+{
+  "candidate": "062def6",
+  "job_id": "4f06daa1e6ae44afa5a8f66eec4da505",
+  "scope": "forced one-round diagnostic, not a normal round-budget acceptance",
+  "status": "blocked_by_incomplete_task_gate",
+  "protocol_observation": "Flash respected disabled tools, produced a truthful missing-destination clarification, no price invented",
+  "reply_latency_seconds": 14.531,
+  "completion_scope": "budget_limited",
+  "additional_tools_during_closing": 0,
+  "publication_eligible": false,
+  "default_enabled": false
+}
