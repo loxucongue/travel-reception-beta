@@ -201,9 +201,6 @@ async def reception(sessions, job_id, provider_factory=Provider):
         summary=session.payload.get('summary')
         if summary and summary.get('release_id')==session.payload['release_id'] and summary.get('source_revision',0)<=session.revision:
             runtime_context['summary']={'priority':'secondary; newer customer messages and sourced needs take precedence',**summary}
-        from beta.communication_memory import history_context
-        contact_history=history_context(db,session)
-        if contact_history is not None:runtime_context['assistant_contact_history']=contact_history
         source_results=source_context(db,session.id,snapshot,mode=mode)
         if source_results['sources'] or source_results['omitted_reload_if_needed'] or source_results['successful_tools']:
             runtime_context['retrieved_evidence']=source_results

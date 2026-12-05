@@ -30,8 +30,6 @@ def test_summary_runs_before_window_drops_old_turns(env,monkeypatch):
         def __init__(self,_):pass
         async def stream(self,system,messages,*args):
             if system.startswith('评估接待演练'):yield verdict()
-            elif system.startswith('从已实际保存'):
-                yield {'type':'text','text':json.dumps({'contact_quotes':[]})}
             elif system.startswith('将对话整理'):
                 payload=json.loads(messages[0]['content']);events=payload['recent_events']
                 summaries.append(len(events))

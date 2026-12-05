@@ -56,7 +56,6 @@ def annotated_case(annotation):
     claims = {}
     plans = {}
     plan_sources = {}
-    contact_quotes=[]
 
     def customer_sources(claim, before):
         sources=[]
@@ -70,19 +69,6 @@ def annotated_case(annotation):
             sources.append({'history_index':index,'quote':evidence['quote']})
         return sources
     for event in prefix:
-        if event['kind']=='memory_checkpoint':
-            saved=event['data']['assistant_contact_history']
-            if snapshot.get('release') and saved['release_id']!=snapshot['release']['id']:
-                continue
-            latest=[]
-            for item in saved['contact_quotes']:
-                index=indices.get(item['message_id'])
-                if (index is None or history[index]['data']['role']!='assistant'
-                    or event_order[item['message_id']]>=event_order[event['id']]
-                    or not item['quote'].strip() or item['quote'] not in history[index]['data']['content']):
-                    raise ValueError('Contact-memory replay needs a prior assistant source quotation')
-                latest.append({'history_index':index,'quote':item['quote']})
-            contact_quotes=latest
         if event['kind']=='tool' and event['data'].get('name')=='revise_plan':
             result=event['data'].get('result',{})
             if result.get('status')=='success':
@@ -110,7 +96,6 @@ def annotated_case(annotation):
                                 **({'occurred_at':e['data']['occurred_at']} if e['data'].get('occurred_at') else {})} for e in history],
                     'replay_claims': list(claims.values()), 'replay_plans':list(plans.values()),
                     'plan_constraint_sources':plan_sources,
-                    'replay_contact_quotes':contact_quotes,
                     **({'events':[due.model_dump(mode='json')],
                         'last_followup_at':trigger.get('last_followup_at')} if trigger else {})},
         'replay_scope': {'target_message_id': annotation['message_id'],
@@ -118,7 +103,6 @@ def annotated_case(annotation):
                          'decision_event_id':events[start]['id'] if trigger else None,
                          'state': 'claims reconstructed before the scheduled decision' if trigger else 'customer claims reconstructed before the triggering message',
                          'restored_plans':len(plans),
-                         'restored_contact_quotes':len(contact_quotes),
                          'not_restored': ['cached tools', 'pending tasks', 'summaries'],
                          'later_events_excluded': len(events) - target - 1},
     }

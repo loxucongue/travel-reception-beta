@@ -62,5 +62,4 @@ def collect_background(db,tid,sid,event,clock):
         return output
     return {'background_task':event,'business_time':clock,'job_id':tid,
             'job_status':task.status,'summary':db.get(Record,sid).payload.get('summary'),
-            'assistant_contact_history':db.get(Record,sid).payload.get('assistant_contact_history'),
             'result':task.result}

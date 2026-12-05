@@ -75,7 +75,6 @@ class ScenarioFixture(BaseModel):
     communication: list[CommunicationFixture] = Field(default_factory=list)
     events: list[DueEvent | AdvisorSupplementEvent] = Field(default_factory=list)
     replay_claims: list[ReplayClaim] = Field(default_factory=list)
-    replay_contact_quotes: list[ReplaySource] = Field(default_factory=list)
     replay_plans: list[TravelPlan] = Field(default_factory=list)
     plan_constraint_sources: dict[str, dict[str, list[ReplaySource]]] = Field(default_factory=dict)
     last_followup_at: datetime | None = None
@@ -156,17 +155,6 @@ def install_fixture(db, session, data):
             if idx is None or idx>=len(messages) or messages[idx].payload.get('actor')!='advisor' or messages[idx].payload['role']!='assistant':
                 raise ValueError('Advisor replay requires a frozen advisor reply source')
     session.payload = {**session.payload, 'communication':state,'replay_history_ids':[m.id for m in messages]}
-    if fixture.replay_contact_quotes:
-        from beta.communication_memory import AssistantHistory,validate_contact_quotes,HISTORY_SCOPE
-        quotes=[]
-        for ref in fixture.replay_contact_quotes:
-            if ref.history_index>=len(messages):raise ValueError('Contact memory is outside replay history')
-            quotes.append({'message_id':messages[ref.history_index].id,'quote':ref.quote})
-        model=AssistantHistory(contact_quotes=quotes)
-        validate_contact_quotes(model,[{'id':m.id,**m.payload} for m in messages])
-        session.payload={**session.payload,'assistant_contact_history':{**model.model_dump(),
-            'source_revision':session.revision,'release_id':session.payload['release_id'],
-            'message_count':len(messages),'scope':HISTORY_SCOPE}}
     if fixture.last_followup_at:
         session.payload={**session.payload,'last_followup_at':fixture.last_followup_at.isoformat()}
     return fixture.model_dump(mode='json')

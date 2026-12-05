@@ -155,11 +155,6 @@ def test_customer_summary_excludes_advisor_inventions_and_cannot_cite_them(store
         def __init__(self,_):pass
         async def stream(self,system,messages,*args):
             payload=json.loads(messages[0]['content'])
-            if 'assistant_events' in payload:
-                assert all(e['role']=='assistant' for e in payload['assistant_events'])
-                assert '2 to 3 guests' not in json.dumps(payload)
-                yield {'type':'text','text':json.dumps({'contact_quotes':[]})}
-                return
             assert all(e['role']=='user' for e in payload['recent_events'])
             assert 'June 23' not in json.dumps(payload)
             Fake.calls+=1
