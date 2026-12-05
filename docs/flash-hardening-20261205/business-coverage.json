@@ -6,7 +6,8 @@
   "historical_feedback": {
     "path": "docs/business-feedback-20261129/feedback-register.json",
     "cases": 142,
-    "status": "另一个历史集合，逐例交叉映射尚未完成；截图缺口保留。"
+    "status": "142项归属及配置关联已完成，逐例效果未验收；截图缺口保留。",
+    "coverage_report": "docs/flash-hardening-20261205/historical-feedback-coverage.json"
   },
   "additional_requirement": {
     "name": "最后客户消息起七天停止主动跟进",

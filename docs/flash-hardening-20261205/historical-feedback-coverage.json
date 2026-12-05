@@ -1,0 +1,4313 @@
+{
+  "source": "docs/business-feedback-20261129/feedback-register.json",
+  "source_sha256": "63fe85c2118097879471a721058929c82bcb6e9077cb5d65a91d9041b0d37415",
+  "cases": 142,
+  "scope": "对既有142项反馈整理逐条交叉映射，复读关键冲突原文；不是重新还原不可读截图，也不是142条真实模型测试。",
+  "model_calls": 0,
+  "new_semantic_acceptances": 0,
+  "method": "逐条检查摘要、目标和分析，人工分配实现层及配置关联；重点复读15项协作/计时/争议原文。映射不进入运行时。",
+  "source_limits": "226张群图未解密、3张转发图缺失；没有读取其内容",
+  "status_counts": {
+    "已有方法，待效果验证": 16,
+    "程序部分覆盖，政策待分场景核对": 6,
+    "部分覆盖，待效果验证": 10,
+    "资料有结构，具体事实待逐项核对": 17,
+    "程序部分覆盖，待效果验证": 24,
+    "历史时机已被后续方向替换，仍有配置冲突": 1,
+    "身份口径待收敛": 4,
+    "未确认设想，不纳入有效政策": 1,
+    "部分覆盖，仍有不同操作语义": 3,
+    "素材已迁移，内容关联待核对": 7,
+    "通用能力具备，具体推荐政策待核对": 13,
+    "程序流程具备，真实改进效果未闭环": 1,
+    "按新宪法不迁移固定问卷等待": 1,
+    "日期计算具备，业务期限需核对": 1,
+    "发现执行缺口": 1,
+    "事实和表达需分别验收": 7,
+    "程序具备，场景待效果验证": 4,
+    "与最新拒联边界冲突": 1,
+    "人数门槛来源冲突": 1,
+    "只保留可确认的评价": 2,
+    "能力部分具备，资料不足项待补": 3,
+    "状态区分具备，仍需验收": 1,
+    "程序分离，待中英文效果验收": 4,
+    "不迁移隐瞒身份要求": 1,
+    "历史频率设想，不叠加生效": 1,
+    "程序时机具备，模型选择未验收": 1,
+    "发现操作缺口，需确认协作语义": 1,
+    "非核心接待本批范围": 1,
+    "程序时间具备，旧配置冲突待闭环": 1,
+    "能力可表达，缺简明配置与效果验证": 1,
+    "保留业务期限，修正日期理解": 1,
+    "资料与带回复交接具备，待效果验证": 1,
+    "状态可表达，具体知识待核对": 1,
+    "已有测试纠正，需检查全部相关图文": 1,
+    "新旧线路内容待逐项比对": 1,
+    "不采纳未证实法律及竞品结论": 1
+  },
+  "entries": [
+    {
+      "id": "F001",
+      "date": "2026-10-07",
+      "title": "首次选项后及时承接",
+      "desired": "回答后继续；未回答时希望适时介绍",
+      "previous_analysis": "图片问题内容缺失，保留业务意图；计时只触发评估，不能强迫每次发介绍",
+      "source_case_sha256": "1793d3eb2ee39dee9b35472509c703ef38009417542137d65ae3c9e1e5dd7cb1",
+      "message_indices": [
+        65,
+        67,
+        68,
+        71,
+        72
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [
+        9,
+        10,
+        11
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F002",
+      "date": "2026-10-08",
+      "title": "沉默后用图片继续联系",
+      "desired": "次日图文跟进",
+      "previous_analysis": "分离调度时间、可用素材与模型判断",
+      "source_case_sha256": "3cdf8d93a3114967ccb39023b0ac77869a25a61228b8f86a5567e81e9639b27b",
+      "message_indices": [
+        97,
+        98
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        31,
+        32,
+        39
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F003",
+      "date": "2026-10-08",
+      "title": "索取二维码比只索取LINE ID更方便",
+      "desired": "提供二维码选项",
+      "previous_analysis": "联系方式能力配置，不新增一句话触发器",
+      "source_case_sha256": "300389550a7360e69f8b75cb86e27e11a9c02c8d071e9e68c795e232d2f1f43a",
+      "message_indices": [
+        102,
+        103
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        19,
+        20
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F004",
+      "date": "2026-10-08",
+      "title": "更新2027价格",
+      "desired": "新价格表替代旧版",
+      "previous_analysis": "价格方案版本和有效期；本轮未核验附件价格表",
+      "source_case_sha256": "b6c013296f4953c8125a74c22058488123fcbdde5eb5fb36685b3341bcdfaa43",
+      "message_indices": [
+        104,
+        107,
+        108
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F005",
+      "date": "2026-10-09",
+      "title": "发送太快让客户防备",
+      "desired": "放缓沟通推进",
+      "previous_analysis": "看不到具体截图，不推断究竟是哪条话术；用上下文与反例验证",
+      "source_case_sha256": "8f0704cad6adb453084e81b45d9a837d04bd24abc416acec169ee712d0e7d47c",
+      "message_indices": [
+        123,
+        125,
+        126
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F006",
+      "date": "2026-10-09",
+      "title": "不要主动展开繁复费用",
+      "desired": "客户问价时给简明人均价格及条件",
+      "previous_analysis": "计算与展示分离；必要计价条件仍应说明",
+      "source_case_sha256": "5b99f5c58b0b36e9c8a809664884b94cd1cf61688d3074b4e3c6adfcfd80e928",
+      "message_indices": [
+        132,
+        134,
+        135,
+        137,
+        139
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F007",
+      "date": "2026-10-09",
+      "title": "用温和问题打开交流",
+      "desired": "家人或朋友同行是示例",
+      "previous_analysis": "方法是降低回答负担，不要求每次原句照抄",
+      "source_case_sha256": "10f59f759f0d3411a50ba8c78680dffd54cdc0ea7eb2ae0c1a1b6aeb8f07a33a",
+      "message_indices": [
+        142,
+        143,
+        144
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F008",
+      "date": "2026-10-09",
+      "title": "沉默6小时评估",
+      "desired": "改变触达时间",
+      "previous_analysis": "历史设置，后续多次改动，不能与所有时长叠加",
+      "source_case_sha256": "976696be24c377511456e680c2859cb369b1003956af327cd701c01c8d568f1e",
+      "message_indices": [
+        146
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "历史时机已被后续方向替换，仍有配置冲突",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        36,
+        37,
+        38
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "F107提出每日20点；6小时不是额外再发一次。旧配置仍有180/360分钟，需明确各自场景后退役，不叠加运行。"
+    },
+    {
+      "id": "F009",
+      "date": "2026-10-11",
+      "title": "报价格式统一",
+      "desired": "列优惠价格和包含不含",
+      "previous_analysis": "历史活动金额不直接生效；模板参考与价格事实分离",
+      "source_case_sha256": "5011d666026ddba9060482a5e245c0b96d41252100646e43eda3502919eaf44a",
+      "message_indices": [
+        161,
+        162
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F010",
+      "date": "2026-10-11",
+      "title": "保持服务身份连贯",
+      "desired": "使用我们可协助，少说另一个顾问",
+      "previous_analysis": "保留连贯体验；不采纳隐瞒真实自动化身份的要求",
+      "source_case_sha256": "9e8bdb5ed01fea43a3007992764dc7655b3f4af5c99ad2f7ab034cf28b83842e",
+      "message_indices": [
+        163,
+        166,
+        168,
+        172,
+        173
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "身份配置、执行记录",
+      "status": "身份口径待收敛",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/context.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "确认团队身份，已开场不重复；不能伪称同一真人或否认自动化。实际顾问身份保留审计。",
+      "configuration_links": [
+        0,
+        1,
+        3
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F011",
+      "date": "2026-10-11",
+      "title": "活动截止日期希望滚动30天",
+      "desired": "提出滚动截止的设想",
+      "previous_analysis": "没有完整确认依据，不能自动制造优惠截止日期",
+      "source_case_sha256": "127787ab2b9567d2e5928d87157ed65e5eae540a0770c412fa7fb933cf906815",
+      "message_indices": [
+        171,
+        174
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "优惠事实",
+      "status": "未确认设想，不纳入有效政策",
+      "implementation": [
+        "beta/pricing.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_quote_window.py"
+      ],
+      "remaining_acceptance": "不得每天滚动制造活动截止日；只按有来源且有效的价格方案。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F012",
+      "date": "2026-10-11",
+      "title": "用更多可承接线路引出联系",
+      "desired": "说明还能提供哪些帮助",
+      "previous_analysis": "承接范围必须有资料，联系邀请由模式与上下文决定",
+      "source_case_sha256": "7e909b2197a7dff89ea84678e14a690db0a7d58ed2f122351b7dc64960d9bd0d",
+      "message_indices": [
+        178,
+        179
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        13,
+        21
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F013",
+      "date": "2026-10-12",
+      "title": "报价后自然延续交流",
+      "desired": "不要报完就结束",
+      "previous_analysis": "已知同行信息不再问，允许客户只需要价格",
+      "source_case_sha256": "99ef865a7140e1e83383f5ca9960945e36b0f604744f689c12e39bcb7163980e",
+      "message_indices": [
+        188,
+        189
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F014",
+      "date": "2026-10-13",
+      "title": "点赞和表情不应打断接待",
+      "desired": "按回应理解并继续适当内容",
+      "previous_analysis": "表情不是选择或留资同意；缺真实图不能还原语义",
+      "source_case_sha256": "e77efb2957e3ae2d930a7395eeadf0981a94f0c6434c2577d0cf00a58a795db6",
+      "message_indices": [
+        198,
+        199,
+        201,
+        202
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [
+        26,
+        27
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F015",
+      "date": "2026-10-14",
+      "title": "减少反复提顾问",
+      "desired": "已发名片后保持一致",
+      "previous_analysis": "实际身份与接待记录优先，不虚构同一个真人",
+      "source_case_sha256": "467b9cbbd53feedeb47010f387aba3a6f126f3e8a51c703efb7b5a9a831fd5de",
+      "message_indices": [
+        228,
+        229
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "身份配置、执行记录",
+      "status": "身份口径待收敛",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/context.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "确认团队身份，已开场不重复；不能伪称同一真人或否认自动化。实际顾问身份保留审计。",
+      "configuration_links": [
+        0,
+        1,
+        3
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F016",
+      "date": "2026-10-14",
+      "title": "每日跟进与客户回复后的重算",
+      "desired": "回复先答问题，当天避免继续轰炸",
+      "previous_analysis": "历史重放授权不迁移到Beta；渠道窗口须另核实",
+      "source_case_sha256": "147a2cc8a1f29a441fbfbd3d99a1543efcedc31d1027b9e391269a4850694883",
+      "message_indices": [
+        232,
+        236,
+        238,
+        239,
+        241,
+        243
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        34,
+        39,
+        40,
+        41,
+        42
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F017",
+      "date": "2026-10-14",
+      "title": "冬季绒布关闭时解释替代住宿",
+      "desired": "季节限定冰川作为参考推荐",
+      "previous_analysis": "住宿事实按产品日期筛选，推荐不是客户已选",
+      "source_case_sha256": "bd945789db9406b734dcaee23f6678b0ce3e0351f7d31ddfb4c7775ae69a2968",
+      "message_indices": [
+        246,
+        247
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F018",
+      "date": "2026-10-14",
+      "title": "改用QR Code表达",
+      "desired": "二维码索取",
+      "previous_analysis": "截图缺失，仅确认文字修改方向",
+      "source_case_sha256": "94f857de74c979cfb26e351842c028b4fb6e090e32b7aafc6ec72b34ba493137",
+      "message_indices": [
+        251
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        19,
+        20
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F019",
+      "date": "2026-10-14",
+      "title": "独立成团应加价或核实",
+      "desired": "不能套拼团价格",
+      "previous_analysis": "独团价格计划独立；资料不足可核实，不一概技术报错",
+      "source_case_sha256": "3c864fb203d524ebe92e44044b5c4ce67029f96f8e710ba88b476164b32b68f6",
+      "message_indices": [
+        253,
+        254
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F020",
+      "date": "2026-10-15",
+      "title": "不主动先讲单房差",
+      "desired": "包含不含仍保留",
+      "previous_analysis": "与11月2日单人个案分条件处理",
+      "source_case_sha256": "72005d20830405d192c6b95e2c0dafd3b661a635ae5eff1da45f9a2db00b8a8b",
+      "message_indices": [
+        257,
+        259,
+        260
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F021",
+      "date": "2026-10-15",
+      "title": "4人可自选日期，少于4人跟班期",
+      "desired": "按人数解释开团方式",
+      "previous_analysis": "不能把可新开拼团自动写成独团；后续明确区分",
+      "source_case_sha256": "d89e42f3c4a81802d45661d4b974748ea95eea3c36efa97cb571491e3f42f032",
+      "message_indices": [
+        263,
+        264
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        29,
+        30
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F022",
+      "date": "2026-10-16",
+      "title": "人工答疑后AI继续跟进",
+      "desired": "历史确认30分钟等待",
+      "previous_analysis": "Beta仅模拟，真实顾问接管尚未接入",
+      "source_case_sha256": "fd62c4b5478a8b0988a2ab082c92275abea734008d6411fe1b0cc942062c1681",
+      "message_indices": [
+        277,
+        278,
+        279,
+        280
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "部分覆盖，仍有不同操作语义",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        33
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F023",
+      "date": "2026-10-16",
+      "title": "更换绒布旅馆照片",
+      "desired": "指定更适合的素材",
+      "previous_analysis": "群图不可读，不能确认新旧图片具体内容",
+      "source_case_sha256": "3a871dfe96e6d2a0a560b9851ecd57de96c3944f26c7d1702c003d63a238b419",
+      "message_indices": [
+        284
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F024",
+      "date": "2026-10-16",
+      "title": "春节三种特殊团期报价",
+      "desired": "春节按适用日期推荐",
+      "previous_analysis": "历史价格有日期无当前审核，导入不能视为有效报价",
+      "source_case_sha256": "88f721babe82ead719d3b84acb0dbe51a560dc4eeb92ffc2fa25cda871e379a7",
+      "message_indices": [
+        290,
+        291
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F025",
+      "date": "2026-10-16",
+      "title": "包团咨询应有不同承接",
+      "desired": "后来业务说已经回复，撤回故障判断",
+      "previous_analysis": "保留作为正向需求，不能统计成已确认错误",
+      "source_case_sha256": "5c5849f6e13ce142cf5a160993b46933695eb8ab7162826374a5437f93329df5",
+      "message_indices": [
+        297,
+        298,
+        299,
+        300,
+        301,
+        302
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F026",
+      "date": "2026-10-16",
+      "title": "团期说明太长",
+      "desired": "先说日期区间，少列星期",
+      "previous_analysis": "详细日历按需要查询，不永久删掉必要条件",
+      "source_case_sha256": "13b3325d04d8e2ba6467f9567126bdfdf80dc0c24a46f9b1222202e6e400f961",
+      "message_indices": [
+        303,
+        304,
+        305
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F027",
+      "date": "2026-10-16",
+      "title": "客户已说四月，不再重复问",
+      "desired": "继续介绍或推进",
+      "previous_analysis": "需求事实保留未定月份粒度，不追问已知字段",
+      "source_case_sha256": "741d6e01bc451dd188c538540f2d03eb4473b7374d536c3646c6eaafbd1181b7",
+      "message_indices": [
+        308
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [
+        9,
+        10,
+        11
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F028",
+      "date": "2026-10-16",
+      "title": "四月优先介绍桃花",
+      "desired": "季节价值引导",
+      "previous_analysis": "日期是否适用由资料决定，不硬编码月份必切线",
+      "source_case_sha256": "b6624cf385d0026b81aa713b341a4e03b2a0e98129a0728d7d7d0965478eaec1",
+      "message_indices": [
+        312
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F029",
+      "date": "2026-10-16",
+      "title": "希望顾问答法能持续复用",
+      "desired": "业务随手记录，系统整理审核",
+      "previous_analysis": "这是学习闭环需求，不等于顾问原话自动批准",
+      "source_case_sha256": "774cbeea3fa194b74820516fd08cc50d205ade1d67a194a0e39971dbaa56a3c7",
+      "message_indices": [
+        318,
+        319,
+        322,
+        323,
+        328,
+        329
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "运营标注与学习",
+      "status": "程序流程具备，真实改进效果未闭环",
+      "implementation": [
+        "beta/learning.py",
+        "beta/annotation_replay.py",
+        "beta/evaluation.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_catalog_learning.py",
+        "tests/test_candidate_revision.py",
+        "tests/test_annotation_replay.py"
+      ],
+      "remaining_acceptance": "事实纠正、方法改进、记忆缺陷分别走正确路径；真实Flash候选生成、复测、审核、回退仍需完成。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F030",
+      "date": "2026-10-17",
+      "title": "取消个人名片，统一团队开场",
+      "desired": "顾问增加后用通用身份",
+      "previous_analysis": "版本化身份配置和已介绍记录",
+      "source_case_sha256": "109bd4d7789e52e2ba8f4d5c65ffaef00cb868a705f72669243f96ae03e497e2",
+      "message_indices": [
+        332,
+        333
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "身份配置、执行记录",
+      "status": "身份口径待收敛",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/context.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "确认团队身份，已开场不重复；不能伪称同一真人或否认自动化。实际顾问身份保留审计。",
+      "configuration_links": [
+        0,
+        1,
+        3
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F031",
+      "date": "2026-10-18",
+      "title": "补充措宗寺答法",
+      "desired": "地点、游览与开放条件",
+      "previous_analysis": "地点知识和开放条件分开，不能保证全年可进",
+      "source_case_sha256": "a5e257f6680cc6bb868ef130b0ff7e4efc9d051473f756ef3c3c1632009d533e",
+      "message_indices": [
+        341,
+        342
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F032",
+      "date": "2026-10-19",
+      "title": "西藏共用跟进主题",
+      "desired": "赠送体验、星空、纯玩合同价值",
+      "previous_analysis": "转发原文已展开；宣传和权益需逐产品核实，三张转发图缺失",
+      "source_case_sha256": "e385747855ce909d40508fd05d366def2fdb2e55a7a07cfce10efd2b1f7bd3e4",
+      "message_indices": [
+        353,
+        354,
+        355,
+        358,
+        359,
+        361
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F033",
+      "date": "2026-10-20",
+      "title": "住宿用词与名额表达",
+      "desired": "希望写所有酒店并提示订完即止",
+      "previous_analysis": "前文图片缺失，不补造原词或库存数量",
+      "source_case_sha256": "eeca830a6d9232115e7cf648e92608d99e5fbf1265359e3e08186b983f9e84bc",
+      "message_indices": [
+        381,
+        383
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F034",
+      "date": "2026-10-20",
+      "title": "第二次问行程可能实际在问价格",
+      "desired": "#390结合上下文理解",
+      "previous_analysis": "不能建立第二次出现行程就报价的硬规则",
+      "source_case_sha256": "09b586f0d71520b9cfe7572ca808b3525ba07167d96e62dbb384bd3c7ce31b88",
+      "message_indices": [
+        386,
+        387,
+        388
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F035",
+      "date": "2026-10-20",
+      "title": "两条相近线路先展示一条",
+      "desired": "偏向长线，再讲差异",
+      "previous_analysis": "两组线路差异不能都套成珠峰两天，需分别查事实",
+      "source_case_sha256": "be0f7c1d9f430fa39f21d5f49dc97905c8a0d13a919a9414ce67958aa6600501",
+      "message_indices": [
+        392,
+        393
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        25,
+        26,
+        27
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F036",
+      "date": "2026-10-20",
+      "title": "不上珠峰或担心海拔时给林芝方向",
+      "desired": "提供替代选择",
+      "previous_analysis": "担心不等于拒绝，先结合客户真实限制",
+      "source_case_sha256": "f3edb82daa89fe415007ef23e32e82c32796b1374d02c38a024c9a91caeeead5",
+      "message_indices": [
+        399,
+        400,
+        401
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F037",
+      "date": "2026-10-20",
+      "title": "跟进素材可维护可选择",
+      "desired": "按适用对象供AI挑选",
+      "previous_analysis": "素材目录有主题、范围、已发记录，不靠每张图一个分支",
+      "source_case_sha256": "7b0791f4a0c054c8faf1172ca065dc7cdc69632cc72c0d0eb069f73212c1f74f",
+      "message_indices": [
+        405,
+        406
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F038",
+      "date": "2026-10-21",
+      "title": "新客未选人数的等待改90秒",
+      "desired": "缩短等待",
+      "previous_analysis": "配置变更历史，不作为2.0默认计时",
+      "source_case_sha256": "65937eb22bd18a725e33c3232d0ef1cbccb62eaf134daecde16366cc72aac126",
+      "message_indices": [
+        411,
+        412
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "按新宪法不迁移固定问卷等待",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        9,
+        10,
+        11
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "90秒为旧人数按钮流程；2.0模型可以先提供参考，不能固定先问人数或等90秒。"
+    },
+    {
+      "id": "F039",
+      "date": "2026-10-21",
+      "title": "沉默唤醒后积极承接",
+      "desired": "#364补人数后解释人数优势",
+      "previous_analysis": "根据已知人数给价值，不重复开场或机械扩写",
+      "source_case_sha256": "096e45fac37db9e710104ab059bf2cd43bc76bba103a2c77190c9f126e31ba7e",
+      "message_indices": [
+        415,
+        416,
+        417,
+        418
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F040",
+      "date": "2026-10-21",
+      "title": "聊过的客户按顾虑个性化跟进",
+      "desired": "开车等情境应被尊重",
+      "previous_analysis": "短期情境要看时效，不永久记成客户特征",
+      "source_case_sha256": "2416b347987994863e219977f353896f0092c3e7316a4f41ff52d7ab99d028ce",
+      "message_indices": [
+        420,
+        423,
+        425,
+        426
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F041",
+      "date": "2026-10-21",
+      "title": "三四月先考虑桃花",
+      "desired": "不喜欢再提供其他方向",
+      "previous_analysis": "偏好排序与可售日期分开，拒绝后不反复推回",
+      "source_case_sha256": "3443ec3b719eede2170bfe7e96f51876d36b42c5a83687b80a3990bb45c8391d",
+      "message_indices": [
+        430,
+        431,
+        432
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F042",
+      "date": "2026-10-22",
+      "title": "点赞可按简短回应理解",
+      "desired": "不是异常或自动人工",
+      "previous_analysis": "保留上下文含义，不能统一视为肯定选线",
+      "source_case_sha256": "8ce5e4e7dc0ced5d93c89342097f7cd63239a3892adf67e78574ec2ec430f71d",
+      "message_indices": [
+        437
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F043",
+      "date": "2026-10-22",
+      "title": "按客户问题挑车辆及酒店图",
+      "desired": "用相关图解释优势",
+      "previous_analysis": "模型选有依据的素材，地点季节权限由程序核查",
+      "source_case_sha256": "2993a7c1f451de3d3f629788a33a1afcecf922c1fe3a3a43a128da35a99d3614",
+      "message_indices": [
+        440,
+        441,
+        443,
+        444
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        47,
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F044",
+      "date": "2026-10-23",
+      "title": "年份计算错误",
+      "desired": "未来旅行按合理年份理解",
+      "previous_analysis": "相对日期须明确参考时间，有歧义保留待确认",
+      "source_case_sha256": "e8b9401c4fa7951594b590e79085410d8f58872a491291a9bd8440446b727f59",
+      "message_indices": [
+        479,
+        480
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "日期计算、办理条件",
+      "status": "日期计算具备，业务期限需核对",
+      "implementation": [
+        "beta/catalog_actions.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_calendar_arithmetic.py",
+        "tests/test_quote_window.py"
+      ],
+      "remaining_acceptance": "月份是区间，不以第一天代表整月；办理提前期由产品条件提供，模型解释计算结果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F045",
+      "date": "2026-10-23",
+      "title": "已加私讯后停止AI跟进",
+      "desired": "避免两个渠道重复服务",
+      "previous_analysis": "与11月1日留资后继续答疑要求需拆分状态",
+      "source_case_sha256": "2cfcb6ed9f02bf3156d2785bc284d16ee9f1eb7356e737f98bd38c04842699aa",
+      "message_indices": [
+        483,
+        484,
+        485,
+        486
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "发现执行缺口",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        16
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "当前customer_reports_added只拦截再次邀联，尚未阻止value_followup。业务要求已加私讯不再追单，应与仅提供ID分开；客户主动问问题仍可承接。"
+    },
+    {
+      "id": "F046",
+      "date": "2026-10-24",
+      "title": "避免未成团说法引起不安",
+      "desired": "解释小团成团条件",
+      "previous_analysis": "可说已批准人数门槛，不虚构高成团概率",
+      "source_case_sha256": "f88b2215f7a63e550822ceb0eab67c8fdf7b3393d5f9c732b3f7d204529d8242",
+      "message_indices": [
+        497,
+        498
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F047",
+      "date": "2026-10-24",
+      "title": "已说次年五月就不要推冬游",
+      "desired": "#390推荐必须服从月份",
+      "previous_analysis": "时间事实进入检索和方案检查",
+      "source_case_sha256": "23223b1f37110f1f992d659d8d4d4b9bb91ea7b08e48bb05ce4cf4d5a55e107f",
+      "message_indices": [
+        500,
+        502,
+        503
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F048",
+      "date": "2026-10-24",
+      "title": "路途远时解释小团车与服务优势",
+      "desired": "#425先承认拼团不能随意停留",
+      "previous_analysis": "事实约束与价值解释共存；业务承认报价复制错，原话并非都正确",
+      "source_case_sha256": "8327355d9c9a4ab6e1ab27cbec91a3b0ea4230561ddb0786ab4c22f323079618",
+      "message_indices": [
+        506,
+        507,
+        509,
+        511
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F049",
+      "date": "2026-10-24",
+      "title": "按原价与人数得到结果，不说早鸟",
+      "desired": "简化报价文案",
+      "previous_analysis": "示例人民币1元是占位符，不能导入对客价格",
+      "source_case_sha256": "dfe270739836f5d56e8bf62de49b6cf66eeab172604f9d438c09347d99feffaf",
+      "message_indices": [
+        512,
+        513,
+        514
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F050",
+      "date": "2026-10-25",
+      "title": "完整AI接待与仅跟进要分开",
+      "desired": "人工交回后承接原对话",
+      "previous_analysis": "运行状态与权限，不用提示词模拟交接成功",
+      "source_case_sha256": "7f99a1f8ff468c4c2309697118fa920d4e155cf911f13dc26794079f339334d1",
+      "message_indices": [
+        519,
+        520
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "部分覆盖，仍有不同操作语义",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        33
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F051",
+      "date": "2026-10-25",
+      "title": "再次要求两条线路先讲长线",
+      "desired": "#430不要同时完整介绍两条",
+      "previous_analysis": "重复反馈保留，需验证已知限制与不同线路真实差异",
+      "source_case_sha256": "e33c0789069ab111d20989693e4b1696bfbd990468275aa97aa94e42711784df",
+      "message_indices": [
+        522,
+        523,
+        524,
+        525
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F052",
+      "date": "2026-10-25",
+      "title": "点赞后继续行程",
+      "desired": "#434无需重新识别为异常",
+      "previous_analysis": "不等于客户选择或已报名",
+      "source_case_sha256": "d13b7c9353171fc6a359d092aaddd87bcb4fb2fd127d3ceaab545b45f5e40412",
+      "message_indices": [
+        527,
+        529,
+        530
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F053",
+      "date": "2026-10-25",
+      "title": "提供多组跟进图文及顺序",
+      "desired": "美食、金山、星空、伴手礼、纯玩",
+      "previous_analysis": "同义重复素材合并，合同赔偿事实需有适用依据",
+      "source_case_sha256": "d94c1faa1da63bf314535b1d1f7bd4e1ced7e373bc6578db2ef3b6cfe2c0e0f2",
+      "message_indices": [
+        532,
+        533,
+        534,
+        535,
+        539,
+        543,
+        546,
+        548,
+        550,
+        552,
+        554
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F054",
+      "date": "2026-10-25",
+      "title": "包团也要先看行程图",
+      "desired": "#420/#417缺图影响理解",
+      "previous_analysis": "检查present实际结果，不只看模型说已发送",
+      "source_case_sha256": "d36178627467dd7715538d82d9e343cf2a867444c3c5340f282ae6396cb1a61a",
+      "message_indices": [
+        574,
+        575,
+        576,
+        578,
+        579,
+        580
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "有序介绍、素材与执行",
+      "status": "程序具备，场景待效果验证",
+      "implementation": [
+        "beta/catalog_execution.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "核对实际展示及进度，不以说了已发送代替交付；只询价不强制整套介绍。PDF制作不在本批承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F055",
+      "date": "2026-10-25",
+      "title": "多人优惠按每人减免",
+      "desired": "确认计价单位",
+      "previous_analysis": "金额及门槛放价格规则，由quote计算",
+      "source_case_sha256": "f242b23ec237b07735f487808ba7ddd97791a569a69f7ba65df01a45a158aa61",
+      "message_indices": [
+        581,
+        582
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F056",
+      "date": "2026-10-25",
+      "title": "拒绝一次后希望换理由再邀请",
+      "desired": "围绕航班或资料价值继续争取",
+      "previous_analysis": "明确拒联不得当犹豫；不捏造平台文件故障",
+      "source_case_sha256": "24ae80657dbac4daf118fd65bbd1712b86e54d38a286d23f16959742544818f9",
+      "message_indices": [
+        585,
+        586,
+        588,
+        589
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "与最新拒联边界冲突",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        4,
+        13,
+        19,
+        20,
+        21
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "明确拒绝换平台不能不断更换理由索取；犹豫由模型理解。缺文件故障证据不得声称平台传不了。采用最新项目宪法，保留旧要求。"
+    },
+    {
+      "id": "F057",
+      "date": "2026-10-25",
+      "title": "认可PDF呈现但不这样给价格",
+      "desired": "保留有效展示，价格单独处理",
+      "previous_analysis": "缺PDF截图，不推断具体布局；正反馈也需保留",
+      "source_case_sha256": "bf1f83e9e32d748787de511deacfa29579ba19b4d193191f5d05453e61f7f809",
+      "message_indices": [
+        593,
+        595,
+        597,
+        599
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "有序介绍、素材与执行",
+      "status": "程序具备，场景待效果验证",
+      "implementation": [
+        "beta/catalog_execution.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "核对实际展示及进度，不以说了已发送代替交付；只询价不强制整套介绍。PDF制作不在本批承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F058",
+      "date": "2026-10-26",
+      "title": "阿里系列有不同内容和跟进",
+      "desired": "转湖、不同天数、独立素材",
+      "previous_analysis": "产品范围配置，不把旧触发关键词搬到主循环",
+      "source_case_sha256": "5b96dc6833eb820c618ddbcdd199d9e811e9f0948a98d45eecb4c9e50115a8c4",
+      "message_indices": [
+        612
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F059",
+      "date": "2026-10-27",
+      "title": "出现奇怪断句",
+      "desired": "保持自然句段",
+      "previous_analysis": "截图不可读，不能认定具体切句根因",
+      "source_case_sha256": "3943f4c08a0f95dd6006588db882b72e57eb91fd66c4742367394af39ba0f890",
+      "message_indices": [
+        622
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F060",
+      "date": "2026-10-27",
+      "title": "7人以上先介绍再交顾问",
+      "desired": "不要直接空白交接",
+      "previous_analysis": "已知部分先答；人数政策必须版本化，非全局关键词转人工",
+      "source_case_sha256": "1e1e7d11b846c92e5d467c17b82c6b98c273f01420876c812cb6b4d5b99032d1",
+      "message_indices": [
+        624,
+        625,
+        626
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "人数门槛来源冲突",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        29,
+        30
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "群反馈明确西藏7人以上先介绍再交接，冻结公共配置8人。尚未确认全部产品条件，不发布一个全局人数常量。"
+    },
+    {
+      "id": "F061",
+      "date": "2026-10-27",
+      "title": "绒布能否住：解释资源与条件",
+      "desired": "有限房量、天气或征用等边界",
+      "previous_analysis": "供应商配额不等于当前有房，严禁推导已订到",
+      "source_case_sha256": "210ba8fa8c9ffa4e7c543aca66c22787c568bb93638013ded62bcb6a932bf8a1",
+      "message_indices": [
+        627
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F062",
+      "date": "2026-10-28",
+      "title": "报价或多轮沟通后先邀联系",
+      "desired": "次日邀约再普通跟进",
+      "previous_analysis": "理解成熟度，不把三句话计数当意愿判定",
+      "source_case_sha256": "9f181dcd0f029834f07cacced3a38f113ff76e2ce8671b7c9ecf38175ba0387c",
+      "message_indices": [
+        636,
+        637,
+        638
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        14,
+        22
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F063",
+      "date": "2026-10-28",
+      "title": "考虑一下不应直接结束",
+      "desired": "用行程权益资料的帮助轻邀联系",
+      "previous_analysis": "未定与拒绝区分，已邀约时不机械重复",
+      "source_case_sha256": "6521938856c3fe3b247871388540c2c400e46ff6dd1fd7564c8219bc4a0e51c9",
+      "message_indices": [
+        639,
+        640,
+        643,
+        645,
+        646,
+        647
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        43,
+        44
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F064",
+      "date": "2026-10-28",
+      "title": "自然接到私讯的正反馈",
+      "desired": "业务认可衔接顺畅",
+      "previous_analysis": "图片不可读，只能记录正向评价，不能重建成功话术",
+      "source_case_sha256": "ad87af943a82985a86920d622fd0378ddd77fd957f695e757331d46842850cc8",
+      "message_indices": [
+        651,
+        652,
+        653,
+        654
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "业务正向案例",
+      "status": "只保留可确认的评价",
+      "implementation": [],
+      "mechanism_tests": [],
+      "remaining_acceptance": "截图不可读，不能生成虚假的成功标准答案；将有据且相关的发挥作为评测方向。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F065",
+      "date": "2026-10-29",
+      "title": "把顾问当客户又答一次",
+      "desired": "特殊单人工回复后不乱接管",
+      "previous_analysis": "事件角色和接管状态需程序保证",
+      "source_case_sha256": "dd4ebb58f67a215f1cec1fcbecb1af3ec76c9322502e3239af7b6f98db260ebd",
+      "message_indices": [
+        688
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [
+        33
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F066",
+      "date": "2026-10-31",
+      "title": "绒布房量说明需按季节",
+      "desired": "10/20至3/19之外才适用该住宿说明",
+      "previous_analysis": "旧时间窗是待审核业务条件，不当自然定律",
+      "source_case_sha256": "4ed40b31bfb41ff0ef63642d7f80f876620c5a236693c04637bdb08c05f33f9e",
+      "message_indices": [
+        715
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F067",
+      "date": "2026-10-31",
+      "title": "长回复要可读",
+      "desired": "按完整意思分段",
+      "previous_analysis": "不采用按句点机械拆分；不把收入刻板印象写成客户规则",
+      "source_case_sha256": "f2bec961927498b4c753b885120ca002c49e98d5e32ee140b46a20ee6142bbfc",
+      "message_indices": [
+        717,
+        718,
+        720
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F068",
+      "date": "2026-10-31",
+      "title": "聊到一半突然问价没答",
+      "desired": "#511问题变化应及时承接",
+      "previous_analysis": "查看quote调用与返回，不因原对话阶段禁止报价",
+      "source_case_sha256": "1625ce4f79c460259093d2196da8fa0e34e13d7fc7c2acb12d28f9c55e5c59d5",
+      "message_indices": [
+        746,
+        747,
+        748
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F069",
+      "date": "2026-11-01",
+      "title": "总假期包括进出交通",
+      "desired": "前后住宿与飞行时间有依据",
+      "previous_analysis": "建议缓冲不硬套所有国家；已在成都等反例要测试",
+      "source_case_sha256": "60a1a9c95dceb9c594e840e7156213bfc3cf4b3e4e2399b3cec64c7373c587e9",
+      "message_indices": [
+        752,
+        753,
+        754,
+        755,
+        757,
+        758,
+        759,
+        760,
+        761
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "行程规划、交通、产品承接条件",
+      "status": "能力部分具备，资料不足项待补",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_module_details.py",
+        "tests/test_catalog_lifecycle.py"
+      ],
+      "remaining_acceptance": "总假期包括有依据的进出交通，局部修改复查衔接；模块存在不等于可独立出售或任意拼接。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F070",
+      "date": "2026-11-01",
+      "title": "已介绍又自我介绍",
+      "desired": "接着当前问题回答",
+      "previous_analysis": "实际执行记录和上下文，不仅当前线路状态",
+      "source_case_sha256": "9fd9552b6ac2e83cb8baf9da87fb7cdd3c6efb63e6ce16c1f3c5674895925392",
+      "message_indices": [
+        765,
+        766
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [
+        0,
+        1,
+        3
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F071",
+      "date": "2026-11-01",
+      "title": "去掉自我局限说法",
+      "desired": "更积极接待",
+      "previous_analysis": "具体原句缺失，仅保留方向，不编造禁词",
+      "source_case_sha256": "ddb899134f7a940649ee5c286a5b702d0a5636162fb630837e78d8beb8e44eb6",
+      "message_indices": [
+        768
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F072",
+      "date": "2026-11-01",
+      "title": "人工初聊后让AI继续",
+      "desired": "读取人工已问已答内容",
+      "previous_analysis": "渠道接入未完成；Beta角色与事件模型可承接但需验证",
+      "source_case_sha256": "74210eedf9f609a66880e211c5681be8d987ee2ae31764e6483bfdf9affefd5b",
+      "message_indices": [
+        771,
+        773
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "部分覆盖，仍有不同操作语义",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        33
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F073",
+      "date": "2026-11-01",
+      "title": "支持WhatsApp，email后置",
+      "desired": "不主动优先提邮箱",
+      "previous_analysis": "渠道选项是配置，客户偏好优先",
+      "source_case_sha256": "2dceb823bcc7da4e8b28f99e7028d77a3e20ca6c4a38251f843ac8693c1806be",
+      "message_indices": [
+        775,
+        781,
+        782
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        17,
+        18,
+        45,
+        46
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F074",
+      "date": "2026-11-01",
+      "title": "留资后人工没回仍可简单承接",
+      "desired": "时差时别让客户悬空",
+      "previous_analysis": "留了联系方式不等于顾问接管，两种状态须拆开",
+      "source_case_sha256": "e3b0000d511829a7643eb0de26d0bd5e2543a13004ae5b0019fe2f6e7690e206",
+      "message_indices": [
+        784,
+        787,
+        788,
+        789,
+        790
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "状态区分具备，仍需验收",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        16
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "provided不自动handoff，人工未接管时可继续答疑；不能把F045已加私讯的主动追单限制扩为不回答。"
+    },
+    {
+      "id": "F075",
+      "date": "2026-11-01",
+      "title": "包团意愿融入既有介绍",
+      "desired": "继续提供合适安排",
+      "previous_analysis": "截图缺失，不将其改成固定包团流程",
+      "source_case_sha256": "dd9d37ccccdf925703c974762ab6a38a892fee24ea46b3f6a2d2b3b8ea636860",
+      "message_indices": [
+        792
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F076",
+      "date": "2026-11-02",
+      "title": "单人需说明拼房失败房差",
+      "desired": "不是所有客人都先讲",
+      "previous_analysis": "补充10月不主动说房差要求的适用条件",
+      "source_case_sha256": "cfc2096e81eb8a3632d4b879c5191f01137f2fc772aee0715dc86b42723ba7e7",
+      "message_indices": [
+        797,
+        798
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F077",
+      "date": "2026-11-03",
+      "title": "可报两个候选人数但同价别复述",
+      "desired": "解释2与3人同档",
+      "previous_analysis": "多个报价方案不把两组人数都保存为确定人数",
+      "source_case_sha256": "f9820240b1b8c0f76c052a7d11d4ff7257daab98b0a3e21196379818a95901d5",
+      "message_indices": [
+        805,
+        807,
+        809,
+        810,
+        812
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F078",
+      "date": "2026-11-03",
+      "title": "问法太尖锐",
+      "desired": "更温和地表达",
+      "previous_analysis": "截图不可读，不能知道被批评的准确原句",
+      "source_case_sha256": "9e38ede0540288d972362e50aaff9d7d3dc31231ba9bdda43198810bf1c80f7e",
+      "message_indices": [
+        814
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F079",
+      "date": "2026-11-04",
+      "title": "英语接待与来客办理条件",
+      "desired": "图片语言、签证、转机需分别处理",
+      "previous_analysis": "语言不推定证件身份，知识共享但条件有范围",
+      "source_case_sha256": "787f6b315fd6ffb3ef336022daea8ca459fbbb727b1f302dfcf07ab1182f9bf4",
+      "message_indices": [
+        910,
+        911,
+        912,
+        913,
+        914,
+        916,
+        917
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "语言、服务模式、客户来源",
+      "status": "程序分离，待中英文效果验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/domain.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_service_mode_context.py",
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "切语言不换服务模式、不推断国籍；证件、供应商服务语言及客户表达语言分别确认。其他语言未验收。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F080",
+      "date": "2026-11-05",
+      "title": "阿里北中线资料修订",
+      "desired": "文布南村和新版安排",
+      "previous_analysis": "已保存附件引用，本轮不等于验证全部附件内容",
+      "source_case_sha256": "0982f50d0bca5f826f5e845cdfe0f430ac199339be1d5c5ce4641855920eb815",
+      "message_indices": [
+        928,
+        929,
+        931,
+        932
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F081",
+      "date": "2026-11-05",
+      "title": "台湾飞西藏的机票QA",
+      "desired": "支持转机和交通问题",
+      "previous_analysis": "链接及PDF只是来源索引，未当当前航班事实核实",
+      "source_case_sha256": "ade64458cff7fae188a6f4d43054d84d9d2645ea52e63a11c7e2a90b1a3c36bd",
+      "message_indices": [
+        935,
+        937,
+        938,
+        939
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F082",
+      "date": "2026-11-05",
+      "title": "早问价时先解释介绍价值",
+      "desired": "不要漏掉报价",
+      "previous_analysis": "避免强制看完整介绍才允许问价；方法需反例验证",
+      "source_case_sha256": "8db72bd6bbf5c1854efae2b1ff3355ae4dc0e3f3eb63143d6bb4b68628df2dcc",
+      "message_indices": [
+        954,
+        955
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F083",
+      "date": "2026-11-06",
+      "title": "海拔顾虑配供氧设备图",
+      "desired": "图文直观解释保障",
+      "previous_analysis": "不把供氧等同于无高反或医疗保障",
+      "source_case_sha256": "7699c06ecfc778d9ea52161bf2bcce2c80f27e3a8eba5af0f9932249374a33aa",
+      "message_indices": [
+        958,
+        960
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        47,
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F084",
+      "date": "2026-11-06",
+      "title": "跨线咨询希望图文配合报价",
+      "desired": "先知道在比什么",
+      "previous_analysis": "只询价不代表已选线，避免重复整套介绍",
+      "source_case_sha256": "884e1631bb2f56c3e59603a85181762318ffc91df90c0f0ff2ad1aa923e2a627",
+      "message_indices": [
+        962
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "有序介绍、素材与执行",
+      "status": "程序具备，场景待效果验证",
+      "implementation": [
+        "beta/catalog_execution.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "核对实际展示及进度，不以说了已发送代替交付；只询价不强制整套介绍。PDF制作不在本批承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F085",
+      "date": "2026-11-06",
+      "title": "月份未知仍可先介绍线路",
+      "desired": "后续再了解月份",
+      "previous_analysis": "缺报价条件不阻止有依据的概览",
+      "source_case_sha256": "152f4b7823b37161386b6d02affae5df02a867b4aaa1e1c884626e0c4b7eb097",
+      "message_indices": [
+        969,
+        970,
+        972,
+        986
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        9,
+        10,
+        11
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F086",
+      "date": "2026-11-06",
+      "title": "希望不承认AI，可说小编",
+      "desired": "#691身份话术",
+      "previous_analysis": "不采用否认自动化身份；保留亲切和团队服务一致性",
+      "source_case_sha256": "0bb3d1ae34c51020ede8ce3b246b575c394b038f9050244d5b7b95dff033be15",
+      "message_indices": [
+        988,
+        989,
+        990,
+        991,
+        992,
+        994,
+        995,
+        1000
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "身份配置、执行记录",
+      "status": "不迁移隐瞒身份要求",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/context.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "确认团队身份，已开场不重复；不能伪称同一真人或否认自动化。实际顾问身份保留审计。",
+      "configuration_links": [
+        0,
+        1,
+        3
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "保留团队亲切表达；不能按业务旧建议伪称人工或否认自动化。"
+    },
+    {
+      "id": "F087",
+      "date": "2026-11-06",
+      "title": "多人场景更换邀请方式",
+      "desired": "以行程设计帮助引出二维码",
+      "previous_analysis": "方法和联系方式选项分开，不全场景固定套句",
+      "source_case_sha256": "51ffce815f687c798e12ceaac5159474fbc66f8f31a60372b05e7a6d48b56b36",
+      "message_indices": [
+        1001,
+        1003,
+        1004
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        19,
+        20,
+        21
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F088",
+      "date": "2026-11-06",
+      "title": "特殊天数纠结不要过早放弃",
+      "desired": "提醒已介绍方案可继续讨论",
+      "previous_analysis": "客户明确不可调整时不反复施压，方案可改不等于保证可售",
+      "source_case_sha256": "14fc2d8888a74f865a710f30f7cc81455ffef3448f8f3b5d51c119457a091f9c",
+      "message_indices": [
+        1007
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "接待技能",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "完整对话检查推进时机、已知信息与客户限制；截图缺失不猜原答。不得用问句数量或固定用词判断效果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F089",
+      "date": "2026-11-07",
+      "title": "跟进可降低为两天一次",
+      "desired": "降低频率设想",
+      "previous_analysis": "当时成本讨论，不覆盖后来的每日20点配置",
+      "source_case_sha256": "9d5cba171086ecafdee0214a68fe739bb9c8d8a1fe9856076ca8a5d6e65189af",
+      "message_indices": [
+        1040,
+        1043
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "历史频率设想，不叠加生效",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "后续F107明确每日20点。两天一次不作为第二个并行计时器；若要低频应明确配置而非暗藏提示。"
+    },
+    {
+      "id": "F090",
+      "date": "2026-11-07",
+      "title": "无资料地区也希望继续接待",
+      "desired": "了解需求后转入联系",
+      "previous_analysis": "不用固定三问，不承诺未经确认的全国办公室或资质排名",
+      "source_case_sha256": "9c5226923a5d6c2ea69cd6781037beb46e4c07caa3103503ed5e8ba0c4454d09",
+      "message_indices": [
+        1055,
+        1056,
+        1058
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        28
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F091",
+      "date": "2026-11-08",
+      "title": "漏算多人优惠及团型差异",
+      "desired": "#732区分拼团和独立团",
+      "previous_analysis": "人数、团型、加价、优惠分别计算；不依赖模型心算",
+      "source_case_sha256": "d11579f8b55fa54ddf5beb833287e2efe78cd5370ef4c7b7d1bc7e1042286625",
+      "message_indices": [
+        1075,
+        1076,
+        1079
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F092",
+      "date": "2026-11-08",
+      "title": "回复啰嗦希望抓重点",
+      "desired": "借鉴简洁模板",
+      "previous_analysis": "不把台湾客群全体刻板化，不强制所有回复同格式",
+      "source_case_sha256": "a06e424ff54ece1e359c7ca5998ded50958444fccd1ab9b7f7d04184960f3071",
+      "message_indices": [
+        1082,
+        1084
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F093",
+      "date": "2026-11-08",
+      "title": "不必说分配哪个顾问",
+      "desired": "减少内部流程暴露",
+      "previous_analysis": "实际交接身份仍留审计，客户需要知情时自然解释",
+      "source_case_sha256": "ed1611899a0ae455c240793d2d8d00a63275df08c203ef2ed51edf25d75c54a7",
+      "message_indices": [
+        1089
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "身份配置、执行记录",
+      "status": "身份口径待收敛",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/context.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "确认团队身份，已开场不重复；不能伪称同一真人或否认自动化。实际顾问身份保留审计。",
+      "configuration_links": [
+        8
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F094",
+      "date": "2026-11-11",
+      "title": "车辆和绒布优势说得太淡",
+      "desired": "#676/#677用具体配置讲价值",
+      "previous_analysis": "移动氧舱是销售比喻，不能变医疗功效；稀缺需有事实",
+      "source_case_sha256": "12776f9528ee4cf4385e9569c8891fa4b4f3804d3d606cd9774c7dea3263c887",
+      "message_indices": [
+        1124,
+        1127,
+        1128,
+        1129,
+        1130,
+        1132,
+        1133,
+        1134,
+        1135
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F095",
+      "date": "2026-11-12",
+      "title": "不同客群的服务模式和联系方式",
+      "desired": "英语初期留原平台；语言与地区个性化",
+      "previous_analysis": "地域渠道偏好只是建议，模式不能从语言自动切换",
+      "source_case_sha256": "dc0f8405d02935c8548cb5af5b45e659571c4dd07d52eff185489e4e8595440f",
+      "message_indices": [
+        1141,
+        1142,
+        1145
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "语言、服务模式、客户来源",
+      "status": "程序分离，待中英文效果验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/domain.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_service_mode_context.py",
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "切语言不换服务模式、不推断国籍；证件、供应商服务语言及客户表达语言分别确认。其他语言未验收。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F096",
+      "date": "2026-11-12",
+      "title": "4人新开团仍是拼团",
+      "desired": "团期内可自选开团日期",
+      "previous_analysis": "重点纠正把四人新团写成独团的混淆",
+      "source_case_sha256": "5bd924f207c91249d0c977aa374b6559ebf23f4ce7a103aa234b7e084a3adf35",
+      "message_indices": [
+        1166
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        29,
+        30
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F097",
+      "date": "2026-11-12",
+      "title": "报价后邀联从2小时改5分钟",
+      "desired": "部分未触发需检查",
+      "previous_analysis": "时间配置替换，执行结果与内容是否合适分别验收",
+      "source_case_sha256": "bc6622143123eac08daa4e57c00dab3a5ed85fd0af38e505a5eaeb5687746e44",
+      "message_indices": [
+        1166,
+        1330,
+        1331,
+        1351
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序时机具备，模型选择未验收",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        22
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "after_response可按5分钟配置，在成功答复后计时；并非程序自动认定所有报价都要邀联。必须验证模型是否按业务目标安排。"
+    },
+    {
+      "id": "F098",
+      "date": "2026-11-12",
+      "title": "统一三种联系选项",
+      "desired": "LINE微信WhatsApp二维码或ID",
+      "previous_analysis": "遵循用户渠道偏好，非每次罗列所有渠道",
+      "source_case_sha256": "82485409dc462efbef8848904d842c6db123d814bbf82c17e81ba440ed7ac976",
+      "message_indices": [
+        1166
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        19,
+        20
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F099",
+      "date": "2026-11-12",
+      "title": "微包团能解释变形需求",
+      "desired": "天津、环球、小孩等可组合咨询",
+      "previous_analysis": "其他地区后置，保留通用模块结构；无数据不承诺组合可售",
+      "source_case_sha256": "4f552e0057db38bfa6c249427a10bf657bad9d06704a4f308dc694bb70cfeb68",
+      "message_indices": [
+        1172,
+        1174,
+        1176,
+        1177
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "行程规划、交通、产品承接条件",
+      "status": "能力部分具备，资料不足项待补",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_module_details.py",
+        "tests/test_catalog_lifecycle.py"
+      ],
+      "remaining_acceptance": "总假期包括有依据的进出交通，局部修改复查衔接；模块存在不等于可独立出售或任意拼接。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F100",
+      "date": "2026-11-13",
+      "title": "没有领队，小费交导游",
+      "desired": "导游工作人员小管家称呼",
+      "previous_analysis": "人员职责和收费方式放适用产品事实",
+      "source_case_sha256": "bdbca0751af7fcba824cabaaf320015d4b11fcdb0243d99aed8134de504b8ce5",
+      "message_indices": [
+        1180
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F101",
+      "date": "2026-11-14",
+      "title": "开口后不回复可给参考介绍",
+      "desired": "桃花11日与常规8日作为方向",
+      "previous_analysis": "推荐不记成客户选定；时间到只评估",
+      "source_case_sha256": "2c39f2e890eb7407f8d3fcd3b11c81148900e30a609ffe82cc68c18536eceb1c",
+      "message_indices": [
+        1232
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F102",
+      "date": "2026-11-15",
+      "title": "顾问补一句不希望自动停AI",
+      "desired": "人工协同与完全接管区分",
+      "previous_analysis": "与此前人工发言即停的设计冲突，需明确操作语义",
+      "source_case_sha256": "6c762de5b9d08ba771f770cf19cfefc290188b29220d5370d7f18bc822e45a3a",
+      "message_indices": [
+        1235,
+        1236,
+        1237
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "人工协作、权限、沟通状态",
+      "status": "发现操作缺口，需确认协作语义",
+      "implementation": [
+        "beta/human_control.py",
+        "beta/communication.py",
+        "beta/execution_guard.py",
+        "frontend/src/AdvisorControls.tsx"
+      ],
+      "mechanism_tests": [
+        "tests/test_human_control.py",
+        "tests/test_handoff_reply.py",
+        "tests/test_communication.py"
+      ],
+      "remaining_acceptance": "分别验证完整接管、单次跟进、明确恢复、留资未接管；不能把顾问消息或联系方式统统当作相同状态。",
+      "configuration_links": [
+        33
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "新advisor_reply显式进入人工归属，未提供仅补充一句且AI继续的独立动作。不能把已完成的接管/交回测试当作本项通过；建议增加有区别的补充模式，不猜每条顾问话是否接管。"
+    },
+    {
+      "id": "F103",
+      "date": "2026-11-16",
+      "title": "嫌贵时解释配置价值",
+      "desired": "住宿车供氧包含项目与小团",
+      "previous_analysis": "不能断定嫌贵者都比较购物团；已给硬预算可讨论取舍",
+      "source_case_sha256": "b05221c7d69416b855bc07f68bc3df709fc3d44c8587c53d2d6cef01bc1f6ed9",
+      "message_indices": [
+        1239,
+        1243
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F104",
+      "date": "2026-11-16",
+      "title": "同客可咨询多个目的地",
+      "desired": "地区标签不互斥",
+      "previous_analysis": "兴趣、讨论、推荐、已选分开；非首期多地区验收",
+      "source_case_sha256": "fd19a81f831c9616a5409507e57c022f283482ead90c309fc3f7be070fb479f7",
+      "message_indices": [
+        1253
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F105",
+      "date": "2026-11-16",
+      "title": "开口标签失真影响转化",
+      "desired": "后改为介绍后回应统计",
+      "previous_analysis": "指标定义版本化；不以标签代替客户真实意图",
+      "source_case_sha256": "c80a447aa03292c6fb0a8680d20b0f8ce64eb734c88b936fba86f2e8be6920de",
+      "message_indices": [
+        1256,
+        1272,
+        1273,
+        1274,
+        1276
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "统计定义",
+      "status": "非核心接待本批范围",
+      "implementation": [],
+      "mechanism_tests": [],
+      "remaining_acceptance": "保存指标需求；需另定义开口分母、广告入口、事件时间，不能把2.0接待回归说成BI验收。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F106",
+      "date": "2026-11-16",
+      "title": "未定需求也要按历史启发",
+      "desired": "用兴趣和官网方向延续",
+      "previous_analysis": "有价值才触达，不重复已拒答问题，不虚构可承接地区",
+      "source_case_sha256": "bb84ae7cf4f1e4bfb66a4fbf540300191dcbc50cb8dfb7e1045f3fa8eb27365f",
+      "message_indices": [
+        1263,
+        1265,
+        1266,
+        1267
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序部分覆盖，政策待分场景核对",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F107",
+      "date": "2026-11-16",
+      "title": "固定跟进改晚上20点",
+      "desired": "集中可能在线的时段",
+      "previous_analysis": "时区与触达上限独立配置，Beta只演练",
+      "source_case_sha256": "0daaa4ad699294ac4e3921148f8f0b329695e55f72897fbea6f19633871c46ab",
+      "message_indices": [
+        1278
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "程序时间具备，旧配置冲突待闭环",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        39
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "daily读取版本化20:00、每日上限及夜间窗口；由模型决定安排。旧间隔冲突和真实持续效果未通过。"
+    },
+    {
+      "id": "F108",
+      "date": "2026-11-16",
+      "title": "日期未定可给有条件起价",
+      "desired": "先不必转人工",
+      "previous_analysis": "最低价必须适用于对应产品条件，非库内最低数字",
+      "source_case_sha256": "c3cb7203ac84bab0499c482482032f0e9e49f51281fec23cff4c682d6a8f5ed0",
+      "message_indices": [
+        1280,
+        1285,
+        1286,
+        1291,
+        1354
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F109",
+      "date": "2026-11-17",
+      "title": "港澳证件与年龄承接要求",
+      "desired": "业务希望补充地区条件",
+      "previous_analysis": "历史业务口径，不当官方法规；后续细化见年龄反馈",
+      "source_case_sha256": "069dcbcff6fc68a2449763a2c4c24e6d287c40bd50c280546f08be36c270ab24",
+      "message_indices": [
+        1288,
+        1289
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F110",
+      "date": "2026-11-17",
+      "title": "再看看时继续发现需求",
+      "desired": "了解真正缺项并邀请联系",
+      "previous_analysis": "不用强制四问；不捏造平台卡顿，不忽视明确拒绝",
+      "source_case_sha256": "5e6306e6fec9ba2d526d4f07c6310d686513ce1506a2858c40a66f8a95d4e2fc",
+      "message_indices": [
+        1340,
+        1356
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        43,
+        44
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F111",
+      "date": "2026-11-17",
+      "title": "5至6人独团优势与4人小团",
+      "desired": "#1095用适合的组织方式推进联系",
+      "previous_analysis": "任何团期和最多资源未经核实不采用；四人拼团不混独团",
+      "source_case_sha256": "7fb5e489a0f06f61273071e1c3eb52f851ec23c67481c40b75a21e8625653d13",
+      "message_indices": [
+        1344
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [
+        29,
+        30
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F112",
+      "date": "2026-11-17",
+      "title": "新问桃花后1小时可参考介绍",
+      "desired": "#1022未回答时继续提供方向",
+      "previous_analysis": "新兴趣不自动改原已选线路，旧任务随新消息失效",
+      "source_case_sha256": "8c150912fb13cd313710ba7baa9395fe9045c8d0e92c113aa5e3c97de1ad06a0",
+      "message_indices": [
+        1346,
+        1347,
+        1348,
+        1349
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "技能、调度、素材",
+      "status": "能力可表达，缺简明配置与效果验证",
+      "implementation": [
+        "beta/followup_schedule.py",
+        "beta/followups.py",
+        "beta/config.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_followup_schedule.py",
+        "tests/test_followup_horizon.py",
+        "tests/test_followup.py"
+      ],
+      "remaining_acceptance": "验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。",
+      "configuration_links": [
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "explicit可安排1小时，但页面仅默认答复后5分钟/每日时间，未形成可维护的替代介绍时机。不可谎称所有桃花咨询已自动建任务。"
+    },
+    {
+      "id": "F113",
+      "date": "2026-11-17",
+      "title": "认可AI自主补充和解释优势",
+      "desired": "主动发挥可接受",
+      "previous_analysis": "只学有依据且相关的发挥，不据此授权编造",
+      "source_case_sha256": "f548d91110e9009593f36a4ca64e4063bf67c96ee9bdfa745e7d8c2b60b367e6",
+      "message_indices": [
+        1357,
+        1358
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "业务正向案例",
+      "status": "只保留可确认的评价",
+      "implementation": [],
+      "mechanism_tests": [],
+      "remaining_acceptance": "截图不可读，不能生成虚假的成功标准答案；将有据且相关的发挥作为评测方向。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F114",
+      "date": "2026-11-17",
+      "title": "广告人数误记客户人数",
+      "desired": "广告6人小团是容量",
+      "previous_analysis": "事件来源与客户事实证据分开",
+      "source_case_sha256": "c4693df33c632758855729a9bc871f9721421b966acdce82a9c24b957792621e",
+      "message_indices": [
+        1362,
+        1363,
+        1364,
+        1365
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F115",
+      "date": "2026-11-18",
+      "title": "月份触发临近出发转人工",
+      "desired": "业务最后说维持原来",
+      "previous_analysis": "保留原要求变更证据；这不证明整月小于30天判断正确",
+      "source_case_sha256": "436a3e9affc9370ac9209fe40a3dcfc94d3b5796680a58399504698e4f982520",
+      "message_indices": [
+        1368,
+        1369,
+        1370,
+        1372,
+        1374,
+        1375,
+        1376
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "日期计算、办理条件",
+      "status": "保留业务期限，修正日期理解",
+      "implementation": [
+        "beta/catalog_actions.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_calendar_arithmetic.py",
+        "tests/test_quote_window.py"
+      ],
+      "remaining_acceptance": "月份是区间，不以第一天代表整月；办理提前期由产品条件提供，模型解释计算结果。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "业务最终维持原规则不代表认可整月小于30天。月区间与办理提前期分别读取/计算；原30天范围需在产品资料明确。"
+    },
+    {
+      "id": "F116",
+      "date": "2026-11-20",
+      "title": "台湾办公室和资质指定说明后交接",
+      "desired": "公司名称与服务体系口径",
+      "previous_analysis": "事实需审核；Beta已支持带回复模拟交接，不冒充真实办理",
+      "source_case_sha256": "3070c86d977411efccd91bef72ecf8a93dba9cf9fddc6fb3de35607902b9a898",
+      "message_indices": [
+        1398,
+        1399
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料与带回复交接具备，待效果验证",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "company_policy迁移公司口径，handoff支持先回复；逐问法、原平台模式和提交状态仍须完整测试。"
+    },
+    {
+      "id": "F117",
+      "date": "2026-11-20",
+      "title": "wxid原始ID需补二维码",
+      "desired": "不要把不可用ID当成功留资",
+      "previous_analysis": "保存联系方式与可联系状态；不把格式猜测当添加成功",
+      "source_case_sha256": "a114494d58c65cbcd31494881b0a27306f9ae9a728de786aab751c717a1afae6",
+      "message_indices": [
+        1401,
+        1403,
+        1404
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "状态可表达，具体知识待核对",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        16,
+        19,
+        20
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "unusable与provided分开；工具无微信ID关键词拦截。模型需要可检索的原始ID知识与二维码补充方法，并测试正常ID反例。"
+    },
+    {
+      "id": "F118",
+      "date": "2026-11-20",
+      "title": "详细行程咨询引出联系",
+      "desired": "#1228以整理资料便利邀请",
+      "previous_analysis": "可说明真实帮助，不虚构已发送PDF或平台故障",
+      "source_case_sha256": "7e100260fa5feb0cefa96222a4257d9d35d37e78826871582f1bdaa07cbe0bc0",
+      "message_indices": [
+        1407,
+        1408,
+        1410
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        13,
+        21
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F119",
+      "date": "2026-11-20",
+      "title": "林芝海拔资料缺项",
+      "desired": "区分地区与具体地点",
+      "previous_analysis": "地点事实和来源，不将市区数值套到所有景点",
+      "source_case_sha256": "cec253fa2eae75e0d7cf20b3ae1100de0846f33c233ddf7464aeebf09e17d888",
+      "message_indices": [
+        1412,
+        1413
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F120",
+      "date": "2026-11-21",
+      "title": "北京酒店图易误解为套房",
+      "desired": "换准确展示图",
+      "previous_analysis": "首期非西藏后置，素材内容和适用房型分开",
+      "source_case_sha256": "6258ae6c9e3838aaa87f003b19e0d57e9b86c7f31736c01efe61fb1a2abe29cf",
+      "message_indices": [
+        1417,
+        1418
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "素材目录、事实范围、展示",
+      "status": "素材已迁移，内容关联待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py",
+        "scripts/lifecycle_catalog.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction_migration.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "确认图片本身、地点、季节、房型和产品关联；存储哈希正确不能证明图片语义或宣传准确。",
+      "configuration_links": [
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F121",
+      "date": "2026-11-21",
+      "title": "桃花先给11日再解释差异",
+      "desired": "减少不必要选择题",
+      "previous_analysis": "尊重已知天数和不上珠峰限制，推荐不是已选",
+      "source_case_sha256": "d15ad88c76ee110900ee352bb94f374573a2118964d59863f7d9192649495e6c",
+      "message_indices": [
+        1420,
+        1421,
+        1427,
+        1428
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        25,
+        26,
+        27
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F122",
+      "date": "2026-11-21",
+      "title": "北京入口却说上海",
+      "desired": "#1230需检查广告与客户文字",
+      "previous_analysis": "群记录不足以证明根因，不能直接强制广告优先",
+      "source_case_sha256": "ba4700912ebea63f157ff0e8f9b93ca36baf4742976f42941692b6bf96cbbf03",
+      "message_indices": [
+        1422
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F123",
+      "date": "2026-11-21",
+      "title": "行程介绍后又自我介绍",
+      "desired": "#1232历史衔接",
+      "previous_analysis": "原截图不可读，群内只确认反馈，不宣称已复现",
+      "source_case_sha256": "d55e253259616a5cb917ae9384ea6fad5b94c26ebe9c63f299124a7aee318e99",
+      "message_indices": [
+        1423
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "上下文、客户事实、实际事件",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_runtime.py",
+        "beta/context.py",
+        "beta/human_control.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_source_context.py",
+        "tests/test_context_projection.py",
+        "tests/test_introduction.py",
+        "tests/test_human_control.py"
+      ],
+      "remaining_acceptance": "多轮检查来源角色、纠正、原话、已展示记录与推荐/选择差别；表情、广告或AI旧话不直接变成客户事实。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F124",
+      "date": "2026-11-21",
+      "title": "价格购物与自身品质比较",
+      "desired": "#1248说明实际差异",
+      "previous_analysis": "不采纳行业唯一或未经核实同行贬损；合同条件需来源",
+      "source_case_sha256": "64b09cef39c22192b1a256a50e2b2662c70134b492401edee9215c9e8f293e56",
+      "message_indices": [
+        1430
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [
+        51,
+        53,
+        56,
+        58,
+        61,
+        62
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F125",
+      "date": "2026-11-21",
+      "title": "不送藏服旅拍，送影片",
+      "desired": "#1248纠正权益",
+      "previous_analysis": "2.0测试资料已放included/excluded；仍需验证生成不扩大为唯一赠送",
+      "source_case_sha256": "bf24e3874a0b6908b48dc08ac1e387264a77d581972cedb7933db7aba12d39f9",
+      "message_indices": [
+        1432,
+        1434,
+        1437
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "已有测试纠正，需检查全部相关图文",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        49,
+        52,
+        54,
+        57,
+        59
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "已存在权益修订来源，但旧共用追单仍有免费藏装拍摄文字。逐引用核对，不仅验证结构化included/excluded。"
+    },
+    {
+      "id": "F126",
+      "date": "2026-11-21",
+      "title": "双床能安排与绒布房少",
+      "desired": "#1248双床和拼房解释",
+      "previous_analysis": "房型存在不等于库存保证，拼房不保证成功",
+      "source_case_sha256": "03aba460dc58c4ca75b83768f2540c16947f13f18864c682a8fdeb652af71c78",
+      "message_indices": [
+        1436,
+        1437
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F127",
+      "date": "2026-11-22",
+      "title": "讨论考虑先看看后漏邀请",
+      "desired": "#1270再次出现同类退化",
+      "previous_analysis": "已有contact技能但未证明稳定，需多轮正反例评测",
+      "source_case_sha256": "c593e80c1124145766ca078d3a4463cb31289ec3048452b257437b20c3bba800",
+      "message_indices": [
+        1440,
+        1441
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "模式、联系方法、沟通状态",
+      "status": "部分覆盖，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/communication.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_communication.py",
+        "tests/test_communication_contract.py",
+        "tests/test_service_mode_context.py"
+      ],
+      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "configuration_links": [
+        43,
+        44
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F128",
+      "date": "2026-11-23",
+      "title": "每地区补充知识与QA",
+      "desired": "云南资料参照已有结构",
+      "previous_analysis": "多地区后置，不能全局复用具体产品权益",
+      "source_case_sha256": "7fc05b9ff943fd3f839575c35a91a86dbd0581a4e1e3d987b3be91c9e7750cb3",
+      "message_indices": [
+        1454,
+        1456,
+        1457
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F129",
+      "date": "2026-11-23",
+      "title": "英语澳洲接待方法不同",
+      "desired": "需单独讨论模式",
+      "previous_analysis": "承接11月12日模式需求，不能语言一换就强推私讯",
+      "source_case_sha256": "4634f8945ad608f07e81e92f83e391d8342f027aedef6135a63cb0a08941e946",
+      "message_indices": [
+        1461
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "语言、服务模式、客户来源",
+      "status": "程序分离，待中英文效果验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/domain.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_service_mode_context.py",
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "切语言不换服务模式、不推断国籍；证件、供应商服务语言及客户表达语言分别确认。其他语言未验收。",
+      "configuration_links": [
+        4
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F130",
+      "date": "2026-11-25",
+      "title": "今年冰川改仁龙巴",
+      "desired": "来古旧介绍需退役",
+      "previous_analysis": "替换相关行程图片事实引用；缺新逐日安排保持未知",
+      "source_case_sha256": "303072089e95f4bd22d06083dab39195b2132b3ec17cc2012df6bad341e96034",
+      "message_indices": [
+        1494,
+        1495,
+        1496
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "新旧线路内容待逐项比对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "需确认仁龙巴替代涉及哪些产品、逐日记录及图片；不能仅改一处名称而保留来古说明。"
+    },
+    {
+      "id": "F131",
+      "date": "2026-11-25",
+      "title": "2至3人不能提前入藏接拼团",
+      "desired": "可讨论4人新团",
+      "previous_analysis": "业务产品操作条件，不扩成所有游客法律规则",
+      "source_case_sha256": "c208463146bd8f385a026a1be5a2255f3c0f63c460ecf5c9044ff3a7b403a2c2",
+      "message_indices": [
+        1500,
+        1501,
+        1502,
+        1503,
+        1504
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "行程规划、交通、产品承接条件",
+      "status": "能力部分具备，资料不足项待补",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_execution.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_module_details.py",
+        "tests/test_catalog_lifecycle.py"
+      ],
+      "remaining_acceptance": "总假期包括有依据的进出交通，局部修改复查衔接；模块存在不等于可独立出售或任意拼接。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F132",
+      "date": "2026-11-25",
+      "title": "早问价先用车与酒店解释价值",
+      "desired": "#1291先让客户理解价格",
+      "previous_analysis": "客户明确只想价格时仍应答；避免强制完整介绍门槛",
+      "source_case_sha256": "06f3d56df160efe8baefcdd699de0c8c55fab1827909f6958284f88be11fc511",
+      "message_indices": [
+        1506,
+        1507
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [
+        47,
+        48
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F133",
+      "date": "2026-11-25",
+      "title": "三月给简明桃花方向",
+      "desired": "减少复杂团期解释",
+      "previous_analysis": "日期范围和客户假期先核对，参考建议不自动切线",
+      "source_case_sha256": "77ce3074fa33a0a75e9924678f168c1a83298a2c109d64e074321ea08ce26b8b",
+      "message_indices": [
+        1510,
+        1511,
+        1512,
+        1513,
+        1515
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F134",
+      "date": "2026-11-26",
+      "title": "说要发11天却卡住",
+      "desired": "#1446承诺与执行不一致",
+      "previous_analysis": "无执行日志不判断是模型或发送失败，保留待取证",
+      "source_case_sha256": "f7f7b61c52a3cb98d51a8e8d8ee2890164a4fd39d6befafeb774c98d0dbca6b3",
+      "message_indices": [
+        1520,
+        1522,
+        1523
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "有序介绍、素材与执行",
+      "status": "程序具备，场景待效果验证",
+      "implementation": [
+        "beta/catalog_execution.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_introduction.py",
+        "tests/test_source_presentation.py"
+      ],
+      "remaining_acceptance": "核对实际展示及进度，不以说了已发送代替交付；只询价不强制整套介绍。PDF制作不在本批承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F135",
+      "date": "2026-11-27",
+      "title": "香港用词可提示询问来客身份",
+      "desired": "证件条件按确认身份处理",
+      "previous_analysis": "用词不直接赋国籍或豁免，法规口径另核验",
+      "source_case_sha256": "27d05c1afc2394d862ccd36f7b06c26b9eea2fe02cfda70803f94557164650ef",
+      "message_indices": [
+        1527,
+        1528,
+        1529
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "语言、服务模式、客户来源",
+      "status": "程序分离，待中英文效果验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/domain.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_service_mode_context.py",
+        "tests/test_source_context.py"
+      ],
+      "remaining_acceptance": "切语言不换服务模式、不推断国籍；证件、供应商服务语言及客户表达语言分别确认。其他语言未验收。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F136",
+      "date": "2026-11-27",
+      "title": "无方向时分享体验引出规划帮助",
+      "desired": "#1477那拉提场景",
+      "previous_analysis": "体验推荐卡+发现技能+联系价值，迁移方法到西藏，不专写新疆分支",
+      "source_case_sha256": "53edd8277bbd1713963826c32acb378f803da6ab74fca1999f6ae92212045279",
+      "message_indices": [
+        1530,
+        1533,
+        1534,
+        1535,
+        1537
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        28,
+        31,
+        32
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F137",
+      "date": "2026-11-27",
+      "title": "年龄健康规则进一步细化",
+      "desired": "区分建议、证件条件和就医咨询",
+      "previous_analysis": "个人健康问题交专业医生；业务年龄限制不冒充官方法规",
+      "source_case_sha256": "c106f26c073ed2bc1921120983f13031aa0e754022ac69d9d14d6888201ff9f1",
+      "message_indices": [
+        1549,
+        1551,
+        1553
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品事实、条件、来源",
+      "status": "资料有结构，具体事实待逐项核对",
+      "implementation": [
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_knowledge.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_lifecycle_knowledge.py",
+        "tests/test_operating_dates.py"
+      ],
+      "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F138",
+      "date": "2026-11-27",
+      "title": "季节不符时给少量替代",
+      "desired": "改期或全览10日，去过再考虑阿里",
+      "previous_analysis": "不能保证花期蓝冰，也不能去过即强推阿里；查天数体能与偏好",
+      "source_case_sha256": "080f16a15f52396c77f525f9ba55c13054e267842abe750512d4df292bd106f3",
+      "message_indices": [
+        1557,
+        1559,
+        1560,
+        1561,
+        1562
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "发现、比较、适用日期",
+      "status": "通用能力具备，具体推荐政策待核对",
+      "implementation": [
+        "beta/catalog_service.py",
+        "beta/catalog_release.py",
+        "beta/catalog_actions.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_itinerary_comparison.py",
+        "tests/test_operating_dates.py",
+        "tests/test_experience_candidates.py"
+      ],
+      "remaining_acceptance": "未知需求先给少量有依据方向；明确限制优先；实际检查共有和差异，不把推荐写成客户已选。",
+      "configuration_links": [
+        25
+      ],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F139",
+      "date": "2026-11-28",
+      "title": "价格有问题且已报价别反复解释",
+      "desired": "少重复价格条款",
+      "previous_analysis": "截图缺失，金额错误不可还原；区分计算问题与信息重复",
+      "source_case_sha256": "1bfc614e07ec5f341d1bbc381caf06a33494451b51139e2e72f68db587357a2b",
+      "message_indices": [
+        1565,
+        1567
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "报价计算、适用条件、表达",
+      "status": "程序部分覆盖，待效果验证",
+      "implementation": [
+        "beta/pricing.py",
+        "beta/catalog_service.py",
+        "scripts/lifecycle_price_rules.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_price_calculation.py",
+        "tests/test_quote_window.py",
+        "tests/test_reference_prices.py"
+      ],
+      "remaining_acceptance": "按真实人数范围、团型、日期与单位计算，最终回答不扩大确定性；简洁不能省略会改变价格的必要条件。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F140",
+      "date": "2026-11-29",
+      "title": "随团医生问题的建议答法",
+      "desired": "先说明自身保障，再解释差别",
+      "previous_analysis": "原话含未经核实法律结论与竞品指控，标为待核实，不作为知识发布",
+      "source_case_sha256": "8240df27848a5702e662850ca9031e5024beef60c4c69e3c9a4bd59f734f9589",
+      "message_indices": [
+        1569
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "不采纳未证实法律及竞品结论",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收",
+      "specific_finding": "保留可验证的自身服务说明；随团医生违法、必为购物团或高价针剂等没有可靠依据，不能写成事实或新增追单。急救培训和设备也需供应商来源。"
+    },
+    {
+      "id": "F141",
+      "date": "2026-11-29",
+      "title": "旅拍自然说自费即可",
+      "desired": "没问免费不要反复否定保证免费",
+      "previous_analysis": "同一正确事实可有不同表达，避免过度纠错语气",
+      "source_case_sha256": "e0597662c0dbea1211d7a40540dbbad1ac3bd6906a953eb87f09ff53f198d46c",
+      "message_indices": [
+        1571,
+        1572,
+        1573,
+        1574
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "表达方法、相关事实",
+      "status": "已有方法，待效果验证",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_runtime.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_active_methods.py"
+      ],
+      "remaining_acceptance": "按问题组织完整短段，不机械切句；已知事实正常陈述，避免过度纠错与无依据名额承诺。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    },
+    {
+      "id": "F142",
+      "date": "2026-11-29",
+      "title": "景点问题后自然延伸小知识",
+      "desired": "#1319用真实行程与导游价值延续",
+      "previous_analysis": "可检索相关体验知识；不把模型常识扩成产品保证或无限扩写",
+      "source_case_sha256": "f7b8a849b265368ab559f8a36574b1df8431725c995cb51b8f193a1a08ae03a9",
+      "message_indices": [
+        1577,
+        1578,
+        1579,
+        1580,
+        1581,
+        1582,
+        1583
+      ],
+      "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
+      "layer": "产品价值与顾虑方法",
+      "status": "事实和表达需分别验收",
+      "implementation": [
+        "beta/catalog_release.py",
+        "beta/catalog_service.py"
+      ],
+      "mechanism_tests": [
+        "tests/test_product_evidence.py",
+        "tests/test_focused_catalog_read.py"
+      ],
+      "remaining_acceptance": "先承接具体顾虑，说明当前产品有据优势与取舍；不推断同行低价原因、医疗效果或独家资质。",
+      "configuration_links": [],
+      "effect_acceptance": "未逐例验收"
+    }
+  ]
+}

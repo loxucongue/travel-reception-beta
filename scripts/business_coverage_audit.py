@@ -65,7 +65,8 @@ def build():
         'scope':'2026-12-02冻结配置的92项人工分类。不是今天线上重采样，也不代表全部业务反馈。',
         'test_semantics':'related_tests只定位相关机制；未逐条运行原场景前不能解释为该业务效果已通过。',
         'historical_feedback':{'path':'docs/business-feedback-20261129/feedback-register.json','cases':142,
-                               'status':'另一个历史集合，逐例交叉映射尚未完成；截图缺口保留。'},
+                               'status':'142项归属及配置关联已完成，逐例效果未验收；截图缺口保留。',
+                               'coverage_report':'docs/flash-hardening-20261205/historical-feedback-coverage.json'},
         'additional_requirement':{'name':'最后客户消息起七天停止主动跟进','source':'1.0 reception_v3/followup_window.py及既有业务约定',
           'status':'已补程序边界；未进行新的Flash效果调用','tests':['tests/test_followup_horizon.py'],
           'note':'调度许可期限，不代表渠道保证可发送；原平台答疑不受该主动跟进期限阻断。'},
@@ -82,7 +83,7 @@ if __name__=='__main__':
         rows.append('<tr>'+''.join('<td>'+html.escape(c).replace('\n','<br>')+'</td>' for c in cells)+'</tr>')
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>1.0业务要求覆盖审计</title>
     <style>body{font:15px/1.7 system-ui;margin:28px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}</style>
-    <h1>1.0业务要求覆盖审计 · 2026-12-05</h1><p>92项冻结配置逐项分类。实现引用和相关测试是核对入口，不能替代真实Flash效果验收。历史142项反馈的逐例映射仍未完成。</p>
+    <h1>1.0业务要求覆盖审计 · 2026-12-05</h1><p>92项冻结配置逐项分类。实现引用和相关测试是核对入口，不能替代真实Flash效果验收。<a href="historical-feedback-coverage.html">历史142项反馈</a>已逐项映射归属和相关配置，效果仍未逐例验收。</p>
     <p>答复后延迟、每日时间和顾问回复后单次跟进已有配置和执行测试，模型效果仍待验收。主要缺口：旧间隔冲突，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
     <p>旧配置不直接成为运行规则。本报告不修改正式接待，也不批准任何未确认业务承诺。</p>
     <table><tr><th>序号</th><th>来源</th><th>状态</th><th>归属</th><th>处理判断</th><th>代码及相关测试</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
