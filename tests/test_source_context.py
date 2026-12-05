@@ -105,6 +105,18 @@ def test_large_comparison_preserves_whole_summary_and_explicit_reload_not_false_
         assert small['omitted_reload_if_needed'][0]['source_call_id']==call.id
 
 
+def test_successful_tool_metadata_survives_omission_and_ignores_failed_old_other_session(env):
+    with env[1]() as db:
+        for name,status,release,owner in [('calculate_dates','success','fixed','s'),
+            ('quote','technical_failure','fixed','s'),('compare_options','success','old','s'),
+            ('present','success','fixed','another')]:
+            put(db,'tool',{'name':name,'arguments':{},'release_digest':release,
+                'result':{'status':status,'text':'large '*1000}},owner=owner)
+        result=source_context(db,'s',{'digest':'fixed'},max_chars=1)
+        assert result['successful_tools']==['calculate_dates']
+        assert not result['sources']
+
+
 def test_method_selection_restores_frozen_body_without_eviction_by_raw_size(env):
     from beta.catalog_release import compile_catalog_release, default_configuration
     from beta.catalog_runtime import system_context

@@ -53,3 +53,22 @@ def test_disabled_capability_removes_replacement_and_conflicting_overrides_fail(
     p=change().model_copy(update={'route_ids':['r']})
     with pytest.raises(ValueError):compile_improvement(original,p,'a','c',mode='sales')
     with pytest.raises(ValueError):compile_improvement(original,change(method_operation='retire'),'a','c',mode='sales')
+
+
+def test_tool_activation_uses_mode_override_and_current_permission():
+    from test_scoped_rules import rule
+    original=base()
+    p=change().model_copy(update={'replaces_methods':['planning']})
+    result=compile_improvement(original,p,'a','tool-method',mode='sales')
+    ctx={'retrieved_evidence':{'release_digest':result['digest'],'sources':[],
+                               'successful_tools':['calculate_dates']}}
+    methods,_=system_context(result,'sales',ctx)
+    assert next(m for m in methods if m['name']=='planning')['instructions']==p.proposed_text
+    methods,_=system_context(result,'platform',ctx)
+    assert next(m for m in methods if m['name']=='planning')['instructions']==original['config']['skills']['planning']['instructions']
+    graph=deepcopy(result['catalog'])
+    graph['rules'].append(rule(key='tool:load_skill',kind='permission',value=False,
+                              scope={'service_modes':['sales']}).model_dump(mode='json'))
+    denied=compile_catalog_release(result['config'],graph,trial=True)
+    ctx['retrieved_evidence']['release_digest']=denied['digest']
+    assert not system_context(denied,'sales',ctx)[0]

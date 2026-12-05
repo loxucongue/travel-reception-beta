@@ -32,6 +32,7 @@ class SkillDefinition(BaseModel):
     model_config = ConfigDict(extra='forbid')
     summary: str = Field(min_length=1, max_length=600)
     instructions: str = Field(min_length=1)
+    activation_tools: list[str] = Field(default_factory=list)
 
 
 class ReceptionConfiguration(BaseModel):
@@ -55,6 +56,8 @@ class ReceptionConfiguration(BaseModel):
         if len(self.tools)!=len(set(self.tools)) or set(self.tools)-CONTRACTS.keys(): raise ValueError('Invalid tools')
         if set(self.skill_requirements)-self.skills.keys(): raise ValueError('Requirements reference absent skill')
         if any(set(v)-CONTRACTS.keys() for v in self.skill_requirements.values()): raise ValueError('Unknown skill capability')
+        if any(set(s.activation_tools)-CONTRACTS.keys() for s in self.skills.values()):
+            raise ValueError('Unknown method activation tool')
         return self
 
 
@@ -101,6 +104,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     cfg['scoped_methods']={k:v for k,v in cfg['scoped_methods'].items()
         if not v['replaces_skill'] or v['replaces_skill'] in cfg['skills']}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
+    for skill in cfg['skills'].values():
+        skill['activation_tools']=[tool for tool in dict.fromkeys(skill['activation_tools']) if tool in cfg['tools']]
     for mode in cfg['modes'].values():
         mode['core_skills']=[name for name in dict.fromkeys(mode['core_skills']) if name in cfg['skills']]
     if not trial:
@@ -143,7 +148,7 @@ def default_configuration(catalog_id):
         'contact': 'For sales conversations: earn permission for continued advisor contact by connecting an invitation to useful next-step help, while respecting previous invitations and refusals.',
         'discovery': 'Find options that fit, including alternatives when a discussed route cannot meet the guest constraints. Search and inspect alternatives before asking the guest to abandon those constraints.',
         'comparison': 'For comparing options: verify shared features and meaningful differences for the specific products and the guest priorities.',
-        'planning': 'For creating or changing a reference trip: preserve constraints, inspect modules and identify unverified connections.',
+        'planning': 'For date feasibility, local versus door-to-door duration, leave estimates, or changing a reference trip: distinguish computed dates from unverified transport and personal calendars.',
         'consultation': 'For addressing questions, hesitation or next steps: use known needs and respect communication preferences and service mode.'}
 
     cfg = ReceptionConfiguration(name='旅游接待2.0 · 演练',catalog_id=catalog_id,
@@ -160,4 +165,8 @@ def default_configuration(catalog_id):
             'consultation':'Decide what this turn needs to help the guest take the next useful step. Answer that point first; a brief acknowledgement can stand alone. Expand for a requested explanation, comparison or itinerary. Keep previously delivered details in context rather than reciting another full quote or calendar when only one need changed. Reconcile needs from customer statements: preserve uncertainty, ranges and corrections, and save them with update_trip before claiming they are recorded. Use the message actually supplying the information. A short acknowledgement is not confirmation of all your earlier suggestions; clarify only when its ambiguity changes the next action. Your old replies are communication history, not customer evidence or product truth. Use relevant catalogue and calculation tools as part of answering without asking permission to look things up. When a constraint rules out an option, inspect alternatives and explain a supported trade-off. Explain retrieved facts within their product scope and computations within their stated assumptions. Unknown or omitted information is not exclusion. Conditional prices remain conditional; data gaps can remain specific unknowns while useful advice continues. Choose the next step from the conversation and actual prior actions. Reuse shown material; consult previous invitations and preferences before making another offer. A missing detail alone does not require handoff: use it for a customer request or applicable policy, and distinguish the recorded request from completed external contact. Read original history when earlier context is needed.'}.items()},
         skill_requirements={'introduction':['read_catalog','present'],'discovery':['search_catalog'],'comparison':['compare_options'],
                             'planning':['revise_plan','check_plan','read_catalog']}).model_dump(mode='json')
+    for name,tools in {'discovery':['search_catalog'],'comparison':['compare_options'],
+                       'planning':['calculate_dates','revise_plan','check_plan'],
+                       'introduction':['present']}.items():
+        cfg['skills'][name]['activation_tools']=tools
     return cfg

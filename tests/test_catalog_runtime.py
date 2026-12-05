@@ -92,9 +92,10 @@ def test_full_new_runtime_search_read_and_sourced_reply(tmp_path, monkeypatch):
                 yield {'type':'tool','id':'b','name':'read_catalog','arguments':json.dumps({'ids':['grassland']})}
             else:
                 assert any(m.get('content')=='Let me check the available options.' and m.get('tool_calls') for m in messages)
+                assert snapshot['config']['skills']['discovery']['instructions'] in system
                 yield {'type':'text','text':'We can explore this grassland option.'}
     asyncio.run(reception(sessions,'job',Model))
-    assert sorted(reads)==['load_skill','read_catalog','search_catalog']
+    assert sorted(name for name in reads if name!='load_skill')==['read_catalog','search_catalog']
     with sessions() as db:
         job=db.get(Job,'job')
         assert job.status=='completed'

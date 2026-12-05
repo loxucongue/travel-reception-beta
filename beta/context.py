@@ -125,4 +125,10 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         else:
             omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,
                 'reason':'context_capacity; repeat a focused source query when needed'})
-    return {'release_digest':snapshot['digest'],'sources':entries,'omitted_reload_if_needed':omitted}
+    # Selection metadata comes from recorded executions, not product text.
+    # Keep it even when the large data result did not fit the context budget.
+    successful_tools=sorted({row.payload['name'] for row in rows
+        if row.payload.get('release_digest')==snapshot['digest']
+        and row.payload.get('result',{}).get('status')=='success'})
+    return {'release_digest':snapshot['digest'],'sources':entries,'omitted_reload_if_needed':omitted,
+            'successful_tools':successful_tools}
