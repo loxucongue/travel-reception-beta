@@ -298,6 +298,13 @@ class CatalogService:
     def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), supplements=None):
         result=self._quote(product_id,departure,party_size,children,group_type,departure_window,
                            verified_acknowledgements=verified_acknowledgements)
+        # A completed lookup with no applicable offer is not a price band or
+        # dated fare. Keep the gaps and acknowledgement path, but describe the
+        # actual calculation outcome rather than merely the query shape.
+        if 'quote_kind' in result and not any(result.get(key) for key in (
+                'offers', 'references', 'conditional_offers', 'conditional_references')):
+            result={**result,'quote_kind':'unpriced',
+                'interpretation':'No applicable fare or reference was returned for this requested party and conditions. No party total or adult/child component has been quoted. The recorded gaps concern fare applicability, not just an amount to add to a previously quoted different party. Read missing_details and customer_prerequisites for what remains unresolved. Product inclusions remain descriptive facts, not a calculated price for this party.'}
         if supplements:
             from beta.supplement_quotes import supplement_scenarios
             result={**result,'supplement_scenarios':supplement_scenarios(

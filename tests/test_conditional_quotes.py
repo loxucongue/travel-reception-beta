@@ -38,6 +38,21 @@ def test_known_children_and_party_constraints_cannot_use_adult_reference():
     assert not call(graph(), group_type='private')['conditional_references']
 
 
+def test_empty_quote_is_unpriced_for_exact_and_conditional_queries():
+    for query in ({'party_size':3,'children':1},
+                  {'party_size':3,'children':1,'group_type':'shared'},
+                  {'party_size':7}, {'group_type':'private'}):
+        result=call(graph(),**query)
+        assert result['quote_kind']=='unpriced'
+        assert result['status']=='insufficient_data'
+        assert not any(result.get(key) for key in
+            ('offers','references','conditional_offers','conditional_references'))
+        assert result['missing_details']
+    # This is outcome metadata, not a ban on useful conditional prices.
+    assert call(graph())['quote_kind']=='conditional_price_bands'
+    assert call(graph(),party_size=2,children=0,group_type='shared')['quote_kind']=='unconfirmed_reference'
+
+
 def test_conditional_missing_business_data_keeps_reason_separate_from_customer_inputs():
     absent=call(graph(),party_size=5,group_type='private')
     assert absent['unresolved_customer_inputs']==['children']

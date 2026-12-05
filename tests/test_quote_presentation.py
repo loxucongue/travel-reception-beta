@@ -33,6 +33,7 @@ def test_exact_source_numbers_conditions_and_unpriced_party(quoted):
     missing=query(quoted,children=1,id='family')
     shown=show(quoted,'family','family-display',display_language='en')
     assert shown['quotation']==missing
+    assert shown['quotation']['quote_kind']=='unpriced'
     assert not shown['quotation']['references'] and not shown['quotation']['offers']
     assert shown['display_language']=='en' and 'child_price' in shown['quotation']['missing']
 
