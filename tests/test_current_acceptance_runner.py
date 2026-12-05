@@ -43,7 +43,7 @@ def setup(tmp_path,monkeypatch):
             assert job.payload['critical_repeats']==3
             calls.append(jid);job.status='paused';job.result={'synthetic_pause':True};db.commit()
     monkeypatch.setattr('beta.evaluation.evaluate',evaluate)
-    args=argparse.Namespace(run=False,resume=None,thinking='disabled',budget_file=budget_file)
+    args=argparse.Namespace(run=False,resume=None,thinking='disabled',judge_thinking='disabled',temperature=None,budget_file=budget_file)
     yield tmp_path,sessions,calls,args,graph
     engine.dispose()
 

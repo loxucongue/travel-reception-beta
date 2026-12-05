@@ -124,7 +124,8 @@ async def run(args):
     suite=final_suite(graph)
     budget=budget_state(args.budget_file)
     manifest={'kind':'current-catalogue-final-acceptance','authorized_model':'deepseek-flash',
-        'thinking':args.thinking,'catalogue_digest':digest(graph.model_dump(mode='json')),
+        'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,
+        'catalogue_digest':digest(graph.model_dump(mode='json')),
         'suite_digest':digest(suite),'runtime':fingerprint(),'budget':budget,
         'independent_scenarios':sum(not c.get('variant') for c in suite),
         'runs':sum(3 if c['critical'] else 1 for c in suite),
@@ -147,15 +148,21 @@ async def run(args):
     profiles=json.loads(os.environ['MODEL_PROFILES'])
     flash=profiles['flash'];require_authorized_model(flash)
     flash['thinking']=args.thinking
+    if args.thinking=='enabled':flash['reasoning_effort']='low'
+    from beta.providers import sampling_temperature
+    sampling_temperature({'temperature':args.temperature})
+    flash['temperature']=args.temperature
     flash['cumulative_task_ceiling_cny']=budget['ceiling_cny']
-    os.environ['MODEL_PROFILES']=json.dumps({'flash':flash,'judge':{**flash,'thinking':'disabled'}})
+    judge={**flash,'thinking':args.judge_thinking}
+    if args.judge_thinking=='enabled':judge['reasoning_effort']='low'
+    os.environ['MODEL_PROFILES']=json.dumps({'flash':flash,'judge':judge})
     cfg=default_configuration('current-final-acceptance');cfg['provider']='flash'
     snapshot=compile_catalog_release(cfg,graph,trial=True)
     if args.resume:
         if len(args.resume)!=32 or any(c not in '0123456789abcdef' for c in args.resume):
             raise ValueError('Invalid evaluation ID')
         receipt=json.loads((output/(args.resume+'.json')).read_text(encoding='utf8'))
-        for key in ('catalogue_digest','suite_digest','runtime','thinking'):
+        for key in ('catalogue_digest','suite_digest','runtime','thinking','judge_thinking','temperature'):
             if receipt[key]!=manifest[key]:raise ValueError('Candidate or matrix changed; create a new evaluation')
         if receipt['model_spec']!=snapshot['model_spec'] or receipt['judge_model_spec']!=public_profile('judge'):
             raise ValueError('Model settings changed; create a new evaluation')
@@ -198,5 +205,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Current nine-route Flash acceptance; dry run by default')
     parser.add_argument('--run',action='store_true');parser.add_argument('--resume')
     parser.add_argument('--thinking',choices=['enabled','disabled'],default='disabled')
+    parser.add_argument('--judge-thinking',choices=['enabled','disabled'],default='disabled')
+    parser.add_argument('--temperature',type=float,default=None)
     parser.add_argument('--budget-file',type=Path,default=ROOT/'private/lifecycle-budget-20261204.json')
     asyncio.run(run(parser.parse_args()))

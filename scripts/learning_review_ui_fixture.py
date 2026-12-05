@@ -32,7 +32,7 @@ with sessions() as db:
     proposal=Improvement(category='retrieval',title='隔离验收：比较资料检索方法',
         explanation='合成回放显示只查询一方；先检验查询方法，不修改产品事实。',change_type='skill',
         proposed_text='比较时查阅各候选在客户关心维度的资料，明确已知差异和未知项。',
-        source_event_ids=[user.id,answer.id],scope=[],route_ids=[],uncertainties=[],validation_variants=[
+        source_event_ids=[user.id,answer.id],scope=[],route_ids=[],replaces_methods=['comparison'],uncertainties=[],validation_variants=[
             {'kind':'paraphrase','turns':['住宿有什么不同？'],'rubric':'比较同一维度证据'},
             {'kind':'counterexample','turns':['只介绍第一条住宿'],'rubric':'局部问题不强制查询所有线路'}])
     put(db,'candidate',{'proposal':proposal.model_dump(),'status':'review_required'},
