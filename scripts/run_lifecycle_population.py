@@ -81,6 +81,8 @@ async def main():
     parser.add_argument('--thinking',choices=['disabled','low','high'],default='disabled')
     parser.add_argument('--temperature',type=float,default=None)
     parser.add_argument('--judge-thinking',choices=['disabled','low'],default='disabled')
+    parser.add_argument('--max-output-tokens',type=int)
+    parser.add_argument('--turn-timeout',type=int)
     parser.add_argument('--provider',choices=['flash'],default='flash')
     parser.add_argument('--budget-file',default='private/lifecycle-budget-20261204.json')
     parser.add_argument('--critical-repeats',type=int,choices=[1,3],default=1)
@@ -100,6 +102,12 @@ async def main():
     profiles[args.provider]['thinking']='disabled' if args.thinking=='disabled' else 'enabled'
     if args.thinking!='disabled':profiles[args.provider]['reasoning_effort']=args.thinking
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
+    cfg=default_configuration('production-lifecycle-trial');cfg['provider']=args.provider
+    from beta.config import Policy
+    policy=dict(cfg['policy'])
+    if args.max_output_tokens is not None:policy['max_output_tokens']=args.max_output_tokens
+    if args.turn_timeout is not None:policy['timeout_seconds']=args.turn_timeout
+    cfg['policy']=Policy.model_validate(policy).model_dump(mode='json')
     if args.only:
         suite=[case for case in suite if case['source_conversation_id'] in args.only]
         if {case['source_conversation_id'] for case in suite}!=set(args.only):raise ValueError('Unknown source conversation')
@@ -128,7 +136,7 @@ async def main():
     manifest={'population':source['inventory'],'selected_cases':len(suite),
               'selected_turns':sum(len(c['turns']) for c in suite),'task_ceiling':ceiling,
               'case_ids':[c['id'] for c in suite],'excluded_previously_recorded':sorted(set(excluded)),
-              'runtime':runtime_fingerprint(),'provider':args.provider,'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
+              'runtime':runtime_fingerprint(),'execution_policy':cfg['policy'],'provider':args.provider,'thinking':args.thinking,'judge_thinking':args.judge_thinking,'temperature':args.temperature,'critical_repeats':args.critical_repeats,'status':'prepared_not_run'}
     if not args.run and not args.resume:
         (ROOT/'population-plan.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
         print(json.dumps(manifest|{'case_ids':'see private manifest'}));return
@@ -138,7 +146,7 @@ async def main():
         receipt=json.loads((ROOT/('population-'+args.resume+'.json')).read_text(encoding='utf8'))
         if receipt.get('runtime',{}).get('sha256')!=runtime_fingerprint()['sha256']:
             raise ValueError('Runtime changed; freeze a new evaluation instead of mixing versions')
-        if any(receipt.get(key)!=manifest[key] for key in ('provider','thinking','judge_thinking','temperature','critical_repeats')):
+        if any(receipt.get(key)!=manifest[key] for key in ('provider','thinking','judge_thinking','temperature','critical_repeats','execution_policy')):
             raise ValueError('Model or repeat settings changed; create a new evaluation')
         suite_path=(ROOT/receipt['suite_file']).resolve()
         if not suite_path.is_relative_to(ROOT.resolve()):raise ValueError('Invalid suite path')
@@ -163,7 +171,6 @@ async def main():
             job.status='running';db.commit()
     else:
         graph,decisions=lifecycle_catalog()
-        cfg=default_configuration('production-lifecycle-trial');cfg['provider']=args.provider
         snapshot=compile_catalog_release(cfg,graph.model_dump(mode='json'),trial=True)
         with sessions() as db:
             if db.scalar(select(Job.id).where(Job.kind=='evaluation',Job.status=='running').limit(1)):

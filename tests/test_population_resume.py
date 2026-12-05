@@ -54,7 +54,7 @@ def test_resume_only_paused_keeps_original_customer_tape_and_restores_loader(set
     assert calls==[jid,jid]
 
 
-@pytest.mark.parametrize('change',['customer_tape','thinking','stored_release','repeat_policy','judge_profile'])
+@pytest.mark.parametrize('change',['customer_tape','thinking','stored_release','repeat_policy','judge_profile','execution_policy'])
 def test_resume_rejects_modified_frozen_inputs_or_settings(setup,change):
     root,sessions,calls,run=setup
     run('--run');jid=calls[-1]
@@ -63,6 +63,7 @@ def test_resume_rejects_modified_frozen_inputs_or_settings(setup,change):
     if change=='customer_tape':
         (root/receipt['suite_file']).write_text('[]')
     elif change=='thinking':args+=['--thinking','low']
+    elif change=='execution_policy':args+=['--turn-timeout','180']
     elif change=='stored_release':
         receipt['release_digest']='changed';path.write_text(json.dumps(receipt))
     elif change=='judge_profile':
@@ -80,4 +81,22 @@ def test_existing_running_batch_blocks_new_population_batch(setup):
     with sessions() as db:
         db.add(Job(kind='evaluation',status='running',owner='existing',dedup_key='existing',payload={}));db.commit()
     with pytest.raises(ValueError,match='Another evaluation'):run('--run')
+    assert calls==[]
+
+
+def test_explicit_reasoning_experiment_freezes_policy_and_keeps_budget(setup):
+    root,sessions,calls,run=setup
+    run('--run','--thinking','high','--max-output-tokens','8192','--turn-timeout','180')
+    receipt=json.loads((root/f'population-{calls[-1]}.json').read_text())
+    assert receipt['execution_policy']['max_output_tokens']==8192
+    assert receipt['execution_policy']['timeout_seconds']==180
+    assert receipt['task_ceiling']==10
+    assert receipt['thinking']=='high'
+    with pytest.raises(ValueError):run('--resume',calls[-1],'--thinking','high')
+
+
+@pytest.mark.parametrize('option,value',[('--max-output-tokens','999999'),('--turn-timeout','9999')])
+def test_experiment_cannot_remove_execution_limits(setup,option,value):
+    _,_,calls,run=setup
+    with pytest.raises(ValueError):run('--run',option,value)
     assert calls==[]
