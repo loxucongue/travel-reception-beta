@@ -2,6 +2,46 @@ from beta.context import source_context, SOURCE_CONTEXT_CHARS
 from beta.db import put
 from beta.business_clock import business_now
 from test_boundaries import env
+import pytest
+from datetime import timedelta
+
+
+@pytest.mark.parametrize('status',['insufficient_data','not_applicable','conflict'])
+def test_newer_information_gap_supersedes_success_for_same_query(env,status):
+    with env[1]() as db:
+        arguments={'product_id':'route','party_size':3,'children':1}
+        old=put(db,'tool',{'name':'quote','arguments':arguments,'release_digest':'fixed',
+            'result':{'status':'success','source_as_of':business_now().date().isoformat(),'amount':100}},owner='s')
+        result={'status':status,'missing':['child_price'],'offers':[],
+            'source_as_of':business_now().date().isoformat()}
+        new=put(db,'tool',{'name':'quote','arguments':arguments,'release_digest':'fixed','result':result},owner='s')
+        new.created_at=old.created_at+timedelta(seconds=1)
+        context=source_context(db,'s',{'digest':'fixed'})
+        assert len(context['sources'])==1
+        assert context['sources'][0]['source_call_id']==new.id
+        assert context['sources'][0]['result']==result
+
+
+def test_distinct_price_scenarios_keep_gap_and_original_conditions(env):
+    with env[1]() as db:
+        for children,status in [(0,'success'),(1,'insufficient_data')]:
+            put(db,'tool',{'name':'quote','arguments':{'product_id':'route','children':children},
+                'release_digest':'fixed','result':{'status':status,'source_as_of':business_now().date().isoformat(),
+                    'offers':[],'missing':['child_price'] if children else []}},owner='s')
+        context=source_context(db,'s',{'digest':'fixed'})
+        assert {x['arguments']['children']:x['result']['status'] for x in context['sources']}=={0:'success',1:'insufficient_data'}
+
+
+def test_unknown_result_does_not_activate_a_method_and_respects_scope_and_capacity(env):
+    with env[1]() as db:
+        for release,owner in [('fixed','s'),('old','s'),('fixed','other')]:
+            put(db,'tool',{'name':'quote','arguments':{},'release_digest':release,
+                'result':{'status':'insufficient_data','missing':['child_price'],
+                    'source_as_of':business_now().date().isoformat()}},owner=owner)
+        context=source_context(db,'s',{'digest':'fixed'})
+        assert len(context['sources'])==1 and context['successful_tools']==[]
+        small=source_context(db,'s',{'digest':'fixed'},max_chars=1)
+        assert not small['sources'] and len(small['omitted_reload_if_needed'])==1
 
 
 def test_source_cache_keeps_evidence_not_assistant_or_failed_tools(env):

@@ -7,6 +7,8 @@ from beta.evidence_projection import compact_evidence
 from beta.business_clock import business_now
 
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates','present'}
+INFORMATIONAL_TOOLS={'read_catalog','search_catalog','compare_options','quote'}
+INFORMATIONAL_STATUSES={'insufficient_data','not_applicable','conflict'}
 SOURCE_CONTEXT_CHARS=16000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
@@ -115,7 +117,12 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
 
     for row in rows:
         p=row.payload
-        if p.get('name') not in SOURCE_TOOLS or p.get('result',{}).get('status')!='success':continue
+        status=p.get('result',{}).get('status')
+        if p.get('name') not in SOURCE_TOOLS:continue
+        # A completed lookup can establish a gap or an inapplicable condition.
+        # Keep that evidence across turns instead of restoring only earlier
+        # success. Technical/permission failures are not catalogue evidence.
+        if status!='success' and not (p['name'] in INFORMATIONAL_TOOLS and status in INFORMATIONAL_STATUSES):continue
         if p.get('release_digest')!=snapshot['digest']:continue
         if p['name']=='present' and not (p['result'].get('items') or p['result'].get('cards')):continue
         # Identical arguments can show disjoint parts of one introduction.

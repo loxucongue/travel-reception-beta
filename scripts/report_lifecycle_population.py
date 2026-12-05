@@ -1,5 +1,5 @@
 """Public aggregate report; original customer transcripts remain private."""
-import html,json,sqlite3,statistics,sys
+import argparse,html,json,sqlite3,statistics,sys
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -9,7 +9,21 @@ ROOT=Path('private/lifecycle-20261202')
 OUT=Path('docs/lifecycle-20261202');OUT.mkdir(exist_ok=True)
 
 
-def main():
+def current_grant_cost(budget, authorization):
+    grant=authorization['authorization']
+    if not budget.get('authorizations') or budget['authorizations'][-1]!=grant:
+        raise ValueError('Select the current authorization; later grants cannot be charged to an old task baseline')
+    start=grant['spent_at_start'];cap=grant['task_cap_cny']
+    ceiling=authorization['task_stop_at_reserved_cny']
+    if abs(ceiling-start-cap)>0.000001 or not start<=budget['reserved_cny']<=ceiling+0.000001:
+        raise ValueError('Current authorization does not reconcile with cumulative ledger')
+    return {'cost_authorization_id':grant['id'],'cost_authorization_cap_cny':cap,
+        'task_spend_and_reservations_cny':round(budget['reserved_cny']-start,4),
+        'task_remaining_cny':round(ceiling-budget['reserved_cny'],4),
+        'cost_scope':'Selected current grant only; dialogue coverage spans historical versions and grants.'}
+
+
+def main(args):
     source=json.loads((ROOT/'replay-candidates-private.json').read_text(encoding='utf8'))
     corpus={c['id']:c for c in source['cases']}
     calibration_ids=['8cbc35e518a34d28ad01ff7d02318eef','92708c617dbd42b7acb20b43e57a686a']
@@ -65,8 +79,8 @@ def main():
                     'model_acceptable':verdict.get('acceptable') if verdict else None,
                     'critical_flag':verdict.get('critical_failure') if verdict else None,
                     'failure':c.get('failure'),'human_review':'未完成逐例复核'})
-    authorization=json.loads(Path('private/lifecycle-budget.json').read_text(encoding='utf8'))
-    start=authorization['task_stop_at_reserved_cny']-50
+    authorization=json.loads(Path(args.budget_file).read_text(encoding='utf8'))
+    cost=current_grant_cost(budget,authorization)
     maximum_recorded={}
     for row in rows:
         maximum_recorded[row['conversation']]=max(maximum_recorded.get(row['conversation'],0),row['exact_source_prefix'])
@@ -77,8 +91,7 @@ def main():
         'all_run_customer_steps_including_retests':customer_steps,'generated_replies':replies,
         'unique_source_customer_steps_recorded':sum(maximum_recorded.values()),
         'awaiting_human_steps':waiting,'background_steps':background,
-        'task_spend_and_reservations_cny':round(budget['reserved_cny']-start,4),
-        'task_remaining_cny':round(authorization['task_stop_at_reserved_cny']-budget['reserved_cny'],4),
+        **cost,
         'median_reply_seconds':round(statistics.median(durations),2) if durations else None,
         'model_calls_with_metadata':model_calls,'tool_calls_recorded':tool_calls,
         'median_first_visible_seconds':round(statistics.median(first_visible),2) if first_visible else None,
@@ -111,7 +124,7 @@ def main():
     (OUT/'coverage.json').write_text(json.dumps(coverage,ensure_ascii=False,indent=2),encoding='utf8')
     body=''.join('<tr>'+''.join('<td>'+html.escape(str(r[k]))+'</td>' for k in
         ('group','conversation','recorded','expected','answers','awaiting_human','model_acceptable','failure'))+'</tr>' for r in rows)
-    page='''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><pre>'''+html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))+'''</pre><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr>'''+body+'''</table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖须在50元上限内推进，不足部分明确保留。</p>'''
+    page='''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>真实客户生命周期回放进度</title><style>body{max-width:1150px;margin:32px auto;padding:0 16px;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}pre{white-space:pre-wrap}</style><h1>2.0真实客户生命周期回放</h1><p>这是过程证据，不是发布通过报告。自动评分有误判，不能等同业务认可。原始客户对话保存在受限本地资料中，本文只列统计和会话编号。</p><h2>统计</h2><pre>'''+html.escape(json.dumps({k:v for k,v in summary.items() if k!='rows'},ensure_ascii=False,indent=2))+'''</pre><h2>逐会话进度</h2><p>“已记录”包括等待人工的客户消息；“AI答复”另计。整条客户消息序列已记录，不代表整个客户生命周期已被自动接待完成。重复测同一客户不增加独立覆盖人数。原会话手动操作、附件内容和渠道送达尚未重放。</p><table><tr><th>批次</th><th>会话</th><th>已记录</th><th>原回合数</th><th>AI答复</th><th>等人工</th><th>自动评分可接受</th><th>运行缺口</th></tr>'''+body+'''</table><h2>已定位并修改</h2><ul><li>销售邀联与演练执行边界分开，允许演练联系邀请但不声称真实发送。</li><li>日期工具同时给出相差天数和含首尾天数。</li><li>未定日期可返回有条件的对客参考价格，不生成客户选定日期，不使用过期/内部/未知儿童价格。</li><li>工具证据去重压缩，原始结果完整保存。</li><li>按真实消息时间运行模型创建的跟进与后台摘要，任务存储统一UTC。</li><li>交顾问后的消息记录为等待人工，不能强行抢回AI，也不当作技术故障。</li></ul><h2>仍须解决与验证</h2><p>早期校准存在过度展开、无依据车程和服务承诺、含糊指代误记、介绍包未完整交付。评审模型也漏看过已有工具依据，必须对照实际记录复核。当前9条线路为工程测试候选，部分素材与业务条件仍未完成验证；不能据此发布正式接待。全量覆盖遵守当前明确授权上限；跨历史版本的覆盖统计不能当作当前版本验收，余额不足部分明确保留。</p>'''
     review=json.loads((OUT/'review.json').read_text(encoding='utf8'))
     # Keep the full machine-readable artifact, but give business readers a
     # concise overview before expandable provenance rather than a JSON wall.
@@ -120,7 +133,7 @@ def main():
         ('可回放文字会话',str(len(corpus))),('已开始／完整客户序列已记录',f'{len(started)} / {len(completed)}'),
         ('其中至少10回合的长对话',str(len(long_completed))),('尚未开始',str(len(corpus)-len(started))),
         ('AI实际答复／等待人工步骤（含复测）',f'{replies} / {waiting}'),
-        ('50元预算已计费与预留／剩余',f'{summary["task_spend_and_reservations_cny"]:.2f} / {summary["task_remaining_cny"]:.2f} 元'),
+        ('本次授权已计费与预留／剩余',f'{summary["task_spend_and_reservations_cny"]:.2f} / {summary["task_remaining_cny"]:.2f} 元（授权 {summary["cost_authorization_id"]}）'),
         ('完整响应中位数／P95',f'{summary["median_reply_seconds"]} / {summary["p95_reply_seconds"]} 秒'),
         ('效果验收／部署','未通过 / 未部署')]
     brief='<table>'+''.join('<tr><th>'+html.escape(k)+'</th><td>'+html.escape(v)+'</td></tr>' for k,v in rows_brief)+'</table>'
@@ -130,7 +143,7 @@ def main():
     page += ''.join('<tr>'+''.join('<td>'+html.escape(item[key])+'</td>' for key in ('layer','evidence','action','verification'))+'</tr>' for item in review['findings'])+'</table>'
     for filename,title in [('validation.json','程序与浏览器验证'),
                            ('local-soak-summary.json','30分钟本地调度检查'),
-                           ('cost-reconciliation.json','预算核对')]:
+                           ('cost-reconciliation.json','历史授权成本核对（非当前余额）')]:
         path=OUT/filename
         if path.exists():
             data=json.loads(path.read_text(encoding='utf8'))
@@ -140,4 +153,7 @@ def main():
     print(json.dumps({k:v for k,v in summary.items() if k not in ('rows','source_inventory','versions')},ensure_ascii=False))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--budget-file',required=True,help='Current explicit grant; older grant attribution is rejected')
+    main(parser.parse_args())
