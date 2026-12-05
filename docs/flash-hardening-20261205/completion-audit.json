@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-05T16:44:51.120080+00:00",
+  "checked_at": "2026-12-05T16:57:05.240517+00:00",
   "objective_complete": false,
-  "local_candidate_commit": "ecb3f03ad9c65b51e2612d08e8e6727c8e0df573",
+  "local_candidate_commit": "c78ea99a165a275b4ac86855bd6933a67b7b2a01",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -13,7 +13,7 @@
         "historical-feedback-coverage.html",
         "final-runner-verification.json"
       ],
-      "limitation": "Retained runtime: 795 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
+      "limitation": "Retained runtime: 796 tests passed. Selected-media tool behavior verified with real bilingual 3-turn cases and browser; full answer quality still fails. Accommodation source consolidation improves oxygen scope in bilingual first runs, but not-guaranteed becomes impossible."
     },
     {
       "requirement": "Current 1.0 product and material migration",
@@ -84,7 +84,7 @@
   "blocker": {
     "kind": "quality_not_yet_met",
     "requires_user_input": false,
-    "detail": "Price applicability and incomplete-fact comparison remain unreliable, and automatic judging misses errors. 1.82 CNY remains; independent free work can continue. No deployment."
+    "detail": "Final-answer comparison and known mixed-family pricing still fail independent review. 1.47 CNY remains. The fixed semantic gate, full population and target-server stability/release remain incomplete; free engineering work is still possible."
   },
   "external_changes": {
     "production_writes": 0,
@@ -139,11 +139,11 @@
   "budget": {
     "authorization_id": "real-lifecycle-20261205-additional-50",
     "authorization_cny": 50,
-    "used_and_reserved_cny": 48.17711064000002,
-    "remaining_cny": 1.8228893599999765,
-    "settled_usage_estimate_cny": 46.76327264000001,
+    "used_and_reserved_cny": 48.533701200000024,
+    "remaining_cny": 1.4662987999999757,
+    "settled_usage_estimate_cny": 47.11986320000001,
     "unknown_usage_reservations_cny": 1.4138380000000002,
-    "requests": 1340,
+    "requests": 1351,
     "models": [
       "deepseek-flash"
     ],
@@ -152,23 +152,25 @@
     "scope": "Configured-price estimate, not provider invoice. Unknown usage remains reserved; no reservations released."
   },
   "latest_verification": {
-    "program_tests": 795,
-    "junit_path": "output/flash-partial-itinerary-20261206.xml",
-    "junit_sha256": "d1191b1e0b422ab4fafc609135f1e256b17b05aa451ef8a78ac0cf4b519fd808",
+    "program_tests": 796,
+    "junit_path": "output/flash-module-schedules-20261206.xml",
+    "junit_sha256": "33d0e048bd05385bc6276435a0691551d180ccf5288e7f4141b96fc8a11b4b22",
     "unique_real_customer_sequences_recorded": 49,
     "unrecorded": 1591,
     "independent_effect_acceptance": false,
     "deployed": false,
-    "remaining_cny": 1.8228893599999765,
+    "remaining_cny": 1.4662987999999757,
     "retained_changes": [
       "Informational lookup gaps retained across turns",
       "Normal contact identifiers accepted without invented QR prerequisite",
       "Current-grant cost report validated against ledger authorization",
       "Alternative six-day family reference isolated from standard five-day product",
-      "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved"
+      "Partial source schedules exposed through the generic itinerary lookup; unknown slots preserved",
+      "Reference bundles share generic schedule search/read/compare/present without acquiring retail rights"
     ],
     "next_data_issue": "Other routes still need source-scoped daily extraction where missing; never infer absent service. Current mixed-family adult subtotal and whole-dialogue invitation quality remain unresolved."
   },
   "latest_bundle_retest": "bundle-retest.json",
-  "latest_partial_itinerary_retest": "partial-itinerary-retest.json"
+  "latest_partial_itinerary_retest": "partial-itinerary-retest.json",
+  "latest_module_schedule_retest": "module-schedule-retest.json"
 }

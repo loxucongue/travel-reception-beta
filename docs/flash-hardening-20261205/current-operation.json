@@ -1,6 +1,6 @@
 {
   "scope": "Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.",
-  "source_commit": "ecb3f03ad9c65b51e2612d08e8e6727c8e0df573",
+  "source_commit": "c78ea99a165a275b4ac86855bd6933a67b7b2a01",
   "authorized_model": "deepseek-flash",
   "configuration": {
     "name": "旅游接待2.0 · 演练",
@@ -1079,6 +1079,7 @@
     "beta/structured.py": "6d7132a74fac455b9dd616a77d5f77aea56a9fc1ecf23772d30132b1fcfdd841",
     "beta/worker.py": "9e3811bc87c339602f358e0302c20b4b20a08d8b787f72e6a551d4807e8a4581",
     "beta/providers.py": "af29da4dc26806b9502f61d65f80291e9e61e8f3e71b66870f934b9562218d41",
-    "beta/catalog.py": "3e1dd5280f463687288163bbcabb6c1cffb9016b03728cc454fd44e92169801a"
+    "beta/catalog.py": "3e1dd5280f463687288163bbcabb6c1cffb9016b03728cc454fd44e92169801a",
+    "beta/catalog_service.py": "95d8c9d9cb6cf1a690e34152e1c351245e4ef167e421ff7393a4bee714ee3c25"
   }
 }

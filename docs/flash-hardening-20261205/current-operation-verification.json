@@ -1,6 +1,6 @@
 {
-  "candidate_commit": "ecb3f03ad9c65b51e2612d08e8e6727c8e0df573",
-  "checked_at": "2026-12-05T16:45:10.802917+00:00",
+  "candidate_commit": "c78ea99a165a275b4ac86855bd6933a67b7b2a01",
+  "checked_at": "2026-12-05T16:57:05.240517+00:00",
   "source_files": [
     {
       "path": "beta/catalog_runtime.py",
@@ -48,6 +48,10 @@
     },
     {
       "path": "beta/catalog.py",
+      "matches": true
+    },
+    {
+      "path": "beta/catalog_service.py",
       "matches": true
     }
   ],
