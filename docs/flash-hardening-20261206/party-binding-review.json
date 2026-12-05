@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T21:07:04.218181+00:00",
+  "checked_at": "2026-12-05T21:18:22.895119+00:00",
   "overall_goal_complete": false,
   "deployed": false,
   "experiments": [
@@ -6758,9 +6758,9 @@
     }
   ],
   "free_verification": {
-    "junit": "output/flash-final-free-20261206.xml",
-    "sha256": "890eb4affb4d193de163b5f73061fa08db461a4349f4d7b87aaeb621f3fdd4eb",
-    "tests": 876,
+    "junit": "output/introduction-history-full-20261206.xml",
+    "sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+    "tests": 878,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -6770,6 +6770,13 @@
     "default_enabled": false,
     "focused_tests": 4,
     "scope": "Isolated adapter, original history unmodified, current user/tool protocol preserved; not adopted after cross-case quality failures."
+  },
+  "introduction_history": {
+    "implementation": "beta/context.py:introduction_context",
+    "focused_tests": 24,
+    "junit": "output/introduction-context-after-20261206.xml",
+    "baseline_failure": "output/introduction-context-before-20261206.xml",
+    "scope": "Filter owned introductions before windowing; preserve progress, version, repeat source and explicit older-history marker. Verified at turn start and after state update; no paid quality claim."
   },
   "truncated_stream_usage": {
     "implementation": "beta/providers.py",

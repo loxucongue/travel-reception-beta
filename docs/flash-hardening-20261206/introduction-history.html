@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长对话介绍记录修复</title><style>body{max-width:900px;margin:32px auto;padding:0 20px;color:#243447;font:16px/1.85 system-ui}h1{font-size:28px}h2{font-size:21px}a{color:#186e66}.note{background:#fff3db;padding:16px;border-left:4px solid #bf7c12}li{margin:9px 0}code{overflow-wrap:anywhere}</style>
+<h1>长对话中的介绍执行记忆</h1><p>2026年12月6日 · 独立Beta候选 · 无新增模型调用，无部署</p>
+<p class="note">此修复解决已完成介绍被报价卡挤出上下文的问题。没有证明重复邀联、无依据费用或交通推断已解决；整体接待质量仍未通过。</p>
+<h2>为什么需要修复</h2><p>接待应在已完成的介绍上继续交流，不能因对话变长就失去执行记录。旧代码先取最近30条展示，再从中筛选线路介绍。因此1次完整介绍后出现45张报价卡，下一轮看到的已介绍列表为空。同轮更新客户需求时也使用相同的有缺陷读取方式。</p>
+<h2>做了什么</h2><ul><li>在数据库查询中先限定本会话的线路介绍，再读取最近的介绍执行。报价、推荐卡不再争用这组名额。</li><li>轮次开始及本轮状态更新共用同一函数，保留版本、完整／部分进度及客户要求重看的来源。</li><li>保留最多30次介绍执行；存在更早记录时显式标明。未显示不等于从未介绍。实际展示工具仍检查完整存储历史防止重复；没有删除历史。</li><li>只改变上下文投影，不替模型判断选线，不强制发送图文，不增加关键词拦截或接待工具。</li></ul>
+<h2>证据与边界</h2><p>先写故障用例并在旧代码复现失败，再修复。测试覆盖45张后续报价卡、同轮需求更新、另一客户隔离、部分介绍、版本与重看来源、30次窗口溢出、同时间排序和原记录不被修改。24项专项通过；最终全量及哈希见<a href="introduction-history-verification.json">验证记录</a>。</p>
+<p>这是程序级复现与修复，不是证明真实客户已经发生过45张报价卡场景。现有短对话中的连续邀联仍在历史可见范围内，这项修复不能解释或解决那些案例。最后一次费用核查无运行中的付费任务，仍剩约0.32元；本轮零付费调用。</p>
+<h2>对全局目标的意义</h2><p>连续接待所需的执行记忆更可靠，但与“模型每次都选对下一步”是不同门槛。当前仍需解决最终答复依据和邀联节奏，再完成固定／保留场景、真实学习前后效果、剩余生命周期和目标服务器稳定性验收。暂不部署未达标候选。</p>
+<p><a href="duration-and-generalization.html">前一阶段真实模型失败分析</a> · <a href="../flash-hardening-20261205/current-operation.html">当前提示词与工具说明</a> · <a href="cost.json">本批费用账本快照</a></p></html>

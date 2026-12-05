@@ -1,16 +1,21 @@
 {
   "verified_local_links": true,
+  "current_audit_consistent_with_cost_and_test_sources": true,
   "full_regression": {
-    "junit": "output/flash-final-free-20261206.xml",
-    "sha256": "890eb4affb4d193de163b5f73061fa08db461a4349f4d7b87aaeb621f3fdd4eb",
-    "tests": 876,
+    "junit": "output/introduction-history-full-20261206.xml",
+    "sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+    "tests": 878,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "paid_calls_for_documentation": 0,
+  "new_paid_calls": 0,
   "remaining_cny": 0.31866288000045984,
-  "report_sha256": "14e72e05551096e548e6ffdd661d532338148165e60d5a891b940a63858db1ff",
+  "report_hashes": {
+    "introduction-history.html": "e14d12b7df9810ef961d39571e79b7b72ce223874326d5a42d70a59e53ea4ecc",
+    "duration-and-generalization.html": "cc626c216699fd99aa8fcb46ec46ee39e27db7e33fc9484359b820125cc5591b",
+    "current-operation.html": "9d4aa3aeefa7c31152480210962e220f993c427a08150a90ae81928074c6c750"
+  },
   "quality_accepted": false,
   "deployed": false
 }

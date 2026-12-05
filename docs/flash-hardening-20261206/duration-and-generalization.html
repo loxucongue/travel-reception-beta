@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash长对话复核：时长范围与剩余缺口</title>
 <style>body{margin:0;background:#f4f6f8;color:#203247;font:16px/1.8 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:32px 22px 70px}h1{font-size:29px;line-height:1.4}h2{font-size:21px;margin-top:32px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #d9e0e5;padding:12px;text-align:left;vertical-align:top}th{background:#e8eeef}a{color:#17675f}code{overflow-wrap:anywhere}.status{padding:18px;border-left:4px solid #b66b2e;background:#fff5e9}li{margin:8px 0}@media(max-width:650px){table{font-size:13px}th,td{padding:7px}main{padding:22px 12px}}</style>
-<main><h1>Flash长对话复核：时长范围与剩余缺口</h1><p>2026年12月6日 · 独立Beta · 代码基线 <code>979040b</code> · 未推送、未部署、未发送真实客户消息</p>
+<main><p><a href="introduction-history.html">后续免费修复：长对话介绍记录</a>，程序验证更新为878项；本页真实模型结果未改写。</p><h1>Flash长对话复核：时长范围与剩余缺口</h1><p>2026年12月6日 · 独立Beta · 代码基线 <code>979040b</code> · 未推送、未部署、未发送真实客户消息</p>
 <p class="status"><strong>工程修复已完成，整体回复效果仍未通过验收。</strong>模型能够调用正确工具、保存部分需求并完成介绍，但仍可能在最终文字中增加没有资料支持的判断。不能把工具执行成功或自动评分通过当作成熟产品。</p>
 <h2>这一阶段为什么这样做</h2><p>原要求是让顾问自主理解、推荐、连续答疑并自然邀联，同时保留计算与权限边界。此次先核对实际输入，没有发现全局规则冲突的直接证据；然后以相同模型、资料和工具对照精简方法，增加未参与调整的完整客户对话。新的案例暴露了可定位的数据结构缺口，而不是只提供另一个要加入提示词的例句。</p>
 <table><tr><th>工作</th><th>改动与原因</th><th>结果和全局意义</th></tr>

@@ -127,7 +127,7 @@ def main():
         experiments.append({'job_id':jid,'purpose':purpose,'status':receipt['status'],
             'runtime_sha256':receipt['runtime']['sha256'],'model_spec':receipt['model_spec'],
             'suite_complete':receipt['status']=='completed','cases':cases})
-    xml=ROOT/'output/flash-final-free-20261206.xml'
+    xml=ROOT/'output/introduction-history-full-20261206.xml'
     root=ET.parse(xml).getroot();suites=list(root.iter('testsuite'))
     verification={'junit':xml.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(xml.read_bytes()).hexdigest(),
         **{k:sum(int(s.attrib.get(k,0)) for s in suites) for k in ('tests','failures','errors','skipped')}}
@@ -136,6 +136,10 @@ def main():
         'history_context_candidate':{'implementation':'scripts/history_context_candidate.py',
             'default_enabled':False,'focused_tests':4,
             'scope':'Isolated adapter, original history unmodified, current user/tool protocol preserved; not adopted after cross-case quality failures.'},
+        'introduction_history':{'implementation':'beta/context.py:introduction_context',
+            'focused_tests':24,'junit':'output/introduction-context-after-20261206.xml',
+            'baseline_failure':'output/introduction-context-before-20261206.xml',
+            'scope':'Filter owned introductions before windowing; preserve progress, version, repeat source and explicit older-history marker. Verified at turn start and after state update; no paid quality claim.'},
         'truncated_stream_usage':{'implementation':'beta/providers.py',
             'focused_tests':38,'junit':'output/truncated-usage-20261206.xml',
             'scope':'Read remaining usage frames in the same request; reject truncated answers, retain reservation without complete usage. Protocol tests only; historical unknown usage unchanged.'},

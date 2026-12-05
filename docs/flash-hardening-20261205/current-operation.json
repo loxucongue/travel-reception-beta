@@ -1,6 +1,6 @@
 {
   "scope": "Current local Beta configuration; no credentials, customer events or model calls. Static system prompts omit per-conversation runtime context.",
-  "source_commit": "979040bd14d511022c655695d00b1dd0ba2896e4",
+  "source_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
   "authorized_model": "deepseek-flash",
   "configuration": {
     "name": "旅游接待2.0 · 演练",
@@ -1298,11 +1298,11 @@
     ]
   },
   "source_files": {
-    "beta/catalog_runtime.py": "d11b3ce4be6d2adff798e7e7fd486903bd37108f779f4efdf78df4c3f9890c4b",
+    "beta/catalog_runtime.py": "2d6b1a4d51af43e55adb8d12da985fb8dc44720dab450310c10dd086fb05c73b",
     "beta/catalog_release.py": "644351e8d4038e636170731541613ebedab5158e3006125be3b6ea34422a91ab",
     "beta/catalog_actions.py": "d21315cd09a78a0155f5f0d757ae773e873daedd2c72622ef140efd526023707",
     "beta/catalog_execution.py": "c06a2343c38cde4d8723167827b15141af796c7068ae2f121f287bf4ff7d1b16",
-    "beta/context.py": "2270c3074e0a793efda0e3ea36b0266699604ab2046df5cc960241c2e63349ef",
+    "beta/context.py": "73736ffcd0364851b86af6e7397c31176ebad9cf4c32b9954edc8278472fb273",
     "beta/memory.py": "ac97003d4a6d8d5d2daf148283b5a886a26b2d1b8e22a8e65de78e002f27799d",
     "beta/learning.py": "d4b9fc5dd967b6c7aec2f27878cf05d5787f548858f982c0c9a2b57f234b0fa8",
     "beta/evaluation.py": "190be6cb03a9a28745800bbefc56ba66d5c59eb7173d62ec00b5c5fd7e94d054",

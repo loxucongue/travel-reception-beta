@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-05T21:19:12.809460+00:00",
+  "candidate_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
+  "baseline": {
+    "path": "output/introduction-context-before-20261206.xml",
+    "sha256": "2b8e35e2649f5ce0bf4d1be82c6daeeb00c1dba9ac0b5d647255f9ae4d3d14ae",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused": {
+    "path": "output/introduction-context-after-20261206.xml",
+    "sha256": "8bdf080ebc597c4b1c1ab538f35e4684d6f39faeeb62adc532cd55cf1014cf0e",
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full": {
+    "path": "output/introduction-history-full-20261206.xml",
+    "sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+    "tests": 878,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_paid_calls": 0,
+  "semantic_acceptance": false,
+  "deployed": false,
+  "limits": "Synthetic execution-memory regression, not proof of corrected invitation cadence or final-answer grounding; no new target-server browser verification."
+}
