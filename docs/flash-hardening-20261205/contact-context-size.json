@@ -1,0 +1,8 @@
+{
+  "same_comparison_and_facts": true,
+  "prior_projection_chars": 18577,
+  "new_projection_chars": 13795,
+  "context_budget_chars": 16000,
+  "changes": "Exact current-release global rules referenced, source/tool record and product overrides retained",
+  "model_calls": 0
+}

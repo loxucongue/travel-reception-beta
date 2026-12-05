@@ -80,7 +80,7 @@ def comparison_context(entry):
     return view
 
 
-def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS):
+def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=None):
     # Most recent value per tool arguments; bounded indexed per-session query.
     rows=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
         .order_by(Record.created_at.desc(),Record.id.desc()).limit(100)))
@@ -89,6 +89,9 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS):
     # infer relevance or select a product on the model's behalf.
     rows.sort(key=lambda row: row.payload.get('name') != 'load_skill')
     seen=set();entries=[];omitted=[]
+    from beta.evidence_projection import reference_configured_rules
+    from beta.scoped_rules import resolve_rules
+    configured_rules=resolve_rules(snapshot.get('rules',[]),mode=mode) if mode is not None else []
 
     def fits(entry):
         # The runtime uses this exact lossless source projection, not the much
@@ -107,6 +110,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS):
                 'reason':'business_date_changed_or_unknown; reload to check current validity and price notice conditions'})
             continue
         entry={'tool':p['name'],'arguments':p['arguments'],'result':p['result'],'source_call_id':row.id}
+        entry=reference_configured_rules(entry,configured_rules)
         if p['name']=='load_skill':
             # system_context reloads the authorized frozen method; saved text
             # is never policy. Preserve selection without duplicating its body.

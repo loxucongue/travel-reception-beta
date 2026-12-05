@@ -30,10 +30,14 @@ def build():
         ['beta/followup_schedule.py','beta/followups.py','beta/config.py'],
         ['tests/test_followup_schedule.py','tests/test_followup_horizon.py','tests/test_followup.py'],
         '验证模型选择时机及材料、新消息取消、原平台模式和拒联；有调度工具不等于已自动履行业务约定。')
-    group([3,12,18,56,63,73,87,98,110,117,118,127],'模式、联系方法、沟通状态','部分覆盖，待效果验证',
+    group([3,12,18,56,63,73,87,98,110,118,127],'模式、联系方法、沟通状态','部分覆盖，待效果验证',
         ['beta/catalog_release.py','beta/communication.py','beta/catalog_actions.py'],
         ['tests/test_communication.py','tests/test_communication_contract.py','tests/test_service_mode_context.py'],
         '在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。')
+    group([117],'渠道资料、方法与状态','资料与方法已迁移，待真实效果验证',
+        ['scripts/lifecycle_knowledge.py','docs/flash-hardening-20261205/contact-method-review.json','beta/communication.py'],
+        ['tests/test_contact_method_migration.py','tests/test_communication.py'],
+        '原始ID不等于可用联系方式；模型须区分本人提供、他人举例、问题及拒联。模拟状态写入通过不证明语义理解正确，真实Flash多轮待测。')
     group([4,17,21,24,31,58,61,66,80,81,96,100,109,116,119,125,126,128,130,137],
         '产品事实、条件、来源','资料有结构，具体事实待逐项核对',
         ['scripts/lifecycle_catalog.py','scripts/lifecycle_knowledge.py','beta/catalog_service.py'],

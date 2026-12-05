@@ -8,6 +8,27 @@ from datetime import date, timedelta
 import json
 
 
+def reference_configured_rules(payload, rules):
+    """Reference exact rules already present in the current system prompt.
+
+    A product override or even a changed evidence field keeps its full content.
+    This is a model-input view only; stored results are not mutated.
+    """
+    canonical={json.dumps(rule,sort_keys=True,ensure_ascii=False):rule['id'] for rule in rules}
+    def walk(value):
+        if isinstance(value,list):return [walk(item) for item in value]
+        if not isinstance(value,dict):return value
+        result={}
+        for key,item in value.items():
+            if key=='applicable_rules' and isinstance(item,list):
+                result[key]=[{'configured_rule_id':canonical[encoded]} if
+                    (encoded:=json.dumps(rule,sort_keys=True,ensure_ascii=False)) in canonical
+                    else walk(rule) for rule in item]
+            else:result[key]=walk(item)
+        return result
+    return walk(payload)
+
+
 def compact_evidence(payload):
     references, identifiers = {}, {}
     date_lists, date_identifiers = {}, {}

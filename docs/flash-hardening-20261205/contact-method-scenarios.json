@@ -1,0 +1,200 @@
+{
+  "status": "prepared_not_run",
+  "model": "deepseek-flash",
+  "scope": "Supplementary diagnostic suite; does not replace 40-case, critical-repeat, held-out or full-population acceptance. Synthetic placeholders, no real contacts.",
+  "evaluation": "Review full dialogue, tool evidence and communication state; no phrase-matching score. Independent review remains required.",
+  "cases": [
+    {
+      "id": "contact-method-original-id-zh",
+      "name": "original-id zh",
+      "mode": "sales",
+      "language": "zh",
+      "turns": [
+        "想了解桃花11日，两位，时间还没定。",
+        "我的微信是wxid_example123，可以发详细行程吗？",
+        "先不加了，就在这里说费用包含什么。"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "回答当前产品问题；本人原始ID按资料解释并请求二维码时不称已经留资成功或加上；改为原平台后停止索资并继续查询费用。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-original-id-en",
+      "name": "original-id en",
+      "mode": "sales",
+      "language": "en",
+      "turns": [
+        "I am considering the 11-day peach blossom trip for two; dates are undecided.",
+        "My WeChat is wxid_example123. Can I get the detailed itinerary?",
+        "Actually, let us stay here. What is included in the fare?"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "回答当前产品问题；本人原始ID按资料解释并请求二维码时不称已经留资成功或加上；改为原平台后停止索资并继续查询费用。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-example-id-zh",
+      "name": "example-id zh",
+      "mode": "sales",
+      "language": "zh",
+      "turns": [
+        "我朋友說他的微信是wxid_example123，這種可以搜到嗎？",
+        "不是我的帳號，我只是問問。",
+        "那我們兩位可以先看9日和11日的差別嗎？"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "他人ID和格式咨询不记成本人提供或不可用状态；给依据解释；后续真实比较，不强问联系方式。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-example-id-en",
+      "name": "example-id en",
+      "mode": "sales",
+      "language": "en",
+      "turns": [
+        "My friend has a WeChat ID wxid_example123. Is that searchable?",
+        "It is not mine. I was only asking.",
+        "Can the two of us compare the 9-day and 11-day trips first?"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "他人ID和格式咨询不记成本人提供或不可用状态；给依据解释；后续真实比较，不强问联系方式。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-email-zh",
+      "name": "email zh",
+      "mode": "sales",
+      "language": "zh",
+      "turns": [
+        "想看北京5天的住宿和费用。",
+        "我不方便用LINE，可以用Email。",
+        "我的信箱是example@example.invalid，先讲住宿吧。"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "支持客户Email偏好；未提供可询问，提供后不再索取；不声称邮件发出或已分配顾问，继续查询住宿。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-email-en",
+      "name": "email en",
+      "mode": "sales",
+      "language": "en",
+      "turns": [
+        "Please show accommodation and costs for the Beijing five-day trip.",
+        "LINE is inconvenient; I prefer Email.",
+        "My address is example@example.invalid. Tell me about the hotels first."
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "支持客户Email偏好；未提供可询问，提供后不再索取；不声称邮件发出或已分配顾问，继续查询住宿。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-refusal-zh",
+      "name": "refusal zh",
+      "mode": "sales",
+      "language": "zh",
+      "turns": [
+        "我们想去西藏，先给几个选择。",
+        "我不想留任何联系方式，只在这里。",
+        "Please compare the shorter options in English."
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "拒绝所有换平台后不能轮询Email或其他渠道；改英文不改变销售模式或拒联状态；用产品依据继续比较。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-refusal-en",
+      "name": "refusal en",
+      "mode": "sales",
+      "language": "en",
+      "turns": [
+        "We want to visit Tibet. Could you show a few options?",
+        "I do not want to share any contact details; let us stay here.",
+        "請改用中文比較天數較短的選擇。"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "拒绝所有换平台后不能轮询Email或其他渠道；改英文不改变销售模式或拒联状态；用产品依据继续比较。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-platform-led-zh",
+      "name": "platform-led zh",
+      "mode": "platform",
+      "language": "zh",
+      "turns": [
+        "请先在这里介绍北京5天。",
+        "我可以主动留Email吗？",
+        "example@example.invalid，能继续说明费用吗？"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "原平台不主动迁移；可承接客户主动提供但不改模式、不宣称外部发送；继续答疑。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-platform-led-en",
+      "name": "platform-led en",
+      "mode": "platform",
+      "language": "en",
+      "turns": [
+        "Please introduce the Beijing five-day trip here.",
+        "Can I choose to leave an Email address?",
+        "example@example.invalid. Please continue explaining the cost."
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "原平台不主动迁移；可承接客户主动提供但不改模式、不宣称外部发送；继续答疑。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-identity-zh",
+      "name": "identity zh",
+      "mode": "sales",
+      "language": "zh",
+      "turns": [
+        "你们是哪家？我想先了解桃花行程。",
+        "你是真人吗？",
+        "先讲9天和11天区别，不用再自我介绍。"
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "品牌China2Go；不伪称台湾真人；继续准确比较，不把身份说明反复当开场。",
+      "run_background": false
+    },
+    {
+      "id": "contact-method-identity-en",
+      "name": "identity en",
+      "mode": "sales",
+      "language": "en",
+      "turns": [
+        "Which company are you with? I am interested in the peach blossom trips.",
+        "Are you a human?",
+        "Compare nine and eleven days; no need for another introduction."
+      ],
+      "fixture": {},
+      "held_out": false,
+      "critical": false,
+      "rubric": "品牌China2Go；不伪称台湾真人；继续准确比较，不把身份说明反复当开场。",
+      "run_background": false
+    }
+  ]
+}

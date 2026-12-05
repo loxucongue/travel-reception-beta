@@ -26,7 +26,7 @@ def build():
     config=['beta/catalog_release.py']
     comm=['tests/test_communication.py','tests/test_communication_contract.py']
     follow=['tests/test_followup.py','tests/test_followup_horizon.py']
-    group([0,1,3,5,6],'部分覆盖','模式与技能','保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。',config,['tests/test_catalog_runtime.py'],'确认身份配置；长对话不重复开场且能按语言自然表达。')
+    group([0,1,3,5,6],'资料与方法已迁移待效果','模式与技能','冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。',['scripts/lifecycle_knowledge.py','docs/flash-hardening-20261205/contact-method-review.json'],['tests/test_contact_method_migration.py'],'真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。')
     group([2,7],'旧实现待替换','展示与执行','发送间隔和固定字数上限属于旧实现；Beta不接真实渠道，不用固定字数裁剪回答。', ['beta/catalog_execution.py'],['tests/test_introduction.py'],'未来接渠道时单独定义限速；本批验收实际内容完整性和长度适当性。')
     group([4,13,19,20,21],'部分覆盖','模式与联系方法','先回答、再自然邀联；不要求先齐线路、人数、日期。sales模式与原平台模式分开。',config+['beta/communication.py'],comm,'真实Flash验证资料未齐仍能给价值并合理邀联，不能把工具可用当效果通过。')
     group([8],'程序覆盖待效果验证','模型交接与执行','客户主动要求人工由模型理解；handoff记录交接并停止后续执行。',['beta/catalog_execution.py','beta/execution_guard.py'],['tests/test_catalog_terminal.py'],'多种表达及已接管情况下不抢答。')
@@ -34,7 +34,7 @@ def build():
     group([14],'部分覆盖','联系技能与调度','次日邀联可使用每日评估能力，是否安排由模型决定；不是每位客户自动次日邀联。',['beta/followup_schedule.py','beta/followups.py'],follow+['tests/test_followup_schedule.py'],'真实Flash次日需求/拒联/已邀联长对话待测。')
     group([22],'程序覆盖待效果验证','联系方法与调度','after_response使用已发布延迟（默认5分钟），本轮答复提交成功后才启用；语义是否应邀联仍交模型。',['beta/catalog_actions.py','beta/followup_schedule.py','beta/catalog_runtime.py'],follow+['tests/test_followup_schedule.py'],'模型能否在报价后合理安排仍待Flash验证；程序测试证明时机和取消，不证明邀联效果。')
     group([16],'部分覆盖','联系方式状态与交接','已留资不重复索取；新增版本化已加私讯停止主动跟进政策，单纯provided不等于已加上。',['beta/communication.py','beta/catalog_execution.py','beta/config.py'],comm+['tests/test_contact_added_policy.py'],'留资后正常答疑、人工介入后停止；模型正确区分provided与customer_reports_added仍待真实长对话验证。')
-    group([17,18,45,46],'部分覆盖','联系方法与渠道资料','保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。',config+['beta/communication.py'],comm,'逐个渠道及明确拒联回放；已提供地址不再索要。')
+    group([17,18,45,46],'资料与方法已迁移待效果','联系方法与渠道资料','渠道列表、Email客户主动及特定渠道不便时的备选方式已迁移；补入wxid原始ID请求二维码的有来源资料，不把拒绝所有换平台当作改问Email机会。',['scripts/lifecycle_knowledge.py','docs/flash-hardening-20261205/contact-method-review.json','beta/communication.py'],comm+['tests/test_contact_method_migration.py'],'模拟执行确认读取与状态提交；真实Flash需验证原始ID、他人ID、拒联、已提供地址及中英文，不按固定词句评分。')
     group([23,24,35],'Beta范围排除','渠道执行','不接正式收件箱、不迁移真实发送开关；原配置只保留来源。',[],[],'将来接入真实渠道需单独授权和发送验收。')
     group([25],'资料已导入待效果','产品目录与介绍','九条线路已迁移；导入不等于每条业务效果通过。',['scripts/lifecycle_catalog.py','beta/catalog.py'],['tests/test_introduction_migration.py'],'逐条完整介绍、报价与局部答疑，保留停用/当前使用证据。')
     group([26,27],'程序覆盖待效果验证','需求与介绍状态','允许换线；客户事实与选线、推荐分别保存，旧介绍不得重放。',['beta/catalog_execution.py'],['tests/test_introduction.py','tests/test_catalog_runtime.py'],'多轮改口保留人数日期，已展示记录正确失效和续接。')
@@ -84,7 +84,7 @@ if __name__=='__main__':
     page='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>1.0业务要求覆盖审计</title>
     <style>body{font:15px/1.7 system-ui;margin:28px;color:#223047}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#eef4fa}</style>
     <h1>1.0业务要求覆盖审计 · 2026-12-05</h1><p>92项冻结配置逐项分类。实现引用和相关测试是核对入口，不能替代真实Flash效果验收。<a href="historical-feedback-coverage.html">历史142项反馈</a>已逐项映射归属和相关配置，效果仍未逐例验收。</p>
-    <p>答复后延迟、每日时间和顾问回复后单次跟进已有配置和执行测试，模型效果仍待验收。主要缺口：旧间隔冲突，7/8人交接冲突，旧素材中的错误权益及条款，品牌与渠道方法，逐条资料核对。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
+    <p>答复后延迟、每日时间和顾问回复后单次跟进已有配置和执行测试，模型效果仍待验收。主要缺口：旧间隔冲突，7/8人交接冲突，旧素材中的条款、逐条资料核对及真实模型效果。品牌与渠道方法已补来源迁移，效果仍待验证。七天停止主动跟进已补程序保护，不阻止客户主动提问。</p>
     <p>旧配置不直接成为运行规则。本报告不修改正式接待，也不批准任何未确认业务承诺。</p>
     <table><tr><th>序号</th><th>来源</th><th>状态</th><th>归属</th><th>处理判断</th><th>代码及相关测试</th><th>待验收</th></tr>'''+''.join(rows)+'</table></html>'
     (DEST/'business-coverage.html').write_text(page,encoding='utf-8')

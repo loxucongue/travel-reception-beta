@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-05",
+  "baseline_commit": "63267d3",
+  "files": {
+    "beta/catalog_runtime.py": "9cb878f9490923eb5a1973fa71ce722af19eddd5a345ee9b3c7a403e8555569a",
+    "beta/context.py": "66eed4df422d35f5e623531617019880517c3a11160fb79af14ce8fba439d5c0",
+    "beta/evidence_projection.py": "a95507f441a9eb968fcec2bb42fc847053387f6462cf4fade6ffa1944b02af39",
+    "docs/flash-hardening-20261205/business-coverage.html": "43bebd7a177726905f37a4fd60e42437a5403da86a9174911fa7f68b1354d92d",
+    "docs/flash-hardening-20261205/business-coverage.json": "09fb0c32548579c225e2ddc21cc40ace25a929221e3da71118a976e0156c299e",
+    "docs/flash-hardening-20261205/contact-context-size.json": "e6c2e1300c00fd75a75a64c75fd6b9cbd38f82495dc6e9573bb8240a1ab69c7f",
+    "docs/flash-hardening-20261205/contact-feedback-source.json": "149d7139621419e7f53a3f5276959622e630b5fec4d293b90a2e34e0e197b20f",
+    "docs/flash-hardening-20261205/contact-method-review.json": "27cd79684f04035210bb4a7dc70b777ea93bb2b704daace4f99103d032e5cee2",
+    "docs/flash-hardening-20261205/contact-method-scenarios.json": "1f4bdad2b8238d4d7f873054df64d9004b209ffef723ef55830b1c27a0b0dc6f",
+    "docs/flash-hardening-20261205/contact-method.html": "c57b73daafa65fcf219a680b29ba2dc21705e54db0e175559351facb5b8d421b",
+    "docs/flash-hardening-20261205/historical-feedback-coverage.html": "e0b9c98c8eb7c26adfb8f2a5bf8a3cbc8838e302b36baefbaea3b074d0e5f93d",
+    "docs/flash-hardening-20261205/historical-feedback-coverage.json": "4e422125b1c7408c6b5100d63aaa8d0221df17ca4959d8b17688395c389f8f59",
+    "docs/flash-hardening-plan-20261204.html": "69da7dfbfa3c1216b999d9f7d68f9baaf68f5c777d588b8e3bb5e61083777b25",
+    "scripts/business_coverage_audit.py": "65ee43e8cbda66ba7e8e7b688411ac33ad7fe2a74c818f85e136def8fccce021",
+    "scripts/historical_feedback_coverage.py": "1061cda24315dc856bc24ebc4e4863a929b68e7923b23b661e53ef1c53cccf2c",
+    "scripts/lifecycle_catalog.py": "0963bf649317a78aa0268273f26996e930379f72a3f38b6e6c65e19deca5d4b5",
+    "scripts/lifecycle_knowledge.py": "97b6f10e74e3b1db50cab89d1e6622f070bcb09e348801606e6ac7cf8acc9289",
+    "scripts/run_lifecycle_population.py": "393374c437e64bbdb1c4e6d193d567fa4907c94b24b8d32757e70db0bc938bc7",
+    "tests/test_configured_rule_projection.py": "1aa2d243929a689531c7f484368e82d4b77db85e5b850169cbe603556a76c797",
+    "tests/test_contact_method_migration.py": "1fd83d00bbe4c418cf2834ccfd598caf93291787adc7484fd13e7e55f9691d55"
+  },
+  "tests": [
+    {
+      "path": "output/contact-method-focused-20261205.xml",
+      "sha256": "d2a107f44e98f1b1a7dfdc9c9cc66cb7fad683ee77793b51cd3d1f9c11ee39e5",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "28",
+          "time": "14.388",
+          "timestamp": "2026-12-05T13:24:44.458388+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output/contact-method-full-20261205.xml",
+      "sha256": "539eac9e6a72706a03cae67608a83b3e92fb5d476b738c6a6da5c4c1467ae863",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "652",
+          "time": "218.200",
+          "timestamp": "2026-12-05T13:25:37.655514+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output/contact-context-focused-20261205.xml",
+      "sha256": "9a97fb856bbec7db88e9614836460e467bc34680a882a55792c0c33af52f8f6f",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "42",
+          "time": "22.598",
+          "timestamp": "2026-12-05T13:30:29.407302+08:00",
+          "hostname": "luo"
+        }
+      ]
+    },
+    {
+      "path": "output/contact-method-full-final-20261205.xml",
+      "sha256": "c64a339c38187a0bc5d888eb1e84fa55ba6fa0032c4be00f333abe942465f3aa",
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "654",
+          "time": "211.568",
+          "timestamp": "2026-12-05T13:31:18.657312+08:00",
+          "hostname": "luo"
+        }
+      ]
+    }
+  ],
+  "paid_calls": 0,
+  "deployment": false,
+  "real_model_acceptance": false,
+  "supplementary_scenarios": {
+    "cases": 12,
+    "customer_turns": 36,
+    "state": "prepared_not_run",
+    "held_out": false,
+    "diagnostic_input_validation": true
+  },
+  "regression": {
+    "first_full_failure": "Additional global rules exceeded retained comparison context budget",
+    "fix": "Reference exact current-release applicable rules already in system prompt; retain product overrides, facts and raw tool records",
+    "size_evidence": "contact-context-size.json"
+  },
+  "limitations": [
+    "Frozen business requirements from 2026-12-02, feedback from 2026-11-20; no fresh production export.",
+    "Scripted providers verify execution wiring, not model understanding or sales quality.",
+    "No UI changes; no browser acceptance in this batch.",
+    "Final real Flash dialogue, independent reviews, lifecycle population, soak and deployment remain incomplete."
+  ]
+}

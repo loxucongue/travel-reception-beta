@@ -3584,19 +3584,18 @@
         1404
       ],
       "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
-      "layer": "模式、联系方法、沟通状态",
+      "layer": "渠道资料、方法与状态",
       "status": "状态可表达，具体知识待核对",
       "implementation": [
-        "beta/catalog_release.py",
-        "beta/communication.py",
-        "beta/catalog_actions.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json",
+        "beta/communication.py"
       ],
       "mechanism_tests": [
-        "tests/test_communication.py",
-        "tests/test_communication_contract.py",
-        "tests/test_service_mode_context.py"
+        "tests/test_contact_method_migration.py",
+        "tests/test_communication.py"
       ],
-      "remaining_acceptance": "在完整介绍、答疑、考虑与拒联的连续对话中，检查是否提供真实价值并恰当邀联；渠道偏好和可用联系方式不能等同于已添加。",
+      "remaining_acceptance": "原始ID不等于可用联系方式；模型须区分本人提供、他人举例、问题及拒联。模拟状态写入通过不证明语义理解正确，真实Flash多轮待测。",
       "configuration_links": [
         16,
         19,

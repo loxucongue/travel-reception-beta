@@ -9,6 +9,34 @@ from beta.catalog import Entity,CatalogFact,ScopedRule,Scope
 from beta.domain import Evidence
 
 
+def reviewed_business_methods(root, review):
+    """Validate frozen evidence before importing reviewed data, not old dispatch code."""
+    if not review.get('trial_only') or review.get('business_approved'):
+        raise ValueError('Only isolated trial method migration is authorized')
+    sources={}
+    for source in review['sources']:
+        raw=(root/source['path']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=source['sha256']:
+            raise ValueError('Business source changed; review the migration again')
+        if source['id'] in sources:raise ValueError('Duplicate business source')
+        sources[source['id']]=(source,json.loads(raw))
+    entities=[Entity.model_validate(e) for e in review['entities']]
+    rules=[ScopedRule.model_validate(r) for r in review['rules']]
+    for item in [*entities,*rules,*(f for e in entities for f in e.facts)]:
+        for proof in item.evidence:
+            source,value=sources[proof.source_id]
+            if proof.sha256!=source['sha256'] or not proof.pointer or not proof.pointer.startswith('/'):
+                raise ValueError('Reviewed method needs exact source provenance')
+            for token in proof.pointer[1:].split('/'):
+                token=token.replace('~1','/').replace('~0','~')
+                value=value[int(token)] if isinstance(value,list) else value[token]
+            original=value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,sort_keys=True)
+            if proof.quote!=original:raise ValueError('Reviewed method quote differs from source')
+    return entities,rules,{'trial_only':True,'business_approved':False,
+        'sources':review['sources'],'decisions':review['decisions'],
+        'entity_ids':[e.id for e in entities],'rule_ids':[r.id for r in rules]}
+
+
 def public_knowledge(manifest):
     entities=[];decisions=[]
     for source in manifest['published_sources']:

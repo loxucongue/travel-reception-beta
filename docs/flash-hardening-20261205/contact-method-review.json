@@ -1,0 +1,223 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "sources": [
+    {
+      "id": "frozen-business-requirements",
+      "path": "private/catalog-v2/production-20261202/business-requirements.json",
+      "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0"
+    },
+    {
+      "id": "business-feedback-20261120",
+      "path": "docs/flash-hardening-20261205/contact-feedback-source.json",
+      "sha256": "149d7139621419e7f53a3f5276959622e630b5fec4d293b90a2e34e0e197b20f"
+    }
+  ],
+  "entities": [
+    {
+      "id": "knowledge-contact-options",
+      "kind": "knowledge",
+      "names": {
+        "zh": "China2Go联系方式与微信原始ID",
+        "en": "China2Go contact options, Email and WeChat original IDs"
+      },
+      "aliases": [
+        "wxid_",
+        "QRCode",
+        "二维码",
+        "QR code",
+        "Email",
+        "LINE",
+        "微信",
+        "WhatsApp"
+      ],
+      "summary": "品牌及已配置联系渠道、Email选择与微信原始ID处理；不代表外部加好友或发送已成功。",
+      "facts": [
+        {
+          "id": "contact-options-brand",
+          "key": "brand_name",
+          "value": "China2Go",
+          "status": "approved",
+          "audience": "customer",
+          "evidence": [
+            {
+              "source_id": "frozen-business-requirements",
+              "source_kind": "legacy_release",
+              "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+              "pointer": "/3/original",
+              "quote": "您好～我是China2Go的旅遊顧問～很高興認識你"
+            }
+          ]
+        },
+        {
+          "id": "contact-options-channels",
+          "key": "contact_channels",
+          "value": [
+            "LINE",
+            "微信",
+            "电话",
+            "WhatsApp",
+            "Email"
+          ],
+          "status": "approved",
+          "audience": "customer",
+          "evidence": [
+            {
+              "source_id": "frozen-business-requirements",
+              "source_kind": "legacy_release",
+              "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+              "pointer": "/18/original",
+              "quote": "[\"LINE\", \"微信\", \"电话\", \"WhatsApp\", \"Email\"]"
+            }
+          ]
+        },
+        {
+          "id": "contact-options-email",
+          "key": "email_contact",
+          "value": "可通过Email联系；客户指定Email且未提供地址时可以询问信箱。",
+          "status": "approved",
+          "audience": "customer",
+          "evidence": [
+            {
+              "source_id": "frozen-business-requirements",
+              "source_kind": "legacy_release",
+              "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+              "pointer": "/45/original",
+              "quote": "{\"enabled\": true, \"id\": \"contact_email\", \"name\": \"承接 Email 偏好\", \"scenario\": \"客户主动指定 Email、寄信或邮箱，但尚未给地址；不能在客户已给信箱后再次索取。\", \"text\": \"可以呀，留 Email 就好，我們可以用郵件和您聯絡。方便提供您的信箱嗎？\"}"
+            }
+          ]
+        },
+        {
+          "id": "contact-options-wechat-original-id",
+          "key": "wechat_original_id",
+          "value": "业务接待口径：wxid_开头为微信原始ID，不能把它当作可搜索联系已完成；请客户补充二维码。",
+          "status": "approved",
+          "audience": "customer",
+          "evidence": [
+            {
+              "source_id": "business-feedback-20261120",
+              "source_kind": "business_document",
+              "sha256": "149d7139621419e7f53a3f5276959622e630b5fec4d293b90a2e34e0e197b20f",
+              "pointer": "/evidence/1/text",
+              "quote": "幫我回： 這個是微信原始ID，搜不到的，方便提供您QRCode給我嗎～～"
+            }
+          ]
+        }
+      ],
+      "status": "approved",
+      "evidence": [
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/18/original",
+          "quote": "[\"LINE\", \"微信\", \"电话\", \"WhatsApp\", \"Email\"]"
+        }
+      ],
+      "source_version": "20261202-business-plus-20261120-feedback"
+    }
+  ],
+  "rules": [
+    {
+      "id": "business-identity-method",
+      "key": "business-identity-method",
+      "kind": "method",
+      "scope": {
+        "service_modes": [
+          "sales",
+          "platform"
+        ]
+      },
+      "status": "approved",
+      "audience": "customer",
+      "value": {
+        "approach": "Represent the configured China2Go travel advisory service. Use a friendly, professional and natural conversational tone, matching the customer language. Introduce the brand when useful; build on conversation history instead of repeating the welcome. This does not claim that you are a human or physically located in Taiwan. Company ownership, office and license explanations use the separate sourced company-verification policy."
+      },
+      "evidence": [
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/3/original",
+          "quote": "您好～我是China2Go的旅遊顧問～很高興認識你"
+        },
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/6/original",
+          "quote": "像台灣真人旅遊顧問在 LINE 或社群私訊中聊天：自然、柔和、有禮，短句為主；不要每句固定加語氣詞，也不要重複同一種開場、圖片介紹或收尾。"
+        }
+      ]
+    },
+    {
+      "id": "contact-channel-method",
+      "key": "contact-channel-method",
+      "kind": "method",
+      "scope": {
+        "service_modes": [
+          "sales",
+          "platform"
+        ]
+      },
+      "status": "approved",
+      "audience": "customer",
+      "value": {
+        "when": "Choosing a contact channel, responding to a customer channel preference or interpreting contact details supplied by the customer.",
+        "approach": "Read knowledge-contact-options when channel facts or identifier usability matter. Follow this service mode: sales may offer optional contact; platform does not initiate channel migration. Email is a customer-led or suitable alternative when a specific channel is inconvenient and the guest still wants contact. A refusal of all channel migration is not an opportunity to cycle through alternatives. For a WeChat original ID, explain the sourced limitation and request a QR code when continued contact is welcome; save unusable with customer evidence, not provided or added. A question about an ID, a quoted example or a friend ID is not the customer contact. Receiving contact details, customer reports of adding someone, and confirmed external delivery are different; use the existing communication actions. Continue available consultation while awaiting an advisor, unless an actual takeover or separate required handoff applies. Do not repeat requests for details already supplied. Interpret these situations in context; no keyword dispatcher."
+      },
+      "evidence": [
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/16/original",
+          "quote": "assist_until_advisor"
+        },
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/17/original",
+          "quote": "[\"Email\"]"
+        },
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/18/original",
+          "quote": "[\"LINE\", \"微信\", \"电话\", \"WhatsApp\", \"Email\"]"
+        },
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/45/original",
+          "quote": "{\"enabled\": true, \"id\": \"contact_email\", \"name\": \"承接 Email 偏好\", \"scenario\": \"客户主动指定 Email、寄信或邮箱，但尚未给地址；不能在客户已给信箱后再次索取。\", \"text\": \"可以呀，留 Email 就好，我們可以用郵件和您聯絡。方便提供您的信箱嗎？\"}"
+        },
+        {
+          "source_id": "frozen-business-requirements",
+          "source_kind": "legacy_release",
+          "sha256": "b3ad3ee34793cbb4f67af3eeaab554727b88050ee559f48d022966fa191885f0",
+          "pointer": "/46/original",
+          "quote": "{\"enabled\": true, \"id\": \"contact_email_alternative\", \"name\": \"Email 联系选择\", \"scenario\": \"客户明确表达LINE或加好友不便，仍愿意联系时提供Email选择。单纯未回应邀请、换月份或继续答疑不代表渠道不便；明确拒绝留资或只在这里咨询时不使用。\", \"text\": \"如果用 Email 聯絡方便些，也可以留信箱，我們用郵件和您聯絡。\"}"
+        },
+        {
+          "source_id": "business-feedback-20261120",
+          "source_kind": "business_document",
+          "sha256": "149d7139621419e7f53a3f5276959622e630b5fec4d293b90a2e34e0e197b20f",
+          "pointer": "/evidence/1/text",
+          "quote": "幫我回： 這個是微信原始ID，搜不到的，方便提供您QRCode給我嗎～～"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    "Preserve brand without pretending to be a human or using a fixed greeting.",
+    "Channel strategy is independent of reply language and destination.",
+    "Email and wxid handling come from explicit business text, not model general knowledge.",
+    "No official account handles added from the Yunnan-only source; global authorization not established.",
+    "No new keyword execution branch, no forced invitation or automatic handoff on contact.",
+    "This is a test migration decision, not renewed supplier/platform verification."
+  ]
+}

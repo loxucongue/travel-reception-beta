@@ -18,6 +18,10 @@ def lifecycle_catalog():
     graph.entities.extend(knowledge)
     company,company_rule,company_decision=company_policy(ROOT/'private/lifecycle-20261202/company_inquiry-source.py')
     graph.entities.append(company);graph.rules.append(company_rule)
+    from scripts.lifecycle_knowledge import reviewed_business_methods
+    method_review_path=ROOT/'docs/flash-hardening-20261205/contact-method-review.json'
+    method_entities,method_rules,method_decisions=reviewed_business_methods(ROOT,json.loads(method_review_path.read_text(encoding='utf8')))
+    graph.entities.extend(method_entities);graph.rules.extend(method_rules)
     additions_path=ROOT/'docs/lifecycle-20261204/knowledge-additions.json'
     additions=json.loads(additions_path.read_text(encoding='utf8'))
     if not additions['trial_only']:raise ValueError('This import is authorized for rehearsal only')
@@ -99,6 +103,8 @@ def lifecycle_catalog():
               'trial_only':True,'business_approved':False,'decisions':decisions,
               'public_knowledge':knowledge_decisions,
               'company_policy':company_decision,
+              'business_methods':{'sha256':hashlib.sha256(method_review_path.read_bytes()).hexdigest(),
+                                  'decisions':method_decisions},
               'trial_knowledge_source':{'path':str(additions_path.relative_to(ROOT)),
                   'sha256':hashlib.sha256(additions_path.read_bytes()).hexdigest(),'business_approved':False},
               'operating_conditions':schedule_decisions,

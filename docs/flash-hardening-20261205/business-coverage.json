@@ -24,32 +24,34 @@
       "source_section": "reply",
       "source_key": "opening_items",
       "original_sha256": "57f702233e902431988bd37d4a6d8f9979c6a4720d080c0723782f89a770dbf8",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "模式与技能",
-      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "decision": "冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。",
       "implementation_references": [
-        "beta/catalog_release.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json"
       ],
       "related_tests": [
-        "tests/test_catalog_runtime.py"
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+      "remaining_acceptance": "真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。"
     },
     {
       "index": 1,
       "source_section": "reply",
       "source_key": "opening_messages",
       "original_sha256": "7a54beca79b63604481e3a2bee8d7fd5f28e02739649d8692822462b8ab0c138",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "模式与技能",
-      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "decision": "冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。",
       "implementation_references": [
-        "beta/catalog_release.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json"
       ],
       "related_tests": [
-        "tests/test_catalog_runtime.py"
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+      "remaining_acceptance": "真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。"
     },
     {
       "index": 2,
@@ -72,16 +74,17 @@
       "source_section": "reply",
       "source_key": "opening_message",
       "original_sha256": "62208da82a7708cc1a6d618f22678ef7768ef9d039f44fd4c7b0d887e71fc5d7",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "模式与技能",
-      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "decision": "冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。",
       "implementation_references": [
-        "beta/catalog_release.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json"
       ],
       "related_tests": [
-        "tests/test_catalog_runtime.py"
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+      "remaining_acceptance": "真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。"
     },
     {
       "index": 4,
@@ -106,32 +109,34 @@
       "source_section": "reply",
       "source_key": "tone",
       "original_sha256": "c9b39cc110f23eeb5e452d4f37de4b01be1a836a104f39f133af82bf3e623aef",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "模式与技能",
-      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "decision": "冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。",
       "implementation_references": [
-        "beta/catalog_release.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json"
       ],
       "related_tests": [
-        "tests/test_catalog_runtime.py"
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+      "remaining_acceptance": "真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。"
     },
     {
       "index": 6,
       "source_section": "reply",
       "source_key": "tone_guidance",
       "original_sha256": "a17c25f9b6df0316399100f2806f9aff2cce22023eab8fe71a276f71dcbdcae3",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "模式与技能",
-      "decision": "保留品牌身份和自然表达；不迁移重复开场模板。当前通用身份配置仍需核对品牌及台湾表达范围。",
+      "decision": "冻结来源中的China2Go品牌及自然专业表达已迁为版本化方法；不照搬开场模板、不声称台湾真人身份。",
       "implementation_references": [
-        "beta/catalog_release.py"
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json"
       ],
       "related_tests": [
-        "tests/test_catalog_runtime.py"
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "确认身份配置；长对话不重复开场且能按语言自然表达。"
+      "remaining_acceptance": "真实Flash验证长对话不重复开场、身份准确及按客户语言自然表达。"
     },
     {
       "index": 7,
@@ -308,36 +313,40 @@
       "source_section": "lead_capture",
       "source_key": "customer_initiated_channels",
       "original_sha256": "d9879a580639eccbabd0edb3fc1a79174d09efc3afe5d767b8a3f058e006e185",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "联系方法与渠道资料",
-      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "decision": "渠道列表、Email客户主动及特定渠道不便时的备选方式已迁移；补入wxid原始ID请求二维码的有来源资料，不把拒绝所有换平台当作改问Email机会。",
       "implementation_references": [
-        "beta/catalog_release.py",
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json",
         "beta/communication.py"
       ],
       "related_tests": [
         "tests/test_communication.py",
-        "tests/test_communication_contract.py"
+        "tests/test_communication_contract.py",
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+      "remaining_acceptance": "模拟执行确认读取与状态提交；真实Flash需验证原始ID、他人ID、拒联、已提供地址及中英文，不按固定词句评分。"
     },
     {
       "index": 18,
       "source_section": "lead_capture",
       "source_key": "channels",
       "original_sha256": "a2c1545b9a05e7286aecb65b57028bd8c4988466ae3251dfcecd812387240c02",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "联系方法与渠道资料",
-      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "decision": "渠道列表、Email客户主动及特定渠道不便时的备选方式已迁移；补入wxid原始ID请求二维码的有来源资料，不把拒绝所有换平台当作改问Email机会。",
       "implementation_references": [
-        "beta/catalog_release.py",
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json",
         "beta/communication.py"
       ],
       "related_tests": [
         "tests/test_communication.py",
-        "tests/test_communication_contract.py"
+        "tests/test_communication_contract.py",
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+      "remaining_acceptance": "模拟执行确认读取与状态提交；真实Flash需验证原始ID、他人ID、拒联、已提供地址及中英文，不按固定词句评分。"
     },
     {
       "index": 19,
@@ -783,36 +792,40 @@
       "source_section": "common_scripts",
       "source_key": "2",
       "original_sha256": "67c7cef6cfebe614bc3dd6c5ebe610ed60e28ab76507c3b97f485b6bbc5e0abc",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "联系方法与渠道资料",
-      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "decision": "渠道列表、Email客户主动及特定渠道不便时的备选方式已迁移；补入wxid原始ID请求二维码的有来源资料，不把拒绝所有换平台当作改问Email机会。",
       "implementation_references": [
-        "beta/catalog_release.py",
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json",
         "beta/communication.py"
       ],
       "related_tests": [
         "tests/test_communication.py",
-        "tests/test_communication_contract.py"
+        "tests/test_communication_contract.py",
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+      "remaining_acceptance": "模拟执行确认读取与状态提交；真实Flash需验证原始ID、他人ID、拒联、已提供地址及中英文，不按固定词句评分。"
     },
     {
       "index": 46,
       "source_section": "common_scripts",
       "source_key": "3",
       "original_sha256": "7ed322b36e6e6895967878fdce97548421ef6b33729830a05144c40c1ebe777a",
-      "status": "部分覆盖",
+      "status": "资料与方法已迁移待效果",
       "layer": "联系方法与渠道资料",
-      "decision": "保留客户主动选择Email、拒绝LINE时可选替代；不能由沉默推定愿意换平台。",
+      "decision": "渠道列表、Email客户主动及特定渠道不便时的备选方式已迁移；补入wxid原始ID请求二维码的有来源资料，不把拒绝所有换平台当作改问Email机会。",
       "implementation_references": [
-        "beta/catalog_release.py",
+        "scripts/lifecycle_knowledge.py",
+        "docs/flash-hardening-20261205/contact-method-review.json",
         "beta/communication.py"
       ],
       "related_tests": [
         "tests/test_communication.py",
-        "tests/test_communication_contract.py"
+        "tests/test_communication_contract.py",
+        "tests/test_contact_method_migration.py"
       ],
-      "remaining_acceptance": "逐个渠道及明确拒联回放；已提供地址不再索要。"
+      "remaining_acceptance": "模拟执行确认读取与状态提交；真实Flash需验证原始ID、他人ID、拒联、已提供地址及中英文，不按固定词句评分。"
     },
     {
       "index": 47,

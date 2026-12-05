@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>品牌与联系方法迁移</title><style>body{font:16px/1.8 system-ui;max-width:1000px;margin:30px auto;padding:20px;color:#243448}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd7df;padding:12px;text-align:left;vertical-align:top}aside{background:#fff5dd;padding:16px}@media(max-width:700px){table{display:block;overflow:auto}}</style>
+<h1>品牌与联系方法迁移</h1><p>2026-12-05 · 基线63267d3 · 仅本地Beta；无付费模型调用、无部署。</p>
+<h2>为什么继续改</h2><p>核对92项1.0冻结配置及142项业务反馈后，发现“程序可以记录不可用联系方式”不等于“模型有依据识别wxid原始ID”。当前候选缺少可检索的微信原始ID说明，通用身份和联系技能也没有完整承接China2Go品牌及Email备选要求。这是资料与方法迁移遗漏，不应为具体句子增加执行分支。</p>
+<table><tr><th>业务内容</th><th>实现</th><th>保留边界</th></tr>
+<tr><td>品牌与聊天风格</td><td>China2Go品牌事实、自然专业表达和不重复开场作为版本化业务方法</td><td>不迁移固定欢迎模板；不伪称台湾真人或隐瞒自动化；公司资质仍走原有独立资料与交接政策</td></tr>
+<tr><td>LINE／微信／电话／WhatsApp／Email</td><td>读取已冻结渠道列表；客户主动Email、特定渠道不便但仍愿意联系时的备选方法</td><td>明确拒绝全部换平台时不轮流索要其他渠道；语言不改变服务模式</td></tr>
+<tr><td>wxid原始ID</td><td>保留11月20日业务原话及来源指纹；模型按语境判断是否本人提供，读取资料并可记录unusable、询问二维码</td><td>不添加正则或关键词拦截；举例、他人ID和格式提问不等于客户留资；不声称已加好友</td></tr>
+<tr><td>留资后的承接</td><td>按原assist_until_advisor要求继续可回答的咨询，实际接管或独立强制交接政策仍有效</td><td>提供信息、已加私讯和外部实际交付保持区分；本次没有外部发送能力</td></tr></table>
+<h2>全量回归发现并修复的退化</h2><p>新公共方法原本会同时出现在系统配置和每条工具结果中，线路比较保留视图从可容纳变为18,577字符，超过16,000字符上限，被整项剔除。没有提高上下文上限或删除测试；现在只把与当前发布版本、服务模式中完全一致的公共规则替换为configured_rule_id引用，系统提示中仍保留完整规则。产品例外、不同来源、不同条件不合并，原始工具记录不改。比较视图降到13,795字符，完整共有/差异事实保持相同，真实执行测试确认下一轮能读取它而无需重新查询。</p><p>这项修复同时作用于本轮工具返回和跨轮资料保留；没有把规则数量限制或关键词识别加到模型决策前面。<a href="contact-context-size.json">字符及内容核对证据</a></p><h2>实现与验证</h2><p>复用知识目录、read_catalog、已编译范围规则及update_communication，没有增加工具、Agent或运行时语义分类器。迁移时校验来源全文哈希、JSON指针及原文摘录；新发布版本固定资料和规则，旧结果不被改写。原始记录中仅云南出现的官方账号没有自动扩为全局账号。</p>
+<p>专项28项通过：知识可检索、两种模式下规则加载、四种来源异常拒绝导入，以及中英文模拟模型读取资料后提交客户来源状态、继续回答且不自动交接或建立追单。首次全量651项通过、1项失败：新增方法使线路比较的跨轮上下文超限。这是本次引入的真实退化，不是旧测试问题；修复后42项上下文及联系专项通过，最终全量654项通过（211.67秒）。本批未改前端组件，未新增浏览器验收。</p>
+<p>已准备12个中英文多轮补充案例共36个客户回合，覆盖本人原始ID、朋友ID、Email替代、拒联后换语言、原平台主动留资及身份问答；已通过现有诊断脚本的输入校验。它们是开发诊断案例，不是保留集，尚未调用Flash，不计入真实效果通过数。首次检查脚本误引入不存在的select_case函数，改用实际diagnostic_cases后校验通过，未产生模型调用。</p>
+<aside>该批证明业务要求已进入同一版本、通用工具能读取、状态动作可执行。真实Flash是否每次能正确判断、自然邀联与尊重拒联仍待长对话验收。最终候选40场景、关键三次重复、保留集、全量生命周期、稳定性和测试发布尚未完成。</aside>
+<p><a href="contact-method-review.json">迁移资料与原文依据</a> · <a href="contact-method-scenarios.json">待执行多轮案例</a> · <a href="contact-method-verification.json">验证证据</a> · <a href="business-coverage.html">92项业务覆盖</a> · <a href="../flash-hardening-plan-20261204.html">当前计划</a></p></html>

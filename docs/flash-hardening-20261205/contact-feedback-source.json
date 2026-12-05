@@ -1,0 +1,24 @@
+{
+  "source_path": "docs/business-feedback-20261129/feedback-register.json",
+  "source_sha256": "63fe85c2118097879471a721058929c82bcb6e9077cb5d65a91d9041b0d37415",
+  "case_id": "F117",
+  "date": "2026-11-20",
+  "evidence": [
+    {
+      "index": 1401,
+      "time": "2026-11-20 22:42:21",
+      "text": "WeChat ID： wxid_[客户ID已隐藏] 要麻煩你幫我設定 客人給wxid_開頭"
+    },
+    {
+      "index": 1403,
+      "time": "2026-11-20 22:43:34",
+      "text": "幫我回： 這個是微信原始ID，搜不到的，方便提供您QRCode給我嗎～～"
+    },
+    {
+      "index": 1404,
+      "time": "2026-11-20 22:44:43",
+      "text": "海外客人很多人都是這種ID"
+    }
+  ],
+  "limitations": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答"
+}
