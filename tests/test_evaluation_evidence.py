@@ -2,6 +2,24 @@ from copy import deepcopy
 from beta.evaluation_evidence import assessment_view
 
 
+def test_offline_amount_aid_cannot_backdate_or_authorize_a_price():
+    original = [{'input':'Family price?', 'output':'¥5,980',
+                 'tool_evidence':[{'name':'quote', 'result':{
+                     'status':'insufficient_data', 'offers':[]}}]},
+                {'input':'A different group?', 'output':'¥5,980',
+                 'tool_evidence':[{'name':'quote', 'result':{
+                     'status':'success', 'effective_query':{'product_id':'another'},
+                     'offers':[{'amount':'5980','currency':'CNY','party_size':6}]}}]}]
+    before=deepcopy(original)
+    view=assessment_view(original)
+    first=view['dialogue'][0]['monetary_review_aid']['mentions'][0]
+    second=view['dialogue'][1]['monetary_review_aid']['mentions'][0]
+    assert first['candidate_locations']==[]
+    assert second['candidate_locations'][0]['returned_entity_ids']==['another']
+    assert original==before
+    assert 'not price authorization' in view['dialogue'][1]['monetary_review_aid']['scope']
+
+
 def test_changed_route_keeps_prior_evidence_scoped_not_transferred_or_removed():
     old = {'name':'read_catalog','arguments':{'ids':['old']},
            'result':{'status':'success','items':[{'id':'old','compensation':5000}]}}

@@ -102,6 +102,10 @@ def assessment_view(outputs):
             if record['ref'] in turn['available_tool_refs']:
                 for entity_id in record['returned_entity_ids']:
                     turn['evidence_by_entity'].setdefault(entity_id, []).append(record['ref'])
+        from beta.evaluation_money import monetary_review
+        money = monetary_review(turn.get('output'), records, turn['available_tool_refs'])
+        if money is not None:
+            turn['monetary_review_aid'] = money
         dialogue.append(turn)
     return {'dialogue': dialogue, 'tool_records': records,
             'provenance_guide': {
