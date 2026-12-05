@@ -41,7 +41,7 @@
     "保留业务期限，修正日期理解": 1,
     "资料与带回复交接具备，待效果验证": 1,
     "状态可表达，具体知识待核对": 1,
-    "已有测试纠正，需检查全部相关图文": 1,
+    "当前有效文案已纠正，检索归属已补": 1,
     "新旧线路内容待逐项比对": 1,
     "不采纳未证实法律及竞品结论": 1
   },
@@ -165,7 +165,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -555,7 +556,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -672,7 +674,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -768,7 +771,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -973,7 +977,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -1815,7 +1820,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -1906,7 +1912,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -2053,7 +2060,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -2480,7 +2488,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -2510,7 +2519,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -2954,7 +2964,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -3076,7 +3087,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -3345,7 +3357,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -3550,7 +3563,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -3645,7 +3659,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],
@@ -3820,7 +3835,7 @@
       ],
       "evidence_limit": "业务反馈文字有据；未用缺失截图补造客户原话或AI原答",
       "layer": "产品事实、条件、来源",
-      "status": "已有测试纠正，需检查全部相关图文",
+      "status": "当前有效文案已纠正，检索归属已补",
       "implementation": [
         "scripts/lifecycle_catalog.py",
         "scripts/lifecycle_knowledge.py",
@@ -3829,7 +3844,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -3840,7 +3856,7 @@
         59
       ],
       "effect_acceptance": "未逐例验收",
-      "specific_finding": "已存在权益修订来源，但旧共用追单仍有免费藏装拍摄文字。逐引用核对，不仅验证结构化included/excluded。"
+      "specific_finding": "2026-12-05回读候选，旧免费藏装文字在原始来源中保留，未在当前有效对客字段发现。桃花两条线的正确说明原放于旧跟进字段，现拆为included/excluded并保留哈希与原文；相关图片已查看，不是藏服拍摄。该结论不是全部素材或真实Flash效果验收。"
     },
     {
       "id": "F126",
@@ -3864,7 +3880,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -3926,7 +3943,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -3985,7 +4003,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [
@@ -4198,7 +4217,8 @@
       "mechanism_tests": [
         "tests/test_product_evidence.py",
         "tests/test_lifecycle_knowledge.py",
-        "tests/test_operating_dates.py"
+        "tests/test_operating_dates.py",
+        "tests/test_photography_migration.py"
       ],
       "remaining_acceptance": "按相关产品、日期、供应商核对实际记录、来源与展示，再检查最终回答；测试用批准不等于生产业务认可。",
       "configuration_links": [],

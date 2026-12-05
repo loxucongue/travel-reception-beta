@@ -853,14 +853,17 @@
       "source_section": "material_rules",
       "source_key": "2",
       "original_sha256": "068948e7638bfa24bbf385d5d287a72835a62d9e9af573882bfb2ae0e4bdb4e5",
-      "status": "冲突文案不迁移",
+      "status": "候选权益纠正与检索验证",
       "layer": "权益事实",
-      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "decision": "原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。",
       "implementation_references": [
-        "scripts/lifecycle_catalog.py"
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_price_rules.py"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+      "related_tests": [
+        "tests/test_photography_migration.py"
+      ],
+      "remaining_acceptance": "测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。"
     },
     {
       "index": 50,
@@ -897,14 +900,17 @@
       "source_section": "material_rules",
       "source_key": "5",
       "original_sha256": "bb76dfb5a492dca3f6eb60334b92efc9e334c0e5a477ed3048a6a109263e29e8",
-      "status": "冲突文案不迁移",
+      "status": "候选权益纠正与检索验证",
       "layer": "权益事实",
-      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "decision": "原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。",
       "implementation_references": [
-        "scripts/lifecycle_catalog.py"
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_price_rules.py"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+      "related_tests": [
+        "tests/test_photography_migration.py"
+      ],
+      "remaining_acceptance": "测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。"
     },
     {
       "index": 53,
@@ -925,14 +931,17 @@
       "source_section": "material_rules",
       "source_key": "7",
       "original_sha256": "1e057d16db44c8158f4dfb84c69f2b695450c313d00b07e40035484ee63d49d4",
-      "status": "冲突文案不迁移",
+      "status": "候选权益纠正与检索验证",
       "layer": "权益事实",
-      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "decision": "原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。",
       "implementation_references": [
-        "scripts/lifecycle_catalog.py"
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_price_rules.py"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+      "related_tests": [
+        "tests/test_photography_migration.py"
+      ],
+      "remaining_acceptance": "测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。"
     },
     {
       "index": 55,
@@ -969,14 +978,17 @@
       "source_section": "material_rules",
       "source_key": "10",
       "original_sha256": "a3e4c1c998487bc2ca793c78f77000899d80e7b86143526adf20c76a79eae8e5",
-      "status": "冲突文案不迁移",
+      "status": "候选权益纠正与检索验证",
       "layer": "权益事实",
-      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "decision": "原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。",
       "implementation_references": [
-        "scripts/lifecycle_catalog.py"
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_price_rules.py"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+      "related_tests": [
+        "tests/test_photography_migration.py"
+      ],
+      "remaining_acceptance": "测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。"
     },
     {
       "index": 58,
@@ -997,14 +1009,17 @@
       "source_section": "material_rules",
       "source_key": "12",
       "original_sha256": "fbef07333272d9dda3036c1f48f3f2d0d4492afabd514c3c00d46ad7e0e14b29",
-      "status": "冲突文案不迁移",
+      "status": "候选权益纠正与检索验证",
       "layer": "权益事实",
-      "decision": "旧素材文案仍含免费藏装拍摄，与业务后续明确反馈冲突；只保留原文证据，不作为已批准权益。",
+      "decision": "原始旧素材文案含免费藏装拍摄；2026-12-05核对当前候选有效对客字段未发现该旧承诺。桃花两线正确权益已拆入标准包含/不含字段，旧跟进字段停用；关联休憩照片已查看，不作为藏服拍摄依据。",
       "implementation_references": [
-        "scripts/lifecycle_catalog.py"
+        "scripts/lifecycle_catalog.py",
+        "scripts/lifecycle_price_rules.py"
       ],
-      "related_tests": [],
-      "remaining_acceptance": "逐产品确认赠送旱地拔葱影片及自费藏服范围；检查所有图文引用。"
+      "related_tests": [
+        "tests/test_photography_migration.py"
+      ],
+      "remaining_acceptance": "测试资料取舍不代表供应商批准；其他相关素材及最终Flash回答仍需验收。"
     },
     {
       "index": 60,

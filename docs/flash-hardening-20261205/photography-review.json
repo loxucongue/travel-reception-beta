@@ -1,0 +1,1340 @@
+{
+  "date": "2026-12-05",
+  "trial_only": true,
+  "business_approved": false,
+  "source_content_review_sha256": "173ea56873a946239c40540dbe0f73c659208ef02818143d331fd6b62a5d91e5",
+  "inspection": "Review visible fact values and image caption; original evidence quotes may retain superseded content. Keyword collection is navigation, not a semantic acceptance test. No new model calls.",
+  "routes": [
+    {
+      "product": "peach_11d_2027",
+      "name": {
+        "zh": "2027 林芝桃花＋珠峰 11 日"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.followup_20261019_tea-1",
+          "key": "followup_20261019_tea",
+          "value": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.photography-video-included",
+          "key": "included",
+          "value": "我們有贈送旱地拔蔥拍攝影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "value": "藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "peach_9d_2027",
+      "name": {
+        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.followup_20261019_tea-1",
+          "key": "followup_20261019_tea",
+          "value": "想拍藏服寫真，可在八廓街自行選擇店家，也可向導遊諮詢，配合行程自由活動時間安排。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.photography-video-included",
+          "key": "included",
+          "value": "我們有贈送旱地拔蔥拍攝影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "value": "藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "tibet_essence_8d",
+      "name": {
+        "zh": "西藏精華8天・拉薩＋珠峰"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_essence_8d.followup_20261019_tea-0",
+          "key": "excluded",
+          "value": "不包含藏服寫真。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_essence_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_essence_8d.followup_20261019_tea-0.video",
+          "key": "included",
+          "value": "贈送旱地拔蔥影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_essence_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "tibet_linzhi_8d",
+      "name": {
+        "zh": "不上珠峰・林芝入藏8日"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_linzhi_8d.included-2",
+          "key": "included",
+          "value": "包含布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡及魯朗騎馬射箭；體驗遇天氣/管制可能調整，藏曆新年騎馬射箭暫停。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_linzhi_8d/route-package.json",
+              "pointer": "/knowledge_facts/5",
+              "sha256": "d1cf7d79c2e6f6214481d3ed7a99263b02efa3fa086e3538bd655a24fd0a98c9",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_linzhi_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "tibet_overview_10d",
+      "name": {
+        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d.followup_20261019_tea-0",
+          "key": "excluded",
+          "value": "不包含藏服寫真。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_overview_10d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_overview_10d.followup_20261019_tea-0.video",
+          "key": "included",
+          "value": "贈送旱地拔蔥影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_overview_10d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "tibet_winter_8d",
+      "name": {
+        "zh": "冬遊西藏｜冰川藍冰8天"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_winter_8d.followup_20261019_tea-0",
+          "key": "excluded",
+          "value": "不包含藏服寫真。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_winter_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_winter_8d.followup_20261019_tea-0.video",
+          "key": "included",
+          "value": "贈送旱地拔蔥影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "development-assumptions-20261129",
+              "pointer": "/photography",
+              "sha256": "280d8a9e6224d81ee16dce6eb7913a039eb5573b159b1c0f59b29ab892fea6e0",
+              "source_kind": "business_document"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_winter_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "tibet_ali_15d",
+      "name": {
+        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.daily_itinerary-0",
+          "key": "daily_itinerary",
+          "value": "D1\n拉薩接機\n拉薩希爾頓惠庭（彌散式供氧）\nD2\n布達拉宮、大昭寺、八廓街、布宮景觀下午茶、旱地拔蔥影片\n拉薩希爾頓惠庭\nD3\n雅江河谷觀景台、羊卓雍措、卡若拉冰川、白居寺 → 日喀則\n日喀則希爾頓五星（彌散式供氧）\nD4\n加烏拉山口、絨布寺（依政策）、珠峰大本營\n珠峰絨布旅館（獨立衛浴、供氧）；訂不到改帳篷退¥200/人，帳篷拆除改山腳四星\nD5\n希夏邦馬保護區、佩古措（遠觀）→ 薩嘎\n薩嘎木林森酒店（彌散式供氧）\nD6\n五彩沙漠、瑪旁雍措（遠觀納木那尼）、拉昂措（遠觀岡仁波齊）→ 塔欽\n塔欽Kailas萬豪國際酒店（彌散式供氧）\nD7\n轉山D1：接駁車到經幡廣場 → 曲古寺 → 止熱寺，徒步約13公里、坡度和緩\n止熱寺多人間（無供氧）\nD8\n轉山D2：神山北壁日出、天葬台、卓瑪拉山口5,630米 → 不動地丁，徒步約11公里，接駁車回塔欽\n塔欽Kailas萬豪國際酒店\nD9\n札達土林、古格王朝遺址\n札達崗嘎底斯酒店（彌散式供氧）\nD10\n皮央・東嘎遺址、霞義溝 → 獅泉河\n獅泉河維也納國際酒店（房內製氧機）\nD11\n物瑪措（下車停留）；聶爾措、別若則措、達繞措遠觀；藏北沿路可能看到野生動物 → 改則\n改則全季（三鑽、彌散式供氧，當地條件有限）\nD12\n洞措（下車親水）；當穹措、當惹雍措遠觀 → 文布南村（象雄古村）\n那倉卓姆莊園（文布南村，藏式莊園，彌散式供氧）\nD13\n尼瑪 → 達則措（遠觀）→ 大地之樹 → 恰規措 → 吳如措（遠觀）→ 色林措（親水）→ 班戈，藏北星空\n班戈星際星空酒店（彌散式供氧）\nD14\n納木措・扎西半島 → 拉薩\n拉薩希爾頓惠庭\nD15\n拉薩送機或送火車\n—\n",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/13",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.inclusions-0:normalized",
+          "key": "included",
+          "value": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/14",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "beijing_micro_5d",
+      "name": {
+        "zh": "北京VIP微包團精華5天"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "beijing_micro_5d.intro_8-0",
+          "key": "intro_8",
+          "value": "另外還有一個很實用的服務：北京小管家服務～\n像是宮宴、德雲社相聲、全聚德訂位、旅拍攝影師，這些在大陸沒有手機號很難訂的，跟我們說一聲就好，我們幫你搞定！",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/7",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "beijing_micro_5d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "beijing_micro_5d.seasons-3",
+          "key": "seasons",
+          "value": "冬天的北京很有味道～大約12月到2月，遇到下雪，故宮紅牆配白雪就是經典的『雪落紫禁城』，天壇雪景拍一組旅拍也超美；人比較少可以慢慢逛，還可以去什剎海冰場坐冰車，吃一鍋熱呼呼的銅鍋涮羊肉～",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/10",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "beijing_micro_5d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "beijing_micro_5d.asset_beijing_20261113_30-0",
+          "key": "asset_beijing_20261113_30",
+          "value": "故宮皇帝皇后全家福旅拍",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/60",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "beijing_micro_5d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "beijing_micro_5d.asset_beijing_20261113_31-0",
+          "key": "asset_beijing_20261113_31",
+          "value": "故宮紅牆換裝旅拍",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/beijing_micro_5d/route-package.json",
+              "pointer": "/knowledge_facts/61",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "beijing_micro_5d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "beijing_micro_5d-intro-intro_8",
+          "key": "introduction_intro_8",
+          "value": "另外還有一個很實用的服務：北京小管家服務～\n像是宮宴、德雲社相聲、全聚德訂位、旅拍攝影師，這些在大陸沒有手機號很難訂的，跟我們說一聲就好，我們幫你搞定！",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "/opt/china2go-ai/backend/data/route-packages/beijing_micro_5d/route-package.json",
+              "pointer": "/content_groups/intro_8",
+              "sha256": "18c4ec7d20a0c090cd5fbd86ed3da5b77b0eb861aab3973390716c7ce8f3317f",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "beijing_micro_5d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    },
+    {
+      "product": "yunnan_tw_8d",
+      "name": {
+        "zh": "七彩雲南・昆大麗＋瀘沽湖8天"
+      },
+      "relevant_visible_facts": [
+        {
+          "schema_version": 1,
+          "id": "yunnan_tw_8d.rules-2",
+          "key": "rules",
+          "value": "索道天氣/停開以景區公告為準，不能保證登頂、無高反或醫療安全。7座照片只作7座參考，不能冒充9座實車。旅拍、供氧房、入藏函不是本產品贈送項。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/yunnan_tw_8d/route-package.json",
+              "pointer": "/knowledge_facts/14",
+              "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "yunnan_tw_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ]
+    }
+  ],
+  "photo": {
+    "id": "tibet-followup-potala-tea-20261019",
+    "sha256": "12d502788709284021daf9900cdf184a5375dbb2141a6f95cb1f2b210f27db7c",
+    "visual_review": "Seated traveller in casual clothing on viewing platform, palace in background. Does not document traditional-costume portrait service or video entitlement. Exact platform and season remain unknown."
+  },
+  "ali_open_item": {
+    "price": {
+      "schema_version": 2,
+      "id": "tibet_ali_15d:departures-5",
+      "product_id": "tibet_ali_15d",
+      "supplier_id": "legacy-operator",
+      "audience": "customer",
+      "kind": "retail",
+      "amount": "26800",
+      "currency": "CNY",
+      "unit": "person",
+      "valid_from": "2027-10-10",
+      "valid_until": "2027-10-10",
+      "party_min": 1,
+      "party_max": 5,
+      "group_type": "shared",
+      "children": "unknown",
+      "conditions": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d:departures-5-conditions",
+          "key": "pricing_conditions",
+          "value": {
+            "advisory": "可能下雪封山，先確認客人仍選這個日期再報價。",
+            "single_supplement_cny": 6000,
+            "fixed_departure": true
+          },
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/seasonal_pricing/departures/5",
+              "quote": "",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "imported",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "eligibility": {
+        "schema_version": 1,
+        "weekdays": [],
+        "minimum_notice_days": 30,
+        "excluded_dates": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/tibet_ali_15d/route-package.json",
+            "pointer": "/seasonal_pricing/departures/5",
+            "quote": "",
+            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "status": "approved"
+      },
+      "calculation": null,
+      "reference_terms": null,
+      "evidence": [
+        {
+          "schema_version": 1,
+          "source_id": "1/tibet_ali_15d/route-package.json",
+          "pointer": "/seasonal_pricing/departures/5",
+          "quote": "",
+          "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+          "source_kind": "legacy_release"
+        }
+      ],
+      "status": "approved"
+    },
+    "quote_result": {
+      "status": "insufficient_data",
+      "offers": [],
+      "references": [],
+      "departure_check": {
+        "status": "insufficient_data",
+        "departure": "2027-10-10",
+        "matches": [],
+        "unknown": [
+          {
+            "fact_id": "tibet_ali_15d:operating_conditions",
+            "field": "unavailable_ranges",
+            "reason": "missing_or_invalid"
+          },
+          {
+            "fact_id": "tibet_ali_15d:operating_conditions",
+            "field": "holiday_ranges",
+            "reason": "missing_or_invalid"
+          },
+          {
+            "fact_id": "tibet_ali_15d:operating_conditions",
+            "field": "advisor_months",
+            "reason": "missing_or_invalid"
+          }
+        ],
+        "checked": [],
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "1/tibet_ali_15d/route-package.json",
+            "pointer": "/seasonal_pricing/years",
+            "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+            "source_kind": "legacy_release"
+          }
+        ],
+        "price_confirmed": false,
+        "inventory_confirmed": false,
+        "interpretation": "Inclusive product-specific calendar checks, not general public holidays. Matches and unknown fields may coexist. No match means only that the checked restrictions did not match; it does not establish a normal price, sale, stock or booking. quote is required for price eligibility. All source records are retained; conflicting records need clarification."
+      },
+      "quote_kind": "dated_fare",
+      "departure_window": null,
+      "availability": {
+        "state": "unknown",
+        "basis": "static_catalogue",
+        "confirmed_departures": false
+      },
+      "requires_confirmation": false,
+      "unresolved_customer_inputs": [],
+      "scope": "Fare under the stated party, group type and validity conditions. Reference offers do not select a departure, confirm availability, or include unknown extras.",
+      "missing": [
+        "conditional_price_confirmation"
+      ],
+      "missing_details": [
+        {
+          "field": "conditional_price_confirmation",
+          "origin": "catalogue_data",
+          "meaning": "Recorded price conditions are not validated for calculation. Supplying a departure date alone does not resolve this data gap; an advisor must verify the fare."
+        }
+      ],
+      "interpretation": "Missing catalogue data is separate from unresolved customer inputs. Existing offers may still be used under their own conditions; repeat requests for a date or party size cannot fill an unreviewed pricing rule.",
+      "inapplicable": [],
+      "booking": false,
+      "operating_conditions": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d:operating_conditions",
+          "key": "operating_conditions",
+          "value": {
+            "documented_conditions": {
+              "years": [
+                2027
+              ]
+            },
+            "calendar_interpretation": {
+              "weekday_convention": "Monday=0 through Sunday=6",
+              "scheduled_weekdays": [],
+              "confirmed_departures": false
+            },
+            "interpretation": "These are operating/pricing conditions for this product and its stated years. unavailable_ranges and holiday_ranges use inclusive MM-DD pairs, not confirmed departures or inventory. Holiday ranges and advisor_months require advisor confirmation. A private departure threshold alone does not override the product seasonal restrictions. Missing fields remain unknown."
+          },
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/seasonal_pricing/years",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "fare_coverage": {
+        "included": {
+          "state": "unknown",
+          "facts": []
+        },
+        "excluded": {
+          "state": "unknown",
+          "facts": []
+        }
+      },
+      "financial_terms": [],
+      "financial_terms_pending": false,
+      "financial_terms_included_in_total": false
+    },
+    "finding": "Customer date reaffirmation after the recorded snow/closure advisory is not represented as a typed sourced prerequisite. Keep condition; do not convert to unrestricted retail or reference fare. Requires a generic evidence-backed condition acknowledgement design, not an Ali keyword branch."
+  },
+  "limitations": [
+    "Current candidate audit only, not a fresh production export",
+    "No complete image semantics review",
+    "Flash final wording and long conversations not rerun"
+  ],
+  "normalized_content_decisions": [
+    {
+      "product": "peach_11d_2027",
+      "reason": "2026-12-05: Normalize already corrected public photography terms into included/excluded. Old dated followup key hides these facts from focused reads. No new supplier entitlement.",
+      "originals": [
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.followup_20261019_tea-0",
+          "key": "followup_20261019_tea",
+          "value": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "quote": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_facts": [
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.photography-video-included",
+          "key": "included",
+          "value": "我們有贈送旱地拔蔥拍攝影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "quote": "我們有贈送旱地拔蔥拍攝影片",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_11d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "value": "藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_11d_2027/route-package.json",
+              "pointer": "/knowledge_facts/21",
+              "quote": "藏服寫真不包含在贈送項目中。",
+              "sha256": "88a3fdd3773b99779ff9c0b932618dd02bad18720c887d53d11b4693e58bd25b",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_11d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_terms": [],
+      "business_approved": false
+    },
+    {
+      "product": "peach_9d_2027",
+      "reason": "2026-12-05: Normalize already corrected public photography terms into included/excluded. Old dated followup key hides these facts from focused reads. No new supplier entitlement.",
+      "originals": [
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.followup_20261019_tea-0",
+          "key": "followup_20261019_tea",
+          "value": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "quote": "我們有贈送旱地拔蔥拍攝影片；藏服寫真不包含在贈送項目中。",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_facts": [
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.photography-video-included",
+          "key": "included",
+          "value": "我們有贈送旱地拔蔥拍攝影片",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "quote": "我們有贈送旱地拔蔥拍攝影片",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "peach_9d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "value": "藏服寫真不包含在贈送項目中。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/peach_9d_2027/route-package.json",
+              "pointer": "/knowledge_facts/20",
+              "quote": "藏服寫真不包含在贈送項目中。",
+              "sha256": "b31c01e9cde95b992f11c6bfa6f9806e2b0112cd61317e31d3e72e56553c1fc5",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "peach_9d_2027"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_terms": [],
+      "business_approved": false
+    },
+    {
+      "product": "tibet_ali_15d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "originals": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.inclusions-0",
+          "key": "inclusions",
+          "value": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/14",
+              "quote": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.inclusions-0:normalized",
+          "key": "included",
+          "value": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/14",
+              "quote": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_terms": [],
+      "business_approved": false
+    },
+    {
+      "product": "tibet_ali_15d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "originals": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.exclusions-0",
+          "key": "exclusions",
+          "value": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/15",
+              "quote": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_facts": [
+        {
+          "schema_version": 1,
+          "id": "tibet_ali_15d.exclusions-0:normalized",
+          "key": "excluded",
+          "value": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/tibet_ali_15d/route-package.json",
+              "pointer": "/knowledge_facts/15",
+              "quote": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。",
+              "sha256": "bd7ce9d1678f55c9e494d3aec724d85533faa391b0fe9ff1a4a64680263b96b8",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "tibet_ali_15d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_terms": [],
+      "business_approved": false
+    },
+    {
+      "product": "yunnan_tw_8d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "originals": [
+        {
+          "schema_version": 1,
+          "id": "yunnan_tw_8d.inclusions-5",
+          "key": "inclusions",
+          "value": "包含：全程精選四鑽酒店及瀘沽湖一晚湖景房、酒店早餐、景點門票與觀光車、玉龍雪山大索道、印象麗江、瀘沽湖豬槽船、摩梭篝火晚會、洱海湖畔下午茶、麗江至昆明動車二等座、昆明專車接送機、旅行社責任險與車輛座位險、每人每天兩瓶水。2–3位用7座商務車、司機兼導遊；4–6位用9座VIP旅遊車、司機加專職導遊。不含：機票、台胞證、午晚餐、小費及個人消費。小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/yunnan_tw_8d/route-package.json",
+              "pointer": "/knowledge_facts/71",
+              "quote": "包含：全程精選四鑽酒店及瀘沽湖一晚湖景房、酒店早餐、景點門票與觀光車、玉龍雪山大索道、印象麗江、瀘沽湖豬槽船、摩梭篝火晚會、洱海湖畔下午茶、麗江至昆明動車二等座、昆明專車接送機、旅行社責任險與車輛座位險、每人每天兩瓶水。2–3位用7座商務車、司機兼導遊；4–6位用9座VIP旅遊車、司機加專職導遊。不含：機票、台胞證、午晚餐、小費及個人消費。小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。",
+              "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "yunnan_tw_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_facts": [
+        {
+          "schema_version": 1,
+          "id": "yunnan_tw_8d.inclusions-5:included",
+          "key": "included",
+          "value": "包含：全程精選四鑽酒店及瀘沽湖一晚湖景房、酒店早餐、景點門票與觀光車、玉龍雪山大索道、印象麗江、瀘沽湖豬槽船、摩梭篝火晚會、洱海湖畔下午茶、麗江至昆明動車二等座、昆明專車接送機、旅行社責任險與車輛座位險、每人每天兩瓶水。2–3位用7座商務車、司機兼導遊；4–6位用9座VIP旅遊車、司機加專職導遊。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/yunnan_tw_8d/route-package.json",
+              "pointer": "/knowledge_facts/71",
+              "quote": "包含：全程精選四鑽酒店及瀘沽湖一晚湖景房、酒店早餐、景點門票與觀光車、玉龍雪山大索道、印象麗江、瀘沽湖豬槽船、摩梭篝火晚會、洱海湖畔下午茶、麗江至昆明動車二等座、昆明專車接送機、旅行社責任險與車輛座位險、每人每天兩瓶水。2–3位用7座商務車、司機兼導遊；4–6位用9座VIP旅遊車、司機加專職導遊。",
+              "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "yunnan_tw_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "yunnan_tw_8d.inclusions-5:excluded",
+          "key": "excluded",
+          "value": "不含：機票、台胞證、午晚餐、小費及個人消費。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/yunnan_tw_8d/route-package.json",
+              "pointer": "/knowledge_facts/71",
+              "quote": "不含：機票、台胞證、午晚餐、小費及個人消費。",
+              "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "yunnan_tw_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        },
+        {
+          "schema_version": 1,
+          "id": "yunnan_tw_8d.inclusions-5:tips",
+          "key": "tips",
+          "value": "小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。",
+          "evidence": [
+            {
+              "schema_version": 1,
+              "source_id": "1/yunnan_tw_8d/route-package.json",
+              "pointer": "/knowledge_facts/71",
+              "quote": "小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。",
+              "sha256": "d67644657dc1f0635f6e6d7916f742ebbaa70b35e769b1a58cf6ae9fc4bc9f7a",
+              "source_kind": "legacy_release"
+            }
+          ],
+          "scope": {
+            "schema_version": 1,
+            "supplier_ids": [],
+            "destination_ids": [],
+            "product_ids": [
+              "yunnan_tw_8d"
+            ],
+            "service_modes": []
+          },
+          "audience": "customer",
+          "status": "approved",
+          "valid_from": null,
+          "valid_until": null
+        }
+      ],
+      "new_terms": [],
+      "business_approved": false
+    }
+  ],
+  "compiled_digest": "a4ec8415a45974d335d77866ea6cc820d12126c42057f559525732d2a8446dbb",
+  "catalog_sha256": "48dcac1fd00f90b205d3feed72376f729227e49badabe1812433b7527677245b"
+}

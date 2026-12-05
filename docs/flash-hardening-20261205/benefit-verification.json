@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-05",
+  "baseline": "020c331",
+  "candidate_scope": "Four products, five original records, nine normalized facts; same single-agent runtime",
+  "tests": {
+    "focused": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "22",
+      "time": "7.138",
+      "timestamp": "2026-12-05T12:37:11.199426+08:00",
+      "hostname": "luo"
+    },
+    "full": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "602",
+      "time": "160.319",
+      "timestamp": "2026-12-05T12:37:30.201457+08:00",
+      "hostname": "luo"
+    }
+  },
+  "catalogue_evidence": "photography-review.json",
+  "hashes": {
+    "docs/lifecycle-20261204/content-review.json": "173ea56873a946239c40540dbe0f73c659208ef02818143d331fd6b62a5d91e5",
+    "tests/test_photography_migration.py": "0ff5383b5af766d41e5dc316446894e5e768483e1adc42cbbd0117594582c4e1",
+    "docs/flash-hardening-20261205/photography-review.json": "f7839c6b3b251f1644b41476ac24cda86655b2233e8b8ee50022bf8a334feb61",
+    "output/benefit-focused-final-20261205.xml": "bd9f8c60983a84d0f4994680e76edcd29b5d2d03a54ee7f05507fcddab9df568",
+    "output/benefit-full-final-20261205.xml": "9564db183ddc8d43ef52ac45df850bf642947e3b4b092a4790cd765c1bc628bc"
+  },
+  "new_model_calls": 0,
+  "deployed": false,
+  "limitations": [
+    "No new Flash effect acceptance",
+    "Original supplier facts not newly approved",
+    "Ali Oct 10 prerequisite execution remains incomplete",
+    "Intermediate 600-test run is superseded by final 602-test run"
+  ]
+}

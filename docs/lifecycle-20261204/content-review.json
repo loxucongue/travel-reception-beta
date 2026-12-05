@@ -114,6 +114,120 @@
         }
       ],
       "terms": []
+    },
+    {
+      "product": "peach_11d_2027",
+      "reason": "2026-12-05: Normalize already corrected public photography terms into included/excluded. Old dated followup key hides these facts from focused reads. No new supplier entitlement.",
+      "retire": [
+        {
+          "id": "peach_11d_2027.followup_20261019_tea-0",
+          "sha256": "c0999dbcceb735c0340061644a07ba690c686f4eebb781ebce057a11ea089fe0"
+        }
+      ],
+      "facts": [
+        {
+          "id": "peach_11d_2027.photography-video-included",
+          "key": "included",
+          "source": "peach_11d_2027.followup_20261019_tea-0",
+          "excerpt": "我們有贈送旱地拔蔥拍攝影片"
+        },
+        {
+          "id": "peach_11d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "source": "peach_11d_2027.followup_20261019_tea-0",
+          "excerpt": "藏服寫真不包含在贈送項目中。"
+        }
+      ]
+    },
+    {
+      "product": "peach_9d_2027",
+      "reason": "2026-12-05: Normalize already corrected public photography terms into included/excluded. Old dated followup key hides these facts from focused reads. No new supplier entitlement.",
+      "retire": [
+        {
+          "id": "peach_9d_2027.followup_20261019_tea-0",
+          "sha256": "191f8ad97f0124220eaa1e8e4bcad7c4695341e6eb5344d611f4d0020f48bede"
+        }
+      ],
+      "facts": [
+        {
+          "id": "peach_9d_2027.photography-video-included",
+          "key": "included",
+          "source": "peach_9d_2027.followup_20261019_tea-0",
+          "excerpt": "我們有贈送旱地拔蔥拍攝影片"
+        },
+        {
+          "id": "peach_9d_2027.photography-portrait-excluded",
+          "key": "excluded",
+          "source": "peach_9d_2027.followup_20261019_tea-0",
+          "excerpt": "藏服寫真不包含在贈送項目中。"
+        }
+      ]
+    },
+    {
+      "product": "tibet_ali_15d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "retire": [
+        {
+          "id": "tibet_ali_15d.inclusions-0",
+          "sha256": "bbf1a6b33d4158b6c98ed3c8203c470b44f6883f23a37ba151e96ac610c50224"
+        }
+      ],
+      "facts": [
+        {
+          "id": "tibet_ali_15d.inclusions-0:normalized",
+          "key": "included",
+          "source": "tibet_ali_15d.inclusions-0",
+          "excerpt": "包含：入藏函、旅行證、邊防證與軍區件辦理、門票與觀光車、布達拉宮預約、兩段轉山接駁車、9座制氧車、司機、中文導遊、拉薩接送機或火車、酒店早餐、住宿（通常兩人一房，D7止熱寺多人間）、旅行社責任險、車輛座位險、高原保障險。詳細承保範圍以保單條款為準。 另含哈達、礦泉水、布宮景觀下午茶、旱地拔蔥影片、撒隆達、掛經幡；China2Go阿里大禮包（隨身氧氣瓶、葡萄糖、鼻吸管、濕紙巾、青稞酥、特色零食）。"
+        }
+      ]
+    },
+    {
+      "product": "tibet_ali_15d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "retire": [
+        {
+          "id": "tibet_ali_15d.exclusions-0",
+          "sha256": "4d9c79b63b2b4f1257919c8d5ec1227d1fd0ab431a23655b29d9376c8141ed15"
+        }
+      ],
+      "facts": [
+        {
+          "id": "tibet_ali_15d.exclusions-0:normalized",
+          "key": "excluded",
+          "source": "tibet_ali_15d.exclusions-0",
+          "excerpt": "不含往返拉薩機票或火車票、午晚餐、小費（建議每人每天人民幣60元）、轉山馬匹、背夫、行李托運、單人房差、個人消費與醫療費。"
+        }
+      ]
+    },
+    {
+      "product": "yunnan_tw_8d",
+      "reason": "2026-12-05: Explicitly reviewed inclusion/exclusion text normalized for focused read and quote coverage. Preserve exact wording, group conditions and tip information, not a runtime synonym rule.",
+      "retire": [
+        {
+          "id": "yunnan_tw_8d.inclusions-5",
+          "sha256": "fab856d6ae9814fc4bdd7dea1f83c79066516b53c7bfab7a0651f0425f7349b6"
+        }
+      ],
+      "facts": [
+        {
+          "id": "yunnan_tw_8d.inclusions-5:included",
+          "key": "included",
+          "source": "yunnan_tw_8d.inclusions-5",
+          "excerpt": "包含：全程精選四鑽酒店及瀘沽湖一晚湖景房、酒店早餐、景點門票與觀光車、玉龍雪山大索道、印象麗江、瀘沽湖豬槽船、摩梭篝火晚會、洱海湖畔下午茶、麗江至昆明動車二等座、昆明專車接送機、旅行社責任險與車輛座位險、每人每天兩瓶水。2–3位用7座商務車、司機兼導遊；4–6位用9座VIP旅遊車、司機加專職導遊。"
+        },
+        {
+          "id": "yunnan_tw_8d.inclusions-5:excluded",
+          "key": "excluded",
+          "source": "yunnan_tw_8d.inclusions-5",
+          "excerpt": "不含：機票、台胞證、午晚餐、小費及個人消費。"
+        },
+        {
+          "id": "yunnan_tw_8d.inclusions-5:tips",
+          "key": "tips",
+          "source": "yunnan_tw_8d.inclusions-5",
+          "excerpt": "小費建議每人每天：2–3位團¥30；4–6位團司機¥30加導遊¥30，共¥60。"
+        }
+      ]
     }
   ]
 }
