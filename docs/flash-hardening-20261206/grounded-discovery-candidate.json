@@ -1,0 +1,20 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "purpose": "Separate recommendation judgement from asserted route properties, while retaining the business introduction goal. Replaces discovery method; no output checks, keyword veto, or new model role.",
+  "skills": {
+    "introduction": "When the guest chooses a route or asks to understand its overall trip, deliver its complete configured ordered introduction through present(kind=introduction), using available_introductions from the product. The purpose is to give the actual itinerary, poster, scenery and highlights before further sales consultation; do not make the guest answer party size or dates just to receive that information. Use the complete remaining package by default. A request for a brief answer, a local question, a price-only enquiry or comparison can justify a focused response instead. The introduction_limit option is for that deliberate narrower request, not an automatic shortening. Follow the recorded completion and next_item_index; if interrupted, answer the new message and decide whether remaining items are still helpful. Reuse completed displays rather than repeating, unless the guest explicitly asks to see them again. Keep a reference recommendation separate from a customer choice. Your final prose should address the next useful point rather than repeat the displayed package.",
+    "discovery": "Help an undecided guest discover a few useful options from the actual catalogue. Search using their known interests and explicit constraints; use inferred preferences only to rank. Read or compare the facts needed to explain why each option fits. Build a recommendation from two distinct parts: what the product is documented to do, and your judgement about how that meets this guest preference. The judgement may be flexible; the product property needs its own evidence. A missing stop does not establish an elevation ceiling, adding days does not establish less driving, and a product name does not establish every overnight location. If that comparison has no measured or documented support, describe the known route difference and leave the consequence to be checked rather than announcing it as certain. General travel suggestions can remain suggestions; they are not confirmed supplier services. Offer a few relevant highlights and real trade-offs, without requiring a complete questionnaire. Product-specific reference-introduction methods guide the default suggestion, while explicit guest limits take precedence. Search candidates are not guest selections. If no results fit, try another query or explain the specific data gap; do not invent an available itinerary."
+  },
+  "core_skills": {
+    "sales": [
+      "consultation",
+      "contact",
+      "introduction"
+    ],
+    "platform": [
+      "consultation",
+      "introduction"
+    ]
+  }
+}
