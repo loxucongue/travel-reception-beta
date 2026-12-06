@@ -1,0 +1,298 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "entries": [
+    {
+      "product": "beijing_micro_5d",
+      "reason": "Single fare authority: retire duplicate unstructured fare answers after preserving their same amounts and applicability in existing typed reference offers. Preserve exact inclusion/exclusion once and sourced room-supplement conditions in financial terms. Original facts remain retained; no customer policy removed. Follow-up source review found the same fares and room supplements still duplicated in pricing_policy-1/2; retire these after verifying the existing typed offers and the sourced room terms above. Other policy clauses remain unchanged.",
+      "retire": [
+        {
+          "id": "beijing_micro_5d.price_low_2_3-1",
+          "sha256": "577f1031da9c68255f222fc242e80e927e4005f871c137a9d3f371fa005472c5"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_2_3-2",
+          "sha256": "31f9ed66ec24d719923355faf38dbe63a7a04ef6984dcd9cb8cd58083ed9161a"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-1",
+          "sha256": "5165ea941d5551200e81a68fc3ee9d9254843bb584c9156ad39445e5becf4004"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-2",
+          "sha256": "c6d7b5c1496112e9355d557d38d0674db6a7c1ec52f6aeddb66a0308b4d56045"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-1",
+          "sha256": "6cdefb7362db46948ef2cc9f90c958cab05b883ea9d49232ae1b8e56701ed4f8"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-2",
+          "sha256": "efcc3b970a67eb29b743b8c133d994078e3caeab4287bca6dc3adaa9c9748f6c"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-1",
+          "sha256": "647f5125987ab6ceb9dc7c9cb5dc3c237a9b3bc6260f3ba60ffc5a04d242b95e"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-2",
+          "sha256": "50ec0c7e5d6ede9028d175e387590c4aeb4e1979a17d6ff369c1f2c84fdb5a57"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-1",
+          "sha256": "b0392f08439b6ca5d98b9b5a65c20725b68791300e9f7e4b65493974420e0955"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-2",
+          "sha256": "8be2930a2f088052585ae4e3142cfb79c5dc87b3a4e4ace6c93e86270392d392"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-1",
+          "sha256": "59c842dc09ce2a884184e88a7d15bae1bc3ba9955ce8536c4b47b96c1a3d9952"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-2",
+          "sha256": "539ceddcd217675aa60ccb6a9df9728d891fc594d6182886da77312e4ba4f586"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_2_3-0",
+          "sha256": "90e130a2e1513a1c74cbf16ab5121055bcb4003324002f89750694fe42fb7635"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_4_5-0",
+          "sha256": "b95c11e103f94410fe7ca53636fa66b143f8cdc29697e4d076a05d39fd291538"
+        },
+        {
+          "id": "beijing_micro_5d.price_low_6_6-0",
+          "sha256": "cf262f9565abec8f0c3c1c9aaecb06b7dfca5cb994137fcca662606f81012841"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_2_3-0",
+          "sha256": "da50f1db92ba9f48d0d39da764dfdc7a2913d600273272ba6fd3ddc8ec337c92"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_4_5-0",
+          "sha256": "1af7aa408f0427d9b8c1e9527ab66f509eb2adad5c3cc7583a5fa09b547c0130"
+        },
+        {
+          "id": "beijing_micro_5d.price_high_6_6-0",
+          "sha256": "15f5361d67a3b2a1d466108f350ac97571b2983ee385c75698aac978d82a7508"
+        },
+        {
+          "id": "beijing_micro_5d.pricing_policy-1",
+          "sha256": "53bb5c1784638ff8e91546786021249eaa7f2c170366eb1d3dbf89f45f39776d"
+        },
+        {
+          "id": "beijing_micro_5d.pricing_policy-2",
+          "sha256": "a951329f925ef94989bbf75c67426aaf5b1b98693e3c83b2701fbf1e169ed638"
+        }
+      ],
+      "facts": [
+        {
+          "id": "beijing_micro_5d:reviewed-included",
+          "key": "included",
+          "source": "beijing_micro_5d.price_low_2_3-1",
+          "excerpt": "包含：持證導遊兼司機、VIP專屬座車、4晚四鑽酒店及早餐、行程門票、長城纜車或索道＋滑道二選一、珍寶館、宮事頤庭下午茶、胡同三輪車、24小時接送機、旅遊保險、每日一瓶水。"
+        },
+        {
+          "id": "beijing_micro_5d:reviewed-excluded",
+          "key": "excluded",
+          "source": "beijing_micro_5d.price_low_2_3-2",
+          "excerpt": "不含：機票、台胞證、午晚餐、小費（每位每天¥30）、個人消費。"
+        }
+      ],
+      "terms": [
+        {
+          "id": "beijing_micro_5d:price_low_2_3:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_2_3-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_2_3-0",
+              "excerpt": "2～3位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_4_5:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_4_5-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_4_5-0",
+              "excerpt": "4～5位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_low_6_6:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_low_6_6-0",
+          "excerpt": "單人房差：¥1,700",
+          "amount": 1700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_low_6_6-0",
+              "excerpt": "6位成人・1～6月、9～12月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_2_3:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_2_3-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_2_3-0",
+              "excerpt": "2～3位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_4_5:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_4_5-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_4_5-0",
+              "excerpt": "4～5位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        },
+        {
+          "id": "beijing_micro_5d:price_high_6_6:room-term",
+          "kind": "room_supplement",
+          "source": "beijing_micro_5d.price_high_6_6-0",
+          "excerpt": "單人房差：¥1,950",
+          "amount": 1950,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "condition_excerpts": [
+            {
+              "source": "beijing_micro_5d.price_high_6_6-0",
+              "excerpt": "6位成人・7～8月出發（春節、五一、十一另計）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "product": "peach_9d_2027",
+      "reason": "Trial data normalization: amounts and adjustments for one to six guests already exist in eight reviewed typed price records. Retire duplicate formula prose from customer retrieval; preserve all original text and evidence in this review. Seven-plus advisor-arrangement requirement, holiday repricing, nonstacking and prior valid promises stay in existing public facts. Larger-party discount formulas remain preserved source for advisor review, not an executable customer quote. No discount amount or business policy is redefined.",
+      "retire": [
+        {
+          "id": "route.9.pricing_policy-1",
+          "sha256": "cd0377923dfe9a07b54e9d5e000c646cc5d5f89504d5f6fbdcb0b17d779f9c9c"
+        },
+        {
+          "id": "route.9.pricing_policy-2",
+          "sha256": "d9a4af0f8604a82860cdeea8409f53ed5f52efa70d57a1604f42180529d40f6a"
+        }
+      ],
+      "required_price_records": [
+        {
+          "id": "peach_9d_2027:shared-2027-0-1",
+          "sha256": "1229be4cc8d355ce32dda07618bd13b762ae2d108f41ee9b6423b51efba7c812"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-2",
+          "sha256": "6bf0e4bc85680917ef010cde433b018342cc7fad9e8616d950f14638fa8775e4"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-3",
+          "sha256": "87ecdd1ac5a6bdf388dec53eec823d556cd86bded445c2e0c11799267ff8285b"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-4",
+          "sha256": "17a064a6d684bbfa8a7e736fbdcbb9d25969214af82065477e9dc2462fcea11f"
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-4",
+          "sha256": "20263091d4557f3b29dcbc64ff57055f131bf4633f3d5a6dd63c58aabfb8c290"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-5",
+          "sha256": "0328dc296ca8ee5b2772929c05068b6cc9363ffaac8b99e6559a7483de09cfd8"
+        },
+        {
+          "id": "peach_9d_2027:shared-2027-0-6",
+          "sha256": "13e7637f269ce9b29d32a18635a95d83e73a898e0ae5789d13e23b8f99757ae0"
+        },
+        {
+          "id": "peach_9d_2027:private-2027-0-6",
+          "sha256": "b225aadd40c86d172072a2c8eb4152ce77502493673547cb13444d8b8766043f"
+        }
+      ],
+      "facts": [],
+      "terms": []
+    },
+    {
+      "product": "peach_11d_2027",
+      "reason": "Trial data normalization: amounts and adjustments for one to six guests already exist in eight reviewed typed price records. Retire duplicate formula prose from customer retrieval; preserve all original text and evidence in this review. Seven-plus advisor-arrangement requirement, holiday repricing, nonstacking and prior valid promises stay in existing public facts. Larger-party discount formulas remain preserved source for advisor review, not an executable customer quote. No discount amount or business policy is redefined.",
+      "retire": [
+        {
+          "id": "route.11.pricing_policy-1",
+          "sha256": "a191e090050c556b4c881da56554e6c1e6c80769eee6b1b103ddee04e2444c6a"
+        },
+        {
+          "id": "route.11.pricing_policy-2",
+          "sha256": "c984fc970c9e4a45739aa3310262892c7b65aaff0b7fb068b9f006b6140c9f88"
+        }
+      ],
+      "required_price_records": [
+        {
+          "id": "peach_11d_2027:shared-2027-0-1",
+          "sha256": "e94340ccf21475a4ed8d0eb531150d683355a0aa371986266d3b07531895d865"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-2",
+          "sha256": "8053706b8a32989ef12732d098cca50053aceb538225ccc78dd5a590f652ca38"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-3",
+          "sha256": "60b9ca7401fe17ee89c247e3fff3be19e63963ac4d42ecd25fc28a65bf8591c1"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-4",
+          "sha256": "20d854152e86bec56c88f156e60819740fa147cac0f896a599710cec412ca1a4"
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-4",
+          "sha256": "b21eb1b9e683172b612a1256bc0c179ec10212a1d1a7fd98033680049d924715"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-5",
+          "sha256": "7868f4099ad344fc783a2baa38934fc8902f99896fe92c1bd48e5b01c3254be7"
+        },
+        {
+          "id": "peach_11d_2027:shared-2027-0-6",
+          "sha256": "00610b80bd640360975fc7683c9ab7ee54d310aab642908ffdf017e58f4bf9b9"
+        },
+        {
+          "id": "peach_11d_2027:private-2027-0-6",
+          "sha256": "b6c2e5cff7f9c09f40024da3b06cf04102e00a16d56d0095b15fe7c50d5d1add"
+        }
+      ],
+      "facts": [],
+      "terms": []
+    }
+  ]
+}

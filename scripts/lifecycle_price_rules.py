@@ -22,6 +22,14 @@ def apply_content_review(graph, review):
     decisions=[]
     for entry in review['entries']:
         entity=next(e for e in graph.entities if e.id==entry['product'])
+        price_records={p.id:p for p in graph.prices if p.product_id==entity.id}
+        for requirement in entry.get('required_price_records',[]):
+            price=price_records.get(requirement['id'])
+            if price is None:
+                raise ValueError('Reviewed replacement price missing: '+requirement['id'])
+            price_digest=hashlib.sha256(json.dumps(price.model_dump(mode='json'),ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+            if price_digest!=requirement['sha256']:
+                raise ValueError('Reviewed replacement price changed: '+requirement['id'])
         facts={f.id:f for f in entity.facts}
         retired=[]
         for item in entry['retire']:

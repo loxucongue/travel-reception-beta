@@ -48,7 +48,7 @@ async def main(args):
         graph, manifest = old_catalog()
         if args.pricing_candidate:
             from scripts.lifecycle_price_rules import apply_content_review
-            review_path = ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json'
+            review_path = args.pricing_review.resolve()
             manifest['pricing_content_candidate'] = apply_content_review(graph, json.loads(review_path.read_text(encoding='utf8')))
         return graph, manifest
 
@@ -66,7 +66,7 @@ async def main(args):
     def fingerprint():
         base = old_fp()
         paths = [Path(__file__), path, source_path, ROOT / 'scripts/test_bundle_scope.py',
-                 ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json',
+                 args.pricing_review.resolve(),
                  ROOT / 'scripts/history_context_candidate.py']
         files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
         return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
@@ -104,6 +104,7 @@ if __name__ == '__main__':
     parser.add_argument('--candidate', action='store_true')
     parser.add_argument('--method-file', type=Path)
     parser.add_argument('--pricing-candidate', action='store_true')
+    parser.add_argument('--pricing-review', type=Path, default=ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json')
     parser.add_argument('--history-as-data', action='store_true', help='Isolated prior-dialogue representation experiment; no default runtime change')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
     parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')

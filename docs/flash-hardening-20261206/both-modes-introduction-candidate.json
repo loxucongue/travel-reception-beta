@@ -1,0 +1,17 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "purpose": "Retain default method bodies; make ordered-introduction guidance available before choosing the first display operation. No semantic dispatcher or automatic display.",
+  "skills": {},
+  "core_skills": {
+    "sales": [
+      "consultation",
+      "contact",
+      "introduction"
+    ],
+    "platform": [
+      "consultation",
+      "introduction"
+    ]
+  }
+}

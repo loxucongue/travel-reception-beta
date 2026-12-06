@@ -114,6 +114,18 @@ def test_review_rejects_changed_source_and_invented_excerpts():
     assert g.entities[0].facts[0].status=='approved'
 
 
+def test_review_requires_the_exact_replacement_price_before_retiring_prose():
+    for mutation in ('missing','changed'):
+        g,review=reviewed_fixture()
+        price=g.prices[0]
+        review['entries'][0]['required_price_records']=[{'id':price.id,'sha256':hashlib.sha256(
+            json.dumps(price.model_dump(mode='json'),ensure_ascii=False,sort_keys=True).encode()).hexdigest()}]
+        if mutation=='missing':g.prices=[]
+        else:price.amount+=1
+        with pytest.raises(ValueError,match='replacement price'):apply_content_review(g,review)
+        assert g.entities[0].facts[0].status=='approved'
+
+
 def test_review_does_not_retire_facts_still_used_by_introductions():
     from beta.catalog import Introduction,IntroductionItem
     g,review=reviewed_fixture()
