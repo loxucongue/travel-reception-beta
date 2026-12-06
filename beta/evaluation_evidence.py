@@ -40,16 +40,18 @@ def configured_methods(snapshot, mode, outputs):
     calls. It is not product evidence or an assertion about initial activation.
     """
     from beta.catalog_runtime import system_context
-    tools=[];loads=[]
+    tools=[];loads=[];actions=[]
     for turn in outputs:
         for call in turn.get('tool_evidence',[]):
             if (call.get('result') or {}).get('status')!='success':continue
             name=call.get('name')
             if name not in tools:tools.append(name)
+            if isinstance(call.get('arguments'),dict):
+                actions.append({'tool':name,'arguments':deepcopy(call['arguments'])})
             if name=='load_skill' and isinstance(call.get('arguments'),dict):
                 loads.append({'tool':name,'arguments':deepcopy(call['arguments']),
                               'result':{'status':'success'}})
-    methods,_=system_context(snapshot,mode,{'retrieved_evidence':{
+    methods,_=system_context(snapshot,mode,{'current_turn_actions':actions,'retrieved_evidence':{
         'release_digest':snapshot['digest'],'successful_tools':tools,'sources':loads}})
     return {'methods':methods,
         'scope':'Frozen configured guidance applicable to the mode or selected by successful tools in this replay. This union is not a claim all methods were active from the first turn. Judge business delivery against the actual guest need and execution records, including legitimate partial or interrupted work. Guidance does not establish product facts or prove compliance.'}

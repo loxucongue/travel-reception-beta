@@ -60,7 +60,8 @@ def test_tool_activation_uses_mode_override_and_current_permission():
     original=base()
     p=change().model_copy(update={'replaces_methods':['planning']})
     result=compile_improvement(original,p,'a','tool-method',mode='sales')
-    ctx={'retrieved_evidence':{'release_digest':result['digest'],'sources':[],
+    ctx={'current_turn_actions':[{'tool':'check_plan','arguments':{}}],
+         'retrieved_evidence':{'release_digest':result['digest'],'sources':[],
                                'successful_tools':['calculate_dates']}}
     methods,_=system_context(result,'sales',ctx)
     assert next(m for m in methods if m['name']=='planning')['instructions']==p.proposed_text

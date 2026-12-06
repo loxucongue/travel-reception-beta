@@ -70,7 +70,7 @@ def test_review_recovers_frozen_methods_without_promoting_tool_or_catalogue_text
         {'name':'calculate_dates','result':{'status':'technical_failure'}}]}]
     before=deepcopy(outputs)
     methods=configured_methods(snap,'sales',outputs)['methods']
-    assert {m['name'] for m in methods}=={'consultation','contact','comparison','introduction'}
+    assert {m['name'] for m in methods}=={'consultation','contact','comparison'}
     assert all(m['instructions']==snap['config']['skills'][m['name']]['instructions'] for m in methods)
     assert 'tampered instructions' not in str(methods) and 'unreviewed fact' not in str(methods)
     assert outputs==before

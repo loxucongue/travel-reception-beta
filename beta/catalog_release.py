@@ -28,11 +28,28 @@ class ScopedMethod(BaseModel):
         return self
 
 
+class SkillActivation(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    tool: str
+    arguments: dict[str, str] = Field(default_factory=dict)
+
+    @model_validator(mode='after')
+    def valid_operation(self):
+        if self.tool not in CONTRACTS:
+            raise ValueError('Unknown method activation tool')
+        properties = CONTRACTS[self.tool][0].model_json_schema().get('properties', {})
+        for key, value in self.arguments.items():
+            choices = properties.get(key, {}).get('enum', [])
+            if value not in choices:
+                raise ValueError('Method activation arguments must name a declared enum operation')
+        return self
+
+
 class SkillDefinition(BaseModel):
     model_config = ConfigDict(extra='forbid')
     summary: str = Field(min_length=1, max_length=600)
     instructions: str = Field(min_length=1)
-    activation_tools: list[str] = Field(default_factory=list)
+    activate_on: list[SkillActivation] = Field(default_factory=list)
 
 
 class ReceptionConfiguration(BaseModel):
@@ -56,8 +73,6 @@ class ReceptionConfiguration(BaseModel):
         if len(self.tools)!=len(set(self.tools)) or set(self.tools)-CONTRACTS.keys(): raise ValueError('Invalid tools')
         if set(self.skill_requirements)-self.skills.keys(): raise ValueError('Requirements reference absent skill')
         if any(set(v)-CONTRACTS.keys() for v in self.skill_requirements.values()): raise ValueError('Unknown skill capability')
-        if any(set(s.activation_tools)-CONTRACTS.keys() for s in self.skills.values()):
-            raise ValueError('Unknown method activation tool')
         return self
 
 
@@ -105,7 +120,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         if not v['replaces_skill'] or v['replaces_skill'] in cfg['skills']}
     cfg['skill_requirements']={k:v for k,v in cfg['skill_requirements'].items() if k in cfg['skills']}
     for skill in cfg['skills'].values():
-        skill['activation_tools']=[tool for tool in dict.fromkeys(skill['activation_tools']) if tool in cfg['tools']]
+        skill['activate_on']=[call for call in skill['activate_on'] if call['tool'] in cfg['tools']]
     for mode in cfg['modes'].values():
         mode['core_skills']=[name for name in dict.fromkeys(mode['core_skills']) if name in cfg['skills']]
     if not trial:
@@ -168,7 +183,8 @@ def default_configuration(catalog_id):
         skill_requirements={'introduction':['read_catalog','present'],'discovery':['search_catalog'],'comparison':['compare_options'],
                             'planning':['revise_plan','check_plan','read_catalog']}).model_dump(mode='json')
     for name,tools in {'discovery':['search_catalog'],'comparison':['compare_options'],
-                       'planning':['calculate_dates','revise_plan','check_plan'],
-                       'introduction':['present']}.items():
-        cfg['skills'][name]['activation_tools']=tools
+                       'planning':['revise_plan','check_plan'],
+                       'introduction':[]}.items():
+        cfg['skills'][name]['activate_on']=[{'tool':tool,'arguments':{}} for tool in tools]
+    cfg['skills']['introduction']['activate_on']=[{'tool':'present','arguments':{'kind':'introduction'}}]
     return cfg
