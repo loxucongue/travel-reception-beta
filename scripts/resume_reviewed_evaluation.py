@@ -79,6 +79,7 @@ async def main(path):
         args[key] = ROOT / args[key]
     if args.get('discovery_summary'):args['discovery_summary']=ROOT/args['discovery_summary']
     if args.get('fact_structure'):args['fact_structure']=ROOT/args['fact_structure']
+    if args.get('material_facts'):args['material_facts']=ROOT/args['material_facts']
     try:
         runner.run = resume
         await candidate_runner.main(argparse.Namespace(**args))

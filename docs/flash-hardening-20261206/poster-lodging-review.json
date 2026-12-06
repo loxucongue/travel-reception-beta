@@ -1,0 +1,149 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "review_method": "Developer visually inspected both original full-resolution itinerary posters. Transcribed hotel panels, did not infer from activity endpoints. Oxygen labels preserved as source wording, not verified specifications. Last departure day has no hotel panel and stays unknown.",
+  "products": [
+    {
+      "product_id": "peach_11d_2027",
+      "material_id": "routes12-11d-itinerary",
+      "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+      "fact_id": "peach_11d_2027:poster-nightly-hotel:20261206",
+      "overnights": [
+        {
+          "module_id": "peach_11d_2027-day-1",
+          "pointer": "DAY 01 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓惠庭",
+          "source_text": "林芝希爾頓惠庭 五鑽供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-2",
+          "pointer": "DAY 02 right-side hotel panel",
+          "place": "波密",
+          "property": "波密山水",
+          "source_text": "波密山水 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-3",
+          "pointer": "DAY 03 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓惠庭",
+          "source_text": "林芝希爾頓惠庭 五鑽供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-4",
+          "pointer": "DAY 04 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-5",
+          "pointer": "DAY 05 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-6",
+          "pointer": "DAY 06 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-7",
+          "pointer": "DAY 07 right-side hotel panel",
+          "place": "日喀則",
+          "property": "希爾頓",
+          "source_text": "日喀則五星希爾頓 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-8",
+          "pointer": "DAY 08 right-side hotel panel",
+          "place": "珠峰",
+          "property": "絨布旅館",
+          "source_text": "珠峰供氧 絨布旅館"
+        },
+        {
+          "module_id": "peach_11d_2027-day-9",
+          "pointer": "DAY 09 right-side hotel panel",
+          "place": "日喀則",
+          "property": "希爾頓",
+          "source_text": "日喀則五星希爾頓 供氧酒店"
+        },
+        {
+          "module_id": "peach_11d_2027-day-10",
+          "pointer": "DAY 10 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "material_id": "routes12-9d-itinerary",
+      "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+      "fact_id": "peach_9d_2027:poster-nightly-hotel:20261206",
+      "overnights": [
+        {
+          "module_id": "peach_9d_2027-day-1",
+          "pointer": "DAY 01 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓惠庭",
+          "source_text": "林芝希爾頓惠庭 五鑽供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-2",
+          "pointer": "DAY 02 right-side hotel panel",
+          "place": "波密",
+          "property": "波密山水",
+          "source_text": "波密山水 供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-3",
+          "pointer": "DAY 03 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓惠庭",
+          "source_text": "林芝希爾頓惠庭 五鑽供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-4",
+          "pointer": "DAY 04 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-5",
+          "pointer": "DAY 05 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-6",
+          "pointer": "DAY 06 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-7",
+          "pointer": "DAY 07 right-side hotel panel",
+          "place": "日喀則",
+          "property": "希爾頓",
+          "source_text": "日喀則五星希爾頓 供氧酒店"
+        },
+        {
+          "module_id": "peach_9d_2027-day-8",
+          "pointer": "DAY 08 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "拉薩希爾頓惠庭 供氧酒店"
+        }
+      ]
+    }
+  ]
+}

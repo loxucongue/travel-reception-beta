@@ -60,6 +60,11 @@ async def main(args):
             from scripts.lifecycle_claim_review import apply_claim_review
             graph,decisions=apply_claim_review(graph,json.loads(args.fact_structure.read_text(encoding='utf8')))
             manifest['fact_structure_review']=decisions
+        if getattr(args,'material_facts',None):
+            from scripts.material_fact_review import apply_material_facts
+            graph,decisions=apply_material_facts(graph,json.loads(args.material_facts.read_text(encoding='utf8')),
+                                                ROOT/'private/material-blobs')
+            manifest['material_fact_review']=decisions
         return graph, manifest
 
     def configuration(name):
@@ -82,6 +87,8 @@ async def main(args):
             paths.extend([args.discovery_summary.resolve(),ROOT/'scripts/discovery_summary_review.py'])
         if getattr(args,'fact_structure',None):
             paths.extend([args.fact_structure.resolve(),ROOT/'scripts/lifecycle_claim_review.py'])
+        if getattr(args,'material_facts',None):
+            paths.extend([args.material_facts.resolve(),ROOT/'scripts/material_fact_review.py'])
         files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
         return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
                 'history_as_data': args.history_as_data,
@@ -124,6 +131,7 @@ if __name__ == '__main__':
     parser.add_argument('--history-as-data', action='store_true', help='Isolated prior-dialogue representation experiment; no default runtime change')
     parser.add_argument('--discovery-summary',type=Path,help='Reviewed exact public facts for existing summary field; trial data only')
     parser.add_argument('--fact-structure',type=Path,help='Source-hashed trial fact representation; does not change reception logic')
+    parser.add_argument('--material-facts',type=Path,help='Visually reviewed source-asset facts for an isolated candidate')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
     parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')
     parser.add_argument('--case', action='append')
