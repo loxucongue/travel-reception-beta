@@ -59,3 +59,25 @@ def test_company_business_outcome_is_data_not_legacy_dispatch(tmp_path):
     item=CatalogService(snapshot['catalog']).read([entity.id])['items'][0]
     assert {f['value'] for f in item['facts']}=={'Approved office explanation','Approved license explanation'}
     assert decision['source_sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_reviewed_reference_method_is_visible_only_for_its_product_candidates():
+    from pathlib import Path
+    from beta.catalog import Entity
+    from beta.catalog_release import compile_catalog_release,default_configuration
+    from beta.scoped_rules import resolve_rules
+    from scripts.lifecycle_knowledge import reviewed_business_methods
+    root=Path(__file__).resolve().parents[1]
+    review=json.loads((root/'docs/flash-hardening-20261206/intro-business-review.json').read_text(encoding='utf8'))
+    _,rules,_=reviewed_business_methods(root,review)
+    ids=['peach_11d_2027','peach_9d_2027','unrelated']
+    graph=Catalog(rules=rules,entities=[Entity(id=id,kind='route',names={'en':id},status='approved',
+        evidence=rules[0].evidence,source_version='test') for id in ids])
+    snapshot=compile_catalog_release(default_configuration('scope-test'),graph,trial=True)
+    for mode in ('sales','platform'):
+        service=CatalogService(snapshot['catalog'],mode=mode)
+        for id in ids:
+            item=service.read([id])['items'][0]
+            assert bool(item['applicable_rules'])==(id!='unrelated')
+            if id!='unrelated':assert item['applicable_rules'][0]['kind']=='method'
+        assert resolve_rules(snapshot['rules'],mode=mode)==[]

@@ -1,0 +1,59 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "sources": [
+    {
+      "id": "intro-business-20261121",
+      "path": "docs/flash-hardening-20261206/intro-business-source.json",
+      "sha256": "658926ec12056a5ac571dba44671eec9f0c65aa7d5a55d647221f4250a62a4a0"
+    }
+  ],
+  "entities": [],
+  "rules": [
+    {
+      "id": "peach-reference-introduction",
+      "key": "reference_introduction_method",
+      "kind": "method",
+      "audience": "customer",
+      "status": "approved",
+      "scope": {
+        "product_ids": [
+          "peach_11d_2027",
+          "peach_9d_2027"
+        ],
+        "service_modes": [
+          "sales",
+          "platform"
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "intro-business-20261121",
+          "source_kind": "operator_review",
+          "pointer": "/evidence/0/text",
+          "sha256": "658926ec12056a5ac571dba44671eec9f0c65aa7d5a55d647221f4250a62a4a0",
+          "quote": "不需要問客人\n直接給11天就好"
+        },
+        {
+          "source_id": "intro-business-20261121",
+          "source_kind": "operator_review",
+          "pointer": "/evidence/1/text",
+          "sha256": "658926ec12056a5ac571dba44671eec9f0c65aa7d5a55d647221f4250a62a4a0",
+          "quote": "這種直接介紹11天\n最後說一下不一樣之處"
+        }
+      ],
+      "value": {
+        "when": "The guest wants to learn about Tibet peach-blossom trips without choosing between these two products, or is interested in both. Interpret this in context; these words are not an executable trigger.",
+        "approach": "Use peach_11d_2027 as the first reference and deliver its configured introduction, then explain the meaningful differences from peach_9d_2027 using current itinerary facts. Do not require the guest to choose nine versus eleven days before receiving useful information.",
+        "exceptions": "An explicit nine-day choice, refusal of Everest, insufficient days or incompatible dates takes precedence. A local question or comparison can be answered locally. A reference recommendation is not the guest selection or booking. This method does not supply price, inventory, transport or medical facts."
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "subject": "Default peach introduction",
+      "decision": "Business outcome restored as scoped data method, no keyword selector or automatic route-state mutation. Existing facts, date checks and explicit guest constraints still apply.",
+      "business_approved": false
+    }
+  ]
+}

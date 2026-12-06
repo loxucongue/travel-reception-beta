@@ -1,0 +1,19 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "purpose": "Complete the configured business introduction after a guest chooses or requests an overview; model controls appropriateness, interruption and concise exceptions.",
+  "skills": {
+    "introduction": "When the guest chooses a route or asks to understand its overall trip, deliver its complete configured ordered introduction through present(kind=introduction), using available_introductions from the product. The purpose is to give the actual itinerary, poster, scenery and highlights before further sales consultation; do not make the guest answer party size or dates just to receive that information. Use the complete remaining package by default. A request for a brief answer, a local question, a price-only enquiry or comparison can justify a focused response instead. The introduction_limit option is for that deliberate narrower request, not an automatic shortening. Follow the recorded completion and next_item_index; if interrupted, answer the new message and decide whether remaining items are still helpful. Reuse completed displays rather than repeating, unless the guest explicitly asks to see them again. Keep a reference recommendation separate from a customer choice. Your final prose should address the next useful point rather than repeat the displayed package."
+  },
+  "core_skills": {
+    "sales": [
+      "consultation",
+      "contact",
+      "introduction"
+    ],
+    "platform": [
+      "consultation",
+      "introduction"
+    ]
+  }
+}
