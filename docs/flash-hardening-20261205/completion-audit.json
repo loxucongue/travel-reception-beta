@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T21:22:32.656840+00:00",
+  "checked_at": "2026-12-06T12:53:16.487669+08:00",
   "objective_complete": false,
   "local_candidate_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
@@ -85,10 +85,9 @@
     }
   ],
   "blocker": {
-    "kind": "authorized_paid_budget_insufficient_with_quality_gaps",
-    "requires_user_input": true,
-    "audit": "../flash-hardening-20261206/blocked-audit.json",
-    "detail": "Dec6 incremental budget used/reserved 49.68133712 of 50 CNY. Required full Flash lifecycle/effect validation cannot be completed with the remaining 0.31866288 CNY. No running paid jobs. Identified deterministic fixes and free regression completed; quality gaps and deployment remain unaccepted. No new fee authorization inferred."
+    "kind": "quality_not_yet_met",
+    "requires_user_input": false,
+    "detail": "User confirmed an independent second maximum CNY50 grant. Paid-budget block resolved for staged work, not a quality acceptance. Direction audit identifies overconcentrated repeats and overly broad method activation; no new model requests yet."
   },
   "external_changes": {
     "production_writes": 0,
@@ -238,6 +237,33 @@
         },
         "next_action": "Continue with evidence-grounded final-answer and conversational progression diagnosis. High reasoning, extra examples and prior-dialogue-as-data did not pass cross-case checks; do not adopt or spend on unchanged repeats. Remaining Flash grant is active; no new authorization is pending. Fixed/holdout gates, population coverage, target-server observation and release remain unfinished."
       }
+    },
+    {
+      "kind": "budget_block_resolved_by_explicit_new_grant",
+      "previous_blocker": {
+        "kind": "authorized_paid_budget_insufficient_with_quality_gaps",
+        "requires_user_input": true,
+        "audit": "../flash-hardening-20261206/blocked-audit.json",
+        "detail": "Dec6 incremental budget used/reserved 49.68133712 of 50 CNY. Required full Flash lifecycle/effect validation cannot be completed with the remaining 0.31866288 CNY. No running paid jobs. Identified deterministic fixes and free regression completed; quality gaps and deployment remain unaccepted. No new fee authorization inferred."
+      },
+      "previous_budget": {
+        "checked_at": "2026-12-05T21:18:22.895119+00:00",
+        "authorization_id": "real-lifecycle-20261206-additional-50",
+        "cap_cny": 50,
+        "used_and_reserved_cny": 49.68133711999954,
+        "remaining_cny": 0.31866288000045984,
+        "settled_estimate_cny": 48.50602111999996,
+        "unknown_usage_reservations_cny": 1.175316,
+        "requests": 1028,
+        "models": [
+          "deepseek-flash"
+        ],
+        "reconciles": true,
+        "running_jobs": [],
+        "historical_costs_preserved": true,
+        "scope": "Configured upper-bound rates with reported usage, not provider invoice. Historical unknown reservations remain in the baseline; no new authorization created.",
+        "latest_snapshot": "../flash-hardening-20261206/cost.json"
+      }
     }
   ],
   "current_full_regression": "878 passed, two existing Paramiko deprecation warnings. This is program validation, not semantic acceptance.",
@@ -258,22 +284,21 @@
     "scope": "Current local program regression; effect gate not passed"
   },
   "budget": {
-    "checked_at": "2026-12-05T21:18:22.895119+00:00",
-    "authorization_id": "real-lifecycle-20261206-additional-50",
+    "checked_at": "2026-12-06T12:52:32.991085+08:00",
+    "authorization_id": "real-lifecycle-20261206-batch2-additional-50",
     "cap_cny": 50,
-    "used_and_reserved_cny": 49.68133711999954,
-    "remaining_cny": 0.31866288000045984,
-    "settled_estimate_cny": 48.50602111999996,
-    "unknown_usage_reservations_cny": 1.175316,
-    "requests": 1028,
-    "models": [
-      "deepseek-flash"
+    "used_and_reserved_cny": 0.0,
+    "remaining_cny": 50.0,
+    "new_paid_calls": 0,
+    "previous_grant": "real-lifecycle-20261206-additional-50",
+    "previous_costs_and_unknown_reservations_preserved": true,
+    "receipt": "private/lifecycle-budget-20261206-batch2.json",
+    "phase_ceiling_plan_cny": [
+      10,
+      20,
+      20
     ],
-    "reconciles": true,
-    "running_jobs": [],
-    "historical_costs_preserved": true,
-    "scope": "Configured upper-bound rates with reported usage, not provider invoice. Historical unknown reservations remain in the baseline; no new authorization created.",
-    "latest_snapshot": "../flash-hardening-20261206/cost.json"
+    "scope": "Staged Flash diagnosis and validation; allocations may change within this independent cap. No promise that CNY50 completes full population acceptance."
   },
   "latest_verification": {
     "program_tests": 878,
@@ -296,5 +321,6 @@
     "semantic_pass": false,
     "deployed": false
   },
-  "next_action": "Obtain additional authorized evaluation budget before real Flash lifecycle comparisons. Do not re-run unchanged failed candidates, lower quality gates, substitute extra unit tests for semantic validation, or deploy this unaccepted candidate."
+  "next_action": "Follow ../direction-review-20261206.html: preserve original quality gates; first isolate method-activation scope as a falsifiable candidate, then controlled full-dialogue comparisons under a 10-CNY stage cap. No unchanged failed reruns; no fallback model. Independent review and held-out generalization required before expanded acceptance.",
+  "latest_direction_review": "../direction-review-20261206.html"
 }

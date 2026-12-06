@@ -1,0 +1,60 @@
+{
+  "experiments": 28,
+  "case_executions": 40,
+  "distinct_cases": 6,
+  "top_three_executions": 34,
+  "automatic_pass_independent_reject": 30,
+  "independent_review_scope": "developer review, not business acceptance",
+  "activation_reproduction": {
+    "present": {
+      "selected_arguments": {
+        "kind": "quote",
+        "ids": [
+          "r"
+        ]
+      },
+      "activated_methods": [
+        {
+          "name": "consultation",
+          "activation": "mode_configuration"
+        },
+        {
+          "name": "contact",
+          "activation": "mode_configuration"
+        },
+        {
+          "name": "introduction",
+          "activation": "selected_tool_method"
+        }
+      ]
+    },
+    "calculate_dates": {
+      "selected_arguments": {
+        "start": "2026-12-06",
+        "offset_days": 30
+      },
+      "activated_methods": [
+        {
+          "name": "consultation",
+          "activation": "mode_configuration"
+        },
+        {
+          "name": "contact",
+          "activation": "mode_configuration"
+        },
+        {
+          "name": "planning",
+          "activation": "selected_tool_method"
+        }
+      ]
+    }
+  },
+  "source": "beta/catalog_runtime.py:system_context; beta/catalog_release.py:default_configuration",
+  "causality_limit": "Default configuration reproduction only; not evidence that this causes all recorded answer failures. No model request.",
+  "diagnostic_input_tokens": {
+    "median_of_per_turn_maximum": 24856,
+    "maximum": 65438,
+    "scope": "Selected cross-version diagnostic turns, not production or same-model-performance benchmark"
+  },
+  "source_report_sha256": "b15ebb0f4d69f5d5bcba9e05f6e86993d3b8f1900cd1e019a35cd9f646a6695c"
+}

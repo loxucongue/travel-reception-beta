@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-06T12:53:16.487669+08:00",
+  "relative_links_exist": true,
+  "constitution_copies_match": true,
+  "paid_calls": 0,
+  "budget_grant_id": "real-lifecycle-20261206-batch2-additional-50",
+  "budget_initial_balance": 50,
+  "diagnostic_statistics": {
+    "experiments": 28,
+    "executions": 40,
+    "distinct": 6,
+    "top_three": 34
+  },
+  "report_sha256": "1dc4b61c3243f17953fe4e1b99e24a85e066806ecbdc82d5cb61a308a64cfd99",
+  "runtime_changed_this_audit": false
+}
