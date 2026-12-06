@@ -1,0 +1,995 @@
+{
+  "scope": "Source extraction candidate only; no production/default catalogue mutation or runtime change",
+  "candidate_path": "private\\material-facts-candidate-20261206.json",
+  "candidate_sha256": "ff0499d780ff3ae312326e502d561ca12c804db73d2d210f178aed4da6d85daa",
+  "new_nightly_claims": 38,
+  "correction": "File/hash/reference completeness does not establish semantic extraction completeness. Four original posters contain nightly hotel panels omitted by migration. Earlier statements that source nightly details were unknown were too broad.",
+  "products": [
+    {
+      "product_id": "peach_11d_2027",
+      "name": {
+        "zh": "2027 林芝桃花＋珠峰 11 日"
+      },
+      "modules": 11,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 10,
+      "unknown_module_ids": [
+        "peach_11d_2027-day-11"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "name": {
+        "zh": "2027 林芝桃花 9 日（不上珠峰）"
+      },
+      "modules": 9,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 8,
+      "unknown_module_ids": [
+        "peach_9d_2027-day-9"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "tibet_essence_8d",
+      "name": {
+        "zh": "西藏精華8天・拉薩＋珠峰"
+      },
+      "modules": 8,
+      "overnights_known_before": 7,
+      "overnights_known_in_trial": 7,
+      "unknown_module_ids": [
+        "tibet_essence_8d-day-8"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "tibet_linzhi_8d",
+      "name": {
+        "zh": "不上珠峰・林芝入藏8日"
+      },
+      "modules": 8,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 7,
+      "unknown_module_ids": [
+        "tibet_linzhi_8d-day-8"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "tibet_overview_10d",
+      "name": {
+        "zh": "西藏全覽10天・林芝＋拉薩＋珠峰"
+      },
+      "modules": 10,
+      "overnights_known_before": 9,
+      "overnights_known_in_trial": 9,
+      "unknown_module_ids": [
+        "tibet_overview_10d-day-10"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "tibet_winter_8d",
+      "name": {
+        "zh": "冬遊西藏｜冰川藍冰8天"
+      },
+      "modules": 0,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 0,
+      "unknown_module_ids": [],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "name": {
+        "zh": "岡仁波齊精華轉山＋阿里北線＋中線15天"
+      },
+      "modules": 15,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 13,
+      "unknown_module_ids": [
+        "tibet_ali_15d-day-9",
+        "tibet_ali_15d-day-15"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "beijing_micro_5d",
+      "name": {
+        "zh": "北京VIP微包團精華5天"
+      },
+      "modules": 5,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 0,
+      "unknown_module_ids": [
+        "beijing_micro_5d-day-1",
+        "beijing_micro_5d-day-2",
+        "beijing_micro_5d-day-3",
+        "beijing_micro_5d-day-4",
+        "beijing_micro_5d-day-5"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "name": {
+        "zh": "七彩雲南・昆大麗＋瀘沽湖8天"
+      },
+      "modules": 8,
+      "overnights_known_before": 0,
+      "overnights_known_in_trial": 0,
+      "unknown_module_ids": [
+        "yunnan_tw_8d-day-1",
+        "yunnan_tw_8d-day-2",
+        "yunnan_tw_8d-day-3",
+        "yunnan_tw_8d-day-4",
+        "yunnan_tw_8d-day-5",
+        "yunnan_tw_8d-day-6",
+        "yunnan_tw_8d-day-7",
+        "yunnan_tw_8d-day-8"
+      ],
+      "interpretation": "Unknown does not prove absence from source assets; departure days may not need accommodation. This is structural inventory, not whole-source semantic acceptance."
+    }
+  ],
+  "trial_decisions": [
+    {
+      "product_id": "peach_11d_2027",
+      "material_id": "routes12-11d-itinerary",
+      "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+      "fact": {
+        "schema_version": 1,
+        "id": "peach_11d_2027:poster-nightly-hotel:20261206",
+        "key": "hotel",
+        "value": "原行程海报逐日住宿参考：DAY 01 right-side hotel panel: 林芝，希爾頓惠庭；DAY 02 right-side hotel panel: 波密，波密山水；DAY 03 right-side hotel panel: 林芝，希爾頓惠庭；DAY 04 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 05 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 06 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 07 right-side hotel panel: 日喀則，希爾頓；DAY 08 right-side hotel panel: 珠峰，絨布旅館；DAY 09 right-side hotel panel: 日喀則，希爾頓；DAY 10 right-side hotel panel: 拉薩，希爾頓惠庭。以上为海报计划，不代表实时订房、保证入住或已核实的供氧规格。",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 01 right-side hotel panel",
+            "quote": "林芝希爾頓惠庭 五鑽供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 02 right-side hotel panel",
+            "quote": "波密山水 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 03 right-side hotel panel",
+            "quote": "林芝希爾頓惠庭 五鑽供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 04 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 05 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 06 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 07 right-side hotel panel",
+            "quote": "日喀則五星希爾頓 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 08 right-side hotel panel",
+            "quote": "珠峰供氧 絨布旅館",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 09 right-side hotel panel",
+            "quote": "日喀則五星希爾頓 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-11d-itinerary",
+            "pointer": "DAY 10 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "0ba0fb527a4d804c70d8d9ec06df2af0195d8131157dac2ebeba76bbe94ceb83",
+            "source_kind": "business_document"
+          }
+        ],
+        "scope": {
+          "schema_version": 1,
+          "supplier_ids": [
+            "legacy-operator"
+          ],
+          "destination_ids": [],
+          "product_ids": [
+            "peach_11d_2027"
+          ],
+          "service_modes": []
+        },
+        "audience": "customer",
+        "status": "approved",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "module_changes": [
+        {
+          "id": "peach_11d_2027-day-1",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-2",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-3",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-4",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-5",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-6",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-7",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-8",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-9",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_11d_2027-day-10",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        }
+      ],
+      "business_approved": false
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "material_id": "routes12-9d-itinerary",
+      "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+      "fact": {
+        "schema_version": 1,
+        "id": "peach_9d_2027:poster-nightly-hotel:20261206",
+        "key": "hotel",
+        "value": "原行程海报逐日住宿参考：DAY 01 right-side hotel panel: 林芝，希爾頓惠庭；DAY 02 right-side hotel panel: 波密，波密山水；DAY 03 right-side hotel panel: 林芝，希爾頓惠庭；DAY 04 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 05 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 06 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 07 right-side hotel panel: 日喀則，希爾頓；DAY 08 right-side hotel panel: 拉薩，希爾頓惠庭。以上为海报计划，不代表实时订房、保证入住或已核实的供氧规格。",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 01 right-side hotel panel",
+            "quote": "林芝希爾頓惠庭 五鑽供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 02 right-side hotel panel",
+            "quote": "波密山水 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 03 right-side hotel panel",
+            "quote": "林芝希爾頓惠庭 五鑽供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 04 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 05 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 06 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 07 right-side hotel panel",
+            "quote": "日喀則五星希爾頓 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "routes12-9d-itinerary",
+            "pointer": "DAY 08 right-side hotel panel",
+            "quote": "拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "92bc2dabc7bfe54839b2519322294d59614609907a84eb21eb6f03a25da871d8",
+            "source_kind": "business_document"
+          }
+        ],
+        "scope": {
+          "schema_version": 1,
+          "supplier_ids": [
+            "legacy-operator"
+          ],
+          "destination_ids": [],
+          "product_ids": [
+            "peach_9d_2027"
+          ],
+          "service_modes": []
+        },
+        "audience": "customer",
+        "status": "approved",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "module_changes": [
+        {
+          "id": "peach_9d_2027-day-1",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-2",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-3",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-4",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-5",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-6",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-7",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "peach_9d_2027-day-8",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        }
+      ],
+      "business_approved": false
+    },
+    {
+      "product_id": "tibet_linzhi_8d",
+      "material_id": "tibet_linzhi_8d_itinerary",
+      "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+      "fact": {
+        "schema_version": 1,
+        "id": "tibet_linzhi_8d:poster-nightly-hotel:20261206",
+        "key": "hotel",
+        "value": "原行程海报逐日住宿参考：DAY 01 right-side hotel panel: 林芝，希爾頓花園；DAY 02 right-side hotel panel: 林芝，希爾頓花園；DAY 03 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 04 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 05 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 06 right-side hotel panel: 日喀則，希爾頓；DAY 07 right-side hotel panel: 拉薩，希爾頓惠庭。以上为海报计划，不代表实时订房、保证入住或已核实的供氧规格。",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 01 right-side hotel panel",
+            "quote": "宿林芝希爾頓花園 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 02 right-side hotel panel",
+            "quote": "宿林芝希爾頓花園 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 03 right-side hotel panel",
+            "quote": "宿拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 04 right-side hotel panel",
+            "quote": "宿拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 05 right-side hotel panel",
+            "quote": "宿拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 06 right-side hotel panel",
+            "quote": "宿日喀則五星 希爾頓供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "tibet_linzhi_8d_itinerary",
+            "pointer": "DAY 07 right-side hotel panel",
+            "quote": "宿拉薩希爾頓惠庭 供氧酒店",
+            "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+            "source_kind": "business_document"
+          }
+        ],
+        "scope": {
+          "schema_version": 1,
+          "supplier_ids": [
+            "legacy-operator"
+          ],
+          "destination_ids": [],
+          "product_ids": [
+            "tibet_linzhi_8d"
+          ],
+          "service_modes": []
+        },
+        "audience": "customer",
+        "status": "approved",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "module_changes": [
+        {
+          "id": "tibet_linzhi_8d-day-1",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-2",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-3",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-4",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-5",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-6",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_linzhi_8d-day-7",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        }
+      ],
+      "business_approved": false
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "material_id": "ali15_map",
+      "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+      "fact": {
+        "schema_version": 1,
+        "id": "tibet_ali_15d:poster-nightly-hotel:20261206",
+        "key": "hotel",
+        "value": "原行程海报逐日住宿参考：DAY 01 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 02 right-side hotel panel: 拉薩，希爾頓惠庭；DAY 03 right-side hotel panel: 日喀則，希爾頓；DAY 04 right-side hotel panel: 珠峰，絨布旅館；DAY 05 right-side hotel panel: 薩嘎，木林森；DAY 06 right-side hotel panel: 塔欽，Kailas 萬豪國際；DAY 07 right-side hotel panel: 轉山，止熱寺多人間；DAY 08 right-side hotel panel: 塔欽，Kailas 萬豪國際酒店；DAY 10 right-side hotel panel: 獅泉河，維也納國際；DAY 11 right-side hotel panel: 改則，全季；DAY 12 right-side hotel panel: 文布南村，那倉卓姆；DAY 13 right-side hotel panel: 班戈，星際星空；DAY 14 right-side hotel panel: 拉薩，希爾頓惠庭。以上为海报计划，不代表实时订房、保证入住或已核实的供氧规格。",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 01 right-side hotel panel",
+            "quote": "希爾頓惠庭 拉薩供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 02 right-side hotel panel",
+            "quote": "希爾頓惠庭 拉薩供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 03 right-side hotel panel",
+            "quote": "五星希爾頓 日喀則供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 04 right-side hotel panel",
+            "quote": "絨布旅館 珠峰供氧旅館",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 05 right-side hotel panel",
+            "quote": "木林森 薩嘎供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 06 right-side hotel panel",
+            "quote": "Kailas 萬豪國際 塔欽供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 07 right-side hotel panel",
+            "quote": "止熱寺多人間 轉山無供氧",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 08 right-side hotel panel",
+            "quote": "Kailas 萬豪國際酒店 塔欽供氧旅館",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 10 right-side hotel panel",
+            "quote": "維也納國際 獅泉河・房內製氧機",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 11 right-side hotel panel",
+            "quote": "全季 改則三鑽供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 12 right-side hotel panel",
+            "quote": "那倉卓姆",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 13 right-side hotel panel",
+            "quote": "星際星空 班戈供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          },
+          {
+            "schema_version": 1,
+            "source_id": "ali15_map",
+            "pointer": "DAY 14 right-side hotel panel",
+            "quote": "希爾頓惠庭 拉薩供氧酒店",
+            "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+            "source_kind": "business_document"
+          }
+        ],
+        "scope": {
+          "schema_version": 1,
+          "supplier_ids": [
+            "legacy-operator"
+          ],
+          "destination_ids": [],
+          "product_ids": [
+            "tibet_ali_15d"
+          ],
+          "service_modes": []
+        },
+        "audience": "customer",
+        "status": "approved",
+        "valid_from": null,
+        "valid_until": null
+      },
+      "module_changes": [
+        {
+          "id": "tibet_ali_15d-day-1",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-2",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-3",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-4",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-5",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-6",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-7",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-8",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-10",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-11",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-12",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-13",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        },
+        {
+          "id": "tibet_ali_15d-day-14",
+          "before": {
+            "schema_version": 1,
+            "value": null,
+            "state": "unknown",
+            "evidence": [],
+            "updated_event_revision": 0,
+            "supersedes": null
+          }
+        }
+      ],
+      "business_approved": false
+    }
+  ],
+  "verified_visual_sources": [
+    "routes12-11d-itinerary",
+    "routes12-9d-itinerary",
+    "tibet_linzhi_8d_itinerary",
+    "ali15_map"
+  ],
+  "model_tested_subset": [
+    "peach_11d_2027",
+    "peach_9d_2027"
+  ],
+  "unverified": "Linzhi/Ali additions have free structural checks only. Ali DAY09 hotel name remains uncertain, not transcribed. Other product poster semantic completeness remains unaudited. Poster oxygen labels do not verify equipment performance or current rooms."
+}

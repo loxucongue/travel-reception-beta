@@ -1,0 +1,52 @@
+{
+  "scope": "Local synthetic browser checks only; no paid provider or real channel credentials",
+  "build": {
+    "javascript": "index-kYwBJHLA.js",
+    "css": "index-Dh5UwZuv.css"
+  },
+  "base_url": "http://127.0.0.1:8025/__reception_beta/",
+  "results": {
+    "login": true,
+    "introduction_items": 33,
+    "images_loaded": 20,
+    "images_total": 20,
+    "annotation_saved": true,
+    "annotation_snapshot_fields": [
+      "events",
+      "session",
+      "release",
+      "trip_at_annotation",
+      "state_timing"
+    ],
+    "learning_job_queued_not_executed": true,
+    "mobile_viewport_width": 390,
+    "mobile_document_width": 390
+  },
+  "screenshot": "../../.playwright-cli/page-2026-12-06T05-34-47-193Z.png",
+  "limitations": [
+    "Synthetic provider; does not establish actual Flash answer quality or model streaming performance.",
+    "Local build and login only, not target-server entrypoint acceptance.",
+    "One ordinary 401 before login; no assertion that every UI path was checked."
+  ],
+  "report_page": {
+    "url": "http://127.0.0.1:8031/flash-hardening-20261206/batch2-report.html",
+    "desktop_checked": true,
+    "mobile_viewport_width": 390,
+    "mobile_document_width": 390,
+    "screenshot": "../../.playwright-cli/page-2026-12-06T06-46-33-307Z.png",
+    "console_errors_after_reload": 0
+  },
+  "manual_guide": {
+    "path": "manual-test-guide.html",
+    "mobile_viewport_width": 390,
+    "mobile_document_width": 390,
+    "screenshot": "../../.playwright-cli/page-2026-12-06T06-52-12-894Z.png",
+    "visual_review": "Legible mobile layout; scenario table scrolls within its section. Notice explicitly says candidate is not yet deployed."
+  },
+  "report_final_check": {
+    "date": "2026-12-06",
+    "title": "Flash 第二批修复与验收记录",
+    "scope": "Final report after source-poster review; local static document, not actual Beta/provider acceptance",
+    "snapshot": "../../.playwright-cli/page-2026-12-06T07-42-50-405Z.yml"
+  }
+}

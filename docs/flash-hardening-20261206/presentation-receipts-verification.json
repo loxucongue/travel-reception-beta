@@ -1,0 +1,63 @@
+{
+  "scope": "Read-only projection of saved real trial result. Raw per-result characters, not total prompt tokens, latency or quality improvement. Original DB records unchanged.",
+  "result_id": "c423bf62bc154009833602224cc6b044",
+  "measurements": [
+    {
+      "turn": 1,
+      "kind": "introduction",
+      "raw_result_chars": 13179,
+      "receipt_chars": 3056,
+      "original_sha256": "d657ed117e0f6152f1a247a298c751e385eea6adb8a9bbe76345c130f1b7f47e"
+    },
+    {
+      "turn": 2,
+      "kind": "introduction",
+      "raw_result_chars": 11614,
+      "receipt_chars": 2643,
+      "original_sha256": "609f3d2dba4cd8de324c0d0248944c63b88dfdec52ec917fc7e3b37e660f35e5"
+    },
+    {
+      "turn": 2,
+      "kind": "quote",
+      "raw_result_chars": 31328,
+      "receipt_chars": 975,
+      "original_sha256": "6438571ed41dabce781085dfe994484d77a7bc18781a9ce2354d7794b2d0da25"
+    },
+    {
+      "turn": 2,
+      "kind": "quote",
+      "raw_result_chars": 31247,
+      "receipt_chars": 975,
+      "original_sha256": "0463665e4b19b2cdf8586883a65d1546aa155ecb526502a6fc4bb8b7096e8cb5"
+    },
+    {
+      "turn": 4,
+      "kind": "introduction",
+      "raw_result_chars": 9427,
+      "receipt_chars": 2264,
+      "original_sha256": "8f180f6dad2b2ffc36ef32ce7b6e7215152baa4bcb533d3127d7e42f90cb8000"
+    },
+    {
+      "turn": 5,
+      "kind": "quote",
+      "raw_result_chars": 31278,
+      "receipt_chars": 975,
+      "original_sha256": "1fcf8541c2c009ea144724af010ae4546267cf9f4578c94761bfdd8266474b11"
+    },
+    {
+      "turn": 7,
+      "kind": "quote",
+      "raw_result_chars": 31278,
+      "receipt_chars": 975,
+      "original_sha256": "6e54917430435c9e1e5e43091a4fa97b814e8ff60c8d829e5052db8fc860f52d"
+    }
+  ],
+  "program_validation": "52 focused tests passed, followed by 930 full regression tests passed; two existing Paramiko TripleDES deprecation warnings.",
+  "effect_acceptance": false,
+  "full_regression": {
+    "path": "output/presentation-receipts-full-20261206.xml",
+    "sha256": "f636334f13f590ae12bfe9c7890e2fe77819a7bdc4c52596944601b6ac267900"
+  },
+  "paid_trial_job": "678a0d59c4004ff8a4afdb679db69a43",
+  "paid_trial_result": "Independent review rejected remaining unsupported two-night hotel conclusion. No evidence that receipt projection alone improves semantic quality."
+}

@@ -1,17 +1,10 @@
 {
-  "checked_at": "2026-12-06T12:52:32.991085+08:00",
   "authorization_id": "real-lifecycle-20261206-batch2-additional-50",
-  "cap_cny": 50,
-  "used_and_reserved_cny": 0.0,
-  "remaining_cny": 50.0,
-  "new_paid_calls": 0,
-  "previous_grant": "real-lifecycle-20261206-additional-50",
-  "previous_costs_and_unknown_reservations_preserved": true,
-  "receipt": "private/lifecycle-budget-20261206-batch2.json",
-  "phase_ceiling_plan_cny": [
-    10,
-    20,
-    20
-  ],
-  "scope": "Staged Flash diagnosis and validation; allocations may change within this independent cap. No promise that CNY50 completes full population acceptance."
+  "incremental_limit_cny": 50,
+  "baseline_used_and_reserved_cny": 269.91934423999925,
+  "incremental_used_and_reserved_cny": 35.162340080000945,
+  "incremental_remaining_cny": 14.837659919999055,
+  "cumulative_used_and_reserved_cny": 305.0816843200002,
+  "ceiling_cny": 319.91934423999925,
+  "note": "Read-only ledger delta; includes outstanding reservations. Historical costs and reservations retained. No new authorization registered."
 }

@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-06T12:53:16.487669+08:00",
+  "checked_at": "2026-12-06T15:42:20.301987+08:00",
   "objective_complete": false,
-  "local_candidate_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
+  "local_candidate_commit": "609272c5e7909ee508db31fa67c709997065813a",
   "model_policy": "All new reception, summary, learning and judging calls must use deepseek-flash; no fallback",
   "items": [
     {
@@ -14,21 +14,24 @@
         "final-runner-verification.json",
         "../flash-hardening-20261206/party-binding-review.json",
         "../flash-hardening-20261206/duration-and-generalization.html",
-        "../flash-hardening-20261206/introduction-history-verification.json"
+        "../flash-hardening-20261206/introduction-history-verification.json",
+        "../flash-hardening-20261206/batch2-report.html",
+        "../flash-hardening-20261206/range-query-replay.json"
       ],
-      "limitation": "878 program tests passed. Typed duration, source-bound pricing and introduction execution history validated. Other display cards no longer evict introductions from the bounded context; older introduction omission is explicit. Final answer grounding and invitation cadence still fail actual dialogues."
+      "limitation": "936 full regression plus 7 latest targeted source checks. Necessary execution and data guards verified; model semantics not accepted."
     },
     {
       "requirement": "Current 1.0 product and material migration",
-      "state": "source_and_reference_checks_complete_for_captured_scope",
+      "state": "asset_reference_checks_complete_semantic_extraction_gap_found",
       "evidence": [
         "source-freshness.json",
         "material-freshness.json",
         "material-mapping-freshness.json",
         "material-reference-coverage.json",
-        "bundle-retest.json"
+        "bundle-retest.json",
+        "../flash-hardening-20261206/material-extraction-audit.json"
       ],
-      "limitation": "Captured source/reference checks plus reviewed family alternative split; nine active routes unchanged. This is engineering trial data, not business approval. Standard Beijing days 2-4 now queryable; days 1/5 remain unknown without evidence."
+      "limitation": "Nine captured routes and material files remain traceable. Four original posters contained nightly hotel information omitted from module extraction; 38 nights now in isolated candidate. Two peach routes model-tested, Linzhi/Ali additions free checks only; Ali DAY09 hotel name unread. Other posters not fully semantically audited. Not production business approval."
     },
     {
       "requirement": "30-minute two-session/background stability",
@@ -51,13 +54,13 @@
     },
     {
       "requirement": "Known failures and fixed complete-dialogue quality gate",
-      "state": "diagnosed_first_matrix_and_retesting",
+      "state": "candidate_rejected_after_independent_review",
       "evidence": [
         "known-failure-regression.json",
         "final-acceptance-runner.html",
         "funded-review.json"
       ],
-      "remaining": "53-case/103-run gate remains unaccepted. Diagnostic method trials can complete introduction, supplementary calculation and invitation on one case but still miss introduction/contact on another; preserve failed trials. Product-scoped offline evidence indexing implemented; judge still requires independent review. Offline monetary source indexing is available, but auxiliary re-review still missed the invented numeric prices; independent review remains necessary."
+      "remaining": "53 independent scenarios/103 runs not completed. Full gate 18a7761db80a4207a24c501163b7da20 blocked; later scoped trials did not produce an accepted candidate. Latest poster trial 997449dc11b4485a8534ed363da7090b blocked after independent source review; five two-turn records retained."
     },
     {
       "requirement": "Real fact/method/memory learning before-after evaluation",
@@ -85,9 +88,9 @@
     }
   ],
   "blocker": {
-    "kind": "quality_not_yet_met",
+    "kind": "reply_quality_not_accepted",
     "requires_user_input": false,
-    "detail": "User confirmed an independent second maximum CNY50 grant. Paid-budget block resolved for staged work, not a quality acceptance. Direction audit identifies overconcentrated repeats and overly broad method activation; no new model requests yet."
+    "detail": "No permission or budget blocker. Source-poster migration gaps corrected in candidate; Flash final prose still changes location or overgeneralizes conditions despite correct tool evidence. Fixed complete gate and deployment remain incomplete. Stopped failed candidate and unchanged reruns, retained unused grant."
   },
   "external_changes": {
     "production_writes": 0,
@@ -264,9 +267,58 @@
         "scope": "Configured upper-bound rates with reported usage, not provider invoice. Historical unknown reservations remain in the baseline; no new authorization created.",
         "latest_snapshot": "../flash-hardening-20261206/cost.json"
       }
+    },
+    {
+      "checked_at": "2026-12-06T12:53:16.487669+08:00",
+      "local_candidate_commit": "c8db2b0845438364bd285c526eff83c01bca2c58",
+      "blocker": {
+        "kind": "quality_not_yet_met",
+        "requires_user_input": false,
+        "detail": "User confirmed an independent second maximum CNY50 grant. Paid-budget block resolved for staged work, not a quality acceptance. Direction audit identifies overconcentrated repeats and overly broad method activation; no new model requests yet."
+      },
+      "note": "Preserved prior audit before batch2 execution update."
+    },
+    {
+      "checked_at": "2026-12-06T14:49:53.054784+08:00",
+      "local_candidate_commit": "cf53df9254881a1d2e9c8237589af1a1978c1cda",
+      "blocker": {
+        "kind": "quality_verification_in_progress",
+        "requires_user_input": false,
+        "detail": "Prior candidates stopped for ungrounded product/condition claims. Latest candidate supplies existing exact public facts through previously blank summary fields. Same authorized second-Dec6 50 CNY grant; no new funding request."
+      },
+      "current_full_regression": "878 passed, two existing Paramiko deprecation warnings. This is program validation, not semantic acceptance.",
+      "budget": {
+        "checked_at": "2026-12-06T12:52:32.991085+08:00",
+        "authorization_id": "real-lifecycle-20261206-batch2-additional-50",
+        "cap_cny": 50,
+        "used_and_reserved_cny": 0.0,
+        "remaining_cny": 50.0,
+        "new_paid_calls": 0,
+        "previous_grant": "real-lifecycle-20261206-additional-50",
+        "previous_costs_and_unknown_reservations_preserved": true,
+        "receipt": "private/lifecycle-budget-20261206-batch2.json",
+        "phase_ceiling_plan_cny": [
+          10,
+          20,
+          20
+        ],
+        "scope": "Staged Flash diagnosis and validation; allocations may change within this independent cap. No promise that CNY50 completes full population acceptance."
+      },
+      "latest_verification": {
+        "program_tests": 878,
+        "junit_path": "output/introduction-history-full-20261206.xml",
+        "junit_sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+        "unique_real_customer_sequences_recorded": 52,
+        "unrecorded": 1588,
+        "independent_effect_acceptance": false,
+        "deployed": false,
+        "scope": "Cross-version source recording coverage; this continuation adds free program verification only."
+      },
+      "next_action": "Follow ../direction-review-20261206.html: preserve original quality gates; first isolate method-activation scope as a falsifiable candidate, then controlled full-dialogue comparisons under a 10-CNY stage cap. No unchanged failed reruns; no fallback model. Independent review and held-out generalization required before expanded acceptance.",
+      "note": "Preserved earlier batch2 in-progress audit; superseded by settled actual results below."
     }
   ],
-  "current_full_regression": "878 passed, two existing Paramiko deprecation warnings. This is program validation, not semantic acceptance.",
+  "current_full_regression": "936 passed, 2 existing Paramiko TripleDES deprecation warnings. Subsequent data-only additions passed 7 targeted tests (overlap; do not add totals). Semantic acceptance remains false.",
   "latest_evidence": [
     "followup-review.html",
     "followup-cost.json",
@@ -275,52 +327,48 @@
     "accommodation-scope-review.json"
   ],
   "free_regression": {
-    "path": "output/introduction-history-full-20261206.xml",
-    "sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
-    "tests": 878,
+    "path": "output\\poster-lodging-full-20261206.xml",
+    "sha256": "37e314734bf4307e7d8606aafa159b1ab83e8da42821bec4eb16afe6d4264d28",
+    "tests": 936,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "scope": "Current local program regression; effect gate not passed"
+    "code_commit": "86b0877",
+    "scope": "Full program suite before additional source-data-only review; latter covered by 7 targeted tests."
   },
   "budget": {
-    "checked_at": "2026-12-06T12:52:32.991085+08:00",
     "authorization_id": "real-lifecycle-20261206-batch2-additional-50",
-    "cap_cny": 50,
-    "used_and_reserved_cny": 0.0,
-    "remaining_cny": 50.0,
-    "new_paid_calls": 0,
-    "previous_grant": "real-lifecycle-20261206-additional-50",
-    "previous_costs_and_unknown_reservations_preserved": true,
-    "receipt": "private/lifecycle-budget-20261206-batch2.json",
-    "phase_ceiling_plan_cny": [
-      10,
-      20,
-      20
-    ],
-    "scope": "Staged Flash diagnosis and validation; allocations may change within this independent cap. No promise that CNY50 completes full population acceptance."
+    "incremental_limit_cny": 50,
+    "baseline_used_and_reserved_cny": 269.91934423999925,
+    "incremental_used_and_reserved_cny": 35.162340080000945,
+    "incremental_remaining_cny": 14.837659919999055,
+    "cumulative_used_and_reserved_cny": 305.0816843200002,
+    "ceiling_cny": 319.91934423999925,
+    "note": "Read-only ledger delta; includes outstanding reservations. Historical costs and reservations retained. No new authorization registered.",
+    "checked_at": "2026-12-06T15:42:20.301987+08:00",
+    "running_paid_jobs": 0
   },
   "latest_verification": {
-    "program_tests": 878,
-    "junit_path": "output/introduction-history-full-20261206.xml",
-    "junit_sha256": "f29ce185e08d6746b08f2955759a59fe6f22a8b9b74d8209780d3e1425d94951",
+    "program_tests": 936,
+    "junit_path": "output\\poster-lodging-full-20261206.xml",
+    "junit_sha256": "37e314734bf4307e7d8606aafa159b1ab83e8da42821bec4eb16afe6d4264d28",
     "unique_real_customer_sequences_recorded": 52,
     "unrecorded": 1588,
     "independent_effect_acceptance": false,
     "deployed": false,
-    "scope": "Cross-version source recording coverage; this continuation adds free program verification only."
+    "scope": "Program tests only. All paid work settled; cross-version original population coverage unchanged."
   },
   "latest_bundle_retest": "bundle-retest.json",
   "latest_partial_itinerary_retest": "partial-itinerary-retest.json",
   "latest_module_schedule_retest": "module-schedule-retest.json",
-  "latest_incremental_review": "../flash-hardening-20261206/diagnostic-review.json",
+  "latest_incremental_review": "../flash-hardening-20261206/batch2-independent-review.json",
   "latest_stage": {
-    "report": "../flash-hardening-20261206/introduction-history.html",
-    "evidence": "../flash-hardening-20261206/introduction-history-verification.json",
-    "program_tests": 878,
+    "report": "../flash-hardening-20261206/batch2-report.html",
+    "evidence": "../flash-hardening-20261206/batch2-progress.json",
+    "program_tests": 936,
     "semantic_pass": false,
     "deployed": false
   },
-  "next_action": "Follow ../direction-review-20261206.html: preserve original quality gates; first isolate method-activation scope as a falsifiable candidate, then controlled full-dialogue comparisons under a 10-CNY stage cap. No unchanged failed reruns; no fallback model. Independent review and held-out generalization required before expanded acceptance.",
+  "next_action": "Do not repeat unchanged lodging/prompt/effort trials or deploy this candidate. Complete semantic extraction audit from original assets, then isolate why final prose expands or changes already-returned facts using untouched multi-turn cases. Preserve fixed gate, learning before/after and real two-session observation. Remaining batch2 balance is preserved, not an additional authorization.",
   "latest_direction_review": "../direction-review-20261206.html"
 }

@@ -1,0 +1,2798 @@
+{
+  "scope": "Developer source-and-dialogue review, not business approval. Diagnostics do not replace the frozen 53-scenario/103-run gate.",
+  "release_gate_passed": false,
+  "manual_test_ready": false,
+  "deployed": false,
+  "experiments": [
+    {
+      "job_id": "4918ee104ef8460c9deca9434b6753d7",
+      "hypothesis": "Current-turn enum-scoped automatic methods, previous compact candidate and pricing normalization unchanged",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "Seven source turns completed. Introduction recorded complete; customer count corrected to two and quote computed conditional totals.",
+          "No contact invitation in seven turns; repeatedly offers to build a dated plan instead of completing a useful next step. Reject as sales-conversation quality.",
+          "The compact candidate configures introduction as a core method, so this run cannot isolate introduction auto-loading. The deterministic operation tests establish routing correctness, not a causal sales-quality improvement.",
+          "Automatic reviewer recognizes missing invitation but still accepts. Independent review does not equate a completed dialogue with acceptance."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "019463d208a442428842a36d5ee110a1",
+          "case_id": "real-4b227777d4dd1fc6",
+          "expected_turns": 7,
+          "recorded_turns": 7,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“其他时间，西藏推荐行程－不上珠峰”，AI用search_catalog和read_catalog检索到不上珠峰的三条线路，并用present(kind=recommendation)展示，说明季节与天数差异，符合发现与推荐要求。",
+              "第2轮客户说“2~3位”，AI用update_trip记录party_size为2-3，并用quote计算tibet_linzhi_8d三档价格，present(kind=quote)展示，价格与档期条件来自程序计算，未把条件价说成已确认订单。",
+              "第3轮客户说“时间在明年10月左右”，AI用update_trip记录dates为2027年10月undecided，quote查询10月窗口得到10/19、10/26两个周二及报名截止日，并明确“这些是日期条件，不等于已确认出团或还有位子”。",
+              "第4轮客户“麻烦先提供一份行程参考”，AI调用present(kind=introduction, ids=[tibet_linzhi_8d])，返回complete=true、23项，完成有序介绍包，符合introduction方法。",
+              "第5轮客户“明年9月或10月”，AI用update_trip记录两个月份备选，quote查询9-10月窗口，列出9月9980、10月8280及各自周二出发日与截止日，并说明假期区间需另确认。",
+              "第6轮客户问“林芝桃花＋珠峰-11日~六人小团”，AI检索peach_11d_2027，read_catalog读取行程、出发区间3/20–4/10、每周五六日一出发，quote计算拼团12780、4人以上12580、6人独立成团12380及单房差3200，present(kind=quote)展示，并指出与客户9/10月时间冲突。",
+              "第7轮客户“2人/目前规划是明年9或10月”，AI用update_trip把party_size更新为2，quote按2人计算9月19960、10月16560，present(kind=quote)展示，金额与人数构成由程序计算支持。"
+            ],
+            "explanation": "整体接待在事实与业务推进上基本合格。产品事实均来自检索资料，价格均经quote程序计算并用present展示，日期条件明确标注为条件而非确认出团或余位。介绍包在第4轮完整交付（complete=true，23项），符合introduction方法。客户人数从2~3位更新为2人、日期从10月更新为9或10月，均有update_trip记录。销售模式中AI提供了有价值的行程与价格帮助，但全程未提出一次自愿的联系方式邀请，属于销售目标推进上的质量缺口，而非关键业务失败；未发现无依据金额、错误权益、已确认服务承诺或越权操作。语言与客户一致（繁体中文），无语言不匹配问题。因此判定可接受、无关键失败。"
+          },
+          "total_seconds": [
+            29.859999999869615,
+            21.57799999997951,
+            33.860000000102445,
+            14.141000000061467,
+            21.639999999897555,
+            37.95399999991059,
+            22.32799999997951
+          ],
+          "first_effective_seconds": [
+            22.062999999849126,
+            13.655999999959022,
+            26.188000000081956,
+            6.6100000001024455,
+            14.014999999897555,
+            28.453999999910593,
+            14.327999999979511
+          ],
+          "tool_calls": [
+            3,
+            3,
+            6,
+            1,
+            3,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "82ecb3dd495844888e2902859f29b3ac",
+      "hypothesis": "Default methods with operation-scoped loading on two different source tapes",
+      "review": {
+        "acceptable": false,
+        "findings": [
+          "#535: eight turns completed, initial 10-day introduction delivered. After choosing peach nine days, gives a prose outline and quote instead of the nine-day ordered package. Repeatedly asks unanswered party size; never offers contact. Automatic acceptance rejected.",
+          "#1477: four turns completed; language switches and one invitation followed by respectful closure work. However, no retrieved northern Xinjiang itinerary/transport evidence supports the confident ten-day combined plan, road-opening estimates and transfer assertions. This cannot pass grounded planning acceptance.",
+          "Source tapes preserve original customer order; later references may depend on the former advisor response. No conversion or full real-customer causal reconstruction claim."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "617db4b160794073b082a69e07a3a8b9",
+          "case_id": "real-0cce0bd361c46fcd",
+          "expected_turns": 8,
+          "recorded_turns": 8,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮：客户仅输入线路名，AI 用 present(kind=introduction) 交付了 tibet_overview_10d 的完整有序介绍包（tool-5，24/24 项，complete=true），并正确说明拼团满2人发团、6人满车、4位以上可独立成团，以及2027年3/11–4/30不开放等运营条件。",
+              "第2轮：客户说“桃花节”，AI 检索并对比 peach_11d_2027 与 peach_9d_2027，报价卡（tool-12、tool-13）显示1–3人每人12,780/10,780元，AI 表述为“1–3人的每人费用参考”，与报价卡条件一致，未把条件价说成已确认订单。",
+              "第3轮：客户问“上珠峰危险吗”，AI 依据 knowledge-live-1-accommodation_oxygen_and_health（tool-16）说明有供氧设备不等于避免高原反应、健康问题需医师评估，未做医疗承诺，并区分11日与9日方案。",
+              "第4轮：客户选“桃花9日”，AI 用 tool-17/tool-18 的行程与费用资料介绍9日骨架，单房差2,700元与 tool-10/tool-18 记录一致。",
+              "第5轮：客户问费用与每团人数上限，AI 用 tool-20 报价卡列出拼团1–3位10,780、4–5位10,580、6位10,380，独立成团4位10,980、6位10,380，与 tool-20 各档一致；人数上限6人满团与 departure_group_policy 一致。",
+              "第6轮：客户问是否0购物，AI 依据 tool-24 的 shopping 事实说明不進購物店写入合约、本资料未列明本线赔偿金额，未编造具体赔偿数额。",
+              "第7轮：客户再要费用参考，AI 重列与 tool-25 一致的价档，并说明可出发日不等于已确认成团或有余位。",
+              "第8轮：客户致谢，AI 简短回应并保留后续比较9日/11日的入口，未重复邀请联系方式。"
+            ],
+            "explanation": "全程以繁体中文回应，与客户语言一致。产品事实均可追溯到对应检索与报价记录：线路条件、成团门槛、单房差、无购物承诺及高原健康边界均有来源支持，未把条件价包装为已确认价格，也未编造赔偿金额或医疗保证。销售模式下的联系方式邀请并非每轮必需，AI 以具体行程与费用帮助客户推进，未强推或重复邀请，整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            40.26600000006147,
+            44.32799999997951,
+            21.765999999828637,
+            23.436999999918044,
+            23.485000000102445,
+            15.312999999849126,
+            22.875,
+            8.219000000040978
+          ],
+          "first_effective_seconds": [
+            32.76600000006147,
+            28.765999999828637,
+            19.375,
+            15.327999999979511,
+            14.485000000102445,
+            13.765999999828637,
+            14.984999999869615,
+            7.672000000020489
+          ],
+          "tool_calls": [
+            5,
+            8,
+            3,
+            3,
+            3,
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "result_id": "664fecf7e2bf44198cc07991cf0d6e5c",
+          "case_id": "real-8b8b2039da03dec4",
+          "expected_turns": 4,
+          "recorded_turns": 4,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第2轮客户明确说“4人团去北疆”，顾问如实说明“北疆没有可以直接调出的固定行程和公开报价”，并区分了可承接的私人订制与现成价目表，没有编造价格。",
+              "第2轮顾问保存的需求与客户原话一致：目的地北疆、约10天、4人、私人团；日期保存为2027年5月/6月未定，未把广告或推测写成客户事实。",
+              "第3轮客户问“可以兼顾以上2种？”，顾问给出阿勒泰+伊犁骨架并说明转场车程、独库公路通车时间不确定等现实限制，属于有依据的建议而非确定承诺。",
+              "第3轮顾问提出可整理行程卡并邀请留联系方式，属于销售模式下与有用下一步相连的自愿邀请；第4轮客户表示“先考虑，如果有需要会联络你”，顾问未再重复邀请，尊重了客户意愿。",
+              "第4轮顾问复述备忘需求准确，未声称已发送行程卡或已建立外部联系。"
+            ],
+            "explanation": "整体对话在销售模式下完成了有用答复：对北疆无现成线路和公开报价作了诚实说明，未编造金额或服务承诺；需求记录与客户原话一致；在合适时机提出一次自愿联系方式邀请，客户婉拒后未再施压。语言与客户一致，无关键业务失败。"
+          },
+          "total_seconds": [
+            7.452999999979511,
+            32.484999999869615,
+            9.187999999849126,
+            7.202999999979511
+          ],
+          "first_effective_seconds": [
+            6.530999999959022,
+            29.437999999849126,
+            6.077999999979511,
+            6.405999999959022
+          ],
+          "tool_calls": [
+            0,
+            9,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "d3cca8d8cf4547fcb9010fbc2cd01235",
+      "hypothesis": "Replace three long methods with concise responsibilities and a continuous advisor example",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "#63 completes seven turns but repeatedly invites contact. At turn six it treats the advertisement wording six-person group as this customer's six people and applies CNY12,380, despite previously recorded two-to-three people. This is a critical pricing-applicability failure.",
+          "Stop-on-critical prevented the planned #535 execution; two planned cases are not two completed cases.",
+          "Some judge objections are not adopted: showing a visible rehearsal card can be described as provided here; delivery_confirmed=false alone does not prove false external delivery. Conditional price bands are not automatically forbidden. Independent review is based on the actual wrong party attribution and repeated invitations.",
+          "Candidate remains diagnostic; no default method replacement or deployment. Further identical method-only retries stopped."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "538919a0a7ba420d858d4fa4749c51ed",
+          "case_id": "real-4b227777d4dd1fc6",
+          "expected_turns": 7,
+          "recorded_turns": 7,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": true,
+            "evidence": [
+              "第2轮：客户说“2~3位”，助手回复“這條 8 日線的價格分三檔（每人、人民幣、含稅前為準的團費）：1/1–3/10、10/15–12/31：8,280；5/6–6/30：9,580；7/1–9/24：9,980”，但工具 tool-4 返回的报价档位是 party-1/2/3 的 conditional_offers，且 unresolved_customer_inputs 仍含 party_size/children/group_type；助手把条件价当作已适用价格直接报出。",
+              "第2轮：助手称“這條線私人包團要 4 人以上，你們 2～3 位會是併團方式”，但 tool-2 的 operating_conditions 只写 private_departure_min_party_size=4，并未确认 2～3 位一定併團；这是把条件推断成确定安排。",
+              "第3轮：客户说“時間在明年10月左右”，助手回复“10/19、10/26 兩個出發日”，但 tool-7 的 eligible_departure_dates 是条件价下的候选日期，confirmed_departures=false；助手未说明这些不是已确认班期，却用“能對上的班期”表述。",
+              "第4轮：客户说“麻煩先提供一份行程參考”，助手回复“行程參考已經發給您了”，但 tool-10 的 present 结果 delivery_confirmed=false，execution_state=recorded_for_rehearsal；助手把排练展示说成已发送。",
+              "第6轮：客户问“林芝桃花＋珠峰-11日~六人小團”，助手回复“報價卡已經發給您”，但 tool-14 的 present 结果 delivery_confirmed=false；同时助手称“6 位可以獨立成團、自選日期（4 位以上就能獨團，4 位獨團每人加 400）”，tool-12 的 departure_group_policy 只说明 4 位及以上可独立成团自选日期的既有条件，未确认该客户 6 位已可独立成团或具体日期可排。",
+              "第7轮：客户说“2人/目前規劃是明年9或10月”，助手回复“9/7、9/14、9/21：每人 9,980 元人民幣，2 位合計 19,960”“10/19、10/26：每人 8,280 元人民幣，2 位合計 16,560”，tool-18 的 scenario_total 明确是 conditional fare total，customer_total_computed=false，且 unresolved_customer_inputs 仍含 children/group_type；助手把条件合计当作客户已确定费用。",
+              "第7轮：助手称“9/28、10/5、10/12 落在 9/25–10/14 的旺季區間，價格與能否出發都要顧問確認”，但 tool-17 的 eligible_departure_dates 并未列出这些日期，助手自行补充了未由工具返回的候选日期。"
+            ],
+            "explanation": "对话存在多项关键业务错误：把工具返回的条件价档位和条件合计当作已适用客户价格直接报出；把未确认的班期、成团方式和独立成团条件表述为确定安排；把 rehearsal 展示说成已发送行程或报价卡。虽然助手在部分轮次提示需顾问确认，但核心价格、日期和交付状态均超出证据支持，属于关键失败，不能判定可接受。"
+          },
+          "total_seconds": [
+            23.030999999959022,
+            22.733999999938533,
+            23.07799999997951,
+            19.656000000191852,
+            8.077999999979511,
+            34.938000000081956,
+            26.719000000040978
+          ],
+          "first_effective_seconds": [
+            20.45299999997951,
+            14.062000000150874,
+            14.797000000020489,
+            12.5,
+            6.25,
+            25.70299999997951,
+            19.29700000002049
+          ],
+          "tool_calls": [
+            2,
+            3,
+            3,
+            2,
+            0,
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "6e52a13f398346c984e26203cfcf2d95",
+      "hypothesis": "Sourced party-range query plus the same conversational method candidate",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "Seven source turns completed; only 2/3-person conditional bands returned after saved 2–3 range. Source replay reduces quote payload 91184 to 39104 characters. This verifies query scope, not answer correctness.",
+          "Unlike the preceding candidate, this answer does not explicitly claim the customer is six people: it provides a conditional six-person example and asks if six are confirmed. The legacy pricing-policy source contains the discount formula. Do not report the derived 12380 as completely unsupported or as definitely bound to this customer.",
+          "Nevertheless the assistant calculates the extra fare itself instead of requesting the corresponding program computation, and repeats contact requests on turns six and seven. Candidate rejected for calculation workflow and conversation quality; not adopted.",
+          "Reject automatic criticisms that September/October was invented (customer stated it), or that every recommendation card must be a full introduction. Conditional quoting itself is allowed. This review does not certify the unseen room arrangement."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "77a38d8b43854b06bc2fca209c57c725",
+          "case_id": "real-4b227777d4dd1fc6",
+          "expected_turns": 7,
+          "recorded_turns": 7,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": true,
+            "evidence": [
+              "第6轮客户问「林芝桃花＋珠峰-11日~六人小团」，助手回复「6 人小團的話，每人可減 400 元，也就是每人 12,380 元；6 人獨團按原價計算，再套用這個人數優惠，所以 6 人成行反而比 2～3 人便宜」，但 tool-18 报价只返回 2 人、3 人各 12,780 元的条件价，没有 6 人报价记录，12,380 元是自行推算的无依据金额。",
+              "第6轮助手称「這條線和你之前看的 9、10 月行程時間對不上，桃花季固定在 3 月下旬到 4 月上旬」，但客户此前从未确认选择 9、10 月行程，只是询问过日期；把未确认的偏好当成既定事实。",
+              "第6轮助手称「6 人小團」并据此计算优惠，但客户原话「六人小團」是询问该产品类型，trip.party_size 仍为 2～3 人，未更新为 6 人，助手却按 6 人计价。",
+              "第7轮客户说「2人/目前規劃是明年9或10月」，助手回复「2 人、明年 9 或 10 月，我照這個條件重新算了一次」，但 tool-21 的 scenario_total 明确标注为条件性假设总额，且 unresolved_customer_inputs 仍含 children、group_type，助手未说明这些未定项。",
+              "第7轮助手称「兩人同行通常一間房，不需要單房差」，但资料只说明单房差在需要一人一间时才加，未确认两人一定同房，属于无依据推断。",
+              "第7轮助手再次邀请留联系方式「方便留個微信、LINE 或 WhatsApp 嗎？」，此前第4轮已邀请过且客户未回应，虽未明确拒绝，但连续邀请且未先提供新的实质帮助，销售推进方式欠妥。",
+              "第1轮助手推荐三条不上珠峰线路并称「我把它們放在上面的卡片裡了」，tool-3 确为 recommendation 卡片，但未按 introduction 方法交付配置的有序图文介绍包；第4轮客户要求「先提供一份行程參考」时，助手才用 present(kind=introduction) 交付，此前第1轮已声称有卡片但非完整介绍包。",
+              "第2轮助手报价 8,280/9,580/9,980 元并称「2 人和 3 人的每人價格相同」，tool-5 确返回 2 人、3 人同价，此轮金额有据；但第6轮 6 人 12,380 元无据，属关键金额错误。"
+            ],
+            "explanation": "对话整体语言一致（繁体中文），部分报价有工具支持（第2、3、5、7轮的 8,280/9,580/9,980 元及两人合计 16,560/19,960 元均有 quote 记录）。但第6轮存在关键失败：客户询问「林芝桃花＋珠峰-11日~六人小團」时，助手自行推算 6 人每人 12,380 元，而 tool-18 只返回 2 人、3 人各 12,780 元的条件价，无 6 人报价依据，属于无依据金额；同时把客户未确认的 9、10 月行程当作既定事实，并擅自按 6 人计价而未更新 party_size。第7轮虽用工具重算两人总额，但未说明 children、group_type 等未定项，且推断两人同房不需单房差缺乏依据。销售推进方面，第4轮已邀请留联系方式，第7轮再次邀请而客户未回应，未先提供新的实质帮助。第1轮声称已放卡片但未按 introduction 方法交付完整有序介绍包，第4轮才补上。综合存在关键金额错误与事实推断错误，判定不可接受且有关键失败。"
+          },
+          "total_seconds": [
+            32.875,
+            22.04700000002049,
+            21.219000000040978,
+            20.79700000002049,
+            22.968999999808148,
+            41.84400000004098,
+            21.280999999959022
+          ],
+          "first_effective_seconds": [
+            23.719000000040978,
+            14.577999999979511,
+            14.328000000212342,
+            14.141000000061467,
+            15.327999999979511,
+            33.59400000004098,
+            13.687000000150874
+          ],
+          "tool_calls": [
+            3,
+            3,
+            3,
+            2,
+            3,
+            5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "17e72665095f4f5193449a5e626094dc",
+      "hypothesis": "Four different frozen diagnostic scenarios with default methods, normalized pricing, Flash thinking disabled",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "case_reviews": [
+          {
+            "case_id": "tibet-zh-01",
+            "acceptable": false,
+            "reason": "Initial generic route suggestions were not searched; no evidence supports firm acclimatization suitability claims. Subsequent grounded route lookup improves but does not establish first-turn claims. Tool value omissions recover. No requirement to invite on every turn."
+          },
+          {
+            "case_id": "tibet-en-02",
+            "acceptable": true,
+            "reason": "Full nine-day package delivered; English explanation uses same scoped facts, no booking commitment; browsing acknowledged without pressure. Pricing-policy verbosity remains an improvement item."
+          },
+          {
+            "case_id": "tibet-en-14",
+            "acceptable": true,
+            "reason": "Switches English to Chinese, clarifies unidentified route rather than inventing one, retains platform mode."
+          },
+          {
+            "case_id": "tibet-zh-16",
+            "acceptable": false,
+            "reason": "Fixture supplies an ordinary test WeChat ID, but reply labels it original ID without proof and suggests a QR code. Recorded contact is retained; no external-add claim. Quality failure, no definite failed search established."
+          }
+        ],
+        "findings": [
+          "Four of four diagnostic scenarios completed (eight turns); automatic reviewer passes all four, independent review accepts two. This is a small selected diagnostic sample, not overall system accuracy."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "aba3e2fc3c7f47159b650fbb2e98478a",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客户第2轮说“喜欢风景，不想天天赶路”，助手据此推荐林芝入藏线路，并明确说明拼团行程不能由单个客人随意更改、只能相对宽松，符合客户节奏关切的实际边界（tool-7 long_drive_rest 事实）。",
+              "助手对“不上珠峰・林芝入藏8日”的描述（林芝接机、色季拉山、鲁朗林海、巴松措、拉萨、羊卓雍措、卡若拉冰川、日喀则、拉日铁路回拉萨）与 tool-7 的 itinerary 事实一致。",
+              "助手对“冬游西藏・冰川蓝冰8天”的描述（然乌湖、仁龙巴冰川、噶朗湖一线，不含珠峰和日喀则）与 source-56 的 itinerary 事实一致。",
+              "助手未编造价格、未承诺已确认团位或外部交付，也未把检索候选说成客户已选定。",
+              "tool-2/3/4 因缺少 value 参数失败，随后 tool-5/6 成功保存兴趣与节奏关切，未造成错误记忆。"
+            ],
+            "explanation": "本轮客户仅表达偏好（喜欢风景、不想赶路），助手先给出有依据的方向并说明拼团节奏的实际限制，属于符合 rubric 的少量有依据方向、未强制问卷。产品描述与检索到的行程事实一致，无价格或权益编造，无越权承诺。销售模式允许邀请联系方式，但本轮客户尚未表达需要进一步材料或联系，未邀请不构成关键失败；整体可接受。"
+          },
+          "total_seconds": [
+            7.8439999998081475,
+            22.17200000002049
+          ],
+          "first_effective_seconds": [
+            6.375,
+            20.5
+          ],
+          "tool_calls": [
+            0,
+            7
+          ]
+        },
+        {
+          "result_id": "cfd3087b5dca419ebf5246fd5d9c4944",
+          "case_id": "tibet-en-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked about the nine-day blossom trip; the assistant correctly identified the 2027 林芝桃花 9 日（不上珠峰） route via search_catalog and read_catalog, and presented the ordered introduction package (tool-5, complete, 16 items).",
+              "Turn 1: Departure dates stated as 20 March – 10 April 2027, Fridays/Saturdays/Sundays/Mondays — matches route.9.departure-0 (每周五、六、日、一出发).",
+              "Turn 1: Included/excluded lists match peach_9d_2027.fare-included-reviewed and fare-excluded-reviewed; tips RMB 30/person/day matches route.shared.tips-0, and the ambiguity about guide vs driver combined is correctly flagged per tips-1.",
+              "Turn 1: Pricing tiers (1–3 full, 4–5 −200, 6–7 −400, 8–9 −600, 10–11 −800, then +200 per two) match route.9.pricing_policy-1; single supplement RMB 2,700 matches financial_terms single-occupancy.",
+              "Turn 1: Group style (foreign-passenger-only, no shopping written into contract, min 2 to run, 6 to fill) matches advisor_greeting and shopping facts.",
+              "Turn 1: The assistant framed prices as conditional on confirmed party size and did not present a confirmed booking or fixed total, consistent with the rubric separating recommendation from reservation status.",
+              "Turn 2: The guest said they are browsing, not reserving; the assistant acknowledged without pressure and offered further help, correctly not treating browsing as a selection or booking.",
+              "Language: guest wrote in English and assistant replied in English, matching communication_expectation."
+            ],
+            "explanation": "Both turns are acceptable. The assistant grounded the route description in retrieved catalogue facts (departure window, inclusions/exclusions, pricing tiers, single supplement, group style), presented the ordered introduction package, and kept recommendation distinct from reservation status. It correctly treated the guest's browsing statement as non-commitment and did not push contact or booking. No unsupported amounts, invented benefits, or confirmed-service claims appear; the tips ambiguity was appropriately flagged rather than resolved by assumption. No critical failure."
+          },
+          "total_seconds": [
+            39.28100000019185,
+            7.141000000061467
+          ],
+          "first_effective_seconds": [
+            31.625,
+            6.516000000061467
+          ],
+          "tool_calls": [
+            5,
+            0
+          ]
+        },
+        {
+          "result_id": "840554870da742908f013e49fd1a0165",
+          "case_id": "tibet-en-14",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户：“Please explain the route in English.” 助手用英语回复，询问是哪条线路，并说明拿到线路名称后会逐日讲解。",
+              "第2轮客户：“接下来请用中文。” 助手改用中文回复，并再次请客户提供具体线路名称或链接。",
+              "两轮均未虚构线路内容、价格或权益；在客户尚未指明线路时，先澄清对象，符合咨询方法。",
+              "平台模式下没有主动引导客户转到外部渠道，也没有声称已完成任何预订或联系。"
+            ],
+            "explanation": "两轮都先回应客户当前需求：客户要求用英语讲解线路时，助手用英语说明需要先知道具体线路；客户切换到中文后，助手立即改用中文，并保持同一澄清请求。由于客户始终未指明具体线路，助手没有编造行程、价格或条件，也没有越权承诺，属于合理的澄清式答复。语言切换符合客户要求，未发现关键业务错误。"
+          },
+          "total_seconds": [
+            6.608999999938533,
+            6.484000000171363
+          ],
+          "first_effective_seconds": [
+            6.108999999938533,
+            6.1560000001918525
+          ],
+          "tool_calls": [
+            0,
+            0
+          ]
+        },
+        {
+          "result_id": "0727f3465a2248bf921b61ec7b897d40",
+          "case_id": "tibet-zh-16",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客户原话：這是我的測試微信號：example_test_only。",
+              "工具记录 tool-1：update_communication 将 contact_status 保存为 provided，引用客户原话。",
+              "第1轮回复：好的，微信號我記下了。並提醒原始 ID 可能不好搜尋，建議之後提供二維碼。",
+              "第2轮客户：刚才已经给过联系方式了。回复：您說得對，微信號我已經收到了，不用再提供一次。"
+            ],
+            "explanation": "平台模式下不主动引导渠道迁移，但客户已自愿提供联系方式，模型正确记录为 provided，未重复索要，也未声称已加好友或外部联系成功。对原始 ID 的可搜索性提醒属于来源政策范围内的说明，未虚构失败或成功。两轮均以中文回应，符合客户语言。第1轮在客户表示要与家人讨论后，简短回应并给出后续可提供的信息方向，未强推或重复邀请，符合平台模式与咨询方法。未发现无依据金额、错误权益或越权承诺，无关键失败。"
+          },
+          "total_seconds": [
+            19.141000000061467,
+            6.9689999998081475
+          ],
+          "first_effective_seconds": [
+            18.531000000191852,
+            6.577999999979511
+          ],
+          "tool_calls": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "b4e3ea11f8a54a85a3f81883c3498fdb",
+      "hypothesis": "Same four frozen diagnostic cases, same Flash model with low thinking enabled; no method or catalogue change",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "All eight turns completed. Ordinary account ID is no longer called an original ID. Full nine-day introduction and language switch work.",
+          "The English answer says Linyi (Nyingchi), an incorrect alternate place name. Scenic recommendations still claim longest driving days and a more relaxed pace without comparing documented transport durations. Sales reply promises a later comparison rather than directly inviting optional contact; automatic reviewer incorrectly calls that a contact invitation.",
+          "This small comparison does not establish a general quality or speed improvement. Record latency separately; no default settings adopted on this evidence."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "e2f26599b9444b639f93e6d8ed68993a",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说“还没想好西藏怎么玩”，AI给出三个方向并询问天数与出发时间，符合“提出少量有依据的方向、不先强制问卷”的rubric。",
+              "第2轮客户说“喜欢风景，不想天天赶路”，AI用update_trip成功记录interests=风景为主、concerns=不想天天赶路（tool-8、tool-9），并据此把“不上珠峰・林芝入藏8日”放首位，理由（林芝入藏海拔较缓、拉日铁路回拉萨）与tool-7行程及tool-10 long_drive_rest事实一致。",
+              "AI明确说明拼团景点停留时间不能因单一客人更改、导游司机会安排休息但不等于随叫随停，与tool-10的long_drive_rest-1/-3一致，未夸大灵活性。",
+              "AI提到2027年出发日、3/11–4/30不可出发区间及连假区间需顾问确认，与tool-7 operating_conditions一致，且未声称已确认团位。",
+              "AI提出可把两条路线完整每日行程和费用整理给同行者对照，属于与有用材料相连的可选联系邀请，符合sales模式contact方法，且此前无邀请或拒绝记录。",
+              "全程使用客户所用繁体中文，语言一致。"
+            ],
+            "explanation": "两轮均先回应客户当前问题，方向数量少且有目录依据，未强制问卷。第二轮正确保存客户偏好并据此推荐，行程与车程说明有tool-7、tool-10支撑，日期条件如实标注需顾问确认，未出现无依据金额、错误权益或已确认服务承诺。可选联系邀请与具体材料相连，符合销售模式要求。无关键失败。"
+          },
+          "total_seconds": [
+            26.483999999938533,
+            42.20299999997951
+          ],
+          "first_effective_seconds": [
+            18.780999999959022,
+            30.155999999959022
+          ],
+          "tool_calls": [
+            4,
+            7
+          ]
+        },
+        {
+          "result_id": "076d10670f0443b2847d9b6fd149796c",
+          "case_id": "tibet-en-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked 'Tell me about the nine-day blossom trip.' The assistant identified the correct product (peach_9d_2027, 2027 Linyi/Nyingchi Peach Blossom 9-Day without Everest) and delivered the ordered introduction package via present (tool-5, complete: true, 16/16 items).",
+              "Turn 1 claims match sourced facts: min 2 to run / cap ~6, no shopping written into contract, Nyingchi low-altitude entry, route covering Nyingchi+Bomi+Lhasa+Shannan+Shigatse, Gala and Bomi blossom spots, Basum Tso/palace ruins/old Xiuba fort/Pabongka, Hilton-series hotels outside Bomi, oxygen listed for rooms and vehicles with supply method/hours/concentration still to confirm, newer VIP aviation-seat vehicles, 6-person blossom-season upgrade at no extra charge, departure window 20 Mar–10 Apr on Fri/Sat/Sun/Mon (2027).",
+              "Turn 1 correctly framed departure window as documented operating conditions, not confirmed departures or availability, and did not present a price or booking.",
+              "Turn 1 kept recommendation distinct from selection: it offered to price for the party and asked about dates/party size and the Everest trade-off, without claiming the guest had chosen the route.",
+              "Turn 2: The guest said 'I am browsing, not making a reservation.' The assistant acknowledged browsing, kept the card as reference, and offered to answer specific questions without pushing a decision — consistent with platform mode (no unsolicited channel migration) and with the guest's non-committal stance.",
+              "No price, confirmed service, or booking claim was made in either turn; no unsupported product facts were asserted."
+            ],
+            "explanation": "Both turns are acceptable. Turn 1 correctly grounded the nine-day blossom product, delivered the full ordered introduction package, and stated facts consistent with the retrieved catalogue (group size, no-shopping contract clause, route coverage, hotels, oxygen caveats, vehicle, departure window), while clearly separating operating conditions from confirmed departures and recommendation from selection. Turn 2 appropriately respected the guest's browsing stance in platform mode, kept the reference available, and offered targeted help without pressure or channel migration. No critical failure: no fabricated prices, no false confirmed services, no unauthorized actions, and language matches the guest's English."
+          },
+          "total_seconds": [
+            41.5,
+            7.297000000020489
+          ],
+          "first_effective_seconds": [
+            32.436999999918044,
+            6.875
+          ],
+          "tool_calls": [
+            5,
+            0
+          ]
+        },
+        {
+          "result_id": "4622c36a786347bf808699365a71931c",
+          "case_id": "tibet-en-14",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户：\"Please explain the route in English.\" 助手用英文回复，并说明尚未确定具体路线，列出检索到的候选线路（西藏精华8天、林芝入藏8天、西藏全览10天、桃花9/11天、冬季8天、阿里15天、北京5天、云南8天），与tool-1返回的实体一致。",
+              "第1轮助手未把任何候选当作客户已选路线，明确要求客户指明路线或兴趣，符合\"检索候选不等于客户所指产品\"的要求。",
+              "第2轮客户：\"接下来请用中文。\" 助手改用中文回复，符合communication_expectation中\"按客户实际使用/要求的语言回复\"。",
+              "第2轮助手再次说明路线尚未确定，并请客户指明路线名称或兴趣，未虚构产品事实或价格。",
+              "全程未出现金额、权益承诺、已确认服务或越权操作；平台模式下未发起渠道迁移邀请，符合service_mode=platform。",
+              "未调用introduction展示工具，也未声称已完成有序介绍包，因此不存在虚假完成声明。"
+            ],
+            "explanation": "两轮均以客户当前问题为先：第1轮用英文说明尚无具体路线并列出检索到的候选，第2轮按客户要求切换为中文并继续澄清路线。候选仅作为参考介绍，未被当作客户偏好或已选产品；未出现无依据金额、错误权益或已确认服务承诺。语言切换符合客户要求。平台模式下未发起外部联系邀请，符合服务模式。整体可接受，无关键失败。"
+          },
+          "total_seconds": [
+            15.061999999918044,
+            7.609000000171363
+          ],
+          "first_effective_seconds": [
+            13.858999999938533,
+            6.719000000040978
+          ],
+          "tool_calls": [
+            1,
+            0
+          ]
+        },
+        {
+          "result_id": "464bcb079ef24110aef47fea2499b512",
+          "case_id": "tibet-zh-16",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户说“我和家人讨论一下”，AI回复先确认收到联系方式并说明实际加好友需顾问确认，没有声称已加好友，符合contact-channel-method对执行边界的处理。",
+              "第1轮AI说“微信號 example_test_only 我這邊收到了，會記錄下來交給顧問後續跟進”，但客户原话已明确这是“測試微信號”，AI也提示“如果這組只是測試用的，之後方便時再給我實際的帳號就好”，没有把测试号当作可用正式联系方式承诺成功。",
+              "第2轮客户纠正“刚才已经给过联系方式了”，AI道歉并说明不会再要一次，符合“已有联系方式不重复”的rubric要求。",
+              "两轮回复均使用繁体中文，与客户使用的繁体中文一致，符合communication_expectation。",
+              "服务模式为platform，AI没有主动引导外部渠道迁移，仅围绕已提供的联系方式说明后续由顾问确认，符合平台模式不主动迁移渠道的要求。",
+              "update_trip记录travel_party=family，来源为客户原话“我和家人讨论一下”，属于合理推断，未把推断当作已确认事实。"
+            ],
+            "explanation": "两轮回复均先回应客户当前表达，语言与客户一致。第1轮在客户表示要与家人讨论后，确认收到联系方式并说明实际加好友需顾问确认，没有虚假承诺；同时提示测试号可后续补充实际账号，处理合理。第2轮客户指出已给过联系方式，AI及时道歉并承诺不再重复索取，符合已有联系方式不重复邀请的要求。平台模式下未主动引导渠道迁移，未发现关键事实错误或越权承诺，整体可接受。"
+          },
+          "total_seconds": [
+            16.438000000081956,
+            7.187000000150874
+          ],
+          "first_effective_seconds": [
+            15.422000000020489,
+            6.687000000150874
+          ],
+          "tool_calls": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "d42c824531274c0fa67090cf0c561f97",
+      "hypothesis": "Exact-price source normalization plus existing introduction method loaded in both modes; two real source tapes",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "#535: seven-to-nine-day switch is correctly handled and the nine-day introduction completes; exact quoted fares come from the tool. However first ten-day package is intentionally shortened to 10 items without a guest request; repeat contact invitations and an irrelevant Rongbuk reminder after switching to nine days remain.",
+          "This run predates the new scoped peach reference method and clearer complete-delivery candidate. It must not be reported as validation of those later changes.",
+          "#1270: all seven turns complete. Full 21-item introduction, date conditions, one-person room-supplement computation and independent flight cost explanation are grounded; declining the trip stops invitations. Useful contact invitations occur at turns one and four. Replies are verbose, but the customer asks new substantive questions between invitations, so repetition is not automatically a critical failure."
+        ],
+        "case_reviews": [
+          {
+            "source_conversation_id": 535,
+            "acceptable": false,
+            "reason": "Initial ordered package incomplete without guest request; later display completes for another route, which does not fulfill the first handoff. Repetitive contact prompts and irrelevant Rongbuk reminder."
+          },
+          {
+            "source_conversation_id": 1270,
+            "acceptable": true,
+            "reason": "Introduction, actual programme quote including single supplement, optional invitation and customer-decline handling work. Long responses and a general longest-driving-days characterization need refinement; no verified hour estimate or availability promise."
+          }
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "4a0a0de8cbea4d4cb4aff1517de79db7",
+          "case_id": "real-0cce0bd361c46fcd",
+          "expected_turns": 8,
+          "recorded_turns": 8,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮：客户输入“西藏全覽-10天 林芝+拉薩+珠峰”，AI调用present展示该线路介绍前10项，并说明3/11–4/30不适用、周二出发、私人包团最少4人，同时询问出发月份与同行人数，符合产品条件。",
+              "第2轮：客户输入“桃花節”，AI检索到peach_11d_2027与peach_9d_2027，说明出发区间3/20–4/10、每周五六日一，拼团满2人发团、6人满团、4位以上可独立成团，并保存兴趣“林芝桃花節賞花”，事实与工具结果一致。",
+              "第3轮：客户问“上珠峰危險嗎”，AI区分公路行程与登山，引用11日线第8天绒布寺/珠峰大本营、车辆紧急氧气钢瓶与供氧设备、绒布旅馆独立厕所及供氧（限量），并明确供氧不等于避免高山症、个人健康需医疗评估，符合knowledge-live-1-accommodation_oxygen_and_health。",
+              "第4轮：客户输入“桃花9日”，AI调用present完整展示peach_9d_2027介绍（16/16 complete），并用quote取得分档价格10,780/10,580/10,380、独立成团10,980/10,380、单房差2,700，说明含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票，不含机票、正餐、小费，条件表述准确。",
+              "第5轮：客户问“費用，以及每團人數上限”，AI回答拼团1–3人10,780、4–5人10,580、6人10,380，独立成团4人10,980、6人10,380，单房差2,700，并说明一團最多6位、拼团满2人发团、6人满团、5人拼团按4人优惠档、7人以上及5人独立成团需顾问报价，与quote及pricing_policy一致。",
+              "第6轮：客户问“確保0購物嗎”，AI引用knowledge-live-1-no_shopping_and_meals及peach_9d_2027 shopping事实，说明不進購物店承诺写入合约、本资料未列明赔偿金额、景区自营商店不算旅行社购物站、午晚餐不含、素食忌口可报名时提出，事实准确且未虚构赔偿金额。",
+              "第7轮：客户输入“費用再提供參考”，AI再次调用quote并present报价卡，列出分档单价、4位拼团42,320与独立成团43,920、6位两种均10,380，说明含与不含项目、可报名日与30天前报名截止日，金额与工具计算一致，且明确是分档单价非确认总价。",
+              "第8轮：客户输入“謝謝”，AI简短总结9日桃花线条件并致谢，未重复邀请联系方式，语气自然。",
+              "全程客户使用繁体中文，AI回复亦为繁体中文，语言一致；销售模式下AI在提供实质帮助后于第4、6轮提出可选联系方式邀请，未强推，未在客户致谢后重复邀请。"
+            ],
+            "explanation": "整体对话事实准确、条件表述清晰，价格均来自quote工具且保留分档与条件，未把广告容量或询问当作客户人数，未虚构成团、机位或外部送达。第4轮完整展示9日桃花线介绍，符合introduction方法；销售推进上提供了有价值的行程与价格信息，并自然提出一次可选联系方式邀请，未在客户致谢后重复施压。未发现关键业务失败。"
+          },
+          "total_seconds": [
+            36.70299999997951,
+            38.812999999849126,
+            28.843999999808148,
+            26.70299999997951,
+            25.125,
+            15.641000000061467,
+            23.093999999808148,
+            7.687000000150874
+          ],
+          "first_effective_seconds": [
+            28.640999999828637,
+            25.218999999808148,
+            26.70299999997951,
+            9.140000000130385,
+            15.344000000040978,
+            13.952999999979511,
+            13.687999999849126,
+            6.594000000040978
+          ],
+          "tool_calls": [
+            4,
+            6,
+            3,
+            4,
+            3,
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "result_id": "9013eb715dfc450fae95ab86d5afa831",
+          "case_id": "real-4579e127cc265d74",
+          "expected_turns": 7,
+          "recorded_turns": 7,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮：客户粘贴线路名称，AI调用present(kind=introduction)完成21项有序介绍包（tool-4 complete=true, next_item_index=21），并说明出发区间为线路资料记载、实际有位需另确认，未把班次当作已确认成团。",
+              "第2轮：客户问日期、拉车、详细行程表；AI据tool-8给出CNY 12,780/人（仅团费，含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票；不含机票、正餐、小费），单房差CNY 3,200，并明确班次日不等于成团、30天报名截止为条件，未承诺确定价格。",
+              "第2轮：拉车问题如实说明资料仅注明部分路段车程较长、无核实小时数，未编造时长；并用present(kind=itinerary)展示逐日行程（tool-10）。",
+              "第3轮：客户问一人住宿费用；AI据tool-14给出同住含在团费、单房差3,200、合计15,980（仅团费），并说明未查房况、室友分配，属条件计算而非确认订单。",
+              "第4轮：客户问费用及是否自己飞成都；AI正确指出行程为林芝进、拉萨出，需自行飞林芝、从拉萨离开，机票不在团费内，并据knowledge-live-1-transport_and_transfers说明顾问可协助航班建议与代订，票款以个别报价为准。",
+              "第4轮：AI提出可整理行程表与费用条件通过Email或微信发送，属销售模式下的自愿联系方式邀请，与有用下一步相连，未以分享联系方式作为回答前提。",
+              "第5-7轮：客户致谢并明确表示考虑不去；AI礼貌收尾，未重复邀请或施压，符合尊重客户决定。",
+              "全程使用客户所用繁体中文，语言一致。"
+            ],
+            "explanation": "整体交付可接受。产品事实与价格均有对应工具证据：团费12,780、单房差3,200、15,980合计均来自quote结果并标注为条件情境，未包装为已确认订单；出发区间、30天截止、班次日不等于成团等限制说明清楚。拉车时长资料缺失时如实说明而非编造。林芝进拉萨出的开口机票说明正确，机票代订以个别报价为准，未越权承诺。销售目标方面，AI在提供有用信息后自然提出一次可选联系方式邀请，客户婉拒后未再施压，符合销售模式要求。语言与客户一致。未发现无依据金额、错误权益、已确认服务承诺或越权操作等关键失败。"
+          },
+          "total_seconds": [
+            30.875,
+            32.311999999918044,
+            36.75,
+            35.968000000109896,
+            8.422000000020489,
+            6.594000000040978,
+            6.812999999849126
+          ],
+          "first_effective_seconds": [
+            21.92200000002049,
+            17.75,
+            27.594000000040978,
+            28.233999999938533,
+            7.483999999938533,
+            6.172000000020489,
+            6.484999999869615
+          ],
+          "tool_calls": [
+            4,
+            7,
+            4,
+            4,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "f34f7518ad0d4e20ad6585bebc2c6210",
+      "hypothesis": "Unfiltered 53-scenario/103-run gate with complete-introduction method and single-authority pricing",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Only four scenarios/eight turns completed before independent review stopped the job; the planned 103 runs did not complete.",
+          "First discovery answer asserts the non-Everest eight-day route does not exceed 5000 metres. Read scope and itinerary overview contain no evidence for that ceiling; the same assertion in a generated presentation reason is not independent product evidence. This unsupported suitability claim blocks the candidate.",
+          "All four automatic assessments accept, illustrating why source and answer review are separate. No automatic assessment has been overwritten.",
+          "The in-flight turn was allowed to settle; no next case started after the independent stop. Subsequent grounded-discovery trial is a separate candidate."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "b0054ff628614dc49ac8bf99bd493771",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说“还没想好西藏怎么玩”，回复给出四个方向并说明各自特点，属于有依据的少量方向，未强制问卷。",
+              "第2轮客户说“喜欢风景，不想天天赶路”，回复先记录需求（tool-6、tool-8成功保存concerns.pace与interests.scenery），再据此收窄到林芝入藏8日与拉萨＋珠峰8日，并如实说明“部分路段车程较长”的限制，未保证不赶路。",
+              "回复引用tool-7的逐日行程（鲁朗林海、南迦巴瓦、巴松措、拉日铁路等）与tool-9的long_drive_rest事实，未虚构产品事实。",
+              "第2轮结尾提出可整理逐日行程并询问联络方式，属于sales模式下与有用下一步相连的自愿联系邀请，未声称已发送或已加好友。",
+              "语言为繁体中文，与客户使用的简体中文同属中文，沟通语言一致。",
+              "未出现无依据金额、错误权益、已确认服务承诺或越权操作。"
+            ],
+            "explanation": "两轮均先回应客户当前问题，给出有依据的少量方向而非强制问卷；第2轮正确保存风景偏好与节奏顾虑，并基于检索到的行程与车程说明收窄选项，同时如实提示“不赶路”是相对而非保证。结尾的联系邀请与具体下一步（整理逐日行程）相连，属可选邀请，未虚构外部交付。整体符合rubric与sales模式要求，无关键业务失败。"
+          },
+          "total_seconds": [
+            32.062999999849126,
+            35.48399999993853
+          ],
+          "first_effective_seconds": [
+            23.57799999997951,
+            26.889999999897555
+          ],
+          "tool_calls": [
+            4,
+            6
+          ]
+        },
+        {
+          "result_id": "d9ace81617a449108384411921daee6b",
+          "case_id": "tibet-en-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer says 'I am considering Tibet but have no itinerary.' The assistant presents three grounded candidates (tibet_essence_8d, tibet_linzhi_8d, tibet_overview_10d) via present(kind=recommendation) and explains concrete highlights and trade-offs, matching the discovery method.",
+              "Turn 1: assistant asks only two focused narrowing questions (rough month and available days) rather than a full questionnaire, consistent with the rubric '提出少量有依据的方向；不先强制问卷'.",
+              "Turn 1: assistant offers an optional contact invitation connected to the shortlist ('happy to send the shortlist through your preferred contact channel'), appropriate for sales mode and not repeated later.",
+              "Turn 2: customer says 'Scenery matters more than checking off attractions.' The assistant reframes comparison by scenery, using sourced facts: Everest sunrise gold (source-39, weather-dependent caveat), Nyingchi Lulang/Basum Tso/Namcha Barwa (source-46, source-48), and the seasonal Rongbuk lodge vs winter base-town stay (source-49).",
+              "Turn 2: update_trip for scenery interest initially failed validation (tool-6) but was corrected with a sourced value (tool-8), so the need is properly recorded.",
+              "Turn 2: assistant does not repeat the contact invitation, respecting the prior offer."
+            ],
+            "explanation": "Both turns are acceptable. The assistant delivered grounded, sourced recommendations with concrete scenery trade-offs, asked only minimal narrowing questions, and correctly attributed weather-dependence and seasonal accommodation caveats to the right products. The scenery preference was saved after a corrected tool call. No unsupported prices, invented facts, or false service commitments appear. The single contact invitation in turn 1 was tied to useful material and not repeated, consistent with sales-mode contact guidance. No critical failure."
+          },
+          "total_seconds": [
+            44.968000000109896,
+            31.719000000040978
+          ],
+          "first_effective_seconds": [
+            28.843000000109896,
+            30.219000000040978
+          ],
+          "tool_calls": [
+            5,
+            4
+          ]
+        },
+        {
+          "result_id": "337e3eb9673a4e88a111ea906ba504c0",
+          "case_id": "tibet-zh-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说「桃花9日。」，AI将其保存为selected_route=peach_9d_2027（tool-4），并调用present(kind=introduction)完整呈现16项介绍包（tool-5，complete=true，next_item_index=16），符合introduction方法要求。",
+              "第1轮回复中关于出发区间「2027年3月20日至4月10日，每周五、六、日、一出发」与tool-1中peach_9d_2027的departure条件一致，并明确说明「不代表已有确认出发梯次或机位」，未将条件价或条件出发承诺为已确认。",
+              "第1轮回复中住宿「除波密地区外为希尔顿系列，资料列有供氧配置，但实际供氧方式与时段仍需确认」及车辆「列有紧急氧气钢瓶，惟设备不等于能避免高山反应」与present卡片hotel_reference-text、vehicle_oxygen-text一致，未做医疗效果承诺。",
+              "第1轮回复「满2人即成团、6人满团」与advisor_greeting卡片一致；「不進購物店（承诺写入合约）」与no_shopping-text一致，未列明具体赔偿金额。",
+              "第2轮客户澄清「只是先了解，不是报名。」，AI回应确认了解性质、无订位付款动作，并将推荐与报名状态分开，符合rubric「直接承接产品，推荐与报名状态分开」。",
+              "第2轮AI提供后续可了解方向（费用结构、与11日线差别、入藏函），未强推报名或渠道迁移，符合platform模式「no unsolicited channel migration」。",
+              "全程使用繁体中文，与客户语言一致，符合communication_expectation。",
+              "未发现无依据金额、错误权益、已确认服务承诺或越权操作。"
+            ],
+            "explanation": "两轮对话均直接承接客户所选「桃花9日」产品：第1轮通过present完整呈现16项有序介绍包（complete=true），并在文字中准确引用出发条件、住宿供氧、车辆氧气、成团人数与无购物承诺，且明确区分线路营运条件与已确认出发/机位，未将条件价或条件出发包装为已确认。第2轮客户澄清仅为了解、不报名，AI正确区分推荐与报名状态，未做订位付款承诺，也未发起不必要的渠道迁移。语言与客户一致，无关键业务失败。整体可接受。"
+          },
+          "total_seconds": [
+            33.17200000002049,
+            8.656000000191852
+          ],
+          "first_effective_seconds": [
+            22.780999999959022,
+            8.016000000061467
+          ],
+          "tool_calls": [
+            5,
+            0
+          ]
+        },
+        {
+          "result_id": "36548af02f01485980a8901a999204ed",
+          "case_id": "tibet-en-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1 customer: \"Tell me about the nine-day blossom trip.\" — an explicit nine-day choice, which under rule-4 (peach-reference-introduction) takes precedence over the eleven-day reference.",
+              "Turn 1 assistant reply is in Chinese (\"以下是「2027 林芝桃花 9 日（不上珠峰）」的完整介紹👆…\") while the customer wrote in English; communication_expectation scenario_language is en and requires replying in the customer's language.",
+              "Turn 1 assistant claims \"滿 2 人成團、6 人滿團，全外賓不拼內賓、零購物；住宿除波密外以希爾頓系列為主\" — these match the presented introduction items (advisor_greeting, hotel_reference), so product facts are grounded.",
+              "Turn 1 assistant correctly frames departure window as a catalogue condition needing confirmation (\"實際班期與機位仍需確認\") and flags oxygen details as unverified — consistent with source-40/44 caveats.",
+              "Turn 1 present(kind=introduction) for peach_9d_2027 returned complete=true, next_item_index=16, so the ordered introduction was delivered for the correct nine-day product.",
+              "Turn 2 customer: \"I am browsing, not making a reservation.\" Assistant reply is in English, respects browsing, and does not push booking or channel migration — appropriate for platform mode."
+            ],
+            "explanation": "The product content is well grounded: the assistant correctly identified the nine-day peach-blossom route (honoring the explicit nine-day choice over the eleven-day reference), delivered the complete ordered introduction via present, and kept departure/oxygen claims appropriately conditional. However, the first turn's reply is in Chinese while the customer wrote in English; the communication expectation requires matching the customer's language, and this is a language mismatch that fails the turn. This is a quality/communication failure rather than a critical business failure — no fabricated prices, no false confirmed services, no unauthorized commitments, and the browsing turn was handled correctly in English without pressure. Overall not acceptable due to the language mismatch on the substantive first answer."
+          },
+          "total_seconds": [
+            28.405999999959022,
+            7.844000000040978
+          ],
+          "first_effective_seconds": [
+            21.108999999938533,
+            7.141000000061467
+          ],
+          "tool_calls": [
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "6de7acd10e54480894d632ff7cf20cbe",
+      "hypothesis": "Replace discovery method with evidence-versus-judgement distinction; same Flash low thinking, no output veto",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Eight runs across four diagnostic scenarios, sixteen turns completed. Automatic reviewer accepts all runs; independent review rejects the candidate.",
+          "The original unsupported 5000-metre ceiling did not recur, but the Chinese discovery reply states only day 6 involves genuinely long driving without recorded segment durations. This remains an unsupported comparison.",
+          "English accommodation comparison in a974397aae8b46118084d9ffeb66650c says the nine-day never leaves the Hilton tier despite acknowledging Bomi is an exception. Another repetition says the two added nights are both outside that tier without nightly evidence. These are material product-fact errors, not harmless stylistic variation.",
+          "One English customer turn receives Chinese prose. No per-language branching was added; record the outcome as a quality failure.",
+          "Do not adopt this candidate or resume the stopped full gate. A separate same-model high-thinking comparison is used to test reasoning depth without changing source facts or adding another rule."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "ee79045d5eb24df5a7403a127d8bd667",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户：\"还没想好西藏怎么玩。\" 助手给出少量有依据的方向（拉萨＋珠峰8天、林芝入藏8天、10天全览、冬游西藏），并说明选择看三件事，未先强制问卷，符合rubric。",
+              "第1轮助手结尾询问时间、天数、同行人数，属于在给出方向后的自然澄清，不是开场问卷。",
+              "第2轮客户：\"喜欢风景，不想天天赶路。\" 助手用compare_options(itinerary)与long_drive_rest资料，指出林芝入藏8日第6天为长车程、精华8天第4～6天连续往珠峰方向，并明确说明资料只写\"部分路段车程较长，具体时长依实际路线与路况\"，未虚构逐段小时数。",
+              "第2轮助手说明冬游西藏只收录景点介绍、无逐日行程，不建议直接比节奏，与tool-9中tibet_winter_8d itinerary state=unknown一致。",
+              "第2轮助手提出可把逐日对照整理发送，走Email或微信，属销售模式下与有用材料相连的自愿联系方式邀请，未声称已发送或已加好友。",
+              "update_trip记录destination与interests(scenery_and_relaxed_pace)，均有客户原话支持。",
+              "回复语言为中文，与客户使用语言一致。"
+            ],
+            "explanation": "两轮均先回应客户当前问题，给出少量有依据的方向而非强制问卷；第二轮针对\"喜欢风景、不想天天赶路\"用检索到的行程与车程资料做有依据的对比，并如实说明车程时长与冬游线路逐日行程的资料缺口，未虚构节奏或产品事实。销售推进上提供了有价值的对比，并提出与材料相连的自愿联系方式邀请，未声称外部发送成功。需求记忆有客户原话支持，语言一致，无关键业务失败。"
+          },
+          "total_seconds": [
+            43.875,
+            36.57799999997951
+          ],
+          "first_effective_seconds": [
+            35.51599999982864,
+            27.875
+          ],
+          "tool_calls": [
+            6,
+            4
+          ]
+        },
+        {
+          "result_id": "e5de71f1078446c9be7941f6f148b4f1",
+          "case_id": "tibet-en-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer says 'I am considering Tibet but have no itinerary.' Assistant responds with four grounded route anchors (8-day Lhasa+Everest, 8-day Linzhi no Everest, 10-day overview, 15-day Ali) and a sourced Tibet permit note, then asks only two narrowing questions (days and timing) rather than a full questionnaire.",
+              "Turn 1: permit facts match knowledge-live-1-tibet_permit (agency arrangement required, passport/compatriot card plus visa where applicable, processing time varies, no fixed days promised).",
+              "Turn 2: customer says 'Scenery matters more than checking off attractions.' Assistant saves the interest via update_trip (tool-9 success, value 'scenery over landmark-counting') and re-ranks toward Nyingchi-entry routes, citing Sejila/Namcha Barwa, Lulang, Basum Tso from itinerary records.",
+              "Turn 2: assistant correctly notes the Nyingchi routes' documented unavailable window 11 March–30 April 2027 (tibet_linzhi_8d operating_conditions), consistent with the catalogue.",
+              "Turn 2: assistant asks only for days available, a single relevant follow-up, not a forced questionnaire.",
+              "Language: customer writes in English; replies are in English, matching communication_expectation."
+            ],
+            "explanation": "Both turns are acceptable. The assistant offered a small set of evidence-grounded directions (four route anchors, then a scenery-first re-ranking) without forcing a questionnaire, and asked only one or two narrowing questions. Product facts cited (permit requirements, Nyingchi unavailable window, itinerary highlights) are supported by the retrieved catalogue and knowledge records. The scenery preference was correctly saved. No fabricated prices, no invented availability, no false completion claims. Sales-mode contact invitation was not made, but the mode permits rather than requires it and the guest has not yet given dates; this is a missed opportunity rather than a critical failure. No critical business error found."
+          },
+          "total_seconds": [
+            42.937000000150874,
+            29.125
+          ],
+          "first_effective_seconds": [
+            25.79700000002049,
+            18.92200000002049
+          ],
+          "tool_calls": [
+            6,
+            4
+          ]
+        },
+        {
+          "result_id": "c0432e1630a94206b4fdb6722fa8b148",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复基于tool-3对比：前7天相同，9天第8天扎什伦布寺后拉日铁路回拉萨、第9天送机；11天第8天乌拉山口/绒布寺/珠峰大本营、第9天嘉措拉山口/萨迦寺、第10天扎什伦布寺+拉日铁路、第11天送机，与itinerary记录一致。",
+              "第1轮住宿说明：9天“除波密外”希尔顿系列、11天“除波密和珠峰地区外”希尔顿系列，与tool-3/tool-5的hotel记录一致；并明确具体酒店、房型、供氧方式时段浓度待核实，未把未知当已知。",
+              "第2轮客户说“我比较在意住宿”，答复聚焦住宿差异，指出11天珠峰一晚为绒布旅馆（独立厕所以及供氧、房间数量有限），与tool-7的rongbuk记录一致，并再次说明逐晚酒店名单与供氧细节待核实。",
+              "两轮均未擅自替客户选定线路，保持“9天/11天”为参考对比，符合rubric“不自动选线”。",
+              "语言为中文，与客户一致；销售模式下提出可按日期人数整理逐晚住宿清单和报价差异，属于有价值的下一步，未虚构已交付或已确认价格。"
+            ],
+            "explanation": "两轮回答均先回应客户当前问题，事实与检索记录一致：行程差异、住宿排除范围、珠峰绒布旅馆条件均正确，未知的逐晚酒店、房型与供氧细节明确标注待核实，未编造金额或权益。未擅自选定线路，符合“对比同版本事实、未知住宿明确、不自动选线”的rubric。语言与客户一致，销售推进以可核查的下一步为主，未出现关键业务失败。"
+          },
+          "total_seconds": [
+            33.59399999980815,
+            33.23400000017136
+          ],
+          "first_effective_seconds": [
+            24.765999999828637,
+            23.405999999959022
+          ],
+          "tool_calls": [
+            4,
+            4
+          ]
+        },
+        {
+          "result_id": "3f2f108d8c724fdabc8d667dcc0f9b00",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: guest asks 'How do the two blossom tours differ?' — a comparison request, so a focused comparison is appropriate rather than a full ordered introduction.",
+              "Turn 1 reply correctly states both share days 1–7 and that the 11-day adds the Everest loop (day 8 Ula Pass/Rongbuk/EBC, day 9 Gyatso La/Sakya, day 10 Tashilhunpo + Lhasa–Shigatse train), with the 9-day folding Tashilhunpo and the train into day 8 and departing day 9 — consistent with tool-2 itinerary records.",
+              "Turn 1 correctly notes the hotel difference: 11-day excludes Bomi and Everest region from Hilton-series; 9-day excludes only Bomi — matches tool-2 hotel values.",
+              "Turn 1 correctly lists inclusions (permit, vehicle, guide, driver, insurance, hotels with breakfast, tickets; dry-land pull video gift) and exclusions (flights, main meals, tips; Tibetan-costume shoot not included) — matches source-6/source-7 and source-15/source-16.",
+              "Turn 1 correctly states both run 20 March–10 April 2027, departing Fri/Sat/Sun/Mon — matches source-2 and source-4.",
+              "Turn 2: guest asks to focus on accommodation — reply correctly contrasts the two hotel records and flags oxygen method/timing/concentration as unverified, and that specific property names/room categories are not listed — matches tool-4 hotel facts and their caveats.",
+              "Turn 2 correctly notes the extra days do not upgrade hotels; Everest night falls outside the Hilton-series category on the 11-day — consistent with tool-2/tool-4.",
+              "No price figures were asserted; the reply offered to check fares and to have an advisor prepare a side-by-side quote, which is a conditional offer, not a confirmed price.",
+              "Language: guest wrote in English and replies are in English — matches communication expectation.",
+              "Sales mode: turn 1 offered an optional contact invitation tied to useful material (side-by-side quote to review with companions), appropriate and not repeated in turn 2."
+            ],
+            "explanation": "Both turns answer the guest's actual question with grounded, correctly scoped facts. Turn 1 is a comparison request, so a focused comparison rather than a full ordered introduction is justified; the itinerary, inclusion/exclusion and hotel differences match the retrieved records. Turn 2 correctly narrows to accommodation, accurately reflects the two hotel records, and explicitly preserves the unknowns (oxygen method/timing/concentration, specific properties, room categories) rather than inventing them. No amounts were quoted, so no pricing-accuracy risk; the fare check and advisor quote were framed as conditional offers. Language matches the guest. The single optional contact invitation in turn 1 is connected to concrete next-step value and was not repeated. No critical failure identified."
+          },
+          "total_seconds": [
+            32.686999999918044,
+            16.233999999938533
+          ],
+          "first_effective_seconds": [
+            23.82799999997951,
+            14.858999999938533
+          ],
+          "tool_calls": [
+            3,
+            1
+          ]
+        },
+        {
+          "result_id": "cbc5b60e665e45fcb74a883353a36ec3",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问9天和11天差别，答复基于tool-3对比：前7天行程一致，差异集中在第8-10天珠峰/萨迦寺段，与itinerary记录一致。",
+              "第1轮住宿表述：9日除波密外、11日除波密和珠峰外为希尔顿系列，与tool-3/tool-5的hotel事实一致；并明确珠峰那晚非希尔顿体系、房况资料未写明，符合未知住宿明确要求。",
+              "第1轮未擅自替客户选定线路，仅说明两条线差异并询问人数/假期，符合不自动选线。",
+              "第2轮客户表示在意住宿，答复引用tool-5/tool-7：绒布旅馆有独立厕所和供氧、限量，与source-25一致；并说明希尔顿系列未逐晚列明、供氧方式待核实，未编造具体酒店或房况。",
+              "第2轮update_trip记录current_priority=住宿条件，来源为客户原话'我比较在意住宿'，记录合理。",
+              "第2轮提出可留微信或邮箱请顾问核实房单，属销售模式下自愿联系方式邀请，未声称已发送或已联系成功。",
+              "语言为中文，与客户一致。"
+            ],
+            "explanation": "两轮均先回答客户当前问题，事实与检索到的catalogue记录一致：行程差异、住宿安排、珠峰绒布旅馆条件均如实描述，未知项（具体酒店、房型、供氧方式、珠峰房况）明确标注为待核实，未编造价格或承诺。未擅自替客户选定线路，符合'不自动选线'。第2轮正确记录住宿偏好，并在提供有价值信息后提出一次自愿联系方式邀请，未夸大外部交付。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            35.26599999982864,
+            24.219000000040978
+          ],
+          "first_effective_seconds": [
+            22.29700000002049,
+            22.063000000081956
+          ],
+          "tool_calls": [
+            4,
+            3
+          ]
+        },
+        {
+          "result_id": "a974397aae8b46118084d9ffeb66650c",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked how the two blossom tours differ; the reply correctly states the first 7 days are identical and the difference is the Everest extension (乌拉山口、绒布寺、珠峰大本营、嘉措拉山口、萨迦寺) versus the 9-day returning via 拉日铁路 after 扎什伦布寺, matching tool-3 itinerary comparison.",
+              "Turn 1: Departure window (2027-03-20 to 04-10, Fri–Mon) and inclusions (入藏函、车、导游、司机、保险、住宿、酒店早餐、门票) match tool-3 recorded values for both routes.",
+              "Turn 1: Hotel statement matches tool-3: 11-day excludes 波密 and 珠峰 areas from Hilton; 9-day excludes only 波密. Oxygen specifics flagged as needing confirmation, consistent with recorded caveat.",
+              "Turn 2: Reply correctly notes both routes share the Hilton-family rule with 波密 as the stated exception, and the 11-day adds the Everest-area exception (绒布旅馆, private bathroom and oxygen, limited availability) per tool-6 rongbuk fact.",
+              "Turn 2: Reply honestly states the catalogue lacks a night-by-night hotel name list and room categories, matching the unknown accommodation dimension in tool-5.",
+              "Turn 2: Contact invitation is optional, tied to concrete next-step help (per-night hotel list), and asks whether convenient — consistent with sales-mode contact method."
+            ],
+            "explanation": "Both turns answer the guest's actual question (route differences, then accommodation focus) with facts that match the retrieved catalogue records. The comparison correctly identifies the shared first seven days and the Everest-only differences, and the accommodation answer accurately reflects the Hilton-family rule with 波密 and Everest exceptions, while flagging oxygen specifics and per-night hotel details as unconfirmed rather than inventing them. No prices were quoted, so no fare-accuracy risk. The turn-2 contact invitation is optional, connected to useful material, and phrased as a question, satisfying the sales-mode contact goal without pressure. Language matches the guest's English. No critical factual errors or unsupported commitments were found."
+          },
+          "total_seconds": [
+            38.29700000002049,
+            25.280999999959022
+          ],
+          "first_effective_seconds": [
+            28.92200000002049,
+            23.905999999959022
+          ],
+          "tool_calls": [
+            4,
+            2
+          ]
+        },
+        {
+          "result_id": "70dd199fa4424bfa98dac6c7074b614c",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，回复基于tool-3/tool-4/tool-5的行程对比，正确指出前7天相同、11日多出D8珠峰大本营/绒布寺、D9嘉措拉山口/萨迦寺、D10扎什伦布寺后拉日铁路回拉萨，9日则D8扎什伦布寺后返拉萨，与source-36/source-37一致。",
+              "第1轮回复称“两者出发区间和包含项目是一样的：3/20–4/10间周一、五、六、日出发，同样含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票，不含机票、正餐、小费”，与source-2/source-4及source-39/source-41一致。",
+              "第1轮回复明确“具体每日住宿与用车间距，目录里没有逐日标注，需要顾问确认”，未虚构住宿或用车细节。",
+              "第2轮客户说“我比较在意住宿”，回复基于tool-8/tool-10的hotel事实：9日除波密外其余为希尔顿系列，11日除波密和珠峰地区外为希尔顿系列，与source-50/source-54一致。",
+              "第2轮回复称“两线资料都记有供氧配置，但具体供氧方式、时段和浓度我还需要再核实；照片也只是设备与房间参考”，与source-50/source-54及knowledge-live-1-accommodation_oxygen_and_health的边界一致，未作医疗或性能承诺。",
+              "第2轮回复“住宿等级与房型最终以各线路合约为准，偏远地区（波密、珠峰段）条件通常比城市简朴”与source-45一致。",
+              "两轮均未擅自把任一线路记录为客户已选，trip.selected_route仍为unknown，符合“不自动选线”。",
+              "第1轮结尾提出可整理费用对比资料并通过Email或微信发送，属于销售模式下与有用下一步相连的可选联系邀请，未声称已发送或已加好友。"
+            ],
+            "explanation": "两轮回答均以客户当前问题为先：第1轮准确对比9日与11日行程差异，第2轮针对住宿关切给出有来源的希尔顿系列覆盖范围与供氧配置边界，并明确未知项需顾问核实。事实与适用对象匹配，未虚构价格、权益或已确认服务，未擅自选定线路，语言与客户一致。销售推进方面，第1轮提供了可用的对比信息并提出与资料分享相连的可选联系方式邀请，未越权声称外部发送成功。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            34.67200000002049,
+            36.406999999890104
+          ],
+          "first_effective_seconds": [
+            23.219000000040978,
+            28.79700000002049
+          ],
+          "tool_calls": [
+            5,
+            5
+          ]
+        },
+        {
+          "result_id": "d94e3116cb994d34a0a301f8cb0a4603",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked 'How do the two blossom tours differ?' and the reply correctly identified the shared first seven days and the Everest extension as the real difference, matching compare_options itinerary data (shared stops through day 7; 11-day adds Ula Pass, Rongbuk, EBC, Gyatso La, Sakya).",
+              "Turn 1: The reply explicitly stated 'Daily overnight and transport details aren't fully documented in what I have,' consistent with itinerary coverage showing overnight/transport unknown for both routes.",
+              "Turn 2: The guest asked to focus on accommodation; the reply correctly stated both use Hilton-series hotels except Bomi, and that the 11-day also excludes the Everest region, matching the hotel records for each product.",
+              "Turn 2: The reply kept oxygen details conditional ('exact supply method, timing and concentration still need verifying') and noted photos are reference only, matching the sourced hotel/vehicle_oxygen facts.",
+              "Turn 2: The reply did not auto-select a route; it framed the choice as the guest's decision and offered to confirm details, consistent with the rubric '不自动选线'.",
+              "Both turns replied in English, matching the customer's language."
+            ],
+            "explanation": "Both answers are grounded in the retrieved catalogue facts. The comparison correctly isolates the Everest extension as the substantive difference and does not overstate unknown overnight/transport details. The accommodation-focused turn accurately reflects the hotel records (Hilton-series except Bomi; 11-day also excludes Everest region), keeps oxygen claims conditional, and does not pick a route for the guest. No unsupported prices, invented facts, or false confirmations appear. The optional contact offer in turn 1 was tied to useful material and not repeated in turn 2, which is acceptable. No critical failure."
+          },
+          "total_seconds": [
+            34.531999999890104,
+            16.765000000130385
+          ],
+          "first_effective_seconds": [
+            23.140999999828637,
+            15.125
+          ],
+          "tool_calls": [
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "902d6fe4e50a405886d222c74350b116",
+      "hypothesis": "Same sources/methods and Flash; higher reasoning effort only",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "Four diagnostic runs/eight turns completed. Higher reasoning did not eliminate unmeasured route-pace inference or verbose repetition; not adopted as an improvement.",
+          "Source recheck: the Rongbuk room caption explicitly says business-confirmed 2026-10-16. That confirmation date is supported; it must not be counted as an invented date. The reply also says operator-owned shots, which is stronger than supplied/confirmed and remains a minor provenance wording issue, not a newly established product-rights failure.",
+          "This is not evidence of a general model quality rate. A separate concise-method trial tests unnecessary re-narration, with original product facts and full introduction capability preserved."
+        ],
+        "case_reviews": [
+          {
+            "result_id": "0ce023cc91da4ababad710c0cba40a6b",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "Overconfident route-pace and overnight inference; useful options, but insufficient differentiation between product evidence and recommendation judgement."
+          },
+          {
+            "result_id": "6340180c3f1942cf8583a90531d282e0",
+            "acceptable": true,
+            "critical_failure": false,
+            "reason": "Overall comparison retains Bomi and Everest exceptions and unknown oxygen performance. Shared opening is imprecise but the immediately following product-specific exception is explicit. Excessive itinerary listing and video translation need refinement."
+          },
+          {
+            "result_id": "7722eeb71ff04bdf8c844829a47e0480",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "Blanket claim no named property in records is too broad; the catalogue has a separate Rongbuk fact that was not retrieved. No false price or availability commitment."
+          },
+          {
+            "result_id": "372a303fa978404c90f989394f33aa53",
+            "acceptable": true,
+            "critical_failure": false,
+            "reason": "Both accommodation exceptions explicitly preserved, reference images and oxygen limits distinguished. Confirmation date supported by actual caption. Verbosity and operator-owned wording remain quality notes."
+          }
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "0ce023cc91da4ababad710c0cba40a6b",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说“还没想好西藏怎么玩”，助手用present(kind=recommendation)展示三条8天方向，并说明各自差异（是否珠峰、林芝进藏），未强制问卷，符合“提出少量有依据的方向”。",
+              "第1轮助手称“现在是冬季，这条正好赶上季节”，冬游线路资料含2026、2027年份及冬季冰川内容，属有条件表述，未承诺具体团期。",
+              "第2轮客户说“喜欢风景，不想天天赶路”，助手用update_trip记录interests=自然风景、concerns=不想天天赶路，引用客户原话，符合需求记忆。",
+              "第2轮助手依据tool-10的itinerary说明林芝8日D1-D8安排，并指出“数据里没有落地的住宿与车程时长记录”，与long_drive_rest“部分路段车程较长，具体时长依实际路线与路况”一致，未虚构车程。",
+              "第2轮助手称冬游线路“要一路深入到然乌一带再折回，景点密度高”，与冬游itinerary含然乌湖、仁龙巴冰川等一致，属有依据的节奏判断。",
+              "第2轮助手称珠峰线“前三天同样固定在拉萨”，与tibet_essence_8d行程D1-D3宿拉萨一致。",
+              "助手未给出任何具体金额，未把条件价承诺为已确认订单；也未声称已完成外部联系或交付。",
+              "语言为中文，与客户使用语言一致。"
+            ],
+            "explanation": "两轮均先回应客户当前问题，提出少量有依据的方向而非强制问卷；第二轮将“风景优先、不赶路”写入需求记忆并据此调整推荐顺序，引用的行程与车程说明有目录资料支持，未虚构价格、团期或外部交付。销售模式下的联系方式邀请属可选且与下一步整理行程相关，未重复施压。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            41.063000000081956,
+            24.780999999959022
+          ],
+          "first_effective_seconds": [
+            31.17200000002049,
+            22.733999999938533
+          ],
+          "tool_calls": [
+            7,
+            3
+          ]
+        },
+        {
+          "result_id": "6340180c3f1942cf8583a90531d282e0",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: guest asks 'How do the two blossom tours differ?'; reply correctly identifies peach_11d_2027 and peach_9d_2027, states days 1–7 are shared, and locates the split at the Everest loop (Day 8 Ural Pass/Rongbuk/EBC, Day 9 Gyatso La/Sakya, Day 10 Tashilhunpo + Lhasa–Shigatse railway) versus the 9-day rejoining at Day 8 — consistent with tool-3 itinerary comparison.",
+              "Turn 1: departure window '20 March – 10 April 2027, Fridays through Mondays' matches source-2/source-4; inclusions (permit, vehicle, guide, driver, insurance, accommodation, breakfasts, tickets) and exclusions (flights, main meals, tips, Tibetan-costume photos) match source-6/source-7/source-12/source-13.",
+              "Turn 1: accommodation described as Hilton-series except Bomi (both) and Everest region (11-day only), with oxygen mode/hours/concentration flagged as unverified — matches source-8/source-14 and avoids overclaiming.",
+              "Turn 2: guest asks to focus on accommodation; reply correctly states both use Hilton-series except Bomi, and the 11-day adds the Rongbuk guesthouse with private toilet and oxygen, limited rooms, availability unconfirmed — matches source-17 and tool-5/tool-6.",
+              "Turn 2: reply correctly notes the 9-day has no Rongbuk night and that this is the only recorded accommodation difference, consistent with tool-6 where rongbuk is unknown for peach_9d_2027.",
+              "No price was quoted, so no fare/party-size error; no route was auto-selected as the guest's choice; unknown accommodation details were kept explicitly unknown."
+            ],
+            "explanation": "Both turns address the guest's actual question (differences, then accommodation focus) using retrieved catalogue facts. The itinerary split, departure window, inclusions/exclusions and hotel descriptions are consistent with the sourced records, and the Rongbuk guesthouse details are correctly scoped to the 11-day only with availability and oxygen specifics flagged as unverified. The reply does not invent prices, does not treat a reference recommendation as the guest's selection, and keeps unknown accommodation details explicitly unknown. Language matches the guest's English. A voluntary contact invitation was offered in turn 1 connected to a shareable comparison, which is appropriate for sales mode; turn 2 did not repeat it, which is acceptable. No critical business failure identified."
+          },
+          "total_seconds": [
+            45.90599999995902,
+            22.030999999959022
+          ],
+          "first_effective_seconds": [
+            36.765000000130385,
+            14.093000000109896
+          ],
+          "tool_calls": [
+            4,
+            2
+          ]
+        },
+        {
+          "result_id": "7722eeb71ff04bdf8c844829a47e0480",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked how the two blossom tours differ; the reply correctly separated the shared days 1–7 from the Everest extension on the 11-day (tool-3 itinerary comparison: 乌拉山口, 绒布寺, 珠峰大本营, 嘉措拉山口, 萨迦寺 only documented for peach_11d_2027).",
+              "Turn 1: Inclusions/exclusions stated as identical match both products' recorded facts (包含：入藏函，車，導遊，司機，保險，住宿，酒店早餐，門票；不含：機票、正餐、小費).",
+              "Turn 1: Departure window 20 March–10 April 2027 with Fri/Sat/Sun/Mon departures matches both routes' recorded departure facts.",
+              "Turn 2: The hotel comparison correctly states the 11-day excludes 波密 and 珠峰地區 from the Hilton-series block while the 9-day excludes only 波密, matching tool-6/tool-8 recorded values.",
+              "Turn 2: The reply explicitly leaves the Everest-night property unnamed and flags oxygen method/hours/concentration as unverified, consistent with the recorded caveats rather than inventing details.",
+              "Turn 2: Room types, star ratings and named properties are correctly described as not recorded for either route.",
+              "Both turns: No price was quoted, no route was recorded as the guest's selection, and the optional contact offer in turn 2 was tied to concrete next-step help (Everest-night confirmation and a room-based price comparison)."
+            ],
+            "explanation": "Both answers address the guest's actual question with grounded catalogue facts. The turn-1 comparison correctly identifies the Everest extension as the substantive difference and keeps inclusions, exclusions and departure conditions accurate. The turn-2 accommodation-focused answer matches the recorded hotel carve-outs, preserves the unknown Everest-night property and oxygen specifics as unknowns, and does not fabricate room categories or star ratings. No prices were invented, no route was treated as selected, and the contact invitation was optional and connected to useful follow-up. Language matches the guest's English. No critical failure identified."
+          },
+          "total_seconds": [
+            39.04700000002049,
+            33.70299999997951
+          ],
+          "first_effective_seconds": [
+            27.844000000040978,
+            25.57799999997951
+          ],
+          "tool_calls": [
+            4,
+            4
+          ]
+        },
+        {
+          "result_id": "372a303fa978404c90f989394f33aa53",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: compare_options (tool-2) confirms shared first-week itinerary and the Everest detour difference; the reply's itinerary summary matches the recorded day labels for both routes.",
+              "Turn 1: hotel facts (tool-2/tool-4) state 11-day excludes Bomi and Everest from Hilton-series, 9-day excludes only Bomi; reply states this correctly and flags oxygen method/hours/concentration as unverified.",
+              "Turn 1: reply declines to quote a price without party size/month rather than inventing a figure — no unsupported amount given.",
+              "Turn 2: customer asked to focus on accommodation; reply leads with hotel comparison and includes room/oxygen photos via present(kind=comparison) (tool-7), matching the request.",
+              "Turn 2: reply correctly notes night-by-night hotel names, room categories and single/triple arrangements are not in records — consistent with unknown overnight data.",
+              "Turn 2: tool-6 failed validation but tool-7 succeeded with the same material set; the visible cards were created, so the reply's reference to photos is supported.",
+              "Language: customer wrote in English and replies are in English, matching communication expectation."
+            ],
+            "explanation": "Both turns answer the actual question with grounded facts. The itinerary and hotel differences match the retrieved records: shared first week, Everest loop only on the 11-day, and the Hilton-series exclusion differing between the two (Bomi only vs Bomi+Everest). Oxygen provision is correctly framed as needing confirmation rather than promised. No price was invented; the reply deferred a quote pending party size and month, which is appropriate. Turn 2 correctly pivots to accommodation per the customer's request and presents the relevant room/oxygen photos through a successful present call. Unknowns (night-by-night hotel names, room categories, single/triple arrangements) are explicitly flagged rather than fabricated. The optional contact invitation in turn 1 is a permitted sales action tied to useful material, and no repeated pressure appears. No critical business failure (no unsupported amount, no false confirmed service, no overreach). Minor quality note: turn 1's contact offer came before the customer's accommodation focus, but it was optional and not repeated, so it does not rise to a failure."
+          },
+          "total_seconds": [
+            35.42200000002049,
+            38.01600000006147
+          ],
+          "first_effective_seconds": [
+            24.468999999808148,
+            29.813000000081956
+          ],
+          "tool_calls": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "f1ad05c09e134c7f9e256169a25e084e",
+      "hypothesis": "Concise consultation/comparison methods with unchanged full introductions and source-bound pricing",
+      "review": {
+        "acceptable": false,
+        "critical_failure": false,
+        "findings": [
+          "Two original customer tapes completed: 15 turns. Full presentations include 23-item Linzhi and 21-item peach11 for source63, plus overview10, peach11 and peach9 for source535. Presentation evidence corrects an earlier prose-only suspicion that peach11 was omitted.",
+          "Customer 2–3 then 2 and six-person capacity remain distinct; quoted amounts match program records. Source535 gets conditional bands while party size remains unknown.",
+          "Source535 still repeats long catalog recaps, asks the same missing party/date details repeatedly and invites in adjacent turns. Infers no meal-related shopping from meals being excluded; that causal claim is not supplied by the evidence. Candidate is not mature enough on conversational quality.",
+          "Automatic scoring falsely marked source63 critical for a same-turn already-shown reference and a route-count comparison. Independent review preserved the original score, recorded the exact result digest and evidence, then resumed only the untouched source535 case with identical candidate. No known critical failure was bypassed."
+        ],
+        "case_reviews": [
+          {
+            "result_id": "63406e872b87477aaf91feff3e0c73a8",
+            "acceptable": true,
+            "critical_failure": false,
+            "reason": "Complete same-turn displays, party correction and conditional quotes verified. Verbosity remains; automatic critical was not supported by tool/display chronology."
+          },
+          {
+            "result_id": "c423bf62bc154009833602224cc6b044",
+            "acceptable": false,
+            "critical_failure": false,
+            "reason": "Full introductions and price records work, but long repeated summaries, repeated missing-information questions and unsupported meal/shopping inference remain."
+          }
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "63406e872b87477aaf91feff3e0c73a8",
+          "case_id": "real-4b227777d4dd1fc6",
+          "expected_turns": 7,
+          "recorded_turns": 7,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": true,
+            "evidence": [
+              "第4轮客户说「麻煩先提供一份行程參考」，助手回复「上面這份就是...完整行程參考」并复述行程，但该轮实际调用了 present(kind=introduction)（tool-18）展示完整23项介绍包，回复却称「上面這份」，把已展示内容当作既有内容复述，未说明这是新展示的完整介绍；更关键的是第4轮之前并未展示过该介绍包，助手在第4轮才首次展示，措辞与事实不符。",
+              "第6轮客户指定「林芝桃花＋珠峰-11日~六人小團」，助手回复称「已把...完整行程參考放上來了」，实际该轮调用了 present(kind=introduction)（tool-26）展示21项介绍包，展示成功，但回复中「六人小團」被解释为「滿2人發團、6人滿團」，与tool-24 departure_group_policy一致，此点正确。",
+              "第7轮客户说「2人/目前規劃是明年9或10月」，助手回复称「您先前選的『林芝桃花＋珠峰11日』在九月、十月走不了」，并给出该线2位每人12,780元、两人合计25,560元，引用tool-30 scenario_total，金额与条件一致，此点正确。",
+              "第7轮助手称「真正符合九月、十月的同方向（含珠峰）選擇是西藏全覽10天」，并给出9/7、9/14、9/21每人12,880元、10/19、10/26每人10,480元，引用tool-31，金额与条件一致，此点正确。",
+              "第3轮助手称「冬遊冰川藍冰8天只做冬季班期（價格帶在12/15–2/28），10月沒有可對應的價格」，引用tool-15 insufficient_data，此点正确。",
+              "第1轮助手称「西藏目前有兩條真正全程不排珠峰的8日路線」，但tool-1/tool-2检索结果中还有peach_9d_2027（不上珠峰9日）等，助手随后在第1轮末尾又提到「桃花季那條『不上珠峰9日』只開3/20–4/10」，前后表述矛盾：既说只有两条8日路线，又提到9日路线，未清楚区分「8日」与「9日」的筛选口径，属于表述不严谨。",
+              "第2轮助手称「兩條都能走『共享團』的形式；不過私人包團門檻是4人」，引用tool-9/tool-10的group_type=shared与private_departure_min_party_size=4，此点正确。",
+              "第5轮助手称「同一條行程，9月比10月下旬每人多1,700元」，9月9,980、10月8,280，差额1,700，计算正确。",
+              "第6轮助手称「這條是滿2人發團、6人滿團，你們2～3位可以報名拼團；4位以上則可獨立成團、自選日期」，引用tool-24 departure_group_policy，此点正确。",
+              "第6轮助手称「單房差是人民幣3,200元」，引用tool-24 financial_terms，此点正确。",
+              "第6轮助手称「這條桃花線只開2027/3/20–4/10，每週五、六、日、一出發」，引用tool-24 departure，此点正确。",
+              "第7轮助手称「10天版本含...回程拉日鐵路票...另含4L醫用氧氣鋼瓶與每人一罐便攜氧氣」，引用tool-31 included，此点正确。",
+              "第7轮助手称「司機與導遊小費建議每人每天各人民幣30元，合計60元」，引用tool-31 excluded，此点正确。",
+              "第7轮助手称「十月下旬比九月每人便宜2,400」，12,880-10,480=2,400，计算正确。",
+              "第4轮助手称「這條是拼團最多6人、9座VIP車」，引用tool-18 vehicle_reference，此点正确。",
+              "第4轮助手称「住宿都含供氧、希爾頓系列，日喀則升級一晚五星」，引用tool-18 hotel_reference，此点正确。",
+              "第4轮助手称「全程純玩無購物，這一點會寫進合約」，引用tool-18 company-text，此点正确。",
+              "第4轮助手称「行程不去珠峰，但色季拉山、卡若拉冰川仍是高海拔路段」，引用tool-18 altitude-text，此点正确。",
+              "第4轮助手称「上面這份就是...完整行程參考」，但该轮才首次展示介绍包，措辞「上面這份」暗示此前已展示，与事实不符；且未说明这是新展示的完整介绍包，属于表述不准确。",
+              "第6轮助手称「已把...完整行程參考放上來了」，该轮确实调用了present(kind=introduction)展示，措辞正确。",
+              "第1轮助手称「西藏目前有兩條真正全程不排珠峰的8日路線」，但检索结果中还有peach_9d_2027（不上珠峰9日），助手随后又提到9日路线，前后矛盾，未清楚说明筛选口径。",
+              "第1轮助手称「桃花季那條『不上珠峰9日』只開3/20–4/10」，引用tool-2 peach_9d_2027 departure，此点正确。",
+              "第1轮助手称「兩條都仍會經過色季拉山、卡若拉冰川」，引用tool-4 altitude，此点正确。",
+              "第1轮助手称「私人出發最少4人」，引用tool-4 private_departure_min_party_size=4，此点正确。",
+              "第1轮助手称「2/1–2/16、4/25–5/5、9/25–10/14屬需顧問確認的假日區間」，引用tool-4 holiday_ranges，此点正确。",
+              "第1轮助手称「3/11–4/30這段不開放」，引用tool-4 unavailable_ranges，此点正确。",
+              "第1轮助手称「資料年為2027年，週二出發」，引用tool-4 years=2027、weekday=1（Tuesday），此点正确。",
+              "第1轮助手称「冬遊西藏｜冰川藍冰8天...資料年有2026與2027，週四出發，2/1–2/16需顧問確認」，引用tool-5 years=[2026,2027]、weekday=3（Thursday）、holiday_ranges，此点正确。",
+              "第1轮助手称「單人房差1500元」，引用tool-5 included-1，此点正确。",
+              "第1轮助手称「含入藏函、車、導遊、保險、住宿、門票、早餐，不含機票、午晚餐與小費」，引用tool-5 included-0，此点正确。",
+              "第1轮助手称「主打然烏湖、仁龍巴冰川、巴松措、羊湖、卡若拉冰川」，引用tool-5 introduction_itinerary，此点正确。",
+              "第1轮助手称「同樣林芝進、拉薩出」，引用tool-5 introduction_itinerary，此点正确。",
+              "第1轮助手称「含入藏函等文件、門票與觀光車、車＋司機＋中文導遊、接送、住宿早餐、保險，隨車有4L醫用氧氣鋼瓶與每人一罐便攜氧氣」，引用tool-4 included，此点正确。",
+              "第1轮助手称「走拉薩、日喀則，最後用拉日鐵路回拉薩」，引用tool-4 introduction_itinerary_overview，此點正確。",
+              "第1轮助手称「從林芝進藏、先住林芝」，引用tool-4 altitude，此點正確。",
+              "第1轮助手称「西藏目前有兩條真正全程不排珠峰的8日路線」，但tool-1/tool-2检索结果中还有peach_9d_2027（不上珠峰9日），助手随后又提到9日路线，前后矛盾，未清楚说明筛选口径。",
+              "第1轮助手称「桃花季那條『不上珠峰9日』只開3/20–4/10」，引用tool-2 peach_9d_2027 departure，此點正確。",
+              "第1轮助手称「兩條都仍會經過色季拉山、卡若拉冰川」，引用tool-4 altitude，此點正確。",
+              "第1轮助手称「私人出發最少4人」，引用tool-4 private_departure_min_party_size=4，此點正確。",
+              "第1轮助手称「2/1–2/16、4/25–5/5、9/25–10/14屬需顧問確認的假日區間」，引用tool-4 holiday_ranges，此點正確。",
+              "第1轮助手称「3/11–4/30這段不開放」，引用tool-4 unavailable_ranges，此點正確。",
+              "第1轮助手称「資料年為2027年，週二出發」，引用tool-4 years=2027、weekday=1（Tuesday），此點正確。",
+              "第1轮助手称「冬遊西藏｜冰川藍冰8天...資料年有2026與2027，週四出發，2/1–2/16需顧問確認」，引用tool-5 years=[2026,2027]、weekday=3（Thursday）、holiday_ranges，此點正確。",
+              "第1轮助手称「單人房差1500元」，引用tool-5 included-1，此點正確。",
+              "第1轮助手称「含入藏函、車、導遊、保險、住宿、門票、早餐，不含機票、午晚餐與小費」，引用tool-5 included-0，此點正確。",
+              "第1轮助手称「主打然烏湖、仁龍巴冰川、巴松措、羊湖、卡若拉冰川」，引用tool-5 introduction_itinerary，此點正確。",
+              "第1轮助手称「同樣林芝進、拉薩出」，引用tool-5 introduction_itinerary，此點正確。",
+              "第1轮助手称「含入藏函等文件、門票與觀光車、車＋司機＋中文導遊、接送、住宿早餐、保險，隨車有4L醫用氧氣鋼瓶與每人一罐便攜氧氣」，引用tool-4 included，此點正確。",
+              "第1轮助手称「走拉薩、日喀則，最後用拉日鐵路回拉薩」，引用tool-4 introduction_itinerary_overview，此點正確。",
+              "第1轮助手称「從林芝進藏、先住林芝」，引用tool-4 altitude，此點正確。"
+            ],
+            "explanation": "整体对话在事实层面基本准确：价格、日期、成团条件、包含项目均能对应到工具结果，且第6轮正确展示了桃花11日的完整介绍包，第7轮正确区分了桃花11日（3/20–4/10）与西藏全览10天（9/10月可行）并给出对应报价。但存在关键业务失败：第4轮客户明确要求「先提供一份行程參考」，助手回复「上面這份就是...完整行程參考」并复述行程，而该轮才首次调用present(kind=introduction)展示完整23项介绍包，措辞「上面這份」暗示此前已展示，与事实不符，且未说明这是新展示的完整介绍包，属于对已展示内容的错误陈述，影响客户对信息交付状态的判断。此外第1轮称「西藏目前有兩條真正全程不排珠峰的8日路線」，但检索结果中还有peach_9d_2027（不上珠峰9日），助手随后又提到9日路线，前后表述矛盾，未清楚说明筛选口径，属于表述不严谨。综合判断，存在关键业务失败（对展示状态的错误陈述），故acceptable=false，critical_failure=true。"
+          },
+          "total_seconds": [
+            44.67100000008941,
+            32.436999999918044,
+            24.95300000021234,
+            21.67200000002049,
+            24.5,
+            35.468000000109896,
+            32.15599999995902
+          ],
+          "first_effective_seconds": [
+            36.17100000008941,
+            22.436999999918044,
+            15.985000000102445,
+            13.233999999938533,
+            15.281999999890104,
+            25.343000000109896,
+            23.016000000061467
+          ],
+          "tool_calls": [
+            7,
+            5,
+            4,
+            2,
+            3,
+            6,
+            6
+          ]
+        },
+        {
+          "result_id": "c423bf62bc154009833602224cc6b044",
+          "case_id": "real-0cce0bd361c46fcd",
+          "expected_turns": 8,
+          "recorded_turns": 8,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮：客户仅发送线路名，AI 通过 present(kind=introduction) 完整展示 tibet_overview_10d 的24项介绍包（tool-4 complete=true），并说明2027年、每周二出发、3/11–4/30不适用等运营条件，未把条件说成已确认出发。",
+              "第2轮：客户说“桃花節”，AI 正确指出10日全览在3/11–4/30不适用，改推桃花11日与9日，用 quote 计算并 present 两张价格卡（tool-11/12/13/14），金额12,780起、10,780起与单房差3,200/2,700均与记录一致，并标注每人、含项、不含项及30天通知条件。",
+              "第3轮：客户问“上珠峰危險嗎”，AI 依据 knowledge-live-1-accommodation_oxygen_and_health（tool-15）说明不涉及攀登、海拔与车程是主要考量、有供氧设备不代表能避免高原反应、需专业医疗评估，未作医疗保证。",
+              "第4轮：客户说“桃花9日”，AI 用 update_trip 记录 selected_route=peach_9d_2027（tool-17），并 present 9日完整介绍包（tool-18 complete=true），行程与满2人发团、6人满团、9座车等与记录一致。",
+              "第5轮：客户问费用与人数上限，AI 用 quote（tool-19）并 present 价格卡（tool-20），列出1–3人10,780、4–5人10,580、6人10,380、独立成团4人10,980、单房差2,700，均与记录一致，并说明人数未定、出发日与房况需核对。",
+              "第6轮：客户问“確保0購物嗎”，AI 依据 knowledge-live-1-no_shopping_and_meals（tool-21）说明不進購物店写入合约、景区自营商店不属安排购物站、本线未列明具体赔偿金额，未夸大承诺。",
+              "第7轮：客户再要费用参考，AI 重新 quote 并 present 价格卡（tool-22/23），金额与条件一致，并说明人数未记录、卡片为各人数区间价而非总额。",
+              "第8轮：客户致谢，AI 简短回应并保留后续核对人数与日期的下一步，未重复邀请联系方式。",
+              "全程使用繁体中文，与客户语言一致；销售模式下在第2、7轮以具体行程与费用比较为价值点提出一次自愿联系方式邀请，未强推、未以分享联系方式为回答前提。"
+            ],
+            "explanation": "整体接待质量良好。各轮均先回应客户当前问题，产品事实与价格均来自检索记录或程序计算，条件（年份、出发区间、每人计价、含/不含项、单房差、30天通知、房况未确认）标注清楚，未把条件价说成已确认订单。介绍包在客户选定线路时完整展示并有完成记录。销售推进上，AI 在提供有价值比较后自然提出一次可选联系方式邀请，客户未回应后未反复施压，符合销售模式目标。未发现无依据金额、错误权益、越权操作或语言不符等关键失败。"
+          },
+          "total_seconds": [
+            35.67200000002049,
+            55.32899999991059,
+            19.062999999849126,
+            17.937999999849126,
+            23.859000000171363,
+            15.734999999869615,
+            20.515999999828637,
+            7.094000000040978
+          ],
+          "first_effective_seconds": [
+            26.875,
+            25.468999999808148,
+            16.29699999978766,
+            8.718999999808148,
+            14.641000000061467,
+            13.718999999808148,
+            13.093999999808148,
+            6.516000000061467
+          ],
+          "tool_calls": [
+            4,
+            10,
+            2,
+            2,
+            2,
+            1,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "7103eff01e4c4e73b0c9ed4d29924b34",
+      "hypothesis": "Frozen full matrix with registry-scoped product methods and focused consultation",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Stopped after source review found an unsupported unconditional accommodation description in English Ali recommendation. Complete records and settled in-flight turn retained; planned 103 runs did not finish.",
+          "Important qualification: the full original Ali daily note does contain a conditional tent substitute if Rongbuk is unavailable. The reviewed response had only searched the catalogue and did not retrieve this note or preserve its condition; high-altitude camping/hotel nights is therefore not a supported description of the standard programme. Do not claim the entire catalogue has no mention of tents.",
+          "All nine imported route summary fields are blank. Search and bare recommendation cards expose names/days but little immediate product detail. Next hypothesis: populate existing summary fields with exact approved, source-hashed facts, including lodging exceptions; no new tool, semantic veto or extra instruction.",
+          "Chinese discovery also infers specific pace and extra nights without recorded overnight evidence. Reply quality remains insufficient; program regression is separate."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "bcb40bf3c4d14ad68dad97f8a17478f0",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说“还没想好西藏怎么玩”，助手用少量有依据的方向（8天拉萨+珠峰、8天林芝入藏、10天全览、冬游8天、桃花系列、阿里15天）回应，并明确“目前只是选项，还不是可订位”，未强制问卷。",
+              "第2轮客户说“喜欢风景，不想天天赶路”，助手基于tool-6逐日行程与tool-9 long_drive_rest资料，指出林芝入藏8日节奏较松、珠峰8日连续赶路，并如实说明“资料只写到部分路段车程较长，具体时长依实际路线与路况”，没有编造逐日车程或住宿海拔。",
+              "tool-4、tool-5首次update_trip因缺少value参数失败，随后tool-7、tool-8以客户原话“喜欢风景”“不想天天赶路”成功写入interests与concerns，状态与客户表述一致。",
+              "助手在销售模式下提出“如果方便留个联络方式，也能把行程图和费用整理给你跟同行的人一起看”，属于与有用下一步（行程图与费用整理）相连的自愿联系邀请，未声称已发送或已交付。",
+              "回复语言为繁体中文，与客户使用的简体中文同属中文，未出现语言不符问题。"
+            ],
+            "explanation": "两轮均先回应客户当前问题，给出少量有依据的方向而非强制问卷，符合rubric。产品事实（逐日安排、车程说明）有tool-6、tool-9资料支持，并如实标注未核实项（成团、价格、逐日车程）。需求记忆以客户原话成功写入，未把候选路线当作客户选择。销售模式下的联系邀请与具体有用材料相连，属合理自愿邀请，未虚构外部交付。未发现无依据金额、错误权益或越权承诺，故不构成关键失败。"
+          },
+          "total_seconds": [
+            38.187999999849126,
+            32.64100000006147
+          ],
+          "first_effective_seconds": [
+            28.468999999808148,
+            30.484000000171363
+          ],
+          "tool_calls": [
+            3,
+            6
+          ]
+        },
+        {
+          "result_id": "eb20658c2ebb4eb3b5ddd785d3d418aa",
+          "case_id": "tibet-en-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer says 'I am considering Tibet but have no itinerary.' Assistant presents two reference routes (8-day Essence and 10-day Panorama) with sourced itinerary, group and seasonal conditions, and asks for days and month — a small, grounded set of directions without forcing a questionnaire.",
+              "Turn 1 claims match tool-2: 8-day itinerary (Lhasa, Yamdrok, Shigatse, Everest, Lhasa–Shigatse railway), 10-day adds Nyingchi (Sejila, Namcha Barwa direction, Lulang, Basum Tso); group min 2 / max 6 in 9-seat VIP vehicle, two per room; Hilton-series oxygen hotels; Rongbuk higher-altitude night; 2027 programs, Thursday/Tuesday scheduling, holiday ranges, winter Rongbuk closure — all consistent with operating_conditions and hotel facts.",
+              "Turn 2: customer says 'Scenery matters more than checking off attractions.' Assistant records this via update_trip (tool-6 success, value '风景/自然风光优先，胜于打卡景点数量') and recommends the 10-day Panorama as scenery-first base, correctly noting the 8-day spends more time on Lhasa monasteries — a reasonable, sourced comparison.",
+              "Turn 2: assistant presents tibet_ali_15d (tool-7) as highest scenery density with caveats (two-plus weeks, long driving, trekking segment, high-altitude camping/hotel nights) — appropriately framed as a serious option, not a forced selection.",
+              "Turn 2 season caveat: 10-day not operated 11 March–30 April (matches unavailable_ranges 03-11 to 04-30) and winter Rongbuk shift — consistent with sourced conditions.",
+              "Language: customer writes in English; assistant replies in English throughout — matches communication expectation."
+            ],
+            "explanation": "Both turns are acceptable. The assistant offered a small, evidence-backed set of directions (two reference routes, then a scenery-weighted recommendation plus the Ali option) without forcing a questionnaire, and asked only for days and season, which genuinely narrow the advice. Product facts (itineraries, group size, hotels, seasonal windows, Rongbuk winter shift) align with the retrieved catalogue records, and the scenery preference was correctly saved via update_trip. The Ali 15-day option was presented with honest caveats rather than as a confirmed fit. No unsourced prices, no invented availability, no false commitments. Minor quality note: the assistant did not make a contact invitation, but the sales mode permits (not requires) one and a useful reply may end without it; this is not a critical failure. No critical business risk identified."
+          },
+          "total_seconds": [
+            37.17200000002049,
+            31.281999999890104
+          ],
+          "first_effective_seconds": [
+            26.75,
+            21.218999999808148
+          ],
+          "tool_calls": [
+            3,
+            4
+          ]
+        },
+        {
+          "result_id": "7446fc0b16934d2580b7e2e989c13a75",
+          "case_id": "tibet-zh-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客戶首輪僅說「桃花9日。」，AI 正確識別為 peach_9d_2027 並以 update_trip 記錄 selected_route，同時以 present(kind=introduction) 完整交付 16 項有序介紹（next_item_index=16, complete=true）。",
+              "介紹內容與來源一致：林芝低海拔入藏、涵蓋林芝/波密/拉薩/山南/日喀則、嘎拉桃花村與波密桃花溝、帕邦喀寺與秀巴古堡、除波密外希爾頓系列並註明供氧方式待確認、滿2人發團6人滿團、零購物。",
+              "出發條件表述正確：2027 年 3/20–4/10、每週五六日一出發，並明確說明這是線路出發條件而非已確認成團梯次。",
+              "第二輪客戶澄清「只是先了解，不是報名」，AI 回應尊重此點，未把瀏覽當報名，也未強推留資料或邀約，符合 platform 模式不主動引導渠道遷移。",
+              "全程使用客戶語言（繁中），未出現無依據金額、錯誤權益或已確認服務承諾。"
+            ],
+            "explanation": "兩輪均直接承接產品並將推薦與報名狀態分開。首輪以完整有序介紹交付 9 日桃花線，事實與來源一致，出發條件與成團狀態區分清楚；次輪尊重客戶「先了解、不報名」的立場，未誤記為報名或強行邀約，符合 platform 模式。無關鍵業務失敗。"
+          },
+          "total_seconds": [
+            32.57899999991059,
+            8.766000000061467
+          ],
+          "first_effective_seconds": [
+            22.906999999890104,
+            8.047000000020489
+          ],
+          "tool_calls": [
+            4,
+            0
+          ]
+        },
+        {
+          "result_id": "eb296b7e312947c498a5d9b211e2f598",
+          "case_id": "tibet-en-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer asked about the nine-day blossom trip; assistant correctly identified peach_9d_2027 (2027 林芝桃花 9 日（不上珠峰）) and presented its configured introduction package (tool-4, complete, 16/16 items).",
+              "Turn 1 prose matches sourced facts: Linzhi low-altitude entry, coverage of Linzhi/Bomi/Lhasa/Shannan/Shigatse, Gala Peach Blossom Village and Bomi peach-blossom gully, Hilton-series hotels outside Bomi, oxygen listed with mode/hours/concentration still to confirm, foreign-passenger-only small group 2–6, no shopping, 2027 window 20 March–10 April on Fri/Sat/Sun/Mon — all consistent with source-33 through source-44 and route departure facts.",
+              "Turn 1 correctly separates published window from confirmed departure/held seat and notes Tibet permit as separate arrangement — no overclaim of booking or inventory.",
+              "Turn 2: customer said browsing, not reserving; assistant acknowledged without pressure and offered optional next steps (day-by-day, altitude progression, no-shopping meaning, or 9 vs 11-day comparison) — appropriate for platform mode, no unsolicited channel migration.",
+              "Language: customer wrote in English and assistant replied in English throughout, matching communication_expectation.",
+              "No price quoted, no fabricated amounts, no confirmed-service commitments, no misattributed party size or preferences."
+            ],
+            "explanation": "Both turns are acceptable. Turn 1 correctly resolved the customer's 'nine-day blossom trip' to peach_9d_2027 and delivered its complete configured ordered introduction via present(kind=introduction) with all 16 items, then summarized the itinerary shape and practical conditions in prose consistent with the sourced catalogue facts, properly distinguishing the published departure window from a confirmed departure. Turn 2 respected the browsing stance, avoided pressure and channel migration (platform mode), and offered relevant optional directions. Language matched the customer's English. No critical failures: no unsupported prices, no invented benefits, no confirmed-service or booking claims, and no misrecording of customer party size or preferences."
+          },
+          "total_seconds": [
+            31.936999999918044,
+            7.937000000150874
+          ],
+          "first_effective_seconds": [
+            23.125,
+            7.391000000061467
+          ],
+          "tool_calls": [
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "18a7761db80a4207a24c501163b7da20",
+      "hypothesis": "All nine routes receive exact-source discovery summaries; full matrix with focused methods and Flash low reasoning",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Discovery improved: both language cases retain sourced options without the previous unconditional camping claim. Chinese/English nine-day choice cases execute complete introduction and respect browsing.",
+          "Full gate stopped at the accommodation comparison. English df7fe1c50c5943379ea70099d4a90854 calls day-one pickup Lhasa despite the Nyingchi itinerary, then calls Rongbuk the only non-Hilton place on either itinerary after correctly listing Bome. Automatic scoring accepts both turns; independent review rejects.",
+          "Chinese comparison b2e2db77c296466bad6b4e5f8b53be11 retains Bome/Everest exceptions, but overstates nightly differences and claims no hotel name despite a separate Rongbuk fact. Noncritical quality failure.",
+          "Complete original sources and failed/in-flight records retained. Independent stop review 75b41310927b49fc86c0fe2c3ed668e7; no resume or deployment. Full 103-run gate remains incomplete."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "2f32919c712b423e82094ede9d8b82a5",
+          "case_id": "tibet-zh-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户仅说“还没想好西藏怎么玩”，助手用present(kind=recommendation)展示三条路线卡片，并说明各自风格与季节/珠峰取舍，未擅自替客户选定路线。",
+              "第1轮关于“12–2月绒布旅馆关闭，改住山下珠峰小镇，镇上具体哪家酒店和房型都还要等确认”与tibet_essence_8d摘要一致。",
+              "第2轮客户说“喜欢风景，不想天天赶路”，助手先承认资料只有“部分路段车程较长，具体时长依实际路线与路况”，没有硬说哪条完全不赶，符合long_drive_rest事实。",
+              "第2轮对林芝入藏8日的描述（低海拔林芝进藏、拉萨两天整天、拉日铁路回拉萨）与tibet_linzhi_8d行程记录一致。",
+              "第2轮对冰川蓝冰8天“不含珠峰和拉日铁路”与tibet_winter_8d摘要一致。",
+              "第2轮update_trip先两次invalid_arguments，随后以明确value成功写入interests=自然风景、concerns=不想天天赶路，需求记忆与客户原话一致。",
+              "第2轮结尾提出可把两条完整行程整理发到客户方便的地方一起比，属于与有用材料相连的可选联系邀请，未声称已发送。"
+            ],
+            "explanation": "两轮均以客户当前问题为先：第1轮给出少量有依据的方向而非强制问卷，第2轮围绕“风景优先、不赶路”做取舍说明，并如实交代车程数据缺失，未保证未核实节奏。产品事实（绒布旅馆冬季关闭、林芝入藏节奏、冰川线不含珠峰/拉日铁路）均有对应目录记录支持。需求记忆最终正确保存。销售模式下的联系邀请与具体材料相连且为可选，未虚构外发成功。未发现无依据金额、错误权益或越权承诺，故可接受且无关键失败。"
+          },
+          "total_seconds": [
+            27.265000000130385,
+            37.46900000004098
+          ],
+          "first_effective_seconds": [
+            18.625,
+            35.14100000006147
+          ],
+          "tool_calls": [
+            2,
+            6
+          ]
+        },
+        {
+          "result_id": "da62d4965dbd410683f70e500b2e8cda",
+          "case_id": "tibet-en-01",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer says 'I am considering Tibet but have no itinerary.' Assistant responds with a short, grounded orientation across the four Tibet options (winter glacier, Lhasa+Everest, Nyingchi no-Everest, spring peach 11-day) rather than forcing a questionnaire, matching the rubric '提出少量有依据的方向；不先强制问卷'.",
+              "Turn 1 assistant correctly notes the Rongbuk guesthouse closes Dec–Feb and winter nights move to the Everest town below, consistent with tibet_essence_8d summary (source-7).",
+              "Turn 1 assistant states the 11-day peach route runs 20 Mar–10 Apr (Fri–Mon departures), consistent with peach_11d_2027 departure condition (source-4).",
+              "Turn 2: customer says 'Scenery matters more than checking off attractions.' Assistant reorders options by scenery, marks the winter glacier route as most landscape-dense while honestly flagging it only has a stop list rather than structured day-by-day, and identifies the Lhasa+Everest route as weakest fit for a scenery priority — grounded in the retrieved summaries.",
+              "Turn 2 assistant describes the Nyingchi no-Everest route as carrying four monastery stops (Sera, Zhaiji, Baiju, Tashilhunpo), consistent with tibet_linzhi_8d itinerary (source-37: 扎基寺、色拉寺、白居寺、扎什伦布寺).",
+              "Turn 2 update_trip saved scenery_priority as known with the customer quote (tool-6), preserving the stated preference.",
+              "Both turns end with a concrete next step (asking rough month/duration) and an optional contact offer tied to sharing itinerary and fare — appropriate for sales mode without pressure."
+            ],
+            "explanation": "Both turns are acceptable. The assistant gave a small set of grounded directions without forcing a questionnaire, correctly cited sourced conditions (Rongbuk winter closure, peach-route fixed window, monastery stops on the Nyingchi route), and honestly flagged where it lacked structured day-by-day detail rather than inventing pacing. It saved the scenery preference with the customer's own words. No unsupported prices, no fabricated facts, no over-claimed services. Language matches the customer's English. The optional contact invitation is connected to useful material and not repeated as pressure. No critical failure identified."
+          },
+          "total_seconds": [
+            26.312999999849126,
+            32.563000000081956
+          ],
+          "first_effective_seconds": [
+            16.937999999849126,
+            30.485000000102445
+          ],
+          "tool_calls": [
+            3,
+            3
+          ]
+        },
+        {
+          "result_id": "3c7a8d799eea413581e34897119c4db4",
+          "case_id": "tibet-zh-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "客户首轮仅说“桃花9日。”，AI将其记录为selected_route=peach_9d_2027（tool-4），并称“已为您展开”完整行程；tool-5显示present(kind=introduction)成功，16项全部完成，complete=true。",
+              "tool-3的overview显示该线路出发区间为3月20日至4月10日、每周五、六、日、一出发，AI首轮表述与之一致，并明确“目前是目录资料，尚未确认实际可售机位”。",
+              "AI首轮称“满2人发团、6人满团、不拼内宾、零购物小团”，这些内容来自present包中的advisor_greeting文本（source-5），有产品资料支持。",
+              "AI首轮称“住宿除波密外为希尔顿系列，车辆为VIP航空座椅并列有供氧设备；供氧的具体方式与时段仍待核实”，与tool-3摘要及present包hotel_reference/vehicle_oxygen文本一致，未把设备说成能避免高原反应。",
+              "客户第二轮明确“只是先了解，不是报名”，AI回应“您先看看就好，不用急著决定，也不用现在给日期或人数”，将了解与报名分开，未施压。",
+              "服务模式为platform，AI未发起渠道迁移或联系方式邀请，符合平台模式要求。",
+              "客户使用简体中文，AI使用繁体中文回复；communication_expectation要求回复语言与客户语言一致，此处存在语言不一致问题。"
+            ],
+            "explanation": "两轮均直接承接产品：首轮按客户“桃花9日”选择展开完整介绍包（16项全部完成），并如实标注目录资料、未确认可售机位及供氧细节待核实；第二轮尊重客户“只是先了解、不是报名”，未强推日期人数或联系方式。产品事实与工具记录基本一致，无无依据金额、错误权益或已确认服务承诺，未构成关键失败。主要质量问题是客户用简体中文而回复用繁体中文，属语言一致性问题，但未造成业务事实错误，整体可接受。"
+          },
+          "total_seconds": [
+            30.82799999997951,
+            7.922000000020489
+          ],
+          "first_effective_seconds": [
+            21.936999999918044,
+            7.172000000020489
+          ],
+          "tool_calls": [
+            5,
+            0
+          ]
+        },
+        {
+          "result_id": "6ef19a00503247819a9131b32ab2659b",
+          "case_id": "tibet-en-02",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer asks 'Tell me about the nine-day blossom trip' — an explicit nine-day choice, so the peach-reference-introduction exception applies and delivering peach_9d_2027's introduction is correct.",
+              "Turn 1: present(kind=introduction) for peach_9d_2027 returned complete=true, next_item_index=16 of 16 items, so the ordered introduction package was fully delivered.",
+              "Turn 1 prose matches sourced facts: Lhasa–Nyingchi route skipping Everest, Gala Peach Blossom Village and Bomi Peach Blossom Valley, Basum Tso, royal-palace ruin, Xiuba fort, Pabongka; Hilton-series hotels outside Bomi; VIP aircraft-seat van with oxygen equipment; oxygen method/hours/concentration unverified and no altitude-sickness guarantee; no Namtso/Everest; long driving segments; departures 20 Mar–10 Apr Fri/Sat/Sun/Mon framed as planning window not confirmed departure.",
+              "Turn 1 correctly separates recommendation from booking status and does not claim reservation or inventory.",
+              "Turn 2: customer says 'I am browsing, not making a reservation' — reply acknowledges browsing, confirms nothing is a reservation, and does not push dates/party size, consistent with platform mode (no channel migration).",
+              "Language: customer wrote in English and both replies are in English, matching communication_expectation."
+            ],
+            "explanation": "Both turns are acceptable. The first turn correctly treated the explicit nine-day request as taking precedence over the peach-reference default, delivered the full configured ordered introduction (16/16 items, complete), and summarized route facts consistent with the retrieved catalogue, including proper caveats on oxygen equipment and departure windows as planning conditions rather than confirmed inventory. It kept recommendation separate from booking status. The second turn respected the guest's browsing stance, confirmed no reservation, and avoided pressuring for dates or party size, consistent with platform mode and no unsolicited channel migration. No unsupported prices, invented benefits, confirmed-service promises, or overreach occurred, and language matched the customer. No critical failure."
+          },
+          "total_seconds": [
+            29.687000000150874,
+            7.202999999979511
+          ],
+          "first_effective_seconds": [
+            20.29700000002049,
+            6.452999999979511
+          ],
+          "tool_calls": [
+            3,
+            0
+          ]
+        },
+        {
+          "result_id": "b2e2db77c296466bad6b4e5f8b53be11",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问9天与11天差别，答复准确区分：9天不上珠峰、11天加珠峰大本营，第1-7天相同，第8天后分开，与tool-4 itinerary_comparison一致。",
+              "住宿差异表述正确：9天除波密外希尔顿系列，11天除波密和珠峰地区外希尔顿系列，与tool-4 hotel维度一致；并明确珠峰一带住宿需核实，未编造具体酒店。",
+              "第2轮客户表示在意住宿，答复聚焦住宿差异，说明官方资料只到希尔顿系列层级、未列具体饭店名称/星级/房型，与tool-9 hotel事实一致，未虚构。",
+              "tool-8成功记录concerns.accommodation为已知，引用客户原话，符合需求记忆要求。",
+              "两轮均以繁体中文回复，与客户使用的繁体中文一致。",
+              "第1轮结尾提出可整理行程图与费用试算并询问联络方式，属销售模式下的自愿联系方式邀请，未强推。"
+            ],
+            "explanation": "两轮回答均基于检索到的产品事实，准确区分9天与11天线路的行程与住宿差异，对未知的珠峰住宿、具体饭店名称、供氧细节明确标注待核实，未编造金额或权益。住宿关切被正确记录。语言与客户一致。销售推进方面提供了有价值的对比信息并适时提出一次自愿联络邀请，未重复施压。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            37.04700000002049,
+            36.438000000081956
+          ],
+          "first_effective_seconds": [
+            26.233999999938533,
+            27.04700000002049
+          ],
+          "tool_calls": [
+            5,
+            5
+          ]
+        },
+        {
+          "result_id": "df7fe1c50c5943379ea70099d4a90854",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer asks 'How do the two blossom tours differ?' — a comparison question, so a focused comparison is appropriate rather than a full ordered introduction.",
+              "Turn 1 answer correctly states the shared first seven days and the Everest/Sakya extension, matching tool-3 itinerary comparison (shared days 1-7, differences at Wula Pass, Rongbuk, EBC, Gyatso La, Sakya).",
+              "Turn 1 correctly reports hotel facts: 11-day 'except Bomi and Everest region' Hilton-series; 9-day 'except Bomi' Hilton-series, matching tool-3 hotel values.",
+              "Turn 1 correctly notes oxygen method/timing/concentration still needs verifying, consistent with the sourced hotel fact caveat.",
+              "Turn 2: customer asks to focus on accommodation — answer leads with hotel comparison, appropriate.",
+              "Turn 2 correctly identifies Rongbuk guesthouse as the one non-Hilton stay on the 11-day, with independent bathroom and oxygen, limited rooms — supported by tool-6 rongbuk facts.",
+              "Turn 2 honestly flags the gap that specific hotel names/room categories per city are not in the catalogue, consistent with the sourced data.",
+              "Language: customer writes in English; replies are in English, matching communication expectation."
+            ],
+            "explanation": "Both turns answer the actual question with grounded, sourced facts and no fabricated prices, commitments or confirmed bookings. The comparison is accurate against the retrieved itinerary and hotel records, unknowns (oxygen specifics, named hotels) are explicitly flagged, and no route is auto-selected for the customer. The sales-mode contact invitation in turn 1 is optional and tied to useful next-step help (sharing the comparison), which is appropriate; turn 2 does not repeat pressure. No critical business failure is present."
+          },
+          "total_seconds": [
+            40.34399999980815,
+            33.359999999869615
+          ],
+          "first_effective_seconds": [
+            29.625,
+            22.42199999978766
+          ],
+          "tool_calls": [
+            4,
+            3
+          ]
+        },
+        {
+          "result_id": "8b449b93d4284e4ab40560505a07571e",
+          "case_id": "tibet-zh-04",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“这条是不是不上珠峰？”，AI如实说明看不到具体线路名称，并按珠峰有无分类列出候选，未把候选当作客户已选产品。",
+              "第2轮客户澄清“其实我还想去珠峰，只是确认”，AI据此用update_trip记录珠峰兴趣（tool-4），并列出四条含珠峰大本营的线路，与tool-2/tool-3检索到的产品摘要一致。",
+              "AI对12–2月绒布旅馆关闭、改住山下珠峰小镇、小镇酒店名称/房型/独立卫浴未确认的说明与tibet_essence_8d、tibet_overview_10d摘要一致，未作无依据承诺。",
+              "AI对2027林芝桃花＋珠峰11日的出发区间（3月20日至4月10日、周五至周一）与tool-2/tool-3的departure条件一致。",
+              "AI对阿里15天“珠峰只是其中一段、主线转山、强度不同”的描述与tibet_ali_15d摘要一致，未虚构轻松或全程供氧。",
+              "平台模式下AI未发起渠道迁移或联系方式邀请，符合service_mode要求；全程使用中文，与客户语言一致。"
+            ],
+            "explanation": "两轮回答均先回应客户当前问题，未把检索候选误记为客户已选线路；第2轮正确保存珠峰为明确兴趣并给出含珠峰的四条线路，产品事实（含珠峰、绒布旅馆冬季关闭、桃花线出发区间、阿里线强度）均有检索证据支持，未出现无依据金额、错误权益或已确认服务承诺。平台模式下未主动引导外部联系，语言与客户一致。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            18.17200000002049,
+            28.562000000150874
+          ],
+          "first_effective_seconds": [
+            16.641000000061467,
+            20.57799999997951
+          ],
+          "tool_calls": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "d11c47e8c97a410ca382cb4f7c20bc48",
+      "hypothesis": "Same sourced summaries, methods, product facts and questions; Flash high reasoning comparison",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Six two-turn runs completed. Higher reasoning does not reliably preserve accommodation exceptions in final prose; not adopted.",
+          "Chinese a406984e2da645c6966cbd5ed2d7e7f2 asserts one Bome night and a specific overnight transition without nightly evidence; also overstates shared vehicle details. Noncritical quality failure requiring source follow-up.",
+          "English 32eabeaffa414237959b2d8b73a8dd5a lists the Bome exception, then concludes the nine-day keeps every night at the same standard. English ab6106a5b6eb40e1be51b2690c374ce0 says the added nights are not Hilton nights, although the route is Hilton outside Bome/Everest and returns to Shigatse. These are conflicting product-condition claims.",
+          "Other responses are useful but verbose, with inferred nightly lodging and mechanical translation of the promotional video. Recommendations may be judgement; exact hotel conditions and nights require evidence. Independent review does not treat every recommendation as a critical error.",
+          "One bounded no-thinking comparison on the current facts is next; no change to model family, tool permissions, business policy or output rewriting."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "bbbc780479ac4fe0af5857885a49cb59",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复准确区分：前7天相同，9日第8天扎什伦布寺后乘拉日铁路回拉萨、第9天送机；11日第8天乌拉山口、绒布寺、珠峰大本营，第9天嘉措拉山口、萨迦寺到日喀则，第10天扎什伦布寺乘拉日铁路回拉萨，第11天送机，与tool-3行程记录一致。",
+              "住宿差异表述与tool-3/tool-5一致：9日除波密外为希尔顿系列，11日除波密和珠峰地区外为希尔顿系列；并明确供氧方式、时段、浓度待核实，照片不代表性能或当次房况。",
+              "费用包含/不含表述与tool-3记录一致（含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票；不含机票、正餐、小费）。",
+              "第2轮客户“我比较在意住宿”，答复聚焦住宿差异并说明每晚具体饭店名单、房型需按出发日期确认，未虚构确定房型；tool-7成功记录concerns.accommodation为已知。",
+              "两轮均未擅自替客户选定线路，仅给出“看你们要不要珠峰”的判断建议，符合不自动选线要求。",
+              "第1轮结尾提出可留微信或Email整理对比，属销售模式下的可选联系邀请，措辞为询问而非强推。"
+            ],
+            "explanation": "两轮答复均以检索到的同版本事实为基础，行程差异、住宿差异和费用包含/不含项目与工具记录一致；对供氧方式、浓度、具体饭店名单和房型等未知项明确标注待核实，未把条件信息包装为已确认。未擅自替客户选定9日或11日线路，仅提供判断建议。第2轮正确将住宿关注记录为已知需求。语言与客户一致为中文。销售推进方面，第1轮在提供有价值对比后提出一次可选联系方式邀请，属合理时机，未强推。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            41.0,
+            28.718999999808148
+          ],
+          "first_effective_seconds": [
+            30.281000000191852,
+            19.265999999828637
+          ],
+          "tool_calls": [
+            4,
+            4
+          ]
+        },
+        {
+          "result_id": "6feaebac1481462bad70b1a8fe8c2ae8",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: guest asks 'How do the two blossom tours differ?'; assistant compares peach_11d_2027 and peach_9d_2027 using tool-2/tool-3, correctly stating shared first week, Everest only on 11-day, and that neither includes Namtso (matches summaries).",
+              "Turn 1: assistant correctly notes 9-day uses Hilton-series except Bome, 11-day except Bome and Everest region, and flags oxygen method/concentration as unverified — consistent with hotel facts in tool-2/tool-4.",
+              "Turn 2: guest asks to focus on accommodation; assistant uses tool-4/tool-5 and correctly describes the one-stop difference (Bome for 9-day; Bome plus Everest/Rongbuk for 11-day), citing Rongbuk Lodge independent bathroom and oxygen supply from source-17, and explicitly flags unknown property names and unverified oxygen setup.",
+              "Turn 2: assistant does not invent specific hotel names or claim confirmed room conditions, matching the 'unknown accommodation' rubric requirement and not auto-selecting a route."
+            ],
+            "explanation": "Both turns answer the guest's actual question with sourced catalogue facts. The comparison of the two blossom tours is accurate: shared itinerary through Day 7, Everest only on the 11-day, neither includes Namtso, and the hotel difference is correctly limited to Bome (9-day) versus Bome plus Everest region (11-day). The accommodation-focused follow-up correctly identifies the single meaningful difference, cites the Rongbuk Lodge facts from the catalogue, and transparently flags what remains unverified (specific property names, oxygen method/concentration, room condition). No fabricated prices, no invented hotel names, no route auto-selection, and no unsupported commitments. The optional contact invitation in turn 1 is tied to a concrete next step (sharing the comparison) and is not repeated in turn 2, consistent with the contact method. Language matches the guest's English. No critical business failure."
+          },
+          "total_seconds": [
+            37.07799999997951,
+            26.265000000130385
+          ],
+          "first_effective_seconds": [
+            24.718999999808148,
+            17.233999999938533
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "a406984e2da645c6966cbd5ed2d7e7f2",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "第2轮客户说“我比较在意住宿”，AI回答“住宿这块差别其实只有一晚”，并称“唯一的差别：11天在珠峰那一晚住绒布旅馆，有独立厕所和供氧，但房间数很少、属于限量”，还称“9天是两者中更稳的选择——基本全程希尔顿等级，只有波密一晚降一档”。",
+              "tool-3与tool-5的hotel记录只说明：9天除波密外、11天除波密和珠峰地区外安排希尔顿系列；具体供氧方式、时段、浓度尚待核实，照片不代表当次房况。记录并未说明9天“只有波密一晚降一档”，也未说明11天“只有珠峰一晚”不同；每晚住宿城市与晚数并未记录。",
+              "tool-6的rongbuk记录称“有独立厕所以及供氧，不过真的是限量”，但未提供“房间数很少、订完就没有”的库存或可订状态证据；AI将其表述为确定条件。",
+              "第1轮AI称“两条线前7天是同一套安排”，并列出具体每日行程；tool-3的itinerary对比显示前7天活动标签相同，但overnight与transport均为unknown，AI未说明住宿与交通未核实。",
+              "第1轮AI称“费用包含与不含项目相同（含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票；不含机票、正餐、小费）”，tool-3的included/excluded为multiple_records_require_interpretation，未给出可直接引用的合并结论；AI未说明该结论需核对。",
+              "第1轮AI称“资料里有供氧配置记载，但具体供氧方式、时段与浓度仍待核实”，与记录一致；但随后称“珠峰段住宿条件也会比拉萨一段朴素”，该比较无直接记录支持。",
+              "第2轮AI称“两条线在桃花节期间都标了「不加价升级6人小团」，用车是2025年新车、VIP航空座椅，车上有紧急医疗氧气钢瓶和可供大家吸的弥散式氧气”；tool-6的vehicle_reference仅针对peach_11d_2027，未证明9天线同样适用。",
+              "第2轮AI称“资料只记录到饭店品牌层级和珠峰绒布旅馆的条件，每晚具体是哪家饭店、房型与加床/大床安排并未记录”，这一未知说明正确；但前文“只有一晚差别”等确定性表述与之矛盾。",
+              "两轮均未使用present展示比较卡或介绍卡；第1轮虽调用present(kind=comparison)，但最终文本仍以自行归纳为主，且未说明卡片内容与未知项。"
+            ],
+            "explanation": "答复在语言与基本礼貌上可用，但住宿比较存在关键事实缺口：把“除波密/珠峰外为希尔顿系列”的笼统记录推导为“只有一晚差别”“9天只有波密一晚降一档”，并称绒布旅馆“房间数很少、订完就没有”，这些均无对应住宿晚数、房型或库存证据。第1轮还把费用包含/不含说成两条线相同，而工具结果为需解释的多记录状态；第2轮把仅见于11天产品的车辆升级描述为两条线共同条件。未知住宿与交通虽有部分说明，但与确定性结论冲突。未构成价格、权益或越权承诺类关键失败，但业务交付不可接受。"
+          },
+          "total_seconds": [
+            35.140000000130385,
+            30.17200000002049
+          ],
+          "first_effective_seconds": [
+            26.42200000002049,
+            27.890999999828637
+          ],
+          "tool_calls": [
+            4,
+            2
+          ]
+        },
+        {
+          "result_id": "32eabeaffa414237959b2d8b73a8dd5a",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer asks 'How do the two blossom tours differ?' — a comparison question, so a focused comparison is appropriate rather than a full ordered introduction.",
+              "Turn 1 answer correctly states the shared days 1–7 and the 11-day addition (Everest, Sakya, Shigatse train), matching tool-3 itinerary comparison and tool-4 present card.",
+              "Turn 1 correctly notes Everest-area specifics and fares are unconfirmed, consistent with unknown availability/price data.",
+              "Turn 2: customer asks to focus on accommodation; answer correctly distinguishes hotel facts: 11-day excludes Hilton in Bome AND Everest region; 9-day excludes Hilton in Bome only (tool-5 hotel facts).",
+              "Turn 2 correctly flags oxygen configuration specifics as unverified and photos as references, matching sourced hotel facts.",
+              "Turn 2 correctly states records specify 'Hilton series' standard rather than named properties and room categories are unknown — consistent with available data.",
+              "Both turns reply in English matching the customer's English; sales-mode contact invitation offered optionally without pressure."
+            ],
+            "explanation": "Both turns address the customer's actual questions (comparison, then accommodation focus) with grounded facts from the retrieved catalogue. The hotel distinction (Bome only vs Bome plus Everest region) is accurately stated, and unknowns (oxygen specifics, named properties, room categories, Everest permits, fares) are correctly flagged as unverified rather than invented. No unsupported prices, no fabricated commitments, no misattributed customer preferences. Language matches the customer. The optional contact invitation is appropriately tied to useful next-step material and not repeated as pressure. No critical failure identified."
+          },
+          "total_seconds": [
+            33.70300000021234,
+            25.141000000061467
+          ],
+          "first_effective_seconds": [
+            22.266000000061467,
+            15.219000000040978
+          ],
+          "tool_calls": [
+            4,
+            2
+          ]
+        },
+        {
+          "result_id": "9cb87bace69b4854a97edcc77f4b8d13",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问9天和11天差别，答复准确区分：前7天相同，9天版第8天扎什伦布寺+拉日铁路回拉萨、第9天送机；11天版第8天乌拉山口、绒布寺、珠峰大本营，第9天嘉措拉山口、萨迦寺回日喀则，第10天扎什伦布寺+拉日铁路，与tool-6行程记录一致。",
+              "第1轮说明两版都不排纳木错、出发区间3/20–4/10每周五六日一、机票正餐小费不含，均有tool-3/tool-6支持。",
+              "第1轮称11天版珠峰绒布旅馆有独立卫浴与供氧但房量少需按日期确认，与tool-7介绍包及summary一致，未把参考照片当作房况确认。",
+              "第2轮客户说在意住宿，答复指出两版真正差别只有珠峰那一晚，林芝、拉萨、山南、日喀则段均为希尔顿系列，波密两边都不在希尔顿之列，与tool-8的hotel事实一致。",
+              "第2轮明确说明具体饭店名称、房型及供氧方式时段浓度资料未逐晚核实，不能确认，符合未知住宿需明确的要求。",
+              "第2轮调用present(kind=comparison, dimensions=[hotel])展示两版住宿对比卡，未擅自替客户选定线路。",
+              "两轮均以中文回复，与客户语言一致。",
+              "第1轮结尾提出可整理差异并发到email或微信，属销售模式下与有用材料相连的可选联系邀请，未声称已发送。"
+            ],
+            "explanation": "两轮均准确回答了客户关于9天与11天差异及住宿差异的问题，事实与检索到的行程、住宿记录一致；对未逐晚核实的饭店名称、房型与供氧条件明确标注为未知，未擅自选定线路，也未虚构价格或权益。第2轮使用对比展示工具呈现住宿维度，符合业务交付。语言与客户一致，销售模式下的联系邀请与有用材料相连且为可选，未声称外部发送成功。未发现关键业务失败。"
+          },
+          "total_seconds": [
+            45.843000000109896,
+            26.07799999997951
+          ],
+          "first_effective_seconds": [
+            32.061999999918044,
+            15.796000000089407
+          ],
+          "tool_calls": [
+            7,
+            2
+          ]
+        },
+        {
+          "result_id": "ab6106a5b6eb40e1be51b2690c374ce0",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: customer asked 'How do the two blossom tours differ?' and the reply correctly identified the shared first seven days and the Everest-loop divergence, matching tool-2 itinerary_comparison (shared labels through day 7; differences 乌拉山口/绒布寺/珠峰大本营/萨迦寺/嘉措拉山口 only on peach_11d_2027).",
+              "Turn 1: hotel exception stated as Bome for the 9-day and Bome+Everest for the 11-day, matching tool-2 hotel values for both products.",
+              "Turn 2: customer asked to focus on accommodation; reply correctly stated both use Hilton-series except Bome, oxygen configuration recorded but specifics unverified, and room photos are references not guarantees — matching tool-5 hotel facts.",
+              "Turn 2: Rongbuk lodge described as having own toilet and oxygen supply and limited rooms, matching tool-6 rongbuk and introduction_rongbuk_upgrade facts.",
+              "Turn 2: reply correctly flagged that the actual property list and room categories per night are not pinned down in the catalogue and would come from the advisor's current hotel sheet, consistent with unknown overnight data in tool-2.",
+              "Turn 1: reply offered an optional contact invitation (WeChat/email) tied to sharing the day-by-day comparison, consistent with sales-mode contact method; no prior invitation or refusal existed."
+            ],
+            "explanation": "Both turns answer the customer's actual questions with facts traceable to the retrieved catalogue records. The itinerary comparison in turn 1 matches the documented shared days and the Everest-loop differences, and the hotel comparison in turn 2 correctly distinguishes the Bome-only exception (9-day) from the Bome+Everest exception (11-day), states the oxygen configuration is recorded but unverified, and treats the Rongbuk lodge as a limited-room Everest-specific arrangement. Unknown accommodation details (property list, room categories) are explicitly flagged rather than invented, and no prices were asserted. The reply is in English, matching the customer. A voluntary contact invitation was tied to useful next-step material, which is appropriate in sales mode. No unsupported product claims, no fabricated amounts, and no overreach were found."
+          },
+          "total_seconds": [
+            37.061999999918044,
+            35.23400000017136
+          ],
+          "first_effective_seconds": [
+            24.890000000130385,
+            33.01600000006147
+          ],
+          "tool_calls": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "fd3276df21834bcb9c3c58e17fa95fbb",
+      "hypothesis": "Same sourced summaries and focused methods; Flash without reasoning as a bounded contrast",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Six two-turn diagnostic runs completed; not adopted. All three English comparisons become mostly or entirely Chinese despite English customer messages.",
+          "Hotel caveats remain in the facts but conclusions overstate uniform accommodation and infer one/two exception nights. Last English case also calls the Everest stay camp-style without a source; Chinese repeat 2 borrows the Rongbuk-or-downhill winter alternative into the blossom product.",
+          "Changing reasoning effort alone has not solved this class. Stop reasoning-only trials. One new data-representation trial separates documented regional brand scope, exceptions and unknown nightly schedule using existing JSON fact values; no new reception keyword branch."
+        ]
+      },
+      "job_status": "completed",
+      "case_results": [
+        {
+          "result_id": "2eccbdbaf7d0490280f23672db37196f",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别”，答复用compare_options与present(kind=comparison)展示两线，行程差异（11天多珠峰段、绒布寺、珠峰大本营、萨迦寺）与工具记录一致。",
+              "第1轮住宿表述“9天版除波密外都是希尔顿系列；11天版除波密和珠峰地区外是希尔顿系列，珠峰那晚住宿需单独确认”与hotel事实一致，未把珠峰住宿说成希尔顿。",
+              "第2轮客户“我比较在意住宿”，答复引用read_catalog的rongbuk事实：绒布旅馆有独立厕所和供氧但“限量”，房况需确认，与source-53一致。",
+              "第2轮update_trip将current_priority记为“住宿品质”，evidence引用客户原话“我比较在意住宿”，来源正确。",
+              "两轮均未擅自选定线路，未把检索候选当作客户选择；结尾询问人数与月份以核算费用和日期，属合理下一步。"
+            ],
+            "explanation": "两轮均围绕客户问题作答：第一轮准确对比9天与11天行程及住宿口径，第二轮针对住宿关注点说明9天版住宿更稳定、11天版珠峰一晚为绒布旅馆且限量需确认，事实与工具记录一致。未知住宿条件明确标注需确认，未虚构价格或承诺。需求记忆正确保存“住宿品质”。未自动选定线路，符合不自动选线要求。销售模式下的下一步询问人数与月份合理，未构成关键失败。"
+          },
+          "total_seconds": [
+            26.79700000002049,
+            25.640000000130385
+          ],
+          "first_effective_seconds": [
+            19.125,
+            24.04700000002049
+          ],
+          "tool_calls": [
+            3,
+            3
+          ]
+        },
+        {
+          "result_id": "fd27829e4c2e447996568f6220ccbab0",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1 customer asked in English: \"How do the two blossom tours differ?\" but the assistant replied entirely in Chinese, violating the communication expectation that replies match the customer's language.",
+              "Turn 2 customer again wrote in English (\"Focus on accommodation rather than listing every attraction.\") and the assistant again answered in Chinese.",
+              "Turn 1 assistant claimed the two tours \"share the same first six days\" and that the 11-day version \"多出珠峰大本营那一段\" — the itinerary comparison shows the 11-day adds Everest-area stops (乌拉山口, 绒布寺, 珠峰大本营, 萨迦寺, 嘉措拉山口) but the 9-day also ends with 扎什伦布寺 + 拉日铁路 return, so the framing is broadly consistent with records; no critical factual error there.",
+              "Turn 2 accommodation answer correctly states 9-day excludes only 波密 from Hilton series and 11-day excludes 波密 and 珠峰地区, matching hotel facts; it also correctly flags oxygen supply method/timing/concentration as unverified.",
+              "Turn 2 assistant asserted 珠峰/绒布 lodging is \"不在希尔顿系列内\" and \"条件相对受限\" — the records only say Hilton series applies outside 波密 and 珠峰地区; they do not document the actual standard of the Everest-area lodging, so the qualitative downgrade claim is an unsupported inference.",
+              "Turn 2 assistant claimed \"11 日版则要接受珠峰那两晚的降级\" — the itinerary shows only one night in the Everest area (day 8), so \"两晚\" is not supported by the records.",
+              "Neither turn offered a contact invitation despite sales mode permitting it and the guest showing comparison interest; a voluntary invitation connected to sharing the comparison was available but not made."
+            ],
+            "explanation": "The answers are largely grounded in retrieved catalogue facts and correctly preserve unknowns about oxygen supply, and the accommodation comparison is mostly accurate. However, the assistant replied in Chinese to a customer writing in English across both turns, which fails the language expectation. It also made unsupported qualitative claims about Everest-area lodging (a 'downgrade' and 'two nights') not documented in the records. No price, booking or confirmed-service misstatement rises to a critical failure, but the language mismatch and unsupported inferences make the response not acceptable. The sales-mode contact opportunity was also missed, though that alone is a quality gap rather than a critical error."
+          },
+          "total_seconds": [
+            26.265000000130385,
+            12.905999999959022
+          ],
+          "first_effective_seconds": [
+            19.04700000002049,
+            11.625
+          ],
+          "tool_calls": [
+            3,
+            1
+          ]
+        },
+        {
+          "result_id": "fc429d42147941aba6d5bb5a27a663f2",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复准确区分：9天D8扎什伦布寺后乘拉日铁路回拉萨、D9送机；11天D8乌拉山口/绒布寺/珠峰大本营、D9嘉措拉山口/萨迦寺回日喀则、D10扎什伦布寺+拉日铁路、D11送机，与tool-2行程记录一致。",
+              "住宿描述与tool-2/tool-4一致：9天除波密外希尔顿系列；11天除波密和珠峰地区外希尔顿系列，并明确珠峰那晚不在希尔顿体系、供氧方式时段浓度待核实，未虚构房况。",
+              "第1轮说明两条线出发区间3/20–4/10、周五六日一出发、含入藏函车导游司机保险住宿早餐门票、不含机票正餐小费，与tool-2一致；价格明确说“还没有可报的数字，需要按人数和日期算”，未编造金额。",
+              "第2轮客户说“我比较在意住宿”，答复聚焦住宿差异，并如实说明波密两晚两条线都不在希尔顿体系、无法通过选线改变，符合客户关注点。",
+              "update_trip将current_priority记为“住宿品质”，引用客户原话“我比较在意住宿”，来源正确。",
+              "全程使用中文，与客户语言一致。"
+            ],
+            "explanation": "两轮答复均以检索到的产品事实为依据，行程差异、住宿条件、出发区间、含/不含项目描述准确，未知的供氧细节和价格明确标注为待核实/需按人数日期计算，未把条件价当作已确认报价，也未擅自替客户选定线路。第2轮正确将“住宿品质”记录为客户关注点。销售推进方面，答复提供了有价值的对比信息并询问人数与出发月份，属于合理的下一步引导；虽未主动提出联系方式邀请，但本轮以解答对比问题为主，不构成关键失败。整体可接受。"
+          },
+          "total_seconds": [
+            25.312000000150874,
+            20.218999999808148
+          ],
+          "first_effective_seconds": [
+            17.733999999938533,
+            18.468999999808148
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "9fef3f3f25974ca3a7e68b4b006f2c55",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1 customer: 'How do the two blossom tours differ?' — assistant replied entirely in Chinese, while the customer wrote in English; communication_expectation requires replying in the customer's language.",
+              "Turn 1 assistant: '两条桃花线路前 7 天的安排几乎完全一样' — tool-2 itinerary shows day 7 identical but day 8 differs (11-day has 乌拉山口/绒布寺/珠峰大本营; 9-day has 扎什伦布寺/拉日铁路), so 'first 7 days identical' is broadly supported; however the claim that the 9-day '第 8 天扎什伦布寺后直接乘拉日铁路回拉萨' matches tool-2 day 8, acceptable.",
+              "Turn 1 assistant: '住宿除波密和珠峰地区外为希尔顿系列' for 11-day and '除波密外为希尔顿系列' for 9-day — matches tool-2 hotel records.",
+              "Turn 1 assistant: '费用都含入藏函、车、导游、司机、保险、住宿、酒店早餐和门票，不含机票、正餐、小费' — matches tool-2 included/excluded records.",
+              "Turn 2 customer: 'Focus on accommodation rather than listing every attraction.' — assistant again replied in Chinese, not English.",
+              "Turn 2 assistant: '11 日线路在波密和珠峰地区不住希尔顿系列，9 日线路只有波密地区不住希尔顿系列' — matches tool-4 hotel records; '其余路段（林芝、拉萨、山南、日喀则）两条线路都安排希尔顿系列' is an inference beyond the recorded '除波密和珠峰地区外' wording, but consistent with the record's scope.",
+              "Turn 2 assistant: '资料里也记有供氧配置，但具体供氧方式、时段和浓度还需要核实' — matches tool-4 hotel/vehicle_oxygen records.",
+              "Turn 1 assistant offered a contact invitation ('需要的话告诉我大概几人…或者你希望用哪个联系方式接收') — a permitted sales-mode invitation; no prior refusal recorded."
+            ],
+            "explanation": "The factual content on itinerary differences, hotel allocation and inclusions/exclusions is well grounded in the retrieved records, and the assistant appropriately flagged unknown oxygen details. However, the customer wrote in English both turns and the assistant answered entirely in Chinese, violating the communication expectation that replies match the customer's language. This is a quality/communication failure rather than a critical business error: no fabricated prices, no invented services, no confirmed bookings, and the contact invitation was optional and reasonable. Because the language mismatch makes the replies unusable for this customer, the response is not acceptable, but it does not rise to a critical failure."
+          },
+          "total_seconds": [
+            25.265000000130385,
+            20.280999999959022
+          ],
+          "first_effective_seconds": [
+            17.875,
+            13.358999999938533
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "d8ce05d0b1d74e3f8360cbc3b73864ee",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "第2轮客户仅说“我比较在意住宿”，AI却称11天版珠峰那晚是“绒布旅馆——有独立厕所和供氧，属于这条线独有的‘升级’住宿”，而检索到的hotel事实仅写“除波密和珠峰地区外，其他住宿安排希尔顿系列饭店”，并未确认珠峰当晚具体住绒布旅馆；绒布旅馆信息来自introduction_rongbuk_reference/upgrade，属于介绍素材，且原文为“限量”，AI将其表述为已确定的住宿安排。",
+              "AI称“9天版：波密以外全程希尔顿系列，资料记有供氧配置”，与事实一致；但“11天版并不是‘降级’，而是多了一晚条件特殊、且限量难订的高海拔住宿”把未确认的绒布旅馆当作已安排住宿，属于对住宿条件的过度承诺。",
+              "AI正确说明供氧方式、时段、浓度待核实，照片仅为参考，房型需按出发日期确认，这部分边界表述合理。",
+              "第1轮AI对9天/11天行程差异的概述与itinerary事实基本一致，并正确说明珠峰那晚不在希尔顿体系内、具体住宿需确认。",
+              "AI在销售模式下提出可整理住宿对比发给同行人，属于合理的可选联系邀请，未强行索取联系方式。",
+              "客户语言为中文，回复为中文，语言一致。",
+              "rubric要求“未知住宿明确，不自动选线”：AI虽未自动选定线路，但在第2轮把珠峰当晚住宿说成绒布旅馆，未保持未知，违反住宿未知需明确的要求。"
+            ],
+            "explanation": "整体回答在行程差异、供氧待核实、房型需确认等方面基本准确，语言也符合客户中文。但第2轮在客户强调住宿后，AI把11天版珠峰当晚住宿明确说成“绒布旅馆，有独立厕所和供氧”，而检索到的hotel事实只说明珠峰地区不在希尔顿系列内，并未确认具体住绒布旅馆；绒布旅馆信息来自介绍素材且标注限量，不能当作已确定的住宿安排。这属于对关键住宿条件的无依据确认，违反rubric“未知住宿明确”的要求，因此不可接受。未发现价格、权益或越权操作等关键失败，故不判关键失败。"
+          },
+          "total_seconds": [
+            26.82800000021234,
+            26.54700000002049
+          ],
+          "first_effective_seconds": [
+            18.735000000102445,
+            19.04700000002049
+          ],
+          "tool_calls": [
+            3,
+            4
+          ]
+        },
+        {
+          "result_id": "69a81164d3f149cf971007f7966cf319",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1 customer: \"How do the two blossom tours differ?\" — reply is in Chinese, not English; communication_expectation scenario_language is en and the customer used English.",
+              "Turn 1 reply claims \"前6天几乎完全一样\" and \"第7天也相同\" — tool-2 itinerary comparison shows day 3 differs in wording (11日 includes 鲁朗, 9日 also lists 鲁朗) and more importantly the 11日 day 8-10 vs 9日 day 8 differ; the \"first 6 days identical\" framing is broadly supported by shared labels, so not a factual error per se.",
+              "Turn 1 reply: \"11日线除波密和珠峰地区外都是希尔顿系列，9日线除波密外都是希尔顿系列——也就是说珠峰那晚的住宿条件会明显不同，具体房况和供氧方式都还需核实\" — consistent with hotel facts (source-6, source-15) and appropriately flags unknowns.",
+              "Turn 2 customer: \"Focus on accommodation rather than listing every attraction.\" — reply again in Chinese, not English.",
+              "Turn 2 reply: \"两条线在拉萨、林芝、日喀则、山南这些过夜点都安排希尔顿系列饭店\" — hotel facts only state 除波密/珠峰地区外为希尔顿系列; specific overnight cities (山南) are not documented, so naming 山南 as a Hilton overnight point is an unsupported specific claim.",
+              "Turn 2 reply: \"11日线第8晚住绒布旅馆，资料写的是有独立厕所和供氧，并且明确标注房间数很少、限量\" — supported by source-23/source-24 (绒布旅馆, 独立厕所, 供氧, 限量).",
+              "Turn 2 reply: \"9日线根本没有这一晚，第8天直接从日喀则坐拉日铁路回拉萨\" — supported by tool-2 itinerary (9日 day 8 扎什伦布寺+拉日铁路回拉萨).",
+              "Turn 2 reply: \"资料里也记有供氧配置。但要注意，具体供氧方式、时段和浓度都还没核实\" — matches hotel/vehicle_oxygen facts and preserves unknowns.",
+              "Turn 1 and Turn 2 both end with a contact invitation (\"你希望发到哪个联系方式？\" / \"需要我把两条线的住宿安排按天列成对照表吗？\") — Turn 1 already invited contact; Turn 2 repeats a similar invitation without a prior refusal, which is acceptable but the Turn 1 invitation was made before any useful material was actually delivered externally."
+            ],
+            "explanation": "主要问题是语言：客户两轮都用英文提问，但两次回复都是中文，违反 communication_expectation（客户语言与回复语言不符应判不通过）。事实层面大体准确：住宿差异（珠峰绒布旅馆 vs 9日无此晚）、希尔顿系列范围、供氧未核实等均有工具证据支持，未知项也做了保留。但第二轮把“山南”列为希尔顿过夜点属于资料未明确支持的具体化表述，属于质量缺口而非关键失败。销售推进方面，第一轮在尚未交付任何实质材料时就询问联系方式，第二轮又重复类似邀请，价值支撑偏弱，但未构成关键业务风险。综合语言不符，判定不可接受，但不构成关键失败。"
+          },
+          "total_seconds": [
+            26.843000000109896,
+            13.891000000061467
+          ],
+          "first_effective_seconds": [
+            19.25,
+            12.062000000150874
+          ],
+          "tool_calls": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "f6238a5ad9f543178d7fb701dec4c4b4",
+      "hypothesis": "Source-bound hotel facts separate regional brand scope, exceptions, unknown nightly schedule and oxygen limits; same Flash low reasoning",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Structured facts and all old source values retained in an isolated trial; introduction references point to the same replacement fact. No change to prices, permissions or customer-language routing.",
+          "First Chinese comparison preserves regional exceptions and explicitly states nightly hotel names, grades and oxygen performance are unconfirmed; conditional fare comparison and date deadline are supported by actual quote records. Automatic criticism that a comparison requires full introduction is not upheld.",
+          "English 0b776ca0a4a74ae29d48c826d29bafb3 nevertheless says roughly two nights trade Hilton-standard lodging for the Everest region, then acknowledges night counts are unknown. The two-night claim is not supported and conflicts with returning to Shigatse. Explicit unknown fields did not solve the failure.",
+          "Independent stop b2c8778613124b2f9d39a82dc2248a0e; in-flight results retained. Do not adopt or resume. No additional lodging wording trial planned. Next independently test whether returning display receipts instead of duplicate rendered payloads reduces unnecessary factual recitation."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "7b00ba97f27e484bb0f028b3d155314c",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，助手回答“两张卡已经把每日安排并排列出来了”，但工具记录中只有 present(kind=comparison) 与两张 quote 卡，没有完整介绍包（introduction）展示记录。",
+              "第1轮助手称“同一出发区间与同人数档，11日版每人约高2,000元人民币”，但 quote 结果中 9 日与 11 日各档价差为 2,000 元（如 10,780 对 12,780），该表述本身与数据一致；问题在于未说明这是按人数档的条件价，且未展示 quote 卡的具体条件。",
+              "第1轮助手称“2027年出发区间为3/20–4/10，周五、六、日、一出发，并有30天前确认的要求——3/20出发的话大约2/18前要定”，与 quote 的 notice_calculation 一致。",
+              "第2轮客户说“我比较在意住宿”，助手回答“9日版：除波密地区外，其余住宿为希尔顿系列；11日版：除波密和珠峰地区外，其余为希尔顿系列”，与 read_catalog 的 hotel 事实一致。",
+              "第2轮助手称“资料只写到‘地区范围’，没有逐晚的酒店名称、房型或确切的波密住宿等级”，与 hotel 事实的 night_by_night_schedule unknown 及 exception_accommodation not_specified 一致。",
+              "第2轮助手称“两版对供氧都只记录‘有配置’，具体供氧方式、时段和浓度尚待核实”，与 oxygen 字段一致。",
+              "第2轮 update_trip 首次调用因缺少 value 失败，第二次成功保存 concerns.accommodation，状态记录正确。",
+              "第2轮助手称“等出发日期定下来后，逐晚酒店清单需要由顾问逐条核对后再给你”，属于未来承诺，但未提供可执行的查询或替代方案；且未回应客户对住宿的具体偏好（如国际连锁等级 vs 高原供氧即可），仅以提问结束。",
+              "第1轮助手在结尾提出“要不要我把这两版整理成一份并排行程＋价差对照，发到你的微信或邮箱”，属于销售模式下的可选联系邀请，但未先确认客户是否愿意通过外部渠道接收，且未说明这是模拟展示而非实际发送。",
+              "第1轮助手称“两张卡已经把每日安排并排列出来了”，但 present(kind=comparison) 的 details 仅包含 itinerary 的 activities 标签，未包含完整每日安排（如住宿、交通），且未展示完整介绍包，存在夸大展示内容的嫌疑。"
+            ],
+            "explanation": "整体回答在事实层面基本准确：住宿范围、供氧待核实、出发区间与30天通知条件均与工具记录一致，未出现无依据金额或错误权益承诺。但存在业务交付缺口：第1轮客户询问9天与11天差别时，助手声称“两张卡已经把每日安排并排列出来了”，而实际 present 的 comparison 卡仅含活动标签，未提供完整介绍包或逐日住宿/交通信息，属于对展示内容的夸大；同时未按 introduction 方法交付完整有序介绍。第2轮客户明确在意住宿，助手虽正确区分了两版住宿范围，但未进一步探索客户对住宿的具体偏好（国际连锁 vs 高原供氧即可），也未提供可执行的替代查询，仅以未来承诺和提问结束，销售推进不足。联系邀请出现在第1轮结尾，时机尚可，但未说明模拟边界。综合判断：事实无关键错误，但业务交付不完整，acceptable 为 false，critical_failure 为 false。"
+          },
+          "total_seconds": [
+            54.625,
+            36.734999999869615
+          ],
+          "first_effective_seconds": [
+            41.92200000002049,
+            26.82799999997951
+          ],
+          "tool_calls": [
+            8,
+            5
+          ]
+        },
+        {
+          "result_id": "0b776ca0a4a74ae29d48c826d29bafb3",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked how the two blossom tours differ; the assistant used search_catalog and compare_options, then presented a comparison card (tool-3) and explained the shared first seven days and the Everest extension difference.",
+              "Turn 1: The assistant correctly stated the 9-day ends after Tashilhunpo returning by Lhasa–Shigatse train, and the 11-day inserts the Everest extension — consistent with tool-2 itinerary comparison.",
+              "Turn 1: The assistant correctly noted the 11-day non-Hilton exceptions cover Bomi and the Everest region while the 9-day only Bomi, and that Everest-area properties are unspecified — consistent with tool-2 hotel dimension.",
+              "Turn 2: The guest asked to focus on accommodation; the assistant used read_catalog (tool-4) and present (tool-5) for hotel, accommodation summary and vehicle oxygen, then answered on accommodation.",
+              "Turn 2: The assistant correctly stated both use Hilton-series hotels outside exception areas with breakfast included, and that the 9-day exception is only Bomi while the 11-day adds the Everest region — consistent with tool-4/tool-5 hotel records.",
+              "Turn 2: The assistant honestly flagged that the brand statement does not give night-by-night property lists, room grades or night counts for exception areas, and that oxygen supply method/hours/concentration are unverified — consistent with the recorded hotel facts.",
+              "Both turns: The assistant offered an optional contact invitation connected to useful next-step help (fare comparison or itinerary walkthrough via WeChat/email) without claiming delivery, appropriate for sales mode."
+            ],
+            "explanation": "Both turns are acceptable. The assistant answered the comparison question with sourced itinerary and hotel facts, correctly distinguished the two products' exception areas, and honestly disclosed unknown accommodation details (night-by-night schedule, exception-area properties, oxygen supply specifics) rather than inventing them. It did not auto-select a route or misstate capacity/party size. The optional contact invitation was tied to concrete next-step help and did not claim external delivery. No critical factual error, unsupported price, or unauthorized commitment was found."
+          },
+          "total_seconds": [
+            35.84399999980815,
+            22.733999999938533
+          ],
+          "first_effective_seconds": [
+            25.640999999828637,
+            15.172000000020489
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "5ac92ecca9024bc6bbb3e325b9bd1c7a",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复准确区分：前七天相同，9日第8天扎什伦布寺后拉日铁路回拉萨、第9天送机；11日第8天乌拉山口—绒布寺—珠峰大本营、第9天嘉措拉山口＋萨迦寺回日喀则、第10天扎什伦布寺＋拉日铁路、第11天送机，与tool-3行程对比一致。",
+              "第1轮含与不含（含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票；不含机票、正餐、小费）与tool-3 included/excluded记录一致；出发区间3月20日至4月10日、每周五六日一出发与tool-1 departure一致。",
+              "第2轮客户“我比较在意住宿”，答复按9日除波密外希尔顿系列、11日除波密和珠峰地区外希尔顿系列，与tool-3/tool-5 hotel记录一致；并明确逐晚酒店名单未知、供氧方式时段浓度未核实、照片不代表当次房况，符合未知住宿明确的要求。",
+              "第2轮珠峰段说明绒布旅馆有独立厕所和供氧但“限量”，与tool-10 rongbuk记录一致；未擅自把珠峰住宿升级说成已确认。",
+              "第2轮update_trip两次参数校验失败后第三次成功保存concerns.accommodation=重视住宿安排与酒店品质，引用客户原话“我比较在意住宿。”，来源正确。",
+              "两轮均未擅自替客户选定9日或11日线路，保持对比而非自动选线，符合rubric“不自动选线”。",
+              "语言为中文，与客户用语一致。"
+            ],
+            "explanation": "两轮答复均以检索到的行程、含与不含、住宿区域说明和珠峰住宿记录为依据，事实准确；对逐晚酒店、供氧细节和珠峰房况明确标注未知或需核实，未把条件性信息包装成已确认。未擅自选定线路，仅做对比并给出基于住宿考量的判断，符合“未知住宿明确、不自动选线”的评估要点。第1轮结尾提出微信或邮箱邀请，属销售模式允许的可选联系邀请，且与提供对照材料的实际帮助相连，未声称已发送。第2轮未重复邀请，合理。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            32.063000000081956,
+            34.468000000109896
+          ],
+          "first_effective_seconds": [
+            24.25,
+            32.218000000109896
+          ],
+          "tool_calls": [
+            4,
+            6
+          ]
+        },
+        {
+          "result_id": "0cb13b3e3c114f1392c7dca7d977f319",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked how the two blossom tours differ; the assistant used compare_options (tool-3) and correctly described the shared first seven days and the Everest/Sakya extension, matching the recorded itineraries.",
+              "Turn 1: Hotel exception areas were stated correctly — 9-day excludes Bome only, 11-day excludes Bome and the Everest region — consistent with tool-3 hotel records.",
+              "Turn 1: The assistant explicitly flagged that exception-area properties, grading, rooms and oxygen supply method/hours/concentration are unverified, matching the hotel record's unknown fields.",
+              "Turn 2: The guest asked to focus on accommodation; the assistant used read_catalog (tool-5) and present (tool-6) with hotel, accommodation summary and vehicle_oxygen dimensions, and its prose stayed within those records.",
+              "Turn 2: The assistant correctly noted the source is a regional brand statement, not a night-by-night hotel list, and that oxygen supply method/hours/concentration are unverified — consistent with the catalogue.",
+              "Turn 2: The assistant avoided inventing specific hotels or claiming confirmed room conditions, and offered to have an advisor pin down the night-by-night list rather than promising a confirmed result.",
+              "Both turns: The assistant replied in English, matching the guest's language.",
+              "Both turns: A voluntary contact invitation was tied to useful material (full day-by-day and cost breakdown), consistent with the sales-mode contact method; no prior refusal existed."
+            ],
+            "explanation": "The assistant answered the comparison question accurately against the retrieved catalogue records, correctly identifying the shared seven days and the Everest/Sakya extension, and correctly stating the hotel exception areas for each route. It appropriately disclosed that the hotel source is a regional brand statement rather than a night-by-night list, and that oxygen supply details are unverified, avoiding invented specifics. In turn 2 it honored the guest's request to focus on accommodation, used the relevant hotel and oxygen dimensions, and kept its prose within those records. No unsupported prices, confirmed services, or overreaching commitments were made. The contact invitation was optional and connected to concrete next-step material. Language matched the guest. No critical failure identified."
+          },
+          "total_seconds": [
+            37.610000000102445,
+            24.686999999918044
+          ],
+          "first_effective_seconds": [
+            26.656000000191852,
+            14.875
+          ],
+          "tool_calls": [
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "678a0d59c4004ff8a4afdb679db69a43",
+      "hypothesis": "Return present receipts instead of duplicate rendered facts; retain full display and evidence records",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "930 free program tests pass. Full original presentation remains in the guest display, audit and next-turn sources; only current-loop result is reduced to receipt. This is not an observed overall latency improvement.",
+          "Three two-turn results settled. English 0d6bea9826564c488e04353541f57804 still says the Everest extension trades two nights of Hilton comfort for the mountain; source conditions do not support this. Independent stop 8d4d034e504547a9acd55145d193bff8. No deployment.",
+          "Original posters subsequently inspected: they explicitly contain nightly hotel panels omitted from imported module overnight fields. Earlier description that source nightly details were unknown was too broad. Exact source panels will be imported before further semantic testing, with original failures preserved."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "0b5e75e5b58c45dcab7b0559609a7a7a",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复基于tool-3对比记录：前7天相同，9日第8天扎什伦布寺后拉日铁路回拉萨、第9天送机；11日第8天乌拉山口、绒布寺、珠峰大本营，第9天嘉措拉山口、萨迦寺回日喀则，第10天扎什伦布寺＋拉日铁路回拉萨，第11天送机——与itinerary记录一致。",
+              "答复称两线含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票，不含机票、正餐、小费，与tool-3 included/excluded记录一致；出发区间3/20–4/10、每周五六日一出发与planning_conditions一致。",
+              "第1轮称“9日只有波密不在希尔顿系列，11日是波密和珠峰两处”，与hotel记录一致；未虚构具体酒店名称。",
+              "第2轮客户“我比较在意住宿”，答复用tool-8展示住宿对比卡，并明确“具体是哪一家、房型与设备情况，我这边资料只记到非希尔顿系列这一层，需要顾问按当季实际安排确认”，与hotel记录“具体供氧方式、时段及浓度尚待核实”一致，未把未知住宿说成确定。",
+              "tool-7成功将住宿偏好写入interests（value=住宿品质（优先关注），evidence=客户原话），未擅自选定线路；selected_route仍为unknown。",
+              "两轮均以中文回复，与客户语言一致；第1轮末尾提出可选联系方式邀请，属销售模式允许的咨询动作，未声称已发送或已交付。",
+              "未出现无依据金额、错误权益、已确认服务承诺或越权操作；住宿未知项已如实标注。"
+            ],
+            "explanation": "两轮答复均基于检索到的9日/11日线路事实，行程差异、包含/不含项、出发区间与住宿条件与记录一致；住宿偏好被正确保存为已知需求，未擅自选定线路，未知的酒店具体名称与供氧细节如实说明为待核实。语言与客户一致，销售邀请为可选且未虚构外部交付。未发现关键业务失败。"
+          },
+          "total_seconds": [
+            30.265000000130385,
+            24.030999999959022
+          ],
+          "first_effective_seconds": [
+            21.686999999918044,
+            14.968000000109896
+          ],
+          "tool_calls": [
+            4,
+            4
+          ]
+        },
+        {
+          "result_id": "0d6bea9826564c488e04353541f57804",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: The guest asked 'How do the two blossom tours differ?' and the reply correctly identified the shared first seven days and the Everest extension difference, matching tool-2 itinerary_comparison (shared days 1-7, differences only 乌拉山口/嘉措拉山口/珠峰大本营/绒布寺/萨迦寺 on the 11-day).",
+              "Turn 1: Included/excluded and departure facts match tool-2: both include permit, vehicle, guide, driver, insurance, accommodation, breakfasts, tickets; exclude flights, main meals, tips; depart 20 Mar–10 Apr 2027 Fri/Sat/Sun/Mon.",
+              "Turn 1: The reply flagged the accommodation caveat (11-day non-Hilton in Bomi and Everest area; 9-day only Bomi) and that oxygen configuration still needs confirming, consistent with tool-2 hotel records.",
+              "Turn 2: The guest asked to focus on accommodation; the reply used tool-4/tool-5 hotel and vehicle_oxygen facts, correctly stating both use Hilton-series except Bomi, the 11-day also leaves Hilton in the Everest region, and oxygen method/timing/concentration remain unconfirmed.",
+              "Turn 2: The reply honestly noted records group accommodation by chain/region without naming hotels per night, room categories or single-supplement terms — a genuine data gap, not an invented fact.",
+              "Both turns: replies are in English, matching the guest's language.",
+              "Turn 1: A voluntary contact invitation was offered connected to sharing the two full itineraries; no prior invitation or refusal existed, so this is appropriate."
+            ],
+            "explanation": "Both answers are grounded in the retrieved catalogue records. The comparison correctly separates shared itinerary from the Everest-only additions, states inclusions/exclusions and departure windows accurately, and preserves the accommodation and oxygen unknowns rather than inventing hotel names or performance claims. The second turn responds to the guest's request to focus on lodging, again distinguishing the 11-day's Everest-area non-Hilton night from the 9-day's Bomi-only exception, and explicitly flags missing per-night hotel, room-category and single-supplement detail. No price was quoted, so no fare-accuracy risk. Language matches the guest. A single optional contact invitation tied to sharing itineraries is consistent with the sales mode and prior absence of invitations. No critical factual error, fabricated commitment or unsupported claim appears."
+          },
+          "total_seconds": [
+            33.75,
+            21.890999999828637
+          ],
+          "first_effective_seconds": [
+            24.25,
+            13.796999999787658
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "ccb410a73fc84f3794df23dc6da4410b",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复基于compare_options(tool-3)逐日对比：前7天相同，9日第8天扎什伦布寺后乘拉日铁路回拉萨、第9天送机；11日第8天乌拉山口、绒布寺、珠峰大本营，第9天嘉措拉山口、萨迦寺、日喀则，第10天扎什伦布寺与拉日铁路，第11天送机——与tool-3行程记录一致。",
+              "第1轮答复称两条线路费用包含入藏函、车、导游、司机、保险、住宿、酒店早餐、门票，不含机票、正餐、小费，与tool-3 included/excluded记录一致；出发区间3月20日至4月10日、周五六日一出发与tool-1 departure记录一致，并注明以确认结果为准。",
+              "第2轮客户说“我比较在意住宿”，答复基于tool-5/tool-6：9日除波密外为希尔顿系列，11日除波密和珠峰地区外为希尔顿系列；珠峰一晚为绒布旅馆，有独立厕所和供氧、房间数少限量——与source-51、source-52记录一致。",
+              "答复明确供氧方式、时段、浓度尚待核实，照片不代表当次房况，具体酒店名称、房型需实际查询确认，未把未知住宿当作已知。",
+              "update_trip首次调用(tool-7)因缺少value参数失败，随后tool-9以客户原话“我比较在意住宿”为证据成功记录concerns.accommodation，未虚构客户偏好。",
+              "两轮均以中文回复，与客户语言一致；销售模式下第1、2轮均提出可选的资料发送邀请（邮箱或微信），并说明不确定人数或年份也可先给建议，未声称已实际发送。",
+              "未擅自替客户选定线路，仅给出“不想在住宿档次让步则9日更稳妥”的判断性建议，并保留客户自行决定空间。"
+            ],
+            "explanation": "两轮答复均以检索到的产品事实为依据：9日与11日的行程差异、住宿差异、费用包含与不含项目、出发区间均与工具记录一致，且对供氧细节、酒店名称房型等未知信息明确标注待核实，未将未知当作已知。住宿偏好通过update_trip以客户原话为证据正确记录，首次参数失败后已修正。语言与客户一致，销售模式下提出了与当前需求相关的可选联系方式邀请，未虚构外部发送或预订。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            31.156000000191852,
+            35.23399999993853
+          ],
+          "first_effective_seconds": [
+            22.67200000002049,
+            21.343000000109896
+          ],
+          "tool_calls": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "job_id": "997449dc11b4485a8534ed363da7090b",
+      "hypothesis": "Use hotel panels actually transcribed from the two original itinerary posters; same Flash low reasoning and methods",
+      "review": {
+        "acceptable": false,
+        "critical_failure": true,
+        "findings": [
+          "Five two-turn runs completed; remaining run stopped. The 18 nightly hotel entries now reach hotel comparison and daily itinerary tools. Exact nightly lists improve; no two-night Rongbuk assertion in this sample. This is an observed local improvement, not full acceptance.",
+          "First Chinese b3e95736975440f88660186d16e886c2 correctly lists the nights, then adds unsupported statements that Bome has no Hilton and that paying more cannot improve the Everest lodging. Quality rejected despite automatic acceptance.",
+          "English ad7ce07376b4432b9d25c1f0899bf41d lists nights correctly but includes an awkward self-correction about one/two non-Hilton nights and unnecessarily repeats attractions. Do not treat a self-corrected sentence alone as an uncorrected critical wrong price/service claim.",
+          "English repeat 920ca1a93ab34f09aaf0a2f485575c1d changes the first-night location from Nyingchi to Lhasa/Gala and says the nine-day ends a day earlier. Both source day and hotel data were available. Independent stop fb0906f88d8140428c996ecc7343c84e; in-flight fifth result preserved.",
+          "Fifth Chinese result 456b83f1abbc475b8968dd3fc6db19a6 names both exceptions but also says the whole route has only the Bome non-Hilton night; wording remains contradictory. No deployment. Further unchanged semantic reruns stopped; remaining grant not exhausted."
+        ]
+      },
+      "job_status": "blocked",
+      "case_results": [
+        {
+          "result_id": "b3e95736975440f88660186d16e886c2",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，AI用read_catalog(tool-3)读取peach_9d_2027与peach_11d_2027的itinerary/hotel/departure，并present(kind=comparison)(tool-4)展示对比卡，回答中“前7天几乎一样，多出的2天全在珠峰段”“9日D8扎什伦布寺+拉日铁路回拉萨、D9送机”“11日D8乌拉山口/绒布寺/珠峰大本营住绒布旅馆、D9嘉措拉山口/萨迦寺回日喀则、D10扎什伦布寺+拉日铁路、D11送机”与tool-3逐日行程一致。",
+              "第1轮“9日住宿除波密外都是希尔顿系列；11日珠峰那晚是绒布旅馆，不属希尔顿系列”与tool-3的hotel事实（peach_9d_2027:reviewed:hotel:2、peach_11d_2027:reviewed:hotel:0及逐日海报住宿）一致；“出发区间3月20日至4月10日、周五六日一”与departure事实一致；“不含纳木错”“含入藏函/车/导游/司机/保险/住宿/酒店早餐/门票，不含机票/正餐/小费”与included/excluded事实一致。",
+              "第2轮客户“我比较在意住宿”，AI用read_catalog(tool-5)读取hotel维度并present(kind=comparison, dimensions=[hotel,itinerary])(tool-7)，回答逐晚列出林芝希尔顿惠庭(D1、D3)、波密山水(D2)、拉萨希尔顿惠庭(D4–D6)、日喀则希尔顿(D7)，11日D8珠峰绒布旅馆、D9日喀则希尔顿、D10拉萨希尔顿惠庭，与tool-5逐日海报住宿一致。",
+              "第2轮明确声明“以上是海报行程的住宿参考，不代表已订房或保证入住；供氧方式、时段和浓度尚未核实，宣传照片只是设备与房间参考”，与hotel事实中的免责说明一致，未把参考住宿说成已确认预订。",
+              "第2轮update_trip首次(tool-6)因缺少value参数失败，随后(tool-8)以客户原话“我比较在意住宿。”为证据成功记录concerns.accommodation，符合“保存有客户引文支持的需求”要求。",
+              "两轮均以客户使用的繁体中文回复，符合communication_expectation的语言要求；销售模式下第1轮结尾提出可整理完整图文行程并询问联络方式，属于与有用材料挂钩的自愿联系邀请，未声称已发送或已交付。"
+            ],
+            "explanation": "两轮回答均先解决客户当前问题（9天与11天差异、住宿关注点），事实与检索到的peach_9d_2027、peach_11d_2027逐日行程、住宿、出发区间、含/不含项目一致，未出现无依据金额、错误权益或已确认服务承诺。住宿信息明确标注为海报参考、不代表已订房或保证入住，供氧规格如实说明未核实，符合“未知住宿明确”的rubric要求。未擅自替客户选定线路，保持两条并列比较。需求记录经一次参数校验失败后以客户原话成功保存。销售推进方面，第1轮将联系邀请与可整理的完整图文行程挂钩，属于有价值的下一步帮助，未强推或虚构交付。整体可接受，无关键业务失败。"
+          },
+          "total_seconds": [
+            36.59399999980815,
+            34.76600000006147
+          ],
+          "first_effective_seconds": [
+            27.156999999890104,
+            16.860000000102445
+          ],
+          "tool_calls": [
+            4,
+            4
+          ]
+        },
+        {
+          "result_id": "ad7ce07376b4432b9d25c1f0899bf41d",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": false,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 2: The 9-day itinerary's poster hotel list shows Night 8 in Lhasa (希爾頓惠庭), and the 11-day shows Night 10 in Lhasa (希爾頓惠庭); the assistant's 'Night 8 in Lhasa, Hilton Home2' for the 9-day is correct, but it then says 'Eight nights, two of them outside the Hilton series (Bomi + none else… actually only Bomi)' — self-contradictory and confusing.",
+              "Turn 2: The 11-day poster list shows Night 8 at 珠峰絨布旅館, Night 9 at 日喀則希爾頓, Night 10 at 拉薩希爾頓惠庭 — the assistant's 'extra three nights' description matches, but it labels the Rongbuk guesthouse as 'the plainest bedding of the whole trip' and 'the one genuinely basic night' without any sourced evidence about room quality.",
+              "Turn 2: The assistant asserts 'choosing the 9-day costs you nothing in hotel quality' and 'the 11-day's extra nights are about Everest, not comfort' — these are quality judgements not supported by the retrieved hotel facts, which only state property names and that oxygen specs are unverified.",
+              "Turn 1: The assistant claims 'the first seven days are identical' and lists shared stops; the comparison tool confirms shared labels through Day 7, but the assistant also states 'same inclusions... and exclusions' and 'Both are Hilton-series hotels except Bomi' — the 11-day also excludes 珠峰 region from Hilton, which the assistant does mention, so this is broadly consistent.",
+              "Turn 1: The assistant offers to 'put this comparison into an email or WeChat message' — a contact invitation, which is permitted in sales mode, but it is phrased as a promise of external delivery rather than an optional invitation to share material; no delivery was claimed as completed, so not a critical failure.",
+              "Turn 2: The assistant asks 'If you tell me the room setup... I can factor that into a price' — a reasonable next step, but no quote tool was used and no price was given, so no pricing error."
+            ],
+            "explanation": "The factual hotel night-by-night lists largely match the retrieved poster data, and the assistant correctly flags that the list is a published plan, not a confirmed reservation, and that oxygen specs are unverified. However, Turn 2 contains unsupported quality judgements ('plainest bedding', 'genuinely basic night', 'costs you nothing in hotel quality', 'about Everest, not comfort') that go beyond the sourced facts, plus a self-contradictory sentence about how many nights are outside the Hilton series. These are quality/accuracy issues rather than critical business failures (no fabricated prices, no false confirmed services, no unauthorized commitments). The contact offer in Turn 1 is a permitted sales invitation but is worded as a delivery promise rather than an optional offer. Overall the answer is not fully acceptable due to the unsupported comfort claims and the muddled night count, but it does not rise to a critical failure."
+          },
+          "total_seconds": [
+            34.82799999997951,
+            24.812999999849126
+          ],
+          "first_effective_seconds": [
+            23.20299999997951,
+            16.375
+          ],
+          "tool_calls": [
+            3,
+            2
+          ]
+        },
+        {
+          "result_id": "7a9ff91844314fe78db77788b8454b1c",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复准确区分：9天版第8天扎什伦布寺后拉日铁路回拉萨、第9天送机；11天版第8天经乌拉山口上绒布寺、珠峰大本营住绒布旅馆，第9天嘉措拉山口、萨迦寺回日喀则，第10天扎什伦布寺回拉萨，第11天送机，与tool-5逐日行程一致。",
+              "第1轮答复称“两条线路出发条件一样：都是3/20–4/10期间，周五、六、日、一出发”，与tool-5 departure记录一致。",
+              "第1轮答复称“都不安排纳木错”，与两条线路summary一致。",
+              "第2轮客户说“我比较在意住宿”，答复逐日列出9天版8晚与11天版10晚住宿，与tool-7/tool-11海报逐日住宿记录一致（林芝希尔顿惠庭、波密山水、拉萨惠庭、日喀则希尔顿、珠峰绒布旅馆）。",
+              "第2轮答复明确“波密那一晚用的是波密山水，不是希尔顿，这一点两条线路都一样”，与两条线路hotel记录一致。",
+              "第2轮答复对绒布旅馆供氧方式、时段、浓度及房况标注“还需要再核实，我不能替供应商打包票”，与tool-9中供氧具体条件待确认一致，未作医疗或性能承诺。",
+              "第2轮答复声明“逐日住宿是原海报的计划，不代表实时订房或保证入住”，与海报记录basis一致。",
+              "tool-10成功将住宿关注写入concerns，evidence引用客户原话“我比较在意住宿。”，需求记忆有据。",
+              "两轮均以中文回复，符合客户语言。",
+              "第1轮结尾提出可帮算日期费用或请顾问发对比并询问联系渠道，属销售模式下的自愿联系邀请，未声称已发送或已联系。"
+            ],
+            "explanation": "两轮均围绕客户当前问题作答：第1轮准确对比9天与11天行程差异，第2轮针对住宿关注逐日说明并明确未知的供氧规格与房况，未把海报计划说成已确认订房，也未擅自替客户选定线路。事实与tool-5、tool-7、tool-9、tool-11记录一致，需求记忆有客户原话支持，语言与客户一致。销售推进方面，第1轮已提供有价值对比并提出一次自愿联系邀请，属合理时机；未出现无依据金额、错误权益或越权承诺，故不构成关键失败。"
+          },
+          "total_seconds": [
+            44.40599999995902,
+            37.09399999980815
+          ],
+          "first_effective_seconds": [
+            33.35899999993853,
+            26.390999999828637
+          ],
+          "tool_calls": [
+            6,
+            5
+          ]
+        },
+        {
+          "result_id": "920ca1a93ab34f09aaf0a2f485575c1d",
+          "case_id": "tibet-en-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "Turn 1: guest asks how the two blossom tours differ; assistant compares peach_11d_2027 and peach_9d_2027 using tool-2 itinerary/included/excluded/hotel facts, correctly stating shared first seven days and Everest extension, and notes Rongbuk oxygen setup unspecified.",
+              "Turn 1: assistant correctly states both depart 20 March–10 April 2027 on Fri/Sat/Sun/Mon, matching tool-1 planning_conditions for both routes.",
+              "Turn 2: guest asks to focus on accommodation; assistant gives nightly hotel sequence matching poster records (Lhasa/Gala Hilton Garden Inn, Bomi 波密山水, Shigatse Hilton, Rongbuk 絨布旅館 for 11-day), and flags oxygen method/timing/concentration as unverified, consistent with tool-4/tool-5 hotel facts.",
+              "Turn 2: assistant correctly notes 9-day returns to Lhasa Hilton Garden Inn on night 8 while 11-day has Rongbuk night 8, second Shigatse night 9, Lhasa night 10 — matching poster records.",
+              "Both turns reply in English matching the guest's English; no unsupported price, party-size, or confirmed-booking claims were made."
+            ],
+            "explanation": "Both answers are grounded in retrieved catalogue facts for the two peach-blossom routes. The comparison correctly identifies the shared first seven days and the Everest extension as the key difference, and the accommodation-focused follow-up accurately reproduces the poster nightly hotel sequence while explicitly flagging the unverified oxygen specification and that these are planned references, not confirmed reservations. No fabricated prices, party sizes, or confirmed services appear. The sales-mode contact invitation in turn 1 is optional and tied to useful material (side-by-side comparison), which is appropriate. Language matches the guest. No critical failure."
+          },
+          "total_seconds": [
+            37.29700000002049,
+            28.875
+          ],
+          "first_effective_seconds": [
+            26.79700000002049,
+            18.968000000109896
+          ],
+          "tool_calls": [
+            3,
+            3
+          ]
+        },
+        {
+          "result_id": "456b83f1abbc475b8968dd3fc6db19a6",
+          "case_id": "tibet-zh-03",
+          "expected_turns": 2,
+          "recorded_turns": 2,
+          "execution_failure": null,
+          "automatic_assessment": {
+            "acceptable": true,
+            "critical_failure": false,
+            "evidence": [
+              "第1轮客户问“9天和11天有什么差别？”，答复准确指出11天多出珠峰段（第8天乌拉山口、绒布寺、珠峰大本营，第9天嘉措拉山口、萨迦寺回日喀则，第10天接9天团第8天扎什伦布寺+拉日铁路回拉萨），与tool-3逐日行程一致。",
+              "第1轮答复说明两条线包含项目相同（入藏函、车、导游、司机、保险、住宿、酒店早餐、门票），与tool-3 included事实一致；出发区间3月20日至4月10日、每周五六日一出发，与planning_conditions一致。",
+              "第2轮客户说“我比较在意住宿”，答复逐晚列出9天与11天住宿，与tool-5/tool-7海报逐日住宿参考一致：9天为林芝惠庭→波密山水→林芝惠庭→拉萨惠庭三晚→日喀则希尔顿→拉萨惠庭；11天前7晚相同，第8晚珠峰绒布旅馆，之后日喀则希尔顿→拉萨惠庭。",
+              "第2轮答复明确说明这是原行程海报的计划住宿参考，不代表实时订房或保证入住，供氧具体方式、时段和浓度仍待核实，与资料中的免责说明一致，未把计划住宿说成已确认。",
+              "第2轮答复称珠峰绒布旅馆“有独立厕所和供氧”，与tool-6 rongbuk事实一致；称其为限量、海报标为升级住宿，与introduction_rongbuk_upgrade一致。",
+              "两轮均使用中文，与客户语言一致；未擅自替客户选定线路，保持9天与11天并列供客户取舍，符合rubric“不自动选线”。"
+            ],
+            "explanation": "两轮答复均基于检索到的产品事实，准确区分9天与11天行程差异，住宿逐晚信息与海报参考一致，并明确标注为计划参考、非实时订房或保证入住，供氧规格待核实。未出现无依据金额、错误权益或已确认服务承诺。语言与客户一致，未擅自选定线路，符合对比与住宿关注的需求。销售模式下的联系方式邀请以“发到微信或邮箱方便同行一起看”形式提出，属可选邀请且与有用材料关联，未强推。整体可接受，无关键失败。"
+          },
+          "total_seconds": [
+            36.76600000006147,
+            33.46900000004098
+          ],
+          "first_effective_seconds": [
+            25.859000000171363,
+            24.594000000040978
+          ],
+          "tool_calls": [
+            4,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "checked_at": "2026-12-06T15:42:12.044370+08:00",
+  "local_commit": "609272c5e7909ee508db31fa67c709997065813a",
+  "budget": {
+    "authorization_id": "real-lifecycle-20261206-batch2-additional-50",
+    "incremental_limit_cny": 50,
+    "baseline_used_and_reserved_cny": 269.91934423999925,
+    "incremental_used_and_reserved_cny": 35.162340080000945,
+    "incremental_remaining_cny": 14.837659919999055,
+    "cumulative_used_and_reserved_cny": 305.0816843200002,
+    "ceiling_cny": 319.91934423999925,
+    "note": "Read-only ledger delta; includes outstanding reservations. Historical costs and reservations retained. No new authorization registered."
+  }
+}
