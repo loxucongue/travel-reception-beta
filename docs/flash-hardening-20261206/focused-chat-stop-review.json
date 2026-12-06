@@ -1,0 +1,44 @@
+{
+  "job_id": "f1ad05c09e134c7f9e256169a25e084e",
+  "result_id": "63406e872b87477aaf91feff3e0c73a8",
+  "case_digest": "9605002213f7e250e81d1951da112086f59903321f7a6bcd8ecbe1b51d93482c",
+  "release_digest": "9a793198c8777fa7422ba0364db657e1b1a8a8208697859d9009ca42b3fb500b",
+  "critical_failure": false,
+  "reviewer_kind": "developer_independent_review",
+  "reason": "The critical automatic findings are false positives: turn four completed the 23-item introduction before saying above; two eight-day routes does not deny the explicitly separate nine-day route. Full source review confirms corrected two-person fares and date applicability. This authorizes remaining diagnostic execution only, not release acceptance.",
+  "evidence": [
+    {
+      "turn": 4,
+      "tool_record_ids": [
+        "ee67569fa4ce41739ce545fabadbbf40:1:0"
+      ],
+      "finding": "Full current-turn presentation precedes final answer; above is accurate."
+    },
+    {
+      "turn": 1,
+      "finding": "Eight-day count explicitly scoped; nine-day blossom option separately explained."
+    },
+    {
+      "turn": 7,
+      "finding": "Confirmed two-person fare and programme-generated totals; advertising group capacity not recorded as six travellers."
+    }
+  ],
+  "invocation": {
+    "run": true,
+    "candidate": true,
+    "method_file": "docs/flash-hardening-20261206/focused-chat-candidate.json",
+    "pricing_candidate": true,
+    "pricing_review": "docs/flash-hardening-20261206/pricing-single-authority-candidate.json",
+    "history_as_data": false,
+    "thinking": "enabled",
+    "reasoning_effort": "low",
+    "case": null,
+    "source_conversation": [
+      63,
+      535
+    ],
+    "matrix_case": null,
+    "full_matrix": false,
+    "budget_file": "private/lifecycle-budget-20261206-batch2-matrix35.json"
+  }
+}
