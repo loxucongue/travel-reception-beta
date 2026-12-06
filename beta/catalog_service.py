@@ -295,9 +295,9 @@ class CatalogService:
                     {option['id']:option['dimensions']['itinerary'] for option in result})
                     if 'itinerary' in dimensions else None}
 
-    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), supplements=None):
+    def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), supplements=None, party_bounds=None):
         result=self._quote(product_id,departure,party_size,children,group_type,departure_window,
-                           verified_acknowledgements=verified_acknowledgements)
+                           verified_acknowledgements=verified_acknowledgements,party_bounds=party_bounds)
         # A completed lookup with no applicable offer is not a price band or
         # dated fare. Keep the gaps and acknowledgement path, but describe the
         # actual calculation outcome rather than merely the query shape.
@@ -311,12 +311,12 @@ class CatalogService:
                 result,supplements,product_id,departure,departure_window,party_size,self.today)}
         return result
 
-    def _quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=()):
+    def _quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), party_bounds=None):
         if product_id not in self.entities: return {'status': 'insufficient_data', 'missing': ['approved_product']}
         if party_size is None or children is None or group_type is None:
             from beta.conditional_quotes import conditional_quotes
             return conditional_quotes(self, product_id, departure, party_size, children,
-                                      group_type, departure_window, verified_acknowledgements)
+                                      group_type, departure_window, verified_acknowledgements,party_bounds)
         if type(party_size) is not int or type(children) is not int or party_size < 1 or not 0 <= children <= party_size:
             raise ValueError('Actual party size and child count required')
         if group_type not in ('shared', 'private', 'custom'): raise ValueError('Unknown group type')

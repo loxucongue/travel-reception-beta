@@ -245,7 +245,7 @@ def schemas(enabled):
              'parameters':CONTRACTS[name][0].model_json_schema()}} for name in enabled]
 
 
-def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_acknowledgements=()):
+def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_acknowledgements=(), party_bounds=None):
     args = CONTRACTS[name][0].model_validate(arguments).model_dump()
     if name not in snapshot['config']['tools']: return {'status':'not_applicable','reason':'capability_disabled'}
     from beta.scoped_rules import permission_denied
@@ -294,7 +294,7 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
         # conversation executor can supply source-validated tokens.
         args.pop('acknowledgements')
         args.pop('query_scope')
-        return {**service.quote(**args,verified_acknowledgements=verified_acknowledgements),'source_as_of':service.today.isoformat()}
+        return {**service.quote(**args,verified_acknowledgements=verified_acknowledgements,party_bounds=party_bounds),'source_as_of':service.today.isoformat()}
     readers={'search_catalog':service.search,'read_catalog':service.read,
              'compare_options':service.compare,'quote':service.quote}
     if name not in readers:raise ValueError('Not a pure read capability')

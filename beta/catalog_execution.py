@@ -105,7 +105,8 @@ class CatalogExecutor:
                 tokens=validate_acknowledgements(db,session,self.snapshot,effective) if effective['acknowledgements'] else ()
                 # This read depends on preceding customer updates. Never prefetch
                 # it against an older party or trust a caller-prepared result.
-                result={**read_call(self.snapshot,name,effective,mode=session.payload['mode'],verified_acknowledgements=tokens),
+                result={**read_call(self.snapshot,name,effective,mode=session.payload['mode'],verified_acknowledgements=tokens,
+                                   party_bounds=party_context.get('party_bounds')),
                         'party_context':party_context,
                         'effective_query':CONTRACTS['quote'][0].model_validate(effective).model_dump(mode='json')}
         elif name in PURE_READS:

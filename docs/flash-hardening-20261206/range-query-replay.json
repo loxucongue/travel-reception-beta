@@ -1,0 +1,69 @@
+{
+  "source_result": "e60ba38e0e5549b1a0b09281e9eafd5c",
+  "source_turn": 2,
+  "query": {
+    "product_id": "tibet_linzhi_8d",
+    "query_scope": "current_trip"
+  },
+  "bounds": {
+    "min": 2,
+    "max": 3
+  },
+  "before_bands": 24,
+  "after_bands": 8,
+  "before_chars": 91184,
+  "after_chars": 39104,
+  "retained": [
+    [
+      "tibet_linzhi_8d:band-0-2027-0-0:party-2",
+      "8280",
+      2,
+      2
+    ],
+    [
+      "tibet_linzhi_8d:band-0-2027-1-0:party-2",
+      "8280",
+      2,
+      2
+    ],
+    [
+      "tibet_linzhi_8d:band-1-2027-0-0:party-2",
+      "9580",
+      2,
+      2
+    ],
+    [
+      "tibet_linzhi_8d:band-2-2027-0-0:party-2",
+      "9980",
+      2,
+      2
+    ],
+    [
+      "tibet_linzhi_8d:band-0-2027-0-0:party-3",
+      "8280",
+      3,
+      3
+    ],
+    [
+      "tibet_linzhi_8d:band-0-2027-1-0:party-3",
+      "8280",
+      3,
+      3
+    ],
+    [
+      "tibet_linzhi_8d:band-1-2027-0-0:party-3",
+      "9580",
+      3,
+      3
+    ],
+    [
+      "tibet_linzhi_8d:band-2-2027-0-0:party-3",
+      "9980",
+      3,
+      3
+    ]
+  ],
+  "customer_total_computed": false,
+  "semantic_acceptance": false,
+  "paid_calls": 0
+}

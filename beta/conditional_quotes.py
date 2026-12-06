@@ -3,7 +3,9 @@ from copy import deepcopy
 
 
 def conditional_quotes(service, product_id, departure, party_size, children,
-                       group_type, departure_window, acknowledgements):
+                       group_type, departure_window, acknowledgements, party_bounds=None):
+    from beta.domain import CountRange
+    bounds=CountRange.model_validate(party_bounds).model_dump() if party_bounds else {}
     if party_size is not None and (type(party_size) is not int or party_size < 1):
         raise ValueError('Invalid party size')
     if children is not None and (type(children) is not int or children < 0 or
@@ -19,8 +21,10 @@ def conditional_quotes(service, product_id, departure, party_size, children,
     for price in prices.values():
         if price.party_min is None or price.party_max is None: continue
         if group_type is not None and price.group_type != group_type: continue
-        count = party_size if party_size is not None else max(price.party_min, children or 0, 1)
-        if not price.party_min <= count <= price.party_max: continue
+        lower=max(price.party_min, children or 0, bounds.get('min') or 1)
+        upper=min(price.party_max, bounds.get('max') or price.party_max)
+        count = party_size if party_size is not None else lower
+        if not lower <= count <= upper: continue
         probes.add((count, children if children is not None else 0, price.group_type))
     offers = {}; references = {}; gaps = set(); gap_details = {}; prerequisites = {}; base = {}; inapplicable = []
     for count, child_count, group in sorted(probes):
@@ -36,6 +40,9 @@ def conditional_quotes(service, product_id, departure, party_size, children,
         for key, target in [('offers', offers), ('references', references)]:
             for offer in result.get(key, []):
                 price = prices[offer['offer_id']]
+                if ((bounds.get('min') is not None and price.party_max < bounds['min']) or
+                        (bounds.get('max') is not None and price.party_min > bounds['max'])):
+                    continue
                 view = deepcopy(offer)
                 # The band's unit amount is usable conditionally; a chosen
                 # probe count and computed total are not this guest's needs.
@@ -66,6 +73,7 @@ def conditional_quotes(service, product_id, departure, party_size, children,
             'quote_kind': 'conditional_price_bands', 'offers': [], 'references': [],
             'conditional_offers': list(offers.values()), 'conditional_references': list(references.values()),
             'unresolved_customer_inputs': missing_inputs,
+            'query_party_bounds':bounds or None,
             'missing': missing,
             'missing_details':[gap_details[key] for key in missing if key in gap_details],
             'customer_prerequisites': list(prerequisites.values()), 'inapplicable': inapplicable,

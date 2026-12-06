@@ -40,6 +40,24 @@ def test_current_quote_uses_recorded_children_even_when_call_omits_them(family):
         assert saved['result']['party_context']['evidence']['children'][0]['source_id']=='family'
 
 
+def test_known_range_is_query_scope_not_a_selected_size_and_reference_stays_available(family):
+    with family[0]() as db:
+        put(db,'message',{'role':'user','content':'Seven or eight people.'},owner='session',id='bounds-source')
+        db.commit()
+    execute(family,'update_trip',{'field':'party_size','value':{'min':7,'max':8},
+        'state':'known','source_id':'bounds-source','quote':'Seven or eight people.'},'range')
+    result=price(family)
+    assert result['quote_kind']=='unpriced'
+    assert result['effective_query']['party_size'] is None
+    assert result['party_context']['party_bounds']=={'min':7,'max':8}
+    assert result['party_context']['evidence']['party_bounds'][0]['source_id']=='bounds-source'
+    reference=price(family,'reference',query_scope='reference',party_size=2,children=0)
+    assert reference['references'] and not reference['party_context'].get('party_bounds')
+    execute(family,'update_trip',{'field':'party_size','value':{'min':7,'max':8},
+        'state':'inferred','source_id':'bounds-source','quote':'Seven or eight people.'},'inferred-range')
+    assert price(family,'unknown')['conditional_references']
+
+
 @pytest.mark.parametrize('arguments',[{'children':0},{'party_size':2},{'party_size':3,'children':0}])
 def test_current_quote_cannot_silently_replace_recorded_counts(family,arguments):
     record(family,{'adults':2,'children':1})

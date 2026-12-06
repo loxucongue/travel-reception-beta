@@ -65,6 +65,9 @@ def bind_quote_party(trip, arguments):
             'retryable':True,'state_changed':False,'fields':mismatches,'known_counts':counts,
             'correction':'For current_trip, save explicit customer counts with update_trip first, then omit count arguments or match those records. Omitted known counts are supplied automatically. For an intentionally different example use query_scope=reference and explain its separate conditions; that does not price this party.'}
     args.update(counts)
+    if bounds:
+        sources['party_bounds']=size.get('evidence',[])
     return args,{'query_scope':'current_trip','customer_pricing':True,'bound_counts':counts,'evidence':sources,
+        'party_bounds':bounds or None,
         'unknown_counts':[key for key in ('party_size','children') if key not in counts],
         'meaning':'Numeric inputs come from recorded known customer needs. Unknown counts remain unknown. Customer interpretation is still model work; this binding does not establish fare applicability or booking.'},None

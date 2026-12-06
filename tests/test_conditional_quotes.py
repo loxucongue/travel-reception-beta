@@ -14,6 +14,33 @@ def call(g, **changes):
     return CatalogService(g, today=date(2026, 12, 5)).quote(**args)
 
 
+def test_recorded_range_filters_bands_without_choosing_a_customer_count():
+    g=graph()
+    template=g.prices[0]
+    g.prices=[template.model_copy(update={'id':f'p{n}','party_min':n,'party_max':n},deep=True)
+              for n in range(1,7)]
+    g.entities[0].offer_ids=[p.id for p in g.prices]
+    original=deepcopy(g.model_dump(mode='json'))
+    result=call(g,party_bounds={'min':2,'max':3})
+    assert {v['offer_id'] for v in result['conditional_references']}=={'p2','p3'}
+    assert result['query_party_bounds']=={'min':2,'max':3}
+    assert result['customer_total_computed'] is False
+    assert all('scenario_total' not in v for v in result['conditional_references'])
+    assert 'party_size' in result['unresolved_customer_inputs']
+    assert g.model_dump(mode='json')==original
+
+
+def test_range_intersection_preserves_original_band_conditions_and_open_bounds():
+    g=graph()
+    for bounds in ({'min':3},{'max':3}):
+        result=call(g,party_bounds=bounds)
+        assert len(result['conditional_references'])==1
+        condition=result['conditional_references'][0]['applies_when']
+        assert condition['party_min']==2 and condition['party_max']==6
+    assert call(g,party_bounds={'min':7})['quote_kind']=='unpriced'
+    assert call(g,party_bounds={'min':2,'max':3},children=1)['quote_kind']=='unpriced'
+
+
 def test_unknown_customer_inputs_return_scoped_bands_not_invented_totals():
     g = graph(); original = deepcopy(g.model_dump(mode='json'))
     result = call(g)
