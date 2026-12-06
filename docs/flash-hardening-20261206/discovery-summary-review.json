@@ -1,0 +1,214 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "basis": "Nine migrated summaries were empty. Reuse exact approved source facts in existing summary field, preserving exceptions, without adding factual assertions or reception branches. Source hashes prevent silently carrying stale summaries into changed data.",
+  "source_release_digest": "c48c67cbe9956bd6833c639e2250d6910dbd10592f8f9bce660ca2234001e77a",
+  "items": [
+    {
+      "product_id": "peach_11d_2027",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "route.11.overview-1",
+          "sha256": "e67a8a53cba7736a1c99cb690a73b3d77608c1e8df47e2a437aaa2601cd40bf3"
+        },
+        {
+          "id": "route.11.scope-0",
+          "sha256": "cf9bfd89a7acf86b1895e49724e76c135da029ccc05f1e24f1dfcde77528c09c"
+        },
+        {
+          "id": "peach_11d_2027:reviewed:hotel:0",
+          "sha256": "8b6ea2da3233af0177c8c42dbd318f0e4bc12afe302c01db9594605371e352b0"
+        },
+        {
+          "id": "peach_11d_2027.long_drive_rest-0",
+          "sha256": "5e40bc8b801f0c907a0ccc2128e2f1d460ffa1d40e653b0d08eee9df8752a6ce"
+        }
+      ]
+    },
+    {
+      "product_id": "peach_9d_2027",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "route.9.overview-2",
+          "sha256": "59fe2b927f875a655e0b34d86140db6b9c3b9dcf4ce54125989f54e5f682d694"
+        },
+        {
+          "id": "route.9.scope-0",
+          "sha256": "594189b5d20a1816df3d28a205d2ad46b3b434149774970fa39564270c315499"
+        },
+        {
+          "id": "peach_9d_2027:reviewed:hotel:2",
+          "sha256": "aeef585cbeef5dd93c001cc8a3260c96fe6046d0120af84afe27180f8502d430"
+        },
+        {
+          "id": "peach_9d_2027.long_drive_rest-0",
+          "sha256": "e11ecaba87e4d0d03fe57a51bf22845a5af9b7556f426da92b31b7b6a7b4827f"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_essence_8d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "tibet_essence_8d.scope-0",
+          "sha256": "52836e8fa44c6f81707c996ecc048d804daa244c2c7bede388bd71ab692a5255"
+        },
+        {
+          "id": "tibet_essence_8d.hotel-0",
+          "sha256": "f6506ee91e1ebbc377fd2f9456574098bda29bbda4a67df7be9abc5235c209ac"
+        },
+        {
+          "id": "tibet_essence_8d.hotel-1",
+          "sha256": "a584d5bdfca0fc982215dc0ce76eec7465cb5cf1fea322177808ee881571cddd"
+        },
+        {
+          "id": "tibet_essence_8d.hotel-2",
+          "sha256": "78308d36f275b4a75bbc8e160b50fd3f94cd9443943eeb8a6dded9c430f36a44"
+        },
+        {
+          "id": "tibet_essence_8d.long_drive_rest-0",
+          "sha256": "f7f9ff0e7f88bb7a616d7ada0100cfa4f597c947232b7727eee3a042d2ea2bce"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_linzhi_8d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "tibet_linzhi_8d-intro-itinerary_overview",
+          "sha256": "116cf940f95880cc19707b588f0f4a0a24b6739ab7748de7fe23f88eff8a5a8f"
+        },
+        {
+          "id": "tibet_linzhi_8d.hotel-0",
+          "sha256": "2fafaf16c3c3d98c4867d4d6b06b3cde71bc5de41dd99c7533b40d263854a28c"
+        },
+        {
+          "id": "tibet_linzhi_8d.hotel-1",
+          "sha256": "3d67b40266d0cd2115ff17764e852d086d860b6ae161595553a7b30ecebdf204"
+        },
+        {
+          "id": "tibet_linzhi_8d.hotel-2",
+          "sha256": "3dd45acf2fcaed1704195e246461f5ff4ed30711752c4f46d986c9420901d86d"
+        },
+        {
+          "id": "tibet_linzhi_8d.long_drive_rest-0",
+          "sha256": "3ce1c699c510af4431e4045e00bc0c45ef29eaa63de21bf4f5e7bdc8f5042b2f"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_overview_10d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "tibet_overview_10d.scope-0",
+          "sha256": "1bc168f337d4dfd8df42ce0a595c1d5b0c123f901fa978f7d78fe286d1acabd5"
+        },
+        {
+          "id": "tibet_overview_10d.hotel-0",
+          "sha256": "dc697c2e5f7e76131e61a37e602ec34e36c7745d9e055226fc5922d59b4a7407"
+        },
+        {
+          "id": "tibet_overview_10d.hotel-1",
+          "sha256": "1fd3599181194f769515147888a5f835226e26b83ad297445c2b47f8b6c8d005"
+        },
+        {
+          "id": "tibet_overview_10d.hotel-2",
+          "sha256": "0ace3e760770316f8425a49256baf7b4cd0e3a6e858a0eb9b8ef00f4d2de3d82"
+        },
+        {
+          "id": "tibet_overview_10d.long_drive_rest-0",
+          "sha256": "a4c85047371fcf395bd55fec9506c1ce6fb2785c8aa38586df6c41c7df91fd0e"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_winter_8d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "tibet_winter_8d.itinerary-0",
+          "sha256": "66f2dbaeb3cf76cd167c189cc2fcaadc3460fba09993353f2378dd6995ca6cd8"
+        },
+        {
+          "id": "tibet_winter_8d.hotel-0",
+          "sha256": "d363745141423077b21948d706617ab93804a983fa625d15bc3e9709e532318d"
+        },
+        {
+          "id": "tibet_winter_8d.long_drive_rest-0",
+          "sha256": "5c7223e19dfc3517c8b315b224d9d7e9f2b6c776821f89484ab72f87aa05fd9f"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "tibet_ali_15d.itinerary_overview-0",
+          "sha256": "9d12735f49e6c528b55b164b18e5a11bce6588280e884b003490996b98c75e76"
+        },
+        {
+          "id": "tibet_ali_15d.holy_lakes-0",
+          "sha256": "c3019f0fc7f4eeb1c2a70cef3e8d33b45fd687374371840ab31f9cf9d8b3b599"
+        },
+        {
+          "id": "tibet_ali_15d.holy_lakes-1",
+          "sha256": "972076d4ed6d99b47652797458fb71463baa1457def11d4f914b33c6dd0a03a9"
+        },
+        {
+          "id": "tibet_ali_15d.kora-0",
+          "sha256": "1d27d63eacb1dc2ca8641a0e221f20dd0a3de0a854802c01e0d7ef260e9afb3b"
+        },
+        {
+          "id": "tibet_ali_15d:reviewed:accommodation:complete",
+          "sha256": "b2d6a0e7cbe6a26c1d9ff63d0b77f9c7119deb88cd557f2d7ee4314fa2f8b4ba"
+        }
+      ]
+    },
+    {
+      "product_id": "beijing_micro_5d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "beijing_micro_5d.intro_1-0",
+          "sha256": "6ad54c9f451e7ad1ea015169496442fd24dfdd942098c093dce78923d8b83093"
+        },
+        {
+          "id": "beijing_micro_5d.intro_3-0",
+          "sha256": "7ff2a627ab0afc8ba50f37389b344d821029daf26a254abe7f2731cd270b2deb"
+        },
+        {
+          "id": "beijing_micro_5d.intro_4-0",
+          "sha256": "3ce8f46e03ad5b62ead10fa4055a5e48be653bd2bb2f2f2586f50e65ff3afbf1"
+        },
+        {
+          "id": "beijing_micro_5d.intro_5-0",
+          "sha256": "8b0b935944508351683dec78287726db98d91de2a2662a071e4635c63c2f218e"
+        },
+        {
+          "id": "beijing_micro_5d.intro_6-0",
+          "sha256": "30f281dd70dc7d4873843d5484ca0ae0b1132a5f123601aeef30591f2bfb22cd"
+        },
+        {
+          "id": "beijing_micro_5d.intro_7-0",
+          "sha256": "97aa56cfb6a79c05fd64a7ffd0b149dd178e5b4c84ee7b52eef1b689ae0081d0"
+        }
+      ]
+    },
+    {
+      "product_id": "yunnan_tw_8d",
+      "expected_summary": "",
+      "facts": [
+        {
+          "id": "yunnan_tw_8d.daily_itinerary-0",
+          "sha256": "cc3ee95c381bd62fdf0e8b7a0e140a590b222687f3fc2b26a495972cf375e220"
+        }
+      ]
+    }
+  ]
+}

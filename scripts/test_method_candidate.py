@@ -52,6 +52,10 @@ async def main(args):
             from scripts.lifecycle_price_rules import apply_content_review
             review_path = args.pricing_review.resolve()
             manifest['pricing_content_candidate'] = apply_content_review(graph, json.loads(review_path.read_text(encoding='utf8')))
+        if getattr(args,'discovery_summary',None):
+            from scripts.discovery_summary_review import apply_discovery_summaries
+            manifest['discovery_summaries']=apply_discovery_summaries(graph,
+                json.loads(args.discovery_summary.read_text(encoding='utf8')))
         return graph, manifest
 
     def configuration(name):
@@ -70,6 +74,8 @@ async def main(args):
         paths = [Path(__file__), path, source_path, ROOT / 'scripts/test_bundle_scope.py',
                  args.pricing_review.resolve(),
                  ROOT / 'scripts/history_context_candidate.py']
+        if getattr(args,'discovery_summary',None):
+            paths.extend([args.discovery_summary.resolve(),ROOT/'scripts/discovery_summary_review.py'])
         files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
         return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
                 'history_as_data': args.history_as_data,
@@ -110,6 +116,7 @@ if __name__ == '__main__':
     parser.add_argument('--pricing-candidate', action='store_true')
     parser.add_argument('--pricing-review', type=Path, default=ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json')
     parser.add_argument('--history-as-data', action='store_true', help='Isolated prior-dialogue representation experiment; no default runtime change')
+    parser.add_argument('--discovery-summary',type=Path,help='Reviewed exact public facts for existing summary field; trial data only')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
     parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')
     parser.add_argument('--case', action='append')
