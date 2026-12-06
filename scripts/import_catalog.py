@@ -15,7 +15,9 @@ def run():
     if not os.environ.get('DATABASE_URL'):
         raise ValueError('Explicit Beta DATABASE_URL required')
     _,sessions=factory()
-    source=Path(os.environ.get('BETA_CATALOG',str(ROOT/'seed/tibet-v2/catalog.json')))
+    if not os.environ.get('BETA_CATALOG'):
+        raise ValueError('Explicit BETA_CATALOG required: legacy 1.0 catalogue retired on 2026-12-06')
+    source=Path(os.environ['BETA_CATALOG'])
     with sessions() as db:
         actor=db.scalar(select(Record).where(Record.kind=='user',Record.payload['role'].as_string()=='admin'))
         if not actor:
