@@ -1,0 +1,170 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "review_method": "Visual inspection of original itinerary poster hotel panels. Same generic importer as peach review; no paid evaluation of these additions. Ratings/oxygen statements preserved only as source quotation, not independently verified specs.",
+  "products": [
+    {
+      "product_id": "tibet_linzhi_8d",
+      "material_id": "tibet_linzhi_8d_itinerary",
+      "sha256": "ea80d39c1be477b3d72a406da9f369793b52ba12e999852ff55cbd4a60dae7d3",
+      "fact_id": "tibet_linzhi_8d:poster-nightly-hotel:20261206",
+      "overnights": [
+        {
+          "module_id": "tibet_linzhi_8d-day-1",
+          "pointer": "DAY 01 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓花園",
+          "source_text": "宿林芝希爾頓花園 供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-2",
+          "pointer": "DAY 02 right-side hotel panel",
+          "place": "林芝",
+          "property": "希爾頓花園",
+          "source_text": "宿林芝希爾頓花園 供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-3",
+          "pointer": "DAY 03 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "宿拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-4",
+          "pointer": "DAY 04 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "宿拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-5",
+          "pointer": "DAY 05 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "宿拉薩希爾頓惠庭 供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-6",
+          "pointer": "DAY 06 right-side hotel panel",
+          "place": "日喀則",
+          "property": "希爾頓",
+          "source_text": "宿日喀則五星 希爾頓供氧酒店"
+        },
+        {
+          "module_id": "tibet_linzhi_8d-day-7",
+          "pointer": "DAY 07 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "宿拉薩希爾頓惠庭 供氧酒店"
+        }
+      ]
+    },
+    {
+      "product_id": "tibet_ali_15d",
+      "material_id": "ali15_map",
+      "sha256": "377943850f882d1e0e9e56ffe9de90f107589ab0dde4c669a7c35f6db4956dac",
+      "fact_id": "tibet_ali_15d:poster-nightly-hotel:20261206",
+      "overnights": [
+        {
+          "module_id": "tibet_ali_15d-day-1",
+          "pointer": "DAY 01 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "希爾頓惠庭 拉薩供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-2",
+          "pointer": "DAY 02 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "希爾頓惠庭 拉薩供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-3",
+          "pointer": "DAY 03 right-side hotel panel",
+          "place": "日喀則",
+          "property": "希爾頓",
+          "source_text": "五星希爾頓 日喀則供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-4",
+          "pointer": "DAY 04 right-side hotel panel",
+          "place": "珠峰",
+          "property": "絨布旅館",
+          "source_text": "絨布旅館 珠峰供氧旅館"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-5",
+          "pointer": "DAY 05 right-side hotel panel",
+          "place": "薩嘎",
+          "property": "木林森",
+          "source_text": "木林森 薩嘎供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-6",
+          "pointer": "DAY 06 right-side hotel panel",
+          "place": "塔欽",
+          "property": "Kailas 萬豪國際",
+          "source_text": "Kailas 萬豪國際 塔欽供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-7",
+          "pointer": "DAY 07 right-side hotel panel",
+          "place": "轉山",
+          "property": "止熱寺多人間",
+          "source_text": "止熱寺多人間 轉山無供氧"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-8",
+          "pointer": "DAY 08 right-side hotel panel",
+          "place": "塔欽",
+          "property": "Kailas 萬豪國際酒店",
+          "source_text": "Kailas 萬豪國際酒店 塔欽供氧旅館"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-10",
+          "pointer": "DAY 10 right-side hotel panel",
+          "place": "獅泉河",
+          "property": "維也納國際",
+          "source_text": "維也納國際 獅泉河・房內製氧機"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-11",
+          "pointer": "DAY 11 right-side hotel panel",
+          "place": "改則",
+          "property": "全季",
+          "source_text": "全季 改則三鑽供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-12",
+          "pointer": "DAY 12 right-side hotel panel",
+          "place": "文布南村",
+          "property": "那倉卓姆",
+          "source_text": "那倉卓姆"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-13",
+          "pointer": "DAY 13 right-side hotel panel",
+          "place": "班戈",
+          "property": "星際星空",
+          "source_text": "星際星空 班戈供氧酒店"
+        },
+        {
+          "module_id": "tibet_ali_15d-day-14",
+          "pointer": "DAY 14 right-side hotel panel",
+          "place": "拉薩",
+          "property": "希爾頓惠庭",
+          "source_text": "希爾頓惠庭 拉薩供氧酒店"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "product_id": "tibet_ali_15d",
+      "pointer": "DAY 09 hotel name",
+      "reason": "Name not confidently transcribed from this image; no new hotel claim. Existing raw source retained."
+    }
+  ]
+}

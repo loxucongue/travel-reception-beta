@@ -53,3 +53,17 @@ def test_changed_sources_or_cross_scope_cannot_be_silently_overwritten(source, c
     before = graph.model_dump(mode='json')
     with pytest.raises(ValueError): apply_material_facts(graph, review, 'private/material-blobs')
     assert graph.model_dump(mode='json') == before
+
+
+def test_additional_posters_use_same_importer_without_filling_unread_or_departure_days(source):
+    graph, _ = source
+    review = json.loads(Path('docs/flash-hardening-20261206/additional-poster-lodging-review.json').read_text(encoding='utf8'))
+    candidate, decisions = apply_material_facts(graph, review, 'private/material-blobs')
+    modules = {e.id: e for e in candidate.entities}
+    assert sum(len(d['module_changes']) for d in decisions) == 20
+    assert modules['tibet_linzhi_8d-day-1'].overnight.value['property'] == '希爾頓花園'
+    assert modules['tibet_linzhi_8d-day-8'].overnight.state == 'unknown'
+    assert modules['tibet_ali_15d-day-7'].overnight.value['property'] == '止熱寺多人間'
+    assert modules['tibet_ali_15d-day-9'].overnight.state == 'unknown'
+    assert modules['tibet_ali_15d-day-15'].overnight.state == 'unknown'
+    assert candidate.prices == graph.prices
