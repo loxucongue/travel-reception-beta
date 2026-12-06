@@ -37,6 +37,18 @@ def test_unknown_constraints_retained_and_preferences_not_required():
     assert result['matches'][0]['unknown_constraints'] == ['english_guide']
 
 
+def test_named_theme_ranks_ahead_of_general_service_caveat():
+    generic=entity(id='general')
+    generic.facts=[CatalogFact(id='caveat',key='operations',value='Winter access needs confirmation',
+                             evidence=[E],status='approved',audience='customer')]
+    seasonal=entity(id='seasonal')
+    seasonal.names={'en':'Winter landscapes'}
+    catalog=CatalogService(Catalog(entities=[generic,seasonal]))
+    result=catalog.search('winter', ['route'], [], {}, {}, limit=1)
+    assert result['matches'][0]['entity']['id']=='seasonal'
+    assert result['coverage']['has_more_ranked_candidates']
+
+
 def test_search_coverage_distinguishes_exhaustion_from_truncation_and_hidden_data():
     products=[entity(id='a'),entity(id='b'),entity(id='c')]
     hidden=entity(id='pending');hidden.status='imported'

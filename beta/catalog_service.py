@@ -111,8 +111,14 @@ class CatalogService:
                     unknown.append(key); ambiguous.append(key)
                 elif not same_value(values[0],expected): conflicts.append(key)
             if conflicts: continue
-            searchable = json.dumps([entity['names'], entity['aliases'], entity['themes'], entity['summary'], {key:[f['value'] for f in items] for key,items in facts.items()}], ensure_ascii=False).casefold()
-            lexical = sum(token in searchable for token in query_terms)
+            # A named product/theme is stronger discovery evidence than a word
+            # buried in general service conditions. This ranks data, not intent:
+            # no destination-specific keywords or suitability decisions here.
+            headings = json.dumps([entity['names'], entity['aliases'], entity['themes']], ensure_ascii=False).casefold()
+            summary = entity['summary'].casefold()
+            body = json.dumps({key:[f['value'] for f in items] for key,items in facts.items()}, ensure_ascii=False).casefold()
+            lexical = sum(4 if token in headings else 2 if token in summary else 1 if token in body else 0
+                          for token in query_terms)
             preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],

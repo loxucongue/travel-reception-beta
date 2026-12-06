@@ -1,0 +1,376 @@
+{
+  "counts": {
+    "source_files": 4,
+    "source_sections": 48,
+    "image_occurrences": 663,
+    "unique_images": 505,
+    "trial_usable_images": 160,
+    "routes": 20,
+    "entities": 395,
+    "reference_prices": 3,
+    "entity_statuses": {
+      "approved": 306,
+      "imported": 89
+    },
+    "entity_types": {
+      "destination": 3,
+      "route": 20,
+      "module": 125,
+      "experience": 76,
+      "knowledge": 171
+    }
+  },
+  "runs": [
+    {
+      "name": "test-run",
+      "job_id": "0eb9ced29ba94219a18b8f3b337a0581",
+      "digest": "5ecf8446e96b9b3601e6ee9a2f9ff0e5e5e3195ba115f53e5c2065e0309f1a0f",
+      "status": "completed",
+      "cases": 8,
+      "turns": 25,
+      "model_acceptable": 7,
+      "model_critical": 0,
+      "cost_and_reserve": 2.805133
+    },
+    {
+      "name": "retest-run",
+      "job_id": "2d1f9d0a695b44fda6e73e1696df9d10",
+      "digest": "6f96a14d1c82202f4ed389ac52007c9a78d33666062160d56011f504be38ab8f",
+      "status": "completed",
+      "cases": 2,
+      "turns": 7,
+      "model_acceptable": 1,
+      "model_critical": 1,
+      "cost_and_reserve": 0.775834
+    },
+    {
+      "name": "final-targeted-run",
+      "job_id": "4551087c187d43d1a880ae77221c9c4f",
+      "digest": "e1a905fe0b2d2b50de5bc87497793aec53ca582434191198d55e16f7d5d2d4fd",
+      "status": "completed",
+      "cases": 2,
+      "turns": 6,
+      "model_acceptable": 1,
+      "model_critical": 1,
+      "cost_and_reserve": 0.734231
+    },
+    {
+      "name": "final-suite-run",
+      "job_id": "fd32d55e357743b2a0b57d66d2f47eac",
+      "digest": "e46db3ecc40055b02787a26ace606f2ad674bd7d876d268fed2d016b903071d9",
+      "status": "completed",
+      "cases": 8,
+      "turns": 25,
+      "model_acceptable": 6,
+      "model_critical": 0,
+      "cost_and_reserve": 2.767226
+    },
+    {
+      "name": "asset-final-run",
+      "job_id": "b78c516388554d5eb98d2aac741db40d",
+      "digest": "3b1aa6c75ea96fc116c780b62bac7f1d6f94d4b029f96fa74b155f1b3bf1f7d5",
+      "status": "completed",
+      "cases": 3,
+      "turns": 9,
+      "model_acceptable": 3,
+      "model_critical": 0,
+      "cost_and_reserve": 0.667121
+    },
+    {
+      "name": "source-final-run",
+      "job_id": "c27171d2bf984632ba2f976dceedd095",
+      "digest": "31d539286886f912c3bfcc07daa534f24c60ab8aafc7c6f05557dfa87b4bebe1",
+      "status": "completed",
+      "cases": 3,
+      "turns": 10,
+      "model_acceptable": 3,
+      "model_critical": 0,
+      "cost_and_reserve": 1.060337
+    },
+    {
+      "name": "calendar-retest-run",
+      "job_id": "bf97fd6784694b799ddc92103f6569d1",
+      "digest": "17e04ee197053e99efac50840e8a784a7f9257b47e72ba532a3ce5237025d964",
+      "status": "completed",
+      "cases": 1,
+      "turns": 3,
+      "model_acceptable": 1,
+      "model_critical": 0,
+      "cost_and_reserve": 0.266811
+    },
+    {
+      "name": "planning-final-run",
+      "job_id": "ac747642cb474e568aed6bf15650d7ae",
+      "digest": "c87e0dd35b62812f1c406d7be3e6807bfbd98673dddd4cbcd37d2848f98e97a1",
+      "status": "completed",
+      "cases": 1,
+      "turns": 3,
+      "model_acceptable": 1,
+      "model_critical": 0,
+      "cost_and_reserve": 0.394402
+    }
+  ],
+  "manual_review": {
+    "status": "11个独立多轮场景及复测已逐例开发复核。日历查询和北京接待至少两项仍不达标，其他个别无依据推断需继续优化；未达到全线效果发布门槛。",
+    "findings": [
+      {
+        "issue": "冬游查询未找到实际冬游产品",
+        "result": "通用检索排序提高名称/别名权重；两次多轮复测已能找到中英文W8并解释上冰待确认。"
+      },
+      {
+        "issue": "网页缩略图替代了实际原图",
+        "result": "江南17张介绍图全部关联同编号ZIP原件；后端505张预览接口均验证。"
+      },
+      {
+        "issue": "中英文B8同名但不同日程",
+        "result": "独立产品与来源，补齐对照。最新整轮语言切换未再把更换回复语言直接等同换团。"
+      },
+      {
+        "issue": "业务FAQ与酒店表供氧描述冲突",
+        "result": "投影采用酒店表，原FAQ保留来源，避免两套有效答案。具体酒店问答回放已能区分有氧/无氧。"
+      },
+      {
+        "issue": "澳洲新州秋假被错当9—10月并写入客户记忆",
+        "result": "首轮将澳洲秋假误写9—10月；复测记忆改为保留未定的原假期名称，但仍未查实际假期条目就判断冲突。开发复核仍判失败，自动评分两次漏报。"
+      },
+      {
+        "issue": "模型评分误判和漏判",
+        "result": "自动判北京未推进，但原回复实际已有顾问确认清单及邀联；同时漏判假期错误。不使用自动通过率替代开发逐例复核。"
+      },
+      {
+        "issue": "介绍、拒联及价格边界",
+        "result": "完整江南30项介绍可执行；参考价与儿童/8人另核价分开，明确拒联后继续平台内咨询。"
+      },
+      {
+        "issue": "比较中的无依据推断",
+        "result": "B8日程投影纠正后，最新复测能区分已知B8逐日和未知E10逐日。其他场景仍有无法依据现有报价表实现的核价措辞，列入后续效果优化。"
+      },
+      {
+        "issue": "北京、江南多日组合的归属",
+        "result": "已拆成独立参考模块及逐日子模块，住宿与交通分开。北京3天回放已读取正确组合；后续又补齐源文明确标注的组合图片关联，8项导入测试通过。"
+      },
+      {
+        "issue": "北京接待仍未达到业务效果",
+        "result": "仍会把未核价的组合说成可直接算费用区间，输出内部字段，邀联承接不足；还出现对长辈乘滑道过度乐观的建议。开发复核未通过，不能按评分器acceptable=true放行（评分解释本身也与true矛盾）。"
+      }
+    ]
+  },
+  "cost_and_reserve_this_task": 9.471095,
+  "batch_remaining_including_reserves": 5.366565,
+  "installation": [
+    {
+      "status": "created",
+      "catalog_id": "catalog-747cba4b83ed9106736971502434297a3fdcdeb2",
+      "draft_id": "draft-747cba4b83ed9106736971502434297a3fdcdeb2",
+      "business_approved": false,
+      "trial_release_id": "business-trial-3dc43f5eec6b45dcaf6bcce0d510316e",
+      "database": "E:\\ai_code\\travel-reception-beta\\data\\beta.db",
+      "backup": "E:\\ai_code\\travel-reception-beta\\private\\business-html-20261206\\backups\\beta.db",
+      "ledger_and_accounts_unchanged": true,
+      "published": false
+    },
+    {
+      "status": "created",
+      "catalog_id": "catalog-747cba4b83ed9106736971502434297a3fdcdeb2",
+      "draft_id": "draft-747cba4b83ed9106736971502434297a3fdcdeb2",
+      "business_approved": false,
+      "trial_release_id": "business-trial-3dc43f5eec6b45dcaf6bcce0d510316e",
+      "database": "E:\\ai_code\\travel-reception-beta\\private\\tibet-ui-preview.db",
+      "backup": "E:\\ai_code\\travel-reception-beta\\private\\business-html-20261206\\backups\\tibet-ui-preview.db",
+      "ledger_and_accounts_unchanged": true,
+      "published": false
+    }
+  ],
+  "remote_deployment": "not_performed",
+  "source_hashes": [
+    {
+      "id": "1",
+      "name": "上蘇杭 _ CITS中國國旅環球-China2Go.html",
+      "sha256": "bca76ff385177dbdc63a3834b2082a89a777f484d299e4fd8584db1b2b1d8651",
+      "bytes": 1677196,
+      "title": "AI 2.0・上海蘇杭＋烏鎮5天微包團・台灣版",
+      "text_chars": 26235,
+      "sections": [
+        "1-s1",
+        "1-s2",
+        "1-s3",
+        "1-s4",
+        "1-s5",
+        "1-s6",
+        "1-s7",
+        "1-s8",
+        "1-s9",
+        "1-s10",
+        "1-s11",
+        "1-s12",
+        "1-s13",
+        "1-s14"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "China北京更新增加２．０知識 _ CITS中國國旅環球-China2Go.html",
+      "sha256": "43d1a67026384d7b720f2b6a6f86cc3d49484eac5f104efcde4c82d5ee45e205",
+      "bytes": 1175417,
+      "title": "北京・AI 2.0 新增段落（台灣版）",
+      "text_chars": 8522,
+      "sections": [
+        "2-s1",
+        "2-s2",
+        "2-s3",
+        "2-s4"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "英文澳洲2.0.html",
+      "sha256": "9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38",
+      "bytes": 1863415,
+      "title": "西藏・英文版（外賓行程，自由回答）",
+      "text_chars": 130758,
+      "sections": [
+        "3-s1",
+        "3-s2",
+        "3-s3",
+        "3-s4",
+        "3-s5",
+        "3-s6",
+        "3-s7",
+        "3-s8",
+        "3-s9",
+        "3-s10",
+        "3-s11",
+        "3-s12",
+        "3-s13",
+        "3-s14",
+        "3-s15",
+        "3-s16",
+        "3-s17",
+        "3-s18",
+        "3-s19",
+        "3-s20",
+        "3-s21",
+        "3-s22"
+      ]
+    },
+    {
+      "id": "4",
+      "name": "中文 _ CITS中國國旅環球-China2Go.html",
+      "sha256": "f38969837b26f9a4bc44d261dad68d45c3c2d548be07f7de948057a7a96ace64",
+      "bytes": 789499,
+      "title": "澳洲中文 2.0（西藏）",
+      "text_chars": 10424,
+      "sections": [
+        "4-s1",
+        "4-s2",
+        "4-s3",
+        "4-s4",
+        "4-s5",
+        "4-s6",
+        "4-s7",
+        "4-s8"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "issue": "英文外宾产品与中文地图不同",
+      "resolution": "分别保留12条英文线路与6条澳洲中文线路，不按天数或B8名称合并。"
+    },
+    {
+      "issue": "北京基础报价/酒店、澳洲中文旧版价格/权益/介绍流程未重给",
+      "resolution": "仅导入本次确有的新增内容及海报。缺项保持未知；无旧库回填。"
+    },
+    {
+      "issue": "江南表未注明年份，8人以上公式标内部",
+      "resolution": "2–7人仅作有条件参考价；内部公式不进入对客知识，节假日/儿童/定制另核价。"
+    },
+    {
+      "issue": "每句必须问问题、固定第5次交接、沉默第3天改英文",
+      "resolution": "保留源要求待业务审核；候选按宪法采用上下文判断，未添加关键词拦截或自动换服务模式。"
+    },
+    {
+      "issue": "资料声称平台卡/文件发不出去",
+      "resolution": "未证实渠道故障不说此理由；以实际可提供的行程、比较和顾问帮助邀请。"
+    },
+    {
+      "issue": "年龄75岁边界、签证、航班和假期时间敏感",
+      "resolution": "按业务参考口径说明并由顾问核实，未导入为官方法律或精确实时航班；健康不做保证。"
+    },
+    {
+      "issue": "氧气宣传与具体酒店表冲突",
+      "resolution": "酒店按具体设备取证，不宣传整车等同医学氧舱，不承诺防止高反。"
+    },
+    {
+      "issue": "旧FAQ称拉萨香格里拉弥散供氧，酒店表写房间制氧机",
+      "resolution": "开发候选采用具体酒店表，替换FAQ投影；原文和差异保留，不能两套冲突答案同时供模型使用。"
+    },
+    {
+      "issue": "英文车队7～15座与FAQ统一9座2025新车不一致",
+      "resolution": "保留人数与车型需确认，不承诺所有英文产品统一新车；具体车辆另核实。"
+    },
+    {
+      "issue": "A10中英海报D4/D5不同",
+      "resolution": "本次中文日程采用简体海报；英文A10地图保留未启用，不能绑定英文E10产品。"
+    },
+    {
+      "issue": "江南黄山宏村图片缺少",
+      "resolution": "保留无图知识，不用其他景点图片冒充。"
+    },
+    {
+      "issue": "深圳延伸图片标注待补",
+      "resolution": "源文档明确空缺，不虚构深圳图片；扩展介绍保留来源待审核。"
+    },
+    {
+      "issue": "全程无自费与可代订额外体验并存",
+      "resolution": "标准包含与可选加购分开，代订服务不等于代订项目免费。"
+    }
+  ],
+  "verification": {
+    "initial_full_regression": {
+      "passed": 948
+    },
+    "post_search_change_full_regression": {
+      "passed": 949,
+      "failed": 1,
+      "failure": "新增测试夹具漏设customer可见性，已修正；业务代码未绕过校验"
+    },
+    "corrected_targeted_regression": {
+      "passed": 40
+    },
+    "catalog_asset_review_regression": {
+      "passed": 48
+    },
+    "latest_data_catalog_regression": {
+      "passed": 33
+    },
+    "frontend_build": "passed",
+    "asset_http": {
+      "catalog_id": "catalog-9499f951ff11cf984d2b76079301cb69b0da02fa",
+      "checked": 505,
+      "failed": [],
+      "authenticated": true
+    },
+    "browser": {
+      "login": "passed",
+      "catalog_selection": "passed",
+      "jiangnan_image_decode": {
+        "checked": 38,
+        "loaded": 38,
+        "poster_pixels": [
+          800,
+          1200
+        ]
+      },
+      "production_server": "not_changed"
+    },
+    "full_40_case_acceptance": "not_run",
+    "thirty_minute_load_observation": "not_run",
+    "final_targeted_regression": {
+      "passed": 49
+    },
+    "final_image_binding_tests": {
+      "passed": 8
+    }
+  }
+}
