@@ -10,7 +10,7 @@ from beta.catalog_release import default_configuration,compile_catalog_release
 from beta.catalog_runtime import reception, prompt
 
 
-@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3'])
+@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3', 'scoped-methods-v5'])
 def test_changed_execution_contract_requires_recompile(old_contract):
     import pytest
     from beta.catalog_release import release_tool_contracts

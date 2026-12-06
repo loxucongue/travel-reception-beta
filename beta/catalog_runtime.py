@@ -15,6 +15,7 @@ from beta.context import source_context, consultation_state, introduction_contex
 from beta.evidence_projection import compact_evidence, reference_configured_rules, compact_tool_history
 from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
+from beta.presentation_context import model_tool_result
 
 
 def product_method_context(snapshot, mode, context):
@@ -405,7 +406,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 db.commit()
                                 return
                             db.commit()
-                        model_result=reference_configured_rules(result,configured_rules)
+                        # The presentation/trace above retain the complete rendered
+                        # content. The next model round gets the committed receipt,
+                        # not another copy of everything the guest has just seen.
+                        model_result=reference_configured_rules(
+                            model_tool_result(call['name'],parsed.get(i,{}),result),configured_rules)
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:
