@@ -56,6 +56,10 @@ async def main(args):
             from scripts.discovery_summary_review import apply_discovery_summaries
             manifest['discovery_summaries']=apply_discovery_summaries(graph,
                 json.loads(args.discovery_summary.read_text(encoding='utf8')))
+        if getattr(args,'fact_structure',None):
+            from scripts.lifecycle_claim_review import apply_claim_review
+            graph,decisions=apply_claim_review(graph,json.loads(args.fact_structure.read_text(encoding='utf8')))
+            manifest['fact_structure_review']=decisions
         return graph, manifest
 
     def configuration(name):
@@ -76,6 +80,8 @@ async def main(args):
                  ROOT / 'scripts/history_context_candidate.py']
         if getattr(args,'discovery_summary',None):
             paths.extend([args.discovery_summary.resolve(),ROOT/'scripts/discovery_summary_review.py'])
+        if getattr(args,'fact_structure',None):
+            paths.extend([args.fact_structure.resolve(),ROOT/'scripts/lifecycle_claim_review.py'])
         files = {**base['files'], **{p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
         return {'files': files, 'method_candidate': args.candidate, 'pricing_candidate': args.pricing_candidate,
                 'history_as_data': args.history_as_data,
@@ -117,6 +123,7 @@ if __name__ == '__main__':
     parser.add_argument('--pricing-review', type=Path, default=ROOT / 'docs/flash-hardening-20261206/pricing-content-review.json')
     parser.add_argument('--history-as-data', action='store_true', help='Isolated prior-dialogue representation experiment; no default runtime change')
     parser.add_argument('--discovery-summary',type=Path,help='Reviewed exact public facts for existing summary field; trial data only')
+    parser.add_argument('--fact-structure',type=Path,help='Source-hashed trial fact representation; does not change reception logic')
     parser.add_argument('--thinking', choices=['disabled','enabled'], default='disabled')
     parser.add_argument('--reasoning-effort', choices=['low','high'], default='low')
     parser.add_argument('--case', action='append')

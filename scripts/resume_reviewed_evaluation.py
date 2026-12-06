@@ -78,6 +78,7 @@ async def main(path):
     for key in ('method_file', 'pricing_review', 'budget_file'):
         args[key] = ROOT / args[key]
     if args.get('discovery_summary'):args['discovery_summary']=ROOT/args['discovery_summary']
+    if args.get('fact_structure'):args['fact_structure']=ROOT/args['fact_structure']
     try:
         runner.run = resume
         await candidate_runner.main(argparse.Namespace(**args))

@@ -32,13 +32,19 @@ def apply_claim_review(graph, review):
             if (source.status!='approved' or source.audience!='customer' or
                 not isinstance(source.value,str) or fingerprint(source.model_dump(mode='json'))!=expected['sha256']):
                 raise ValueError('Reviewed claim source changed')
-        if not row['value'].strip() or not row['reason'].strip():raise ValueError('Review needs content and rationale')
+        value=row['value']
+        if (not isinstance(value,(str,dict)) or not value or
+                isinstance(value,str) and not value.strip() or not row['reason'].strip()):
+            raise ValueError('Review needs content and rationale')
+        # Catalogue facts already support JSON values. This is an explicitly
+        # reviewed representation, not an automatic interpretation of prose.
+        value_quote=value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,sort_keys=True)
         if any(s.scope!=sources[0].scope for s in sources):raise ValueError('Different fact scopes need separate review')
         starts=[s.valid_from for s in sources if s.valid_from];ends=[s.valid_until for s in sources if s.valid_until]
         start=max(starts) if starts else None;end=min(ends) if ends else None
         if start and end and start>end:raise ValueError('Reviewed fact validity has no overlap')
         proof=[e.model_copy(update={'quote':s.value}) for s in sources for e in s.evidence]
-        proof.append(evidence(f'/groups/{index}/value',row['value']))
+        proof.append(evidence(f'/groups/{index}/value',value_quote))
         new=CatalogFact(id=row['id'],key=row['key'],value=row['value'],evidence=proof,
             scope=sources[0].scope.model_copy(update={'product_ids':[entity.id]}),
             valid_from=start,valid_until=end,audience='customer',status='approved')

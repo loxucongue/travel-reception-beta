@@ -119,3 +119,34 @@ def test_invalid_review_is_atomic(monkeypatch,change):
         before=graph.model_dump_json()
     with pytest.raises(ValueError):original(graph,review)
     assert graph.model_dump_json()==before
+
+
+def test_structured_fact_review_keeps_scope_sources_and_introduction_identity(reviewed):
+    graph,_,_=reviewed
+    review=json.loads((ROOT/'docs/flash-hardening-20261206/structured-lodging-review.json').read_text(encoding='utf8'))
+    original=graph.model_dump_json()
+    candidate,decisions=apply_claim_review(graph,review)
+    assert graph.model_dump_json()==original  # Trial never mutates accepted source.
+    assert candidate.prices==graph.prices and candidate.materials==graph.materials
+    service=CatalogService(candidate,today=date(2026,12,6),mode='sales')
+    for row,decision in zip(review['groups'],decisions):
+        facts=service.read([row['product_id']],['hotel'])['items'][0]['facts']
+        assert len(facts)==1 and facts[0]['value']==row['value']
+        assert facts[0]['scope']['product_ids']==[row['product_id']]
+        assert json.loads(decision['new_fact']['evidence'][-1]['quote'])==row['value']
+        assert facts[0]['evidence'][-1]['sha256']==decision['new_fact']['evidence'][-1]['sha256']
+        assert facts[0]['value']['source_text']==decision['originals'][0]['value']
+        assert facts[0]['value']['night_by_night_schedule']['state']=='unknown'
+        introduced=service.introduce([row['product_id']])
+        assert any(i.get('value')==row['value'] for i in introduced['items'])
+    compared=service.compare([r['product_id'] for r in review['groups']],['hotel'])
+    assert compared['dimension_comparison'][0]['state']=='different_recorded_values'
+    compile_catalog_release(default_configuration('structured-lodging-trial'),candidate,trial=True)
+
+
+@pytest.mark.parametrize('value',[{},[],42,None])
+def test_empty_or_non_content_structure_rejected(reviewed,value):
+    graph,_,_=reviewed
+    review=json.loads((ROOT/'docs/flash-hardening-20261206/structured-lodging-review.json').read_text(encoding='utf8'))
+    review['groups'][0]['value']=value
+    with pytest.raises(ValueError,match='content and rationale'):apply_claim_review(graph,review)

@@ -1,0 +1,89 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "groups": [
+    {
+      "product_id": "peach_9d_2027",
+      "id": "peach_9d_2027:structured:hotel:20261206",
+      "key": "hotel",
+      "sources": [
+        {
+          "id": "peach_9d_2027:reviewed:hotel:2",
+          "sha256": "aeef585cbeef5dd93c001cc8a3260c96fe6046d0120af84afe27180f8502d430"
+        }
+      ],
+      "value": {
+        "documented_arrangement": {
+          "hotel_group": "Hilton series / 希爾頓系列",
+          "applies_to": "Overnight accommodation outside the exception areas listed below.",
+          "exception_areas": [
+            "Bome / 波密"
+          ]
+        },
+        "exception_accommodation": {
+          "state": "not_specified_by_this_brand_statement",
+          "meaning": "This statement does not identify the properties, grading, rooms or night counts in the exception areas. Other product facts may supply additional detail."
+        },
+        "night_by_night_schedule": {
+          "state": "unknown",
+          "meaning": "The regional brand statement is not a night-by-night hotel schedule. Exact night counts and properties need separate source evidence."
+        },
+        "oxygen": {
+          "equipment_recorded": true,
+          "supply_method": "unverified",
+          "supply_hours": "unverified",
+          "concentration": "unverified"
+        },
+        "photos": {
+          "purpose": "Equipment and room reference",
+          "performance_confirmed": false,
+          "current_room_condition_confirmed": false
+        },
+        "source_text": "除波密地區外，其他住宿安排希爾頓系列飯店；資料記有供氧配置。具體供氧方式、時段及濃度尚待核實，照片是設備與房間參考，不代表性能或當次房況確認。"
+      },
+      "reason": "Development-only representation: separate the exact regional hotel-brand scope, all exceptions, recorded oxygen equipment and explicit unknown nightly details. No properties, nights, star grades, inventory or new service rights inferred."
+    },
+    {
+      "product_id": "peach_11d_2027",
+      "id": "peach_11d_2027:structured:hotel:20261206",
+      "key": "hotel",
+      "sources": [
+        {
+          "id": "peach_11d_2027:reviewed:hotel:0",
+          "sha256": "8b6ea2da3233af0177c8c42dbd318f0e4bc12afe302c01db9594605371e352b0"
+        }
+      ],
+      "value": {
+        "documented_arrangement": {
+          "hotel_group": "Hilton series / 希爾頓系列",
+          "applies_to": "Overnight accommodation outside the exception areas listed below.",
+          "exception_areas": [
+            "Bome / 波密",
+            "Everest region / 珠峰地区"
+          ]
+        },
+        "exception_accommodation": {
+          "state": "not_specified_by_this_brand_statement",
+          "meaning": "This statement does not identify the properties, grading, rooms or night counts in the exception areas. Other product facts may supply additional detail."
+        },
+        "night_by_night_schedule": {
+          "state": "unknown",
+          "meaning": "The regional brand statement is not a night-by-night hotel schedule. Exact night counts and properties need separate source evidence."
+        },
+        "oxygen": {
+          "equipment_recorded": true,
+          "supply_method": "unverified",
+          "supply_hours": "unverified",
+          "concentration": "unverified"
+        },
+        "photos": {
+          "purpose": "Equipment and room reference",
+          "performance_confirmed": false,
+          "current_room_condition_confirmed": false
+        },
+        "source_text": "除波密和珠峰地區外，其他住宿安排希爾頓系列飯店；資料記有供氧配置。具體供氧方式、時段及濃度尚待核實，照片是設備與房間參考，不代表性能或當次房況確認。"
+      },
+      "reason": "Development-only representation: separate the exact regional hotel-brand scope, all exceptions, recorded oxygen equipment and explicit unknown nightly details. No properties, nights, star grades, inventory or new service rights inferred."
+    }
+  ]
+}
