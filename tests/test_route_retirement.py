@@ -53,3 +53,20 @@ def test_dry_run_does_not_retire(state):
     assert retire(e,s,p)['selected_counts']['route']==1
     with s() as db: assert db.get(Record,'route').kind=='route'
     assert not list(p.glob('*.gz'))
+
+def test_native_backup_preserves_costs_and_is_restorable(state,monkeypatch):
+    import sqlite3
+    from scripts import retire_local_business_data as native
+    e,s,p=state
+    monkeypatch.setattr(native,'ROOT',p)
+    monkeypatch.setattr(native,'DATABASES',['beta.db'])
+    result=native.retire_local('beta.db')
+    assert result['sqlite_integrity_check']=='ok'
+    with sqlite3.connect(p/result['backup']) as backup:
+        assert backup.execute("select kind from records where id='route'").fetchone()[0]=='route'
+        assert backup.execute("select status from jobs where id='pending'").fetchone()[0]=='queued'
+    with s() as db:
+        assert db.get(Record,'cost').payload=={'sentinel':'cost'}
+        assert db.get(Record,'route').kind=='retired_route'
+        assert db.get(Job,'pending').status=='cancelled'
+    assert native.retire_local('beta.db')['status']=='already_empty'

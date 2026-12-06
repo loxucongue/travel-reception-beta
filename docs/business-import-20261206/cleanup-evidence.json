@@ -1,0 +1,273 @@
+{
+  "task": "Clear active legacy route data; organize new sources and import plan",
+  "date": "2026-12-06",
+  "runtime_sha": "e85ab19c2e4ea1d7936435275079f3ea86534799",
+  "maintenance_sha": "cadde6d55ea107928524d41506c981f92aa0201c",
+  "remote": {
+    "selected_digest": "44684b01eedc061f1d7c411bb0fb575197410da8f23424ba0f06ac2a79c8f7f5",
+    "selected_counts": {
+      "knowledge": 66,
+      "session": 13,
+      "trip": 6,
+      "customer": 6,
+      "release": 5,
+      "draft": 2,
+      "import_manifest": 1,
+      "import_receipt": 421,
+      "material": 213,
+      "offer": 68,
+      "route": 9,
+      "scenario": 131
+    },
+    "preserved_digest": "b367f3ed8aaa520308cc28fe2424e9f1ce51152f26fb87732b1d3f39af24df05",
+    "running_jobs": [],
+    "status": "retired",
+    "backup": "/opt/reception-beta/backups/business-reset-20261206/route-retirement-20261206T215933241935.json.gz",
+    "backup_sha256": "c612fb5845adf47b89c014159f5e7ee2af271b3a17a31f0521a26c2f5cef015c",
+    "restore_roundtrip_verified": true,
+    "cancelled_jobs": [],
+    "retired_sessions": 13,
+    "active_counts": {
+      "customer": 0,
+      "catalog": 0,
+      "release": 0,
+      "deployment": 0,
+      "candidate": 0,
+      "offer": 0,
+      "route": 0,
+      "import_manifest": 0,
+      "knowledge": 0,
+      "scenario": 0,
+      "material": 0,
+      "trip": 0,
+      "import_receipt": 0,
+      "draft": 0,
+      "annotation": 0,
+      "session": 0
+    },
+    "runtime_sha": "e85ab19c2e4ea1d7936435275079f3ea86534799",
+    "maintenance_sha": "cadde6d55ea107928524d41506c981f92aa0201c",
+    "database": {
+      "host": "127.0.0.1",
+      "port": 15439,
+      "database": "beta"
+    },
+    "services_unchanged": true
+  },
+  "local": [
+    {
+      "database": "data/beta.db",
+      "status": "already_empty",
+      "preserved_digest": "63d80f66ab4e0a049184b374d7fc5a5e4389f37630df01519804653a93887340",
+      "backup": "private\\business-intake-20261206\\backups\\route-retirement-20261206T215706110890.json.gz",
+      "backup_sha256": "add98bef90447a863284afaadbe15370fab2c9869048e891928027b110afd179",
+      "original_backup_record_count": 77
+    },
+    {
+      "database": "private/real-acceptance.db",
+      "status": "retired",
+      "selected_counts": {
+        "annotation": 33,
+        "candidate": 31,
+        "catalog": 1,
+        "customer": 759,
+        "draft": 1,
+        "import_receipt": 1,
+        "knowledge": 3,
+        "release": 250,
+        "session": 972,
+        "trip": 767
+      },
+      "active_selected_count": 0,
+      "preserved_digest": "99afb9f26b45b665b815a07f6ab1b635a5e9ad455f2142f5de256d4ba0b16292",
+      "backup": "private\\business-intake-20261206\\backups\\real-acceptance-20261206T220112.db",
+      "backup_sha256": "d9fbabc899358cd3660584bb209d2a76719b678d4d956a0010684913b9af59fa",
+      "sqlite_integrity_check": "ok",
+      "restorable_native_snapshot": true,
+      "cancelled_jobs": 98
+    },
+    {
+      "database": "private/tibet-ui-preview.db",
+      "status": "retired",
+      "selected_counts": {
+        "annotation": 1,
+        "candidate": 3,
+        "catalog": 1,
+        "draft": 1,
+        "import_receipt": 1,
+        "release": 1
+      },
+      "active_selected_count": 0,
+      "preserved_digest": "8a89ea4e9f4dcca74ec39b5404102589d0da3f8fc42fa0269dee4115048f5b93",
+      "backup": "private\\business-intake-20261206\\backups\\tibet-ui-preview-20261206T220138.db",
+      "backup_sha256": "d516dfdddffb99f86112fe3f35cf2ca1ad43826f1a2ec039eec2a5cd939b398b",
+      "sqlite_integrity_check": "ok",
+      "restorable_native_snapshot": true,
+      "cancelled_jobs": 2
+    },
+    {
+      "database": "private/current-ui-acceptance.db",
+      "status": "retired",
+      "selected_counts": {
+        "annotation": 1,
+        "candidate": 1,
+        "catalog": 1,
+        "release": 1,
+        "session": 1
+      },
+      "active_selected_count": 0,
+      "preserved_digest": "614adddea07d252161c47662ec87eb719558b6b8d6c85dace9d4368be0e9dfe3",
+      "backup": "private\\business-intake-20261206\\backups\\current-ui-acceptance-20261206T220138.db",
+      "backup_sha256": "23d91fbbc8eeca7779be831f60e3b33c07f8e0739f898229f40da2f9f70aa276",
+      "sqlite_integrity_check": "ok",
+      "restorable_native_snapshot": true,
+      "cancelled_jobs": 0
+    },
+    {
+      "database": "private/catalog-ui.db",
+      "status": "retired",
+      "selected_counts": {
+        "draft": 1,
+        "import_receipt": 421,
+        "material": 213,
+        "offer": 68,
+        "release": 1,
+        "route": 9,
+        "scenario": 131
+      },
+      "active_selected_count": 0,
+      "preserved_digest": "c02bce474768d3b48f4330cb78f935e95b4fbeb4dec63bbd6e8e2d744bfec2f0",
+      "backup": "private\\business-intake-20261206\\backups\\catalog-ui-20261206T220138.db",
+      "backup_sha256": "b37247b72828e55cb64f07a0e11198e881ca098f5c5552dd884aa813463a9ba3",
+      "sqlite_integrity_check": "ok",
+      "restorable_native_snapshot": true,
+      "cancelled_jobs": 0
+    }
+  ],
+  "public": {
+    "public": [
+      {
+        "url": "https://www.travlegu.com/__reception_beta/",
+        "status": 200,
+        "type": "text/html",
+        "hash_unchanged": true
+      },
+      {
+        "url": "https://www.travlegu.com/__reception_beta/assets/index-BQExc02e.js",
+        "status": 200,
+        "type": "application/javascript",
+        "hash_unchanged": true
+      },
+      {
+        "url": "https://www.travlegu.com/__reception_beta/assets/index-ztlxFvd3.css",
+        "status": 200,
+        "type": "text/css",
+        "hash_unchanged": true
+      },
+      {
+        "url": "https://www.travlegu.com/",
+        "status": 200,
+        "type": "text/html",
+        "hash_unchanged": true
+      },
+      {
+        "url": "https://preview.travlegu.com/",
+        "status": 200,
+        "type": "text/html",
+        "hash_unchanged": true
+      },
+      {
+        "url": "https://desk-preview.travlegu.com/",
+        "status": 200,
+        "type": "text/html",
+        "hash_unchanged": true
+      },
+      {
+        "url": "http://47.82.3.154/",
+        "status": 200,
+        "type": "text/html",
+        "hash_unchanged": true
+      }
+    ],
+    "active_counts": {
+      "release": 0,
+      "session": 0,
+      "draft": 0
+    },
+    "old_release_new_session_http": 404,
+    "me_http": 200
+  },
+  "domain_api": [
+    {
+      "kind": "route",
+      "count": 0
+    },
+    {
+      "kind": "offer",
+      "count": 0
+    },
+    {
+      "kind": "material",
+      "count": 0
+    },
+    {
+      "kind": "scenario",
+      "count": 0
+    },
+    {
+      "kind": "customer",
+      "count": 0
+    },
+    {
+      "kind": "trip",
+      "count": 0
+    }
+  ],
+  "runtime": {
+    "runtime": "e85ab19c2e4ea1d7936435275079f3ea86534799",
+    "current": "/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799",
+    "containers": [
+      "5db8e13e9afb2df398130fe1db77b1b343814dc16ef60f4ccc123aa2412215de",
+      "6c0f76da8b0611e4132d9161e725eaf1fee6b076c1e535cda0d2013de96ec7f5",
+      "10918afd166841a247c1840058d42010dcefa34692ffa4747f1df1777c80dd82",
+      "1f936e77bf6ab530c3c71f9443997b2dfb55e256ae423a4ccb1155dedfa3dfc4",
+      "d4fdc316eb8073e942877780b4f2fd05896659abe1928f39b694fdec8878432f",
+      "3db184e2138c50c3faf74a23217af15841a7f81fa2d910aaf3b2462535c78f65",
+      "076ae0becc14ff6bea64b082c41be4daaf3d4c29d3cc0ebee7a54a3577f06f57",
+      "3eca91083b3032c9b9be4b016e890ca827d47d6b4bd2716311fddc927f2966a4",
+      "0a62f6a9766500e2e6130b37f4914e394e0a9150b1c1f6dbce05f993b97557b5",
+      "b299820aacdfe7811892d0428311ee8c982f59be0d87af2fa2fbe9b4f20ec0f6",
+      "0793fe78086549df9b732141d867c01f33b5fc684eb456771e175ec7cec8981e"
+    ],
+    "units": "MainPID=100124\nExecMainStartTimestamp=Fri 2026-12-04 06:28:40 CST\nWorkingDirectory=/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799\nId=reception-beta-api-e85ab19c.service\nActiveState=active\n\nMainPID=100194\nExecMainStartTimestamp=Fri 2026-12-04 06:28:42 CST\nWorkingDirectory=/opt/reception-beta/releases/e85ab19c2e4ea1d7936435275079f3ea86534799\nId=reception-beta-worker-e85ab19c.service\nActiveState=active\n",
+    "nginx_hash": "02bbcc7cf8820733dd383432ef3f8dbeb32a4c22a1e739d4f4aa950a24187a90",
+    "health": {
+      "ready": true,
+      "rehearsal_only": true,
+      "version": "e85ab19c2e4ea1d7936435275079f3ea86534799"
+    },
+    "error_lines": 0,
+    "containers_unchanged": true,
+    "nginx_unchanged": true
+  },
+  "tests": {
+    "maintenance_regressions": 5,
+    "images_decoded": 255,
+    "image_hash_duplicates": 0,
+    "document_widths": [
+      1280,
+      390
+    ],
+    "document_links": 3
+  },
+  "new_sources_imported": false,
+  "new_reception_version_deployed": false,
+  "paid_model_calls": 0,
+  "limitations": [
+    "Four protected pages returned 403; missing complete rule bodies",
+    "Five English posters not fully cross-checked against Chinese",
+    "A10 day4/day5 bilingual order conflict",
+    "Existing runtime not upgraded in this data-maintenance task"
+  ],
+  "recovery": "Backups are complete snapshots; inspect new writes before any restore. Prefer scoped restoration of only retired IDs, never overwrite later additions."
+}

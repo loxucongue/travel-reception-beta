@@ -1,0 +1,3392 @@
+{
+  "status": "organized_only_not_imported",
+  "authorization": "2026-12-06 new business sources",
+  "archives": [
+    {
+      "key": "tibet-en",
+      "filename": "China2Go_AI2.0_西藏英文版_圖片庫.zip",
+      "sha256": "86b538a8c6f7b9f6d00c4a1c4343628a54faef2dba472c6cce40a20553d5c05c",
+      "bytes": 67805053,
+      "files": [
+        {
+          "name": "A1_布達拉宮白天全景_藍天_遠一點拍出整座山.jpg",
+          "size": 435246,
+          "sha256": "74943dd246d12fc87fb50410c40b66ce5b148dc890db2d8c573a9b779820374b"
+        },
+        {
+          "name": "A2_布達拉宮夜景_廣場倒影.jpg",
+          "size": 338799,
+          "sha256": "7f460bc2fa984478dcd30e164ba142b4e7db71686bc8b1e65a393d475b0c6e85"
+        },
+        {
+          "name": "A3_大昭寺金頂_屋頂看八廓街.jpg",
+          "size": 288925,
+          "sha256": "57b84026ed7a69f3e0ea200472904207f9b4295b3eb48cd8b3b7714b87c71303"
+        },
+        {
+          "name": "A4_八廓街轉經人潮_背影_不拍正臉.jpg",
+          "size": 338664,
+          "sha256": "5cb0a52b10f0d53ba460f3fc6430f9d5cf9c3f15e1a67e2a1ebb238aa44c668b"
+        },
+        {
+          "name": "B1_羊卓雍措_從山口往下看_湖水藍綠.jpg",
+          "size": 217820,
+          "sha256": "91859d5a08d19044569ae743b2e06675ddbded721dcde484172231d150cec189"
+        },
+        {
+          "name": "B2_納木措湖邊_遠方雪山.jpg",
+          "size": 284984,
+          "sha256": "54e6ad36e940ca7e91e23d7df9d030f3d8c8a1caadff72453508109a2691c3ca"
+        },
+        {
+          "name": "B3_珠峰大本營星空_銀河.jpg",
+          "size": 124730,
+          "sha256": "80cfcf4bb204c291129c11d403e62798216701ebbcfca22046b559618adc6f0d"
+        },
+        {
+          "name": "B4_巴松措湖心島.jpg",
+          "size": 232537,
+          "sha256": "dd18b0f4700c483fea52c431ef4034f37adaedc9e33700c51718344237302f1e"
+        },
+        {
+          "name": "C1_珠峰北壁日落金頂_晴天.jpg",
+          "size": 330443,
+          "sha256": "f910c812edb760fbf9bebd980eac907c464a9e3f3d274843ac9dc8023432afa1"
+        },
+        {
+          "name": "C2_加烏拉山口五座八千米雪山.jpg",
+          "size": 158435,
+          "sha256": "37676411c7f8fc29af284d2fa2ac2f0d7a32446fe00fce96217e43383bc1c7be"
+        },
+        {
+          "name": "C3_絨布旅館房間_獨立衛浴.jpg",
+          "size": 564808,
+          "sha256": "14fa249602f0f8534847c19c9a6ae0c41a912309d3a65328d1eab0b318c05a4f"
+        },
+        {
+          "name": "C4_扎什倫布寺金頂.jpg",
+          "size": 489813,
+          "sha256": "bab288e7f99635be386402e475de86357c5960796a7fa3a8f8f955f2bdba3b4f"
+        },
+        {
+          "name": "C6_卡若拉冰川_路邊就看得到.jpg",
+          "size": 348270,
+          "sha256": "5c52808b4492b31318ef1930506c9974727ea20346318892479a36080abc706f"
+        },
+        {
+          "name": "D1_林芝森林_雪山_綠色_空氣感.jpg",
+          "size": 358568,
+          "sha256": "852201cddb54f9e533faaa2d23ab7b4df4ac709c44c198ed02f0b6a581a3ec82"
+        },
+        {
+          "name": "D2_南迦巴瓦峰日照金山.jpg",
+          "size": 269619,
+          "sha256": "669fb00f8b435d46fc42d83d45ad98851a3f3033e8fcc439e26fed5ad9e844d3"
+        },
+        {
+          "name": "G1_岡仁波齊.jpg",
+          "size": 216529,
+          "sha256": "ebcc7a34f64ec621d5bd20b4e0f10df23e4338ab10315835d9e831c436e1e1db"
+        },
+        {
+          "name": "G2_瑪旁雍措.jpg",
+          "size": 300150,
+          "sha256": "4599a5648921e68e7c5ac73715ee32da645a1e5e36bfd069b68d57074ec06163"
+        },
+        {
+          "name": "G3_古格王朝遺址.jpg",
+          "size": 553760,
+          "sha256": "b1a57389d6c9f3216fd2be6ab45c252462e439cd629a9348e4fa4b776ed94c9b"
+        },
+        {
+          "name": "S1_桃花配雪山_3月下旬～4月上旬.jpg",
+          "size": 603694,
+          "sha256": "3ec097085a86840465d7045c5f47af7096b470b3f411292f83b6d094158b27b2"
+        },
+        {
+          "name": "S2_來古冰川藍冰.jpg",
+          "size": 245549,
+          "sha256": "f0485fee60c5c7a83d67feae981bb362bab5c9017466b74532ed47ac17d7c64e"
+        },
+        {
+          "name": "S3_可以走的結冰湖面.jpg",
+          "size": 412574,
+          "sha256": "432213e7f3fc1a7f8f18ef1f1f9bcee64f15d054e01e58bbe375c2fb7f213205"
+        },
+        {
+          "name": "S4_扎基岡村_草原與犛牛.jpg",
+          "size": 299658,
+          "sha256": "66d55ec9e845b7c1a8b55c1a5ffa6c605978708b65583a766ea4dbfc5ef15d1c"
+        },
+        {
+          "name": "S5_秋天金色林芝_藍天.jpg",
+          "size": 429641,
+          "sha256": "188630e072351da58872221d2b6eb585a32de2702264b02e1bb530ba085fb2af"
+        },
+        {
+          "name": "S6_冬天晴空布宮_人少.jpg",
+          "size": 184251,
+          "sha256": "d6af3c30ea81eff328d0b3a6aa91e39c72ae2eda50b9b0f6dd6bc62a5c1c0d8c"
+        },
+        {
+          "name": "H2_日喀則希爾頓.jpg",
+          "size": 172579,
+          "sha256": "fe377aa4e4d39fdb3f253ea11164524c86e23a1357361c552437b6659cf87edc"
+        },
+        {
+          "name": "H5_房內彌散式供氧控制面板.jpg",
+          "size": 117375,
+          "sha256": "acbcdbcc522e801f3fcda8281afea7463d81456b0d9882fb1ffe62228e7ef313"
+        },
+        {
+          "name": "T2_9座VIP車內座位_寬_有安全帶.jpg",
+          "size": 620491,
+          "sha256": "f6b95ceebc0920cee8b91136fa3c012f50ad753026bbf4ee75c6cc81d59e02ba"
+        },
+        {
+          "name": "T3_青藏火車_臥鋪窗外犛牛雪山.jpg",
+          "size": 180697,
+          "sha256": "0ac3d0f33e8c4850cc9484ab1a5e41626f8faf70dcdff96a4e6c442a0496260b"
+        },
+        {
+          "name": "X3_經幡在山口飄.jpg",
+          "size": 383916,
+          "sha256": "3783ebf9f8e7d18e260b99d1833fc687487cac667a3a53cb7267791be5dd507e"
+        },
+        {
+          "name": "X4_犛牛特寫.jpg",
+          "size": 238200,
+          "sha256": "dbbc0df6887eedbb99dc53957332314da682217bcf46dac0f2e8cc07947f7315"
+        },
+        {
+          "name": "M5_魯朗石鍋雞.jpg",
+          "size": 295488,
+          "sha256": "05c302064e28b094eb764dba7755cb4de31a62ced7ca328d963996b141136b21"
+        },
+        {
+          "name": "Z5_北京故宮_太和殿全景.jpg",
+          "size": 550072,
+          "sha256": "66a7105a1e3bccd1c905e25770dabdee4db1fd93f7d7658a6ed50379b4277273"
+        },
+        {
+          "name": "Z6_上海外灘_陸家嘴夜景.jpg",
+          "size": 174124,
+          "sha256": "71b033def215f6a9fa4de2d4fc3c94a42a3f4134fa6066d4ab96770933535540"
+        },
+        {
+          "name": "Z7_烏鎮西柵_水巷夜景.jpg",
+          "size": 362282,
+          "sha256": "71a8d171bc225ed0a112d5cb1ab33238f5bba980319b80daf305ac4561e51dfe"
+        },
+        {
+          "name": "ZB1_慕田峪長城吊椅_滑道.jpg",
+          "size": 352272,
+          "sha256": "9a4cd5cbcdc40be3a400e540807a3ad690f96dde893428e2be9ca7f18fdccef4"
+        },
+        {
+          "name": "ZB3_故宮.jpg",
+          "size": 315627,
+          "sha256": "a5f8b8771909640dde94ebd621681b9ae93aa1a6662e261c96dfd9f45075d3f0"
+        },
+        {
+          "name": "ZB5_頤和園.jpg",
+          "size": 286845,
+          "sha256": "e3a00fec4bdf05af4e5fb7287f31468015e9ed09dfe7ab94356ae3a6d50eadd0"
+        },
+        {
+          "name": "ZB6_什剎海三輪車胡同.jpg",
+          "size": 318569,
+          "sha256": "2725e8f869a370b37a6ff9f2211f4f3d459b166db842f7faa56496fa85231cbf"
+        },
+        {
+          "name": "ZB7_古北水鎮夜景.jpg",
+          "size": 480495,
+          "sha256": "9a10576ca55d77d5b72e7fd4dc5ff7470731155f9a7bd3ceb9b5407a1635fa15"
+        },
+        {
+          "name": "ZB11_宮事頤庭下午茶.jpg",
+          "size": 581994,
+          "sha256": "0acd0d7166246d1f3e8dfebf0ef8bc05f98923c3b05d278d4103de9b3e535daa"
+        },
+        {
+          "name": "ZB14_北京烤鴨_師傅片鴨_只拍手.jpg",
+          "size": 198311,
+          "sha256": "4498512a86e36ae2aec589816cd039df627b88827b89c24c359c156cbbefb3a5"
+        },
+        {
+          "name": "ZJ2_黃浦江夜遊_外灘夜景.jpg",
+          "size": 255977,
+          "sha256": "e48617df1f7f3eb181dd2cc4b813766b7687426c362596c313b3a1e33aff0000"
+        },
+        {
+          "name": "ZJ3_拙政園.jpg",
+          "size": 666751,
+          "sha256": "ad2072580e8168fd305a2c4251f2e7e3775328052bdbf2aa6fcadc39d8a79e74"
+        },
+        {
+          "name": "ZJ4_寒山寺.jpg",
+          "size": 386810,
+          "sha256": "442dc40a95ed2d2ef432b8a613a2cd0dc183a3c18c5332a66cddec8f90815045"
+        },
+        {
+          "name": "ZJ5_周莊.jpg",
+          "size": 236042,
+          "sha256": "01608d7d841bead32eb9b349b5cf6f1ed88d6648044e905b88fe065136137e1d"
+        },
+        {
+          "name": "ZJ6_烏鎮西柵夜景.jpg",
+          "size": 267879,
+          "sha256": "0ea483acea1df9d97ec8634c794b659041fdb253acaba5c85be6cac54ee55449"
+        },
+        {
+          "name": "ZJ8_西湖遊船.jpg",
+          "size": 547575,
+          "sha256": "e25392cba0fd694b5e4c4a4b40fc29326b1fa0b506b1da8c12024901fd1b9b5b"
+        },
+        {
+          "name": "ZJ9_花港觀魚.jpg",
+          "size": 2618542,
+          "sha256": "aedbf3eb835146c6298c8ad0c0bb72ffffb92e8b5ec0c2f80212cee1282896c7"
+        },
+        {
+          "name": "ZJ11_獅子林.jpg",
+          "size": 1595651,
+          "sha256": "47ff21402648c50a9675730cd59ddddc4137f71fea3cfdef0e98681a959919f6"
+        },
+        {
+          "name": "ZJ13_武康大樓_武康路.jpg",
+          "size": 359514,
+          "sha256": "2a3f5893be13a963545c5bed6de94f98008f42d09ccab427a375ad9c9416e1fd"
+        },
+        {
+          "name": "ZJ15_西溪濕地遊船.jpg",
+          "size": 2528359,
+          "sha256": "e6249cc90077ce47a81003d494f058e7d7ab6e94a769202b4f7e43dba432a37c"
+        },
+        {
+          "name": "ZJ22_烏鎮染坊_三寸金蓮館.jpg",
+          "size": 312603,
+          "sha256": "828d554ef7dbd6003520d801a5e56bf86873f95ddb02c0bea61d587f40b0150e"
+        },
+        {
+          "name": "Z4_慕田峪長城_秋天紅葉.jpg",
+          "size": 465596,
+          "sha256": "a87e65e198203354dcef28e12087574851cd45bbd153d522c57fb8e0dd79c15a"
+        },
+        {
+          "name": "E1_桑耶寺_興佛盟誓碑.jpg",
+          "size": 319845,
+          "sha256": "f2b1dea95b52242b1bec745f0f4948b614d7370afa3da1c3600f56526a1eb492"
+        },
+        {
+          "name": "E2_雍布拉康_山頂城堡.jpg",
+          "size": 570538,
+          "sha256": "0d475c3c4e277ba44d2f3c22c513fdf8ef7e2b1620f3209f692cb7aa1f412099"
+        },
+        {
+          "name": "F1_米堆冰川.jpg",
+          "size": 491881,
+          "sha256": "9b4a3d490e05ad46dd471952e4ef19c66be348e38cfd21bc9c322c075ae9232d"
+        },
+        {
+          "name": "F3_怒江72拐_盤山公路俯瞰.jpg",
+          "size": 446949,
+          "sha256": "aa8b63059dbac96e05d4db4efa5fc30496045c19b01c84af430931bae872f8e1"
+        },
+        {
+          "name": "D4_林芝魯朗_藏式民居與雲霧森林.jpg",
+          "size": 372522,
+          "sha256": "865527a2e8f2b828b96feaccb068bcecc1a18aec752af70b1b1b0fe3fedf5622"
+        },
+        {
+          "name": "H1_拉薩香格里拉_藏式客房.jpg",
+          "size": 145960,
+          "sha256": "25069506247244426a3a7ba6cbce639375df0c39718e68097eab76a73458d4b3"
+        },
+        {
+          "name": "M3_希熱貝措空中觀景咖啡_看布宮.jpg",
+          "size": 636986,
+          "sha256": "83e06ad1fd54a3a50ce2117e3a63000cfe451705d31d26ed2f0315a5840052a7"
+        },
+        {
+          "name": "H4_林芝悅皇冠_觀雲聽雨雙床房_負氧離子加濕.jpg",
+          "size": 170417,
+          "sha256": "f3a1bd037df49a3965521c246c6482026080508a26b00543d0a84924e692846e"
+        },
+        {
+          "name": "T5_彌散式供氧_車上醫用氧氣鋼瓶.jpg",
+          "size": 734875,
+          "sha256": "126f1679077d5bdeaa0a9928beff1c583c7de85a8d5690ee5230e548b67d5306"
+        },
+        {
+          "name": "T1_9座VIP旅遊車_外觀_4～6人.jpg",
+          "size": 410625,
+          "sha256": "cb12f13f5791c38abc86b1edad9f95905f9b3ab0f1542a8af8b3ae8d31f36bb3"
+        },
+        {
+          "name": "T4_14座2+1高級旅遊車_車內_7～10人.jpg",
+          "size": 945653,
+          "sha256": "c4a51af5cbe084c5ff7a49512aea9b43ec90c50a9abbf5383b6b4f05275bc826"
+        },
+        {
+          "name": "T6_17座1+1旅遊車_車內_7～14人.jpg",
+          "size": 731844,
+          "sha256": "e65e96dd3c8db7e52391c66fa23efb61cb6c91c91e8184a5ba90b444478b4958"
+        },
+        {
+          "name": "M1_藏餐廳_藏族歌舞表演_藏餐.jpg",
+          "size": 299366,
+          "sha256": "6761db7e3f8b7f28c7f280403a5699a7b51442b00dd2ce2ae736ea02b405d03a"
+        },
+        {
+          "name": "M2_光明港瓊甜茶館_外觀.jpg",
+          "size": 448006,
+          "sha256": "ac5387023b7ec8f041e6da52fa73a6238e77796e6526e1e1fb3fcabe63988d94"
+        },
+        {
+          "name": "M6_甜茶館_倒甜茶特寫.jpg",
+          "size": 208586,
+          "sha256": "1ba07ee04e623836d43697fac94475cbbc215c5dfc527e44d205cc368796ac90"
+        },
+        {
+          "name": "M4_尼泊爾套餐_豆子咖哩飯_素食可選.jpg",
+          "size": 390036,
+          "sha256": "787e124dd22a2473753820bb5aecf003b3279342d01ad65aad56186e484c24df"
+        },
+        {
+          "name": "F2_然烏湖倒影_我們客人與旗子.jpg",
+          "size": 435518,
+          "sha256": "5aaebca463ebd07dedb832b10c6b58ec831f62cc90859e372ad0959c4f39fa6f"
+        },
+        {
+          "name": "X5_布宮景觀下午茶.jpg",
+          "size": 75163,
+          "sha256": "5d1332a91d18ca76be82ca8469f8e964bf5a72988d8f16cbf28e68383691984b"
+        },
+        {
+          "name": "A5_色拉寺辯經_遠景_不拍正臉.jpg",
+          "size": 486869,
+          "sha256": "e8dbd7eb96461043bc90ea7adc29870a95cbf13554466abfeedf6b01ed223cea"
+        },
+        {
+          "name": "D5_巴松措湖心島_錯宗工巴寺.jpg",
+          "size": 422633,
+          "sha256": "7b9d6db8a049c7fb045af0711c12d958726d56953990ad6e0bb1a5321d0b4217"
+        },
+        {
+          "name": "C5_江孜白居寺十萬佛塔.jpg",
+          "size": 327769,
+          "sha256": "e9e6acd4d03c1ba126aed0564d8dcb28871fd84e63cee3047dbbbd9762e88e96"
+        },
+        {
+          "name": "D6_色季拉山口_經幡與南迦巴瓦.jpg",
+          "size": 269572,
+          "sha256": "74cf43b9fc0fb1b1631610b93ad79e1582a488c6007c9e7ef1466735ed021b05"
+        },
+        {
+          "name": "X2_文成公主實景演出.jpg",
+          "size": 280400,
+          "sha256": "06b24ee747de8dc91b4532074ae479d446de4f561ed1582f5ff3e3256c273a3d"
+        },
+        {
+          "name": "X6_掛經幡祈福_彩色經幡塔.jpg",
+          "size": 1770544,
+          "sha256": "575bff162adf5e5ca1c58ff30340f881ae6059d72dfe3a65160b19cbfc34387f"
+        },
+        {
+          "name": "X7_拉日鐵路沿途風光.jpg",
+          "size": 224535,
+          "sha256": "9de8c29890cf4919e4a0af42db352db80ec12464b4893768bda109c5462e7d87"
+        },
+        {
+          "name": "X1_藏香製作_只拍手.jpg",
+          "size": 389666,
+          "sha256": "35c255bf8b7611b3fb9c0f357584f2a6381f4370a2d55256bd46bc258fe128a6"
+        },
+        {
+          "name": "H3_春秋富氧酒店_客房.jpg",
+          "size": 115155,
+          "sha256": "8ba241aee158ba8620feda4f32ecab56d68ceca5822fd144545c1f09cac3c561"
+        },
+        {
+          "name": "X8_藏香原料_藏藥材_只拍手.jpg",
+          "size": 412246,
+          "sha256": "e20c27c820d5da0d22205efc9c33e56a4a5a5da073b824ae8061c152e8f68a12"
+        },
+        {
+          "name": "X9_唐卡繪畫體驗_礦物顏料.jpg",
+          "size": 320412,
+          "sha256": "12fbd438086c6f623f4fe05850ba60aede6a771baa410c485635337fa0f30c37"
+        },
+        {
+          "name": "ZB2_八達嶺長城.jpg",
+          "size": 356446,
+          "sha256": "167a7587e26c5222a017d4eac78eade29913105177b73d4466c0848e592679af"
+        },
+        {
+          "name": "ZB15_長城箭樓_拱窗看山景.jpg",
+          "size": 242014,
+          "sha256": "31e1ca562f42e78e59bcf8cc0d3d32071566325c6b97af4689bd68780939cdd2"
+        },
+        {
+          "name": "ZB4_天壇祈年殿.jpg",
+          "size": 199237,
+          "sha256": "553c6ced584e0503167982d0497234dd307e6f1a52ad9bf805aa225cefa590cc"
+        },
+        {
+          "name": "ZB8_打鐵花_非遺鐵花表演.jpg",
+          "size": 646155,
+          "sha256": "1d7ec5fc0ef114e02242bfd3348caa5963f9a3329e95de334301697a33b419a4"
+        },
+        {
+          "name": "ZB9_司馬台長城.jpg",
+          "size": 462573,
+          "sha256": "769d6f91a359018dc392eac959fbbc76d9c22a6c6a29bc96dfceec1008692028"
+        },
+        {
+          "name": "ZB10_鳥巢_外觀.jpg",
+          "size": 270753,
+          "sha256": "f8caf39744f5127f9b430d4c1c80b69fe96e0fe22f03d8692d126f73e058896f"
+        },
+        {
+          "name": "ZB16_水立方_外觀.jpg",
+          "size": 205178,
+          "sha256": "e42d005e1466fa165e21dfd4ec23d6068510b63f30d28d30b56e91a2dfd36af2"
+        },
+        {
+          "name": "ZB17_大柵欄大觀樓_中國電影誕生地.jpg",
+          "size": 407480,
+          "sha256": "ff34b25378e72a216102f169fb63396da26e64b56740501b5d777f272cb9b54f"
+        },
+        {
+          "name": "ZB12_前門大街_鐺鐺車夜景.jpg",
+          "size": 299967,
+          "sha256": "1c2b35cc18e8122cdb92b5c02065fc58a856a630c3536893aa9dae885aeeac1b"
+        },
+        {
+          "name": "ZB13_北京環球影城.jpg",
+          "size": 423116,
+          "sha256": "fd7fb680e6ef5e1f5f1c8b300edb337e93205613c1e95b59edb5051ca9f47430"
+        },
+        {
+          "name": "ZJ1_朱家角古鎮.jpg",
+          "size": 465841,
+          "sha256": "3418ce146ee2ecd77b9c93071401a6aed80b9c3af50ca15c9e477c174ce5a73d"
+        },
+        {
+          "name": "ZJ7_南潯古鎮.jpg",
+          "size": 293253,
+          "sha256": "4656222d5a361ac7515cd55441404733fbb65cefe86dfb08985bfe1f0d1c2f23"
+        },
+        {
+          "name": "ZJ10_茅家埠水上長廊.jpg",
+          "size": 377127,
+          "sha256": "7912f9fb40819ba22a6edb703c0ee3cae51bf26d85d7e70a0c4e6704a0ab46f6"
+        },
+        {
+          "name": "ZJ14_張園石庫門.jpg",
+          "size": 420983,
+          "sha256": "0840419d99936d1260cacd22754c607a524b19574d46eadbe24ccc8873145f9a"
+        },
+        {
+          "name": "ZJ16_德壽宮.jpg",
+          "size": 237545,
+          "sha256": "ff58ed8fa0fd117d5405f879855f9680a66a307fa5fb23a5864c323760424940"
+        },
+        {
+          "name": "ZJ17_胡雪岩故居.jpg",
+          "size": 456660,
+          "sha256": "956349f5c2619a5baeca73bc607069023459ce2945dd3d24a14df1f05c631f20"
+        },
+        {
+          "name": "ZJ18_蘇州博物館西館.jpg",
+          "size": 160206,
+          "sha256": "9e1127301b30c5eac2653e3921aa4e123d747cd3a770ad59c4c12fcd62e62def"
+        },
+        {
+          "name": "ZJ19_耦園.jpg",
+          "size": 298688,
+          "sha256": "f1f849bc1b45a4158a2a33d622c40324ebb8e70937f2f0f6f0c5a8d1d5d4eb39"
+        },
+        {
+          "name": "ZJ20_西湖湖畔下午茶.jpg",
+          "size": 270803,
+          "sha256": "c1ae020447339a23fc7658899b0f5cc7b2c86bb36994d855c27c6ad4a25214e9"
+        },
+        {
+          "name": "ZJ21_杭州足浴_拍環境_不拍人.jpg",
+          "size": 138616,
+          "sha256": "e92b93131e5203e62ecb9d13745da10716d906071153b92bdc584c5eed1a1f69"
+        },
+        {
+          "name": "ZJ12_山塘街夜景.jpg",
+          "size": 309193,
+          "sha256": "148aab096982e8a56368e53175cc17b8aea28c142309069058faeea7d9e6b134"
+        },
+        {
+          "name": "ZJ23_廣富林遺址公園.jpg",
+          "size": 200220,
+          "sha256": "1e7ad7ed70e8e4a22b0d0b6f639c41b9be4b4a3b1dd99607bbde54dd2b5e425f"
+        },
+        {
+          "name": "ZJ24_烏鎮西柵_白天石橋搖櫓船.jpg",
+          "size": 481404,
+          "sha256": "cd7b830a7224b7974f6accaed9082528037a8b27bb0e044493ba90e4294f3a89"
+        },
+        {
+          "name": "Z1_成都熊貓基地_大熊貓吃竹子.jpg",
+          "size": 518976,
+          "sha256": "bf22346c228050de7d6c5c1aee61912acf5bc8e2d0a782c7c3971027c22e04b5"
+        },
+        {
+          "name": "Z2_四川麻辣火鍋_紅湯鍋特寫.jpg",
+          "size": 473971,
+          "sha256": "eb6476f0acffb89ce9be11618d9c79bd0b1d4089fdaa200164c7439e614b794b"
+        },
+        {
+          "name": "Z3_川劇變臉_舞台遠景.jpg",
+          "size": 263832,
+          "sha256": "ae3e89de8ec3f678a30aa67df15536640f8538f6806c975678f61225d2022467"
+        },
+        {
+          "name": "Z8_西安兵馬俑_一號坑全景.jpg",
+          "size": 478210,
+          "sha256": "510230a353085ead27e0a943a94f9bb1911e51bb3acb4b44a021424f2f897db6"
+        },
+        {
+          "name": "Z9_桂林漓江_竹筏與山水.jpg",
+          "size": 136952,
+          "sha256": "a8d9373070cf8cbfa531a21bf9e4e035515e0a85aaa339769808b5238435ba5c"
+        },
+        {
+          "name": "Z10_張家界袁家界_石柱雲霧.jpg",
+          "size": 650451,
+          "sha256": "cd4907c44fa624e482cce36da6e5f80b31b87c87959d0f88015069f362f0156b"
+        },
+        {
+          "name": "Z11_長江三峽_遊輪過峽谷.jpg",
+          "size": 118297,
+          "sha256": "af50081c316bc25caadb3173ef4cceaa343a2e4c105e7b9960b16147c091cb5a"
+        },
+        {
+          "name": "Z12_西寧塔爾寺_金頂.jpg",
+          "size": 393808,
+          "sha256": "a8e2b2aa4c5f756ceb46280711c33480ff07868a5fa1f7abc01ec0d34135f509"
+        },
+        {
+          "name": "Z14_青海湖_湖邊經幡.jpg",
+          "size": 267571,
+          "sha256": "30a622b62c3d256679575af6f47bb1926ff002396ad545e79e74ac634e66dde3"
+        },
+        {
+          "name": "Z15_茶卡鹽湖_天空之鏡倒影.jpg",
+          "size": 169665,
+          "sha256": "6602669015e8632088853a2cb4a9d2c40834f1a6e4ee490712f8878a3d4953c7"
+        },
+        {
+          "name": "Z16_西安城牆_騎單車.jpg",
+          "size": 288571,
+          "sha256": "b5d66fc4165958d5004e11ca1768de0ed6c18965ec4e4df12887ff5fc9e86875"
+        },
+        {
+          "name": "Z17_陽朔遇龍河_竹筏.jpg",
+          "size": 447524,
+          "sha256": "b6e6f90d0044c2f650ec3de5a8e9ca5151112909757cfc30be15451bb25c578c"
+        },
+        {
+          "name": "Z18_廣式早茶_蒸籠點心.jpg",
+          "size": 193471,
+          "sha256": "c370ac72655798ce18fd208c7de82e8819601e1dbceeeee66d3abae71b93d78e"
+        },
+        {
+          "name": "Z19_深圳華強北_電子市場.jpg",
+          "size": 362265,
+          "sha256": "1290d34b3146d4cbfe788c9c1af3a8a8b231b3a728068d733c79ac7cfe4ec914"
+        },
+        {
+          "name": "Z13_廣州塔_珠江夜遊.jpg",
+          "size": 195968,
+          "sha256": "e33b07d910062e69ae3a23ec3fecc5c51cff6ffa949c3ac90419c2d23d5f2573"
+        },
+        {
+          "name": "C7_絨布旅館餐廳_窗外珠峰.jpg",
+          "size": 158039,
+          "sha256": "dbc1b4f4a8fe382305871ce81efc6f1a9432d79efd35826cb3c7c1065d2fdc3a"
+        },
+        {
+          "name": "C8_絨布房門外_珠峰夜色.jpg",
+          "size": 122171,
+          "sha256": "ff5b50b23c8f4b6c2e97b1c9f2501c96b64f6040c67ea519f2c71a1652ca5c62"
+        },
+        {
+          "name": "A6_布達拉宮_白塔前景全景.jpg",
+          "size": 616008,
+          "sha256": "5bf4ffb22ca4e8774876976909bea40f7ae3a38d9f7d3f6168677568f84c0291"
+        },
+        {
+          "name": "C9_扎什倫布寺_紅牆細節.jpg",
+          "size": 275715,
+          "sha256": "3754f053a488cef8cc0bcaa10d56dfff9699d35da4d68aaeb50c694c1a5f5edb"
+        },
+        {
+          "name": "A7_八廓街_轉經筒街景.jpg",
+          "size": 356598,
+          "sha256": "f1670ce183d8ec66e384c676c4cceafeb8399d718b9ec097336537595a9ac946"
+        },
+        {
+          "name": "M7_拉薩銅鍋火鍋.jpg",
+          "size": 374343,
+          "sha256": "2f5b01cb32115b972a646a5fd764cb18f8d40cccfbf6e06cb1fa2e0fc5424d82"
+        },
+        {
+          "name": "D7_秀巴古堡_石砌碉樓與雪山.jpg",
+          "size": 324426,
+          "sha256": "54810ee7d86f228bec8262462db2480823bccf8973297e56c41d6e6170cd005e"
+        },
+        {
+          "name": "A8_帕邦喀寺_山腰白色圓樓.jpg",
+          "size": 423525,
+          "sha256": "05e9757205de0cc7e2b5a0ec748ec12fb2f4eff466d7bf86575e10f13fe96e02"
+        },
+        {
+          "name": "H7_魯朗國際旅遊小鎮_藏式建築一角.jpg",
+          "size": 298041,
+          "sha256": "d237eb8817f543a0230fdf3056f496fea27197e48ae80f56e84efde11e34ad98"
+        },
+        {
+          "name": "D8_魯朗林海_草原經幡塔與犛牛.jpg",
+          "size": 368632,
+          "sha256": "77c29847560270ebf103f7ae6f7b7eab4b07df1243781e92b46da38fb680af0a"
+        },
+        {
+          "name": "D9_魯朗林海_湖中白塔與南迦巴瓦.jpg",
+          "size": 679357,
+          "sha256": "17edf9149af04f906c7789da4f6333d3d21ab5ce7fb4e5328e39b5878a202fe7"
+        },
+        {
+          "name": "ZC1_洪崖洞_夜景.jpg",
+          "size": 404848,
+          "sha256": "fc6770a428843b9ab1ffcb45b8751bc7c5b19c55fcbd6f195ddc15d3415ccad8"
+        },
+        {
+          "name": "ZC2_李子壩_輕軌穿樓.jpg",
+          "size": 387254,
+          "sha256": "0db4505e44f79604fccc15a13221ee1697239ff8a14d41b34f07219f04bf5c0f"
+        },
+        {
+          "name": "ZC3_長江索道_過江纜車.jpg",
+          "size": 276035,
+          "sha256": "2bada85548197f94bb494125416715da5094600ef76f195c7c03d7ef1f15bdf7"
+        },
+        {
+          "name": "ZC4_磁器口古鎮.jpg",
+          "size": 421434,
+          "sha256": "152d1ee81c065802adb2a67be9b69a73a556fa50383d88e75499858ca41cb29f"
+        },
+        {
+          "name": "ZC5_武隆天生三橋.jpg",
+          "size": 499645,
+          "sha256": "823e9a2fe0be0ebff4d88446ec681314a49f4dd63f436c53b9491042e0b5df19"
+        },
+        {
+          "name": "ZC6_大足石刻.jpg",
+          "size": 649794,
+          "sha256": "f611450b9e2c1366dd663464cd75cedf06602d7bb1bd9ed8fe58c4f6edc8d8d9"
+        },
+        {
+          "name": "ZX1_鼓浪嶼_海島與老洋樓.jpg",
+          "size": 481519,
+          "sha256": "b738ad9d8a981cee57d4f25bb32fc6a2e7df7b9c56be9e0ce33e17fbd89fe541"
+        },
+        {
+          "name": "ZX2_福建土樓_圓形土樓.jpg",
+          "size": 488589,
+          "sha256": "fdc9a593ad2107274e6cd7a38217f0ed31e699a03e83bb7120e85af3983c2509"
+        },
+        {
+          "name": "ZX3_環島路_海邊騎單車.jpg",
+          "size": 371984,
+          "sha256": "5534605a21a085932e9665e27648f6e430f3c0cdffde2175bbb8caeab409ee2b"
+        },
+        {
+          "name": "ZX4_南普陀寺.jpg",
+          "size": 385264,
+          "sha256": "21c2d6bf278cf8dab9c1d9aa436ac0b71b083f1877df0171c5cb6cb5263ee4d9"
+        },
+        {
+          "name": "ZX5_沙坡尾_藝術西區.jpg",
+          "size": 298315,
+          "sha256": "4aaa3588aedd316ae458c798cff8d2556e5d3833384279b06720bdfaebb624f3"
+        },
+        {
+          "name": "ZX6_閩南小吃_沙茶麵與海蠣煎.jpg",
+          "size": 209626,
+          "sha256": "7e7d6cff60d76fc24dd14e1dfff91b1cd6378e29e67bf39827140a6409cd14ef"
+        },
+        {
+          "name": "ZX7_閩南海蠣煎.jpg",
+          "size": 290045,
+          "sha256": "4601de30995b23625f5649841c4416f12c963b3bcb0c31fe9feee40c04668393"
+        },
+        {
+          "name": "Z20_九寨溝_五花海.jpg",
+          "size": 379024,
+          "sha256": "c298d32527097824512bc26a2ba23d54491692692b4f1a9d69da7f39565556a7"
+        },
+        {
+          "name": "Z21_黃龍_彩池空拍.jpg",
+          "size": 432085,
+          "sha256": "055633d8285f226f891080361f304fd4a2fe08bb4b028ff074f63ffc1b8b68c6"
+        },
+        {
+          "name": "Z22_成都太古里_爬牆熊貓.jpg",
+          "size": 257903,
+          "sha256": "d56e324aa179f75b9b49d6801183cc8b5f31a47c3cffec8a4cf5d39a466960a4"
+        },
+        {
+          "name": "Z23_成都老茶館_竹椅喝茶.jpg",
+          "size": 517482,
+          "sha256": "b83000efbff053e8f2eab90bb046cbe36e72d8c4300f2edfce1219afe5e54bd5"
+        },
+        {
+          "name": "Z24_成都寬窄巷子.jpg",
+          "size": 357568,
+          "sha256": "7edf0f499149568e8e5c44a4ee58e2dd552b432996efef8859cedd2e331e9e7e"
+        },
+        {
+          "name": "Z25_峨眉山金頂_十方普賢.jpg",
+          "size": 193420,
+          "sha256": "ba26017949180c4c1fc7d176386272040333f22dbe949c9086a7acc46bde0288"
+        },
+        {
+          "name": "Z26_樂山大佛_江上正面.jpg",
+          "size": 613466,
+          "sha256": "4137aa4ef88eca8b8d605c53f96ee488491856e422286625a37dd8f1c805592d"
+        },
+        {
+          "name": "Z27_成都文殊院_寺院庭園.jpg",
+          "size": 507020,
+          "sha256": "1fb51d80b48b1f90d1943f6f98dfa5d12107568d000d255b39bc351c58457560"
+        },
+        {
+          "name": "Z28_都江堰_魚嘴水利工程.jpg",
+          "size": 253795,
+          "sha256": "efee899b2ac9866ca76f75b15eae0288d3261e8111954c57ab5f9c9ce845341b"
+        },
+        {
+          "name": "Z29_青城山_道觀與山林.jpg",
+          "size": 623393,
+          "sha256": "92f833cab8125e22e29590ad650fb82c6be107d75633b3613c1ab5e02499b27b"
+        },
+        {
+          "name": "Z30_小熊貓_熊貓谷.jpg",
+          "size": 578034,
+          "sha256": "99ecd82568a5136da3967311341d2011332e31ee356ee3a02f8d95efae809622"
+        },
+        {
+          "name": "Z31_峨眉山_獼猴.jpg",
+          "size": 219366,
+          "sha256": "3bf8bf0a2afca7d67848c762fa4b676489316f1d8bbcf873691edb83f754561f"
+        },
+        {
+          "name": "S8_嘎拉_桃花油菜花配雪山.jpg",
+          "size": 536334,
+          "sha256": "00777a971861cbdda825479e213bf5eafccc004d8928646ba33a66538b4755f2"
+        },
+        {
+          "name": "S9_林芝桃花_雪山特寫.jpg",
+          "size": 569204,
+          "sha256": "d512aab30c041c845df5943a5a55d9426ade1e5f73dee33f955897086f48c7d6"
+        },
+        {
+          "name": "S10_嘎朗村_嘎朗湖畔桃花.jpg",
+          "size": 379168,
+          "sha256": "ab2e01b9f115145e3bb2652acfe7072e4b33a77f90e66edd4822a9b1fd93447a"
+        },
+        {
+          "name": "S11_嘎朗王宮_桃花與雪山.jpg",
+          "size": 391545,
+          "sha256": "0d15a80ca33e6d6b9d6212b792f7503c4193ddb332238e999750cc211303b822"
+        },
+        {
+          "name": "S7_嘎拉桃花村_空拍觀景台與整片桃林.jpg",
+          "size": 498343,
+          "sha256": "575a1ebed8d2b1873a2861e4062fd58b6514ccab94f9a988265b1bf43040805f"
+        },
+        {
+          "name": "S12_帕邦喀寺_桃花與白牆藏窗.jpg",
+          "size": 479362,
+          "sha256": "682449810cf232f211ac867294d1ba014e42949052420267a11f3c2bf8e231ca"
+        },
+        {
+          "name": "S13_帕邦喀寺_桃花與金頂藍天.jpg",
+          "size": 611817,
+          "sha256": "724d84adf56cb2510d1d1d6ebb7e09a514c360fb29d33d57fbc16dfbb5d84d5c"
+        },
+        {
+          "name": "S14_帕邦喀寺_古桃樹與紅衣僧人側影.jpg",
+          "size": 463536,
+          "sha256": "c92fcfc9615c785b688cbbbfc59e16f6bee95f6e7cd0dd0c6507dffe603dff79"
+        },
+        {
+          "name": "S15_帕邦喀寺_桃花遠眺雪山.jpg",
+          "size": 422713,
+          "sha256": "f7b9a3660dfcfb3afe134c4f15cd4faeee7726f0fe24d8bf25eb39adfe69fe72"
+        }
+      ]
+    },
+    {
+      "key": "jiangnan",
+      "filename": "上海蘇杭烏鎮5天_圖片_更新版.zip",
+      "sha256": "30067e689692059e92b2906bbf82c6988bcaceb8de75ce90aef269b04d986864",
+      "bytes": 26120089,
+      "files": [
+        {
+          "name": "China2Go_AI對話流程_上海蘇杭烏鎮5天_台灣版.html",
+          "size": 1049911,
+          "sha256": "a9737c7c87ad31d292072ca53300ff533c91c6208f586903ceed5be67a5cb6a7"
+        },
+        {
+          "name": "圖片/圖花SH-櫻2_烏龜潭櫻花搖櫓船.jpg",
+          "size": 717907,
+          "sha256": "0b89208a674942dba31f128d2f3a32440b5d47590c354b61d2269005115f737c"
+        },
+        {
+          "name": "圖片/圖SH-18_宋宴歌舞表演.jpg",
+          "size": 315400,
+          "sha256": "d82ccf85763edc29eff71e2fe80c79a77d9bde06d8a9df7df51dfbe2e6bad163"
+        },
+        {
+          "name": "圖片/圖花SH-玉蘭_杭州玉蘭.jpg",
+          "size": 595076,
+          "sha256": "3edb6c0011e16c0008dfe286e5cc77da66a2b7d0549eeed69097dfacf003f92a"
+        },
+        {
+          "name": "圖片/圖花SH-梅_杭州梅花.jpg",
+          "size": 621230,
+          "sha256": "b1c976eb7eaa336056f312ae172c2d44c0b7d4c536c641b4fc4ffb22ab41f1f1"
+        },
+        {
+          "name": "圖片/圖季SH-3_烏鎮4-5月綠意.jpg",
+          "size": 721728,
+          "sha256": "580480ccc9d579e5b2a94019d90a318f8bb7beda575a86fdb16cf628b3815840"
+        },
+        {
+          "name": "圖片/圖季SH-9月_西湖雷峰塔（9月）.jpg",
+          "size": 673294,
+          "sha256": "7ca3c4ac32fe3c854cd1270add339be679b5f8c5595c6e5dd20da705647b5a76"
+        },
+        {
+          "name": "圖片/圖QA-周邊-周莊_周莊水巷.jpg",
+          "size": 785288,
+          "sha256": "5f946ca5e7168b6db923608fd43b49e4a9f9d24182135aa8d084dd0dfc4fb8b0"
+        },
+        {
+          "name": "圖片/圖SH-8-2_烏鎮西柵早市.jpg",
+          "size": 432754,
+          "sha256": "b086ab0b0370f12200614a859db531353cd1c75f9dd150882c72d232926755e9"
+        },
+        {
+          "name": "圖片/圖SH-12_杭州足浴.jpg",
+          "size": 190297,
+          "sha256": "17b18172f9f277758f86699d4db198faffe326d3920bb94f3d13c9a9f14bd2f0"
+        },
+        {
+          "name": "圖片/圖SH-4-2_寒山寺寶塔.jpg",
+          "size": 516595,
+          "sha256": "4910d203e5ae4d274052010ff997dfef47b4e614f6ae01ab83695cbc7af9ffbe"
+        },
+        {
+          "name": "圖片/圖QA-周邊-西塘_西塘古鎮.jpg",
+          "size": 391775,
+          "sha256": "4a548320dbe662b6170e38959f8721742869248f92f5a8dad6b22427c7afe70f"
+        },
+        {
+          "name": "圖片/圖洗SH-1_生煎包.jpg",
+          "size": 362670,
+          "sha256": "b954114eb43118530c301f6a66785621ae2d6cedbbbd1811579287ba5e34892a"
+        },
+        {
+          "name": "圖片/圖SH-8_烏鎮清晨搖櫓船.jpg",
+          "size": 390928,
+          "sha256": "293e0e5e23d9df1398285cd06c358e6a131b2bec9a0163afbc0c42fa313ce298"
+        },
+        {
+          "name": "圖片/圖季SH-4_烏鎮秋天紅楓.jpg",
+          "size": 651601,
+          "sha256": "58766a7b14758e8b1cd5d5bca7803bfbef1fdc4dd604acac6a8261fddbf39551"
+        },
+        {
+          "name": "圖片/圖SH-14_外灘夜景東方明珠.jpg",
+          "size": 316346,
+          "sha256": "53553bdb96a986164ae1948091f6a6268b8cafc8bf773e1f0211ff940289c626"
+        },
+        {
+          "name": "圖片/圖QA-周邊-南潯_南潯古鎮.jpg",
+          "size": 568734,
+          "sha256": "3b2e85b9af8becb8b6085a05fa54f3400b3c4291009d1456e090915257e381cd"
+        },
+        {
+          "name": "圖片/圖SH-1_上海蘇杭烏鎮5日行程海報.jpg",
+          "size": 342843,
+          "sha256": "44a2f91194865570f43a68ea55cc5c6b7119d41472666d99d74a8d8572614ef7"
+        },
+        {
+          "name": "圖片/圖花SH-桃_蘇堤桃紅柳綠.jpg",
+          "size": 329695,
+          "sha256": "04ce991a7dd813c80ab7708d107f03a47456d7ecb2e2da907529537895e902e0"
+        },
+        {
+          "name": "圖片/圖季SH-山塘秋_七里山塘街秋天.jpg",
+          "size": 329060,
+          "sha256": "5dd7b672657bd2e796db540720712faa80e043dfd3b4d465c7df7bf0d6ea7d62"
+        },
+        {
+          "name": "圖片/圖SH-8-3_烏鎮早茶客.jpg",
+          "size": 441811,
+          "sha256": "3bec7e2fd10226a10787bb525cad26d1cc7c5fe65a852b8bababd7ae41250cca"
+        },
+        {
+          "name": "圖片/圖SH-3_上海地鐵一日卡.jpg",
+          "size": 236677,
+          "sha256": "7e507bf989a7990c8e67b827cb17e75de37eda1118583c7223f857cdc3f64e6f"
+        },
+        {
+          "name": "圖片/圖季SH-蘇州秋_蘇州園林秋色.jpg",
+          "size": 837254,
+          "sha256": "b98e1b012acf75338379f7dc9e5aa70b15eef9c5192b49d0cf19e9ce83d3774a"
+        },
+        {
+          "name": "圖片/圖花SH-蓮_西湖荷花配雷峰塔.jpg",
+          "size": 355563,
+          "sha256": "af447b177acdeb64396d4eb711c012ef10344e11a35af3e648969ecc7402755d"
+        },
+        {
+          "name": "圖片/圖SH-7_烏鎮西柵夜景.jpg",
+          "size": 443260,
+          "sha256": "550ccf0a8044da9d69570f1e35d3deddf26dcc3af422a08e996b17614f52ef77"
+        },
+        {
+          "name": "圖片/圖花SH-櫻1_杭州櫻花.jpg",
+          "size": 895964,
+          "sha256": "eb25998855f483169ed4784e249a2e410450ea7e9810991a070a20c93ef1b12c"
+        },
+        {
+          "name": "圖片/圖QA-周邊-紹興_紹興烏篷船.jpg",
+          "size": 525831,
+          "sha256": "1ea36fcb0ad20f18307b7de07b3c542ad8e9d3bd23265804e0df8090ea30ddcc"
+        },
+        {
+          "name": "圖片/圖SH-2_導遊兼司機＋座車.jpg",
+          "size": 459413,
+          "sha256": "da7a222973951d53666c29c804c9f20405b0a51a033d91257e54f76f54ff7532"
+        },
+        {
+          "name": "圖片/圖SH-13-2_胡雪岩故居.jpg",
+          "size": 815461,
+          "sha256": "7554a3d4d5deca2dfc955049531127f4b23fa86226cc63ceccfb68718970999f"
+        },
+        {
+          "name": "圖片/圖QA-周邊-千島湖_千島湖.jpg",
+          "size": 619531,
+          "sha256": "2d3a5bb7483b4190563db750a8fe4e7de32dcef2c6dd25059acbbc8006daa823"
+        },
+        {
+          "name": "圖片/圖SH-17_古風旅拍.jpg",
+          "size": 269522,
+          "sha256": "0cd4ea9901b49c3a53caba777a30d4e5da0692da2cab7385242b5c222a91ae71"
+        },
+        {
+          "name": "圖片/圖SH-13_德壽宮.jpg",
+          "size": 413443,
+          "sha256": "098bcfa206c800a68a1d5766efae15411c68b6c3fc64313d9cd986a0dae451a0"
+        },
+        {
+          "name": "圖片/圖SH-15_酒店房間.jpg",
+          "size": 62505,
+          "sha256": "abc2652dddb314e72072cb823f2148c8468b66c618094c08f6224fb0c6d52fcc"
+        },
+        {
+          "name": "圖片/圖季SH-4月_西湖春景（4月）.jpg",
+          "size": 499427,
+          "sha256": "4606fc09ab6e9a92fdc2e549367803be27f024bfb058e2b227eefce127966844"
+        },
+        {
+          "name": "圖片/圖SH-9_西湖遊船.jpg",
+          "size": 274470,
+          "sha256": "1228d7abc9379470740524f6acbcc448e827bd0e04c3656cedef274e68ae70e9"
+        },
+        {
+          "name": "圖片/圖季SH-秋西湖_西湖紅楓石橋.jpg",
+          "size": 658440,
+          "sha256": "04ea85fc49ff64e2cbcc1842ad72c6577714c42cc132838e10835b4536ab3e84"
+        },
+        {
+          "name": "圖片/圖SH-10_花港觀魚紅鯉配雷峰塔.jpg",
+          "size": 294624,
+          "sha256": "221f45e356734c84186af78ea489688b45782e66c1b6543fade7dd4c98cbd1c2"
+        },
+        {
+          "name": "圖片/圖季SH-2_烏鎮2-3月.jpg",
+          "size": 674737,
+          "sha256": "bb394fea5319ab9ea1deac6cdd0c301b0636cf3d7d6966d512f89079426f2522"
+        },
+        {
+          "name": "圖片/圖SH-4_寒山寺普明寶塔.jpg",
+          "size": 471683,
+          "sha256": "38c2c692f4fcfe2e7c9455fcccfaa2b8f88ddb1e891dd5ee5210a7c3c2c32667"
+        },
+        {
+          "name": "圖片/圖洗SH-3_烏鎮藍印花布染坊.jpg",
+          "size": 391586,
+          "sha256": "5b6ccc1049b4bc3bbf4a6f62bf073cdcbde8df34673e5df6ce51b32d5634965d"
+        },
+        {
+          "name": "圖片/圖SH-16_烏鎮景區內酒店.jpg",
+          "size": 331319,
+          "sha256": "f6211f3d98d59fc52b18e8b00538afcadb59e39766bd02dc63e073c6b4134a6d"
+        },
+        {
+          "name": "圖片/圖季SH-1_冬天西湖.jpg",
+          "size": 530302,
+          "sha256": "f99dba5c1b883d74bca87d3621b94537a4f0e06936065dbce777607ec0acfb17"
+        },
+        {
+          "name": "圖片/圖季SH-5_烏鎮12月水杉轉紅.jpg",
+          "size": 753420,
+          "sha256": "15c2f4263ad88b34bdb64a4db77a5184e49ae3245d7fd249609c3d98caf64fee"
+        },
+        {
+          "name": "圖片/圖補-南潯古鎮.jpg",
+          "size": 360886,
+          "sha256": "f98877cd24631c350967cdad211f80a16475c6ef404cfcd6c95dc386c4214a81"
+        },
+        {
+          "name": "圖片/圖補-朱家角古鎮.jpg",
+          "size": 569603,
+          "sha256": "099f9f30298daadb82603e98e2d2bcee6ec88c6ee709aafd1496e619aeec10af"
+        },
+        {
+          "name": "圖片/圖補-張園石庫門.jpg",
+          "size": 517953,
+          "sha256": "35347a525e20f74a3f78355870fa5b268a4f1761d087d5297576baddbdf0e75f"
+        },
+        {
+          "name": "圖片/圖補-德壽宮夜遊.jpg",
+          "size": 296042,
+          "sha256": "ee8679d6808c00fbe1a3ac39a777c59ca3d0ff7843a336ff1fca50f568de8fca"
+        },
+        {
+          "name": "圖片/圖補-胡雪岩故居庭園.jpg",
+          "size": 562665,
+          "sha256": "5fb1e224c9e54a6e3157d561fb62e1d74d6ec646ae403f299005645a9ca0f9f4"
+        },
+        {
+          "name": "圖片/圖補-蘇州博物館西館.jpg",
+          "size": 202862,
+          "sha256": "ba19bc72dbfebd4029b4052f42a51627f84b76dfb24bc34b9f7b575830c0cc4e"
+        },
+        {
+          "name": "圖片/圖補-耦園.jpg",
+          "size": 373909,
+          "sha256": "b3b939cab3717b943112fffb33f3ee50ee71801c17a2396c8d5c959ac47e206e"
+        },
+        {
+          "name": "圖片/圖補-西湖湖畔下午茶.jpg",
+          "size": 338111,
+          "sha256": "3877caffb6e5b911341df1d3dc5ed609eecc85de3617224cd3d1e6d503ef1b4e"
+        },
+        {
+          "name": "圖片/圖補-山塘街夜景.jpg",
+          "size": 383181,
+          "sha256": "14faa71d560c2efd0ddb571d788348a85ca1cb274aaa73d81d6fae41532b8537"
+        },
+        {
+          "name": "圖片/圖補-武康大樓.jpg",
+          "size": 444175,
+          "sha256": "87af37c4e146cf4b707f6c5194d3488279cfd4ff9c53797ac5e071ae409b955e"
+        },
+        {
+          "name": "圖片/圖補-廣富林.jpg",
+          "size": 249027,
+          "sha256": "ce363f0255afe69faa1d60757c226b31249e602e0db41dbb3bbbf3a057896db3"
+        },
+        {
+          "name": "圖片/圖補-烏鎮白天石橋搖櫓船.jpg",
+          "size": 589450,
+          "sha256": "91854cd11ad1246daaef66cf4a20e496235ccc02d53bf950549925ea55aefbe3"
+        }
+      ]
+    },
+    {
+      "key": "beijing",
+      "filename": "北京AI2.0_新增段落_圖片 (1).zip",
+      "sha256": "453de0472a269f91b709fa8333bc2e4d260ef41e0e7b9fcb904817c74d32003c",
+      "bytes": 53068069,
+      "files": [
+        {
+          "name": "ZB1_慕田峪長城吊椅_滑道.jpg",
+          "size": 2450633,
+          "sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb"
+        },
+        {
+          "name": "ZB10_鳥巢_外觀.jpg",
+          "size": 1654757,
+          "sha256": "8cb17fa924a8996fb2071c88182d675f8b56ff26a9cc8c5126bf7a9e0b9f0fd1"
+        },
+        {
+          "name": "ZB2_八達嶺長城.jpg",
+          "size": 2020142,
+          "sha256": "b5fbc43cb35f3572683d2fa3522b65fcade7054c0da8c9ae5668e356930095b0"
+        },
+        {
+          "name": "ZB3_故宮.jpg",
+          "size": 2400787,
+          "sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15"
+        },
+        {
+          "name": "ZB4_天壇祈年殿.jpg",
+          "size": 1198039,
+          "sha256": "ec76d3b116101277b0aa3cc3bcbed1a88da6404b62db43c1d2a01880edc00013"
+        },
+        {
+          "name": "ZB6_什剎海三輪車胡同.jpg",
+          "size": 2066199,
+          "sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1"
+        },
+        {
+          "name": "ZB7_古北水鎮夜景.jpg",
+          "size": 2604716,
+          "sha256": "365467e8c57d8d3da12d67fa779621b4f65a4f83ee4adaaf1ea655a2d119c9f3"
+        },
+        {
+          "name": "ZB8_打鐵花_非遺鐵花表演.jpg",
+          "size": 3671991,
+          "sha256": "c7d64759e7bdd0b204064a1117666e932123d8b38e8413f9bbf895f6e5c8d9ea"
+        },
+        {
+          "name": "ZB9_司馬台長城.jpg",
+          "size": 2854818,
+          "sha256": "a8ad34ec065478cb742f44f22c9f97b863c28b07a7a1ddc770923ad2a23925ff"
+        },
+        {
+          "name": "ZB13_北京環球影城.jpg",
+          "size": 2493458,
+          "sha256": "0a61463900a2035b65fd9b2c0c256fa19c5e2ab429e68061c08b0d2ac0be4a7e"
+        },
+        {
+          "name": "ZB5_頤和園.jpg",
+          "size": 2184589,
+          "sha256": "2addcd6f005232db005ccfec199ca3d83ad7617b8f235b2a553e68bc1d6081e6"
+        },
+        {
+          "name": "ZB11_宮事頤庭下午茶.jpg",
+          "size": 3254861,
+          "sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0"
+        },
+        {
+          "name": "ZB12_前門大街_鐺鐺車夜景.jpg",
+          "size": 2038672,
+          "sha256": "ffdff51d8b45c90c6934ff87b0b3699d75cee4d487071b3b423de5f896b3fb3e"
+        },
+        {
+          "name": "ZB17_大柵欄大觀樓_中國電影誕生地.jpg",
+          "size": 2570288,
+          "sha256": "62412eed712ffc52eaa4c1c9a39e7da453ec3052179c0e1d2fecf0c8771ca344"
+        },
+        {
+          "name": "ZB15_長城箭樓_拱窗看山景.jpg",
+          "size": 1733737,
+          "sha256": "326a3f5b2eaa3006320157597a91a431b1f211c4cf95fffe5388af040ee1a520"
+        },
+        {
+          "name": "Z4_慕田峪長城.jpg",
+          "size": 2548854,
+          "sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7"
+        },
+        {
+          "name": "ZB16_水立方_外觀.jpg",
+          "size": 1682422,
+          "sha256": "4c735c20d114269730d758f6b3cd9249a4d4c40d5a9f24831680154532112d49"
+        },
+        {
+          "name": "ZB14_北京烤鴨_師傅片鴨_只拍手.jpg",
+          "size": 1834934,
+          "sha256": "1ba4c3a4f7f06bae334fbe9b35970dd1d3eef592ce543cb119236af8c1b2de38"
+        },
+        {
+          "name": "圖QA-宮宴_宮宴荷葉舞表演.png",
+          "size": 2241794,
+          "sha256": "c9f13912b868d2e7550177c1b34b476379171200292b20be10f95956f15cf6ce"
+        },
+        {
+          "name": "圖QA-周邊-天津_天津之眼夜景.png",
+          "size": 1817065,
+          "sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2"
+        },
+        {
+          "name": "圖QA-周邊-承德_普陀宗乘之廟.png",
+          "size": 1853677,
+          "sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe"
+        },
+        {
+          "name": "圖QA-周邊-崇禮_滑雪.png",
+          "size": 2093928,
+          "sha256": "4bd6bac8a7ad9ca7bdb22101e53f0eb2eb31441f5909fedfeb83dd9d720ac011"
+        },
+        {
+          "name": "圖QA-周邊-秦皇島_老龍頭.png",
+          "size": 2027370,
+          "sha256": "1faef4da0b2b33f19ad6c30b9677470bdc37594c9e964f6b0fc061a733d9bc7b"
+        },
+        {
+          "name": "圖QA-周邊-古北水鎮_冬天雪夜全景.png",
+          "size": 1766974,
+          "sha256": "b556815decf3a7b7502f3318f87ca0182eda00b1417f979746489dcfc623f04e"
+        }
+      ]
+    },
+    {
+      "key": "australia",
+      "filename": "澳洲2.0_西藏地圖_簡體＋英文.zip",
+      "sha256": "476b99529bdce6456894067e30b69457863cd085b5451e739d78333d69202bda",
+      "bytes": 24578270,
+      "files": [
+        {
+          "name": "EN-A10_全覽10日_英文地圖.png",
+          "size": 1610332,
+          "sha256": "c6be60ca076e357d1502e8523d44c1f9de8ba2d91c3fe15ac7cb55215c091d5c"
+        },
+        {
+          "name": "EN-B8_精華8日_英文地圖.png",
+          "size": 1486678,
+          "sha256": "c63c0373b255efb0334f27fec60090dccbcca6ef66ba2597e83fda6e56e34288"
+        },
+        {
+          "name": "EN-L8_林芝8日_英文地圖.png",
+          "size": 1246182,
+          "sha256": "a37deb2a6da68e76083537a179207d0c4c725d7951ea654279896f537d8dc1bf"
+        },
+        {
+          "name": "EN-P11_桃花＋珠峰11日_英文地圖.png",
+          "size": 2422082,
+          "sha256": "84c97a21aa0299d66b1f5b7e364a749537847add151e78dacd44c87f0a7b5902"
+        },
+        {
+          "name": "EN-P9_桃花9日_英文地圖.png",
+          "size": 2343152,
+          "sha256": "7eac4f0c42cc7fb98b8e3f941f1e01a044f6f6df6585947f9740857f974f755d"
+        },
+        {
+          "name": "EN-W8_冬遊8日_英文地圖.png",
+          "size": 1515741,
+          "sha256": "18b03a183b8e42fb9871ef487547840feb54ca948e6472bcd9139e7e50d1ecbd"
+        },
+        {
+          "name": "P11-圖02_簡體_桃花＋珠峰11日_簡體地圖.png",
+          "size": 3312859,
+          "sha256": "5e37eaed6313f6f33d91902c1e5f9f7361833a4cea61d7e71709fcc5f6433c06"
+        },
+        {
+          "name": "P9-圖02_簡體_桃花9日_簡體地圖.png",
+          "size": 3169920,
+          "sha256": "9f2b9ade01e5c55366037032c552f171a18647723249c353b017c681bdd7cf77"
+        },
+        {
+          "name": "圖A-2_簡體_全覽10日_簡體地圖.png",
+          "size": 2223886,
+          "sha256": "cf2574ba202e12b45fdce0261b76af5d6535b70d8ff4f0ae0429982c70bb8652"
+        },
+        {
+          "name": "圖B-2_簡體_精華8日_簡體地圖.png",
+          "size": 1970430,
+          "sha256": "b92935d4c49382c0ee048ff63bbe37b05a5b3133466010f5f24ed9df602b2c46"
+        },
+        {
+          "name": "圖L-2_簡體_林芝8日（不上珠峰）_簡體地圖.png",
+          "size": 1425785,
+          "sha256": "b29c9851e94ba722657cf3e73cc320ce064de508063fa1e9ad1aa72d96235e18"
+        },
+        {
+          "name": "圖W-2_簡體_冬遊8日_簡體地圖.png",
+          "size": 2152154,
+          "sha256": "8869e89dd55a405277473d3b3b65fe1e19626bcdcded52301ef8ac1668c8f6f0"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "package": "tibet-en",
+      "name": "A1_布達拉宮白天全景_藍天_遠一點拍出整座山.jpg",
+      "sha256": "74943dd246d12fc87fb50410c40b66ce5b148dc890db2d8c573a9b779820374b",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "A2_布達拉宮夜景_廣場倒影.jpg",
+      "sha256": "7f460bc2fa984478dcd30e164ba142b4e7db71686bc8b1e65a393d475b0c6e85",
+      "width": 1080,
+      "height": 1616
+    },
+    {
+      "package": "tibet-en",
+      "name": "A3_大昭寺金頂_屋頂看八廓街.jpg",
+      "sha256": "57b84026ed7a69f3e0ea200472904207f9b4295b3eb48cd8b3b7714b87c71303",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "A4_八廓街轉經人潮_背影_不拍正臉.jpg",
+      "sha256": "5cb0a52b10f0d53ba460f3fc6430f9d5cf9c3f15e1a67e2a1ebb238aa44c668b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "B1_羊卓雍措_從山口往下看_湖水藍綠.jpg",
+      "sha256": "91859d5a08d19044569ae743b2e06675ddbded721dcde484172231d150cec189",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "B2_納木措湖邊_遠方雪山.jpg",
+      "sha256": "54e6ad36e940ca7e91e23d7df9d030f3d8c8a1caadff72453508109a2691c3ca",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "B3_珠峰大本營星空_銀河.jpg",
+      "sha256": "80cfcf4bb204c291129c11d403e62798216701ebbcfca22046b559618adc6f0d",
+      "width": 1298,
+      "height": 864
+    },
+    {
+      "package": "tibet-en",
+      "name": "B4_巴松措湖心島.jpg",
+      "sha256": "dd18b0f4700c483fea52c431ef4034f37adaedc9e33700c51718344237302f1e",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "C1_珠峰北壁日落金頂_晴天.jpg",
+      "sha256": "f910c812edb760fbf9bebd980eac907c464a9e3f3d274843ac9dc8023432afa1",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "C2_加烏拉山口五座八千米雪山.jpg",
+      "sha256": "37676411c7f8fc29af284d2fa2ac2f0d7a32446fe00fce96217e43383bc1c7be",
+      "width": 1080,
+      "height": 731
+    },
+    {
+      "package": "tibet-en",
+      "name": "C3_絨布旅館房間_獨立衛浴.jpg",
+      "sha256": "14fa249602f0f8534847c19c9a6ae0c41a912309d3a65328d1eab0b318c05a4f",
+      "width": 2576,
+      "height": 1932
+    },
+    {
+      "package": "tibet-en",
+      "name": "C4_扎什倫布寺金頂.jpg",
+      "sha256": "bab288e7f99635be386402e475de86357c5960796a7fa3a8f8f955f2bdba3b4f",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "C6_卡若拉冰川_路邊就看得到.jpg",
+      "sha256": "5c52808b4492b31318ef1930506c9974727ea20346318892479a36080abc706f",
+      "width": 1440,
+      "height": 944
+    },
+    {
+      "package": "tibet-en",
+      "name": "D1_林芝森林_雪山_綠色_空氣感.jpg",
+      "sha256": "852201cddb54f9e533faaa2d23ab7b4df4ac709c44c198ed02f0b6a581a3ec82",
+      "width": 1662,
+      "height": 1117
+    },
+    {
+      "package": "tibet-en",
+      "name": "D2_南迦巴瓦峰日照金山.jpg",
+      "sha256": "669fb00f8b435d46fc42d83d45ad98851a3f3033e8fcc439e26fed5ad9e844d3",
+      "width": 1584,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "G1_岡仁波齊.jpg",
+      "sha256": "ebcc7a34f64ec621d5bd20b4e0f10df23e4338ab10315835d9e831c436e1e1db",
+      "width": 1441,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "G2_瑪旁雍措.jpg",
+      "sha256": "4599a5648921e68e7c5ac73715ee32da645a1e5e36bfd069b68d57074ec06163",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "G3_古格王朝遺址.jpg",
+      "sha256": "b1a57389d6c9f3216fd2be6ab45c252462e439cd629a9348e4fa4b776ed94c9b",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "S1_桃花配雪山_3月下旬～4月上旬.jpg",
+      "sha256": "3ec097085a86840465d7045c5f47af7096b470b3f411292f83b6d094158b27b2",
+      "width": 1080,
+      "height": 1439
+    },
+    {
+      "package": "tibet-en",
+      "name": "S2_來古冰川藍冰.jpg",
+      "sha256": "f0485fee60c5c7a83d67feae981bb362bab5c9017466b74532ed47ac17d7c64e",
+      "width": 1079,
+      "height": 1260
+    },
+    {
+      "package": "tibet-en",
+      "name": "S3_可以走的結冰湖面.jpg",
+      "sha256": "432213e7f3fc1a7f8f18ef1f1f9bcee64f15d054e01e58bbe375c2fb7f213205",
+      "width": 1467,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "S4_扎基岡村_草原與犛牛.jpg",
+      "sha256": "66d55ec9e845b7c1a8b55c1a5ffa6c605978708b65583a766ea4dbfc5ef15d1c",
+      "width": 1618,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "S5_秋天金色林芝_藍天.jpg",
+      "sha256": "188630e072351da58872221d2b6eb585a32de2702264b02e1bb530ba085fb2af",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "S6_冬天晴空布宮_人少.jpg",
+      "sha256": "d6af3c30ea81eff328d0b3a6aa91e39c72ae2eda50b9b0f6dd6bc62a5c1c0d8c",
+      "width": 827,
+      "height": 565
+    },
+    {
+      "package": "tibet-en",
+      "name": "H2_日喀則希爾頓.jpg",
+      "sha256": "fe377aa4e4d39fdb3f253ea11164524c86e23a1357361c552437b6659cf87edc",
+      "width": 1069,
+      "height": 661
+    },
+    {
+      "package": "tibet-en",
+      "name": "H5_房內彌散式供氧控制面板.jpg",
+      "sha256": "acbcdbcc522e801f3fcda8281afea7463d81456b0d9882fb1ffe62228e7ef313",
+      "width": 1024,
+      "height": 654
+    },
+    {
+      "package": "tibet-en",
+      "name": "T2_9座VIP車內座位_寬_有安全帶.jpg",
+      "sha256": "f6b95ceebc0920cee8b91136fa3c012f50ad753026bbf4ee75c6cc81d59e02ba",
+      "width": 1932,
+      "height": 2576
+    },
+    {
+      "package": "tibet-en",
+      "name": "T3_青藏火車_臥鋪窗外犛牛雪山.jpg",
+      "sha256": "0ac3d0f33e8c4850cc9484ab1a5e41626f8faf70dcdff96a4e6c442a0496260b",
+      "width": 1619,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "X3_經幡在山口飄.jpg",
+      "sha256": "3783ebf9f8e7d18e260b99d1833fc687487cac667a3a53cb7267791be5dd507e",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "X4_犛牛特寫.jpg",
+      "sha256": "dbbc0df6887eedbb99dc53957332314da682217bcf46dac0f2e8cc07947f7315",
+      "width": 1080,
+      "height": 699
+    },
+    {
+      "package": "tibet-en",
+      "name": "M5_魯朗石鍋雞.jpg",
+      "sha256": "05c302064e28b094eb764dba7755cb4de31a62ced7ca328d963996b141136b21",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z5_北京故宮_太和殿全景.jpg",
+      "sha256": "66a7105a1e3bccd1c905e25770dabdee4db1fd93f7d7658a6ed50379b4277273",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z6_上海外灘_陸家嘴夜景.jpg",
+      "sha256": "71b033def215f6a9fa4de2d4fc3c94a42a3f4134fa6066d4ab96770933535540",
+      "width": 1125,
+      "height": 900
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z7_烏鎮西柵_水巷夜景.jpg",
+      "sha256": "71a8d171bc225ed0a112d5cb1ab33238f5bba980319b80daf305ac4561e51dfe",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB1_慕田峪長城吊椅_滑道.jpg",
+      "sha256": "9a4cd5cbcdc40be3a400e540807a3ad690f96dde893428e2be9ca7f18fdccef4",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB3_故宮.jpg",
+      "sha256": "a5f8b8771909640dde94ebd621681b9ae93aa1a6662e261c96dfd9f45075d3f0",
+      "width": 1080,
+      "height": 1439
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB5_頤和園.jpg",
+      "sha256": "e3a00fec4bdf05af4e5fb7287f31468015e9ed09dfe7ab94356ae3a6d50eadd0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB6_什剎海三輪車胡同.jpg",
+      "sha256": "2725e8f869a370b37a6ff9f2211f4f3d459b166db842f7faa56496fa85231cbf",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB7_古北水鎮夜景.jpg",
+      "sha256": "9a10576ca55d77d5b72e7fd4dc5ff7470731155f9a7bd3ceb9b5407a1635fa15",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB11_宮事頤庭下午茶.jpg",
+      "sha256": "0acd0d7166246d1f3e8dfebf0ef8bc05f98923c3b05d278d4103de9b3e535daa",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB14_北京烤鴨_師傅片鴨_只拍手.jpg",
+      "sha256": "4498512a86e36ae2aec589816cd039df627b88827b89c24c359c156cbbefb3a5",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ2_黃浦江夜遊_外灘夜景.jpg",
+      "sha256": "e48617df1f7f3eb181dd2cc4b813766b7687426c362596c313b3a1e33aff0000",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ3_拙政園.jpg",
+      "sha256": "ad2072580e8168fd305a2c4251f2e7e3775328052bdbf2aa6fcadc39d8a79e74",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ4_寒山寺.jpg",
+      "sha256": "442dc40a95ed2d2ef432b8a613a2cd0dc183a3c18c5332a66cddec8f90815045",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ5_周莊.jpg",
+      "sha256": "01608d7d841bead32eb9b349b5cf6f1ed88d6648044e905b88fe065136137e1d",
+      "width": 1080,
+      "height": 711
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ6_烏鎮西柵夜景.jpg",
+      "sha256": "0ea483acea1df9d97ec8634c794b659041fdb253acaba5c85be6cac54ee55449",
+      "width": 1137,
+      "height": 853
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ8_西湖遊船.jpg",
+      "sha256": "e25392cba0fd694b5e4c4a4b40fc29326b1fa0b506b1da8c12024901fd1b9b5b",
+      "width": 1080,
+      "height": 1425
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ9_花港觀魚.jpg",
+      "sha256": "aedbf3eb835146c6298c8ad0c0bb72ffffb92e8b5ec0c2f80212cee1282896c7",
+      "width": 4032,
+      "height": 3024
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ11_獅子林.jpg",
+      "sha256": "47ff21402648c50a9675730cd59ddddc4137f71fea3cfdef0e98681a959919f6",
+      "width": 2560,
+      "height": 1706
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ13_武康大樓_武康路.jpg",
+      "sha256": "2a3f5893be13a963545c5bed6de94f98008f42d09ccab427a375ad9c9416e1fd",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ15_西溪濕地遊船.jpg",
+      "sha256": "e6249cc90077ce47a81003d494f058e7d7ab6e94a769202b4f7e43dba432a37c",
+      "width": 3024,
+      "height": 4032
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ22_烏鎮染坊_三寸金蓮館.jpg",
+      "sha256": "828d554ef7dbd6003520d801a5e56bf86873f95ddb02c0bea61d587f40b0150e",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z4_慕田峪長城_秋天紅葉.jpg",
+      "sha256": "a87e65e198203354dcef28e12087574851cd45bbd153d522c57fb8e0dd79c15a",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "E1_桑耶寺_興佛盟誓碑.jpg",
+      "sha256": "f2b1dea95b52242b1bec745f0f4948b614d7370afa3da1c3600f56526a1eb492",
+      "width": 1080,
+      "height": 1441
+    },
+    {
+      "package": "tibet-en",
+      "name": "E2_雍布拉康_山頂城堡.jpg",
+      "sha256": "0d475c3c4e277ba44d2f3c22c513fdf8ef7e2b1620f3209f692cb7aa1f412099",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "F1_米堆冰川.jpg",
+      "sha256": "9b4a3d490e05ad46dd471952e4ef19c66be348e38cfd21bc9c322c075ae9232d",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "F3_怒江72拐_盤山公路俯瞰.jpg",
+      "sha256": "aa8b63059dbac96e05d4db4efa5fc30496045c19b01c84af430931bae872f8e1",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "D4_林芝魯朗_藏式民居與雲霧森林.jpg",
+      "sha256": "865527a2e8f2b828b96feaccb068bcecc1a18aec752af70b1b1b0fe3fedf5622",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "H1_拉薩香格里拉_藏式客房.jpg",
+      "sha256": "25069506247244426a3a7ba6cbce639375df0c39718e68097eab76a73458d4b3",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "package": "tibet-en",
+      "name": "M3_希熱貝措空中觀景咖啡_看布宮.jpg",
+      "sha256": "83e06ad1fd54a3a50ce2117e3a63000cfe451705d31d26ed2f0315a5840052a7",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "package": "tibet-en",
+      "name": "H4_林芝悅皇冠_觀雲聽雨雙床房_負氧離子加濕.jpg",
+      "sha256": "f3a1bd037df49a3965521c246c6482026080508a26b00543d0a84924e692846e",
+      "width": 1280,
+      "height": 853
+    },
+    {
+      "package": "tibet-en",
+      "name": "T5_彌散式供氧_車上醫用氧氣鋼瓶.jpg",
+      "sha256": "126f1679077d5bdeaa0a9928beff1c583c7de85a8d5690ee5230e548b67d5306",
+      "width": 1932,
+      "height": 2576
+    },
+    {
+      "package": "tibet-en",
+      "name": "T1_9座VIP旅遊車_外觀_4～6人.jpg",
+      "sha256": "cb12f13f5791c38abc86b1edad9f95905f9b3ab0f1542a8af8b3ae8d31f36bb3",
+      "width": 1706,
+      "height": 1279
+    },
+    {
+      "package": "tibet-en",
+      "name": "T4_14座2+1高級旅遊車_車內_7～10人.jpg",
+      "sha256": "c4a51af5cbe084c5ff7a49512aea9b43ec90c50a9abbf5383b6b4f05275bc826",
+      "width": 4096,
+      "height": 2730
+    },
+    {
+      "package": "tibet-en",
+      "name": "T6_17座1+1旅遊車_車內_7～14人.jpg",
+      "sha256": "e65e96dd3c8db7e52391c66fa23efb61cb6c91c91e8184a5ba90b444478b4958",
+      "width": 4000,
+      "height": 3000
+    },
+    {
+      "package": "tibet-en",
+      "name": "M1_藏餐廳_藏族歌舞表演_藏餐.jpg",
+      "sha256": "6761db7e3f8b7f28c7f280403a5699a7b51442b00dd2ce2ae736ea02b405d03a",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "M2_光明港瓊甜茶館_外觀.jpg",
+      "sha256": "ac5387023b7ec8f041e6da52fa73a6238e77796e6526e1e1fb3fcabe63988d94",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "M6_甜茶館_倒甜茶特寫.jpg",
+      "sha256": "1ba07ee04e623836d43697fac94475cbbc215c5dfc527e44d205cc368796ac90",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "M4_尼泊爾套餐_豆子咖哩飯_素食可選.jpg",
+      "sha256": "787e124dd22a2473753820bb5aecf003b3279342d01ad65aad56186e484c24df",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "F2_然烏湖倒影_我們客人與旗子.jpg",
+      "sha256": "5aaebca463ebd07dedb832b10c6b58ec831f62cc90859e372ad0959c4f39fa6f",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "package": "tibet-en",
+      "name": "X5_布宮景觀下午茶.jpg",
+      "sha256": "5d1332a91d18ca76be82ca8469f8e964bf5a72988d8f16cbf28e68383691984b",
+      "width": 756,
+      "height": 410
+    },
+    {
+      "package": "tibet-en",
+      "name": "A5_色拉寺辯經_遠景_不拍正臉.jpg",
+      "sha256": "e8dbd7eb96461043bc90ea7adc29870a95cbf13554466abfeedf6b01ed223cea",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "D5_巴松措湖心島_錯宗工巴寺.jpg",
+      "sha256": "7b9d6db8a049c7fb045af0711c12d958726d56953990ad6e0bb1a5321d0b4217",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "C5_江孜白居寺十萬佛塔.jpg",
+      "sha256": "e9e6acd4d03c1ba126aed0564d8dcb28871fd84e63cee3047dbbbd9762e88e96",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "D6_色季拉山口_經幡與南迦巴瓦.jpg",
+      "sha256": "74cf43b9fc0fb1b1631610b93ad79e1582a488c6007c9e7ef1466735ed021b05",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "package": "tibet-en",
+      "name": "X2_文成公主實景演出.jpg",
+      "sha256": "06b24ee747de8dc91b4532074ae479d446de4f561ed1582f5ff3e3256c273a3d",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "X6_掛經幡祈福_彩色經幡塔.jpg",
+      "sha256": "575bff162adf5e5ca1c58ff30340f881ae6059d72dfe3a65160b19cbfc34387f",
+      "width": 2560,
+      "height": 1920
+    },
+    {
+      "package": "tibet-en",
+      "name": "X7_拉日鐵路沿途風光.jpg",
+      "sha256": "9de8c29890cf4919e4a0af42db352db80ec12464b4893768bda109c5462e7d87",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "X1_藏香製作_只拍手.jpg",
+      "sha256": "35c255bf8b7611b3fb9c0f357584f2a6381f4370a2d55256bd46bc258fe128a6",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "H3_春秋富氧酒店_客房.jpg",
+      "sha256": "8ba241aee158ba8620feda4f32ecab56d68ceca5822fd144545c1f09cac3c561",
+      "width": 1137,
+      "height": 853
+    },
+    {
+      "package": "tibet-en",
+      "name": "X8_藏香原料_藏藥材_只拍手.jpg",
+      "sha256": "e20c27c820d5da0d22205efc9c33e56a4a5a5da073b824ae8061c152e8f68a12",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "X9_唐卡繪畫體驗_礦物顏料.jpg",
+      "sha256": "12fbd438086c6f623f4fe05850ba60aede6a771baa410c485635337fa0f30c37",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB2_八達嶺長城.jpg",
+      "sha256": "167a7587e26c5222a017d4eac78eade29913105177b73d4466c0848e592679af",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB15_長城箭樓_拱窗看山景.jpg",
+      "sha256": "31e1ca562f42e78e59bcf8cc0d3d32071566325c6b97af4689bd68780939cdd2",
+      "width": 896,
+      "height": 1184
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB4_天壇祈年殿.jpg",
+      "sha256": "553c6ced584e0503167982d0497234dd307e6f1a52ad9bf805aa225cefa590cc",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB8_打鐵花_非遺鐵花表演.jpg",
+      "sha256": "1d7ec5fc0ef114e02242bfd3348caa5963f9a3329e95de334301697a33b419a4",
+      "width": 1619,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB9_司馬台長城.jpg",
+      "sha256": "769d6f91a359018dc392eac959fbbc76d9c22a6c6a29bc96dfceec1008692028",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB10_鳥巢_外觀.jpg",
+      "sha256": "f8caf39744f5127f9b430d4c1c80b69fe96e0fe22f03d8692d126f73e058896f",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB16_水立方_外觀.jpg",
+      "sha256": "e42d005e1466fa165e21dfd4ec23d6068510b63f30d28d30b56e91a2dfd36af2",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB17_大柵欄大觀樓_中國電影誕生地.jpg",
+      "sha256": "ff34b25378e72a216102f169fb63396da26e64b56740501b5d777f272cb9b54f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB12_前門大街_鐺鐺車夜景.jpg",
+      "sha256": "1c2b35cc18e8122cdb92b5c02065fc58a856a630c3536893aa9dae885aeeac1b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZB13_北京環球影城.jpg",
+      "sha256": "fd7fb680e6ef5e1f5f1c8b300edb337e93205613c1e95b59edb5051ca9f47430",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ1_朱家角古鎮.jpg",
+      "sha256": "3418ce146ee2ecd77b9c93071401a6aed80b9c3af50ca15c9e477c174ce5a73d",
+      "width": 1080,
+      "height": 1625
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ7_南潯古鎮.jpg",
+      "sha256": "4656222d5a361ac7515cd55441404733fbb65cefe86dfb08985bfe1f0d1c2f23",
+      "width": 1080,
+      "height": 1328
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ10_茅家埠水上長廊.jpg",
+      "sha256": "7912f9fb40819ba22a6edb703c0ee3cae51bf26d85d7e70a0c4e6704a0ab46f6",
+      "width": 1080,
+      "height": 1924
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ14_張園石庫門.jpg",
+      "sha256": "0840419d99936d1260cacd22754c607a524b19574d46eadbe24ccc8873145f9a",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ16_德壽宮.jpg",
+      "sha256": "ff58ed8fa0fd117d5405f879855f9680a66a307fa5fb23a5864c323760424940",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ17_胡雪岩故居.jpg",
+      "sha256": "956349f5c2619a5baeca73bc607069023459ce2945dd3d24a14df1f05c631f20",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ18_蘇州博物館西館.jpg",
+      "sha256": "9e1127301b30c5eac2653e3921aa4e123d747cd3a770ad59c4c12fcd62e62def",
+      "width": 1440,
+      "height": 746
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ19_耦園.jpg",
+      "sha256": "f1f849bc1b45a4158a2a33d622c40324ebb8e70937f2f0f6f0c5a8d1d5d4eb39",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ20_西湖湖畔下午茶.jpg",
+      "sha256": "c1ae020447339a23fc7658899b0f5cc7b2c86bb36994d855c27c6ad4a25214e9",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ21_杭州足浴_拍環境_不拍人.jpg",
+      "sha256": "e92b93131e5203e62ecb9d13745da10716d906071153b92bdc584c5eed1a1f69",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ12_山塘街夜景.jpg",
+      "sha256": "148aab096982e8a56368e53175cc17b8aea28c142309069058faeea7d9e6b134",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ23_廣富林遺址公園.jpg",
+      "sha256": "1e7ad7ed70e8e4a22b0d0b6f639c41b9be4b4a3b1dd99607bbde54dd2b5e425f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZJ24_烏鎮西柵_白天石橋搖櫓船.jpg",
+      "sha256": "cd7b830a7224b7974f6accaed9082528037a8b27bb0e044493ba90e4294f3a89",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z1_成都熊貓基地_大熊貓吃竹子.jpg",
+      "sha256": "bf22346c228050de7d6c5c1aee61912acf5bc8e2d0a782c7c3971027c22e04b5",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z2_四川麻辣火鍋_紅湯鍋特寫.jpg",
+      "sha256": "eb6476f0acffb89ce9be11618d9c79bd0b1d4089fdaa200164c7439e614b794b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z3_川劇變臉_舞台遠景.jpg",
+      "sha256": "ae3e89de8ec3f678a30aa67df15536640f8538f6806c975678f61225d2022467",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z8_西安兵馬俑_一號坑全景.jpg",
+      "sha256": "510230a353085ead27e0a943a94f9bb1911e51bb3acb4b44a021424f2f897db6",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z9_桂林漓江_竹筏與山水.jpg",
+      "sha256": "a8d9373070cf8cbfa531a21bf9e4e035515e0a85aaa339769808b5238435ba5c",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z10_張家界袁家界_石柱雲霧.jpg",
+      "sha256": "cd4907c44fa624e482cce36da6e5f80b31b87c87959d0f88015069f362f0156b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z11_長江三峽_遊輪過峽谷.jpg",
+      "sha256": "af50081c316bc25caadb3173ef4cceaa343a2e4c105e7b9960b16147c091cb5a",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z12_西寧塔爾寺_金頂.jpg",
+      "sha256": "a8e2b2aa4c5f756ceb46280711c33480ff07868a5fa1f7abc01ec0d34135f509",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z14_青海湖_湖邊經幡.jpg",
+      "sha256": "30a622b62c3d256679575af6f47bb1926ff002396ad545e79e74ac634e66dde3",
+      "width": 1076,
+      "height": 1076
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z15_茶卡鹽湖_天空之鏡倒影.jpg",
+      "sha256": "6602669015e8632088853a2cb4a9d2c40834f1a6e4ee490712f8878a3d4953c7",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z16_西安城牆_騎單車.jpg",
+      "sha256": "b5d66fc4165958d5004e11ca1768de0ed6c18965ec4e4df12887ff5fc9e86875",
+      "width": 1080,
+      "height": 1470
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z17_陽朔遇龍河_竹筏.jpg",
+      "sha256": "b6e6f90d0044c2f650ec3de5a8e9ca5151112909757cfc30be15451bb25c578c",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z18_廣式早茶_蒸籠點心.jpg",
+      "sha256": "c370ac72655798ce18fd208c7de82e8819601e1dbceeeee66d3abae71b93d78e",
+      "width": 1080,
+      "height": 922
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z19_深圳華強北_電子市場.jpg",
+      "sha256": "1290d34b3146d4cbfe788c9c1af3a8a8b231b3a728068d733c79ac7cfe4ec914",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z13_廣州塔_珠江夜遊.jpg",
+      "sha256": "e33b07d910062e69ae3a23ec3fecc5c51cff6ffa949c3ac90419c2d23d5f2573",
+      "width": 1080,
+      "height": 1434
+    },
+    {
+      "package": "tibet-en",
+      "name": "C7_絨布旅館餐廳_窗外珠峰.jpg",
+      "sha256": "dbc1b4f4a8fe382305871ce81efc6f1a9432d79efd35826cb3c7c1065d2fdc3a",
+      "width": 1194,
+      "height": 862
+    },
+    {
+      "package": "tibet-en",
+      "name": "C8_絨布房門外_珠峰夜色.jpg",
+      "sha256": "ff5b50b23c8f4b6c2e97b1c9f2501c96b64f6040c67ea519f2c71a1652ca5c62",
+      "width": 1206,
+      "height": 1586
+    },
+    {
+      "package": "tibet-en",
+      "name": "A6_布達拉宮_白塔前景全景.jpg",
+      "sha256": "5bf4ffb22ca4e8774876976909bea40f7ae3a38d9f7d3f6168677568f84c0291",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "C9_扎什倫布寺_紅牆細節.jpg",
+      "sha256": "3754f053a488cef8cc0bcaa10d56dfff9699d35da4d68aaeb50c694c1a5f5edb",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "tibet-en",
+      "name": "A7_八廓街_轉經筒街景.jpg",
+      "sha256": "f1670ce183d8ec66e384c676c4cceafeb8399d718b9ec097336537595a9ac946",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "M7_拉薩銅鍋火鍋.jpg",
+      "sha256": "2f5b01cb32115b972a646a5fd764cb18f8d40cccfbf6e06cb1fa2e0fc5424d82",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "D7_秀巴古堡_石砌碉樓與雪山.jpg",
+      "sha256": "54810ee7d86f228bec8262462db2480823bccf8973297e56c41d6e6170cd005e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "A8_帕邦喀寺_山腰白色圓樓.jpg",
+      "sha256": "05e9757205de0cc7e2b5a0ec748ec12fb2f4eff466d7bf86575e10f13fe96e02",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "H7_魯朗國際旅遊小鎮_藏式建築一角.jpg",
+      "sha256": "d237eb8817f543a0230fdf3056f496fea27197e48ae80f56e84efde11e34ad98",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "D8_魯朗林海_草原經幡塔與犛牛.jpg",
+      "sha256": "77c29847560270ebf103f7ae6f7b7eab4b07df1243781e92b46da38fb680af0a",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "D9_魯朗林海_湖中白塔與南迦巴瓦.jpg",
+      "sha256": "17edf9149af04f906c7789da4f6333d3d21ab5ce7fb4e5328e39b5878a202fe7",
+      "width": 1080,
+      "height": 1804
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC1_洪崖洞_夜景.jpg",
+      "sha256": "fc6770a428843b9ab1ffcb45b8751bc7c5b19c55fcbd6f195ddc15d3415ccad8",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC2_李子壩_輕軌穿樓.jpg",
+      "sha256": "0db4505e44f79604fccc15a13221ee1697239ff8a14d41b34f07219f04bf5c0f",
+      "width": 1080,
+      "height": 1800
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC3_長江索道_過江纜車.jpg",
+      "sha256": "2bada85548197f94bb494125416715da5094600ef76f195c7c03d7ef1f15bdf7",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC4_磁器口古鎮.jpg",
+      "sha256": "152d1ee81c065802adb2a67be9b69a73a556fa50383d88e75499858ca41cb29f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC5_武隆天生三橋.jpg",
+      "sha256": "823e9a2fe0be0ebff4d88446ec681314a49f4dd63f436c53b9491042e0b5df19",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZC6_大足石刻.jpg",
+      "sha256": "f611450b9e2c1366dd663464cd75cedf06602d7bb1bd9ed8fe58c4f6edc8d8d9",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX1_鼓浪嶼_海島與老洋樓.jpg",
+      "sha256": "b738ad9d8a981cee57d4f25bb32fc6a2e7df7b9c56be9e0ce33e17fbd89fe541",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX2_福建土樓_圓形土樓.jpg",
+      "sha256": "fdc9a593ad2107274e6cd7a38217f0ed31e699a03e83bb7120e85af3983c2509",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX3_環島路_海邊騎單車.jpg",
+      "sha256": "5534605a21a085932e9665e27648f6e430f3c0cdffde2175bbb8caeab409ee2b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX4_南普陀寺.jpg",
+      "sha256": "21c2d6bf278cf8dab9c1d9aa436ac0b71b083f1877df0171c5cb6cb5263ee4d9",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX5_沙坡尾_藝術西區.jpg",
+      "sha256": "4aaa3588aedd316ae458c798cff8d2556e5d3833384279b06720bdfaebb624f3",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX6_閩南小吃_沙茶麵與海蠣煎.jpg",
+      "sha256": "7e7d6cff60d76fc24dd14e1dfff91b1cd6378e29e67bf39827140a6409cd14ef",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "ZX7_閩南海蠣煎.jpg",
+      "sha256": "4601de30995b23625f5649841c4416f12c963b3bcb0c31fe9feee40c04668393",
+      "width": 940,
+      "height": 1256
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z20_九寨溝_五花海.jpg",
+      "sha256": "c298d32527097824512bc26a2ba23d54491692692b4f1a9d69da7f39565556a7",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z21_黃龍_彩池空拍.jpg",
+      "sha256": "055633d8285f226f891080361f304fd4a2fe08bb4b028ff074f63ffc1b8b68c6",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z22_成都太古里_爬牆熊貓.jpg",
+      "sha256": "d56e324aa179f75b9b49d6801183cc8b5f31a47c3cffec8a4cf5d39a466960a4",
+      "width": 1080,
+      "height": 1439
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z23_成都老茶館_竹椅喝茶.jpg",
+      "sha256": "b83000efbff053e8f2eab90bb046cbe36e72d8c4300f2edfce1219afe5e54bd5",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z24_成都寬窄巷子.jpg",
+      "sha256": "7edf0f499149568e8e5c44a4ee58e2dd552b432996efef8859cedd2e331e9e7e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z25_峨眉山金頂_十方普賢.jpg",
+      "sha256": "ba26017949180c4c1fc7d176386272040333f22dbe949c9086a7acc46bde0288",
+      "width": 1080,
+      "height": 1482
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z26_樂山大佛_江上正面.jpg",
+      "sha256": "4137aa4ef88eca8b8d605c53f96ee488491856e422286625a37dd8f1c805592d",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z27_成都文殊院_寺院庭園.jpg",
+      "sha256": "1fb51d80b48b1f90d1943f6f98dfa5d12107568d000d255b39bc351c58457560",
+      "width": 1080,
+      "height": 1441
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z28_都江堰_魚嘴水利工程.jpg",
+      "sha256": "efee899b2ac9866ca76f75b15eae0288d3261e8111954c57ab5f9c9ce845341b",
+      "width": 1080,
+      "height": 1422
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z29_青城山_道觀與山林.jpg",
+      "sha256": "92f833cab8125e22e29590ad650fb82c6be107d75633b3613c1ab5e02499b27b",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z30_小熊貓_熊貓谷.jpg",
+      "sha256": "99ecd82568a5136da3967311341d2011332e31ee356ee3a02f8d95efae809622",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "Z31_峨眉山_獼猴.jpg",
+      "sha256": "3bf8bf0a2afca7d67848c762fa4b676489316f1d8bbcf873691edb83f754561f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "S8_嘎拉_桃花油菜花配雪山.jpg",
+      "sha256": "00777a971861cbdda825479e213bf5eafccc004d8928646ba33a66538b4755f2",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "S9_林芝桃花_雪山特寫.jpg",
+      "sha256": "d512aab30c041c845df5943a5a55d9426ade1e5f73dee33f955897086f48c7d6",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "S10_嘎朗村_嘎朗湖畔桃花.jpg",
+      "sha256": "ab2e01b9f115145e3bb2652acfe7072e4b33a77f90e66edd4822a9b1fd93447a",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "S11_嘎朗王宮_桃花與雪山.jpg",
+      "sha256": "0d15a80ca33e6d6b9d6212b792f7503c4193ddb332238e999750cc211303b822",
+      "width": 1620,
+      "height": 1080
+    },
+    {
+      "package": "tibet-en",
+      "name": "S7_嘎拉桃花村_空拍觀景台與整片桃林.jpg",
+      "sha256": "575a1ebed8d2b1873a2861e4062fd58b6514ccab94f9a988265b1bf43040805f",
+      "width": 1080,
+      "height": 1801
+    },
+    {
+      "package": "tibet-en",
+      "name": "S12_帕邦喀寺_桃花與白牆藏窗.jpg",
+      "sha256": "682449810cf232f211ac867294d1ba014e42949052420267a11f3c2bf8e231ca",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "tibet-en",
+      "name": "S13_帕邦喀寺_桃花與金頂藍天.jpg",
+      "sha256": "724d84adf56cb2510d1d1d6ebb7e09a514c360fb29d33d57fbc16dfbb5d84d5c",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "package": "tibet-en",
+      "name": "S14_帕邦喀寺_古桃樹與紅衣僧人側影.jpg",
+      "sha256": "c92fcfc9615c785b688cbbbfc59e16f6bee95f6e7cd0dd0c6507dffe603dff79",
+      "width": 1080,
+      "height": 1800
+    },
+    {
+      "package": "tibet-en",
+      "name": "S15_帕邦喀寺_桃花遠眺雪山.jpg",
+      "sha256": "f7b9a3660dfcfb3afe134c4f15cd4faeee7726f0fe24d8bf25eb39adfe69fe72",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-櫻2_烏龜潭櫻花搖櫓船.jpg",
+      "sha256": "0b89208a674942dba31f128d2f3a32440b5d47590c354b61d2269005115f737c",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-18_宋宴歌舞表演.jpg",
+      "sha256": "d82ccf85763edc29eff71e2fe80c79a77d9bde06d8a9df7df51dfbe2e6bad163",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-玉蘭_杭州玉蘭.jpg",
+      "sha256": "3edb6c0011e16c0008dfe286e5cc77da66a2b7d0549eeed69097dfacf003f92a",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-梅_杭州梅花.jpg",
+      "sha256": "b1c976eb7eaa336056f312ae172c2d44c0b7d4c536c641b4fc4ffb22ab41f1f1",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-3_烏鎮4-5月綠意.jpg",
+      "sha256": "580480ccc9d579e5b2a94019d90a318f8bb7beda575a86fdb16cf628b3815840",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-9月_西湖雷峰塔（9月）.jpg",
+      "sha256": "7ca3c4ac32fe3c854cd1270add339be679b5f8c5595c6e5dd20da705647b5a76",
+      "width": 1080,
+      "height": 1425
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖QA-周邊-周莊_周莊水巷.jpg",
+      "sha256": "5f946ca5e7168b6db923608fd43b49e4a9f9d24182135aa8d084dd0dfc4fb8b0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-8-2_烏鎮西柵早市.jpg",
+      "sha256": "b086ab0b0370f12200614a859db531353cd1c75f9dd150882c72d232926755e9",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-12_杭州足浴.jpg",
+      "sha256": "17b18172f9f277758f86699d4db198faffe326d3920bb94f3d13c9a9f14bd2f0",
+      "width": 1080,
+      "height": 1434
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-4-2_寒山寺寶塔.jpg",
+      "sha256": "4910d203e5ae4d274052010ff997dfef47b4e614f6ae01ab83695cbc7af9ffbe",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖QA-周邊-西塘_西塘古鎮.jpg",
+      "sha256": "4a548320dbe662b6170e38959f8721742869248f92f5a8dad6b22427c7afe70f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖洗SH-1_生煎包.jpg",
+      "sha256": "b954114eb43118530c301f6a66785621ae2d6cedbbbd1811579287ba5e34892a",
+      "width": 1080,
+      "height": 1439
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-8_烏鎮清晨搖櫓船.jpg",
+      "sha256": "293e0e5e23d9df1398285cd06c358e6a131b2bec9a0163afbc0c42fa313ce298",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-4_烏鎮秋天紅楓.jpg",
+      "sha256": "58766a7b14758e8b1cd5d5bca7803bfbef1fdc4dd604acac6a8261fddbf39551",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-14_外灘夜景東方明珠.jpg",
+      "sha256": "53553bdb96a986164ae1948091f6a6268b8cafc8bf773e1f0211ff940289c626",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖QA-周邊-南潯_南潯古鎮.jpg",
+      "sha256": "3b2e85b9af8becb8b6085a05fa54f3400b3c4291009d1456e090915257e381cd",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-1_上海蘇杭烏鎮5日行程海報.jpg",
+      "sha256": "44a2f91194865570f43a68ea55cc5c6b7119d41472666d99d74a8d8572614ef7",
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-桃_蘇堤桃紅柳綠.jpg",
+      "sha256": "04ce991a7dd813c80ab7708d107f03a47456d7ecb2e2da907529537895e902e0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-山塘秋_七里山塘街秋天.jpg",
+      "sha256": "5dd7b672657bd2e796db540720712faa80e043dfd3b4d465c7df7bf0d6ea7d62",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-8-3_烏鎮早茶客.jpg",
+      "sha256": "3bec7e2fd10226a10787bb525cad26d1cc7c5fe65a852b8bababd7ae41250cca",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-3_上海地鐵一日卡.jpg",
+      "sha256": "7e507bf989a7990c8e67b827cb17e75de37eda1118583c7223f857cdc3f64e6f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-蘇州秋_蘇州園林秋色.jpg",
+      "sha256": "b98e1b012acf75338379f7dc9e5aa70b15eef9c5192b49d0cf19e9ce83d3774a",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-蓮_西湖荷花配雷峰塔.jpg",
+      "sha256": "af447b177acdeb64396d4eb711c012ef10344e11a35af3e648969ecc7402755d",
+      "width": 1080,
+      "height": 1921
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-7_烏鎮西柵夜景.jpg",
+      "sha256": "550ccf0a8044da9d69570f1e35d3deddf26dcc3af422a08e996b17614f52ef77",
+      "width": 1080,
+      "height": 1618
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖花SH-櫻1_杭州櫻花.jpg",
+      "sha256": "eb25998855f483169ed4784e249a2e410450ea7e9810991a070a20c93ef1b12c",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖QA-周邊-紹興_紹興烏篷船.jpg",
+      "sha256": "1ea36fcb0ad20f18307b7de07b3c542ad8e9d3bd23265804e0df8090ea30ddcc",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-2_導遊兼司機＋座車.jpg",
+      "sha256": "da7a222973951d53666c29c804c9f20405b0a51a033d91257e54f76f54ff7532",
+      "width": 1280,
+      "height": 1707
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-13-2_胡雪岩故居.jpg",
+      "sha256": "7554a3d4d5deca2dfc955049531127f4b23fa86226cc63ceccfb68718970999f",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖QA-周邊-千島湖_千島湖.jpg",
+      "sha256": "2d3a5bb7483b4190563db750a8fe4e7de32dcef2c6dd25059acbbc8006daa823",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-17_古風旅拍.jpg",
+      "sha256": "0cd4ea9901b49c3a53caba777a30d4e5da0692da2cab7385242b5c222a91ae71",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-13_德壽宮.jpg",
+      "sha256": "098bcfa206c800a68a1d5766efae15411c68b6c3fc64313d9cd986a0dae451a0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-15_酒店房間.jpg",
+      "sha256": "abc2652dddb314e72072cb823f2148c8468b66c618094c08f6224fb0c6d52fcc",
+      "width": 600,
+      "height": 400
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-4月_西湖春景（4月）.jpg",
+      "sha256": "4606fc09ab6e9a92fdc2e549367803be27f024bfb058e2b227eefce127966844",
+      "width": 1439,
+      "height": 1080
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-9_西湖遊船.jpg",
+      "sha256": "1228d7abc9379470740524f6acbcc448e827bd0e04c3656cedef274e68ae70e9",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-秋西湖_西湖紅楓石橋.jpg",
+      "sha256": "04ea85fc49ff64e2cbcc1842ad72c6577714c42cc132838e10835b4536ab3e84",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-10_花港觀魚紅鯉配雷峰塔.jpg",
+      "sha256": "221f45e356734c84186af78ea489688b45782e66c1b6543fade7dd4c98cbd1c2",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-2_烏鎮2-3月.jpg",
+      "sha256": "bb394fea5319ab9ea1deac6cdd0c301b0636cf3d7d6966d512f89079426f2522",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-4_寒山寺普明寶塔.jpg",
+      "sha256": "38c2c692f4fcfe2e7c9455fcccfaa2b8f88ddb1e891dd5ee5210a7c3c2c32667",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖洗SH-3_烏鎮藍印花布染坊.jpg",
+      "sha256": "5b6ccc1049b4bc3bbf4a6f62bf073cdcbde8df34673e5df6ce51b32d5634965d",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖SH-16_烏鎮景區內酒店.jpg",
+      "sha256": "f6211f3d98d59fc52b18e8b00538afcadb59e39766bd02dc63e073c6b4134a6d",
+      "width": 1137,
+      "height": 853
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-1_冬天西湖.jpg",
+      "sha256": "f99dba5c1b883d74bca87d3621b94537a4f0e06936065dbce777607ec0acfb17",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖季SH-5_烏鎮12月水杉轉紅.jpg",
+      "sha256": "15c2f4263ad88b34bdb64a4db77a5184e49ae3245d7fd249609c3d98caf64fee",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-南潯古鎮.jpg",
+      "sha256": "f98877cd24631c350967cdad211f80a16475c6ef404cfcd6c95dc386c4214a81",
+      "width": 1080,
+      "height": 1328
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-朱家角古鎮.jpg",
+      "sha256": "099f9f30298daadb82603e98e2d2bcee6ec88c6ee709aafd1496e619aeec10af",
+      "width": 1080,
+      "height": 1625
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-張園石庫門.jpg",
+      "sha256": "35347a525e20f74a3f78355870fa5b268a4f1761d087d5297576baddbdf0e75f",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-德壽宮夜遊.jpg",
+      "sha256": "ee8679d6808c00fbe1a3ac39a777c59ca3d0ff7843a336ff1fca50f568de8fca",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-胡雪岩故居庭園.jpg",
+      "sha256": "5fb1e224c9e54a6e3157d561fb62e1d74d6ec646ae403f299005645a9ca0f9f4",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-蘇州博物館西館.jpg",
+      "sha256": "ba19bc72dbfebd4029b4052f42a51627f84b76dfb24bc34b9f7b575830c0cc4e",
+      "width": 1440,
+      "height": 746
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-耦園.jpg",
+      "sha256": "b3b939cab3717b943112fffb33f3ee50ee71801c17a2396c8d5c959ac47e206e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-西湖湖畔下午茶.jpg",
+      "sha256": "3877caffb6e5b911341df1d3dc5ed609eecc85de3617224cd3d1e6d503ef1b4e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-山塘街夜景.jpg",
+      "sha256": "14faa71d560c2efd0ddb571d788348a85ca1cb274aaa73d81d6fae41532b8537",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-武康大樓.jpg",
+      "sha256": "87af37c4e146cf4b707f6c5194d3488279cfd4ff9c53797ac5e071ae409b955e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-廣富林.jpg",
+      "sha256": "ce363f0255afe69faa1d60757c226b31249e602e0db41dbb3bbbf3a057896db3",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "jiangnan",
+      "name": "圖片/圖補-烏鎮白天石橋搖櫓船.jpg",
+      "sha256": "91854cd11ad1246daaef66cf4a20e496235ccc02d53bf950549925ea55aefbe3",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB1_慕田峪長城吊椅_滑道.jpg",
+      "sha256": "bc9b740b590ea77fb2cdacbd851a1c7b23e2ad2a5e3aedba340c64e1e83dfdcb",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB10_鳥巢_外觀.jpg",
+      "sha256": "8cb17fa924a8996fb2071c88182d675f8b56ff26a9cc8c5126bf7a9e0b9f0fd1",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "beijing",
+      "name": "ZB2_八達嶺長城.jpg",
+      "sha256": "b5fbc43cb35f3572683d2fa3522b65fcade7054c0da8c9ae5668e356930095b0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB3_故宮.jpg",
+      "sha256": "f62889cffb55e3f3c145c90687b386f2173b80b1f74617dd30f76fa13ea70c15",
+      "width": 1080,
+      "height": 1439
+    },
+    {
+      "package": "beijing",
+      "name": "ZB4_天壇祈年殿.jpg",
+      "sha256": "ec76d3b116101277b0aa3cc3bcbed1a88da6404b62db43c1d2a01880edc00013",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB6_什剎海三輪車胡同.jpg",
+      "sha256": "a9d7fdd1e4263f5ddf2d69bb1e3988c8141c527bed8d6773a0415bccb56173f1",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB7_古北水鎮夜景.jpg",
+      "sha256": "365467e8c57d8d3da12d67fa779621b4f65a4f83ee4adaaf1ea655a2d119c9f3",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB8_打鐵花_非遺鐵花表演.jpg",
+      "sha256": "c7d64759e7bdd0b204064a1117666e932123d8b38e8413f9bbf895f6e5c8d9ea",
+      "width": 1619,
+      "height": 1080
+    },
+    {
+      "package": "beijing",
+      "name": "ZB9_司馬台長城.jpg",
+      "sha256": "a8ad34ec065478cb742f44f22c9f97b863c28b07a7a1ddc770923ad2a23925ff",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB13_北京環球影城.jpg",
+      "sha256": "0a61463900a2035b65fd9b2c0c256fa19c5e2ab429e68061c08b0d2ac0be4a7e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB5_頤和園.jpg",
+      "sha256": "2addcd6f005232db005ccfec199ca3d83ad7617b8f235b2a553e68bc1d6081e6",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB11_宮事頤庭下午茶.jpg",
+      "sha256": "6076f833b72c69c2e3b8aa5a72ff9cde31ef75965254c579f94eb336e57131f0",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB12_前門大街_鐺鐺車夜景.jpg",
+      "sha256": "ffdff51d8b45c90c6934ff87b0b3699d75cee4d487071b3b423de5f896b3fb3e",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB17_大柵欄大觀樓_中國電影誕生地.jpg",
+      "sha256": "62412eed712ffc52eaa4c1c9a39e7da453ec3052179c0e1d2fecf0c8771ca344",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB15_長城箭樓_拱窗看山景.jpg",
+      "sha256": "326a3f5b2eaa3006320157597a91a431b1f211c4cf95fffe5388af040ee1a520",
+      "width": 896,
+      "height": 1184
+    },
+    {
+      "package": "beijing",
+      "name": "Z4_慕田峪長城.jpg",
+      "sha256": "51b52668975b9113757530b43e82ee55602075580f4c9268392f92836f9adac7",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB16_水立方_外觀.jpg",
+      "sha256": "4c735c20d114269730d758f6b3cd9249a4d4c40d5a9f24831680154532112d49",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "ZB14_北京烤鴨_師傅片鴨_只拍手.jpg",
+      "sha256": "1ba4c3a4f7f06bae334fbe9b35970dd1d3eef592ce543cb119236af8c1b2de38",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-宮宴_宮宴荷葉舞表演.png",
+      "sha256": "c9f13912b868d2e7550177c1b34b476379171200292b20be10f95956f15cf6ce",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-周邊-天津_天津之眼夜景.png",
+      "sha256": "604ddd2dd5470b87f0bdf5674f14416965df60a7c2a40e0f6529f0fd8ba187d2",
+      "width": 1080,
+      "height": 1620
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-周邊-承德_普陀宗乘之廟.png",
+      "sha256": "ee0d0f3f2417c6b9fe81949625d391dc2c983b658007451802fa502f713a9bfe",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-周邊-崇禮_滑雪.png",
+      "sha256": "4bd6bac8a7ad9ca7bdb22101e53f0eb2eb31441f5909fedfeb83dd9d720ac011",
+      "width": 1080,
+      "height": 1341
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-周邊-秦皇島_老龍頭.png",
+      "sha256": "1faef4da0b2b33f19ad6c30b9677470bdc37594c9e964f6b0fc061a733d9bc7b",
+      "width": 1080,
+      "height": 1359
+    },
+    {
+      "package": "beijing",
+      "name": "圖QA-周邊-古北水鎮_冬天雪夜全景.png",
+      "sha256": "b556815decf3a7b7502f3318f87ca0182eda00b1417f979746489dcfc623f04e",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "package": "australia",
+      "name": "EN-A10_全覽10日_英文地圖.png",
+      "sha256": "c6be60ca076e357d1502e8523d44c1f9de8ba2d91c3fe15ac7cb55215c091d5c",
+      "width": 1587,
+      "height": 3401
+    },
+    {
+      "package": "australia",
+      "name": "EN-B8_精華8日_英文地圖.png",
+      "sha256": "c63c0373b255efb0334f27fec60090dccbcca6ef66ba2597e83fda6e56e34288",
+      "width": 1587,
+      "height": 3023
+    },
+    {
+      "package": "australia",
+      "name": "EN-L8_林芝8日_英文地圖.png",
+      "sha256": "a37deb2a6da68e76083537a179207d0c4c725d7951ea654279896f537d8dc1bf",
+      "width": 1587,
+      "height": 3023
+    },
+    {
+      "package": "australia",
+      "name": "EN-P11_桃花＋珠峰11日_英文地圖.png",
+      "sha256": "84c97a21aa0299d66b1f5b7e364a749537847add151e78dacd44c87f0a7b5902",
+      "width": 1587,
+      "height": 3779
+    },
+    {
+      "package": "australia",
+      "name": "EN-P9_桃花9日_英文地圖.png",
+      "sha256": "7eac4f0c42cc7fb98b8e3f941f1e01a044f6f6df6585947f9740857f974f755d",
+      "width": 1587,
+      "height": 3779
+    },
+    {
+      "package": "australia",
+      "name": "EN-W8_冬遊8日_英文地圖.png",
+      "sha256": "18b03a183b8e42fb9871ef487547840feb54ca948e6472bcd9139e7e50d1ecbd",
+      "width": 1587,
+      "height": 3023
+    },
+    {
+      "package": "australia",
+      "name": "P11-圖02_簡體_桃花＋珠峰11日_簡體地圖.png",
+      "sha256": "5e37eaed6313f6f33d91902c1e5f9f7361833a4cea61d7e71709fcc5f6433c06",
+      "width": 1587,
+      "height": 3778
+    },
+    {
+      "package": "australia",
+      "name": "P9-圖02_簡體_桃花9日_簡體地圖.png",
+      "sha256": "9f2b9ade01e5c55366037032c552f171a18647723249c353b017c681bdd7cf77",
+      "width": 1587,
+      "height": 3778
+    },
+    {
+      "package": "australia",
+      "name": "圖A-2_簡體_全覽10日_簡體地圖.png",
+      "sha256": "cf2574ba202e12b45fdce0261b76af5d6535b70d8ff4f0ae0429982c70bb8652",
+      "width": 1587,
+      "height": 3400
+    },
+    {
+      "package": "australia",
+      "name": "圖B-2_簡體_精華8日_簡體地圖.png",
+      "sha256": "b92935d4c49382c0ee048ff63bbe37b05a5b3133466010f5f24ed9df602b2c46",
+      "width": 1587,
+      "height": 3022
+    },
+    {
+      "package": "australia",
+      "name": "圖L-2_簡體_林芝8日（不上珠峰）_簡體地圖.png",
+      "sha256": "b29c9851e94ba722657cf3e73cc320ce064de508063fa1e9ad1aa72d96235e18",
+      "width": 1587,
+      "height": 3023
+    },
+    {
+      "package": "australia",
+      "name": "圖W-2_簡體_冬遊8日_簡體地圖.png",
+      "sha256": "8869e89dd55a405277473d3b3b65fe1e19626bcdcded52301ef8ac1668c8f6f0",
+      "width": 1587,
+      "height": 3022
+    }
+  ],
+  "file_hash_duplicates": [],
+  "invalid_images": [],
+  "jiangnan_image_table": [
+    {
+      "id": "圖SH-1",
+      "caption": "上海蘇杭烏鎮5日行程海報",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-1_上海蘇杭烏鎮5日行程海報.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-2",
+      "caption": "導遊兼司機＋座車（共用北京那張）",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-2_導遊兼司機＋座車.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-4",
+      "caption": "寒山寺普明寶塔",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-4_寒山寺普明寶塔.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-7",
+      "caption": "烏鎮西柵夜景",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-7_烏鎮西柵夜景.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-8",
+      "caption": "烏鎮清晨搖櫓船",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-8_烏鎮清晨搖櫓船.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-8-2",
+      "caption": "烏鎮西柵早市",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-8-2_烏鎮西柵早市.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-9",
+      "caption": "西湖遊船",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-9_西湖遊船.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-10",
+      "caption": "花港觀魚紅鯉配雷峰塔",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-10_花港觀魚紅鯉配雷峰塔.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-12",
+      "caption": "杭州足浴",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-12_杭州足浴.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-13-2",
+      "caption": "胡雪岩故居",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-13-2_胡雪岩故居.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-13",
+      "caption": "德壽宮",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-13_德壽宮.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-14",
+      "caption": "外灘夜景東方明珠",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-14_外灘夜景東方明珠.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-3",
+      "caption": "上海地鐵一日卡",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-3_上海地鐵一日卡.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-15",
+      "caption": "酒店房間",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-15_酒店房間.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-16",
+      "caption": "烏鎮景區內酒店",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-16_烏鎮景區內酒店.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-17",
+      "caption": "古風旅拍",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-17_古風旅拍.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖SH-18",
+      "caption": "宋宴歌舞表演",
+      "source_status": "已有",
+      "archive_match": "圖片/圖SH-18_宋宴歌舞表演.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-4月",
+      "caption": "西湖春景（4月）",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-4月_西湖春景（4月）.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖花SH-桃",
+      "caption": "蘇堤桃紅柳綠",
+      "source_status": "已有",
+      "archive_match": "圖片/圖花SH-桃_蘇堤桃紅柳綠.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖花SH-櫻2",
+      "caption": "烏龜潭櫻花搖櫓船",
+      "source_status": "已有",
+      "archive_match": "圖片/圖花SH-櫻2_烏龜潭櫻花搖櫓船.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-3",
+      "caption": "烏鎮4-5月綠意",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-3_烏鎮4-5月綠意.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-9月",
+      "caption": "西湖雷峰塔（9月）",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-9月_西湖雷峰塔（9月）.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-4",
+      "caption": "烏鎮秋天紅楓",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-4_烏鎮秋天紅楓.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-秋西湖",
+      "caption": "西湖紅楓石橋",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-秋西湖_西湖紅楓石橋.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-蘇州秋",
+      "caption": "蘇州園林秋色",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-蘇州秋_蘇州園林秋色.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-山塘秋",
+      "caption": "七里山塘街秋天",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-山塘秋_七里山塘街秋天.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-5",
+      "caption": "烏鎮12月水杉轉紅",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-5_烏鎮12月水杉轉紅.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-1",
+      "caption": "冬天西湖",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-1_冬天西湖.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖花SH-梅",
+      "caption": "杭州梅花",
+      "source_status": "已有",
+      "archive_match": "圖片/圖花SH-梅_杭州梅花.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖季SH-2",
+      "caption": "烏鎮2-3月",
+      "source_status": "已有",
+      "archive_match": "圖片/圖季SH-2_烏鎮2-3月.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖花SH-蓮",
+      "caption": "西湖荷花配雷峰塔",
+      "source_status": "已有",
+      "archive_match": "圖片/圖花SH-蓮_西湖荷花配雷峰塔.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖洗SH-1",
+      "caption": "小籠湯包或生煎包",
+      "source_status": "已有",
+      "archive_match": "圖片/圖洗SH-1_生煎包.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖洗SH-3",
+      "caption": "烏鎮藍印花布染坊",
+      "source_status": "已有",
+      "archive_match": "圖片/圖洗SH-3_烏鎮藍印花布染坊.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-西塘",
+      "caption": "西塘古鎮",
+      "source_status": "已有",
+      "archive_match": "圖片/圖QA-周邊-西塘_西塘古鎮.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-南潯",
+      "caption": "南潯古鎮",
+      "source_status": "已有",
+      "archive_match": "圖片/圖QA-周邊-南潯_南潯古鎮.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-周莊",
+      "caption": "周莊水巷",
+      "source_status": "已有",
+      "archive_match": "圖片/圖QA-周邊-周莊_周莊水巷.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-紹興",
+      "caption": "紹興烏篷船",
+      "source_status": "已有",
+      "archive_match": "圖片/圖QA-周邊-紹興_紹興烏篷船.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-千島湖",
+      "caption": "千島湖",
+      "source_status": "已有",
+      "archive_match": "圖片/圖QA-周邊-千島湖_千島湖.jpg",
+      "resolved": true
+    },
+    {
+      "id": "圖QA-周邊-黃山宏村",
+      "caption": "黃山宏村",
+      "source_status": "待提供：宏村南湖或黃山（沒有也可以）",
+      "archive_match": null,
+      "resolved": false
+    }
+  ],
+  "webpage_status": "Four supplied protected pages returned HTTP 403; bodies not obtained",
+  "jiangnan_document": {
+    "name": "China2Go_AI對話流程_上海蘇杭烏鎮5天_台灣版.html",
+    "sha256": "a9737c7c87ad31d292072ca53300ff533c91c6208f586903ceed5be67a5cb6a7",
+    "status": "embedded HTML read; not yet compared with the supplied live webpage"
+  },
+  "inferences_not_approved": [
+    "Asset names label candidates; they do not prove included hotel, transport, oxygen or current availability.",
+    "Australia posters provide daily route outlines and accommodation; complete rules, prices and bilingual consistency still need review."
+  ]
+}

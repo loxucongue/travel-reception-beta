@@ -1,0 +1,472 @@
+{
+  "status": "visual_source_extraction_for_import_plan_only",
+  "visual_review": "All six simplified posters and A10 English reviewed; remaining five English poster texts not yet fully compared",
+  "routes": [
+    {
+      "candidate_id": "A10",
+      "name": "西藏全览10日",
+      "days": 10,
+      "year_on_poster": null,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "圖A-2_簡體_全覽10日_簡體地圖.png",
+      "source_sha256": "cf2574ba202e12b45fdce0261b76af5d6535b70d8ff4f0ae0429982c70bb8652",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "林芝24小时接机",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "色季拉山、远眺南迦巴瓦峰、鲁朗林海",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "秀巴古堡、巴松措、前往拉萨",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "布达拉宫、大昭寺、八廓街",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "扎基寺、色拉寺",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "羊卓雍措、卡若拉冰川、白居寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "加乌拉山口、绒布寺、珠峰大本营",
+          "overnight_as_printed": "绒布旅馆",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "嘉措拉山口观景台、萨迦寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 08"
+        },
+        {
+          "day": 9,
+          "activities": "扎什伦布寺、拉日铁路",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 09"
+        },
+        {
+          "day": 10,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 10"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性"
+      ],
+      "translation_conflict": {
+        "field": "day4/day5",
+        "zh": "第4天布达拉宫/大昭寺/八廓街；第5天扎基寺/色拉寺",
+        "en": "第4天扎基寺/色拉寺；第5天布达拉宫/大昭寺/八廓街",
+        "en_source": "EN-A10_全覽10日_英文地圖.png",
+        "resolution": "pending; do not merge or approve both as identical day-order facts"
+      }
+    },
+    {
+      "candidate_id": "B8",
+      "name": "西藏精华8日",
+      "days": 8,
+      "year_on_poster": null,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "圖B-2_簡體_精華8日_簡體地圖.png",
+      "source_sha256": "b92935d4c49382c0ee048ff63bbe37b05a5b3133466010f5f24ed9df602b2c46",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "拉萨24小时接机/接火车",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "扎基寺、色拉寺",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "布达拉宫、大昭寺、八廓街",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "羊卓雍措、卡若拉冰川、白居寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "加乌拉山口、绒布寺、珠峰大本营",
+          "overnight_as_printed": "绒布旅馆",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "嘉措拉山口、萨迦寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "扎什伦布寺、拉日铁路",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 08"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性"
+      ]
+    },
+    {
+      "candidate_id": "L8",
+      "name": "林芝进不上珠峰8日",
+      "days": 8,
+      "year_on_poster": null,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "圖L-2_簡體_林芝8日（不上珠峰）_簡體地圖.png",
+      "source_sha256": "b29c9851e94ba722657cf3e73cc320ce064de508063fa1e9ad1aa72d96235e18",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "林芝24小时接机",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "色季拉山、远眺南迦巴瓦峰、鲁朗林海、扎西岗村",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "秀巴古堡、巴松措、前往拉萨",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "扎基寺、色拉寺",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "布达拉宫、大昭寺、八廓街",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "羊卓雍措、卡若拉冰川、白居寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "扎什伦布寺、拉日铁路",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 08"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性"
+      ]
+    },
+    {
+      "candidate_id": "P11",
+      "name": "2027林芝桃花＋珠峰11日",
+      "days": 11,
+      "year_on_poster": 2027,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "P11-圖02_簡體_桃花＋珠峰11日_簡體地圖.png",
+      "source_sha256": "5e37eaed6313f6f33d91902c1e5f9f7361833a4cea61d7e71709fcc5f6433c06",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "林芝接机、桃花村",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "色季拉山口、远眺南迦巴瓦峰、鲁朗林海",
+          "overnight_as_printed": "波密山水",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "波堆桃花谷、波密桃花沟、噶朗湖、噶朗王宫、鲁朗小镇",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "秀巴古堡、巴松措、拉萨",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "布达拉宫、八廓街、大昭寺",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "扎基寺、色拉寺、拉萨桃花秘境",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "加乌拉山口、绒布寺、珠峰大本营",
+          "overnight_as_printed": "绒布旅馆",
+          "evidence_location": "poster DAY 08"
+        },
+        {
+          "day": 9,
+          "activities": "嘉措拉山口、萨迦寺",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 09"
+        },
+        {
+          "day": 10,
+          "activities": "扎什伦布寺、拉日铁路",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 10"
+        },
+        {
+          "day": 11,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 11"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性"
+      ]
+    },
+    {
+      "candidate_id": "P9",
+      "name": "2027林芝桃花9日（不上珠峰）",
+      "days": 9,
+      "year_on_poster": 2027,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "P9-圖02_簡體_桃花9日_簡體地圖.png",
+      "source_sha256": "9f2b9ade01e5c55366037032c552f171a18647723249c353b017c681bdd7cf77",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "林芝接机、桃花村",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "色季拉山口、远眺南迦巴瓦峰、鲁朗林海",
+          "overnight_as_printed": "波密山水",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "波堆桃花谷、波密桃花沟、噶朗湖、噶朗王宫、鲁朗小镇",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "秀巴古堡、巴松措、拉萨",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "布达拉宫、八廓街、大昭寺",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "扎基寺、色拉寺、拉萨桃花秘境",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "羊卓雍湖、卡若拉冰川、白居寺、日喀则",
+          "overnight_as_printed": "日喀则希尔顿",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "扎什伦布寺、拉日铁路",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 08"
+        },
+        {
+          "day": 9,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 09"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性"
+      ]
+    },
+    {
+      "candidate_id": "W8",
+      "name": "林芝冰川冰湖8日（限冬季）",
+      "days": 8,
+      "year_on_poster": null,
+      "status": "extracted_not_imported_or_approved",
+      "source_file": "圖W-2_簡體_冬遊8日_簡體地圖.png",
+      "source_sha256": "8869e89dd55a405277473d3b3b65fe1e19626bcdcded52301ef8ac1668c8f6f0",
+      "itinerary": [
+        {
+          "day": 1,
+          "activities": "林芝24小时接机",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 01"
+        },
+        {
+          "day": 2,
+          "activities": "色季拉山、远眺南迦巴瓦峰、鲁朗林海",
+          "overnight_as_printed": "波密山水",
+          "evidence_location": "poster DAY 02"
+        },
+        {
+          "day": 3,
+          "activities": "然乌湖、来古冰川或冰川秘境",
+          "overnight_as_printed": "波密山水",
+          "evidence_location": "poster DAY 03"
+        },
+        {
+          "day": 4,
+          "activities": "噶朗湖、噶朗村、噶朗王宫、雪山牧场",
+          "overnight_as_printed": "林芝希尔顿花园",
+          "evidence_location": "poster DAY 04"
+        },
+        {
+          "day": 5,
+          "activities": "秀巴古堡、巴松措、湖心岛",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 05"
+        },
+        {
+          "day": 6,
+          "activities": "布达拉宫、大昭寺、八廓街",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 06"
+        },
+        {
+          "day": 7,
+          "activities": "羊卓雍措、卡若拉冰川、恰央措、拉萨",
+          "overnight_as_printed": "拉萨希尔顿惠庭",
+          "evidence_location": "poster DAY 07"
+        },
+        {
+          "day": 8,
+          "activities": "拉萨24小时送机/送火车",
+          "overnight_as_printed": null,
+          "evidence_location": "poster DAY 08"
+        }
+      ],
+      "price": null,
+      "source_claims": [
+        "海报注明住宿供氧；方式、时段及健康适宜性不能据此推定",
+        "海报注明不含机票/火车票；进出藏交通与行程内拉日铁路票范围需分开确认"
+      ],
+      "pending": [
+        "报价与有效团期",
+        "客群、证件、年龄及供应商承接要求",
+        "供氧细则和可替代酒店",
+        "中英文海报逐项一致性",
+        "冬季具体日期窗口",
+        "冰川替代选择条件",
+        "冰湖开放与实际可游览条件；不承诺可上冰面"
+      ]
+    }
+  ]
+}
