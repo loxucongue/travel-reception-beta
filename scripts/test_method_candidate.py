@@ -22,6 +22,8 @@ async def main(args):
         raise ValueError('Diagnostic candidate only')
     source_path = ROOT / 'private/lifecycle-20261202/replay-candidates-private.json'
     source = json.loads(source_path.read_text(encoding='utf8'))
+    if args.full_matrix and (args.matrix_case or args.source_conversation or args.case):
+        raise ValueError('Full matrix cannot be filtered')
     if args.matrix_case and (args.source_conversation or args.case):
         raise ValueError('Select frozen matrix or source dialogues, not both')
     selected_sources=args.source_conversation or [1308]
@@ -76,6 +78,8 @@ async def main(args):
 
     try:
         def selected_suite(graph):
+            if args.full_matrix:
+                return old_suite(graph)
             if not args.matrix_case:
                 return suite
             full = old_suite(graph)
@@ -89,7 +93,7 @@ async def main(args):
         runner.fingerprint = fingerprint
         catalog_module.lifecycle_catalog = catalog
         if args.history_as_data:evaluation_module.reception = history_reception
-        await runner.run(argparse.Namespace(run=args.run, resume=None, case=args.matrix_case or [c['id'] for c in suite],
+        await runner.run(argparse.Namespace(run=args.run, resume=None, case=[] if args.full_matrix else args.matrix_case or [c['id'] for c in suite],
             thinking=args.thinking, reasoning_effort=args.reasoning_effort, judge_thinking='disabled', temperature=.2,
             budget_file=args.budget_file, max_rounds=None, budget_closing_response=False))
     finally:
@@ -111,5 +115,6 @@ if __name__ == '__main__':
     parser.add_argument('--case', action='append')
     parser.add_argument('--source-conversation', type=int, action='append')
     parser.add_argument('--matrix-case', action='append', help='Existing frozen acceptance case; exposed as diagnostic')
+    parser.add_argument('--full-matrix', action='store_true', help='Use the entire unchanged acceptance suite, including critical repeats and holdouts')
     parser.add_argument('--budget-file', type=Path, default=ROOT / 'private/lifecycle-budget-20261206.json')
     asyncio.run(main(parser.parse_args()))
