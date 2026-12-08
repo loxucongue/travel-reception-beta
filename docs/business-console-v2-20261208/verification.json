@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "delivery": "redesigned_interactive_prototype_and_specification",
+  "database_writes": false,
+  "model_calls": 0,
+  "deployed": false,
+  "checks": {
+    "20_real_product_details": "passed",
+    "region_and_family_filter": "passed",
+    "search_empty_and_saved_views": "passed",
+    "draft_persists_after_reload": "passed",
+    "price_and_30_item_intro": "passed",
+    "submit_review_change_link": "passed",
+    "editor_cannot_review_demo": "passed",
+    "rejection_and_resubmission": "passed",
+    "publish_without_evaluation_disabled": "passed",
+    "issue_to_change_link": "passed",
+    "material_pagination_and_assignment": "passed",
+    "asset_decode": "passed",
+    "505_local_asset_files_exist": "passed",
+    "all_main_sections": "passed",
+    "mobile_overflow_390px": "passed",
+    "mobile_navigation": "passed",
+    "unsaved_exit_guard": "passed",
+    "bulk_review_list": "passed",
+    "Chinese_method_labels": "passed"
+  },
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "test_setup_corrections": [
+    "A desktop navigation click first ran with mobile sidebar closed; corrected viewport and tested mobile menu separately.",
+    "A dialog handler remained from an interrupted test; removed stale listeners and reran exit guard successfully."
+  ],
+  "limitations": [
+    "No live API/model/publish or server authorization",
+    "Shared knowledge search first 60 results in prototype",
+    "Full original-source viewer and introduction reorder pending implementation",
+    "Assets reference local repository data/blobs; not a standalone transferable image archive",
+    "Browser tests do not establish production reliability or business usability"
+  ],
+  "references": [
+    "https://help.akeneo.com/en_US/serenity-take-the-power-over-your-products/serenity-get-familiar-with-the-product-grid",
+    "https://help.shopify.com/en/manual/shopify-admin/productivity-tools/bulk-actions",
+    "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/plm/management/approvals.html",
+    "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/plm/manage_changes/version_control.html"
+  ],
+  "sha256": {
+    "app.js": "b1e17ca67f8d2ce986cbf3ae499c97ef40515e0b2d4a4301f4abc807d057e502",
+    "build_data.py": "a3c32d5256be1376181c5304cdb6c8679819a9fd349bba4eae75e2f57e65d924",
+    "data.js": "854abf5f11c987695eb6eebfc71e5001e67edb33a21cdecd9ecb87cd1958244c",
+    "design.html": "ce8c13ffa0c00de123a91b906af79c073d1d954b663806d0c763855a4c6367e5",
+    "index.html": "8effc66e623b5b28fcd056c5a8c4b3d9555a87c2a43f2c7c922a47259ffb5deb",
+    "products-preview.png": "3e2c01785b7f615b3a962ce7f5bbac2bf3a33a02510925e3688fe54e82b03c3e",
+    "review-preview.png": "69e4a435c19aac53ffcd8104c04295ae769482ce5ff516820206808311bea438",
+    "style.css": "ec8a7a1eedbed45b7940b221b6e338574c212406bfdac37b7989d6024eafe692"
+  }
+}
