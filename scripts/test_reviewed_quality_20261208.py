@@ -5,6 +5,8 @@ import os
 import sys
 import argparse
 import socket
+import hashlib
+from copy import deepcopy
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -44,7 +46,26 @@ async def main():
     parser.add_argument('label');parser.add_argument('cases',nargs='*')
     parser.add_argument('--server',action='store_true')
     parser.add_argument('--reasoned',action='store_true',help='Same authorized Flash, separate frozen reasoning profile')
+    parser.add_argument('--reasoning-effort',choices=['low','high'],default='low')
+    parser.add_argument('--budget-file',type=Path,default=ROOT/'private/lifecycle-budget-20261206-batch2.json')
+    parser.add_argument('--case-file',type=Path)
+    parser.add_argument('--stage-cap',type=float,help='Additional maximum from this run start, within authorization')
+    parser.add_argument('--capture-inputs',action='store_true')
+    parser.add_argument('--inline-tool-values',action='store_true',help='Isolated experiment: repeat product values inline; retain per-result source indexing only')
     args=parser.parse_args()
+    if args.inline_tool_values:
+        # Test-only isolation: this does not change any published runtime flag.
+        import beta.catalog_runtime as runtime
+        from beta.evidence_projection import compact_evidence
+        def inline_history(messages):
+            result=deepcopy(messages)
+            for message in result:
+                if message['role']=='tool':
+                    try: payload=json.loads(message['content'])
+                    except (ValueError,TypeError):continue
+                    message['content']=json.dumps(compact_evidence(payload),ensure_ascii=False)
+            return result
+        runtime.compact_tool_history=inline_history
     if args.server:
         from beta.db import factory
         assert socket.gethostname()=='iZt4n5duosw1toc8qionxnZ'
@@ -58,19 +79,24 @@ async def main():
             ceiling=min(budget['limit_cny'],allocation['remote_ceiling_cny'])
     else:
         sessions=environment()
-        auth=json.loads((ROOT/'private/lifecycle-budget-20261206-batch2.json').read_text('utf8'))
+        auth=json.loads(args.budget_file.read_text('utf8'))
         ceiling=auth['task_stop_at_reserved_cny']
+    if args.stage_cap is not None:
+        assert args.stage_cap>0
+        with sessions() as db:
+            ceiling=min(ceiling,db.get(Record,'model-budget').payload['reserved_cny']+args.stage_cap)
     profiles=json.loads(os.environ['MODEL_PROFILES'])
     for p in profiles.values():
         assert p['model']=='deepseek-flash'
         p['cumulative_task_ceiling_cny']=ceiling
     if args.reasoned:
-        profiles['flash_quality']={**profiles['flash'],'thinking':'enabled','reasoning_effort':'low'}
+        profiles['flash_quality']={**profiles['flash'],'thinking':'enabled','reasoning_effort':args.reasoning_effort}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     label=args.label
     path=OUT/(label+'.json')
     if path.exists():raise ValueError('Keep old evidence; choose a new label')
-    selected=CASES if not args.cases else [c for c in CASES if c['id'] in args.cases]
+    cases=json.loads(args.case_file.read_text('utf8')) if args.case_file else CASES
+    selected=cases if not args.cases else [next(c for c in cases if c['id']==id) for id in args.cases]
     assert selected
     cfg=json.loads((OUT/'configuration.json').read_text('utf8'))
     if args.reasoned:
@@ -87,8 +113,23 @@ async def main():
             'ceiling_cny':ceiling,'before_reserved_cny':before,
             'cases':selected,'dialogues':[],'assessment':'Pending separate evidence-based review, no paid self-judge',
             'scope':'Targeted regression, not full 40-case/business acceptance'}
+    files={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
+           for p in [*sorted((ROOT/'beta').glob('*.py')),Path(__file__),ROOT/'scripts/rehearsal_environment.py']}
+    result['runtime_fingerprint']={'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
+    result['input_projection']='per_result_sources_only' if args.inline_tool_values else 'cross_tool_value_references'
+    result['billing_note']='Run ledger delta may include simultaneous runs. Use authorization aggregate, or recorded request usage for attributed completed-call estimates.'
     def save():path.write_text(json.dumps(result,ensure_ascii=False,indent=2),'utf8')
     save()
+    from beta.providers import Provider
+    class EvidenceProvider(Provider):
+        async def stream(self, system, messages, tools, *a, **kw):
+            if args.capture_inputs:
+                # Deliberately omit provider reasoning continuation and keys.
+                entry={'system':system,'messages':[{k:v for k,v in m.items() if k!='reasoning_content'} for m in messages],
+                       'tool_names':[t['function']['name'] for t in tools]}
+                with (OUT/(label+'-inputs.jsonl')).open('a',encoding='utf8') as f:
+                    f.write(json.dumps(entry,ensure_ascii=False)+'\n')
+            async for event in super().stream(system,messages,tools,*a,**kw):yield event
     with frozen_business_time('2026-12-08T15:00:00+08:00'):
         for case in selected:
             with sessions() as db:
@@ -106,7 +147,7 @@ async def main():
                     j=Job(kind='evaluation_turn',dedup_key=uid(),owner=sid,status='running',payload={'revision':s.revision,'message_id':m.id})
                     db.add(j);db.flush();jid=j.id;db.commit()
                 result['pending']={'job_id':jid,'case_id':case['id']};save()
-                try:await reception(sessions,jid)
+                try:await reception(sessions,jid,provider_factory=EvidenceProvider)
                 except Exception as exc:
                     result['incomplete']={'job_id':jid,'error':type(exc).__name__+': '+str(exc)[:220]}
                     with sessions() as db:
@@ -120,7 +161,9 @@ async def main():
                     output=collect_turn(db,jid,sid,text)
                     result['after_reserved_cny']=db.get(Record,'model-budget').payload['reserved_cny']
                 dialogue['turns'].append(output);result.pop('pending',None);save()
-                print(json.dumps({'case':case['id'],'turn':len(dialogue['turns']),'status':output['job_status'],'cost_including_reserves':result['after_reserved_cny']-before}),flush=True)
+                print(json.dumps({'case':case['id'],'turn':len(dialogue['turns']),'status':output['job_status'],
+                    'shared_ledger_change_cny':result['after_reserved_cny']-before,
+                    'billing_scope':'Shared ledger including concurrent reservations/settlement; not this run cost'}),flush=True)
                 if output['job_status']!='completed':return
     result['completed']=True;save()
 

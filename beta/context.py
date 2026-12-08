@@ -10,6 +10,7 @@ SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_sk
 INFORMATIONAL_TOOLS={'read_catalog','search_catalog','compare_options','quote'}
 INFORMATIONAL_STATUSES={'insufficient_data','not_applicable','conflict'}
 SOURCE_CONTEXT_CHARS=16000
+SOURCE_DIRECTORY_CHARS=4000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
 
@@ -117,6 +118,25 @@ def presentation_source(entry):
     return view
 
 
+def read_result_directory(result):
+    """Directory of a prior read, without promoting prose or inventing availability.
+
+    When a large read is evicted, preserve enough to discover and reload it.
+    Material zero is known only when that dimension was actually returned.
+    """
+    entries=[]
+    for item in result.get('items',[]):
+        if not isinstance(item,dict) or not item.get('id'):continue
+        entry={key:deepcopy(item[key]) for key in ('id','names','kind','available_dimensions') if key in item}
+        entry['reload']={'tool':'read_catalog','arguments':{'ids':[item['id']]}}
+        if 'material_references' in item:
+            entry['materials']={'state':'previously_read','count':len(item['material_references']),
+                'reload':{'tool':'read_catalog','arguments':{'ids':[item['id']],'dimensions':['materials']}}}
+        else:entry['materials']={'state':'not_loaded'}
+        entries.append(entry)
+    return entries
+
+
 def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=None):
     # Most recent value per tool arguments; bounded indexed per-session query.
     rows=list(db.scalars(select(Record).where(Record.kind=='tool',Record.owner==session_id)
@@ -125,7 +145,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
     # silently evict them. Within each group keep recency order; this does not
     # infer relevance or select a product on the model's behalf.
     rows.sort(key=lambda row: row.payload.get('name') != 'load_skill')
-    seen=set();entries=[];omitted=[]
+    seen=set();entries=[];omitted=[];directory_chars=0
     from beta.evidence_projection import reference_configured_rules
     from beta.scoped_rules import resolve_rules
     configured_rules=resolve_rules(snapshot.get('rules',[]),mode=mode) if mode is not None else []
@@ -185,8 +205,19 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         if view is not None and fits(view):
             entries.append(view)
         else:
-            omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
-                'reason':'context_capacity; repeat a focused source query when needed'})
+            missing={'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
+                'reason':'context_capacity; repeat a focused source query when needed'}
+            if p['name']=='read_catalog':
+                directory=read_result_directory(p['result'])
+                kept=[]
+                for item in directory:
+                    size=len(json.dumps(item,ensure_ascii=False))
+                    if directory_chars+size>SOURCE_DIRECTORY_CHARS:continue
+                    kept.append(item);directory_chars+=size
+                missing['previously_read_objects']=kept
+                missing['directory_incomplete']=len(kept)<len(directory)
+                missing['directory_meaning']='Index of the actual prior read, not retained product facts. Material counts describe returned catalogue references, not new display, rights or availability. Reload the indicated dimension to use its facts or images; omitted detail is not absent information.'
+            omitted.append(missing)
     # Selection metadata comes from recorded executions, not product text.
     # Keep it even when the large data result did not fit the context budget.
     successful_tools=sorted({row.payload['name'] for row in rows

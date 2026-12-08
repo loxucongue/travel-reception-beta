@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash回答质量分批测试记录</title><style>body{max-width:1100px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui;color:#172538;background:#f6f8fc}table{border-collapse:collapse;width:100%;background:white}th,td{border:1px solid #ccd5e3;padding:10px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;background:white;padding:20px;border:1px solid #ccd5e3}details{margin:16px 0}h1,h2{color:#153d72}.bad{color:#a52626}</style>
+<h1>Flash回答质量分批测试记录</h1><p>对应12月8日追加50元授权。模型：deepseek-flash；测试与候选均隔离，未发送真实客户消息。</p>
+<p class="bad"><strong>结论：程序回归通过，回答质量尚未通过，不切换默认版本、不部署。</strong></p>
+<h2>一、完成范围与结果</h2><table><tr><th>检查</th><th>结果</th></tr>
+<tr><td>程序测试</td><td>988通过，2条第三方加密库弃用警告。最终XML保存于private/quality-cycle-20261208/free-tests-final.xml。</td></tr>
+<tr><td>真实模型调用</td><td>13批、34次独立演练、82轮，11个独立场景。包含重复复测，不能称82个场景通过。</td></tr>
+<tr><td>数据来源</td><td>已审核的实际业务HTML、海报及素材；客户消息为合成测试场景，本批不是线上全部客户历史重放。</td></tr>
+<tr><td>冻结评测集</td><td>40个场景（中英文各20、12个多轮）已冻结，仅执行其中7个。发现关键失败后先定位修复，未运行全量，不计算90%通过率。SHA256：aa611f724b938d6124fd0e4a77e7315b3785ebfc52fc36cee6cc676eaeb9e95b。</td></tr>
+<tr><td>费用</td><td>本批新增核算 ¥11.2824，剩余 ¥38.7176；289次模型请求全部返回用量，无本批未结算预留。为配置单价核算值，并非供应商账单。累计账本保留历史费用与其他批次预留。</td></tr></table>
+<h2>二、为何改、改了什么</h2><table><tr><th>发现</th><th>修复及意义</th><th>验证与边界</th></tr>
+<tr><td>错误筛选导致已有资料被说成不存在</td><td>搜索返回少量被地区/类型条件排除的公开目录，让模型决定是否重新查询；不自动放宽客户条件。</td><td>权限、无副作用和条件过滤回归通过；没有新增目的地关键词分支。</td></tr>
+<tr><td>长对话压缩丢掉已读图片的线索</td><td>保留限长的对象索引与重新读取方式，区别“没读取图片字段”与“读取后数量为零”。</td><td>同一版本/会话/日期隔离与容量测试通过。成都第二轮取图在3次独立复测中均成功；整段对话仍有其他风险，不算整案通过。</td></tr>
+<tr><td>江南有海报，但没有可读取的逐日结构</td><td>按原海报提取5个日程模块、原文与来源；未知酒店和交通时间仍未知。</td><td>D2候选中英文均按5日顺序回答。导入首次误用内部可见默认值，已修正并增加对客读取检查，失败证据保留。</td></tr></table>
+<p>数据审核基线仍为395个对象、505张图片。D2候选增加5个日程模块，共400个对象（363开发演练批准、37停用）；图片与价格未改。这些数字不能代表业务正式批准或效果验收。</p>
+<h2>三、仍未通过的质量问题</h2><ul><li>没有航班依据却估算航线和请假天数；把产品参考日期推成花期保证或适用性结论。</li><li>部分北京回复推断台阶、无障碍与交通安排；西藏逐日表偶尔被模型改写顺序。</li><li>英文江南最终回复把“四钻”翻成“四星”，属于产品事实失真。</li><li>英文客户偶尔收到中文回答；回复偏长，邀请联系方式时机仍不稳定。</li></ul>
+<p>已试验简化/重写技能、Flash低/高推理与关闭推理、工具历史投影和语言指令。没有证据支持任何一项单独稳定解决质量问题，因此未把这些实验全部写入默认提示词。模型作答完成不等于内容正确。</p>
+<h2>四、后续仍用本批余额完成的顺序</h2><ol><li>检查翻译时事实类型的丢失：四钻等原文评级要保留来源口径，不能用近似等级替代。先核对对客工具字段，再做方法修订。</li><li>针对航班、请假、花期和无障碍等无依据推断，区分已知事实、参考方案与待核实信息，检查最终模型实际输入，避免继续追加固定禁句。</li><li>候选小批复测确认改善后，执行尚未完成的冻结场景及关键风险三次重复；保留失败，不用训练例替代保留集。</li><li>质量门槛通过后再做并发稳定性、浏览器和发布验收。当前本批未进行30分钟负载或页面验收，没有可发布的质量合格候选。</li></ol>
+<h2>五、版本与证据</h2><p>未改变默认资料/配置版本，未部署，未访问1.0发送接口；测试服务器版本本批未重新核验。代码候选、数据候选、付费运行和公开报告分别保存。</p><p>本机私有证据：private/quality-cycle-20261208/assessment.json、dialogue-review.html、每批JSON与输入记录；预算：private/quality-budget-20261208.json。输入记录不保存模型内部推理文本。自动任务状态与人工逐项内容复核分开报告，本报告为开发复核，不代表业务认可。</p>
+<table><tr><th>运行证据</th><th>独立演练次数</th><th>对话轮数</th></tr><tr><td>candidate-a-direct.json</td><td>2</td><td>6</td></tr><tr><td>candidate-a-high.json</td><td>2</td><td>7</td></tr><tr><td>candidate-a.json</td><td>4</td><td>13</td></tr><tr><td>candidate-b\discovery-fixed-b.json</td><td>1</td><td>3</td></tr><tr><td>candidate-b\holdout-discovery-b.json</td><td>6</td><td>8</td></tr><tr><td>candidate-b\inline-b.json</td><td>2</td><td>7</td></tr><tr><td>candidate-b\retention-fixed-b.json</td><td>1</td><td>3</td></tr><tr><td>candidate-b\targeted-b.json</td><td>4</td><td>13</td></tr><tr><td>candidate-c\targeted-c.json</td><td>3</td><td>9</td></tr><tr><td>candidate-d\language-d.json</td><td>3</td><td>3</td></tr><tr><td>candidate-d\poster-d.json</td><td>2</td><td>2</td></tr><tr><td>candidate-d\retention-repeat-d.json</td><td>2</td><td>6</td></tr><tr><td>candidate-d2\poster-visible-d2.json</td><td>2</td><td>2</td></tr></table></html>

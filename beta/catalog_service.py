@@ -88,13 +88,29 @@ class CatalogService:
         if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
         query_terms = terms(query)
         matches = []
+        outside_scope = []
         catalogue_counts={}
         for entity in self.entities.values():
             catalogue_counts[entity['kind']]=catalogue_counts.get(entity['kind'],0)+1
         for entity in self.entities.values():
-            if kinds and entity['kind'] not in kinds: continue
-            if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})): continue
             facts = grouped_facts(entity)
+            headings = json.dumps([entity['names'], entity['aliases'], entity['themes']], ensure_ascii=False).casefold()
+            summary = entity['summary'].casefold()
+            body = json.dumps({key:[f['value'] for f in items] for key,items in facts.items()}, ensure_ascii=False).casefold()
+            lexical = sum(4 if token in headings else 2 if token in summary else 1 if token in body else 0
+                          for token in query_terms)
+            excluded_by=[]
+            if kinds and entity['kind'] not in kinds: excluded_by.append('kinds')
+            if destination_ids and not (set(destination_ids) & (set(entity['destination_ids']) | {entity['id']})):
+                excluded_by.append('destination_ids')
+            if excluded_by:
+                # Public directory evidence only. Do not relax filters or infer
+                # suitability. This reveals a query limitation, not availability.
+                if lexical:
+                    outside_scope.append({'id':entity['id'],'names':entity['names'],
+                        'kind':entity['kind'],'destination_ids':entity['destination_ids'],
+                        'excluded_by':excluded_by,'lexical_score':lexical})
+                continue
             # Structural fields advertised by discovery must be filterable too.
             # Unknown or inferred duration remains unknown, never a rejection.
             filter_values = {key: [f['value'] for f in items] for key, items in facts.items()}
@@ -114,11 +130,6 @@ class CatalogService:
             # A named product/theme is stronger discovery evidence than a word
             # buried in general service conditions. This ranks data, not intent:
             # no destination-specific keywords or suitability decisions here.
-            headings = json.dumps([entity['names'], entity['aliases'], entity['themes']], ensure_ascii=False).casefold()
-            summary = entity['summary'].casefold()
-            body = json.dumps({key:[f['value'] for f in items] for key,items in facts.items()}, ensure_ascii=False).casefold()
-            lexical = sum(4 if token in headings else 2 if token in summary else 1 if token in body else 0
-                          for token in query_terms)
             preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
@@ -131,7 +142,12 @@ class CatalogService:
         eligible_count=len(matches)
         lexical_count=sum(bool(m['lexical_score']) for m in matches)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
+        outside_scope.sort(key=lambda x:x['lexical_score'],reverse=True)
         return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
+                'query_scope':{'kinds':kinds,'destination_ids':destination_ids,
+                    'matching_public_entries_excluded_by_scope':len(outside_scope),
+                    'excluded_examples':outside_scope[:3],
+                    'meaning':'These directory entries are excluded, not accepted matches or recommendations. If the requested kinds or destinations were your search assumption rather than the guest requirement, consider another query with appropriate filters. Inspect facts and conditions before using an option. Only public entries for this service mode are considered; no current availability is established.'},
                 'coverage':{'customer_visible_catalogue_counts':catalogue_counts,
                     'eligible_after_explicit_filters':eligible_count,
                     'lexical_matches':lexical_count,'ranked_candidates':len(matches),
