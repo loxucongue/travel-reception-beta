@@ -84,9 +84,9 @@ def install(app,user,db_session):
     def check_kind(kind):
         if kind not in DOCUMENT_TYPES:raise HTTPException(404)
 
-    def permission(actor,kind,r=None):
+    def permission(actor,kind,r=None,read=False):
         check_kind(kind)
-        if kind not in private and actor.payload['role'] not in ('admin','reviewer'):
+        if kind not in private and actor.payload['role'] not in (('admin','reviewer','editor') if read else ('admin','reviewer')):
             raise HTTPException(403,'Catalogue edits require reviewer')
         if r and kind in private and actor.payload['role']=='annotator' and r.owner!=actor.id:
             raise HTTPException(404)
@@ -147,7 +147,7 @@ def install(app,user,db_session):
 
     @app.get('/api/domain/catalog/{id}/materials/{item_id}/preview')
     def preview_material(id:str,item_id:str,actor=Depends(user),db=Depends(db_session)):
-        permission(actor,'catalog')
+        permission(actor,'catalog',read=True)
         record=db.get(Record,id)
         if not record or record.kind!='catalog':raise HTTPException(404)
         target=next((item for item in record.payload['materials'] if item['id']==item_id),None)
@@ -239,7 +239,7 @@ def install(app,user,db_session):
     @app.get('/api/domain/{kind}')
     def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
         check_kind(kind)
-        permission(actor,kind)
+        permission(actor,kind,read=True)
         if offset<0 or not 1<=limit<=200:raise HTTPException(422,'Invalid pagination')
         q=select(Record).where(Record.kind==kind)
         if kind in private and actor.payload['role']=='annotator':q=q.where(Record.owner==actor.id)

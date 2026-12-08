@@ -43,6 +43,9 @@ async def _run_job(sessions, id):
         elif kind == 'summary':
             from beta.memory import summarize
             await summarize(sessions,id)
+        elif kind == 'source_import':
+            from beta.console_imports import process_file
+            await asyncio.to_thread(process_file, sessions, id)
         elif kind == "followup":
             from beta.followups import prepare_followup
             if prepare_followup(sessions, id):
@@ -102,12 +105,12 @@ async def worker(sessions, stop):
                 running = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind=='reception'))
                 waiting = db.scalar(select(Job).where(Job.status == "queued", Job.kind == "reception").order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
                 job = waiting if running < 2 else None
-                backgrounds = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind.in_(['learning','candidate_check','evaluation','followup','summary'])))
+                backgrounds = db.scalar(select(func.count()).select_from(Job).where(Job.status=='running',Job.kind.in_(['learning','candidate_check','evaluation','followup','summary','source_import'])))
                 # Give queued customers priority, but running customers already
                 # have their own slots. Requiring complete idleness starves
                 # summaries under continuous traffic despite a free third slot.
                 if waiting is None and not backgrounds:
-                    job = db.scalar(select(Job).where(Job.status == "queued", Job.kind.in_(["learning", "candidate_check", "evaluation", "followup", "summary"])).order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
+                    job = db.scalar(select(Job).where(Job.status == "queued", Job.kind.in_(["learning", "candidate_check", "evaluation", "followup", "summary", "source_import"])).order_by(Job.created_at).with_for_update(skip_locked=True).limit(1))
                 if job:
                     job.status = "running"
                     job.lease_until = now() + timedelta(seconds=210)

@@ -33,6 +33,7 @@ class ChangeInput(BaseModel):
     collection: Literal['entities', 'materials', 'prices', 'financial_terms', 'introductions', 'rules']
     item_id: str
     after: dict
+    operation: Literal['update', 'create'] = 'update'
     review_scope: Literal['changed', 'object'] = 'changed'
     source_issue: SourceIssue | None = None
     note: str = Field(min_length=1, max_length=4000)
@@ -63,6 +64,7 @@ class SavedView(BaseModel):
     catalog_id: str
     query: str = Field('', max_length=200)
     filter: str = Field('', max_length=150)
+    sort: Literal['name', 'name-desc', 'pending'] = 'name'
     request_id: str = Field(min_length=8, max_length=100)
 
 
@@ -73,14 +75,16 @@ def _object(data, collection, item_id):
     return item
 
 
-def _candidate(catalog, collection, item_id, proposed, review=None):
+def _candidate(catalog, collection, item_id, proposed, review=None, create=False):
     value = deepcopy(catalog)
-    old = _object(value, collection, item_id)
+    if create and any(v['id']==item_id for v in value.get(collection, [])):
+        raise HTTPException(409, '此对象已存在，请刷新')
+    old = {} if create else _object(value, collection, item_id)
     if proposed.get('id') != item_id:
         raise HTTPException(422, '不能更改对象编号')
-    if collection == 'entities' and proposed.get('kind') != old['kind']:
+    if not create and collection == 'entities' and proposed.get('kind') != old['kind']:
         raise HTTPException(422, '不能更改资料类型')
-    if collection == 'materials' and any(proposed.get(k) != old.get(k) for k in ('sha256', 'blob_path', 'mime_type')):
+    if not create and collection == 'materials' and any(proposed.get(k) != old.get(k) for k in ('sha256', 'blob_path', 'mime_type')):
         raise HTTPException(422, '素材原件及校验信息不可在编辑中替换')
     new = deepcopy(proposed)
     if collection == 'prices' and new.get('calculation') != old.get('calculation') and new.get('calculation'):
@@ -113,7 +117,11 @@ def _candidate(catalog, collection, item_id, proposed, review=None):
         if 'status' in after:
             content = lambda v: {k: x for k, x in v.items() if k != 'status'}
             after['status'] = before.get('status', 'imported') if content(before) == content(after) else 'imported'
-    value[collection] = [new if i['id'] == item_id else i for i in value[collection]]
+    value[collection] = value[collection]+[new] if create else [new if i['id'] == item_id else i for i in value[collection]]
+    if collection == 'prices':
+        for entity in value['entities']:
+            if entity['id'] == new['product_id']:
+                entity['offer_ids'] = list(dict.fromkeys(entity.get('offer_ids', []) + [item_id]))
     if collection == 'materials':
         for entity in value['entities']:
             refs = entity.get('material_ids', [])
@@ -152,7 +160,7 @@ def changed_fields(before, after):
 
 def install(app, user, db_session):
     def staff(actor):
-        if actor.payload.get('role') not in {'admin', 'reviewer'}:
+        if actor.payload.get('role') not in {'admin', 'reviewer', 'editor'}:
             raise HTTPException(403, '资料维护与审核需要审核员或管理员权限')
 
     def record(db, id, kind):
@@ -280,12 +288,13 @@ def install(app, user, db_session):
         staff(actor)
         r = record(db, id, 'catalog_change')
         cat = record(db, r.owner, 'catalog')
-        current = _object(cat.payload, r.payload['collection'], r.payload['item_id'])
+        current = next((v for v in cat.payload[r.payload['collection']] if v['id']==r.payload['item_id']), {})
         after_graph = deepcopy(cat.payload)
         after_graph[r.payload['collection']] = [r.payload['after'] if v['id'] == r.payload['item_id'] else v
                                                  for v in after_graph[r.payload['collection']]]
-        impact = {v['id']: v for v in _impact(cat.payload, r.payload['collection'], r.payload['item_id'])
-                  + _impact(after_graph, r.payload['collection'], r.payload['item_id'])}
+        if not current: after_graph[r.payload['collection']].append(r.payload['after'])
+        impact = {v['id']: v for v in ((_impact(cat.payload, r.payload['collection'], r.payload['item_id']) if current else [])
+                  + _impact(after_graph, r.payload['collection'], r.payload['item_id']))}
         expected = r.payload.get('applied_digest') if r.payload['status'] == 'approved' else r.payload['base_digest']
         return {**public(r), 'current': current, 'conflict': digest(current) != expected,
                 'impact': list(impact.values())}
@@ -306,13 +315,13 @@ def install(app, user, db_session):
                 raise HTTPException(422, '导入问题不属于当前目录')
         if cat.revision != body.catalog_revision:
             raise HTTPException(409, '目录已有新修订，请刷新后再提交')
-        before = _object(cat.payload, body.collection, body.item_id)
+        before = {} if body.operation == 'create' else _object(cat.payload, body.collection, body.item_id)
         graph = _candidate(cat.payload, body.collection, body.item_id, body.after,
-                           {'source_id': 'console:' + actor.id, 'source_kind': 'operator_review', 'quote': body.note.strip()})
+                           {'source_id': 'console:' + actor.id, 'source_kind': 'operator_review', 'quote': body.note.strip()}, create=body.operation=='create')
         after = _object(graph, body.collection, body.item_id)
         if body.review_scope == 'changed' and not changed_fields(before, after):
             raise HTTPException(422, '没有内容修改；如需首次确认原资料，请选择完整资料复核')
-        p = {'collection': body.collection, 'item_id': body.item_id, 'before': deepcopy(before), 'after': after,
+        p = {'operation': body.operation, 'collection': body.collection, 'item_id': body.item_id, 'before': deepcopy(before), 'after': after,
              'base_digest': digest(before), 'base_catalog_revision': cat.revision, 'note': body.note.strip(),
              'author': actor.id, 'status': 'draft', 'review_scope': body.review_scope, 'fields': changed_fields(before, after),
              'source_issue': body.source_issue.model_dump() if body.source_issue else None,
@@ -333,20 +342,22 @@ def install(app, user, db_session):
         if r.revision != body.revision:
             raise HTTPException(409, '变更单已更新，请重新读取')
         p = deepcopy(r.payload)
+        if actor.payload['role']=='editor' and (body.action in {'approve','reject'} or p['author']!=actor.id):
+            raise HTTPException(403, '编辑员只能提交或修改自己的草稿，审核需要审核员')
         allowed = {'submit': {'draft', 'rejected'}, 'revise': {'draft', 'rejected'},
                    'rebase': {'draft', 'rejected', 'submitted'}, 'cancel': {'draft', 'rejected', 'submitted'},
                    'reject': {'submitted'}, 'approve': {'submitted'}}
         if p['status'] not in allowed[body.action]:
             raise HTTPException(409, '当前状态不能执行此操作')
         cat = record(db, r.owner, 'catalog')
-        current = _object(cat.payload, p['collection'], p['item_id'])
+        current = next((v for v in cat.payload[p['collection']] if v['id']==p['item_id']), {})
         if body.action in {'revise', 'rebase'}:
             if body.after is None:
                 raise HTTPException(422, '请提交完整的候选内容')
             if body.action == 'revise' and digest(current) != p['base_digest']:
                 raise HTTPException(409, '源资料已变更，请对照当前内容后重新建立基线')
             graph = _candidate(cat.payload, p['collection'], p['item_id'], body.after,
-                               {'source_id': 'console:' + actor.id, 'source_kind': 'operator_review', 'quote': body.note.strip()})
+                               {'source_id': 'console:' + actor.id, 'source_kind': 'operator_review', 'quote': body.note.strip()}, create=p.get('operation')=='create')
             p['previous'] = p.get('previous', []) + [{'before': p['before'], 'after': p['after'], 'base_digest': p['base_digest']}]
             p.update(after=_object(graph, p['collection'], p['item_id']), status='draft')
             if body.action == 'rebase':
@@ -355,7 +366,7 @@ def install(app, user, db_session):
         elif body.action == 'approve':
             if digest(current) != p['base_digest']:
                 raise HTTPException(409, '源资料已变化，不能批准过期候选。请查看差异并重新提交')
-            value = _candidate(cat.payload, p['collection'], p['item_id'], p['after'])
+            value = _candidate(cat.payload, p['collection'], p['item_id'], p['after'], create=p.get('operation')=='create')
             target = _object(value, p['collection'], p['item_id'])
             def approve_status(node):
                 # Only schema-owned review fields; arbitrary fact values may also
@@ -424,6 +435,7 @@ def install(app, user, db_session):
         if digest(_object(cat.payload, r.payload['collection'], r.payload['item_id'])) != r.payload['applied_digest']:
             raise HTTPException(409, '已审核内容后来发生变化，请重新审核')
         try:
+            if actor.payload['role']=='editor': raise HTTPException(403, '编译需要审核员')
             snapshot = compile_catalog_release(draft.payload, cat.payload, trial=body.trial)
         except ValueError as exc:
             raise HTTPException(422, str(exc))
@@ -433,3 +445,6 @@ def install(app, user, db_session):
         p['events'].append({'action': 'compiled', 'actor': actor.id, 'at': now().isoformat(), 'note': release.id})
         cas(db, r, p)
         return finish(db, actor, rid, request, {'change': public(r), 'release': public(release)})
+
+    from beta.console_extensions import install as install_extensions
+    install_extensions(app, user, db_session, staff, record, cas, receipt, finish)

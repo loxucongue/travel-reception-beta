@@ -4,3 +4,6 @@
 .cw-views{margin:14px 0}.cw-views>span{display:inline-flex}.cw-views>span button:last-child{padding:7px;border-left:0}
 
 .console-shell .nav-backdrop{display:none}@media(max-width:850px){.console-shell .nav-backdrop{display:block;position:fixed;inset:0;margin:0;border:0;border-radius:0;background:#18243b55;z-index:7;width:100%;height:100%;padding:0}}
+
+.cw-source-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
+.cw-fact[draggable=true]{cursor:grab}
