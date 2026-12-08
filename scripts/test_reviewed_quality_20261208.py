@@ -109,7 +109,12 @@ async def main():
                 try:await reception(sessions,jid)
                 except Exception as exc:
                     result['incomplete']={'job_id':jid,'error':type(exc).__name__+': '+str(exc)[:220]}
-                    with sessions() as db:result['after_reserved_cny']=db.get(Record,'model-budget').payload['reserved_cny']
+                    with sessions() as db:
+                        failed=db.get(Job,jid)
+                        if failed.status=='running':
+                            failed.status='failed';failed.error=result['incomplete']['error']
+                        result['after_reserved_cny']=db.get(Record,'model-budget').payload['reserved_cny']
+                        db.commit()
                     save();print(json.dumps(result['incomplete']),flush=True);return
                 with sessions() as db:
                     output=collect_turn(db,jid,sid,text)
