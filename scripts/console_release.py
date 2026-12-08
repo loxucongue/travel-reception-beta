@@ -145,7 +145,7 @@ def main():
     assert (root/'current').resolve()==old
     for u,fingerprint in fingerprints.items():assert capture(['systemctl','show',u,'-p','MainPID','-p','ExecMainStartTimestamp','-p','WorkingDirectory'])==fingerprint
     api_block=re.search(r'location /__reception_beta/api/ \{[^}]+\}',original_site).group(0)
-    assert 'client_max_body_size 2m;' in api_block
+    assert any('client_max_body_size '+v+';' in api_block for v in ('2m','100m'))
     new_block=api_block.replace(needle,f'proxy_pass http://127.0.0.1:{port}/api/;').replace('client_max_body_size 2m;','client_max_body_size 100m;')
     new_site=original_site.replace(api_block,new_block)
     (evidence/'nginx-before.conf').write_text(original_site)

@@ -7,3 +7,5 @@
 
 .cw-source-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
 .cw-fact[draggable=true]{cursor:grab}
+
+.annotation-options{max-height:210px;overflow:auto;margin:12px 0}.annotation-option{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:13px}.annotation-option input{flex:none;margin-top:4px}
