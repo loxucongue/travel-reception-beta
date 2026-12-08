@@ -151,8 +151,12 @@ def prompt(snapshot, mode):
     destinations=[{'id':e['id'],'names':e['names']}
                   for e in snapshot['catalog']['entities']
                   if e['kind']=='destination' and e['status']=='approved']
-    knowledge=[{'id':e['id'],'names':e['names'],'summary':e['summary']}
-               for e in snapshot['catalog']['entities'] if e['kind']=='knowledge' and e['status']=='approved']
+    from beta.catalog_service import CatalogService
+    # A public, compact index must not imply that the first imported FAQ is the
+    # whole collection. Titles establish findability; answers still use tools.
+    knowledge=[{'id':e['id'],'names':e['names']}
+               for e in CatalogService(snapshot['catalog'], mode=mode).entities.values()
+               if e['kind']=='knowledge']
     summaries={k:v['summary'] for k,v in cfg['skills'].items()}
     for method in cfg.get('scoped_methods',{}).values():
         if method.get('replaces_skill') and method['status']!='retired' and method['service_modes']==[mode]:
@@ -166,8 +170,9 @@ def prompt(snapshot, mode):
         'A configured_rule_id in tool results or retained context references the exact same rule in this prompt applicable_rules, under this frozen release and service mode; product-specific exceptions retain their full content. References do not add or override permissions.',
         json.dumps({'service_mode':service_mode,'skills':[{'name':k,'summary':v} for k,v in summaries.items()],
                     'catalogue_context':{'destinations':destinations,
-                        'service_knowledge_directory':knowledge[:12],
+                        'service_knowledge_directory':knowledge[:128],
                         'service_knowledge_count':len(knowledge),
+                        'service_knowledge_directory_complete':len(knowledge)<=128,
                         'directory_scope':'Titles only; read the relevant facts with tools. Further knowledge can be found through search_catalog. A directory entry does not prove every service or document is available.',
                         'meaning':'Available reference destinations, not customer choices. Product conditions must be read for the relevant option.'},
                     'scoped_methods':[{'name':k,'summary':v['summary'],'entity_ids':v['entity_ids'],'service_modes':v['service_modes']}

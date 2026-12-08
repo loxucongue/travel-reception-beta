@@ -123,7 +123,7 @@ class CatalogService:
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
                             'destination_ids':entity['destination_ids'],
                             'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
-                                for key in ('operating_conditions','departure','service_language','traveler_eligibility')},
+                                for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope')},
                             'related_routes':self.related_routes(entity['id']),
                             'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|schedule_dimensions(entity)), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})

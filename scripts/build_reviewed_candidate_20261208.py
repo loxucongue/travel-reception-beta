@@ -73,6 +73,21 @@ def build():
     public('1-s8-q2', '业务花期参考：梅花2月下旬至3月中旬、玉兰3月、樱花3月中旬至4月上旬、桃花3月下旬至4月中旬，荷花约6月下旬至8月。西湖周边可按兴趣讨论，具体花况与开放受天气影响，不保证日期。')
     public('1-s8-q3', '春节、五一、十一等长假可能较拥挤。可以讨论避开高峰或调整顺序，不保证没有人潮。')
     holiday=entities['4-s5-holiday-2']
+    # A photo inspiration card inherited the English product's draft outline.
+    # Retain that source but separate it from the AU Chinese poster product.
+    peach=entities['3-s20-q25']
+    for f in peach['facts']:
+        f['audience']='internal'
+    peach['facts'].extend([
+        CatalogFact(id='peach-review-scene',key='reviewed_reference',
+            value='林芝桃花参考景观：嘎拉桃花村、嘎朗湖、嘎朗王宫。花期通常参考3月下旬至4月上旬，实际花况受天气影响。图片可作兴趣启发，不证明酒店已订、假期足够或保证看到盛花。',
+            audience='customer',status='approved',evidence=peach['evidence']).model_dump(mode='json'),
+        CatalogFact(id='peach-review-scope',key='product_scope',
+            value={'english_private':['en-p11','en-p9'],'au_chinese':['au-cn-p11','au-cn-p9'],
+                   'meaning':'同一景观适用于不同服务产品。原文9日方案待核实仅描述英文私人团；澳洲中文P9已有独立9日海报及逐日表。逐日安排与出发条件分别读取所选产品，照片不替代产品行程。'},
+            audience='customer',status='approved',evidence=peach['evidence']).model_dump(mode='json')])
+    decisions.append({'id':peach['id'],'result':'product_scope_corrected',
+        'reason':'景观卡的英文私人团9日待确认说明不能覆盖已有完整海报的澳洲中文9日；拆开景观、产品关系和原营销话术。'})
     for f in holiday['facts']:
         if f['key']=='suggested_products':
             f['audience']='internal'
@@ -81,6 +96,13 @@ def build():
         audience='customer',status='approved',evidence=holiday['evidence']).model_dump(mode='json'))
     decisions.append({'id':holiday['id'],'result':'conflicting_advice_reconciled',
         'reason':'保留原始按州营销建议供追溯，产品日期以同源逐产品参考表为准；不以州别推导可行或不可行。'})
+    for e in graph['entities']:
+        if any(f['key']=='business_calendar_reference' for f in e['facts']):
+            for f in e['facts']:
+                if f['key']=='suggested_products':f['audience']='internal'
+            if e['id']!=holiday['id']:
+                decisions.append({'id':e['id'],'result':'calendar_fact_separated',
+                    'reason':'保留假期表；原按州推荐及盛花/尾声判断作为内部营销参考，不当成已确认花况、可用产品或假期适配结论。'})
     public('3-s18-q44', '英文私人团车辆按人数和实际派车核实；2～6人及7人以上有不同参考车型。7人以上请顾问核对合适车辆。照片仅示意，不保证年份、座位布局或当日车型。', 'vehicle')
     public('3-s18-q45', '合同资料中的订金、取消口径见同源条款；证件、职业、年龄与健康承接需按实际情况核实。绒布不能安排时可由顾问核对帐篷或山脚酒店替代及退差条件；本目录没有确认库存。外宾团未默认赠送下午茶等中文团赠品。保险和车辆规格按实际合同与派车核实。', 'contract_scope')
     for id in ('2-s3-q15','1-s10-q17'):
@@ -204,6 +226,8 @@ def build():
                 'reason':'参考组合缺少单独售价不等于业务禁止销售；独立销售改为未确认，不建立报价或预订权限。'})
     # The release consumes revised base skills, not another stacked global patch.
     base=default_configuration(cfg['catalog_id'])
+    cfg['modes']['sales']['goal']=base['modes']['sales']['goal']
+    cfg['modes']['au_chinese']['goal']=base['modes']['sales']['goal']+' Prefer simplified Chinese initially, adapt to the guest. Market is context, never proof of nationality or passport. Chinese shared tours and English private tours are different products.'
     cfg['skills']['consultation']=base['skills']['consultation']
     cfg['skills']['contact']=base['skills']['contact']
     cfg['skills']['planning']=base['skills']['planning']

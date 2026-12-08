@@ -92,6 +92,25 @@ def test_release_build_and_introduction_unchanged_in_order(reviewed):
     assert [[i.id for i in p.items] for p in graph.introductions] == [[i['id'] for i in p['items']] for p in old]
 
 
+def test_discovery_exposes_service_and_finds_calendar_beyond_first_imported_faq(reviewed):
+    from beta.catalog_runtime import prompt
+    graph, cfg, _ = reviewed
+    release = compile_catalog_release(cfg, graph.model_dump(mode='json'), trial=True)
+    context = json.loads(prompt(release, 'au_chinese').splitlines()[-1])['catalogue_context']
+    assert context['service_knowledge_directory_complete']
+    assert any(k['id']=='4-s5-holiday-2' for k in context['service_knowledge_directory'])
+    assert all('summary' not in k for k in context['service_knowledge_directory'])
+    service = CatalogService(graph, mode='au_chinese')
+    result = service.search('桃花9日', ['route'], [], {}, {}, limit=12)
+    rows = {m['entity']['id']:m for m in result['matches']}
+    assert '中文导游拼团' in rows['au-cn-p9']['planning_conditions']['service'][0]['value']
+    assert '英文私人团' in rows['en-p9']['planning_conditions']['service'][0]['value']
+    assert rows['au-cn-p9']['planning_conditions']['departure_reference']
+    card = service.read(['3-s20-q25'])['items'][0]
+    assert {f['key'] for f in card['facts']} == {'reviewed_reference', 'product_scope'}
+    assert next(f for f in card['facts'] if f['key']=='product_scope')['value']['au_chinese']==['au-cn-p11','au-cn-p9']
+
+
 def test_review_import_is_atomic_idempotent_and_visible_as_confirmation(reviewed, tmp_path, monkeypatch):
     from beta.db import factory, initialize, put, Record
     from beta.config import digest
