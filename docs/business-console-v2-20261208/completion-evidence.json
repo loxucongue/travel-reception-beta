@@ -1,0 +1,169 @@
+{
+  "verified_at": "2026-12-08T17:40:00+08:00",
+  "runtime": {
+    "sha": "e6184c3ab1dc4bca4e03ac1710e144debfcc1dd5",
+    "port": 18019,
+    "api": "reception-beta-api-e6184c3a",
+    "worker": "reception-beta-worker-e6184c3a",
+    "status": "cutover_verified"
+  },
+  "restore": {
+    "database_sha256": "4253590675bdbce0f42d6d4fe1415480cbb68863e3783c9875aa33505f6d46a6",
+    "restored_records": 1881
+  },
+  "cleanup": {
+    "account_disabled": true,
+    "other_users_unchanged": true,
+    "active_catalogs": [
+      {
+        "id": "5d63a4159130480db9f9e3aea4aea5a2",
+        "entities": 395,
+        "materials": 505
+      }
+    ],
+    "pending_jobs": [],
+    "reserved_cny": 8.857928320000001,
+    "limit_cny": 11.629874560000001
+  },
+  "public_ui": {
+    "annotation_search_selection": true,
+    "safe_bold_rendering": true,
+    "introduction_images_loaded": 17,
+    "canary_session_revoked": true
+  },
+  "tests": {
+    "full_suite": 972,
+    "final_targeted": 23,
+    "linux": 59
+  },
+  "cost_cny_upper_bound": 0.22805375999999988,
+  "server_allowance_remaining_cny": 2.77194624,
+  "protected_entrances": [
+    {
+      "url": "http://47.82.3.154/",
+      "final": "http://47.82.3.154/",
+      "sha256": "8231aa750e2a0ec924d16af14bf9ce0499fd1f6e0a2244b4293d38ecc91facda",
+      "content_type": "text/html",
+      "bytes": 929
+    },
+    {
+      "url": "http://47.82.3.154/assets/index-DFvi3--m.js",
+      "final": "http://47.82.3.154/assets/index-DFvi3--m.js",
+      "sha256": "87bd3d9e98c44abc02dd9f5da88126ecd55a6bb2c6f34fc54ee82184705416a1",
+      "content_type": "application/javascript",
+      "bytes": 207633
+    },
+    {
+      "url": "http://47.82.3.154/assets/rolldown-runtime-hePW80VL.js",
+      "final": "http://47.82.3.154/assets/rolldown-runtime-hePW80VL.js",
+      "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "content_type": "application/javascript",
+      "bytes": 716
+    },
+    {
+      "url": "http://47.82.3.154/assets/api-C0QNaHpo.js",
+      "final": "http://47.82.3.154/assets/api-C0QNaHpo.js",
+      "sha256": "bfd988b4502b2ce996ffa62656ef6aae2250158a93b521882a6aaef17c2b8076",
+      "content_type": "application/javascript",
+      "bytes": 37871
+    },
+    {
+      "url": "http://47.82.3.154/assets/chunk-62JRHF6Z-D3XP37A_.js",
+      "final": "http://47.82.3.154/assets/chunk-62JRHF6Z-D3XP37A_.js",
+      "sha256": "f80d51bcd6bf223e34969eda9c839a91ae6ada1f81620c8754863295b20780ca",
+      "content_type": "application/javascript",
+      "bytes": 39310
+    },
+    {
+      "url": "http://47.82.3.154/assets/useMutation-DSD5cpW9.js",
+      "final": "http://47.82.3.154/assets/useMutation-DSD5cpW9.js",
+      "sha256": "3a02db9679f79d3751f58387b11e0005f78ce75c4b649dfc78dd330d2a2fa200",
+      "content_type": "application/javascript",
+      "bytes": 5566
+    },
+    {
+      "url": "http://47.82.3.154/assets/index-CyLEZJuv.css",
+      "final": "http://47.82.3.154/assets/index-CyLEZJuv.css",
+      "sha256": "bd16394d5ef123cb34fb307668b3ffcea175868adf5ec2813719433e21dd37f2",
+      "content_type": "text/css",
+      "bytes": 179193
+    },
+    {
+      "url": "https://www.travlegu.com/",
+      "final": "https://www.travlegu.com/login?next=/sample",
+      "sha256": "8b2fd89a558484bc5047339223b06c2e29607761c7898554f5d7c52fc6477840",
+      "content_type": "text/html",
+      "bytes": 506
+    },
+    {
+      "url": "https://www.travlegu.com/assets/index-Ci7lZGOv.js",
+      "final": "https://www.travlegu.com/assets/index-Ci7lZGOv.js",
+      "sha256": "56c9b4c5986b7c901c863dc11c682fadfce0dcf8e2365b5da869a77ff489d837",
+      "content_type": "application/javascript",
+      "bytes": 234736
+    },
+    {
+      "url": "https://www.travlegu.com/assets/index-JHloV2bQ.css",
+      "final": "https://www.travlegu.com/assets/index-JHloV2bQ.css",
+      "sha256": "1523fd0fff8a7410a41bc3e486b07f37afc2300c04334c195a061fb9ce7401bf",
+      "content_type": "text/css",
+      "bytes": 34005
+    },
+    {
+      "url": "https://preview.travlegu.com/",
+      "final": "https://preview.travlegu.com/login?next=/sample",
+      "sha256": "ac4859440eeaba58a9cdd1a78d82a4434024a6e762f77479635b3f5175071d16",
+      "content_type": "text/html",
+      "bytes": 506
+    },
+    {
+      "url": "https://preview.travlegu.com/assets/index-b4j5VnRI.js",
+      "final": "https://preview.travlegu.com/assets/index-b4j5VnRI.js",
+      "sha256": "bb7b6293f264d3ea627c118716103cfd229d9c6f91f4238498ea67eca75c4d84",
+      "content_type": "application/javascript",
+      "bytes": 399955
+    },
+    {
+      "url": "https://preview.travlegu.com/assets/index-CNppZ_Up.css",
+      "final": "https://preview.travlegu.com/assets/index-CNppZ_Up.css",
+      "sha256": "fe0789bf4cc1c25e745b7d2c6157dfe07dacd46d92923954792fee995a9508d5",
+      "content_type": "text/css",
+      "bytes": 49507
+    },
+    {
+      "url": "https://desk-preview.travlegu.com/",
+      "final": "https://desk-preview.travlegu.com/desk",
+      "sha256": "c4c0ed5a66e620fbcb13407f17d34ea68b0194327cbd12f18e96645356bb4f1d",
+      "content_type": "text/html",
+      "bytes": 500
+    },
+    {
+      "url": "https://desk-preview.travlegu.com/assets/index-BRJh7A1r.js",
+      "final": "https://desk-preview.travlegu.com/assets/index-BRJh7A1r.js",
+      "sha256": "919eb1b76d1d761ce041dd97624048d89b155c6b59b3571f0cff7ffa75c56da6",
+      "content_type": "application/javascript",
+      "bytes": 343070
+    },
+    {
+      "url": "https://desk-preview.travlegu.com/assets/index-D3xPqF0D.css",
+      "final": "https://desk-preview.travlegu.com/assets/index-D3xPqF0D.css",
+      "sha256": "69290c9b669e45c6a271b4b6950ccdafe90ddef60a2adca8aa1b2aed34daff21",
+      "content_type": "text/css",
+      "bytes": 66662
+    }
+  ],
+  "evidence_hashes": {
+    "backup-restore.json": "14b977ce6ef3e6caf3d0b03e165cc3a51842b4492ea935b7d4a84f81cef610c7",
+    "budget-allocation.json": "f78bba732ba804da9cd84b96049d3bd4ff07be97c66f01b9d698ebcd4f23293f",
+    "completed.json": "93e1c5ecdfcf83d190b07ce242d6c9c267d4fb6c382b2908d7259c4a0d792d49",
+    "data-install.json": "4c211aa0681daf343d1fc423edb9ec29fbe895b4d9858ff62f8c9767829181c3",
+    "entrances-after.json": "d05b290f5fb7195931d4453a8719302716e8f108cfd6290bff3896978d59c339",
+    "entrances-before.json": "d05b290f5fb7195931d4453a8719302716e8f108cfd6290bff3896978d59c339",
+    "pytest.log": "bc75b08b6c307b9c7192f291e9891836459862a3446e544873b5cb76e6044dc3"
+  },
+  "quality_unresolved": [
+    "Flight-day activity length inferred without flight times",
+    "Repeated month/flight clarification"
+  ],
+  "business_review_pending": 13
+}
