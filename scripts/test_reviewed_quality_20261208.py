@@ -43,6 +43,7 @@ async def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('label');parser.add_argument('cases',nargs='*')
     parser.add_argument('--server',action='store_true')
+    parser.add_argument('--reasoned',action='store_true',help='Same authorized Flash, separate frozen reasoning profile')
     args=parser.parse_args()
     if args.server:
         from beta.db import factory
@@ -63,6 +64,8 @@ async def main():
     for p in profiles.values():
         assert p['model']=='deepseek-flash'
         p['cumulative_task_ceiling_cny']=ceiling
+    if args.reasoned:
+        profiles['flash_quality']={**profiles['flash'],'thinking':'enabled','reasoning_effort':'low'}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     label=args.label
     path=OUT/(label+'.json')
@@ -70,6 +73,9 @@ async def main():
     selected=CASES if not args.cases else [c for c in CASES if c['id'] in args.cases]
     assert selected
     cfg=json.loads((OUT/'configuration.json').read_text('utf8'))
+    if args.reasoned:
+        cfg['provider']='flash_quality'
+        cfg['policy']['max_output_tokens']=8192
     graph=json.loads((OUT/'catalog.json').read_text('utf8'))
     snapshot=compile_catalog_release(cfg,graph,trial=True)
     with sessions() as db:
