@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务后台 · 首版开发与验收</title><style>body{margin:0;background:#f4f6fa;color:#24334b;font:15px/1.8 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1100px;margin:40px auto;padding:0 24px}section{background:white;border:1px solid #e0e6ef;border-radius:10px;padding:26px;margin:20px 0}h1{font-size:29px}h2{font-size:20px}h3{font-size:16px}p{margin:10px 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #e3e8ef}th{background:#f5f8fc}img{display:block;max-width:100%;border:1px solid #dce3ee;margin:16px auto}a{color:#3266de}.status{padding:14px 18px;background:#eaf2ff;border-left:4px solid #3266de}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.small{font-size:13px;color:#64748b}code{background:#eff3f8;padding:2px 5px}li{margin:7px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:0 12px}section{padding:16px}table{font-size:13px}}</style></head><body><main>
+<h1>业务运营后台：首版开发与验收</h1><p>2026年12月8日 · 独立旅游接待 Beta · 基于已确认的 SaaS/ERP 版设计</p>
+<p class="status">已实现并完成本地隔离验证，已构建。尚未切换测试服务器；没有修改正式接待、没有真实客户发送，本轮付费模型调用为零。</p>
+<section><h2>这次解决什么</h2><p>把原先分散的目录编辑、素材审核和原始记录入口，整理为以产品为中心的工作区。业务从一条线路进入，查看事实、报价、介绍及图片；从具体疑点进入审核，能看懂原文、修改内容和影响对象。</p><p><b>完整操作链：</b>找到产品 → 查看资料与原文 → 编辑草稿 → 提交审核 → 对照差异确认或退回 → 编译固定演练版本 → 进入原有演练、评测与发布审核。</p><p>目录修订、业务确认、演练快照及正式发布分别记录。保存或确认资料，不会悄悄改变已有会话所使用的发布版本。</p></section>
+<section><h2>已完成的功能</h2><table><thead><tr><th>板块</th><th>可操作内容</th><th>状态及边界</th></tr></thead><tbody>
+<tr><td>统一工作区</td><td>分组侧栏、工作台待办、产品目录、共享知识、素材中心、来源、审核队列及变更记录。筛选、分页、详情深链接、按账号保存常用视图。</td><td>已接真实后端；未知地址回到产品目录。小屏可展开及关闭导航。</td></tr>
+<tr><td>产品详情</td><td>基本资料、事实与行程模块、报价及条款、有序介绍、关联图片、变更记录。编辑通过表单提交。</td><td>沿用现有数据对象，不引入第二套产品事实。原件、来源及编号不要求业务手填。</td></tr>
+<tr><td>素材及介绍</td><td>查看真实图片与来源；编辑地点、季节、可用状态及关联对象；预览介绍包的实际图文顺序。</td><td>原文件哈希与存储地址不能通过普通编辑替换；审核前核查文件存在及哈希。部分对象暂缺图片，按真实资料显示。</td></tr>
+<tr><td>资料审核</td><td>草稿、提交、退回、修改重提、确认、取消；并发冲突时对照当前版本后重新提交。可从导入疑点关联资料变更。</td><td>局部改动确认不把整条未读资料全部批准；全对象复核必须明确选择。原始依据及操作者说明均保留。</td></tr>
+<tr><td>来源与疑点</td><td>四份业务 HTML 的原文片段、哈希、对象关联；13个导入疑点及当前候选取舍；关联的变更状态。</td><td>关联变更通过不自动声称整项争议已彻底解决。没有静默补入已清空的1.0资料。</td></tr>
+<tr><td>演练与发布</td><td>已确认变更编译为固定版本，跳转演练。保留原有流式聊天、标注、学习候选、逐例评测及审核门槛。</td><td>试用版本仍不能直接发布；本次没有重新证明模型回复质量，也没有绕过历史未通过项目。</td></tr>
+<tr><td>权限与可靠性</td><td>真实管理员、审核员、标注员身份；服务端权限、CSRF、版本检查、幂等请求、事务回滚、历史记录。</td><td>标注员不能进入资料维护接口；旧目录读取入口同时补权限检查。没有前端角色假切换。</td></tr>
+</tbody></table></section>
+<section><h2>资料与验证范围</h2><p>使用当前本地数据的独立 SQLite 副本完成界面验证，包含 <b>20条线路、395个目录对象、505份素材及13个导入疑点</b>。这是当前导入规模，不代表全部资料已获业务确认或效果验收。</p><table><thead><tr><th>验证</th><th>结果</th></tr></thead><tbody>
+<tr><td>全量后端回归</td><td>964项通过，2项警告，335.27秒。JUnit结果另存；末次旧目录权限补丁后重跑相关22项，全部通过。</td></tr>
+<tr><td>新增后台专项</td><td>13项，覆盖身份与CSRF、草稿隔离、审核状态流转、并发冲突、幂等、来源保留、局部与全量审核、素材反向关联、金额计算、固定版本、按账号保存视图及重启后持久化。</td></tr>
+<tr><td>前端构建</td><td>TypeScript检查、Vite生产构建通过；新构建已打包到web，保留此前受版本管理的资源。</td></tr>
+<tr><td>浏览器工作流</td><td>实际登录；修改→提交→退回→修订→确认→编译→创建演练；素材加载及编辑；原文查看；上海线路30项有序介绍；筛选返回、详情刷新、常用视图重载；13个疑点与关联草稿。</td></tr>
+<tr><td>保留功能与角色</td><td>原演练、配置、学习候选及评测入口可访问。标注员不显示产品维护入口，强行访问新目录接口返回403；随后恢复管理员登录。</td></tr>
+<tr><td>移动端及地址</td><td>390px宽度无页面横向溢出；导航展开、选项跳转、遮罩关闭通过。未知hash安全返回产品目录。</td></tr>
+</tbody></table><p class="small">浏览器验证运行于关闭付费模型、未启动模型Worker的隔离环境。演练创建成功不等于已验证新模型回复。预期的未登录401及权限测试403没有记作产品故障。</p></section>
+<section><h2>实际界面</h2><p>下图来自运行中的新界面，不是设计原型。</p><img src="implementation-shots/workbench-final.png" alt="真实工作台"><details><summary>产品目录、素材和审核队列</summary><img src="implementation-shots/products-final.png" alt="产品目录"><img src="implementation-shots/materials.png" alt="素材中心"><img src="implementation-shots/review-queue-final.png" alt="13个实际资料疑点"></details><details><summary>介绍顺序与手机布局</summary><img src="implementation-shots/introduction.png" alt="介绍顺序"><img src="implementation-shots/mobile-final.png" style="max-width:390px" alt="手机工作台"></details></section>
+<section><h2>技术改动与保留</h2><p>新增通用业务变更接口 <code>beta/console_api.py</code>、工作台 <code>ConsoleWorkbench.tsx</code>及样式。继续使用现有Record存储和发布编译器，无新数据库迁移或新服务依赖。</p><p>删除被替代的三个旧页面组件：<code>CatalogEditor.tsx</code>、<code>MaterialReview.tsx</code>、<code>ModuleDetails.tsx</code>；价格条款组件改为草稿表单。底层旧domain接口仍有程序化调用者，本次没有宣称全部删除。</p><p>不修改主接待循环、模型选择或语义规则，没有增加关键词否决、固定问卷或回答后机械删句。现有业务内容不会因为后台重构自动获得批准。</p></section>
+<section><h2>尚未完成及上线状态</h2><ol><li><b>测试服务器切换：</b>只读核实当前入口仍运行较早的 <code>e85ab19c</code> 整套Beta。需要先完成从该版本到当前候选的整体集成预检、备份、持锁平滑切换以及关联站点验收。此次没有切流量或修改服务器。</li><li><b>业务可用性观察：</b>“首次使用2分钟找到产品、5分钟提交修改、分清保存与发布”还需要实际业务人员操作，自动化浏览器不能代替。</li><li><b>真实模型效果：</b>本轮没有新增付费生命周期回放，原有未通过项不会因后台通过而转为通过。</li><li><b>下一批后台能力：</b>原件上传/重新导入向导、独立资料编辑员授权、新建复杂产品对象，以及超过最近200条变更的界面检索尚未补齐。当前账号权限页面说明真实权限，不提供假管理按钮。</li></ol><p>阶段A基础工作区与B内容审核已形成可运行实现；阶段C复用现有演练评测链路并接通固定版本入口；阶段D服务器发布和真实业务试用待完成。现阶段称为首版可运行开发交付，不称为整套产品最终验收完成。</p></section>
+<p><a href="implementation-evidence.json">验证清单及文件哈希</a> · <a href="design.html">已确认设计说明</a> · <a href="index.html">原交互原型（仅演示）</a></p></main></body></html>

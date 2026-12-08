@@ -489,4 +489,6 @@ def create_app(url=None):
 
     from beta.domain_api import install
     install(app,user,db_session)
+    from beta.console_api import install as install_console
+    install_console(app,user,db_session)
     return app

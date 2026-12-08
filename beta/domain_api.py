@@ -239,6 +239,7 @@ def install(app,user,db_session):
     @app.get('/api/domain/{kind}')
     def listing(kind:str,offset:int=0,limit:int=100,actor=Depends(user),db=Depends(db_session)):
         check_kind(kind)
+        permission(actor,kind)
         if offset<0 or not 1<=limit<=200:raise HTTPException(422,'Invalid pagination')
         q=select(Record).where(Record.kind==kind)
         if kind in private and actor.payload['role']=='annotator':q=q.where(Record.owner==actor.id)
