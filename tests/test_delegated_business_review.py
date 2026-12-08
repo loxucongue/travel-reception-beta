@@ -90,3 +90,38 @@ def test_release_build_and_introduction_unchanged_in_order(reviewed):
     assert result['schema_version'] == 2
     old = ledger['before']['introductions']
     assert [[i.id for i in p.items] for p in graph.introductions] == [[i['id'] for i in p['items']] for p in old]
+
+
+def test_review_import_is_atomic_idempotent_and_visible_as_confirmation(reviewed, tmp_path, monkeypatch):
+    from beta.db import factory, initialize, put, Record
+    from beta.config import digest
+    from scripts.package_reviewed_candidate_20261208 import bundle
+    from scripts.install_reviewed_candidate_20261208 import install
+    from sqlalchemy import select
+    monkeypatch.setenv('DATABASE_URL','sqlite:///'+(tmp_path/'review.db').as_posix())
+    monkeypatch.setenv('BETA_BLOB_ROOT',str(ROOT/'data/blobs'))
+    engine,sessions=factory();initialize(engine)
+    _,_,ledger=reviewed
+    with sessions() as db:
+        put(db,'user',{'role':'admin','password':'unchanged'},id='admin',owner='admin')
+        put(db,'budget',{'approved':True,'limit_cny':10,'reserved_cny':5},id='model-budget')
+        put(db,'catalog',ledger['before'],id='base',owner='admin')
+        db.commit()
+    payload=bundle('base');payload['configuration']['provider']='unconfigured'
+    path=tmp_path/'bundle.json';path.write_text(json.dumps(payload,ensure_ascii=False),'utf8')
+    result=install(path)
+    assert install(path)==result
+    with sessions() as db:
+        assert db.get(Record,'model-budget').payload['reserved_cny']==5
+        assert db.get(Record,'admin').payload['password']=='unchanged'
+        assert db.get(Record,'base').kind=='catalog'
+        graph=db.get(Record,result['catalog_id']).payload
+        changes=list(db.scalars(select(Record).where(Record.kind=='catalog_change',Record.owner==result['catalog_id'])))
+        for c in changes:
+            item=next(i for i in graph[c.payload['collection']] if i['id']==c.payload['item_id'])
+            assert c.payload['applied_digest']==digest(item)
+        assert len(list(db.scalars(select(Record).where(Record.kind=='issue_decision',Record.owner==result['catalog_id']))))==15
+    payload['review_ledger_sha256']='new-candidate'
+    payload['base_catalog_digest']='changed'
+    path.write_text(json.dumps(payload),'utf8')
+    with pytest.raises(AssertionError,match='Review base changed'):install(path)

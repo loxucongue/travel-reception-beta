@@ -210,6 +210,9 @@ def build():
     cfg['skills']['planning']['activate_on'].append({'tool':'calculate_dates','arguments':{}})
     cfg['skills']['discovery']=base['skills']['discovery']
     cfg['scoped_methods'].pop('new_business_advice',None)
+    # Existing bounded final-response capability: no extra tools, no additional
+    # time or spending allowance. A limited completion stays labelled as such.
+    cfg['policy']['budget_closing_response']=True
     cfg['name']='业务资料委托审核与回答质量候选 · 2026-12-08'
     result=Catalog.model_validate(graph).model_dump(mode='json')
     ReceptionConfiguration.model_validate(cfg)
