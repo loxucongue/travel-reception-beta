@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "type": "design_prototype_only",
+  "database_mutations": false,
+  "model_calls": 0,
+  "deployment": false,
+  "source": "2026-12-06 business HTML import and current local frontend code",
+  "checks": {
+    "review_decision_count": "passed",
+    "missing_reason": "passed",
+    "defer_preserves_task": "passed",
+    "media_assignment_demo": "passed",
+    "real_image_decode": "passed",
+    "feedback_demo": "passed",
+    "publish_disabled": "passed",
+    "five_mobile_views_no_page_overflow": "passed",
+    "desktop_visual_review": "passed",
+    "mobile_dialog_visual_review": "passed"
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1440,
+      960
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "limitations": [
+    "Demo decisions live in memory only",
+    "Source excerpts are summarized examples, not original-document viewer",
+    "One route sample and three issue samples, not all imported data",
+    "No live model evaluation or server publication"
+  ],
+  "files": {
+    "index.html": "f3a80fc8b6d83fdf648a4f9e9ac694d233d2910b6f26284a9676721641843c86",
+    "preview-material.jpg": "44a2f91194865570f43a68ea55cc5c6b7119d41472666d99d74a8d8572614ef7"
+  }
+}
