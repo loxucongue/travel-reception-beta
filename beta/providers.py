@@ -66,7 +66,9 @@ def release_provider(factory, snapshot):
 
 
 class Provider:
-    def __init__(self, profile):
+    def __init__(self, profile, *, request_observer=None):
+        # Explicit diagnostic injection only; ordinary reception stores no bodies.
+        self.request_observer = request_observer
         if os.getenv("PAID_MODELS_ENABLED") != "true":
             raise ModelUnavailable("付费模型调用未启用。当前可维护资料、标注及运行免费回归；不能将占位回复作为模型效果。")
         self.cfg = configurations().get(profile)
@@ -115,6 +117,13 @@ class Provider:
             elif temperature is not None:body['temperature']=temperature
             headers = {"Authorization": f"Bearer {key}"}
             path = "/chat/completions"
+        if self.request_observer is not None:
+            from copy import deepcopy
+            observed = deepcopy(body)
+            # Provider reasoning continuations are ephemeral, not audit content.
+            for message in observed.get('messages', []):
+                message.pop('reasoning_content', None)
+            self.request_observer(observed)
         prices=c.get('prices_cny_million')
         # UTF-8 byte length plus framing is a conservative text-token bound.
         amount=None

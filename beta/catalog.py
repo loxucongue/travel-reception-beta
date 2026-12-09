@@ -38,6 +38,8 @@ class CatalogFact(Document):
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
     valid_from: date | None = None
     valid_until: date | None = None
+    # No empty relationship is serialized into every existing fact/hash.
+    qualifier_fact_ids: list[str] = Field(default_factory=list, max_length=20, exclude_if=lambda ids: not ids)
 
     @model_validator(mode='after')
     def structured_calendar(self):
@@ -370,6 +372,20 @@ class Catalog(Document):
         for mapping, items in ((entities, self.entities), (prices, self.prices), (materials, self.materials)):
             if len(mapping) != len(items): raise ValueError('Duplicate catalogue ID')
         for entity in self.entities:
+            facts = {f.id: f for f in entity.facts}
+            if len(facts) != len(entity.facts):
+                raise ValueError('Duplicate fact ID within product')
+            def verify_qualifiers(id, path):
+                if id in path or len(path) >= 8:
+                    raise ValueError('Cyclic or excessively deep fact qualification')
+                for ref in facts[id].qualifier_fact_ids:
+                    if ref not in facts:
+                        raise ValueError('Qualifier must reference a fact in the same object')
+                    verify_qualifiers(ref, (*path, id))
+            for fact in entity.facts:
+                if len(set(fact.qualifier_fact_ids)) != len(fact.qualifier_fact_ids):
+                    raise ValueError('Duplicate qualifier reference')
+                verify_qualifiers(fact.id, ())
             for link in entity.shared_fact_refs:
                 source=entities.get(link.entity_id)
                 if source is None or source.id==entity.id or set(link.fact_ids)-{f.id for f in source.facts}:
@@ -401,16 +417,32 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
                               and (not p.valid_until or p.valid_until >= today)))}
     public_materials = {m.id for m in catalog.materials if m.status == 'approved'
                         and m.usage_permission.state == 'known' and m.usage_permission.value is True}
+
+    def public_fact(fact, source_entity, application_entity):
+        # Qualifications are authored data relations, never keyword inference.
+        # A fact and its required conditions are one disclosure unit. If a
+        # condition is private/expired/out of scope, do not publish a bare claim.
+        if (fact.audience != 'customer' or fact.status != 'approved' or
+                fact.valid_from and fact.valid_from > today or
+                fact.valid_until and fact.valid_until < today or
+                not scope_applies(fact.scope, source_entity, mode) or
+                not scope_applies(fact.scope, application_entity, mode)):
+            return None
+        result = fact.model_dump(mode='json')
+        refs = result.pop('qualifier_fact_ids', [])
+        if refs:
+            originals_by_id = {f.id: f for f in originals[source_entity['id']].facts}
+            qualifiers = [public_fact(originals_by_id[id], source_entity, application_entity) for id in refs]
+            if any(q is None for q in qualifiers): return None
+            result['qualifying_facts'] = qualifiers
+        return result
     for entity in catalog.entities:
         if entity.id not in visible_ids: continue
         value = entity.model_dump(mode='json')
         value['available_introductions']=[{'id':p.id,'version':p.version,'item_count':len(p.items)}
             for p in catalog.introductions if p.product_id==entity.id and p.status=='approved'
             and (not p.service_modes or mode in p.service_modes)]
-        value['facts'] = [f.model_dump(mode='json') for f in entity.facts if f.audience == 'customer'
-                          and f.status == 'approved' and (not f.valid_from or f.valid_from <= today)
-                          and (not f.valid_until or f.valid_until >= today)
-                          and scope_applies(f.scope, value, mode)]
+        value['facts'] = [public for f in entity.facts if (public := public_fact(f, value, value)) is not None]
         # Explicit, reviewed, one-hop reuse. A link is not authority to expose
         # an internal/expired/mode-inapplicable fact or overwrite an exception.
         value.pop('shared_fact_refs',None)
@@ -427,7 +459,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
                     f.valid_from and f.valid_from>today or f.valid_until and f.valid_until<today or
                     not scope_applies(f.scope,source_view,mode) or not scope_applies(f.scope,value,mode)):continue
                 seen.add((source.id,f.id))
-                value['facts'].append(f.model_dump(mode='json'))
+                public = public_fact(f, source_view, value)
+                if public is None: continue
+                value['facts'].append(public)
                 origins.append({'fact_id':f.id,'key':f.key,'source_entity_id':source.id,
                                 'application_evidence':[e.model_dump(mode='json') for e in link.evidence]})
         if origins:

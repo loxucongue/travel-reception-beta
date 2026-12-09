@@ -118,6 +118,40 @@ def presentation_source(entry):
     return view
 
 
+def catalogue_fact_context(entry):
+    """Retain complete per-product facts before large media/day collections.
+
+    This is a projection of the actual read, never a fresh catalogue lookup.
+    All returned facts (including conflicting values and their qualifications),
+    availability and operating conditions remain together. Omitted collections
+    have explicit reload paths; neither omission nor display proves absence.
+    """
+    if entry['tool'] != 'read_catalog' or not entry['result'].get('items'):
+        return None
+    view = deepcopy(entry)
+    omitted = []
+    for index, item in enumerate(view['result']['items']):
+        for dimension, fields in (
+            ('materials', ('material_ids', 'material_references')),
+            ('itinerary', ('itinerary',)),
+            ('financial_terms', ('financial_terms',)),
+            ('introduction', ('available_introductions',)),
+        ):
+            removed = [field for field in fields if field in item]
+            for field in removed:
+                del item[field]
+            if removed:
+                omitted.append({'paths': [['items', index, field] for field in removed],
+                    'reload': {'tool': 'read_catalog', 'arguments': {'ids': [item['id']], 'dimensions': [dimension]}}})
+        item['view'] = 'retained_facts'
+        item['coverage'] = 'All facts from this specific read are retained, not all facts in the catalogue. Consult context_view.omitted for collections not retained here.'
+    if not omitted:
+        return None
+    view['context_view'] = {'kind': 'catalogue_facts', 'omitted': omitted,
+        'meaning': 'Complete returned fact records, source qualifications and applicability are retained together. Media descriptions, detailed schedules and other listed collections remain in the original tool record and can be reloaded. Omission is not absence. This view does not select a customer preference or validate a new conclusion.'}
+    return view
+
+
 def read_result_directory(result):
     """Directory of a prior read, without promoting prose or inventing availability.
 
@@ -144,7 +178,10 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
     # Loaded methods remain active across turns. New price tables must not
     # silently evict them. Within each group keep recency order; this does not
     # infer relevance or select a product on the model's behalf.
-    rows.sort(key=lambda row: row.payload.get('name') != 'load_skill')
+    # Product reads precede display copies. A long introduction must not evict
+    # the very source qualifications needed to answer the next question.
+    rows.sort(key=lambda row: (0 if row.payload.get('name') == 'load_skill' else
+                              2 if row.payload.get('name') == 'present' else 1))
     seen=set();entries=[];omitted=[];directory_chars=0
     from beta.evidence_projection import reference_configured_rules
     from beta.scoped_rules import resolve_rules
@@ -201,7 +238,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         if fits(entry):
             entries.append(entry)
             continue
-        view=comparison_context(entry)
+        view=catalogue_fact_context(entry) or comparison_context(entry)
         if view is not None and fits(view):
             entries.append(view)
         else:

@@ -300,7 +300,8 @@ class CatalogService:
         for id in ids:
             entity = self.entities.get(id)
             if not entity: return {'status': 'insufficient_data', 'missing': [id]}
-            facts = {key:{'state':'documented', 'items':[{'fact_id':f['id'],'value':f['value'],'evidence':f['evidence']} for f in items]}
+            facts = {key:{'state':'documented', 'items':[{'fact_id':f['id'],'value':f['value'],'evidence':f['evidence'],
+                     **({'qualifying_facts':f['qualifying_facts']} if f.get('qualifying_facts') else {})} for f in items]}
                      for key,items in grouped_facts(entity).items()}
             for key, value in structural_dimensions(entity).items():
                 # Preserve any separately sourced prose rather than silently overwriting it.
@@ -587,7 +588,8 @@ class CatalogService:
                     'reason':'Selected materials must be approved and linked to these catalogue items','cards':[]}
         def details(entity):
             fields = {key: {'state': 'documented', 'items': [
-                {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence']}
+                {'fact_id': fact['id'], 'value': fact['value'], 'evidence': fact['evidence'],
+                 **({'qualifying_facts':fact['qualifying_facts']} if fact.get('qualifying_facts') else {})}
                 for fact in facts]} for key, facts in grouped_facts(entity).items()}
             for key, value in structural_dimensions(entity).items():
                 fields[key] = {**value, **({'items': fields[key]['items']} if key in fields else {})}
@@ -622,7 +624,8 @@ class CatalogService:
             if item.kind=='fact':
                 fact=facts.get(item.reference_id)
                 if not fact:missing.append(item.id);continue
-                items.append({'id':item.id,'kind':'text','value':fact['value'],'evidence':fact['evidence']})
+                items.append({'id':item.id,'kind':'text','value':fact['value'],'evidence':fact['evidence'],
+                              **({'qualifying_facts':fact['qualifying_facts']} if fact.get('qualifying_facts') else {})})
             else:
                 if item.reference_id not in product['material_ids']:missing.append(item.id);continue
                 reference=next(r for r in product['material_references'] if r['id']==item.reference_id)

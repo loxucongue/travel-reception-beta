@@ -35,6 +35,24 @@ async def collect():
     return [e async for e in Provider('test').stream('role',[{'role':'user','content':'hi'}],[],100,10)]
 
 
+def test_explicit_diagnostic_observer_records_actual_input_without_secrets_or_reasoning(configured,monkeypatch):
+    requests=install(monkeypatch,'openai',[{'choices':[{'delta':{'content':'ok'}}]},'[DONE]'])
+    observed=[]
+    provider=Provider('test',request_observer=observed.append)
+    messages=[{'role':'assistant','content':'Previous public answer','reasoning_content':'ephemeral private reasoning'},
+              {'role':'user','content':'Current question'}]
+    async def run():return [e async for e in provider.stream('System facts',messages,[],100,10)]
+    asyncio.run(run())
+    wire=json.loads(requests[0].content)
+    assert wire['messages'][1]['reasoning_content']=='ephemeral private reasoning'
+    assert observed[0]['messages'][1]=={'role':'assistant','content':'Previous public answer'}
+    assert observed[0]['messages'][0]==wire['messages'][0]
+    assert observed[0]['messages'][-1]==wire['messages'][-1]
+    assert 'synthetic-not-a-real-key' not in json.dumps(observed)
+    assert 'ephemeral private reasoning' not in json.dumps(observed)
+    assert Provider('test').request_observer is None
+
+
 @pytest.mark.parametrize('value',[True,-1,2.1,float('inf'),float('nan'),'0.2'])
 def test_invalid_temperature_cannot_reserve_or_send(configured,monkeypatch,value):
     requests=install(monkeypatch,'openai',[])

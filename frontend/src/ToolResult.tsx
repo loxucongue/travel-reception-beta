@@ -9,7 +9,10 @@ const durationValue=(v:any):string|null=>{
  const days=typeof d==='number'?`${d}天`:d&&typeof d==='object'?d.min!=null&&d.max!=null?`${d.min}–${d.max}天`:d.min!=null?`至少${d.min}天`:d.max!=null?`不超过${d.max}天`:'天数未定':'天数未定';
  return `${labels[v.scope]}：${days}`;
 };
-const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
+function Qualifiers({items}:{items:any[]|undefined}){
+ return items?.length?<div role="note" aria-label="关联限定"><strong>需同时理解的说明</strong><ul>{items.map(item=><li key={item.id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul></div>:null;
+}
+const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
 function Material({id,reference,releaseId}:{id:string,reference:any,releaseId:string}){
  const image=useRef<HTMLImageElement>(null);
  const [attempt,setAttempt]=useState(0),[failed,setFailed]=useState(false);
@@ -38,7 +41,7 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {tool==='present'&&r?.kind==='introduction'&&<section><h3>线路图文介绍 · 演练</h3>
  {r.total_items!=null&&<p>本次第{r.start_item_index+1}至{r.next_item_index}项，共{r.total_items}项；{r.complete?'本介绍已记录完整':'尚有未介绍内容，后续由接待判断是否继续'}。</p>}
  {r.already_presented?<p>本版本介绍已记录，本次不重复展示。</p>:<p>已记录演练内容；不代表真实渠道送达。</p>}
- {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p>:<Material id={item.material_id} reference={item.reference} releaseId={releaseId}/>}</div>)}</section>}
+ {r.items?.map((item:any)=><div key={item.id}>{item.kind==='text'?<><p style={{whiteSpace:'pre-wrap'}}>{typeof item.value==='string'?item.value:JSON.stringify(item.value)}</p><Qualifiers items={item.qualifying_facts}/></>:<Material id={item.material_id} reference={item.reference} releaseId={releaseId}/>}</div>)}</section>}
  {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>
  <h3>{name(card.names,card.id)}</h3><p>{card.summary}</p><p>{card.reason}</p>
  {card.duration_days?.state==='known'&&<p>{card.duration_days.value} 天</p>}
