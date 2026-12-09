@@ -29,6 +29,7 @@ def test_learning_routes_to_reviewable_changes(store,category,change):
     class Fake:
         def __init__(self,_):pass
         async def stream(self,*args):
+            assert args[3] == release.payload['config']['policy']['max_output_tokens']
             yield {'type':'text','text':json.dumps({'category':category,'title':'test candidate','explanation':'test only','change_type':change,
                 'proposed_text':'Only use product-specific breakfast evidence','source_event_ids':[mid],'scope':['西藏'],'route_ids':['r'] if change=='knowledge' else [],'uncertainties':[],
                 'validation_variants':[{'kind':'paraphrase','turns':['早餐要另付吗？'],'rubric':'核对当前产品'},

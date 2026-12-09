@@ -163,7 +163,11 @@ async def learn(sessions, job_id, provider_factory=Provider):
     schema['properties']['source_event_ids']['items']['enum']=sorted(allowed)
     from beta.structured import generate,StructuredOutputError
     try:
-        improvement=await generate(release_provider(provider_factory,frozen['release']['data']),system,context,schema,Improvement,validator=validate)
+        # Learning returns a structured proposal plus variants. Use the frozen
+        # release's bounded output allowance, including any reasoning tokens;
+        # generate()'s small generic default can truncate a valid Flash result.
+        max_tokens=frozen['release']['data']['config']['policy']['max_output_tokens']
+        improvement=await generate(release_provider(provider_factory,frozen['release']['data']),system,context,schema,Improvement,max_tokens=max_tokens,validator=validate)
     except StructuredOutputError as exc:
         with sessions() as db:
             put(db,'learning_failure',{'job_id':job_id,'attempts':exc.attempts,

@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {QuoteView} from './QuoteView';
 const name=(names:any,id:string)=>names?.zh||names?.en||id;
 const dimensionLabel=(key:string)=>({included:'费用包含',excluded:'费用不含',fee_exclusions:'费用不含',hotel:'住宿安排',hotel_reference:'住宿参考',accommodation:'住宿安排',scope:'适用范围',departure:'出发安排',duration_days:'行程天数',long_drive_rest:'交通与休息',rooming:'房型与拼房',vehicle_reference:'车辆参考',group:'团型',applicability:'适用条件'} as Record<string,string>)[key]||'补充资料';
@@ -11,9 +11,13 @@ const durationValue=(v:any):string|null=>{
 };
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}</li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
 function Material({id,reference,releaseId}:{id:string,reference:any,releaseId:string}){
- return <figure style={{margin:'16px 0'}}><img style={{maxWidth:'100%'}}
+ const image=useRef<HTMLImageElement>(null);
+ const [attempt,setAttempt]=useState(0),[failed,setFailed]=useState(false);
+ const retry=()=>{setFailed(false);setAttempt(n=>n+1)};
+ useEffect(()=>{const online=()=>{if(image.current?.complete&&!image.current.naturalWidth)retry()};window.addEventListener('online',online);return()=>window.removeEventListener('online',online)},[]);
+ return <figure style={{margin:'16px 0'}}><img key={attempt} ref={image} style={{maxWidth:'100%'}} onError={()=>setFailed(true)} onLoad={()=>setFailed(false)}
  src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'}
- alt={reference?.caption||'线路参考素材'}/><figcaption>
+ alt={reference?.caption||'线路参考素材'}/>{failed&&<p role="status">图片暂未加载。<button type="button" onClick={retry}>重新加载图片</button></p>}<figcaption>
  {reference?.caption&&<span>{reference.caption} · </span>}参考展示
  {reference?.location?.state!=='known'&&'；拍摄地点未核实'}
  {reference?.season?.state!=='known'&&'；拍摄季节未核实'}

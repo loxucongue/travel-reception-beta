@@ -426,6 +426,16 @@ def create_app(url=None):
         own_session(db, id, actor)
         return [public(r) for r in db.scalars(select(Record).where(Record.owner == id, Record.kind.in_(["message", "tool", "progress"])).order_by(Record.created_at, Record.id))]
 
+    @app.get("/api/sessions/{id}/activity")
+    def session_activity(id: str, actor=Depends(user), db=Depends(db_session)):
+        """Read persisted execution state after reload; never create/retry work."""
+        own_session(db, id, actor)
+        jobs = select(Job).where(Job.owner == id, Job.kind.in_(['reception', 'followup']))
+        job = db.scalar(jobs.where(Job.status.in_(['queued', 'running'])).order_by(Job.created_at.desc(), Job.id.desc()).limit(1))
+        if job is None:
+            job = db.scalar(jobs.where(Job.status.in_(['completed', 'failed', 'cancelled', 'interrupted'])).order_by(Job.created_at.desc(), Job.id.desc()).limit(1))
+        return {'job': {'id': job.id, 'status': job.status, 'result': job.result, 'error': job.error} if job else None}
+
     @app.get("/api/jobs/{id}")
     def job_status(id: str, actor=Depends(user), db=Depends(db_session)):
         job = db.get(Job, id)
