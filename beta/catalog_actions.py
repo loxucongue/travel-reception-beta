@@ -34,12 +34,26 @@ class Search(Arguments):
     limit: int = Field(6, ge=1, le=12)
 
 
+class CalendarWindowReference(Arguments):
+    entity_id: str
+    fact_id: str
+    window_id: str
+
+
 class Read(Arguments):
     ids: list[str] = Field(min_length=1, max_length=12)
     detail_level: Literal['overview','complete'] = Field('overview', description='Default overview returns identity, known structure, applicable rules, available fact dimensions and introduction packages. Choose dimensions for the current question; complete explicitly requests all public facts and daily detail. An overview does not answer factual questions by itself.')
     departure: date | None = Field(None, description='Optional exact date to check against each product documented operating conditions. Omit for an unspecified month; never invent a day. The check does not confirm inventory or a price.')
+    departure_window: TravelDateWindow | None = Field(None, description='Optional interval to calculate matching dates from a product structured departure_schedule (including weekdays). Use for an unsettled period or holiday; results are reference dates, not confirmed departures, transport feasibility or flower conditions. Do not enumerate weekdays mentally.')
+    departure_window_ref: CalendarWindowReference | None = Field(None, description='Instead of retyping a sourced holiday/reference period, copy its entity_id, fact_id and window_id from a calendar_windows fact. The program reads the exact dates and compares them with these products. This is reference information, not the guest confirmed vacation. Choose only one date query.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Exact available_dimensions keys from search or overview. Nonempty selects those dimensions regardless of detail_level. Empty returns overview by default; use detail_level=complete when the whole record is needed. Use itinerary only when day-by-day information is useful.')
+
+    @model_validator(mode='after')
+    def single_departure_query(self):
+        if sum(v is not None for v in (self.departure,self.departure_window,self.departure_window_ref))>1:
+            raise ValueError('Choose exactly one date query')
+        return self
 
 
 class Compare(Arguments):
@@ -250,6 +264,8 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
     if name not in snapshot['config']['tools']: return {'status':'not_applicable','reason':'capability_disabled'}
     from beta.scoped_rules import permission_denied
     ids=args.get('ids',args.get('entity_ids',[])) or ([args['product_id']] if args.get('product_id') else [])
+    if args.get('departure_window_ref'):
+        ids=[*ids,args['departure_window_ref']['entity_id']]
     if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
         try:

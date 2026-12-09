@@ -39,6 +39,32 @@ class CatalogFact(Document):
     valid_from: date | None = None
     valid_until: date | None = None
 
+    @model_validator(mode='after')
+    def structured_calendar(self):
+        if self.key == 'departure_schedule':
+            from beta.operating_dates import ReferenceDepartureSchedule
+            self.value=ReferenceDepartureSchedule.model_validate(self.value).model_dump(mode='json')
+        if self.key == 'calendar_windows':
+            from beta.operating_dates import ReferenceCalendarWindow
+            if not isinstance(self.value,list) or not 1<=len(self.value)<=50:
+                raise ValueError('Calendar windows need 1..50 sourced records')
+            values=[ReferenceCalendarWindow.model_validate(v).model_dump(mode='json') for v in self.value]
+            if len({v['id'] for v in values})!=len(values):raise ValueError('Duplicate calendar window ID')
+            self.value=values
+        return self
+
+
+class SharedFactReference(Document):
+    entity_id: str
+    fact_ids: list[str] = Field(min_length=1,max_length=50)
+    evidence: list[Evidence] = Field(min_length=1)
+    status: Literal['imported','approved','retired'] = 'imported'
+
+    @model_validator(mode='after')
+    def distinct_facts(self):
+        if len(set(self.fact_ids))!=len(self.fact_ids):raise ValueError('Duplicate shared fact reference')
+        return self
+
 
 class Entity(Document):
     schema_version: Literal[2] = 2
@@ -51,6 +77,7 @@ class Entity(Document):
     destination_ids: list[str] = Field(default_factory=list)
     themes: list[str] = Field(default_factory=list)
     facts: list[CatalogFact] = Field(default_factory=list)
+    shared_fact_refs: list[SharedFactReference] = Field(default_factory=list)
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['imported', 'approved', 'conflict', 'retired'] = 'imported'
     # Explicit references, not a promise that a day is separately saleable.
@@ -343,6 +370,10 @@ class Catalog(Document):
         for mapping, items in ((entities, self.entities), (prices, self.prices), (materials, self.materials)):
             if len(mapping) != len(items): raise ValueError('Duplicate catalogue ID')
         for entity in self.entities:
+            for link in entity.shared_fact_refs:
+                source=entities.get(link.entity_id)
+                if source is None or source.id==entity.id or set(link.fact_ids)-{f.id for f in source.facts}:
+                    raise ValueError('Broken direct shared fact reference')
             for ids, kind in ((entity.destination_ids, 'destination'), (entity.module_ids, 'module'), (entity.experience_ids, 'experience')):
                 if any(i not in entities or entities[i].kind != kind for i in ids):
                     raise ValueError(f'Broken {kind} reference in {entity.id}')
@@ -360,6 +391,9 @@ class Catalog(Document):
 def customer_catalog(catalog: Catalog, today: date, mode=None):
     """Positive projection: raw documents, internal values, paths never leave here."""
     entities = []
+    originals={e.id:e for e in catalog.entities}
+    from beta.scoped_rules import resolve_rules
+    raw_rules=[r.model_dump(mode='json') for r in catalog.rules]
     visible_ids = {e.id for e in catalog.entities if e.status == 'approved'}
     public_prices = {p.id for p in catalog.prices if p.status == 'approved' and p.audience == 'customer'
                      and ((p.kind == 'retail' and p.valid_from and p.valid_until and p.valid_until >= today)
@@ -377,6 +411,28 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
                           and f.status == 'approved' and (not f.valid_from or f.valid_from <= today)
                           and (not f.valid_until or f.valid_until >= today)
                           and scope_applies(f.scope, value, mode)]
+        # Explicit, reviewed, one-hop reuse. A link is not authority to expose
+        # an internal/expired/mode-inapplicable fact or overwrite an exception.
+        value.pop('shared_fact_refs',None)
+        origins=[];seen=set()
+        for link in entity.shared_fact_refs:
+            source=originals[link.entity_id]
+            if link.status!='approved' or source.id not in visible_ids:continue
+            source_view=source.model_dump(mode='json')
+            if any(r['kind']=='permission' and r['key']=='tool:read_catalog' and r['value'] is False
+                   for r in resolve_rules(raw_rules,source_view,mode,include_internal=True)):continue
+            for f in source.facts:
+                if f.id not in link.fact_ids or (source.id,f.id) in seen:continue
+                if (f.audience!='customer' or f.status!='approved' or
+                    f.valid_from and f.valid_from>today or f.valid_until and f.valid_until<today or
+                    not scope_applies(f.scope,source_view,mode) or not scope_applies(f.scope,value,mode)):continue
+                seen.add((source.id,f.id))
+                value['facts'].append(f.model_dump(mode='json'))
+                origins.append({'fact_id':f.id,'key':f.key,'source_entity_id':source.id,
+                                'application_evidence':[e.model_dump(mode='json') for e in link.evidence]})
+        if origins:
+            value['shared_fact_origins']=origins
+            value['shared_fact_resolution']='Explicitly linked public source facts. Local and shared values coexist; no silent override. Inspect differing values and applicability before answering.'
         value['offer_ids'] = [i for i in entity.offer_ids if i in public_prices]
         value['financial_terms']=[t.model_dump(mode='json') for t in catalog.financial_terms
             if t.product_id==entity.id and t.status=='approved' and t.audience=='customer'

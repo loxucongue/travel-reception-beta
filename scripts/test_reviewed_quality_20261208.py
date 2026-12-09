@@ -114,7 +114,7 @@ async def main():
             'cases':selected,'dialogues':[],'assessment':'Pending separate evidence-based review, no paid self-judge',
             'scope':'Targeted regression, not full 40-case/business acceptance'}
     files={str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest()
-           for p in [*sorted((ROOT/'beta').glob('*.py')),Path(__file__),ROOT/'scripts/rehearsal_environment.py']}
+           for p in [*sorted((ROOT/'beta').glob('*.py')),Path(__file__).resolve(),ROOT/'scripts/rehearsal_environment.py']}
     result['runtime_fingerprint']={'files':files,'sha256':hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()}
     result['input_projection']='per_result_sources_only' if args.inline_tool_values else 'cross_tool_value_references'
     result['billing_note']='Run ledger delta may include simultaneous runs. Use authorization aggregate, or recorded request usage for attributed completed-call estimates.'

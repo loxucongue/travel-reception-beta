@@ -1,6 +1,7 @@
 """Pure catalogue operations. No DB, session mutations or language-specific branching."""
 from datetime import date, timedelta
 from decimal import Decimal
+from copy import deepcopy
 import json
 import re
 
@@ -156,7 +157,19 @@ class CatalogService:
                 'method': 'aliases_and_lexical_with_explicit_filters', 'no_match_is_not_service_unavailability': True,
                 'interpretation':'Search candidates only; ranking does not identify the advertised or customer-selected product. Compare the sourced planning_conditions with known customer constraints before recommending suitability. Empty condition lists mean unknown, not unrestricted; read details for other relevant dimensions. This search has not verified dates, inventory or transport connections.'}
 
-    def read(self, ids, dimensions=None, departure=None, detail_level='complete'):
+    def read(self, ids, dimensions=None, departure=None, detail_level='complete', departure_window=None, departure_window_ref=None):
+        calendar_source=None
+        if departure_window_ref is not None:
+            source=self.entities.get(departure_window_ref['entity_id'],{})
+            fact=next((f for f in source.get('facts',[]) if f['id']==departure_window_ref['fact_id'] and f['key']=='calendar_windows'),None)
+            window=next((w for w in fact['value'] if w['id']==departure_window_ref['window_id']),None) if fact else None
+            if window is None:
+                return {'status':'insufficient_data','items':[],
+                        'reason':'No accessible matching calendar window; read the public source and choose an available record. Do not invent missing dates.'}
+            departure_window={k:window[k] for k in ('start','end')}
+            calendar_source={'reference':deepcopy(departure_window_ref),'window':deepcopy(window),
+                             'evidence':deepcopy(fact['evidence']),
+                             'meaning':'Business reference, not customer-confirmed vacation or an independently verified official calendar.'}
         # Internal catalogue operations can require the complete public object.
         # The Agent tool explicitly defaults to overview in its versioned schema.
         if detail_level not in ('overview','complete'): raise ValueError('Unknown detail level')
@@ -194,13 +207,21 @@ class CatalogService:
             if departure is not None:
                 from beta.operating_dates import check_operating_date
                 item['departure_check']=check_operating_date(item['operating_conditions'],departure)
+            if departure_window is not None or departure is not None:
+                from beta.operating_dates import reference_departures
+                period=departure_window if departure_window is not None else {'start':departure,'end':departure}
+                duration=entity['duration_days']
+                item['reference_departures']=reference_departures(
+                    [f for f in entity['facts'] if f['key']=='departure_schedule'],period,
+                    duration['value'] if duration['state']=='known' else None)
+                if calendar_source is not None:item['reference_departures']['window_source']=deepcopy(calendar_source)
             if not dimensions and detail_level=='overview':
                 # This is a declared index, not an abbreviated answer or source
                 # fact selection. All approved dimensions remain retrievable.
                 keep={'id','kind','names','aliases','summary','supplier_id','destination_ids',
                       'themes','evidence','source_version','duration_days','start_place','end_place',
                       'independent_sale','combination','available_dimensions','available_introductions',
-                      'applicable_rules','structural_dimensions','related_routes','availability','departure_check'}
+                      'applicable_rules','structural_dimensions','related_routes','availability','departure_check','reference_departures'}
                 item={k:v for k,v in item.items() if k in keep}
                 item.update({'view':'overview','facts':[],
                     'coverage':'Index only. Product facts, prices, materials and daily schedules were not loaded. Omission is not absence or exclusion. Read relevant available_dimensions before making specific claims; use present(kind=introduction) for the configured ordered package when appropriate.',

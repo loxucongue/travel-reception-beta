@@ -97,10 +97,12 @@ def test_discovery_exposes_service_and_finds_calendar_beyond_first_imported_faq(
     graph, cfg, _ = reviewed
     release = compile_catalog_release(cfg, graph.model_dump(mode='json'), trial=True)
     context = json.loads(prompt(release, 'au_chinese').splitlines()[-1])['catalogue_context']
-    assert context['service_knowledge_directory_complete']
-    assert any(k['id']=='4-s5-holiday-2' for k in context['service_knowledge_directory'])
-    assert all('summary' not in k for k in context['service_knowledge_directory'])
+    assert context['knowledge_access']['count']>100
+    assert context['knowledge_access']['dimensions']['business_calendar_reference']>=1
+    assert 'service_knowledge_directory' not in context
     service = CatalogService(graph, mode='au_chinese')
+    calendars=service.search('新州', ['knowledge'], [], {}, {}, limit=12)
+    assert any(m['entity']['id']=='4-s5-holiday-2' for m in calendars['matches'])
     result = service.search('桃花9日', ['route'], [], {}, {}, limit=12)
     rows = {m['entity']['id']:m for m in result['matches']}
     assert '中文导游拼团' in rows['au-cn-p9']['planning_conditions']['service'][0]['value']
