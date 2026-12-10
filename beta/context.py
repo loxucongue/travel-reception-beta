@@ -260,5 +260,20 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
     successful_tools=sorted({row.payload['name'] for row in rows
         if row.payload.get('release_digest')==snapshot['digest']
         and row.payload.get('result',{}).get('status')=='success'})
+    # A method selected by a permitted operation is still useful when the
+    # guest asks a follow-up. Keep only selection metadata from this release's
+    # bounded execution window, never old prices or tool-authored instructions.
+    from beta.catalog_actions import CONTRACTS
+    method_actions=[]
+    for row in rows:
+        p=row.payload
+        if p.get('release_digest')!=snapshot['digest'] or not p.get('method_eligible'):
+            continue
+        name=p.get('name')
+        if name not in CONTRACTS:continue
+        properties=CONTRACTS[name][0].model_json_schema().get('properties',{})
+        action={'tool':name,'arguments':{key:value for key,value in p['arguments'].items()
+            if value in properties.get(key,{}).get('enum',[])}}
+        if action not in method_actions:method_actions.append(action)
     return {'release_digest':snapshot['digest'],'sources':entries,'omitted_reload_if_needed':omitted,
-            'successful_tools':successful_tools}
+            'successful_tools':successful_tools,'method_actions':method_actions}

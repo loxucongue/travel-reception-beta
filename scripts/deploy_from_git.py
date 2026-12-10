@@ -52,7 +52,7 @@ print(json.dumps({'checkout':str(root),'sha':actual}))
         # Managed remote unit continues if the SSH connection is interrupted.
         unit='reception-beta-bootstrap-'+sha[:8]
         script='rolling_release.py' if args.rolling else 'retire_test_stack.py' if args.retire_test_stack else 'resume_initial_route.py' if args.resume_route else 'bootstrap_remote.py'
-        value=command(c,'systemd-run --unit='+unit+' --property=RuntimeMaxSec=900 --property=CPUQuota=70% --property=MemoryMax=600M --collect /usr/bin/python3 '+shlex.quote(root+'/scripts/'+script))
+        value=command(c,'systemd-run --unit='+unit+' --property=RuntimeMaxSec=1800 --property=CPUQuota=70% --property=MemoryMax=600M --collect /usr/bin/python3 '+shlex.quote(root+'/scripts/'+script))
         Path('private/deploy-task.json').write_text(json.dumps({'sha':sha,'unit':unit,'checkout':root}),encoding='utf8')
         print('Started managed bootstrap:',unit)
 

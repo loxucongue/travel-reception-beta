@@ -73,8 +73,11 @@ def test_explicit_reference_is_available_but_does_not_change_customer(family):
     result=price(family,query_scope='reference',party_size=3,children=0)
     assert result['status']=='success' and result['references']
     assert result['party_context']['customer_pricing'] is False
+    assert result['party_context']['comparison_to_current_trip']=={
+        'state':'unknown','lower_bound':None,'upper_bound':None}
     shown=execute(family,'present',{'kind':'quote','ids':['r'],'quote_source_id':'price'},'shown')
     assert shown['quotation']['party_context']['query_scope']=='reference'
+    assert shown['quotation']['party_context']['comparison_to_current_trip']['upper_bound'] is None
     with family[0]() as db:
         assert db.get(Record,'trip').payload['composition']['value']['children']==1
 

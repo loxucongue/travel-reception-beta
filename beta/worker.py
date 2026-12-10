@@ -25,12 +25,15 @@ async def run_job(sessions, id):
         await asyncio.gather(beat, return_exceptions=True)
 
 
-async def _run_job(sessions, id):
+async def _run_job(sessions, id, provider_factory=None):
+    # Rehearsal may inject its metered/frozen provider while retaining the same
+    # durable failure and supersession handling as a normally claimed job.
+    provider_args = {'provider_factory': provider_factory} if provider_factory is not None else {}
     try:
         with sessions() as db:
             kind = db.get(Job, id).kind
         if kind == "reception":
-            await reception(sessions, id)
+            await reception(sessions, id, **provider_args)
         elif kind == "learning":
             from beta.learning import learn
             await learn(sessions, id)
@@ -42,14 +45,14 @@ async def _run_job(sessions, id):
             await evaluate(sessions, id)
         elif kind == 'summary':
             from beta.memory import summarize
-            await summarize(sessions,id)
+            await summarize(sessions,id, **provider_args)
         elif kind == 'source_import':
             from beta.console_imports import process_file
             await asyncio.to_thread(process_file, sessions, id)
         elif kind == "followup":
             from beta.followups import prepare_followup
             if prepare_followup(sessions, id):
-                await reception(sessions,id)
+                await reception(sessions,id, **provider_args)
         else:
             raise ValueError("Unsupported job kind")
     except Superseded as exc:

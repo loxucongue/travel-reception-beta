@@ -120,3 +120,32 @@ def test_pause_between_turns_resumes_without_repaying_completed_turn(env,monkeyp
     asyncio.run(evaluate(env[1],jid,Model))
     assert len(calls)==2 and calls[1].endswith('Second')
     with env[1]() as db:assert db.get(Job,jid).status=='completed'
+
+
+def test_failed_silence_attempt_is_retained_without_losing_next_customer(env,monkeypatch):
+    case={'id':'background-failure','mode':'sales','turns':['Hello','Please keep talking here'],
+          'turn_times':['2026-11-28T12:00:00+08:00','2026-11-28T13:00:00+08:00'],
+          'run_background':True,'rubric':'Report the failed timer and continue the customer lifecycle','held_out':False}
+    jid=start(env,monkeypatch,case);attempts=[]
+    class Model:
+        def __init__(self,_):pass
+        async def stream(self,system,messages,*args):
+            if system.startswith('评估接待演练'):yield verdict();return
+            content=messages[-1]['content']
+            if 'system_scheduler' in content:
+                attempts.append('failed_timer')
+                raise ValueError('Tool round limit reached; task incomplete')
+            if content.endswith('Hello'):
+                yield {'type':'tool','id':'later','name':'schedule_followup',
+                       'arguments':json.dumps({'purpose':'value_followup','due_at':'2026-11-28T12:05:00+08:00'})}
+            else:yield {'type':'text','text':'We can continue here'}
+    asyncio.run(evaluate(env[1],jid,Model))
+    assert attempts==['failed_timer']  # No automatic retry or invented successful followup.
+    with env[1]() as db:
+        result=db.scalar(select(Record).where(Record.kind=='evaluation_case',Record.owner==jid)).payload
+        event=next(t for t in result['dialogue'] if 'background_task' in t)
+        assert event['job_status']=='failed' and 'Tool round limit' in event['error']
+        assert event['output']==''
+        assert result['dialogue'][-1]['input']=='Please keep talking here'
+        assert result['dialogue'][-1]['output']=='We can continue here'
+        assert not db.scalar(select(Job.id).where(Job.status=='running',Job.kind=='followup'))

@@ -103,16 +103,18 @@ def test_known_inputs_keep_existing_arithmetic_and_no_inferred_notes():
     assert result['unresolved_customer_inputs'] == []
 
 
-def test_known_count_has_computed_conditional_total_without_confirming_adult_assumption():
-    result = call(graph(), party_size=5)
-    offer = result['conditional_references'][0]
-    assert offer['scenario_total']['amount'] == '37900'
-    assert offer['scenario_total']['party_size'] == 5
-    assert offer['scenario_total']['children'] == 0
-    assert result['unresolved_customer_inputs'] == ['children', 'group_type']
-    assert result['customer_total_computed'] is False
-    assert 'total' not in offer and 'reference_total' not in offer
+def test_known_count_does_not_turn_probe_assumptions_into_a_family_total():
+    for query in ({'party_size':5}, {'party_size':5,'children':0},
+                  {'party_size':5,'group_type':'shared'}):
+        result = call(graph(), **query)
+        offer = result['conditional_references'][0]
+        assert offer['amount'] == '7580'
+        assert result['unresolved_customer_inputs']
+        assert result['customer_total_computed'] is False
+        assert all(k not in offer for k in ('total','reference_total','scenario_total'))
     assert not call(graph(), party_size=5, children=1)['conditional_references']
+    exact = call(graph(), party_size=5, children=0, group_type='shared')
+    assert exact['references'][0]['reference_total'] == '37900'
 
 
 def test_retail_bands_keep_distinct_party_conditions_and_prerequisites():

@@ -17,7 +17,9 @@ def connect():
         raise ValueError('Test host credential note must identify the expected host and exactly one PW field')
     c = paramiko.SSHClient()
     try:
-        c.load_host_keys("E:/ai_code/travel_ai_Chatwoot/output/deploy/rujing2/known_hosts")
+        # Explicit trusted-key path permits workspace moves without disabling verification.
+        c.load_host_keys(os.environ.get('BETA_SSH_KNOWN_HOSTS',
+            "E:/ai_code/travel_ai_Chatwoot/output/deploy/rujing2/known_hosts"))
         c.set_missing_host_key_policy(paramiko.RejectPolicy())
         c.connect("47.82.3.154", username="root", password=passwords[0], look_for_keys=False, allow_agent=False,
                   timeout=20,banner_timeout=20,auth_timeout=20)

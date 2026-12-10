@@ -70,10 +70,11 @@ def test_unknown_child_fare_and_reference_year_never_become_a_room_inclusive_quo
     assert not quote(g)['supplement_scenarios']['calculations']
 
 
-def test_unknown_composition_remains_explicit_conditional_scenario():
-    r=quote(children=None);c=r['supplement_scenarios']['calculations'][0]
-    assert c['fare_conditions']['applies_when']['children']==0
-    assert c['fare_conditions']['unresolved_customer_inputs']==['children']
+def test_unknown_composition_does_not_gain_a_total_through_room_supplements():
+    r=quote(children=None)
+    assert r['conditional_offers'][0]['unresolved_customer_inputs']==['children']
+    assert not r['supplement_scenarios']['calculations']
+    assert 'calculated_fare' in r['supplement_scenarios']['missing']
     assert not quote(party_size=None)['supplement_scenarios']['calculations']
     assert not quote(supplements=[{'term_id':'single','quantity':3}])['supplement_scenarios']['calculations']
 

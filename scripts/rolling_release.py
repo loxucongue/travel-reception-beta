@@ -11,7 +11,9 @@ import shutil
 from datetime import datetime,timezone
 
 
-def run(args,**kwargs):return subprocess.run(args,check=True,timeout=240,**kwargs)
+def run(args,**kwargs):
+    kwargs.setdefault('timeout',240)
+    return subprocess.run(args,check=True,**kwargs)
 
 
 assert subprocess.check_output(['hostname'],text=True).strip()=='iZt4n5duosw1toc8qionxnZ'
@@ -38,14 +40,14 @@ for line in (root/'config/runtime.env').read_text().splitlines():
 # Refuse a live migration with in-flight jobs; the old system continues normally.
 check="from beta.db import factory,Job;from sqlalchemy import select,func;_,s=factory();d=s();assert d.scalar(select(func.count()).select_from(Job).where(Job.status=='running'))==0"
 run([str(root/'venv/bin/python'),'-c',check],cwd=old,env={**os.environ,**env},capture_output=True)
-run([str(root/'venv/bin/python'),'-m','pytest','-q','-p','no:cacheprovider'],cwd=checkout,capture_output=True)
+run([str(root/'venv/bin/python'),'-m','pytest','-q','-p','no:cacheprovider'],cwd=checkout,capture_output=True,timeout=600)
 run(['chmod','-R','a+rX',str(checkout)])
 run(['runuser','-u','reception-beta','--',str(root/'venv/bin/python'),'-c','import beta.api,beta.worker'],cwd=checkout,capture_output=True)
 port=18020 if state['port']==18019 else 18019
 env['RELEASE_SHA']=sha
 # Add comparison profiles without changing the settings pinned by old sessions.
 profiles=json.loads(env.get('MODEL_PROFILES','{}'))
-for name in ('flash','pro'):
+for name in ('flash',):
     if name in profiles:
         profiles[name+'_low']={**profiles[name],'thinking':'enabled','reasoning_effort':'low'}
 env['MODEL_PROFILES']=json.dumps(profiles,separators=(',',':'))

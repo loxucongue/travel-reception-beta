@@ -32,7 +32,8 @@ def bind_quote_party(trip, arguments):
     args=dict(arguments)
     if args['query_scope']=='reference':
         return args, {'query_scope':'reference','customer_pricing':False,
-            'meaning':'Explicit alternative query, not this customer party or its component price.'}, None
+            'comparison_to_current_trip':{'state':'unknown','lower_bound':None,'upper_bound':None},
+            'meaning':'Arithmetic for an explicitly different party, not this customer fare or a component of it. This comparison establishes neither an upper nor a lower bound for the actual trip; unknown child, room and date pricing cannot be bounded by substituting adults.'}, None
     payload=trip.payload
     composition=payload.get('composition',{})
     party=PartyComposition.model_validate(composition.get('value') or {}) if composition.get('state')=='known' else PartyComposition()

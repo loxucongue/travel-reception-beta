@@ -16,6 +16,9 @@ def test_partial_week_is_computed_not_a_new_departure_promise():
     dates=r['records'][0]['matching_reference_dates']
     assert [d['date'] for d in dates]==['2027-04-09','2027-04-10']
     assert [d['weekday'] for d in dates]==[4,5]
+    assert [d['weekday_name'] for d in dates]==['Friday','Saturday']
+    assert r['weekday_numbering']=='Monday=0 through Sunday=6'
+    assert r['records'][0]['source_weekday_names']==['Friday','Saturday','Sunday','Monday']
     assert dates[-1]['local_itinerary_last_day']=='2027-04-18'
     assert not r['inventory_confirmed'] and not r['departure_confirmed']
 
@@ -27,6 +30,17 @@ def test_unknown_weekdays_and_outside_window_are_different():
     r=reference_departures([fact(weekdays=None)],window)
     assert r['status']=='insufficient_data' and not r['records'][0]['calculation_complete']
     assert reference_departures([],window)['status']=='insufficient_data'
+
+
+@pytest.mark.parametrize('number,name',enumerate(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']))
+def test_calendar_weekday_names_are_unambiguous_across_locales(number,name):
+    result=reference_departures([fact(start='2027-03-22',end='2027-03-28',weekdays=[number])],
+        {'start':'2027-03-22','end':'2027-03-28'})
+    row=result['records'][0]
+    assert row['source_weekday_names']==[name]
+    assert len(row['matching_reference_dates'])==1
+    assert row['matching_reference_dates'][0]['weekday_name']==name
+    assert row['matching_reference_dates'][0]['weekday']==number
 
 
 @pytest.mark.parametrize('duration,remaining,within',[(9,10,True),(19,0,True),(20,-1,False)])

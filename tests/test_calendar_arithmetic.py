@@ -9,6 +9,20 @@ from test_quote_window import service
 SNAPSHOT={'config':{'tools':['calculate_dates']},'rules':[], 'catalog':{'entities':[]}}
 
 
+@pytest.mark.parametrize('start,end,expected',[
+    ('2026-12-27','2027-01-01',4),
+    ('2027-01-01','2027-01-01',0),
+    ('2027-01-01','2027-01-02',0),
+    ('2028-02-28','2028-03-01',1),
+    ('2027-01-02','2027-01-01',None),
+])
+def test_interior_dates_do_not_confirm_usable_travel_time(start,end,expected):
+    result=read_call(SNAPSHOT,'calculate_dates',{'start':start,'end':end})
+    assert result['interior_calendar_days']==expected
+    assert result['endpoint_time_coverage']['start']=='unknown'
+    assert result['endpoint_time_coverage']['end']=='unknown'
+
+
 def test_calendar_endpoint_weekdays_do_not_compute_personal_leave_or_holidays():
     result=read_call(SNAPSHOT,'calculate_dates',{'start':'2027-04-03','end':'2027-04-11'})
     assert result['inclusive_calendar_days']==9

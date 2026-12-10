@@ -202,6 +202,7 @@ def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
         if ending == 'timeout': body['config']['policy']['timeout_seconds'] = 1
         r.payload = body; db.commit()
     reads = []
+    reads_at_closing = []
     original = __import__('beta.catalog_runtime', fromlist=['read_call']).read_call
     def observe(*args, **kwargs):
         reads.append(args[1]); return original(*args, **kwargs)
@@ -216,6 +217,7 @@ def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
             assert self.n == 2 and tools and kwargs['allow_tools'] is False
             assert 'tool-round budget is exhausted' in system
             assert json.loads(messages[-1]['content'])['status'] == 'insufficient_data'
+            reads_at_closing.extend(reads)
             if ending == 'timeout': await asyncio.sleep(2)
             if ending == 'budget':
                 from beta.budget import BudgetExhausted
@@ -238,7 +240,10 @@ def test_bounded_closing_preserves_execution_guards(store, monkeypatch, ending):
         with pytest.raises(expected): asyncio.run(reception(store,jid,Model))
     # Mode configuration is restored before generation. Closing must still
     # perform no extra search or effect, even if a provider requests one.
-    assert reads == ['load_skill', 'load_skill', 'search_catalog']
+    assert [name for name in reads if name!='load_skill'] == ['search_catalog']
+    # Configured method refresh occurs before closing; closing itself must
+    # execute nothing, including a provider's illegal extra call.
+    assert reads == reads_at_closing
     with store() as db:
         replies=[r for r in db.scalars(select(Record).where(Record.owner==sid,Record.kind=='message')) if r.payload['role']=='assistant']
         assert len(replies) == (1 if ending=='reply' else 0)

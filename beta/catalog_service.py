@@ -348,7 +348,7 @@ class CatalogService:
         if 'quote_kind' in result and not any(result.get(key) for key in (
                 'offers', 'references', 'conditional_offers', 'conditional_references')):
             result={**result,'quote_kind':'unpriced',
-                'interpretation':'No applicable fare or reference was returned for this requested party and conditions. No party total or adult/child component has been quoted. The recorded gaps concern fare applicability, not just an amount to add to a previously quoted different party. Read missing_details and customer_prerequisites for what remains unresolved. Product inclusions remain descriptive facts, not a calculated price for this party.'}
+                'interpretation':'Specialist quotation needed for this arrangement. No confirmed total, adult/child component or room supplement is available. Earlier prices for different conditions do not apply. missing_details and customer_prerequisites describe the unresolved scope; availability is not confirmed.'}
         if supplements:
             from beta.supplement_quotes import supplement_scenarios
             result={**result,'supplement_scenarios':supplement_scenarios(

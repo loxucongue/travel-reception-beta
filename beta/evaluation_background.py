@@ -17,9 +17,7 @@ def instant(value):
 
 
 async def run_background(sessions, parent_id, key, sid, cutoff, outputs, provider_factory):
-    from beta.catalog_runtime import reception
-    from beta.memory import summarize
-    from beta.followups import prepare_followup
+    from beta.worker import _run_job
     cutoff=instant(cutoff)
     for _ in range(128):
         with sessions() as db:
@@ -41,11 +39,10 @@ async def run_background(sessions, parent_id, key, sid, cutoff, outputs, provide
                                            'event':event,'business_time':clock.isoformat()})
             db.commit()
         with frozen_business_time(clock):
-            if kind=='summary':await summarize(sessions,tid,provider_factory)
-            elif prepare_followup(sessions,tid):await reception(sessions,tid,provider_factory)
+            await _run_job(sessions,tid,provider_factory)
         with sessions() as db:
             task=db.get(Job,tid)
-            if task.status not in ('completed','cancelled','evaluation_pending'):
+            if task.status not in ('completed','cancelled','failed','interrupted','evaluation_pending'):
                 raise ValueError('Background task did not reach a durable outcome')
             output=collect_background(db,tid,sid,event,clock.isoformat())
             outputs.append(output)

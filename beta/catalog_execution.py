@@ -88,7 +88,8 @@ class CatalogExecutor:
             if not plan or plan.kind!='travel_plan' or plan.owner!=session.id:
                 raise ValueError('Plan outside conversation or missing')
             ids=[*ids,*(item['module_id'] for item in plan.payload['items'])]
-        if permission_denied(self.snapshot,name,ids,session.payload['mode']):
+        permitted = not permission_denied(self.snapshot,name,ids,session.payload['mode'])
+        if not permitted:
             result={'status':'not_applicable','reason':'tool_permission_denied'}
         elif name == 'read_history':
             from beta.context import read_history
@@ -118,7 +119,13 @@ class CatalogExecutor:
             from beta.quote_presentation import pricing_context
             binding={'quote_binding':{'source_revision':session.revision,'pricing_context':pricing_context(db,session)}}
             result={**result,'quote_record_id':call_id}
-        put(db, 'tool', {'name':name,'arguments':arguments,'result':result,'release_digest':self.snapshot['digest'],**binding},owner=session.id,id=call_id)
+        # A validated business outcome can need its method most when no answer
+        # exists yet (for example a missing tariff). This is not successful
+        # execution evidence and never promotes tool text into instructions.
+        method_eligible = permitted and result.get('reason') != 'tool_permission_denied' and result.get('status') in {
+            'success','insufficient_data','needs_customer_confirmation','conflict','not_applicable'}
+        put(db, 'tool', {'name':name,'arguments':arguments,'result':result,'release_digest':self.snapshot['digest'],
+                        'method_eligible':method_eligible,**binding},owner=session.id,id=call_id)
         return result
 
     def _write(self, name, args):

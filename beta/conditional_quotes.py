@@ -48,14 +48,10 @@ def conditional_quotes(service, product_id, departure, party_size, children,
                 # probe count and computed total are not this guest's needs.
                 for field in ('total', 'reference_total', 'party_size', 'children'):
                     view.pop(field, None)
-                # A known party size allows program arithmetic for a clearly
-                # labelled scenario; an unknown size must never use probe count.
-                if party_size is not None:
-                    total = offer.get('total', offer.get('reference_total'))
-                    if total is not None:
-                        view['scenario_total'] = {'amount':total,'currency':offer['currency'],
-                            'party_size':party_size,'children':child_count,'group_type':group,
-                            'scope':'Conditional fare total for these explicit assumptions only; unresolved customer inputs and unknown extras remain unconfirmed.'}
+                # Probe inputs discover applicable bands; they are not supplied
+                # customer inputs. Arithmetic belongs to the exact-input quote
+                # path. In particular, unknown children must never become zero
+                # in a returned family total, even with an assumption label.
                 view.update(reference_only=True, customer_total_computed=False,
                     applies_when={'party_min': price.party_min, 'party_max': price.party_max,
                                   'group_type': price.group_type,
@@ -67,7 +63,7 @@ def conditional_quotes(service, product_id, departure, party_size, children,
         gaps.add('applicable_recorded_price_band')
         gap_details['applicable_recorded_price_band']={
             'field':'applicable_recorded_price_band','origin':'catalogue_data',
-            'meaning':'No approved customer fare band covers this product, party size and group type in the frozen catalogue. This is missing business data, not a missing customer answer or a transport error. Repeating this unchanged query will not retrieve a price; the service itself remains unverified.'}
+            'meaning':'A specialist must confirm the applicable fare. More customer answers alone cannot supply this missing price. Availability and room-sharing terms have not been checked.'}
     missing=sorted(gaps if not (offers or references) else gaps-{'applicable_retail_price'})
     return {'status': 'success' if offers or references else ('needs_customer_confirmation' if prerequisites else 'insufficient_data'),
             'quote_kind': 'conditional_price_bands', 'offers': [], 'references': [],
@@ -79,4 +75,4 @@ def conditional_quotes(service, product_id, departure, party_size, children,
             'customer_prerequisites': list(prerequisites.values()), 'inapplicable': inapplicable,
             **{key: base[key] for key in ('operating_conditions', 'fare_coverage', 'financial_terms') if key in base},
             'booking': False, 'requires_confirmation': True, 'customer_total_computed': False,
-            'interpretation': 'These are source-qualified price bands, not a selected product variant or a final customer quote. Explain only relevant conditions and unknown inputs. scenario_total, when present, is program-calculated for the supplied party size under its stated assumptions; it is not a confirmed customer total. No party size, child count or service type has been saved or inferred. Do not apply an adult-only scenario to children. Supplier availability remains unknown.'}
+            'interpretation': 'These unit prices describe the stated fare bands. A party count alone does not establish its adult/child composition or service type, so no group total is calculated. Explain a relevant unit price with its conditions; once the guest supplies the missing inputs, quote can calculate the applicable fare. Unknown child fares need specialist confirmation. Availability remains unknown.'}

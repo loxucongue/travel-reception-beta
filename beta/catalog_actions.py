@@ -248,7 +248,7 @@ CONTRACTS = {
     'update_trip': (UpdateTrip, 'Maintain travel notes in the turn where the guest adds or changes relevant needs, before describing them as saved. Use customer message evidence; a later correction supersedes earlier notes. Preserve ranges and alternatives, including an unsettled month or year, rather than filling missing details. Separate undecided, declined and inferred. Advertisement capacity is not party size. Updating the notes does not require asking the guest to repeat or reconfirm an already explicit statement.'),
     'load_skill': (Skill, 'Load a relevant consultation method on demand. Methods can be restricted to the current service mode and selected entities; both scopes apply. Skills contain methods, never product facts or permissions.'),
     'schedule_followup': (Followup, 'Choose whether a later rehearsal evaluation would help. After providing a useful quote, consider contact_invitation with after_response timing if not already invited and contact is appropriate. When a guest has shown interest in another suitable option but has not chosen it, alternative_introduction with after_response can evaluate whether a reference introduction would help after its configured delay. Neither an interest nor a scheduled reference changes their selected route. These delays start only after this reply completes. For later new-value follow-up, daily uses the next configured local daily time; explicit uses your justified timestamp. These are opportunities, not obligations to invite or send. In a model turn the arrangement is staged until successful completion; failed or superseded replies do not activate it. At due time you may wait instead of sending. Service mode, consent and time limits still apply. No real channel sends.'),
-    'handoff': (Handoff, 'Record a rehearsal handoff with an optional substantive customer reply; no messages to real advisors. Missing catalogue details alone do not require ending the consultation.'),
+    'handoff': (Handoff, 'Transfer conversation ownership to an advisor in rehearsal. This is terminal: autonomous AI replies and followups stop until an explicit return to AI, including later ordinary questions. Use when the consultation really should move to human handling, such as an agreed advisor continuation; an offer to ask an advisor is not yet this transfer. You may include a substantive customer_message to complete the current answer before yielding. Missing catalogue details alone do not require ending the consultation. No message is sent to a real advisor.'),
     'wait': (Reason, 'For proactive or authenticated advisor-supplement evaluations: wait when there is no useful new contribution. Not a substitute for answering an inbound customer question.'),
 }
 PURE_READS = {'search_catalog', 'read_catalog', 'compare_options', 'load_skill', 'calculate_dates'}
@@ -277,11 +277,14 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
                 'operation':'difference' if args['end'] is not None else 'shift',
                 'offset_days':args['offset_days'],
                 'inclusive_calendar_days':elapsed+1 if elapsed>=0 else None,
+                'interior_calendar_days':max(elapsed-1,0) if elapsed>=0 else None,
+                'endpoint_time_coverage':{'start':'unknown','end':'unknown',
+                    'interior_day_meaning':'Dates strictly between start and end; not confirmed free sightseeing days.'},
                 'start':args['start'].isoformat(), 'end':end.isoformat(),
                 'endpoint_weekdays':{'convention':'Monday=0 through Sunday=6',
                     'start':args['start'].weekday(),'end':end.weekday()},
                 'not_checked':['public_holiday_calendar','customer_work_calendar','transport_schedules','business_processing_policy'],
-                'interpretation':'Calendar arithmetic only. Inclusive count includes both dates. Weekdays are not customer working days, public holidays or required annual leave. Transport may extend a local itinerary. Neither the offset nor the counts establish a processing policy, included nights, availability or personal travel feasibility.'}
+                'interpretation':'Calendar arithmetic only. Inclusive count includes both dates; interior count excludes both. Arrival and departure days have unknown usable hours. These counts do not establish full sightseeing days, included nights, working days, leave, availability or travel feasibility.'}
     if name == 'load_skill':
         method = snapshot['config'].get('scoped_methods', {}).get(args['name'])
         method_id=args['name']

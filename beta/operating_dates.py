@@ -3,6 +3,8 @@ from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 from beta.domain import TravelDateWindow
 
+WEEKDAY_NAMES=('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')
+
 
 class ReferenceCalendarWindow(TravelDateWindow):
     id: str = Field(min_length=1)
@@ -39,7 +41,8 @@ def reference_departures(facts, window, duration=None):
             for offset in range(max(0,(end-start).days+1)):
                 day=start+timedelta(days=offset)
                 if day.weekday() not in spec.weekdays:continue
-                item={'date':day.isoformat(),'weekday':day.weekday()}
+                item={'date':day.isoformat(),'weekday':day.weekday(),
+                      'weekday_name':WEEKDAY_NAMES[day.weekday()]}
                 if type(duration) is int and duration>0:
                     try:
                         last_day=day+timedelta(days=duration-1)
@@ -49,11 +52,13 @@ def reference_departures(facts, window, duration=None):
                     except OverflowError:pass
                 dates.append(item)
         records.append({'fact_id':fact['id'],'source_schedule':spec.model_dump(mode='json'),
+                        'source_weekday_names':[WEEKDAY_NAMES[n] for n in spec.weekdays] if spec.weekdays is not None else None,
                         'evidence':fact['evidence'],'matching_reference_dates':dates,
                         'calculation_complete':spec.weekdays is not None})
     return {'status':'insufficient_data' if not records or any(not r['calculation_complete'] for r in records)
             else 'conflict' if len(records)>1 else 'success',
             'query_window':period.model_dump(mode='json'),'records':records,
+            'weekday_numbering':'Monday=0 through Sunday=6',
             'requires_source_reconciliation':len(records)>1,
             'inventory_confirmed':False,'departure_confirmed':False,
             'not_checked':['transport','personal_leave','flowering','weather','bookings'],
