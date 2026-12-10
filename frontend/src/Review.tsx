@@ -7,6 +7,7 @@ export function CaseReview({doc,error,onUpdate}:{doc:any,error:(s:string)=>void,
  useEffect(()=>{const verdict=item?.human_assessment;setAcceptable(!!verdict?.acceptable);setCritical(!!verdict?.critical_failure);setReason('')},[doc.id,doc.revision,index]);
  if(!item)return null;
  return <section><h3>逐例复核自动评审</h3><p>已复核 {cases.filter((c:any)=>!!c.human_assessment).length} / {cases.length}。每例均需独立复核，模型全判通过也不能跳过。请依据完整原话及工具记录填写判断和理由；原评分保留。运行失败或缺失回复不能直接改为通过。</p>
+ <p>按整段咨询的实际影响判断：“可用”和“可用但可润色”均可接受；漏答、反复催问等明显影响接待时不通过；错误确定价格、权益、越权或明确拒联后打扰属于关键错误。语气、符号或略长只记润色意见，没有取得联系方式不自动失败。</p>
  <label>场景<select aria-label="复核场景" value={index} onChange={e=>{setIndex(Number(e.target.value));setReason('')}}>{cases.map((c:any,i:number)=><option key={i} value={i}>{c.case_id} · 第{c.repeat+1}次</option>)}</select></label>
  <details><summary>原始对话、工具和自动评审</summary><pre>{JSON.stringify(item,null,2)}</pre></details>
  {item.human_assessment&&<p>已复核：{item.human_assessment.reason}</p>}

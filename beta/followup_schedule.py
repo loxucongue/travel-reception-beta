@@ -93,6 +93,25 @@ def finish_turn(db, origin, session, policy, response_id=None):
         session.payload={**session.payload,'followup':{**(session.payload.get('followup') or {}),**task.payload['schedule'],
             'job_id':task.id,'status':'pending','purpose':task.payload['purpose'],'source_revision':session.revision,
             'due_at':when.isoformat(),'response_id':response_id,'window':window,'rehearsal_only':True}}
+    # Optional timing policy, not an intent classifier or a demand to send.
+    # A proactive/operator turn must not recursively schedule itself.
+    if (policy.get('silence_evaluation_enabled') and response_id and
+            origin.kind in ('reception','evaluation_turn') and origin.status=='completed' and
+            not origin.payload.get('silence_evaluation_checked') and
+            origin.payload.get('trigger') not in ('advisor_supplement','advisor_followup') and
+            origin.payload.get('message_id') and origin.payload.get('revision')==session.revision and
+            not session.payload.get('handoff')):
+        source=db.get(Record,origin.payload['message_id'])
+        response=db.get(Record,response_id)
+        if (source and source.kind=='message' and source.owner==session.id and source.payload.get('role')=='user' and
+                response and response.kind=='message' and response.owner==session.id and response.payload.get('role')=='assistant'):
+            origin.payload={**origin.payload,'silence_evaluation_checked':True}
+            snapshot=db.get(Record,session.payload['release_id']).payload
+            when=due_time({'timing':'after_response','purpose':'value_followup'},policy,business_now())
+            result=arrange(db,session,snapshot,{'purpose':'value_followup','timing':'explicit','due_at':when.isoformat()})
+            if result.get('status')=='success':
+                task=db.get(Job,result['job_id'])
+                task.payload={**task.payload,'response_id':response_id,'scheduling_source':'silence_policy'}
 
 
 def cancel_orphans(db):

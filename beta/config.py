@@ -21,6 +21,7 @@ class Policy(BaseModel):
     max_output_tokens: int = Field(4096, ge=100, le=16384,
         description='Provider completion budget; reasoning-enabled models may spend this on reasoning as well as visible text. This is not a desired reply length.')
     daily_followups: int = Field(1, ge=0, le=1)
+    silence_evaluation_enabled: bool = Field(False, exclude_if=lambda enabled: not enabled, description='Opt-in: after an ordinary completed inbound reply, schedule one value_followup evaluation if no task exists. The model may wait; this does not require an invitation or message. Existing time, consent and human-control boundaries apply.')
     stop_followups_after_contact_added: bool = Field(True, description='Stop proactive tasks after the customer reports adding an external contact. Providing an ID alone is different; ordinary inbound questions remain answerable unless human control applies.')
     followup_horizon_days: int = Field(7, ge=1, le=365, description='Business limit from the last customer message, not a guarantee of channel availability. At the deadline proactive evaluation and output stop.')
     followup_reply_delay_minutes: int = Field(5, ge=1, le=1440, description='Delay after a successfully committed reply, when the model selects after_response timing. Does not automatically classify a reply as a quote or create a task.')

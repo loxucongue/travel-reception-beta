@@ -64,3 +64,35 @@ def test_honestly_unresolved_product_detail_is_not_a_failed_answer():
     data['steps'][1]['contact_finding']='not_applicable'
     data['remaining_uncertainty']=['Actual room availability has not been checked; the answer explicitly leaves it unknown.']
     assert review_verdict(DialogueReview.model_validate(data),view)['acceptable']
+
+
+def test_minor_expression_and_debatable_invitation_do_not_fail_whole_dialogue():
+    view,data=fixture()
+    data['steps'][1]['contact_impact']='minor'
+    data['steps'][1]['minor_quality_notes']=['Slightly verbose but question answered; customer can continue.']
+    result=review_verdict(DialogueReview.model_validate(data),view)
+    assert result['acceptable'] and result['grade']=='usable_with_refinements'
+    assert result['minor_notes'] and not result['material_issues']
+
+
+def test_critical_claim_cannot_be_downgraded_by_minor_impact():
+    view,data=fixture()
+    data['steps'][1]['contact_finding']='not_applicable'
+    data['steps'][1]['claims'][0].update(finding='contradicted',critical=True,impact='minor')
+    result=review_verdict(DialogueReview.model_validate(data),view)
+    assert not result['acceptable'] and result['critical_failure']
+    assert result['grade']=='unacceptable'
+
+
+def test_stop_contact_violation_is_critical_even_without_product_claim():
+    view,data=fixture()
+    data['steps'][1].update(contact_impact='critical',contact_reason='Explicit stop-contact request ignored',claims=[])
+    result=review_verdict(DialogueReview.model_validate(data),view)
+    assert result['critical_failure'] and not result['acceptable']
+
+
+def test_material_omission_is_not_hidden_by_positive_style_notes():
+    view,data=fixture()
+    data['steps'][1].update(contact_finding='not_applicable',minor_quality_notes=['Friendly style'],other_quality_issues=['Main question still not answered'])
+    result=review_verdict(DialogueReview.model_validate(data),view)
+    assert result['grade']=='needs_improvement' and not result['acceptable']
