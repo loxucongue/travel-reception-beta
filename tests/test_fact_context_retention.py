@@ -65,3 +65,40 @@ def test_oversized_fact_group_remains_explicitly_unavailable(env):
         view = source_context(db, 's', {'digest': 'fixed'}, max_chars=1000)
         assert not view['sources']
         assert view['omitted_reload_if_needed'][0]['source_call_id'] == row.id
+
+
+def test_large_read_retains_every_structured_day_with_overnight_and_unknowns(env):
+    result = fact_result()
+    days = [{
+        'day': day, 'module_id': f'm{day}', 'state': 'partial',
+        'activities': [{'value': f'Activity {day}', 'evidence': [{'source_id': 'poster', 'pointer': f'DAY {day}'}]}],
+        'overnight': {'value': f'Hotel {day}; reference only, inventory unknown',
+                      'state': 'known', 'evidence': [{'source_id': 'poster', 'pointer': f'DAY {day}'}]},
+        'transport': {'state': 'unknown'},
+        'coverage': {'activities': 'documented', 'transport': 'unknown'},
+        'source_text': ['Original paragraph ' * 1000],
+    } for day in range(1, 12)]
+    result['items'][0]['itinerary'] = {'state': 'partial', 'days': days}
+    before = deepcopy(result)
+    with env[1]() as db:
+        row = put(db, 'tool', {'name': 'read_catalog', 'arguments': {'ids': ['route']},
+            'release_digest': 'fixed', 'result': result}, owner='s')
+        context = source_context(db, 's', {'digest': 'fixed'})
+        kept = next(e for e in context['sources'] if e['source_call_id'] == row.id)
+        outline = kept['result']['items'][0]['itinerary_outline']
+        assert outline['state'] == 'partial'
+        assert outline['days'] == [{k: v for k, v in d.items() if k != 'source_text'} for d in days]
+        assert len(json.dumps(compact_evidence(context['sources']), ensure_ascii=False)) <= 16000
+        assert any(o['reload']['arguments']['dimensions'] == ['itinerary'] for o in kept['context_view']['omitted'])
+        assert row.payload['result'] == before
+        # Capacity never keeps only early days, or strips evidence/unknowns.
+        small = source_context(db, 's', {'digest': 'fixed'}, max_chars=3500)
+        assert 'itinerary_outline' not in small['sources'][0]['result']['items'][0]
+        assert small['sources'][0]['result']['items'][0]['facts'] == before['items'][0]['facts']
+
+
+def test_outline_is_not_added_to_a_read_without_an_itinerary():
+    result = fact_result()
+    del result['items'][0]['itinerary']
+    entry = {'tool': 'read_catalog', 'arguments': {'ids': ['route']}, 'result': result, 'source_call_id': 'call'}
+    assert 'itinerary_outline' not in catalogue_fact_context(entry, retain_itinerary=True)['result']['items'][0]

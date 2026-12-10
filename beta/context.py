@@ -9,7 +9,11 @@ from beta.business_clock import business_now
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates','present'}
 INFORMATIONAL_TOOLS={'read_catalog','search_catalog','compare_options','quote'}
 INFORMATIONAL_STATUSES={'insufficient_data','not_applicable','conflict'}
-SOURCE_CONTEXT_CHARS=16000
+# A sourced 11-day schedule plus its operating qualifications is about 21k
+# characters after lossless evidence indexing. Keep that unit together instead
+# of retaining only generic facts. Larger results still use bounded projections
+# and explicit reload references; this does not enlarge raw message history.
+SOURCE_CONTEXT_CHARS=24000
 SOURCE_DIRECTORY_CHARS=4000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
@@ -118,7 +122,7 @@ def presentation_source(entry):
     return view
 
 
-def catalogue_fact_context(entry):
+def catalogue_fact_context(entry, *, retain_itinerary=False):
     """Retain complete per-product facts before large media/day collections.
 
     This is a projection of the actual read, never a fresh catalogue lookup.
@@ -131,6 +135,17 @@ def catalogue_fact_context(entry):
     view = deepcopy(entry)
     omitted = []
     for index, item in enumerate(view['result']['items']):
+        if retain_itinerary and isinstance(item.get('itinerary'), dict):
+            # Keep every structured day and its evidence together. Source-text
+            # excerpts can be very large; removing those duplicates must not
+            # also remove the day/activity/overnight associations. Unknowns,
+            # qualifiers and transport data are copied without interpretation.
+            outline = deepcopy(item['itinerary'])
+            outline.pop('source_text', None)
+            for day in outline.get('days', []):
+                if isinstance(day, dict):
+                    day.pop('source_text', None)
+            item['itinerary_outline'] = outline
         for dimension, fields in (
             ('materials', ('material_ids', 'material_references')),
             ('itinerary', ('itinerary',)),
@@ -148,7 +163,7 @@ def catalogue_fact_context(entry):
     if not omitted:
         return None
     view['context_view'] = {'kind': 'catalogue_facts', 'omitted': omitted,
-        'meaning': 'Complete returned fact records, source qualifications and applicability are retained together. Media descriptions, detailed schedules and other listed collections remain in the original tool record and can be reloaded. Omission is not absence. This view does not select a customer preference or validate a new conclusion.'}
+        'meaning': 'Complete returned fact records, source qualifications and applicability are retained together. When present, itinerary_outline retains every structured day, its activities, overnight, transport, evidence and unknowns; only source_text excerpts are omitted. It is a source reference, not the customer plan or a confirmed booking. Other listed collections remain in the original tool record and can be reloaded. Omission is not absence. This view does not select a customer preference or validate a new conclusion.'}
     return view
 
 
@@ -238,8 +253,10 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         if fits(entry):
             entries.append(entry)
             continue
-        view=catalogue_fact_context(entry) or comparison_context(entry)
-        if view is not None and fits(view):
+        views=(catalogue_fact_context(entry, retain_itinerary=True),
+               catalogue_fact_context(entry), comparison_context(entry))
+        view=next((candidate for candidate in views if candidate is not None and fits(candidate)),None)
+        if view is not None:
             entries.append(view)
         else:
             missing={'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
