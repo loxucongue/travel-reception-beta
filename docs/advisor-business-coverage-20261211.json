@@ -75,6 +75,13 @@
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
   "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
-  "latest_evidence": "advisor-source-scope-20261211.html",
-  "inherited_dependency_review": "docs/inherited-business-review-20261211.html"
+  "latest_evidence": "advisor-language-acceptance-20261211.html",
+  "inherited_dependency_review": "docs/inherited-business-review-20261211.html",
+  "synthetic_language_checks": {
+    "scenarios": 2,
+    "turns": 8,
+    "real_customer_count": 0,
+    "status": "mode_separation_examples_passed_not_full_language_acceptance",
+    "style_comparison": "rejected_after_4_turns_no_further_expansion"
+  }
 }
