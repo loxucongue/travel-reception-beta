@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-11T23:52:07.593962+08:00",
+  "status": "isolated_ui_passed_not_quality_acceptance_not_deployed",
+  "source_digest": "95aa98816874ad16d8e87ad47fb5d5ec89c6b5323bfcfb844b4d5bdd8863d597",
+  "changes": [
+    "Show referenced shared facts and their source/scope; show number of referring entities",
+    "Render weekday numbers using existing Monday=0 convention",
+    "Avoid missing optional module/experience arrays crashing shared knowledge details"
+  ],
+  "verification": {
+    "backend_tests": 36,
+    "frontend_build": true,
+    "shared_source_roundtrip": true,
+    "source_quote": "英文澳洲2.0.html · 3-s3",
+    "map_previews_loaded": 2,
+    "jiangnan_introduction_items": 29,
+    "jiangnan_images_loaded": 16,
+    "mobile_width": 390,
+    "mobile_document_width": 375,
+    "reference_price_conditions_visible": true,
+    "candidate_revision": 2,
+    "isolated_review": [
+      {
+        "id": "5ce993d5a4d448b19ba6e735e7d75f31",
+        "revision": 3,
+        "status": "approved",
+        "review_scope": "changed",
+        "full_confirmation": false
+      }
+    ],
+    "release_records": 0,
+    "post_fix_browser_console_errors": 0,
+    "assets": [
+      {
+        "path": "assets/index-C8f5NkRV.js",
+        "status": 200,
+        "content_type": "application/javascript"
+      },
+      {
+        "path": "assets/index-CFSxpgCX.css",
+        "status": 200,
+        "content_type": "text/css; charset=utf-8"
+      }
+    ]
+  },
+  "limitations": [
+    "No model calls, no response-quality conclusion",
+    "No live server/default Beta/production modification",
+    "HTML source download unavailable in isolated fixture; only inline provenance checked",
+    "Not whole catalogue visual verification or lifecycle/load acceptance"
+  ],
+  "new_paid_cost_cny": 0,
+  "screenshots": [
+    {
+      "path": "output/playwright/integrated-advisor-20261211/maps.png",
+      "sha256": "db3d1198c15e5770487bcb1b832b9073c6c9d76b70416e0cdc0ee5545270c5e3"
+    },
+    {
+      "path": "output/playwright/integrated-advisor-20261211/mobile-introduction.png",
+      "sha256": "527ac716e652eb1e05460be08f3859e3c419a4154eae7959a39382e7e4067f3f"
+    },
+    {
+      "path": "output/playwright/integrated-advisor-20261211/shared-facts.png",
+      "sha256": "6810f8b29eb3029e2176fa06fe6e36780acbc68b36da90c6dc6311f524177314"
+    },
+    {
+      "path": "output/playwright/integrated-advisor-20261211/shared-source-fixed.png",
+      "sha256": "d81cee32c6a0ad5634c426248477f2f237dfa1cdc4e9f1ab15dda932a2e32630"
+    }
+  ]
+}
