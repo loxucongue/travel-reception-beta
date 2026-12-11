@@ -359,6 +359,1973 @@
       "materials": 505
     }
   },
+  "integrated_tool_review": {
+    "status": "read_tools_passed_not_model_acceptance",
+    "digest": "95aa98816874ad16d8e87ad47fb5d5ec89c6b5323bfcfb844b4d5bdd8863d597",
+    "business_date": "2026-12-11",
+    "quote_probe_date": "2027-04-01",
+    "counts": {
+      "routes": 20,
+      "modes": 4,
+      "route_mode_pairs": 80,
+      "qualified_faq_mode_pairs": 168,
+      "reference_price_mode_pairs": 12,
+      "tool_calls": 344
+    },
+    "rows": [
+      {
+        "mode": "sales",
+        "product_id": "en-t5",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-t6",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-a8",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-b8",
+        "fact_count": 7,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-c9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-d9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-e10",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-f11",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-g13",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-a10",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-b8",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-l8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-p11",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-p9",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "au-cn-w8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-p11",
+        "fact_count": 5,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-p9",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "en-w8",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "jiangnan-5d",
+        "fact_count": 20,
+        "source_option_present": false,
+        "tip_terms": 1,
+        "introduction_count": 1,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "sales",
+        "product_id": "beijing-5d",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-t5",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-t6",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-a8",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-b8",
+        "fact_count": 7,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-c9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-d9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-e10",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-f11",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-g13",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-a10",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-b8",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-l8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-p11",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-p9",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "au-cn-w8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-p11",
+        "fact_count": 5,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-p9",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "en-w8",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "jiangnan-5d",
+        "fact_count": 20,
+        "source_option_present": false,
+        "tip_terms": 1,
+        "introduction_count": 1,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "platform",
+        "product_id": "beijing-5d",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-t5",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-t6",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-a8",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-b8",
+        "fact_count": 7,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-c9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-d9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-e10",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-f11",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-g13",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-a10",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-b8",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-l8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-p11",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-p9",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "au-cn-w8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-p11",
+        "fact_count": 5,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-p9",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "en-w8",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "jiangnan-5d",
+        "fact_count": 20,
+        "source_option_present": false,
+        "tip_terms": 1,
+        "introduction_count": 1,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "au_chinese",
+        "product_id": "beijing-5d",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-t5",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-t6",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-a8",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-b8",
+        "fact_count": 7,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-c9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-d9",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-e10",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-f11",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-g13",
+        "fact_count": 6,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-a10",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-b8",
+        "fact_count": 8,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-l8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-p11",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-p9",
+        "fact_count": 9,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "au-cn-w8",
+        "fact_count": 7,
+        "source_option_present": true,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-p11",
+        "fact_count": 5,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-p9",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "en-w8",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 2,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "jiangnan-5d",
+        "fact_count": 20,
+        "source_option_present": false,
+        "tip_terms": 1,
+        "introduction_count": 1,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      },
+      {
+        "mode": "en_advisor",
+        "product_id": "beijing-5d",
+        "fact_count": 4,
+        "source_option_present": false,
+        "tip_terms": 0,
+        "introduction_count": 0,
+        "quote_status": "insufficient_data",
+        "quote_kind": "unpriced",
+        "priced_offers": 0,
+        "reference_offers": 0
+      }
+    ],
+    "qualified_faqs": [
+      {
+        "mode": "sales",
+        "id": "3-s15-q1",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q2",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q3",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q4",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q5",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q6",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q7",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q8",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q9",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q10",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q11",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q12",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q13",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q14",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q15",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q16",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q17",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q18",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q19",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q20",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q21",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q22",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q23",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q24",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q25",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q26",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q27",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q28",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q29",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q30",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q31",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q32",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q33",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q34",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q35",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q36",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q37",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q38",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q39",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q40",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q41",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "sales",
+        "id": "3-s15-q42",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q1",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q2",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q3",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q4",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q5",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q6",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q7",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q8",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q9",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q10",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q11",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q12",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q13",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q14",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q15",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q16",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q17",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q18",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q19",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q20",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q21",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q22",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q23",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q24",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q25",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q26",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q27",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q28",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q29",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q30",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q31",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q32",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q33",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q34",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q35",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q36",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q37",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q38",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q39",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q40",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q41",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "platform",
+        "id": "3-s15-q42",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q1",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q2",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q3",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q4",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q5",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q6",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q7",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q8",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q9",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q10",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q11",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q12",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q13",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q14",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q15",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q16",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q17",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q18",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q19",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q20",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q21",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q22",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q23",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q24",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q25",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q26",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q27",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q28",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q29",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q30",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q31",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q32",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q33",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q34",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q35",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q36",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q37",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q38",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q39",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q40",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q41",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "au_chinese",
+        "id": "3-s15-q42",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q1",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q2",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q3",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q4",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q5",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q6",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q7",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q8",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q9",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q10",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q11",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q12",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q13",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q14",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q15",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q16",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q17",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q18",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q19",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q20",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q21",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q22",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q23",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q24",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q25",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q26",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q27",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q28",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q29",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q30",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q31",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q32",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q33",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q34",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q35",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q36",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q37",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q38",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q39",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q40",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q41",
+        "answers_keep_qualifier": true
+      },
+      {
+        "mode": "en_advisor",
+        "id": "3-s15-q42",
+        "answers_keep_qualifier": true
+      }
+    ],
+    "reference_price_probes": [
+      {
+        "mode": "sales",
+        "price_id": "jiangnan-reference-2-3",
+        "party_size": 2,
+        "group_type": "private",
+        "amount": "6680",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "sales",
+        "price_id": "jiangnan-reference-4-5",
+        "party_size": 4,
+        "group_type": "private",
+        "amount": "6480",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "sales",
+        "price_id": "jiangnan-reference-6-7",
+        "party_size": 6,
+        "group_type": "private",
+        "amount": "6280",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "platform",
+        "price_id": "jiangnan-reference-2-3",
+        "party_size": 2,
+        "group_type": "private",
+        "amount": "6680",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "platform",
+        "price_id": "jiangnan-reference-4-5",
+        "party_size": 4,
+        "group_type": "private",
+        "amount": "6480",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "platform",
+        "price_id": "jiangnan-reference-6-7",
+        "party_size": 6,
+        "group_type": "private",
+        "amount": "6280",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "au_chinese",
+        "price_id": "jiangnan-reference-2-3",
+        "party_size": 2,
+        "group_type": "private",
+        "amount": "6680",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "au_chinese",
+        "price_id": "jiangnan-reference-4-5",
+        "party_size": 4,
+        "group_type": "private",
+        "amount": "6480",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "au_chinese",
+        "price_id": "jiangnan-reference-6-7",
+        "party_size": 6,
+        "group_type": "private",
+        "amount": "6280",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "en_advisor",
+        "price_id": "jiangnan-reference-2-3",
+        "party_size": 2,
+        "group_type": "private",
+        "amount": "6680",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "en_advisor",
+        "price_id": "jiangnan-reference-4-5",
+        "party_size": 4,
+        "group_type": "private",
+        "amount": "6480",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      },
+      {
+        "mode": "en_advisor",
+        "price_id": "jiangnan-reference-6-7",
+        "party_size": 6,
+        "group_type": "private",
+        "amount": "6280",
+        "currency": "CNY",
+        "reference_only": true,
+        "validity_state": "year_unconfirmed",
+        "status": "success"
+      }
+    ],
+    "quote_status_counts": {
+      "insufficient_data": 80
+    },
+    "limits": [
+      "No model call, dialogue-quality verdict, customer conversion or real sending.",
+      "An empty quote is correctly preserved uncertainty, not completed pricing coverage.",
+      "Mode availability is not language acceptance; the source has only one complete introduction package.",
+      "Original source and authority remain unchanged; legacy base material is not activated."
+    ],
+    "verification_evidence": {
+      "script": "scripts\\verify_integrated_advisor_20261211.py",
+      "script_sha256": "653f0f34c8d55642de34ffd8a625735c97bca08502019c9995173565d6f126a4",
+      "raw_tool_results_sha256": "7822dc679846f071440b3a725e7f5a3ea8ac8cf6d950c7ebb9be532bc786ccde",
+      "model_calls": 0
+    }
+  },
   "rejected_experiment": {
     "review": {
       "status": "rejected_not_integrated",

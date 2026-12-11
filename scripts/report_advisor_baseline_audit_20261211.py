@@ -68,6 +68,7 @@ def build():
         diagnostic.append({k: d.get(k) for k in ('arm', 'repeat', 'status', 'output', 'elapsed_seconds')})
     integration_path = ROOT / 'private/advisor-integrated-candidate-20261211/manifest.json'
     integration = read(integration_path) if integration_path.exists() else None
+    tool_review_path = integration_path.parent / 'read-tool-review.json'
     return {
         'status': 'not_accepted_not_deployed',
         'source': str(SOURCE.relative_to(ROOT)),
@@ -81,6 +82,7 @@ def build():
         'cases': notes,
         'integration': ({k: integration[k] for k in ('status', 'digest', 'included', 'excluded', 'counts')}
                         if integration else None),
+        'integrated_tool_review': read(tool_review_path) if tool_review_path.exists() else None,
         'rejected_experiment': {
             'review': read(EXPERIMENT / 'review.json'),
             'settlement': {k: read(EXPERIMENT / 'settlement.json')[k] for k in
@@ -125,6 +127,9 @@ def generate():
     parts.append('</section>')
     if d['integration']:
         parts.append('<section><h2>已完成的集成准备</h2><p>留资交接方法、中文包团选项、英文私人团小费与日期工具已合并为可复现的离线候选。52项相关检查通过，重复生成指纹一致。没有新增模型调用、激活数据版本或部署；旧基础资料仍未恢复。</p><p>候选指纹：<code>'+esc(d['integration']['digest'])+'</code></p><p>401个资料对象、26条费用条款、3条参考价格、1个介绍包、505个素材记录；记录数量不代表全部可用或完成审核。具体包括与排除范围见JSON清单。</p><p>组件分别测试不等于合并效果通过。日期诊断之前沿用旧方法控制变量，因此不得用其测试结果宣称此集成候选已完成质量验收。</p></section>')
+    if d['integrated_tool_review']:
+        review = d['integrated_tool_review']
+        parts.append('<section><h2>集成后实际工具检查</h2><p>以冻结资料和2026年12月11日业务时间，经过实际read_catalog、quote和load_skill入口检查，不调用模型。检查数量：'+esc(json.dumps(review['counts'], ensure_ascii=False))+'。</p><p>四种模式中，六条中文西藏线可读到四位以上服务选项；十二条英文私人团各自保留两项小费，中文产品未串用。42条FAQ的对客答案保留私人团来源限定。江南自身的旧条款未被替换。</p><p>第一组报价检查统一以4人、2027年4月1日为条件，英文私人团选择private，其余选择shared。因此这80次资料不足也包含江南不匹配的拼团询价，不能解释为江南参考价不可用。另对江南三档独立团、四种模式共12次正向检查，均返回正确参考金额及年份未确认的条件，确定报价列表保持空。</p><p>西藏缺价仍返回资料不足；没有生成确定报价。能正确返回未知项不代表已具备完整销售资料，也不证明模型会准确转述。原平台模式的主动邀联权限仍关闭。</p><details><summary>逐产品、逐模式结果</summary><pre>'+esc(json.dumps(review['rows'], ensure_ascii=False, indent=2))+'</pre></details><details><summary>江南参考价格正向检查</summary><pre>'+esc(json.dumps(review.get('reference_price_probes', []), ensure_ascii=False, indent=2))+'</pre></details></section>')
     parts.append('<section><h2>下一步与未完成项</h2><ol>'+''.join('<li>'+esc(s)+'</li>' for s in d['next_steps'])+'</ol><p>首批¥50已用¥49.308974，余额¥0.691026；其余¥150未分配。原授权总额不变，不重复登记。调整其中最多10元作定向修复的确认待回复。</p></section>')
     parts.append('<section><h2>来源口径及报告边界</h2><ul>'+''.join('<li>'+esc(s)+'</li>' for s in d['limits'])+'</ul></section>')
     base.with_suffix('.html').write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>真实基线复核</title><style>body{max-width:1050px;margin:32px auto;padding:0 20px;font:16px/1.8 system-ui;background:#f4f7fa;color:#17263c}section{background:white;padding:24px;border:1px solid #ccd8e3;border-radius:10px;margin:20px 0}blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:16px;background:#edf3f8}li{margin:10px 0}a{color:#0751a0}summary{cursor:pointer}</style><main>'+''.join(parts)+'</main></html>', encoding='utf-8')

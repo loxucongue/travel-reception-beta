@@ -162,6 +162,19 @@
       "materials": 505
     },
     "related_checks": 52,
-    "model_acceptance": "not_run"
+    "model_acceptance": "not_run",
+    "read_tool_checks": {
+      "status": "read_tools_passed_not_model_acceptance",
+      "counts": {
+        "routes": 20,
+        "modes": 4,
+        "route_mode_pairs": 80,
+        "qualified_faq_mode_pairs": 168,
+        "reference_price_mode_pairs": 12,
+        "tool_calls": 344
+      },
+      "model_acceptance": "not_run",
+      "new_model_cost_cny": 0
+    }
   }
 }
