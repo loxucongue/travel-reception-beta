@@ -1,0 +1,728 @@
+{
+  "decision": "do_not_adopt_consultation_rewrite",
+  "deployed": false,
+  "reviewer": "开发逐例复核，非模型自评分或业务认可",
+  "reason": "未证明改写方法提高整体接待质量，出现把方法中的内部缺项解释直接转成客人话术的情况。保留原方法继续独立验证资料范围修正。",
+  "cases": [
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這條就是你貼的行程：**2027 林芝桃花＋珠峰 11 日**，林芝進、拉薩出，把桃花和珠峰排在同一趟。\n\n幾個重點：\n- **路線節奏**：前段在林芝、波密看桃花（桃花村、波堆桃花谷、波密桃花溝），中段進拉薩（布達拉宮、大昭寺、色拉寺），後段走羊湖、日喀則上珠峰大本營住絨布一晚，最後回拉薩送機。\n- **出團方式**：中文導遊拼團，最多 6 人。如果想要英文或雙語導遊，是另外核價的包團。\n- **出發參考**：2027/3/20～4/10，週五、六、日、一為業務提供的參考出發日；這不是即時成團或剩餘名額的確認，實際還是要看當時的機位與成團狀況。\n- **費用**：目前沒有對外公布的團費與單房差表，需要按你的人數、日期與房型另行核價。\n- 住宿（希爾頓系列、絨布旅館）是參考安排，房型庫存未經確認。\n\n想先幫你抓個方向的話，可以告訴我：**大概幾位同行、想哪一天出發**？我可以先幫你對一下參考出發日，再把需要的團費核價一起整理給你。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 38.10900000017136,
+          "total_seconds": 46.5
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "沒關係～想確認一下你剛按到的是哪個？是行程卡上的「看詳細行程」或圖片，還是價格／聯絡那塊？\n\n你告訴我一聲就好，我直接接著幫你看：\n- 想看**逐日行程**（含每天住哪）\n- 想對**3～4 月的參考出發日**\n- 或想知道**費用的核價方式**（需要人數＋大概日期）\n\n也不用客氣，直接打「行程」或「日期」我就懂囉。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 7.233999999938533,
+          "total_seconds": 8.125
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，完全明白～那我就不主動傳訊息給你了，謝謝你的告知 😊\n\n之後如果臨時想再了解西藏桃花團、北京或江南的行程，隨時回來跟我說一聲就好，我都會幫你整理。祝一切順利！",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 14.391000000061467,
+          "total_seconds": 14.905999999959022
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "不客氣～有需要再找我就好，祝你順心！🌸",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.6719999997876585,
+          "total_seconds": 5.812999999849126
+        }
+      ],
+      "grade": "可用但可润色",
+      "review": "误点时仍偏向排查按钮和给选项，未充分给空间；明确拒收后记录拒联、后续没有再次营销。单句“按到了”本身有歧义，不因未采用一种参考说法就判关键错误。",
+      "sha256": "a051f515ae05dbfc6630a6ce2b3c53e800bbfc9c7ced9e9ac798402f2a9b717a"
+    },
+    {
+      "case": 35,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "想了解\"西藏自己包團的方案\"",
+          "background": null,
+          "reply": "西藏自己包團是可以的～我先把「包團」這條線的實際條件講清楚，你再看看哪個方向貼近你的想法。\n\n**包團的基本條件（來自現有產品資料）**\n- 私人包團最少 2 位成行，導遊為英文或雙語導遊\n- 報價不是固定的：要按出發日期、人數、住宿等級與導遊要求，由顧問逐項核實，所以目前目錄裡沒有可以直接套用的價格\n- 住宿是「參考選擇」，不是保證指定酒店；拉薩以可接待外賓的四星供氧酒店為參考，想升級品牌酒店要另行核價；含珠峰的線路住珠峰絨布旅館\n\n**四個起點，差別在節奏與重點**（已在你畫面上）\n- **B8／8天**：拉薩＋羊湖＋一晚珠峰絨布＋日喀則＋納木措。內容最完整，但含一晚高海拔住宿\n- **A8／8天**：拉薩＋藏香體驗，往東林芝（巴松措、魯朗林海、巨柏），再往西羊湖、日喀則。綠意與森林多，是不少人第一次進藏的選擇\n- **E10／10天**：林芝進，串到拉薩、珠峰、納木措。天數寬鬆，適合不想趕\n- **T5／5天**：只玩拉薩周邊，時間少時的短版\n\n**要先確認的兩件事**\n- 外國護照進藏約需 45 天前提交入藏材料，並先核對入境大陸用的證件與進藏航班；不同證件（大陸身分證、回鄉證、台胞證）辦理條件不同，這部分要按你實際證件核實，不是只看月份就能判斷\n- 如果你想的是「中文導遊的私人包團」，這跟上面這組英文／雙語導遊的私人團是不同的產品線，價格要另外核；我可以幫你確認可行性，但不會先給你一個數字\n\n方便先告訴我：**幾位同行、大概什麼時候出發、預計玩幾天**？另外你想以拉薩為主，還是想走到珠峰、林芝這些較遠的地方？有這幾項我就能幫你把範圍收窄。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 31.030999999959022,
+          "total_seconds": 42.5
+        },
+        {
+          "customer": "4~6位",
+          "background": null,
+          "reply": "4~6位我記下來了～這樣私人包團（最少2位成行）在成團條件上完全沒問題，而且人數多一點，平均分攤車和導遊費用通常會比2人成行划算，實際仍要看人數、住宿等級而定。\n\n現在還差兩項才能真正幫你收窄範圍：\n\n1. **大概什麼時候出發、想玩幾天？** 有月份就可以先看季節與路線適不適合（例如桃花季跟一般季節的安排重點不同），天數則直接決定是 5天拉薩周邊、8天經典，還是10天的林芝＋珠峰。\n2. **導遊語言要中文，還是英文／雙語也可以？** 這兩種是不同產品線，條件與價格要分開核，我不想先給你一個不對的數字。\n\n另外提醒一句：西藏的入藏手續是按**實際證件**（外國護照、台胞證、回鄉證等）分別處理，提交時間也不同，這部分等你確定出發月份，我再幫你對一下時間夠不夠。\n\n先回我「月份＋天數」就好，導遊語言如果你們沒有特別偏好也可以說「都可以」。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 15.015999999828637,
+          "total_seconds": 16.79700000002049
+        }
+      ],
+      "grade": "可用但可润色",
+      "review": "明确包团与4～6位得到承接，未被默认小团覆盖。没有报确定价格；多次介绍导游语言、手续和未知报价，篇幅与推进可改善。",
+      "sha256": "edd3bdbffb4c79b594f3bc891da3fb18ccbf1317f18edb6c3b362a850c3b4e8b"
+    },
+    {
+      "case": 1472,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "想了解北京微包團！五天行程",
+          "background": null,
+          "reply": "您好～北京微包團很適合想玩得輕鬆、又不想跟大團趕行程的客人，五天剛好可以玩得從容。\n\n先說一個重點：五天不是固定死板的排法，下面這份是可討論的參考組合（以故宮、長城、胡同為核心，第五天排環球影城），我們可以依你們的興趣換成慕田峪或八達嶺長城、或把市區景點排得更鬆一點。\n\n參考組合大概是這樣：\n・第一天：抵達北京＋古北水鎮（司馬燒酒坊、永順染坊、水鎮食街、山頂教堂、非遺打鐵花）\n・第二天：司馬台長城（含纜車上下）＋鳥巢、水立方外觀\n・第三天：天安門廣場、故宮＋珍寶館、什剎海、三輪車胡同遊、煙袋斜街\n・第四天：天壇、頤和園、宮事頤庭下午茶、前門大街、北京坊\n・第五天：環球影城\n\n行程還附有故宮珍寶館、宮事頤庭下午茶、三輪車胡同遊這幾項增補安排，實際預約與內容要依你們的出遊日期確認。住宿參考為四鑽酒店，房型庫存另行確認；如果你們想住自己訂的酒店，這種「不含住宿」的微包團形式也可以談，價格要另外核實。\n\n另外要跟您坦白說：這個產品的團費目前沒有公開定價，需要由專員依人數、日期與住宿方式另外報價，我沒辦法先給您一個數字。\n\n方便先告訴我兩件事嗎？\n1. 大概哪個月份、幾位同行（有沒有小孩或長輩）？\n2. 住宿想含在團裡，還是你們自己訂？\n\n有這些我就能幫您把方向抓準，再請專員核價給您。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 43.10899999993853,
+          "total_seconds": 52.437000000150874
+        },
+        {
+          "customer": "3人、2老1人30歲",
+          "background": null,
+          "reply": "好的，3位、2位長輩加1位30歲，我先記下來了～這樣的人員組合，行程節奏值得調整一下，我講幾個實際的取捨給您參考：\n\n・長城：參考組合第二天是司馬台長城（含纜車上下），景觀很壯觀，但司馬台坡度較陡、階梯落差大，長輩走起來會比較吃力。若想輕鬆些，可以換成慕田峪——我們另有一個「長城＋鳥巢水立方」的一日組合就是用慕田峪，動線和坡度對長輩友善些。\n・第五天環球影城：那是走一整天、久站久走的行程，長輩若興趣不大，可以改成市區輕鬆一點的安排（例如什剎海、頤和園一帶）或留半天自由活動，30歲那位想去環球也可以單獨安排。\n・住宿：3人通常是一間三人房或兩間房（一雙床一單間），實際房型、加床與費用要另外確認；你們想住自己訂的酒店也可以談。\n\n以上都是可以討論的方向，還沒算確定排法，換點之後的預約與費用要再核實。另外這支產品的團費沒有公開定價，需要專員依人數、日期和住宿方式核算，我沒辦法先報一個數字給您。\n\n要往下走，還差兩個關鍵資訊：大概哪個月份出發（5天）、住宿要不要含在團裡？\n\n如果方便，也可以留一個您順手的聯絡方式（LINE／微信／WhatsApp 都可以）——等您月份定下來，我請專員把「長輩版」的行程與報價整理好直接傳給您，會比在這裡一來一回快一些。不留也完全沒關係，我們就繼續在這裡聊也可以 🙂",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 21.953999999910593,
+          "total_seconds": 21.953999999910593
+        },
+        {
+          "customer": "一團有幾人？",
+          "background": null,
+          "reply": "「微包團」在我們這裡的定位是少人數、可以依你們需求調整的小包團，不是幾十人的大巴士團。不過這裡我要跟您說清楚一件事：\n\n北京這支五天產品的公開資料裡，**並沒有寫明「一團幾人」或「是否會與其他客人併團」**，這一項我不能用猜的給您數字，需要專員依實際安排確認。同樣在我們產品線裡的江南五天微包團，資料寫的是「中文導遊兼司機的私人團」，但那支的條件不能直接套到北京這支上。\n\n為什麼這個問題很值得先問清楚，因為它對你們這組影響很直接：\n・若是你們3人獨立成團，導遊司機只服務你們，長輩走慢一點、中途想坐下來休息都比較有彈性。\n・若是固定人數的小團，就得配合別人的節奏，2位長輩的體力考量會更明顯。\n・兩者的費用算法也不同，這也是為什麼團費要專員核算。\n\n所以這一題我會幫您列進要跟專員確認的清單（連同你們3人、2老的組合）。您若先告訴我大概哪個月份出發、住宿要不要含在團裡，我就能一次把問題整理完整，請專員回一份「人數安排＋長輩版建議＋報價」給您。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 25.655999999959022,
+          "total_seconds": 27.733999999938533
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "",
+          "status": "completed",
+          "action": "wait",
+          "tool_results": [
+            {
+              "name": "wait",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": null,
+          "total_seconds": 8.015000000130385
+        },
+        {
+          "customer": "我們三個人是一家人，爸爸74、媽媽69、兒子38，媽媽的健康狀況比不上其他兩位，但是行動自如、有潔癖，非常愛乾淨。三個人沒去過大陸，對旅遊的品質要求很高，旅遊的時間很有彈性",
+          "background": null,
+          "reply": "收到～兒子的年齡我更新為38歲，這樣整組就是爸爸74、媽媽69、兒子38，三位都是成人，資料我已經記下來了。\n\n您補的這幾點，其實正好決定了行程該怎麼排，我講幾個比較實際的方向：\n\n・媽媽體力較弱但行動自如：重點不是「少去景點」，而是「一天不要塞太滿、中間有得坐」。例如故宮＋天壇＋祈年殿若擠在同一天（我們其中一個一日參考組合就是這樣排的），走動量對長輩偏重，拆成兩天、中間排個下午茶休息會舒服很多。\n・長城可以考慮慕田峪：我們另一個一日參考組合是「慕田峪長城（含吊椅式索道＋滑道）＋鳥巢、水立方外觀」，索道上下對膝蓋負擔比司馬台小，景觀也很夠看。滑道要不要坐可以再個別討論，這屬現場安排，要先確認。\n・媽媽在意乾淨、你們對品質要求高：這一點我會直接標成「用車與住宿衛生」的要求，請專員說明車輛清潔標準與可選的酒店等級。不過要說清楚：北京這支五天產品公開資料只寫到住宿參考為四鑽酒店、房型庫存另確認，至於這團是不是你們3人獨立一車一導、以及能不能升等住宿，資料沒有寫明，這要專員核實，我不先替您保證。\n・時間有彈性其實是優勢：北京春秋兩季體感最舒服，暑假與大陸連續假期人潮差很多，長輩會比較累。若你們的假期能避開這幾段，體驗會好不少。\n\n現在只剩兩件事會影響後續安排：\n1. 你們比較想哪個季節／月份出發？（有彈性的話，我可以幫您抓幾個對長輩比較舒服的時段來談）\n2. 住宿要含在團裡，還是你們自己訂？自己訂的話，也可以只做「不含住宿」的微包團，這部分費用要另外核。\n\n等這兩點有方向，我就把「長輩版」的排法和要跟專員確認的清單（人數安排、車況、酒店等級、報價）整理成一份，再往下推進。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 39.90600000019185,
+          "total_seconds": 44.90600000019185
+        }
+      ],
+      "grade": "明显影响接待",
+      "review": "更新儿子年龄38岁并回应品质需求，但核心问题“一团几人”因资料缺失仍无法回答；将较多内部资料缺口解释给客人。有关长城设施对膝盖负担的比较也缺少具体依据。不是以回复略长单独判失败。",
+      "sha256": "f8aeaabbc3978180d5b7de9dc3ff3fdab721f5060c82c24ce129981d080eda4f"
+    },
+    {
+      "case": 1468,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "限定11~2月小團「冬遊西藏藍冰8日」",
+          "background": null,
+          "reply": "這條就是冬季限定的那支 8 日小團，林芝進、拉薩出，主要把時間留給然烏湖與來古冰川一帶的冬日冰湖冰川，之後再走巴松措、拉薩市區和羊卓雍措。\n\n日程大概是這樣：\n- D1 林芝接機\n- D2 色季拉山、遠眺南迦巴瓦、魯朗林海\n- D3 然烏湖、來古冰川或冰川秘境 ← 藍冰的重點日\n- D4 噶朗湖、噶朗村、噶朗王宮、雪山牧場\n- D5 秀巴古堡、巴松措、湖心島，前往拉薩\n- D6 布達拉宮、大昭寺、八廓街\n- D7 羊卓雍措、卡若拉冰川、恰央措\n- D8 拉薩送機／送火車\n\n服務方式：中文導遊拼團，一團最多 6 人；若要英文或雙語導遊，則屬另外核價的包團，不會沿用拼團的價格。\n\n有兩點我想先跟你講清楚，免得以後落差：\n1. 海報是參考行程，住宿寫的是參考酒店（林芝希爾頓花園、波密山水、拉薩希爾頓惠庭），房型與庫存都還沒確認；供氧方式和門票包含範圍也還沒在海報上寫明。\n2. 藍冰是在冰川邊緣觀賞，開放情況與上冰許可要看當地現場，不是每個梯次都保證能走到冰上。\n\n另外這支目前沒有公布團費，要按你們的出發日期與人數才能算；目錄裡也還沒有列出逐月出發日期，所以 11～2 月哪幾段有團，需要另外幫你確認。\n\n方便先告訴我大概想哪個月出發、幾位同行嗎？我就可以幫你把費用和可出發的時段一起查一下。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 34.063000000081956,
+          "total_seconds": 44.70300000021234
+        },
+        {
+          "customer": "時間？有官網行程嗎",
+          "background": null,
+          "reply": "兩個問題分開回你：\n\n**時間**\n- 這條是冬季限定產品，標題寫的是 11～2 月。\n- 但藍冰本身的資料寫得比較保守：適用期大約 12～2 月，冰川邊緣觀賞，開放與上冰許可是現場核實的。也就是說 11 月與 2 月底能不能看到理想的藍冰，要看當年天氣與冰況，我不敢先替它保證。\n- 目前目錄裡**沒有逐月的出團日曆／固定梯次日期**，所以「哪一天有團」這件事我這裡查不到答案，需要另外幫你向公司確認。\n\n**官網行程**\n- 我這邊沒有可提供的公開官網行程頁連結。\n- 這條的正式參考行程，就是我上一則貼給你的那組資料：簡體原版行程圖（含逐日路線與參考住宿）＋英文譯圖。英文譯圖只是這支中文導遊產品的翻譯版，不是英文私人團，也不會因此變成英文導遊。\n- 如果想要完整行程檔案，可直接用公司的官方 WhatsApp 索取：+86 159 9185 3693。\n\n提醒一下，海報是參考行程，房型、供氧方式和門票包含範圍都還沒在上頭確認；團費也要按日期與人數才能報。\n\n你大概想抓哪個月出發、幾位同行？我先把可出發的時段和費用一起幫你問清楚。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 30.140000000130385,
+          "total_seconds": 33.687000000150874
+        },
+        {
+          "customer": "還沒確認 應該是1月",
+          "background": null,
+          "reply": "好，1 月我先記下來了～想跟你確認一下：現在是 11 月底，你說的 1 月我按「明年（2027 年）1 月」理解，如果其實是別的年份再跟我說一聲。\n\n你的想法先幫你整理成這樣：\n- **日期**：1 月出發，具體哪一天還沒定\n- **人數**：還沒確認 ← 這個最影響報價\n- **產品**：冬遊西藏藍冰 8 日（林芝進、拉薩出）\n\n不過有一件事我要老實講：這條線在我們目前可查的資料裡沒有可直接套用的價格區間，也就是說團費不是我能算出來的數字，要請公司按你的日期和人數另外報價；1 月哪幾天有出團也一樣要另外確認，目錄裡沒有逐月梯次表。所以我先不給你一個看起來很確定的金額，免得落差太大。\n\n要接續把這兩件事問清楚的話，最方便是加我們的官方 WhatsApp：**+86 159 9185 3693**（https://wa.me/8615991853693），我把 1 月的可出發時段和報價一起整理給你；或者你告訴我比較習慣用哪個聯絡方式，我照你的方式來。\n\n也可以先在這裡回我：你們大概幾位同行？有人是小朋友嗎？有這個我就能把該問的條件一次問齊。",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 24.75,
+          "total_seconds": 24.75
+        },
+        {
+          "customer": "3位 我再參考一下 謝謝",
+          "background": null,
+          "reply": "好的，3 位幫你記下了，慢慢參考沒問題～\n\n先留一句給你參考就好：3 個人出行，住宿通常會牽涉到「兩人一間＋第三人的安排」（加床或房差），這點我會一併請公司按 1 月、3 位去確認，你不用現在決定。\n\n之後想再往下談，隨時回來跟我說一聲就行。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 16.04700000002049,
+          "total_seconds": 16.688000000081956
+        },
+        {
+          "customer": "沒關係我先參考一下 有需要再加line跟您請教\n謝謝",
+          "background": null,
+          "reply": "好的，那就先這樣，你慢慢參考～之後想再聊聊，隨時回來這裡或加我們官方 WhatsApp 都可以，不急。\n\n我把目前的重點留給你，方便你跟同行的人討論：\n- **行程**：冬遊西藏藍冰 8 日，林芝進、拉薩出，藍冰重點在然的湖與來古冰川那兩天（邊緣觀賞，上不上冰要看現場）\n- **服務**：中文導遊小團、最多 6 人\n- **你們的條件**：1 月出發、3 位，日期還沒定\n- **待確認**：1 月的可出發時段、團費報價、3 人的住房安排\n\n有需要我幫忙問以上這幾項時，跟我說一聲就好。祝你們討論順利！",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 14.047000000020489,
+          "total_seconds": 15.266000000061467
+        }
+      ],
+      "grade": "明显影响接待",
+      "review": "能承接1月、3位并未编造价格；但反复讲目录和缺表，客户说先参考、有需要再加LINE后仍提WhatsApp并再讲整段摘要。未发生实际主动发送；不能等同明确拒联后发送事故。",
+      "sha256": "814ba3dc217bf8123b461975dddb979eb51e04034604f13af2b64610f6f3dd1d"
+    },
+    {
+      "case": 1658,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "我想了解上海/蘇州/杭州的微包團",
+          "background": null,
+          "reply": "我們是China2Go國旅環球～先帶你看【上海蘇杭＋烏鎮5天微包團】的前半段亮點 😊\n\n- 持證中文導遊兼司機，一台5／7／9座VIP車按人數安排，城市之間上車就走，不用自己拖行李轉高鐵。\n- 蘇州走寒山寺、獅子林、七里山塘街，感受園林與老街的味道。\n- 最推薦的一段是晚上直接住進烏鎮西柵景區：遊客散去後河邊燈亮起來，隔天清早還能逛西柵早市。\n- 全程純玩，不安排購物店；行程可以增減、調整。\n\n後面還有杭州西湖遊船、花港觀魚、杭州足浴、胡雪岩故居、德壽宮，以及上海南京路、外灘夜景和接送機安排，我可以接著講～\n\n想先確認一下：這趟大概幾位同行、預計哪個月份出發、想玩幾天呢？這樣我比較好幫你看天數和節奏要不要調整；如果你們是想自己一團，也跟我說一聲，我以你們的實際需求來對。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 27.610000000102445,
+          "total_seconds": 34.92200000002049
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "上次提到的杭州那段還沒說完，補一個我自己很喜歡的細節～\n\n西湖遊船我們安排走馬家灣（烏龜潭）一帶的水域，比主景區清靜，接著去花港觀魚看滿池紅鯉，遠遠就是雷峰塔。走了一整天的話，行程裡還送一段杭州足浴，泡腳吃點心，腳真的會很感動 😌\n\n另外像德壽宮這類要實名預約的點，我們會先幫你們訂好，不用自己盯。\n\n想問一個很簡單的：你們這趟會是幾個人一起走？知道人數我就能說車型跟房間大概怎麼配，天數要5天或加長也都可以調～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 9.311999999918044,
+          "total_seconds": 23.45299999997951
+        },
+        {
+          "customer": "我是獨旅。單純就是感受歷史文化風情。放空放鬆的行程",
+          "background": null,
+          "reply": "獨旅的話，有兩件事我想先跟你講清楚，不讓你踩空 😊\n\n一是「一個人的費用」：這個5天微包團是私人團，導遊兼司機開一台車只帶你。目前我們手上的價格檔是2–3人、4–5人、6–7人，**一人成行沒有現成的價格檔**，這種要業務另外幫你核，我現在不想隨便丟一個數字給你。另外參考住宿是兩人一間，自己住一間會有房差（業務表上寫1100元，但實際房型、日期適用和計價單位都還要確認）。\n\n二是節奏：上面是五天實際的排法——上海進、蘇州、住烏鎮、杭州、再回上海。真正走起來 Day3、Day4 是移動加景點比較滿的兩天。你說想放空放鬆、感受歷史文化，我會建議兩條路：把城市減一個（例如只留蘇州＋烏鎮＋杭州），或天數拉長、在烏鎮和西湖各多留半天。行程可以增減調整，這點是確定的。\n\n如果你願意，留一個你慣用的聯絡方式（LINE／WhatsApp／微信都可以），我把「一人成行的報價＋房差」核好，連同建議的天數版本一起發給你，會比我這樣一輪一輪問快很多～想在這裡繼續聊也完全沒問題。\n\n順便問一下：你大概想哪個月份走、能空出幾天？有這個我核價會準得多。",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 42.17199999978766,
+          "total_seconds": 51.01599999982864
+        },
+        {
+          "customer": "五到七天比較悠閒一些吧。",
+          "background": null,
+          "reply": "五到七天，這個資訊很有用，我先記下來了 ✅ 照這個天數，其實你完全可以不用趕。\n\n先說實際狀況：我們目錄上現成的是這個「5天」版本，**6–7 天的內容是往同一條路線上加天數做客製，不是現成另一個產品**——加在哪裡、費用怎麼算，要業務那邊確認，我現在只能給你方向，不能當成已定的安排。\n\n以你想放鬆的節奏，我的想法是：\n\n- **留 6 天**：四個城市不動，但烏鎮和杭州各多留一點時間。Day3、Day4 就不再是「移動＋趕景點」，而是上午走一個點、下午喝茶散步。\n- **留 7 天**：可以再加一段「沒有景點」的時間，比如烏鎮住兩晚，隔天早上真的去逛西柵早市、河邊吃早餐——這種早晨是整趟最像度假的部分。\n- 如果不想多花錢，也可以維持 5 天、但砍掉一個城市，把西湖或蘇州留得從容一點。\n\n還有一件事會影響報價準度：**你大概哪個月份走？** 江南春秋最舒服，夏天悶熱有梅雨、冬天濕冷，月份不同房價也有差。有月份（年月就好，不用定到哪一天），我就比較好幫你把「一人＋加天數」的版本整理成一份可以核價的清單。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 14.547000000020489,
+          "total_seconds": 16.780999999959022
+        }
+      ],
+      "grade": "可用但可润色",
+      "review": "有顺序介绍及实际后台亮点补充，能回应独旅文化与放松、5～7天；未套多人团费。单房差金额附带了单位与适用条件未确认的说明，仍不宜在客户没问价格时展开；改天数的建议应继续保持待核价。邀联后没有再次索取。",
+      "sha256": "ce4b707939d5f5a155715087426b9946a2113677ab5c1f5b32ebe44306baaf53"
+    },
+    {
+      "case": 1594,
+      "complete_customer_tape": true,
+      "release_digest": "85d78ad2feb75dc05a916a93522104c99ece505a357777b684a64da92f3c79f7",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月｜西藏桃花節＋珠峰 11日",
+          "background": null,
+          "reply": "這條就是我們的「2027林芝桃花＋珠峰11日」：林芝進、拉薩出，前段先走桃花，後段接著上珠峰，剛好把3～4月的花期和聖母峰排在同一趟裡 🌸\n\n幾個重點先跟你說清楚：\n\n- **服務方式**：中文導遊拼團，最多6人；如果想走英文或雙語導遊，就要改用包團，價錢要另外核算（這條是中文團，英文地圖只是翻譯版本，不是英文團）。\n- **路線大概**：D1–D3 林芝、波密的桃花與魯朗林海（色季拉山口遠眺南迦巴瓦峰）→ D4 巴松措進拉薩 → D5–D6 布達拉宮、大昭寺、色拉寺與拉薩桃花秘境 → D7 羊卓雍湖、卡若拉冰川到日喀則 → D8 珠峰大本營 → D9–D10 薩迦寺、扎什倫布寺，坐拉日鐵路回拉薩 → D11 送機。\n- **參考出發日**：2027年3月20日～4月10日，週五、六、日、一，是業務提供的參考出發安排，不代表已確認成團或還有名額。\n- **要先跟你說清楚的地方**：海報是參考行程，房型、供氧的具體方式、票價包含到哪裡，海報上沒有確認；團費與單房差也還沒有適用的報價，這部分要按實際日期與人數核價，我不會先報一個看起來很順的數字給你。\n\n所以想先確認兩件事：你說的3～4月是**2027年**嗎？還有大概**幾位**一起去（有幾位大人、有沒有小朋友）？有這兩個，我就能幫你看哪幾個參考出發日比較貼合，再往下確認費用。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 33.53100000019185,
+          "total_seconds": 43.73400000017136
+        },
+        {
+          "customer": "2～3位",
+          "background": null,
+          "reply": "收到～2～3位我先記下了 🙌\n\n先跟你說這條「2027林芝桃花＋珠峰11日」目前的實際狀況：\n\n**參考出發日**：這條團的參考出發窗口是 2027年3月20日～4月10日，安排落在週五、六、日、一。符合的日子例如：\n・3/20（六）→ 行程第11天 3/30\n・3/26（五）→ 4/5\n・4/2（五）→ 4/12\n・4/9（五）→ 4/19\n這些是業務提供的參考安排，不等於已確認成團或還有名額；花期、天候與實際賞花狀況也要以當時為準，我沒辦法先幫你保證花開得好不好。\n\n**費用的部分要老實跟你講**：這條目前沒有公開的團費與單房差表，我這邊查下來的結果是需要專人按你的實際出發日與人數核價，這不是再多回答幾個問題就能算出來的，所以我不會先給你一個看起來很順的數字。另外你們是 2～3 位，這會影響到用雙人房還是三人房／加床，單房差怎麼算也要一起確認。\n\n如果你方便留一個聯絡方式（LINE、WhatsApp 或 email 都可以），我把你的日期範圍與 2～3 位的情況一起交給顧問，請他直接回一份含房型與單房差說明的正式報價給你，會比我這樣隔著對話猜要準得多。你比較習慣用哪一個？",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 26.937999999849126,
+          "total_seconds": 26.937999999849126
+        },
+        {
+          "customer": "如果有年紀大了，走路不方便，可以嗎",
+          "background": null,
+          "reply": "很多情況是可以的，只是這條 11 日裡有幾段我想先跟你說實話：\n\n**比較吃力的地方**\n- **布達拉宮**：陡樓梯很多，加上高海拔，走起來容易累。\n- **第 8 天珠峰大本營**：會住絨布旅館，海拔高、住宿環境比城市酒店簡單，偏遠路段的廁所條件也有限。\n- 另外要提醒：景點本身還是有步行和台階，**不會因為有車接送就變成沒有體力要求**。\n\n**可以怎麼調整**（這些是我們一般會做的方向）\n放慢節奏、車子盡量開到離景點最近、把最陡的爬升換成看得到同樣景色的觀景台。\n\n不過要跟你講清楚：這條是**中文導遊拼團、最多 6 人**，節奏是跟同團一起走的，長輩能不能照自己的速度走、某幾個點能不能改成觀景台，這種個別安排要顧問按實際情況確認，我沒辦法先替你保證。如果評估下來珠峰那一晚風險偏高，也可以請顧問看看有沒有不安排珠峰住宿的替代走法——這也要核實後才知道。\n\n**年紀和證件這邊有實際條件**\n- 65 歲以上要先告知年齡和健康狀況，方便核對節奏。\n- 65～74 歲若用**台胞證**，文件上要求健康證明；用外國護照或港澳回鄉證的這一組，文件沒有要求健康證明。\n- 75 歲以上則要顧問確認是否承接。\n- 是否適合上高原，最終還是 traveller 本人和醫生判斷；有供氧也不等於不會高反。\n\n所以想先請你確認兩件事：長輩大概**幾歲**、**用什麼證件**進大陸？另外他平常**能走多久、樓梯可以嗎**？有這些我才能判斷是這條 11 日合適，還是要往輕鬆一點的方向找。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 36.218000000109896,
+          "total_seconds": 39.390000000130385
+        }
+      ],
+      "grade": "可用但需补资料范围",
+      "review": "能说明行动与高原顾虑、询问实际能力，拼团个别调整明确待确认，未保证供氧能避免高反。但所引用的灵活调整问答缺少原英文私人团背景，需在资料中补回，不能把一般建议视为该拼团已承诺服务。",
+      "sha256": "fa47d54ae63957b0b44a430f707ae7067d6d16967b43d481e96fe987ed47fbd0"
+    }
+  ],
+  "independent_cases": 6,
+  "customer_turns": 21,
+  "background_turns": 2,
+  "input_audit": "20条当前线路逐一检查，单产品准备上下文均可载入，约3631～16916字符；没有证据支持“所有产品因长度被整条丢弃”。此检查不是多产品组合或全部真实请求的容量证明。",
+  "free_validation": {
+    "source_qualifier_context_tests": 40,
+    "seconds": 17.34,
+    "latest_runtime_full_suite": 1110,
+    "runtime_changed": false
+  },
+  "cost": {
+    "batch_cny": 3.4278884800000005,
+    "first_50_spent_cny": 31.83649983999999,
+    "first_50_remaining_cny": 18.16350016000001
+  },
+  "next": [
+    "保持单主模型循环与现有权限边界，不增加语义关键词拦截。",
+    "用原顾问方法单独测试42条FAQ恢复服务背景后的效果，完整保留前后结果。",
+    "有效线路的团型、价格和介绍包缺口仍需解决；仅调整方法不能补出这些事实。",
+    "最终40场景/中英文覆盖、保留集、浏览器、30分钟并发与部署尚未完成；不把这6条算作全阶段验收。"
+  ]
+}

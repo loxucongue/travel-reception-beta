@@ -41,7 +41,8 @@
       "requirement": "顾虑与价格比较解释自身价值",
       "implementation": "candidate comparison/consultation methods",
       "acceptance": "年龄、住宿、团型、价格比较，不编造竞品缺点",
-      "status": "candidate"
+      "status": "candidate",
+      "latest_review": "42条英文私人团FAQ补回父级服务背景；行动不便样例两次完整回放区分了拼团与私人团，尚未完成所有顾虑场景验收。"
     },
     {
       "requirement": "已邀请后继续正常咨询，尊重拒联",
@@ -67,11 +68,11 @@
       "requirement": "人工接管、取消及发送权限",
       "implementation": "existing execution guards unchanged",
       "acceptance": "full regression and affected runtime tests",
-      "status": "regression_running",
+      "status": "free_regression_passed_not_deployed",
       "latest_review": "参数分类修正后71项相关回归、最终完整回归1110项通过；未部署，未验证真实渠道发送。"
     }
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
   "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
-  "latest_evidence": "advisor-breadth-20261211.html"
+  "latest_evidence": "advisor-source-scope-20261211.html"
 }
