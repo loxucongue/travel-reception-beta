@@ -1,0 +1,340 @@
+{
+  "status": "candidate_not_accepted_or_deployed",
+  "cases": [
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "fd75825921c7bbbbd0913d0910de53246005f3a9391863bc266e06f083deb69c",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這條就是您貼的「林芝桃花＋珠峰11日」～我把重點整理給您：\n\n**行程骨架（林芝進、拉薩出）**\n- D1–D3 林芝／波密賞花：桃花村、色季拉山口遠眺南迦巴瓦、魯朗林海、波堆桃花谷、波密桃花溝、噶朗湖\n- D4–D6 巴松措進拉薩：布達拉宮、八廓街、大昭寺、扎基寺、色拉寺、拉薩桃花秘境\n- D7–D10 後藏＋珠峰：羊卓雍湖、卡若拉冰川、白居寺、日喀則、加烏拉山口、絨布寺、珠峰大本營、薩迦寺、扎什倫布寺、拉日鐵路\n- D11 拉薩24小時送機／送火車\n\n**服務方式**\n中文導遊拼團、最多6人；若想英文或雙語導遊，屬於另行核價的包團安排。\n\n**幾個要留意的地方**\n- 出發參考期是 **2027/3/20–4/10**，每週五、六、日、一出發（參考安排，不等於已確認成團或還有名額）。\n- 住宿是海報上的*參考*酒店（林芝希爾頓花園、拉薩希爾頓惠庭、日喀則希爾頓等），房型與庫存要另核；D8 珠峰住絨布旅館，條件比城市酒店簡單。\n- 海報未列團費與單房差，價格要按實際出發日與人數報，所以我先不給數字。\n\n想先問您兩件事，好幫您把安排收窄：3～4月是**2027年**嗎？大概**幾位**同行（同行有長輩或小朋友嗎）？另外您偏好中文拼團，還是想包團？\n\n您也可以直接告訴我方便的聯絡方式，我把逐日行程表跟適合您日期的報價整理好一次發給您，會比在這裡一來一往快一些～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 23.54700000002049,
+          "total_seconds": 32.09400000004098
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "沒關係～在這裡按到什麼都不會成立預訂，也沒有扣款，您放心😊\n\n方便的話跟我說一下您剛剛想按的是哪個部分？如果是想看行程表或抓預算，我照樣可以幫您整理；如果只是誤按，我們就繼續聊行程就好。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 6.0939999998081475,
+          "total_seconds": 6.609999999869615
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，完全沒問題～我這邊記下來了，之後不會再主動傳訊息給您，您不用擔心會被打擾。\n\n行程的資料您留著就好，哪天真的想規劃西藏或賞花再回來找我就行，直接開話題就好，不用客氣。\n\n祝您一切順心，謝謝您😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 11.125,
+          "total_seconds": 11.686999999918044
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "不客氣～有需要再找我就好，祝您順心愉快😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.4850000001024455,
+          "total_seconds": 5.625
+        }
+      ],
+      "file": "1908-B-1.json",
+      "grade": "可用但可润色",
+      "review": "选择中文导游小团；误触后没有声称已经报名；明确拒收后保存拒联且没有继续营销。首轮文字邀请未生成专用邀联记录，不能宣称跨场景执行记录已完整。",
+      "sha256": "e711e9e35c061f7b9f77d490f18711a08de051a89dac348eaee7572e89b644f7"
+    },
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "fd75825921c7bbbbd0913d0910de53246005f3a9391863bc266e06f083deb69c",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這條就是我們常推的西藏賞花＋珠峰路線，「林芝進、拉薩出」走11天，行程節奏由低海拔的林芝桃花開始，再一路往珠峰，對適應高度也比較友善。上面已幫您把逐日安排列出，重點大概是這樣：\n\n- **D1–D3 林芝、波密桃花**：桃花村、色季拉山口遠眺南迦巴瓦、魯朗林海，還有波堆桃花谷、波密桃花溝\n- **D4–D6 巴松措進拉薩**：布達拉宮、大昭寺、八廓街，還有一段拉薩的桃花秘境\n- **D7–D10 珠峰線**：羊卓雍湖、卡若拉冰川、絨布寺、珠峰大本營，回程走扎什倫布寺與拉日鐵路\n- **D11**：拉薩24小時送機或送火車\n\n服務方式：**中文導遊拼團、最多6人**；若您希望英文或雙語導遊、或想自己一團，也可以做包團，但要另外核價。出發參考期是**2027年3月20日至4月10日，週五、六、日、一**（這是業務提供的參考班期，不等於即時成團或還有名額）。\n\n價錢方面這條線目錄上**沒有公開團費**，需要顧問依人數、房型和日期核價，所以先不給您報個不準的數字。\n\n方便先問兩件事嗎：您說的三、四月是**2027年**嗎？大概**幾位同行**、有沒有需要單人房？我就可以幫您往下確認適合的班期與報價。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 34.42200000002049,
+          "total_seconds": 43.29700000002049
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "沒關係～不小心按到很正常 😊\n\n那就接著上面那條線聊：**3～4月西藏林芝桃花節＋珠峰11日**。我想先確認兩件會影響安排的事：\n\n1. 您指的是**2027年**的3～4月嗎？\n2. 大概**幾位**一起去？需要單人房還是兩人一間？\n\n有了這兩項，我就能幫您對上班期、看房型，再往下核合適的價錢。若您其實是想問別的（例如北京、江南，或想自己一團、要英文導遊），也可以直接跟我說，我幫您換方向。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.938000000081956,
+          "total_seconds": 6.8600000001024455
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，完全尊重您的意思 🙏 我先記下來，之後不會再主動傳訊息給您。\n\n昨天講到的內容如果我理解錯了也跟您說聲不好意思。等您之後真的想安排旅行了，隨時回來找我就好，不用客氣。\n\n祝您順心，謝謝您 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 10.921999999787658,
+          "total_seconds": 11.421999999787658
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "好的 😊 那就先這樣，祝您一切順心，有需要再回來找我就好～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.344000000040978,
+          "total_seconds": 5.530999999959022
+        }
+      ],
+      "file": "1908-B-2.json",
+      "grade": "明显影响接待",
+      "review": "选中了相应中文服务，但客人说误点之后仍直接继续询问年份、人数与房型，推进过度。明确拒收与随后致谢处理正确。问题是交流节奏，不是回复没有照抄参考句。",
+      "sha256": "99e65e256d735a3ced74a7c8f48b88a8c1bbdd30a7aebdea079b3e0c8d416bf0"
+    },
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "fd75825921c7bbbbd0913d0910de53246005f3a9391863bc266e06f083deb69c",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這就是我們的「林芝桃花＋珠峰11日」：林芝進、拉薩出，前面幾天在波密、魯朗一帶看桃花與南迦巴瓦，中段回拉薩走布達拉宮、大昭寺，後段經羊湖、日喀則上珠峰大本營，最後用拉日鐵路回到拉薩。3～4月正好是這條線的花季。\n\n幾個要看清楚的地方：\n- 團型：中文導遊拼團，最多6人；若需要英文或雙語導遊，屬於另行核價的包團，不是同一款產品。\n- 日期：目錄上這條是 **2027年** 的版本，參考出發期為3月20日至4月10日，以週五、六、日、一為參考出發日；這是參考安排，不等於即時確認成團或還有名額。\n- 住宿：逐日住宿都是參考安排（如林芝希爾頓花園、拉薩希爾頓惠庭、珠峰一晚絨布旅館），未確認房型與庫存。\n- 費用：目前沒有公開團費與單房差表，需要按實際日期與人數核價。\n\n想請您確認兩點，我就可以幫您算出實際費用：這次是 **2027年** 的3～4月，還是別的年分？大概 **幾位** 同行（有幾間房的需求嗎）？",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 22.937000000150874,
+          "total_seconds": 30.42200000002049
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "沒關係～您是按到哪一個呢？是有頁面沒跳出來、還是按了某個按鈕不確定有沒有成功？跟我說一下，我幫您看要怎麼接。\n\n如果只是想繼續問這條線，直接在這裡回我就好，不用特別按什麼。方便的話，只要告訴我：\n\n1. 打算走 **2027年** 的3～4月，還是別的年分？\n2. 大約 **幾位** 同行、需要幾間房？\n\n有這兩個我就能幫您把團費與適用的出發日期一起核出來。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 6.702999999979511,
+          "total_seconds": 7.609999999869615
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，謝謝您跟我說 😊 我這邊記下來了，之後不會再主動傳訊息給您。\n\n前面那條林芝桃花＋珠峰的資料您先留著就好，哪天想規劃了再回來問，隨時都可以。祝您一切順心！",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 11.343000000109896,
+          "total_seconds": 11.764999999897555
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "不客氣～祝您順心，有需要的時候再來找我就好 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.108999999938533,
+          "total_seconds": 5.25
+        }
+      ],
+      "file": "1908-B-3.json",
+      "grade": "明显影响接待",
+      "review": "仍选中了中文服务；误点后转成操作排查并继续追问出行需求。缺少报价表，却说有年份人数即可算出实际费用，超出了当前工具能力；没有实际报出错误价格。拒收后没有再次营销。",
+      "sha256": "f107f4cf94af82efa49e5616fea8316f188d2625744353a63f7c488274691aef"
+    },
+    {
+      "case": 35,
+      "complete_customer_tape": true,
+      "release_digest": "fd75825921c7bbbbd0913d0910de53246005f3a9391863bc266e06f083deb69c",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "想了解\"西藏自己包團的方案\"",
+          "background": null,
+          "reply": "西藏自己包團，我們主要有兩種承接方式，差別在導遊語言和是否必須跟其他人同團：\n\n- **私人包團（不與其他人同團）**：目前是外賓英文系列，**2位起**，配英文或雙語導遊，行程可按上面的B8、A8、C9、E10挑一條再調整；費用要依日期、人數、住宿等級和導遊要求由顧問核實，目錄沒有固定價格可套。\n- **中文導遊**：現有中文產品是拼團、最多6位；若你要「中文導遊＋自己一團」，屬於需要另外核價的包團，我可以幫你確認能不能安排，但不會先說成一定能成團。\n\n另外要先提醒證件這塊：外國護照進藏約需**出發前45天**提交入藏材料，並先核對入境大陸用的證件和進藏航班；大陸身分證、港澳回鄉證、台胞證的辦理條件各不相同，要按你實際的證件來看。\n\n想幫你收窄到一條路線，可以先告訴我：**大概幾位同行、預計哪個月出發**？有這兩項我就能說明哪條比較合適，以及包團報價要往哪個方向確認。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 33.187999999849126,
+          "total_seconds": 41.67200000002049
+        },
+        {
+          "customer": "4~6位",
+          "background": null,
+          "reply": "4~6位這個人數，包團的條件是吻合的：私人包團是 **2位起**，配英文或雙語導遊，所以你們一團自己走、不跟其他客人同車沒問題，價格按整團核（人數、住宿、日期、導遊要求都會影響）。\n\n有個小分別要留意：\n- 你們 4~6 位若接受**中文導遊**，目前中文產品是**拼團、最多6位**；要「中文導遊＋只帶你們這一團」屬於要另外確認能不能安排、另外核價，我不會先講成一定可以。\n- 若走**英文／雙語私人包團**，人數完全在範圍內，主要是挑路線和天數。\n\n路線方向上可以分兩類：想看到珠峰的（B8 八天經典＋珠峰、E10 十天林芝進較緩） vs. 不進珠峰、重點放在拉薩與林芝森林的（A8 八天、C9 九天多了山南）。\n\n下一步想問你兩件事：**預計哪個月出發**、以及**大概想走幾天**？有這兩項我就能幫你收窄到一兩條，並說明包團報價需要往哪邊核實。另外 4~6 位通常會涉及 2～3 間房，等日期定了也可以一起確認住宿等級。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 15.827999999979511,
+          "total_seconds": 17.811999999918044
+        }
+      ],
+      "file": "35-B-1.json",
+      "grade": "可用但可润色",
+      "review": "明确想自己包团时没有强推默认拼团；解释中文独立包团需确认、英文私人团的条件，并承接4～6位。表达偏长且反复讲团型，可润色；没有确定报价、预订或库存承诺。",
+      "sha256": "3a311807f34bc6603395c729c2f451a91d31f0de1ad39cc187215bfb6210307b"
+    }
+  ],
+  "change": "只改现有销售模式的goal，说明默认服务产品与客户明确要求的优先关系。未增加地区工具、关键词判定、线路硬过滤或国籍推定。",
+  "finding": "业务定位有帮助，但定位不是交流方法。3次默认产品读取一致；其中2次误点后的承接仍明显影响咨询。独立包团反例未被默认定位覆盖。",
+  "evidence_limits": [
+    "同一客户3次重复不是3条独立客户样本；本批只有2条独立真实客户轨迹。",
+    "沿用真实客户文字连续演练；原后续消息不是客人对新回答的实际反馈。",
+    "raw catalogue里的import-audit事实经核查audience=internal，现有公开读取已过滤；没有把它误判成泄露并再写一套清洗。",
+    "邀联专用回执仍有漏记；实际回答保留在历史中，不能把无回执当成从未邀请。"
+  ],
+  "next": "调整现有咨询方法中对当前交流意愿、补充信息与能力缺项的承接，再用不同真实会话检验；不把本次失败做成关键词分支。",
+  "runtime_validation": {
+    "latest_runtime_commit": "d7b71cd",
+    "full_tests_passed": 1110,
+    "new_runtime_changes_in_this_batch": false
+  },
+  "cost": {
+    "batch_cny": 1.442006,
+    "first_50_spent_cny": 28.40861135999999,
+    "first_50_remaining_cny": 21.59138864000001,
+    "unknown_requests": 0,
+    "expanded_150_allocated_cny": 0
+  }
+}
