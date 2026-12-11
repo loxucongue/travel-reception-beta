@@ -13,7 +13,9 @@ def main():
         steps=[t for t in d['dialogue'] if 'input' in t]
         inventory.append({'candidate':variant,'case':case['source_conversation_id'],'turns':len(steps),'complete':d.get('customer_tape_complete',False),'failure':d.get('failure')})
         lines=[f'<h2>{text(variant)} · #{case["source_conversation_id"]}</h2>',f'<p>{text(case.get("review_focus",""))}</p>']
-        for t in d['dialogue']:
+        terminal=path.with_name(path.stem+'-terminal.json')
+        dialogue=d['dialogue']+(read(terminal).get('new_events',[]) if terminal.exists() else [])
+        for t in dialogue:
             if 'input' not in t:
                 lines.append(f'<details><summary>后台任务 {text(t.get("background_task",{}))}</summary><pre>{text(t.get("output",t.get("result","")))}</pre></details>');continue
             lines.extend([f'<h3>第 {t["source_turn"]} 轮</h3>',f'<p class="guest">{text(t["input"])}</p>',f'<pre>{text(t.get("output",""))}</pre>'])

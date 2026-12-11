@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "scope": "Local calibration and shared inbound-event repair; no deployment",
+  "full_suite": {
+    "passed": 1068,
+    "warnings": 2,
+    "seconds": 364.71,
+    "warning_kind": "Paramiko TripleDES deprecation"
+  },
+  "additional_settlement_tests": {
+    "passed": 2,
+    "reason": "Test file created after full-suite collection; separately executed"
+  },
+  "targeted_inbound_tests": {
+    "passed": 52
+  },
+  "free_checks_overlap": true,
+  "calibration": {
+    "source_conversations": 2002,
+    "source_messages": 66335,
+    "unique_customers": 10,
+    "runs": 20,
+    "customer_turns": 88,
+    "historical_nodes": 1,
+    "complete_runs": 19,
+    "branch_paused_runs": 1,
+    "post_entry_fix_cases": [
+      1658,
+      1276
+    ],
+    "unseen_preserved_cases": 10
+  },
+  "cost_cny": 13.154206639999995,
+  "unsettled_requests": 0,
+  "budget_cap_cny": 200,
+  "calibration_cap_cny": 50,
+  "expansion_allocated_cny": 0,
+  "quality_gate": "not_passed",
+  "model": "deepseek-flash",
+  "model_judge_used": false,
+  "business_approval": false,
+  "latency_all_variants_not_production": {
+    "first_effective_seconds": {
+      "n": 86,
+      "p50": 22.804499999969266,
+      "p95": 45.23399999993853
+    },
+    "complete_seconds": {
+      "n": 86,
+      "p50": 29.32799999997951,
+      "p95": 54.593000000109896
+    }
+  },
+  "files": {
+    "beta/customer_events.py": "5c19fb7b51d5f3cf7e3c159edf5e9899ffaa7ce0a135531bb057f23c74ceb2e8",
+    "beta/api.py": "6fab12aac0297efbfd84b7bb4ecc9afe0537ad8840778be54d36b986b56c0549",
+    "beta/evaluation.py": "1580b1bc2ecb67a5a79ae14e2a99c559ffdd0120256609de1ad19e37d5d43797",
+    "scripts/causal_replay_20261209.py": "bb287745389f036283f79679da47797c027a6451a9b9d316044f086bdd7f3530"
+  }
+}

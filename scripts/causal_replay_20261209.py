@@ -135,8 +135,9 @@ async def run(args):
             await run_background(sessions, parent_id, checkpoint, sid, clock, data['dialogue'], provider)
             with frozen_business_time(clock):
                 with sessions() as db:
-                    session = db.get(Record, sid); session.revision += 1
-                    message = put(db, 'message', {'role': 'user', 'content': customer_text, 'occurred_at': clock}, owner=sid)
+                    session = db.get(Record, sid)
+                    from beta.customer_events import receive_customer
+                    message = receive_customer(db, session, customer_text, clock)
                     job = Job(kind='evaluation_turn', status='running', dedup_key=uid(), owner=sid,
                               payload={'revision': session.revision, 'message_id': message.id})
                     db.add(job); db.flush(); jid = job.id

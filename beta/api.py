@@ -407,13 +407,9 @@ def create_app(url=None):
         if previous:
             return {"job_id": previous.id}
         current_contract(record(db, s.payload['release_id'], 'release'))
-        for job in db.scalars(select(Job).where(Job.owner == id, Job.status.in_(["queued", "running", "scheduled", "waiting_response", "evaluation_pending"]))):
-            job.status = "cancelled"
-        s.revision += 1
-        s.payload = {**s.payload, "followup": None, "advisor_followup":None}
         from beta.business_clock import business_now
-        m = put(db, "message", {"role": "user", "content": body.content, "revision": s.revision,
-                               "occurred_at":business_now().isoformat()}, owner=id)
+        from beta.customer_events import receive_customer
+        m = receive_customer(db, s, body.content, business_now().isoformat())
         job = Job(kind="reception", dedup_key=key, owner=id, payload={"revision": s.revision, "message_id": m.id})
         if s.payload.get('handoff'):
             job.status='completed';job.result={'sent':False,'held_for_advisor':True,'reason':'human_control'}
