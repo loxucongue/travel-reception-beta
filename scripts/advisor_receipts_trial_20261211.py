@@ -13,13 +13,13 @@ from beta.catalog_release import compile_catalog_release
 OUT=ROOT/'private/advisor-receipts-20261211'
 SOURCE=ROOT/'private/advisor-history-20261211/lifecycles'
 URL='sqlite:///'+(OUT/'replays.db').as_posix()
+PRIOR_BATCHES=('lifecycle-20261211/calibration','advisor-quality-20261211','advisor-history-20261211')
 
 
 def freeze():
     if OUT.exists():raise ValueError('Preserve prior evidence')
     master=environment();auth=trial.read(ROOT/'private/lifecycle-budget-20261211.json')
-    prior=[trial.read(ROOT/f'private/{folder}/settlement.json') for folder in (
-        'lifecycle-20261211/calibration','advisor-quality-20261211','advisor-history-20261211')]
+    prior=[trial.read(ROOT/f'private/{folder}/settlement.json') for folder in PRIOR_BATCHES]
     if any(r['unresolved_request_count'] for r in prior):raise ValueError('Prior reservation unsettled')
     expected=auth['authorization']['spent_at_start']+sum(r['known_cost_cny'] for r in prior)
     with master() as db:spent=db.get(Record,'model-budget').payload['reserved_cny']

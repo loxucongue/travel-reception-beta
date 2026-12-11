@@ -47,8 +47,6 @@ def reference_departures(facts, window, duration=None):
                     try:
                         last_day=day+timedelta(days=duration-1)
                         item['local_itinerary_last_day']=last_day.isoformat()
-                        item['local_itinerary_within_query_window']=last_day<=period.end
-                        item['days_from_local_end_to_window_end']=(period.end-last_day).days
                     except OverflowError:pass
                 dates.append(item)
         records.append({'fact_id':fact['id'],'source_schedule':spec.model_dump(mode='json'),
@@ -57,12 +55,13 @@ def reference_departures(facts, window, duration=None):
                         'calculation_complete':spec.weekdays is not None})
     return {'status':'insufficient_data' if not records or any(not r['calculation_complete'] for r in records)
             else 'conflict' if len(records)>1 else 'success',
+            'query_purpose':'departure_search',
             'query_window':period.model_dump(mode='json'),'records':records,
             'weekday_numbering':'Monday=0 through Sunday=6',
             'requires_source_reconciliation':len(records)>1,
             'inventory_confirmed':False,'departure_confirmed':False,
             'not_checked':['transport','personal_leave','flowering','weather','bookings'],
-            'meaning':'Calendar matches of recorded reference schedules only, not available or confirmed departures. No matches means no match within these records, not that other arrangements are impossible. Local itinerary end excludes unrecorded transport. The signed days from local end to query-window end are calendar arithmetic, not flight buffers, spare annual leave or confirmation that the whole trip fits. Missing weekday data is unknown, not daily. Multiple records remain separate for source review.'}
+            'meaning':'Calendar matches of recorded reference schedules only, not available or confirmed departures. The query endpoints filter departure dates; neither endpoint establishes a return deadline or available holiday length. Local itinerary last day is calculated from each reference departure and documented duration, excluding unrecorded transport. No matches means no match within these records, not that other arrangements are impossible. Missing weekday data is unknown, not daily. Multiple records remain separate for source review.'}
 
 
 def _month_day(value):

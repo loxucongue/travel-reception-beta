@@ -43,12 +43,15 @@ def test_calendar_weekday_names_are_unambiguous_across_locales(number,name):
     assert row['matching_reference_dates'][0]['weekday']==number
 
 
-@pytest.mark.parametrize('duration,remaining,within',[(9,10,True),(19,0,True),(20,-1,False)])
-def test_local_schedule_fit_is_arithmetic_not_personal_leave(duration,remaining,within):
+@pytest.mark.parametrize('duration,last_day',[(9,'2027-04-18'),(19,'2027-04-28'),(20,'2027-04-29')])
+def test_departure_query_does_not_turn_last_possible_departure_into_holiday_end(duration,last_day):
     result=reference_departures([fact()],{'start':'2027-04-10','end':'2027-04-28'},duration)
     day=result['records'][0]['matching_reference_dates'][0]
-    assert day['days_from_local_end_to_window_end']==remaining
-    assert day['local_itinerary_within_query_window'] is within
+    assert day['date']=='2027-04-10'
+    assert day['local_itinerary_last_day']==last_day
+    assert result['query_purpose']=='departure_search'
+    assert 'days_from_local_end_to_window_end' not in day
+    assert 'local_itinerary_within_query_window' not in day
     assert 'transport' in result['not_checked'] and 'personal_leave' in result['not_checked']
     unknown=reference_departures([fact()],{'start':'2027-04-10','end':'2027-04-28'})
     assert 'local_itinerary_within_query_window' not in unknown['records'][0]['matching_reference_dates'][0]
