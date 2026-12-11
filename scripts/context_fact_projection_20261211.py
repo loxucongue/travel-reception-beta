@@ -75,5 +75,3 @@ def compact_runtime_context(payload):
                    'No conditions, unknowns, sources or authority have changed. '
                    'Any evidence/date/rule references resolve inside data as before.')}
     return projected if len(encoded(projected)) < len(encoded(baseline)) else baseline
-
-
