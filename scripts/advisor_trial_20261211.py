@@ -24,6 +24,7 @@ from beta.providers import Provider
 from beta.evaluation_checkpoint import collect_turn
 from scripts.rehearsal_environment import environment
 from scripts.advisor_methods_20261211 import advisor_methods
+from scripts.replay_integrity import historical_prefix, seed_history, assert_history_order, assert_wire_prefix
 
 OUT=ROOT/'private/advisor-quality-20261211'
 URL='sqlite:///'+(OUT/'replays.db').as_posix()
@@ -84,7 +85,7 @@ def freeze():
         write(target/'manifest.json',{'release_id':release_id,'digest':snap['digest'],'model_spec':snap['model_spec'],
             'arm':arm,'prepared_context':arm in 'CD','method_candidate':arm in 'BD'})
     files=[*sorted((ROOT/'beta').glob('*.py')),Path(__file__),ROOT/'scripts/advisor_methods_20261211.py',
-        ROOT/'scripts/causal_replay_20261209.py',OUT/'catalog.json',OUT/'profiles.json',
+        ROOT/'scripts/causal_replay_20261209.py',ROOT/'scripts/replay_integrity.py',OUT/'catalog.json',OUT/'profiles.json',
         *(OUT/a/'configuration.json' for a in 'ABCD')]
     write(OUT/'manifest.json',{'nodes':[{'case':c,'turn':t} for c,t in NODES],
         'lifecycle_cases':[1495,870,1535,1501,1781,1594],
@@ -121,31 +122,34 @@ async def node(args):
     if target.exists():raise ValueError('Preserve existing attempt')
     runtime.prepare_advisor_context=prepare_advisor_context if args.arm in 'CD' else lambda s,m,c:{k:deepcopy(v) for k,v in c.items() if k!='conversation_focus'}
     sessions=configure(14 if args.repeat==1 else 36.84)
-    prior=[]
-    for e in case['timeline']:
-        if datetime.fromisoformat(e['timestamp'].replace('Z','+00:00'))>=datetime.fromisoformat(clock.replace('Z','+00:00')):break
-        if e['private'] or not e['text'].strip():continue
-        prior.append({'role':'user' if e['direction']=='incoming' else 'assistant','content':e['text'],
-            'occurred_at':e['timestamp'],**({'actor':'advisor'} if e['attribution'] in ['manual','inferred_human'] else {})})
+    prior,excluded=historical_prefix(case,clock,customer_text)
     result={'case':args.case,'turn':args.turn,'arm':args.arm,'repeat':args.repeat,'input':customer_text,
         'status':'pending','historical_prefix':prior,'business_time':clock,
         'scope':'Real historical node, not continuous lifecycle; historical claims are not current catalogue facts',
-        'release_digest':arm_manifest['digest']}
+        'release_digest':arm_manifest['digest'],'excluded_source_events':excluded}
     traces=OUT/'requests'/f'{args.arm}-{args.case}-{args.turn}-r{args.repeat}';traces.mkdir(parents=True)
+    expected=[]
     def observer(body):
+        assert_wire_prefix(body,expected)
         write(traces/f'{len(list(traces.glob("*.json")))+1:03d}.json',{'body':body,
+            'integrity':{'source_order_verified':True,'dialogue_roles_verified':True},
             'scope':'Actual request, no headers or credentials or hidden reasoning'})
     with frozen_business_time(clock):
         with sessions() as db:
             customer=put(db,'customer',Customer().model_dump(mode='json'))
             trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'))
             session=put(db,'session',{'release_id':arm_manifest['release_id'],'trip_id':trip.id,'mode':case['mode'],'evaluation':'advisor-node'},owner='evaluation')
-            for m in prior:put(db,'message',m,owner=session.id)
+            rows=seed_history(db,session.id,prior)
             message=receive_customer(db,session,customer_text,clock)
+            rows.append(message)
+            assert_history_order(db,session.id,[r.id for r in rows])
+            expected.extend({'role':r.payload['role'],'content':
+                ('[event_id='+r.id+'] ' if r.payload['role']=='user' else '')+
+                ('[Advisor reply] ' if r.payload.get('actor')=='advisor' else '')+r.payload['content']} for r in rows[-40:])
             job=Job(kind='evaluation_turn',status='running',dedup_key=uid(),owner=session.id,
                 payload={'revision':session.revision,'message_id':message.id})
             db.add(job);db.flush();sid,jid=session.id,job.id;db.commit()
-        result.update(session_id=sid,job_id=jid);write(target,result)
+        result.update(session_id=sid,job_id=jid,source_order_verified=True);write(target,result)
         try:
             await runtime.reception(sessions,jid,lambda profile:Provider(profile,request_observer=observer))
             with sessions() as db:
