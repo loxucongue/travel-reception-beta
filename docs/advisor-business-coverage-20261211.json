@@ -75,7 +75,7 @@
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
   "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
-  "latest_evidence": "advisor-language-acceptance-20261211.html",
+  "latest_evidence": "advisor-data-repairs-20261211.html",
   "inherited_dependency_review": "docs/inherited-business-review-20261211.html",
   "synthetic_language_checks": {
     "scenarios": 2,
@@ -90,5 +90,27 @@
     "verdict": "not_accepted: departure/return fit and transport recommendations still misinterpreted despite improved recorded facts",
     "evidence": "advisor-timing-memory-20261211.html",
     "no_deployment": true
+  },
+  "business_completion_review": {
+    "handoff": "Contact method repeated 3 times on #1813; provided source and handoff recorded. Explicit keep-chatting synthetic case remains AI. Background messages retained in report; private hotel/meal scope is not globally solved.",
+    "new_html_data": "Four-or-more Mandarin private option linked to 6 documented Chinese Tibet products. 24 tip terms assigned to 12 English-private products; Chinese shared policy remains unknown. No legacy catalogue activation.",
+    "tip_replays": "#1535 repeated 3 times, 9 customer turns: target shared-tour fees remain unconfirmed. Separate English private example retains sourced amounts. General comments and excess comparisons retained as polish/risk notes.",
+    "combined_candidate": "compiles; model integration not yet accepted; not active",
+    "ui": "Date condition display, build and isolated browser checks passed; not full dashboard acceptance.",
+    "free_tests": "29 current relevant checks passed; previous full runtime result 1143 passed.",
+    "budget": {
+      "dec11_calibration_spent_cny": 46.8160572,
+      "remaining_first50_cny": 3.1839428,
+      "unresolved_requests": 0,
+      "additional150_allocated": false
+    },
+    "remaining": [
+      "date and transport meaning",
+      "other product/service scope in proactive messages",
+      "source restoration approval remains separate",
+      "combined real multilingual lifecycle acceptance",
+      "30-minute stability",
+      "deployment"
+    ]
   }
 }

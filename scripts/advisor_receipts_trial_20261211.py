@@ -17,7 +17,7 @@ PRIOR_BATCHES=('lifecycle-20261211/calibration','advisor-quality-20261211','advi
 ALLOCATION_CNY=6
 
 
-def freeze(configuration_transform=None):
+def freeze(configuration_transform=None, catalog_transform=None):
     if OUT.exists():raise ValueError('Preserve prior evidence')
     master=environment();auth=trial.read(ROOT/'private/lifecycle-budget-20261211.json')
     prior=[trial.read(ROOT/f'private/{folder}/settlement.json') for folder in PRIOR_BATCHES]
@@ -41,6 +41,8 @@ def freeze(configuration_transform=None):
     cfg=trial.read(SOURCE/'configuration.json');graph=trial.read(SOURCE/'catalog.json')
     if configuration_transform is not None:
         cfg=configuration_transform(cfg)
+    if catalog_transform is not None:
+        graph=catalog_transform(graph)
     trial.write(OUT/'configuration.json',cfg);trial.write(OUT/'catalog.json',graph)
     snap=compile_catalog_release(cfg,graph,trial=True)
     with sessions() as db:

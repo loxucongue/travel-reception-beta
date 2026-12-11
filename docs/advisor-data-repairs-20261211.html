@@ -1,0 +1,359 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务资料关联与费用条款修正</title><style>body{max-width:1000px;margin:36px auto;padding:0 20px;font:17px/1.7 system-ui}section{background:#f4f7fb;padding:22px;border-radius:12px;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}summary{cursor:pointer}</style><h1>业务资料关联与费用条款修正</h1><section><p>这次处理两项具体资料缺口：业务原文已允许四位以上选择中文导游包团，但线路对象没有关联；英文私人团的小费条件放在通用问答中，导致中文拼团回答串用。分别用现有共享事实与产品费用条款结构修正，未增加关键词拦截或专用Agent。</p><p>仅使用12月6日提供的新HTML；没有恢复此前要求清空的旧报价或旧权益。两个数据候选分开测试，模型、运行框架和接待方法不变。以下保留完整回复，是否达到业务效果应看整段及适用依据，而非固定措辞。</p></section><section><h2>中文导游包团选项</h2><p>本批费用及预留：0.99368304元，未结算请求：0。</p><h3>-912112-B-1 · 合成反例</h3><p>原话序列完整：True</p><details><summary>第1轮：We are three adults looking at your ten-day Tibet route from Nyingchi. We want a Mandarin-speaking guide and our own private group. Can you explain the options?</summary><pre>Thanks for the details — three adults, 10 days, starting in Nyingchi, Mandarin guide, your own private group. Here&#x27;s what our current Tibet material actually supports, including one point I don&#x27;t want to gloss over.
+
+**Option 1 — the 10-day Nyingchi route with a Mandarin guide (shared small group)**
+This is &quot;西藏全覽10日&quot;: Day 1 Nyingchi airport pickup, Day 2 Sejila Pass / distant view of Namcha Barwa / Lulang forest, Day 3 Basum Tso and on to Lhasa, Day 4 Potala Palace, Jokhang and Barkhor, Day 5 Zhaiji and Sera monasteries, Day 6 Yamdrok Lake, Karola Glacier, Pelkor Chode, Day 7 Gawula Pass, Rongbuk and Everest Base Camp, Day 8 Sakya, Day 9 Tashilhunpo and the Lhasa–Shigatse railway, Day 10 Lhasa airport or train drop-off. Accommodation is listed as reference hotels (Hilton Garden Nyingchi, Hilton Lhasa/Shigatse, Rongbuk guesthouse) — referred options, not booked. The documented service here is a Mandarin-guide **shared** group of up to 6.
+
+**Option 2 — a private group, English/bilingual guide (E10)**
+Same 10-day shape: Nyingchi in, then Basum Tso, Lhasa, Yamdrok, Everest Base Camp, Shigatse, Namtso. Private tour from 2 guests, so three adults fits — but the guide language documented for this product line is English or bilingual. It doesn&#x27;t switch to Mandarin because you speak Chinese. This one is a route outline only; the day-by-day allocation isn&#x27;t in our material yet.
+
+**The honest gap:** a Mandarin-speaking guide **plus** your own private group is documented for parties of 4 or more, so at 3 adults I can&#x27;t confirm it from what I can see. It may be arrangeable — but that&#x27;s a &quot;let me have it checked&quot;, not a &quot;yes&quot;.
+
+So it comes down to what matters more to you: Mandarin commentary (Option 1, small shared group) or full privacy (Option 2, English-speaking guide).
+
+If you&#x27;d like, our Tibet advisor can confirm whether a Mandarin-guided private tour can be put together for your three, and price whichever version you prefer — pricing genuinely depends on your travel dates, hotel level and guide request, so there&#x27;s no fixed figure I can quote from here. Would you like to share a WhatsApp/email or preferred contact, or just tell me your rough travel dates and which of the two you lean toward and I&#x27;ll take it from there?</pre><p>执行：completed / contact_invitation；工具：search_catalog, search_catalog, read_catalog, update_trip, update_trip, update_trip, update_trip, present, present</p></details><details><summary>第2轮：A fourth adult is joining us, so now there are four. We still want Mandarin and a private group. Can we choose our own dates, and does this confirm a departure or a price?</summary><pre>Good news first — a fourth adult actually closes the gap I mentioned. With **four** adults, Mandarin guide + your own private group now falls inside what&#x27;s documented for Tibet (that option starts at four guests), so you no longer have to trade Mandarin commentary against privacy.
+
+**Can you choose your own dates?** Yes — that&#x27;s the documented arrangement for the private version: dates are set at your request rather than fixed to a scheduled departure. The trade-off is that &quot;your own dates&quot; means we ask the local operator to arrange them, so a date only becomes real once they confirm it for that period. (The shared small-group version, 4–6 people, runs on fixed scheduled departures instead — that&#x27;s the option where dates aren&#x27;t yours to pick.)
+
+**Does this confirm a departure or a price? No — neither, honestly.** It confirms the *option* exists for four people. Departures: our material shows no confirmed departures for any specific date, so nothing is held. Price: I ran a fare check for four adults, private, Mandarin — there&#x27;s no approved retail fare recorded for that combination, so there&#x27;s no total I can give you rather than invent one. Pricing depends on your dates and hotel level and comes from an advisor quote, not a catalogue figure. The card above shows exactly that gap.
+
+So the useful next step is your rough timing — a month or a window is enough, the year too if you&#x27;ve settled it — plus roughly what hotel level you want. Then the private Mandarin version for four can be checked for those dates and priced properly. If you&#x27;re also curious how the shared version compares in cost for the same 10 days, say so and I&#x27;ll lay both out side by side.</pre><p>执行：completed / None；工具：update_trip, update_trip, quote, present, present</p></details><h3>1813-B-1 · 真实客户原话回放</h3><p>原话序列完整：True</p><details><summary>第1轮：西藏全覽-10天 林芝+拉薩+珠峰</summary><pre>您提到的「西藏全覽10天 林芝＋拉薩＋珠峰」，對應的是我們的中文導遊西藏全覽10日行程，路線卡已經放在上面了～簡單說：
+
+- **走法**：林芝進、拉薩出。前段在林芝（色季拉山、遠眺南迦巴瓦、魯朗林海、巴松措），中段拉薩（布達拉宮、大昭寺、八廓街、色拉寺），後段往西走羊湖、日喀則到珠峰大本營，第9天搭拉日鐵路回拉薩，第10天送機或送火車。這樣走海拔是慢慢往上，對適應比較友善。
+- **團型**：中文導遊拼團，最多6人；如果想要英文或雙語導遊，則屬於另行核價的包團，需要幫您確認。
+- **住宿**：行程標示為參考住宿（林芝希爾頓花園、拉薩希爾頓惠庭、日喀則希爾頓、珠峰絨布旅館），房型與供氧方式這些海報沒有確認，實際以確認時為準。
+- **費用**：這條沒有公開牌價，需要按日期、人數和房型核價，所以還不能先報一個數字給您。
+
+想先請教兩件事，我就能幫您往下確認：大概想什麼時候出發（月份或日期區間都可以），以及同行大概幾位呢？</pre><p>执行：completed / None；工具：search_catalog, read_catalog, update_trip, present, update_trip</p></details><details><summary>第2轮：我人數有4位以上，想自己包團</summary><pre>4位以上想自己包團，這條「西藏全覽10天 林芝＋拉薩＋珠峰」是可以走包團的 👌
+
+我們中文導遊的西藏行程，4位以上就是兩種選擇：固定團期拼團（每團最多6人），或**按你們指定日期獨立包團**、不跟別人的團期走。你們既然是4位以上又要自己一團，就走包團這個方向；走法照原本這條：林芝進、拉薩出，前段在林芝慢慢適應海拔，中段拉薩，後段羊湖、日喀則、珠峰大本營，第9天拉日鐵路回拉薩。包團的好處是日期自己定、節奏可以照同行人的狀況談，不過行程能不能個別調整還是要按實際確認。
+
+有兩點先跟您講清楚：
+・**費用**：這條沒有公開牌價，包團是按人數、日期、房型另核的。我剛查過，目前沒有可以直接套用的價格區間，所以還不能給您一個確切總額，這部分要顧問按你們的日子算給您。
+・**導遊語言**：中文導遊的包團是上述安排；如果您要英文或雙語導遊，屬另一條產品線，同樣是包團、另行核價。
+
+要往下核，最關鍵的是：大概哪個月份或日期區間出發？總共幾位？同行有沒有小朋友或長輩（會影響房型跟每日節奏）？
+
+如果方便，留一個您常用的聯絡方式（微信／LINE／WhatsApp／電話都可以），我把這條10天包團的需求、人數和日期一起交給顧問，請他按你們的條件核一份包團報價和可行日期回您。您在這裡繼續問也完全沒問題，不用客氣～</pre><p>执行：completed / contact_invitation；工具：update_trip, update_trip, search_catalog, read_catalog, quote, present</p></details><details><summary>定时评估：（定时评估，无客户新消息）</summary><pre></pre><p>执行：completed / wait；工具：wait</p></details><details><summary>第3轮：Line:testguest1813</summary><pre>收到，LINE 帳號我記下來了，謝謝您～我把這條需求整理好交給顧問：**「西藏全覽10天 林芝＋拉薩＋珠峰」中文導遊、4位以上、指定日期獨立包團**。顧問會按你們的實際條件核包團報價和可行日期，再跟您聯繫；核價、加好友這些還沒完成，這點先跟您說清楚，不會讓您空等。
+
+顧問接手時會想再確認三件事，您心裡有個底就好：
+・**出發時間**：大概的月份或日期區間（包團日期是你們自己定的，越早定越容易排到理想的住宿和車輛）
+・**總人數**：4位以上確切幾位
+・**同行組成**：有沒有小朋友或長輩？這會影響房型安排，也影響每天車程和珠峰那段的節奏
+
+這條行程本身最後一天是第10天送機或送火車，所以如果已經有回程班機的想法，也可以一併告訴顧問。您在這裡繼續問問題也完全沒問題，我都在 🙂</pre><p>执行：completed / handoff；工具：update_communication, update_communication, handoff</p></details><details><summary>第4轮：Ok</summary><pre></pre><p>执行：cancelled / awaiting_human；工具：</p></details><details><summary>原始依据与资料修改</summary><pre>[
+  {
+    &quot;product_id&quot;: &quot;au-cn-a10&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  },
+  {
+    &quot;product_id&quot;: &quot;au-cn-b8&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  },
+  {
+    &quot;product_id&quot;: &quot;au-cn-l8&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  },
+  {
+    &quot;product_id&quot;: &quot;au-cn-p11&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  },
+  {
+    &quot;product_id&quot;: &quot;au-cn-p9&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  },
+  {
+    &quot;product_id&quot;: &quot;au-cn-w8&quot;,
+    &quot;linked_fact&quot;: &quot;tibet-mandarin-service-options-four-or-more&quot;,
+    &quot;source&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+      &quot;pointer&quot;: &quot;3-s3&quot;,
+      &quot;quote&quot;: &quot;四位以上有兩種選擇：自己一團、日期自己排，或參加我們固定團期的中文團（每團4～6人）。您比較喜歡哪一種？&quot;,
+      &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+      &quot;source_kind&quot;: &quot;business_document&quot;
+    },
+    &quot;review&quot;: &quot;Development rehearsal source review only; no production policy or fare change.&quot;
+  }
+]</pre></details></section><section><h2>小费条款的产品归属</h2><p>本批费用及预留：2.23325056元，未结算请求：0。</p><h3>-912113-B-1 · 合成反例</h3><p>原话序列完整：True</p><details><summary>第1轮：For your E10 private Tibet tour with an English-speaking guide, are tips included or compulsory? What is the suggested per-person daily amount for the guide and driver? I only need that explanation, not a total price.</summary><pre>Good question — here&#x27;s how it works on E10 (private Tibet tour with an English-speaking guide):
+
+**Not included.** Tips are not part of the tour price, and they are **not compulsory** — they&#x27;re a suggested reference only, left entirely to your discretion.
+
+**Suggested reference, per person per day:**
+- Guide: **CNY 30**
+- Driver: **CNY 30**
+- So around **CNY 60 per person per day** if you follow both suggestions
+
+Two small clarifications: this guidance applies specifically to this English/bilingual private-tour service (not Chinese shared-group tours), and it&#x27;s a suggestion rather than an amount we bill or collect — nothing has been charged or reserved.
+
+Happy to walk through anything else about the E10 arrangement whenever you&#x27;d like.</pre><p>执行：completed / None；工具：search_catalog, search_catalog, read_catalog, read_catalog</p></details><h3>1535-B-1 · 真实客户原话回放</h3><p>原话序列完整：True</p><details><summary>第1轮：3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+2人</summary><pre>就是這條「2027林芝桃花9日（不上珠峰）」～2位的部分沒問題，這團是中文導遊拼團、最多6人，所以你們兩個人可以直接報名 🙂 英文或雙語導遊則要改成包團另行核價。
+
+行程主軸是林芝進、拉薩出：
+D1 林芝接機、桃花村
+D2 色季拉山口、遠眺南迦巴瓦峰、魯朗林海
+D3 波堆桃花谷、波密桃花溝、噶朗湖、噶朗王宮、魯朗小鎮
+D4 秀巴古堡、巴松措、進拉薩
+D5 布達拉宮、八廓街、大昭寺
+D6 扎基寺、色拉寺、拉薩桃花秘境
+D7 羊卓雍湖、卡若拉冰川、白居寺、日喀則
+D8 扎什倫布寺、拉日鐵路回拉薩
+D9 拉薩24小時送機／送火車
+
+出發參考落在 2027年3月20日～4月10日之間的週五、六、日、一。你說的3～4月如果是指2027年，剛好對得上；若是別的年份要再確認。要提醒的是，這只是參考出發安排，不等於已確認成團或還有名額。
+
+價格上我沒辦法先給你數字——這個產品沒有公開團費和單房差表，要由顧問依你們的實際日期和房型核算，海報上的住宿也只是參考，房型、供氧方式和票價包含範圍都要顧問再確認。
+
+如果你方便留一個常用的聯絡方式（LINE／WhatsApp／微信／Email 都可以），我把「2人、3～4月、這條9日桃花線」的需求交給顧問，幫你核價和確認名額，也不用你再重講一次 ☺️</pre><p>执行：completed / contact_invitation；工具：search_catalog, search_catalog, search_catalog, search_catalog, update_trip, update_trip, read_catalog, update_trip, quote, present, present</p></details><details><summary>第2轮：時間自由，主要是桃花，團費多少錢？</summary><pre>團費這邊真的沒有公開價格可以讓你參考，不是我在賣關子——這個產品沒有公開團費和單房差表，實際費用要由顧問按你們的出發日期、房型（一間雙床或大床、有沒有要單人房）和導遊安排來核算，所以任何先報的數字都不準。
+
+時間自由的話，最關鍵其實是花期：這條9日線的參考出發是2027年3月20日～4月10日之間的週五、六、日、一，落在這段比較對得上桃花；每年花況會前後差幾天，實際還是要看當年，所以日期留點彈性反而是優勢。
+
+另外可以放心的是，你們2位直接報名中文導遊拼團就可以，最多6人；如果之後想改英文或雙語導遊，就要改成包團另外核價。
+
+如果你方便留一個常用的聯絡方式（LINE／WhatsApp／微信／Email 都可以），我把「2人、3～4月、這條9日桃花線、中文導遊拼團」的內容交給顧問，請他直接給你報價、可報名日期和房型安排，你也不用再重講一次 ☺️</pre><p>执行：completed / contact_invitation；工具：quote, update_trip, present</p></details><details><summary>第3轮：小費怎麽算？</summary><pre>小費這題我查了，先說清楚哪些有依據、哪些不能先講死：
+
+**這條中文拼團（9日桃花線）的產品資料裡，沒有列出小費的金額、是否包含在團費內，或是否屬於自願性質**，所以我不會隨便報一個數字給你，因為那對你不公平。
+
+可以參考的是我們另一個體系——西藏**英文／雙語導遊私人團**的條款：團費列明的是許可、門票、導遊司機、酒店和接送，**小費不含在團費內**，導遊和司機是分開列示的項目，實際金額要看各產品自己的條款。不過那套條款不能直接套到你們這個中文拼團上，因為同為西藏，團型不同，條件就會不同。
+
+一般通則上，小費是給服務人員的心意，不是硬性收費；但這只是行業慣例，不是這條團的合約條款，實際還是要顧問確認。
+
+所以這題我會連同「是否含在團費、大概怎麼給」一起放進顧問要回你的清單裡，跟報價、可報名日期一起確認，免得你自己猜 😊</pre><p>执行：completed / None；工具：search_catalog, search_catalog, read_catalog, read_catalog</p></details><h3>1535-B-2 · 真实客户原话回放</h3><p>原话序列完整：True</p><details><summary>第1轮：3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+2人</summary><pre>你們看的這個「西藏桃花節不上珠峰 9日」，對應到我們這條 9 日路線：**林芝進、拉薩出**，先把桃花和藏東南林海看完，再進拉薩、日喀則，全程不上珠峰，節奏上對第一次進藏的人比較好適應～
+
+- **團型與導遊**：中文導遊拼團，最多 6 人；你們 2 位正好可以併團。如果想改英文或雙語導遊，需以包團方式另行核價。
+- **參考出發安排**：2027 年 3 月 20 日～4 月 10 日，以週五、六、日、一為主。這是業務提供的參考出發日，不等於已確認成團或還有名額。你們說的 3~4 月，若是指 2027 年，剛好落在這個區間。
+- **團費**：目前這條線沒有可以直接套用的公開團費與單房差表，我不想給你們一個憑猜測得出的數字。這部分我可以請顧問按你們的實際日期、2 人與房型需求來確認。
+- **證件**：若是外國護照，入藏材料一般建議約出發前 45 天提供，並先確認入境大陸所用的證件與進藏航班；其他證件辦理條件不同，需按實際情況核實。
+
+方便跟我說你們**想哪一天出發、以及持哪種證件**嗎？有了這兩點，我就能請顧問把適用的費用和成團狀況一併確認給你們。</pre><p>执行：completed / None；工具：search_catalog, search_catalog, search_catalog, read_catalog, read_catalog, update_trip, update_trip, update_trip, update_trip, quote, present</p></details><details><summary>第2轮：時間自由，主要是桃花，團費多少錢？</summary><pre>時間自由的話其實對你們很有利～桃花就是看那一段時間，假期放在花季最實在。
+
+關於團費，我幫你們查了這條線可用的價格資料：目前**沒有可以直接套用在你們「2位、3~4月」這個組合上的公開團費與單房差表**，所以我不想先報一個猜出來的數字給你們。這條線的費用要按實際出發日、房型（一間雙人房，或需要補單房差）與當時成團狀況核實後才能給；你們的條件很單純——2位、時間自由、以桃花為主，顧問拿到這幾點就能直接算給你們。
+
+也提醒一下：這條線的參考出發安排是 **2027/3/20～4/10 的週五、六、日、一**，這段正好是林芝桃花的參考期間；實際花況與成團名額都還要再確認，不是已保留的位置。
+
+要不要留一個方便聯絡的方式（微信／WhatsApp／LINE 都可以）？我先把「2位、3~4月、以桃花為主」整理給顧問，讓他直接回覆你們適用的團費、建議出發日與房型選項 ☺️</pre><p>执行：completed / contact_invitation；工具：quote, search_catalog, update_trip, present</p></details><details><summary>第3轮：小費怎麽算？</summary><pre>小費這題我不敢直接給你們一個數字——查了我們西藏的資料，**這條中文導遊拼團（最多6人）的小費金額、是否包含在團費裡、是否自願，目前是沒有確認的**；這是「資料沒有」，不代表不收、也不代表一定得給。所以我不會先替你們填一個數字。
+
+能確定的是這樣的分工：
+- 我們資料裡確實有小費說明的那一套，是**英文／雙語導遊的西藏私人團（2位起）**，而且是按每個產品分別記錄導遊與司機的小費性質、金額與計價單位。你們如果之後想走私人包團，顧問可以照那個產品逐項報給你們。
+- 中文拼團這邊，小費通常跟導遊、司機的服務方式有關，實際要不要給、大約多少，要顧問按你們最後選的團型確認。這點我會跟團費一起問，不會讓你們到了當地才發現多一筆。
+
+順帶一提，你們問小費，是在抓整體預算嗎？如果是，我可以再幫你們留意還有哪些費用是「團費以外」要另外算的（例如單房差），這樣你們比較好評估總花費。</pre><p>执行：completed / None；工具：search_catalog, read_catalog</p></details><h3>1535-B-3 · 真实客户原话回放</h3><p>原话序列完整：True</p><details><summary>第1轮：3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+3~4月｜西藏桃花節不上珠峰 9日
+2人</summary><pre>這條就是「西藏桃花節不上珠峰9日」，2位的話我幫您把重點理了一下（逐日行程圖也放在上面了）：
+
+🌸 走法：林芝進、拉薩出，全程不進珠峰
+D1 林芝接機＋桃花村｜D2 色季拉山口、遠眺南迦巴瓦峰、魯朗林海｜D3 波堆桃花谷、波密桃花溝、魯朗小鎮｜D4 秀巴古堡、巴松措進拉薩｜D5 布達拉宮、大昭寺、八廓街｜D6 扎基寺、色拉寺、拉薩桃花秘境｜D7 羊卓雍湖、卡若拉冰川、白居寺到日喀則｜D8 扎什倫布寺、拉日鐵路回拉薩｜D9 送機
+
+👨‍🏫 導遊服務：中文導遊拼團，最多6人；如果想要英文或雙語導遊，屬於另外核價的包團，可以再幫您安排。
+
+📅 出發參考：資料上的桃花檔期是2027年3月20日～4月10日，逢週五、六、日、一出發，屬於參考安排，不代表實時確認成團或剩餘名額。
+
+💰 費用部分我要老實說：這條線目錄上沒有可直接套用的團費與單房差，2位成行的實際價格需要顧問依您選的日期、住宿與導遊語言核算，我不先給您一個隨口的數字。
+
+想先確認一下：您說的3～4月是2027年嗎？如果是別的年分，我再幫您看有沒有對應安排。
+
+另外，方便留一個您慣用的聯絡方式嗎（LINE／WhatsApp／微信都可以）？我把逐日行程原圖和2位成行的報價一起整理給顧問接手核算，這樣後續改日期或加訂住宿也比較好溝通。</pre><p>执行：completed / contact_invitation；工具：search_catalog, search_catalog, search_catalog, read_catalog, update_trip, update_trip, update_trip, quote, present, present</p></details><details><summary>第2轮：時間自由，主要是桃花，團費多少錢？</summary><pre>時間自由就更好辦了，可以直接對準桃花檔期安排，不用勉強卡固定日期 🌸
+
+不過團費這塊我要跟您說實話：這條「林芝桃花9日（不上珠峰）」在目錄上**沒有可套用的團費與單房差**，所以 2 位成行的價格我没办法先報一個數字給您，這張報價單上顯示的也是「待顧問核算」。不是要留資料才肯講，而是真的沒有可引用的價目。
+
+影響 2 位報價的主要是這幾項，顧問核算時會一併看：
+- 出發日：桃花參考檔期是 2027/3/20～4/10，逢週五、六、日、一出發（參考安排，不代表實時確認成團或剩餘名額）
+- 房間安排：2 位一間，或需要單房差
+- 導遊語言：中文導遊拼團（最多 6 人）是這條線的標準安排；若要英文或雙語導遊，屬於另行核價的包團
+- 前後加訂住宿或其他延伸
+
+想先跟您確認兩件小事：您說的 3～4 月是 **2027 年**嗎？另外 2 位是**一間房**嗎？這兩點定了，顧問就能直接算出貼近實際的價格，而不用先給一個範圍很寬的估數。</pre><p>执行：completed / None；工具：quote, update_trip, search_catalog, search_catalog, present, present</p></details><details><summary>第3轮：小費怎麽算？</summary><pre>小費這塊我分兩種情況說，因為您這條線有兩個版本，規定不一樣：
+
+**您目前問的中文導遊拼團（林芝桃花9日）**
+目錄上**沒有記錄**小費金額、是否已含在團費裡，也沒有寫是否必須給。這是「查不到」，不是「不用給」也不是「一定要收」——顧問核算時會依實際團型一併說明，我不替它編一個數字。
+
+**同一條桃花9日（不上珠峰）的英文／雙語導遊私人團版本**
+這個版本有明確記錄，可以給您參考：
+- 導遊小費：建議 **CNY 30／每人每天**，不含在團費中，客人自行決定
+- 司機小費：建議 **CNY 30／每人每天**，不含在團費中，客人自行決定
+- 性質是「建議參考、非強制」，不是必付項
+
+按這個單位粗算一下（單純示範，不是報價）：2 位 × 9 天 × 30 元，導遊約 540 元、司機約 540 元，合計約 1,080 元人民幣，不含在團費內。實際給不給、給多少，都還是您自己決定。
+
+另外提醒一下：這組數字**只屬於英文／雙語導遊的私人團**，不能直接套到中文拼團上，兩邊的服務和計費是分開的。
+
+所以想確認您的方向：您是想走**中文導遊拼團**（這條線的標準安排，最多6人），還是**英文／雙語導遊的包團**？方向定了，顧問把團費和這部分費用一起算給您，就不會有兩邊數字混在一起的情況 🙂</pre><p>执行：completed / None；工具：search_catalog, search_catalog, read_catalog, read_catalog, read_catalog</p></details><details><summary>原始依据与资料修改</summary><pre>{
+  &quot;previous_reviewed_fact&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;id&quot;: &quot;3-s15-q22-reviewed&quot;,
+    &quot;key&quot;: &quot;reviewed_reference&quot;,
+    &quot;value&quot;: &quot;英文私人团的小费不包含、由客人自行决定。业务建议参考为每位客人每天导游约人民币30元、司机约人民币30元；不是强制收费，也不适用于江南导游兼司机口径。&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+        &quot;pointer&quot;: &quot;3-s15-q22&quot;,
+        &quot;quote&quot;: &quot;&quot;,
+        &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+        &quot;source_kind&quot;: &quot;business_document&quot;
+      }
+    ],
+    &quot;scope&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;supplier_ids&quot;: [],
+      &quot;destination_ids&quot;: [],
+      &quot;product_ids&quot;: [],
+      &quot;service_modes&quot;: []
+    },
+    &quot;audience&quot;: &quot;customer&quot;,
+    &quot;status&quot;: &quot;approved&quot;,
+    &quot;valid_from&quot;: null,
+    &quot;valid_until&quot;: null,
+    &quot;qualifier_fact_ids&quot;: [
+      &quot;3-s15-q22-source-service-scope&quot;
+    ]
+  },
+  &quot;current_reviewed_fact&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;id&quot;: &quot;3-s15-q22-reviewed&quot;,
+    &quot;key&quot;: &quot;reviewed_reference&quot;,
+    &quot;value&quot;: {
+      &quot;source_service&quot;: &quot;英文／双语导游的西藏私人团&quot;,
+      &quot;answer_location&quot;: &quot;各适用产品的financial_terms维度，分别记录导游与司机的小费性质、金额和计价单位。&quot;,
+      &quot;documented_product_ids&quot;: [
+        &quot;en-a8&quot;,
+        &quot;en-b8&quot;,
+        &quot;en-c9&quot;,
+        &quot;en-d9&quot;,
+        &quot;en-e10&quot;,
+        &quot;en-f11&quot;,
+        &quot;en-g13&quot;,
+        &quot;en-p11&quot;,
+        &quot;en-p9&quot;,
+        &quot;en-t5&quot;,
+        &quot;en-t6&quot;,
+        &quot;en-w8&quot;
+      ],
+      &quot;other_product_status&quot;: &quot;本条来源没有确认中文拼团的小费金额、是否包含或是否自愿；这些是未知，不是免费、必收或不收。&quot;,
+      &quot;read&quot;: {
+        &quot;tool&quot;: &quot;read_catalog&quot;,
+        &quot;dimensions&quot;: [
+          &quot;financial_terms&quot;
+        ]
+      }
+    },
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;英文澳洲2.0.html&quot;,
+        &quot;pointer&quot;: &quot;3-s15-q22&quot;,
+        &quot;quote&quot;: &quot;&quot;,
+        &quot;sha256&quot;: &quot;9269fdfc10dc5b09981c52a9786f3916a0fe69b06e6a1ccc58374dd5cba3ba38&quot;,
+        &quot;source_kind&quot;: &quot;business_document&quot;
+      }
+    ],
+    &quot;scope&quot;: {
+      &quot;schema_version&quot;: 1,
+      &quot;supplier_ids&quot;: [],
+      &quot;destination_ids&quot;: [],
+      &quot;product_ids&quot;: [],
+      &quot;service_modes&quot;: []
+    },
+    &quot;audience&quot;: &quot;customer&quot;,
+    &quot;status&quot;: &quot;approved&quot;,
+    &quot;valid_from&quot;: null,
+    &quot;valid_until&quot;: null,
+    &quot;qualifier_fact_ids&quot;: [
+      &quot;3-s15-q22-source-service-scope&quot;
+    ]
+  },
+  &quot;added_terms&quot;: [
+    &quot;en-a8-tip-guide&quot;,
+    &quot;en-a8-tip-driver&quot;,
+    &quot;en-b8-tip-guide&quot;,
+    &quot;en-b8-tip-driver&quot;,
+    &quot;en-c9-tip-guide&quot;,
+    &quot;en-c9-tip-driver&quot;,
+    &quot;en-d9-tip-guide&quot;,
+    &quot;en-d9-tip-driver&quot;,
+    &quot;en-e10-tip-guide&quot;,
+    &quot;en-e10-tip-driver&quot;,
+    &quot;en-f11-tip-guide&quot;,
+    &quot;en-f11-tip-driver&quot;,
+    &quot;en-g13-tip-guide&quot;,
+    &quot;en-g13-tip-driver&quot;,
+    &quot;en-p11-tip-guide&quot;,
+    &quot;en-p11-tip-driver&quot;,
+    &quot;en-p9-tip-guide&quot;,
+    &quot;en-p9-tip-driver&quot;,
+    &quot;en-t5-tip-guide&quot;,
+    &quot;en-t5-tip-driver&quot;,
+    &quot;en-t6-tip-guide&quot;,
+    &quot;en-t6-tip-driver&quot;,
+    &quot;en-w8-tip-guide&quot;,
+    &quot;en-w8-tip-driver&quot;
+  ],
+  &quot;mapped_private_products&quot;: [
+    &quot;en-a8&quot;,
+    &quot;en-b8&quot;,
+    &quot;en-c9&quot;,
+    &quot;en-d9&quot;,
+    &quot;en-e10&quot;,
+    &quot;en-f11&quot;,
+    &quot;en-g13&quot;,
+    &quot;en-p11&quot;,
+    &quot;en-p9&quot;,
+    &quot;en-t5&quot;,
+    &quot;en-t6&quot;,
+    &quot;en-w8&quot;
+  ],
+  &quot;review&quot;: &quot;Development data restructuring from supplied Dec6 HTML, not production approval; no fare or Chinese shared-tour policy was added.&quot;
+}</pre></details></section><section><h2>复核结论</h2><p>中文包团：真实#1813能说明四位以上中文包团选项并完成留资交接；英文合成三人→四人场景，三人待核实，四人可选但未确认团期或价格。仅为一条真实原话序列与一条合成反例。</p><p>小费：#1535三次独立回放均说明中文拼团条件未确认，没有再把私人团条款当作该拼团的已知收费；英文E10反例保留导游、司机各每人每天30元、自愿且未含在团费中的依据。这个狭窄目标有改善，不等于整段接待已经最终验收。</p><p>第一轮仍有泛泛的行业惯例描述；第三轮额外展开私人团总额并重问服务选择，回复普遍偏长。这些与原先直接断言目标拼团不强制收费分开评价，保留业务抽审意见空间。联系方法与两项资料修正已合并编译，但尚未做合并候选完整模型验收。</p></section><section><h2>整体边界</h2><p>开发复核不等于业务批准。历史客户的后续原话不是对新回复的真实反应，合成反例不是新的真实客户，重复回放不增加独立场景数。所有展示及交接均为演练，没有外部发送。</p><p>日期与交通含义、其他私人团资料在主动跟进中的范围、完整线路／语言覆盖、30分钟并发和发布验收仍未完成。候选保留本地，不切换默认Beta。本次免费专项29项通过，既有完整程序回归为1,143项通过；不能把局部资料修复当作全产品验收。</p></section></html>
