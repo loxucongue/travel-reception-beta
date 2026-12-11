@@ -198,6 +198,10 @@ class CatalogExecutor:
                     cancel(db,pending,reason)
             return {'status':'success', 'claim':claim}
         if name == 'present':
+            if args['kind']=='contact_invitation':
+                from beta.communication import present_invitation
+                return present_invitation(db,session,self.snapshot,args['customer_message'],self.origin_job_id)
+            args.pop('customer_message','')
             if args['kind']=='quote':
                 from beta.quote_presentation import present_quote
                 return present_quote(db,session,self.snapshot,service,args)

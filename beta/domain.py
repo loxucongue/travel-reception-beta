@@ -57,8 +57,12 @@ class TravelDateOption(BaseModel):
 
 
 class TravelDateChoices(BaseModel):
-    """Alternatives are data, not a program-selected departure."""
+    """Agent-interpreted meaning and precision; never a selected booking."""
     model_config = ConfigDict(extra='forbid')
+    meaning: Literal['departure', 'return', 'holiday', 'unspecified'] = Field('unspecified',
+        description='What the customer dates refer to. A departure window does not establish a return deadline or holiday duration.')
+    relation: Literal['alternatives', 'window', 'approximate'] = Field('alternatives',
+        description='alternatives: separate options; window: two customer-stated endpoints; approximate: one customer-stated anchor, without inventing numeric bounds.')
     alternatives: list[TravelDateOption] = Field(min_length=1, max_length=24)
 
     @model_validator(mode='after')
@@ -66,6 +70,14 @@ class TravelDateChoices(BaseModel):
         keys=[(v.year,v.month,v.day) for v in self.alternatives]
         if len(keys)!=len(set(keys)):
             raise ValueError('Duplicate date alternatives')
+        if self.relation=='approximate' and len(keys)!=1:
+            raise ValueError('An approximate date has one anchor, not invented endpoints')
+        if self.relation=='window':
+            if len(keys)!=2:
+                raise ValueError('A window needs its two stated endpoints')
+            a,b=self.alternatives
+            if all(v is not None for v in (a.year,a.day,b.year,b.day)) and date(a.year,a.month,a.day)>date(b.year,b.month,b.day):
+                raise ValueError('Date window endpoints must be ordered')
         return self
 
 

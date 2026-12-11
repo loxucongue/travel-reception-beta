@@ -1,0 +1,233 @@
+{
+  "candidate": "communication-receipts-v7",
+  "deployed": false,
+  "quality_gate": "not_passed",
+  "tests": {
+    "full_suite_passed": 1108,
+    "warnings": 2
+  },
+  "model": "deepseek-flash",
+  "reasoning": "low",
+  "source_case": 1495,
+  "cost": {
+    "this_batch_cny": 1.04656168,
+    "dec11_calibration_cny": 22.684630159999994,
+    "first_50_remaining_cny": 27.315369840000006,
+    "unresolved": 0
+  },
+  "developer_review": {
+    "state": "Departure window and approximate anchor recorded with sources, no inferred return deadline in persisted state.",
+    "invitations": "One committed invitation, later three customer turns and proactive turn did not repeat it. This one tape does not establish general effectiveness.",
+    "failure": "Final answer still claims April20 was the customer return deadline. Earlier closest-departure claim April9 also omitted available reference April10. Proactive suggestion makes unsupported leave implications.",
+    "scope": "5 real customer turns plus 1 autonomous background turn; new replies, not actual customer reactions. No English acceptance, no operator blind review."
+  },
+  "dialogue": [
+    {
+      "kind": "customer_turn",
+      "input": "西藏桃花節＋珠峰 11日",
+      "output": "您說的這條，就是我們「2027林芝桃花＋珠峰11日」：林芝進、拉薩出，前段在波密、魯朗看桃花與南迦巴瓦，後段走羊湖、日喀則，第8天住絨布旅館、上珠峰大本營。\n\n幾個實用重點先跟您說：\n- **季節**：參考出發期是2027年3月20日至4月10日，業務提供的出發日為週五、六、日、一。花況受天氣影響，這只是參考安排，不等於已確認成團或有名額。\n- **形式**：中文導遊拼團，最多6人；若要英文或雙語導遊，屬另行核價的包團（我們也有英文私人團版本，條件與報價分開計算）。\n- **天數節奏**：11天含珠峰、薩迦寺那兩天；若假期較緊，另有9日版（不含珠峰與薩迦寺）。\n- **費用**：這條目前沒有可直接套用的公告團費與單房差，需要依您的日期與人數核價。\n\n方便告訴我您**大概幾位、想哪個月出發**嗎？我就可以幫您確認適用的價格與該日期的安排。若您是幫同行家人一起看，我也可以把行程資料整理成方便轉給他們看的形式。",
+      "source_turn": 1,
+      "action": null,
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": null,
+        "state": "unknown",
+        "evidence": [],
+        "updated_event_revision": 0,
+        "supersedes": null
+      },
+      "invitation_count": 0
+    },
+    {
+      "kind": "customer_turn",
+      "input": "四位來，2027年4月15~20日從台灣出發",
+      "output": "四位、台灣出發，我先記下來了。有一個要先跟您講清楚的地方：\n\n**這條「林芝桃花＋珠峰11日」的參考出發期是 2027/3/20～4/10**（業務提供的出發日為週五、六、日、一）。您說的 **4/15～4/20 剛好落在這個參考期之後**，我用日曆比對過，這個區間沒有任何符合的參考出發日，所以現在不能說那幾天有團、有名額或有價格。\n\n實際影響大概是這樣：\n- **花況**：這條行程是照桃花季設計的，參考期只到 4/10；4 月中下旬已經超出公告參考期，花開得如何無法確認（而且花況本來就受天氣影響）。\n- **天數**：11 天行程，若 4/15 出發約到 4/25；若 4/20 出發約到 4/30（含頭尾兩天）。台灣往返林芝、拉薩的航班接駁還沒核實，所以整段假期夠不夠要另外看。\n- **人數**：4 位在中文導遊拼團「最多 6 人」的範圍內，這部分沒問題。\n- **費用**：這一條目前沒有可套用的公告團費與單房差，需要顧問依實際日期與人數核價。\n\n所以現在有兩條路可以走：\n1. **日期微調到 3/20～4/10 之間**（週五、六、日、一齣發），最貼近原本的桃花季安排，也比較有機會照參考行程走。\n2. **維持 4/15～4/20**，由顧問確認能不能另外安排（可能要走包團或調整行程，費用另核）。\n\n想先問您一句：**日期有彈性嗎？** 另外四位都是大人嗎（有沒有小孩會影響報價）？\n\n如果方便，也可以留一個您慣用的聯絡方式，我把這條的逐日行程資料整理給您，順便請顧問確認 4 月中下旬這個窗口到底能不能承接、以及四位的實際費用，這樣您跟同行家人討論時會更有依據。",
+      "source_turn": 2,
+      "action": "contact_invitation",
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": {
+          "meaning": "departure",
+          "relation": "window",
+          "alternatives": [
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 15
+            },
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 20
+            }
+          ]
+        },
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "e4eda47a29d847d5b89c859647f1dbb4",
+            "pointer": "",
+            "quote": "2027年4月15~20日從台灣出發",
+            "sha256": "",
+            "source_kind": "customer_event"
+          }
+        ],
+        "updated_event_revision": 3,
+        "supersedes": null
+      },
+      "invitation_count": 1
+    },
+    {
+      "kind": "customer_turn",
+      "input": "請給行程表！",
+      "output": "行程表已經給您了，就是上面那張逐日參考行程。幾個地方我幫您點出來，看的時候比較好判斷：\n\n- **進出點不一樣**：第1天林芝接機、第11天拉薩送機／送火車，所以台灣過去的航班要自己接成「進林芝、出拉薩」，這段接駁我還沒核實，不能先說順不順。\n- **前段是桃花主場**：D1桃花村、D2色季拉山口遠眺南迦巴瓦＋魯朗林海、D3波堆桃花谷與波密桃花溝、D6拉薩桃花秘境，集中在前面幾天。\n- **後段拉到珠峰**：D7羊湖、卡若拉冰川、白居寺到日喀則；D8加烏拉山口、絨布寺、珠峰大本營，當晚住絨布旅館（海拔高、住宿條件比城市簡單）；D9薩迦寺回日喀則，D10扎什倫布寺後搭拉日鐵路回拉薩。\n- **住宿都寫「參考」**：希爾頓花園、希爾頓惠庭、日喀則希爾頓、絨布旅館這些是參考安排，房型與庫存都還沒確認；供氧方式也要逐間確認，不能一概說有供氧。\n- **天數含頭尾**：11天含D1接機與D11送機，等於實際遊玩日比11少；您4/15～4/20出發的話，11天大約走到4/25～4/30。\n\n還有一件事沒解決：**這份是海報的參考行程，參考出發期只到2027/4/10**，所以4/15～4/20那個窗口能不能照這份走，目前還是未定。\n\n要不要我先幫您把「維持4月中下旬」這條路的問題整理給顧問確認？另外也想確認一下：四位都是大人嗎？這會影響報價與房間安排。",
+      "source_turn": 3,
+      "action": null,
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": {
+          "meaning": "departure",
+          "relation": "window",
+          "alternatives": [
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 15
+            },
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 20
+            }
+          ]
+        },
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "e4eda47a29d847d5b89c859647f1dbb4",
+            "pointer": "",
+            "quote": "2027年4月15~20日從台灣出發",
+            "sha256": "",
+            "source_kind": "customer_event"
+          }
+        ],
+        "updated_event_revision": 3,
+        "supersedes": null
+      },
+      "invitation_count": 1
+    },
+    {
+      "kind": "customer_turn",
+      "input": "我們希望是4月15左右出發，",
+      "output": "了解，那就以 **4/15 左右出發** 為準。日期我先記成「4月15日前後出發」，不再當成固定某一天。\n\n不過要先讓您知道：**4/15 前後仍然落在參考出發期（3/20～4/10）之外**，公告的參考出發日裡沒有對應日期，所以那個窗口目前沒有可引用的團費或名額。之前您提的 4/15～4/20，我會一併當作參考區間。\n\n如果您願意提早幾天，最接近的是 **4/9（週五）** 這個參考出發日，在公告期內、也是週五出發，11 天行程算下來大約 **4/9 進、4/19 回**（含頭尾，實際可用時段還要看航班）。跟您原本 4/15 出發相比，只差不到一週，但花況與能否照參考行程走，機會相對高一些；不過 4/9 之後已經接近參考期尾端，桃花是否還盛開同樣要現場看天。\n\n所以想請您決定方向：\n\n1. **可以提早到 4/9 前後**：我照公告期幫您比對可行的出發日，再核價。\n2. **一定要 4/15 左右**：這就要請顧問確認能不能另外安排（例如改走包團或調整行程），費用與住房會另外核算。\n\n您覺得哪一個比較可行？如果日期有一點彈性，直接告訴我「可以往前挪幾天」，我就用這個條件往下確認。",
+      "source_turn": 4,
+      "action": null,
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": {
+          "meaning": "departure",
+          "relation": "approximate",
+          "alternatives": [
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 15
+            }
+          ]
+        },
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "7e5a99f6a6be43989a955dd52d5fb2ae",
+            "pointer": "",
+            "quote": "我們希望是4月15左右出發，",
+            "sha256": "",
+            "source_kind": "customer_event"
+          }
+        ],
+        "updated_event_revision": 5,
+        "supersedes": null
+      },
+      "invitation_count": 1
+    },
+    {
+      "kind": "background",
+      "input": null,
+      "output": "打擾一下，補一個可能對您有幫助的資訊：我剛把 **9日版** 也查了。\n\n**重點是：它的參考出發期也一樣是 3/20～4/10**（週五、六、日、一），並沒有比較寬。所以如果 4/15 前後不能動，換成 9 日版並不會讓那個窗口變得可以承接。\n\n但如果您願意往前挪到 4 月上旬，9 日版有兩個實際好處：前段的桃花村、波密桃花溝、魯朗、拉薩這幾段跟 11 日版是同一套，**少掉的是 D8 珠峰大本營與 D9 薩迦寺那段**，等於少請兩天假、也少一天高海拔過夜。費用同樣沒有可直接套用的公告團費，要依日期和人數核價。\n\n給您一個很好回答的問題就好：**四位裡面，有人很想去珠峰大本營嗎？**\n- 如果「一定要去」→ 留在 11 日版，日期再想辦法往前挪到參考期內。\n- 如果「可有可無」→ 4 月上旬走 9 日版，假期壓力小很多，我可以往這個方向幫您核。\n\n您回一個方向就好，不用現在決定細節。",
+      "source_turn": null,
+      "action": null,
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": {
+          "meaning": "departure",
+          "relation": "approximate",
+          "alternatives": [
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 15
+            }
+          ]
+        },
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "7e5a99f6a6be43989a955dd52d5fb2ae",
+            "pointer": "",
+            "quote": "我們希望是4月15左右出發，",
+            "sha256": "",
+            "source_kind": "customer_event"
+          }
+        ],
+        "updated_event_revision": 5,
+        "supersedes": null
+      },
+      "invitation_count": 1
+    },
+    {
+      "kind": "customer_turn",
+      "input": "3~4月｜西藏桃花節＋珠峰 11日",
+      "output": "我把標題和可訂期資訊核對了一次，其中有一處落差要先說明，免得您以為整個 3～4 月都能訂：\n\n**「3～4月」是這條行程的季節標籤，但實際公告的參考出發期只到 2027/4/10。** 文件上列出的參考出發日只有 3/20～4/10 之間、週五／六／日／一。所以 4/15 前後不在這份參考名單裡；這不是我們故意為難，而是公告範圍就是這樣。\n\n不過我另外查到一個還不錯的選擇，4 月上旬是這樣：\n\n| 參考出發日 | 11天行程走到 |\n|---|---|\n| 4/9（五） | 4/19（一） |\n| **4/10（六）** | **4/20（二）** |\n\n**4/10 出發、4/20 結束**。您原本的需求是「4/15～4/20 出發」，如果把出發日往前挪 5 天，回程日剛好就是您原本設定的 4/20，假期尾巴不用動。而且 4/10 是公告期內的最後一個參考出發日，比 4/15 有依據得多。\n\n要提醒的三件事（這些不能先給承諾）：\n- 這兩個日期只是**參考出發日**，不等於已確認成團或有名額。\n- 上表是**當地行程**的頭尾日；台灣→林芝、拉薩→台灣的航班接駁我還沒核實，實際請假天數要再加。\n- 4/10 已接近參考期尾端，**桃花還開不開無法確認**，花況本身也看天氣。\n\n所以想請您確認一件事就好：**回程抓 4/20 左右可以嗎？** 如果可以，我就用「4/10 出發、4 位」幫您把價格與住宿條件往下確認。費用的部分，這條沒有公告團費與單房差表，得依實際日期和人數核，我會一併請顧問算給您。",
+      "source_turn": 5,
+      "action": null,
+      "job_status": "completed",
+      "dates": {
+        "schema_version": 1,
+        "value": {
+          "meaning": "departure",
+          "relation": "approximate",
+          "alternatives": [
+            {
+              "year": 2027,
+              "month": 4,
+              "day": 15
+            }
+          ]
+        },
+        "state": "known",
+        "evidence": [
+          {
+            "schema_version": 1,
+            "source_id": "7e5a99f6a6be43989a955dd52d5fb2ae",
+            "pointer": "",
+            "quote": "我們希望是4月15左右出發，",
+            "sha256": "",
+            "source_kind": "customer_event"
+          }
+        ],
+        "updated_event_revision": 5,
+        "supersedes": null
+      },
+      "invitation_count": 1
+    }
+  ]
+}

@@ -18,6 +18,7 @@ def save(db, key, job_id, **data):
 
 def collect_turn(db, turn_id, session_id, text):
     from sqlalchemy import select
+    from beta.communication import invitation_context
     job = db.get(Job, turn_id)
     session = db.get(Record, session_id)
     traces = [{'record_id':t.id,'name':t.payload['name'], 'arguments':t.payload['arguments'], 'result':t.payload['result']}
@@ -30,6 +31,7 @@ def collect_turn(db, turn_id, session_id, text):
             'job_id':job.id, 'job_status':job.status, 'error':job.error,
             'terminal_action':job.result.get('action'), 'metrics':job.result,
             'communication':session.payload.get('communication', {}),
+            'invitation_history':invitation_context(db,session_id),
             'trip':db.get(Record,session.payload['trip_id']).payload,
             'reference_plans':plans, 'tool_evidence':traces,
             'tool_evidence_scope':'Current execution only; earlier steps retain their evidence. Original tool records remain intact.'}

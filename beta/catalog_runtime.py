@@ -18,6 +18,7 @@ from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
 from beta.presentation_context import model_tool_result
 from beta.advisor_context import prepare_advisor_context, conversation_focus
+from beta.communication import invitation_context
 
 
 def product_method_context(snapshot, mode, context):
@@ -242,6 +243,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         trip=db.get(Record,session.payload['trip_id'])
         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
         runtime_context.update(introduction_context(db,session.id))
+        runtime_context.update(invitation_context(db,session.id))
         plans=[r.payload for r in db.scalars(select(Record).where(
             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
         if plans: runtime_context['reference_plans']=plans
@@ -397,7 +399,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if first_tool is None: first_tool=time.monotonic()-started
                                 if first_effective is None and call['name']=='present':
                                     first_effective=time.monotonic()-started
-                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (can_wait and call['name'] == 'wait')):
+                            invitation_complete=(call['name']=='present' and result.get('kind')=='contact_invitation' and result.get('turn_complete'))
+                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (can_wait and call['name'] == 'wait') or invitation_complete):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),
@@ -407,6 +410,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                               'first_tool_result_seconds':first_tool,
                                               'first_effective_seconds':first_effective,
                                               'total_seconds': time.monotonic()-started}
+                                if invitation_complete:
+                                    reply=db.get(Record,result['message_id'])
+                                    reply.payload={**reply.payload,'usage':usages,'model_calls':model_calls,'decision_start_id':decision_start_id}
+                                    job.result={**job.result,'action':'contact_invitation','message_id':reply.id}
+                                    from beta.memory import queue_summary
+                                    queue_summary(db,session)
                                 if call['name'] == 'handoff' and parsed[i].get('customer_message', '').strip():
                                     reply = put(db, 'message', {'role':'assistant',
                                         'content':parsed[i]['customer_message'], 'job_id':job_id,
@@ -419,6 +428,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if call['name'] == 'wait' and followup:
                                     session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
                                 if advisor_followup:session.payload={**session.payload,'advisor_followup':None}
+                                if followup and invitation_complete:
+                                    session.payload={**session.payload,'followup':{'status':'drafted','sent':False},'last_followup_at':business_now().isoformat()}
                                 from beta.followup_schedule import finish_turn
                                 finish_turn(db,job,session,config['policy'],job.result.get('message_id'))
                                 db.commit()

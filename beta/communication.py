@@ -48,3 +48,44 @@ def followup_block_reason(payload, purpose, policy=None):
     if (policy or {}).get('stop_followups_after_contact_added',False) and known(state.contact_status, {'customer_reports_added'}):
         return 'customer_reports_external_contact_added'
     return None
+
+
+def present_invitation(db, session, snapshot, text, job_id):
+    """Commit the Agent's complete reply and receipt atomically, rehearsal only."""
+    from beta.db import put
+    if not snapshot['config']['modes'][session.payload['mode']]['proactive_contact']:
+        return {'status':'not_applicable','reason':'external_contact_invitation_disabled'}
+    reason=followup_block_reason(session.payload,'contact_invitation',snapshot['config']['policy'])
+    if reason:
+        return {'status':'not_applicable','reason':reason}
+    reply=put(db,'message',{'role':'assistant','content':text,'job_id':job_id,
+        'release_id':session.payload['release_id'],'model':snapshot['config']['provider'],
+        'completion_scope':'ordinary','action':'contact_invitation'},owner=session.id)
+    receipt=put(db,'contact_invitation',{'message_id':reply.id,'job_id':job_id,
+        'release_id':session.payload['release_id'],'source_revision':session.revision,
+        'execution_state':'recorded_for_rehearsal','delivery_confirmed':False},owner=session.id)
+    return {'status':'success','kind':'contact_invitation','message_id':reply.id,
+        'invitation_id':receipt.id,'execution_state':'recorded_for_rehearsal',
+        'delivery_confirmed':False,'turn_complete':True}
+
+
+def invitation_context(db, session_id):
+    """Actual committed invitations, independent of customer consent claims."""
+    from sqlalchemy import select
+    from beta.db import Record
+    rows=list(db.scalars(select(Record).where(Record.owner==session_id,Record.kind=='contact_invitation')
+        .order_by(Record.created_at.desc(),Record.id.desc()).limit(11)))
+    items=[];size=0
+    for row in rows[:10]:
+        message=db.get(Record,row.payload['message_id'])
+        if message and message.owner==session_id and message.kind=='message':
+            content=message.payload['content']
+            item={**row.payload,'created_at':row.created_at.isoformat()}
+            if size+len(content)<=8000:
+                item['content']=content;size+=len(content)
+            else:
+                item['content_omitted']='Read the stored message via read_history; invitation receipt still retained.'
+            items.append(item)
+    return {'recorded_contact_invitations':items,'invitation_history':{
+        'has_older':len(rows)>10,
+        'scope':'Committed rehearsal replies with invitation receipts, newest first. They prove what was offered, not customer agreement, acquired contact or external delivery. Older plain-text replies may contain unindexed invitations; absence here is not proof of no invitation. Consult recent conversation or read_history. Decide whether another invitation helps; there is no mandatory per-turn invitation.'}}

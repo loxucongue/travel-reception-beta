@@ -98,9 +98,10 @@ class Quote(Arguments):
 
 
 class Present(Arguments):
-    ids: list[str] = Field(min_length=1, max_length=12)
+    ids: list[str] = Field(default_factory=list, max_length=12)
     reasons: dict[str, str] = {}
-    kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote']
+    kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote', 'contact_invitation']
+    customer_message: str = Field('', max_length=6000, description='Only for contact_invitation: the complete customer-facing reply, including the useful answer and voluntary invitation you choose to make. This action commits that reply once and ends the turn; do not send a second text reply. Records an invitation, not contact consent or acquisition. Choose timing and wording from the conversation and service mode.')
     quote_source_id: str = Field('', description='For kind=quote, copy quote_record_id from a quote result in this conversation. The program renders the saved amounts, conditions and gaps; do not supply amounts yourself. Refresh quote after a new customer turn or a change to pricing-related needs.')
     display_language: Literal['zh', 'en'] = Field('zh', description='Quotation card labels only; choose the guest language. Source terms stay verbatim and must be explained accurately in the guest language.')
     repeat_source_id: str = Field('', description='For an introduction explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
@@ -113,6 +114,12 @@ class Present(Arguments):
 
     @model_validator(mode='after')
     def quote_fields(self):
+        if self.kind=='contact_invitation':
+            if (not self.customer_message.strip() or self.ids or self.reasons or self.quote_source_id or
+                    self.material_ids or self.dimensions or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
+                raise ValueError('Invitation presentation requires a complete customer_message and no catalogue display fields')
+        elif self.customer_message or not self.ids:
+            raise ValueError('Catalogue presentations require product IDs and no customer_message')
         if self.kind == 'quote':
             if (len(self.ids)!=1 or not self.quote_source_id or self.reasons or self.dimensions or
                     self.material_ids or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
@@ -176,7 +183,7 @@ class UpdateTrip(Arguments):
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Exact supporting words from source_id, interpreted in context. A generic acknowledgement does not establish assumptions from your own previous answer.')
-    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only: preserve customer alternatives, e.g. {alternatives:[{year:2027,month:9},{year:2027,month:10}]}. Omitted year/day stays unknown. Supply this instead of value for month/day alternatives, with state undecided while comparing. A later correction replaces the choices; do not erase candidates just because the guest has not decided.')
+    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Record meaning (departure/return/holiday/unspecified) and relation (alternatives/window/approximate) from customer evidence. A departure window is not a trip end date. Approximate dates keep one stated anchor, not invented +/- days. Unknown year/day stays unknown; a correction replaces the previous dates without changing duration. Keep other independently stated date constraints in sourced concerns if needed.')
 
     @model_validator(mode='after')
     def recorded_value(self):
@@ -191,12 +198,14 @@ class UpdateTrip(Arguments):
             raise ValueError('party_composition is a nonempty patch for composition only and replaces value')
         if self.field=='composition' and self.value is not None:
             raise ValueError('Use typed party_composition for counts, ages and room requests')
+        if self.field=='dates' and self.value is not None:
+            raise ValueError('Use date_choices with the customer date meaning and precision')
         if self.date_choices is not None:
             if self.field!='dates' or self.value is not None:
                 raise ValueError('date_choices is for dates only and replaces value')
             if self.state=='declined':
                 raise ValueError('Declined date disclosure cannot contain alternatives')
-            if self.state=='known' and len(self.date_choices.alternatives)>1:
+            if self.state=='known' and self.date_choices.relation=='alternatives' and len(self.date_choices.alternatives)>1:
                 raise ValueError('Multiple departure alternatives remain undecided or inferred')
         if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None and self.party_composition is None and self.duration_details is None:
             raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
@@ -241,7 +250,7 @@ CONTRACTS = {
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use itinerary for shared/different documented activities and day schedules, stored once at options[].dimensions.itinerary. dimension_comparison distinguishes identical records, different records, missing data and multiple records needing interpretation; different wording is not proof of a different service or a contradiction. Missing activities are not proven exclusions. Interpret source evidence, not assumed overnight altitude or travel time.'),
     'quote': (Quote, 'Read or calculate approved customer prices. Omit unknown party size, child count or group type to get conditional price bands without a customer total. Each amount belongs to its own offer_id, group_type, party range and date conditions; never combine one offer price with another offer service type. With known inputs, offers contain calculated fares; references remain illustrative amounts with unresolved applicability. Use departure_window for an unsettled period. Eligible dates do not confirm departures or inventory. Fare totals cover fare only. Select supplements by returned term ID and quantity to calculate a conditional fare-plus-charge scenario; the program checks its reviewed fare linkage and validity. Unselected charges are not waived. A missing child price cannot use an adult total. Querying conditions does not save or confirm customer needs.'),
-    'present': (Present, 'Render recommendation/comparison/itinerary cards, a configured ordered introduction, or a quotation from quote_record_id. The guest sees the full source-based content; you receive a display receipt with actual scope and completion progress. Use read_catalog/quote for facts needed in your reasoning rather than treating this receipt as a product lookup. Quotation amounts, conditions and missing data are copied from that calculation, including an unpriced result; explain its implications without recalculating the displayed numbers. Source terms remain verbatim; explain them in the guest language when needed. Read available_introductions first for introductions; a local question or comparison alone does not require the full package. Already recorded content is not repeated. Factual fields come from records; recommendation reasons are model advice, not verified facts.'),
+    'present': (Present, 'Render recommendation/comparison/itinerary cards, a configured ordered introduction, or a quotation from quote_record_id. For a voluntary contact invitation you decide is appropriate, use kind=contact_invitation with the complete customer_message and no IDs: it commits the reply and invitation receipt together and ends this turn. Use recorded_contact_invitations to continue the conversation without repeatedly asking. Other presentation kinds show source content and return a display receipt; use read_catalog/quote for factual reasoning. Quotation amounts, conditions and gaps are copied from the calculation; explain the implications without recalculating. Source terms stay verbatim. Read available_introductions before an introduction; local questions and comparisons do not require the full package. Already recorded content is not repeated. Factual fields come from records; recommendation reasons remain model advice.'),
     'revise_plan': (RevisePlan, 'Create or locally change a reference plan. Bind relevant recorded customer needs; update_constraints refreshes selected needs without altering itinerary items. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Do not store raw contact identifiers in this state.'),
