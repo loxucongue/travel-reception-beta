@@ -21,7 +21,8 @@
       "implementation": "existing present introduction + introduction execution records",
       "acceptance": "完整/部分展示、插话、重看及重启",
       "status": "runtime_exists_data_incomplete",
-      "gap": "frozen test catalogue has one Jiangnan introduction package; Tibet and Beijing need source-scoped package preparation"
+      "gap": "frozen test catalogue has one Jiangnan introduction package; Tibet and Beijing need source-scoped package preparation",
+      "latest_review": "六条基础线路60个有序组与60个素材已离线比对；全部文件哈希一致，但6处原始公共引用缺失，尚未完成视觉及新版组合审核，不算生效。"
     },
     {
       "requirement": "不把讨论、推荐当成客户已选",
@@ -35,7 +36,7 @@
       "acceptance": "有适用价与无适用价分别验证；旧价不当当前价",
       "status": "runtime_exists_data_incomplete",
       "gap": "Only three Jiangnan reference prices in frozen candidate; no restored legacy Tibet prices",
-      "latest_review": "江南单人未套用双人价；六条继承产品价格缺口未解除。"
+      "latest_review": "150条日期/团型价格候选已离线规范化；4/6人计算、冬游跨年、节假日专项通过。所有新增仍 imported，身份提前期保留冲突；未恢复旧价或扩大对客报价。"
     },
     {
       "requirement": "顾虑与价格比较解释自身价值",
@@ -74,5 +75,6 @@
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
   "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
-  "latest_evidence": "advisor-source-scope-20261211.html"
+  "latest_evidence": "advisor-source-scope-20261211.html",
+  "inherited_dependency_review": "docs/inherited-business-review-20261211.html"
 }

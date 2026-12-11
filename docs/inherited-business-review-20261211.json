@@ -1,0 +1,5832 @@
+{
+  "status": "offline_source_review_not_effective_import",
+  "source_sha256": "087343ecb76dc2b3e3b367c1e54b2da19849e8c98555ba414b0e91f39521cf6b",
+  "source_run": 15900,
+  "base_sha256": "7dc07a8e8d6827dd2dcd40ab993009832d1c239a9daefb0565af2d2fdfdce587",
+  "products": [
+    {
+      "product": "au-cn-a10",
+      "legacy": "tibet_overview_10d",
+      "source_facts": 18,
+      "proposed_prices": 34,
+      "source_groups": 10,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-a10-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-a10-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-a10-f4",
+          "key": "route_outline",
+          "value": "D1 林芝24小时接机（参考住宿：林芝希尔顿花园）；D2 色季拉山、远眺南迦巴瓦峰、鲁朗林海（参考住宿：林芝希尔顿花园）；D3 秀巴古堡、巴松措、前往拉萨（参考住宿：拉萨希尔顿惠庭）；D4 布达拉宫、大昭寺、八廓街（参考住宿：拉萨希尔顿惠庭）；D5 扎基寺、色拉寺（参考住宿：拉萨希尔顿惠庭）；D6 羊卓雍措、卡若拉冰川、白居寺（参考住宿：日喀则希尔顿）；D7 加乌拉山口、绒布寺、珠峰大本营（参考住宿：绒布旅馆）；D8 嘉措拉山口观景台、萨迦寺（参考住宿：日喀则希尔顿）；D9 扎什伦布寺、拉日铁路（参考住宿：拉萨希尔顿惠庭）；D10 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-a10-f5",
+          "key": "translation_conflict",
+          "value": "A10中英文海报第4/5天顺序不同。本候选逐日以简体海报为依据；英文海报暂不展示，待校正。"
+        },
+        {
+          "id": "au-cn-a10-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": null,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-a10-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement",
+            "six_people_booking": "private_group_no_other_guests"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-a10"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-a10"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [
+        {
+          "id": "au-cn-a10-dependency-tip",
+          "product_id": "au-cn-a10",
+          "kind": "tip",
+          "description": "司机和导游建议小费分别每人每天30元，合计60元",
+          "amount": 60,
+          "currency": "CNY",
+          "unit": "person_day",
+          "conditions": [
+            "仅本常规线路；费用不含在团费；建议金额非已经收取"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        }
+      ],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-shared-1",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-shared-2",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-shared-3",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-shared-4",
+          "amount": "10280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-private-4",
+          "amount": "10680",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-shared-5",
+          "amount": "10280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-03-01-private-6",
+          "amount": "10080",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-shared-1",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-shared-2",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-shared-3",
+          "amount": "10480",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-shared-4",
+          "amount": "10280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-private-4",
+          "amount": "10680",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-shared-5",
+          "amount": "10280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_low-2027-10-15-private-6",
+          "amount": "10080",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-shared-1",
+          "amount": "12280",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-shared-2",
+          "amount": "12280",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-shared-3",
+          "amount": "12280",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-shared-4",
+          "amount": "12080",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-private-4",
+          "amount": "12480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-shared-5",
+          "amount": "12080",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_summer-2027-05-06-private-6",
+          "amount": "11880",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-shared-1",
+          "amount": "12880",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-shared-2",
+          "amount": "12880",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-shared-3",
+          "amount": "12880",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-shared-4",
+          "amount": "12680",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-private-4",
+          "amount": "13080",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-shared-5",
+          "amount": "12680",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-price_peak-2027-07-01-private-6",
+          "amount": "12480",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12880",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-1",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-2",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-3",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-4",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-5",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-a10-dependency-special-2027-02-10-shared-6",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-02-10",
+          "valid_until": "2027-02-10",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    },
+    {
+      "product": "au-cn-b8",
+      "legacy": "tibet_essence_8d",
+      "source_facts": 16,
+      "proposed_prices": 46,
+      "source_groups": 9,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-b8-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-b8-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-b8-f4",
+          "key": "route_outline",
+          "value": "D1 拉萨24小时接机/接火车（参考住宿：拉萨希尔顿惠庭）；D2 扎基寺、色拉寺（参考住宿：拉萨希尔顿惠庭）；D3 布达拉宫、大昭寺、八廓街（参考住宿：拉萨希尔顿惠庭）；D4 羊卓雍措、卡若拉冰川、白居寺（参考住宿：日喀则希尔顿）；D5 加乌拉山口、绒布寺、珠峰大本营（参考住宿：绒布旅馆）；D6 嘉措拉山口、萨迦寺（参考住宿：日喀则希尔顿）；D7 扎什伦布寺、拉日铁路（参考住宿：拉萨希尔顿惠庭）；D8 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-b8-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": null,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-b8-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-b8"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-b8"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [
+        {
+          "id": "au-cn-b8-dependency-tip",
+          "product_id": "au-cn-b8",
+          "kind": "tip",
+          "description": "司机和导游建议小费分别每人每天30元，合计60元",
+          "amount": 60,
+          "currency": "CNY",
+          "unit": "person_day",
+          "conditions": [
+            "仅本常规线路；费用不含在团费；建议金额非已经收取"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        }
+      ],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-1",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-2",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-3",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-4",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-private-4",
+          "amount": "8380",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-5",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-shared-6",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-03-01-private-6",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-1",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-2",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-3",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-4",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-private-4",
+          "amount": "8380",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-5",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-shared-6",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_low-2027-10-15-private-6",
+          "amount": "7980",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "7980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-1",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-2",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-3",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-4",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-private-4",
+          "amount": "9880",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-5",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-shared-6",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_spring-2027-03-11-private-6",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-03-11",
+          "valid_until": "2027-04-20",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-1",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-2",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-3",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-4",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-private-4",
+          "amount": "9880",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-5",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-shared-6",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_summer-2027-05-06-private-6",
+          "amount": "9480",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-1",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-2",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-3",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-4",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-private-4",
+          "amount": "10380",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-5",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-shared-6",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-price_peak-2027-07-01-private-6",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-1",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-2",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-3",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-4",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-5",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-b8-dependency-special-2027-02-06-shared-6",
+          "amount": "11480",
+          "currency": "CNY",
+          "valid_from": "2027-02-06",
+          "valid_until": "2027-02-06",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "11480",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    },
+    {
+      "product": "au-cn-l8",
+      "legacy": "tibet_linzhi_8d",
+      "source_facts": 12,
+      "proposed_prices": 32,
+      "source_groups": 11,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-l8-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-l8-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-l8-f4",
+          "key": "route_outline",
+          "value": "D1 林芝24小时接机（参考住宿：林芝希尔顿花园）；D2 色季拉山、远眺南迦巴瓦峰、鲁朗林海、扎西岗村（参考住宿：林芝希尔顿花园）；D3 秀巴古堡、巴松措、前往拉萨（参考住宿：拉萨希尔顿惠庭）；D4 扎基寺、色拉寺（参考住宿：拉萨希尔顿惠庭）；D5 布达拉宫、大昭寺、八廓街（参考住宿：拉萨希尔顿惠庭）；D6 羊卓雍措、卡若拉冰川、白居寺（参考住宿：日喀则希尔顿）；D7 扎什伦布寺、拉日铁路（参考住宿：拉萨希尔顿惠庭）；D8 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-l8-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": null,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-l8-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-l8"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-l8"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [
+        {
+          "id": "au-cn-l8-dependency-tip",
+          "product_id": "au-cn-l8",
+          "kind": "tip",
+          "description": "司机和导游建议小费分别每人每天30元，合计60元",
+          "amount": 60,
+          "currency": "CNY",
+          "unit": "person_day",
+          "conditions": [
+            "仅本常规线路；费用不含在团费；建议金额非已经收取"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        }
+      ],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-1",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-2",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-3",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-4",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-private-4",
+          "amount": "8680",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-5",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-shared-6",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-03-01-private-6",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-03-01",
+          "valid_until": "2027-03-10",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-1",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-2",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-3",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-4",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-private-4",
+          "amount": "8680",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-5",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-shared-6",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_low-2027-10-15-private-6",
+          "amount": "8280",
+          "currency": "CNY",
+          "valid_from": "2027-10-15",
+          "valid_until": "2027-11-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "8280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-1",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-2",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-3",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-4",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-private-4",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-5",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-shared-6",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_summer-2027-05-06-private-6",
+          "amount": "9580",
+          "currency": "CNY",
+          "valid_from": "2027-05-06",
+          "valid_until": "2027-06-30",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9580",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-1",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-2",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-3",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-4",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-private-4",
+          "amount": "10380",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-5",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-shared-6",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              1
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-l8-dependency-price_peak-2027-07-01-private-6",
+          "amount": "9980",
+          "currency": "CNY",
+          "valid_from": "2027-07-01",
+          "valid_until": "2027-09-24",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    },
+    {
+      "product": "au-cn-p11",
+      "legacy": "peach_11d_2027",
+      "source_facts": 27,
+      "proposed_prices": 8,
+      "source_groups": 11,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-p11-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-p11-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-p11-f4",
+          "key": "route_outline",
+          "value": "D1 林芝接机、桃花村（参考住宿：林芝希尔顿花园）；D2 色季拉山口、远眺南迦巴瓦峰、鲁朗林海（参考住宿：波密山水）；D3 波堆桃花谷、波密桃花沟、噶朗湖、噶朗王宫、鲁朗小镇（参考住宿：林芝希尔顿花园）；D4 秀巴古堡、巴松措、拉萨（参考住宿：拉萨希尔顿惠庭）；D5 布达拉宫、八廓街、大昭寺（参考住宿：拉萨希尔顿惠庭）；D6 扎基寺、色拉寺、拉萨桃花秘境（参考住宿：拉萨希尔顿惠庭）；D7 羊卓雍湖、卡若拉冰川、白居寺、日喀则（参考住宿：日喀则希尔顿）；D8 加乌拉山口、绒布寺、珠峰大本营（参考住宿：绒布旅馆）；D9 嘉措拉山口、萨迦寺（参考住宿：日喀则希尔顿）；D10 扎什伦布寺、拉日铁路（参考住宿：拉萨希尔顿惠庭）；D11 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-p11-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": 12180,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-p11-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-p11"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-p11"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [
+        {
+          "id": "au-cn-p11-dependency-tip",
+          "product_id": "au-cn-p11",
+          "kind": "tip",
+          "description": "原话建议导游司机每人每天30元；分别还是合计未明确",
+          "amount": 30,
+          "currency": "CNY",
+          "unit": "unknown",
+          "conditions": [
+            "团费不包含；分别计费或合计尚不明确，无法计算整趟总额"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        },
+        {
+          "id": "au-cn-p11-dependency-room",
+          "product_id": "au-cn-p11",
+          "kind": "room_supplement",
+          "description": "桃花标准行程单人房差；只有实际单住时适用",
+          "amount": 3200,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "conditions": [
+            "2027桃花对应产品；不能因一人报名自动加收"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        }
+      ],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-1",
+          "amount": "12780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-2",
+          "amount": "12780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-3",
+          "amount": "12780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-4",
+          "amount": "12580",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-private-4",
+          "amount": "12980",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-5",
+          "amount": "12580",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-shared-6",
+          "amount": "12380",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p11-dependency-party-2027-03-20-private-6",
+          "amount": "12380",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "12780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    },
+    {
+      "product": "au-cn-p9",
+      "legacy": "peach_9d_2027",
+      "source_facts": 25,
+      "proposed_prices": 8,
+      "source_groups": 8,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-p9-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-p9-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-p9-f4",
+          "key": "route_outline",
+          "value": "D1 林芝接机、桃花村（参考住宿：林芝希尔顿花园）；D2 色季拉山口、远眺南迦巴瓦峰、鲁朗林海（参考住宿：波密山水）；D3 波堆桃花谷、波密桃花沟、噶朗湖、噶朗王宫、鲁朗小镇（参考住宿：林芝希尔顿花园）；D4 秀巴古堡、巴松措、拉萨（参考住宿：拉萨希尔顿惠庭）；D5 布达拉宫、八廓街、大昭寺（参考住宿：拉萨希尔顿惠庭）；D6 扎基寺、色拉寺、拉萨桃花秘境（参考住宿：拉萨希尔顿惠庭）；D7 羊卓雍湖、卡若拉冰川、白居寺、日喀则（参考住宿：日喀则希尔顿）；D8 扎什伦布寺、拉日铁路（参考住宿：拉萨希尔顿惠庭）；D9 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-p9-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": 10780,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-p9-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-p9"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-p9"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [
+        {
+          "id": "au-cn-p9-dependency-tip",
+          "product_id": "au-cn-p9",
+          "kind": "tip",
+          "description": "原话建议导游司机每人每天30元；分别还是合计未明确",
+          "amount": 30,
+          "currency": "CNY",
+          "unit": "unknown",
+          "conditions": [
+            "团费不包含；分别计费或合计尚不明确，无法计算整趟总额"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        },
+        {
+          "id": "au-cn-p9-dependency-room",
+          "product_id": "au-cn-p9",
+          "kind": "room_supplement",
+          "description": "桃花标准行程单人房差；只有实际单住时适用",
+          "amount": 2700,
+          "currency": "CNY",
+          "unit": "person_trip",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "conditions": [
+            "2027桃花对应产品；不能因一人报名自动加收"
+          ],
+          "audience": "customer",
+          "status": "imported"
+        }
+      ],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-1",
+          "amount": "10780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-2",
+          "amount": "10780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-3",
+          "amount": "10780",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-4",
+          "amount": "10580",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-private-4",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-5",
+          "amount": "10580",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-200"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-shared-6",
+          "amount": "10380",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              4,
+              5,
+              6,
+              0
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-p9-dependency-party-2027-03-20-private-6",
+          "amount": "10380",
+          "currency": "CNY",
+          "valid_from": "2027-03-20",
+          "valid_until": "2027-04-10",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10780",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "-400"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    },
+    {
+      "product": "au-cn-w8",
+      "legacy": "tibet_winter_8d",
+      "source_facts": 14,
+      "proposed_prices": 22,
+      "source_groups": 11,
+      "current_facts_preserved": [
+        {
+          "id": "au-cn-w8-f1",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；英文或双语导游需另行核价的包团。"
+        },
+        {
+          "id": "au-cn-w8-f3",
+          "key": "reference_scope",
+          "value": "海报为参考行程；房型、供氧具体方式、票价包含范围未由海报确认。英文地图属于此中文产品的翻译，不属于外宾英文 T5～G13 产品。"
+        },
+        {
+          "id": "au-cn-w8-f4",
+          "key": "route_outline",
+          "value": "D1 林芝24小时接机（参考住宿：林芝希尔顿花园）；D2 色季拉山、远眺南迦巴瓦峰、鲁朗林海（参考住宿：波密山水）；D3 然乌湖、来古冰川或冰川秘境（参考住宿：波密山水）；D4 噶朗湖、噶朗村、噶朗王宫、雪山牧场（参考住宿：林芝希尔顿花园）；D5 秀巴古堡、巴松措、湖心岛（参考住宿：拉萨希尔顿惠庭）；D6 布达拉宫、大昭寺、八廓街（参考住宿：拉萨希尔顿惠庭）；D7 羊卓雍措、卡若拉冰川、恰央措、拉萨（参考住宿：拉萨希尔顿惠庭）；D8 拉萨24小时送机/送火车"
+        },
+        {
+          "id": "au-cn-w8-f1-import-audit",
+          "key": "service",
+          "value": "中文导游拼团，最多6人；需要英文或双语导游时改为另行核价的包团。此处仅有本次海报与澳洲增补资料，旧版报价、完整包含项和旧介绍流程未重新提供。"
+        }
+      ],
+      "old_minimum_notice_days": 30,
+      "legacy_offer_not_migrated": null,
+      "proposed_group_and_pace": [
+        {
+          "id": "au-cn-w8-dependency-group",
+          "key": "group_terms",
+          "value": {
+            "shared": {
+              "minimum_to_depart": 2,
+              "capacity": 6,
+              "solo_signup": true,
+              "confirmed_departure_or_inventory": "unknown"
+            },
+            "private": {
+              "minimum_party": 4,
+              "five_person_price": "unknown",
+              "seven_plus_price": "separate_confirmation"
+            },
+            "service_language": "Chinese; bilingual or English service requires separate arrangement"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-w8"
+            ]
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-rest",
+          "key": "travel_pace",
+          "value": {
+            "shared_tour": "沿途在合适地点安排休息和洗手间；路线及景点停留按拼团安排",
+            "private_tour": "调整停留与住宿需按独团条件另行确认",
+            "duration": "依实际路段和路况，来源未给固定全程时长"
+          },
+          "audience": "customer",
+          "status": "imported",
+          "scope": {
+            "product_ids": [
+              "au-cn-w8"
+            ]
+          }
+        }
+      ],
+      "proposed_other_terms": [],
+      "proposed_price_matrix": [
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-1",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-2",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-3",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-4",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-private-4",
+          "amount": "9680",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-5",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-shared-6",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2026-12-15-private-6",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2026-12-15",
+          "valid_until": "2027-01-31",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-1",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-2",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-3",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-4",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-private-4",
+          "amount": "9680",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 4,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "400"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-5",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-shared-6",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [
+              3
+            ],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-price_winter-2027-02-17-private-6",
+          "amount": "9280",
+          "currency": "CNY",
+          "valid_from": "2027-02-17",
+          "valid_until": "2027-02-28",
+          "party_min": 6,
+          "group_type": "private",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "9280",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-1",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 1,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-2",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 2,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-3",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 3,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-4",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 4,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-5",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 5,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        },
+        {
+          "id": "au-cn-w8-dependency-special-2027-02-05-shared-6",
+          "amount": "10980",
+          "currency": "CNY",
+          "valid_from": "2027-02-05",
+          "valid_until": "2027-02-05",
+          "party_min": 6,
+          "group_type": "shared",
+          "eligibility": {
+            "schema_version": 1,
+            "weekdays": [],
+            "minimum_notice_days": 0,
+            "excluded_dates": [],
+            "status": "imported"
+          },
+          "calculation": {
+            "schema_version": 1,
+            "base_amount": "10980",
+            "adjustments": [
+              {
+                "schema_version": 1,
+                "label": "独团加价（已计入）",
+                "amount": "0"
+              },
+              {
+                "schema_version": 1,
+                "label": "人数优惠（已计入，不另减早鸟）",
+                "amount": "0"
+              }
+            ],
+            "status": "imported"
+          }
+        }
+      ],
+      "activation": "pending_explicit_scope_decision"
+    }
+  ],
+  "pending": [
+    "确认新中文产品是否允许继承已清空的旧基础数据，未批准前不激活",
+    "费用适用客群与新版证件提前期核对；旧统一30天规则不恢复",
+    "住宿/车辆照片逐张复核及介绍文案重组；哈希一致不等于权益已审核",
+    "六处有序介绍引用 service.requirements；当前采集的公共/线路事实均无此ID，不能宣称依据完整",
+    "北京基线单独处理：原网页年份缺失及长城景点新旧不一致",
+    "生效后的同条件真实节点对照、完整生命周期、保留集及发布验收尚未完成"
+  ],
+  "database_written": false,
+  "customer_projection_unchanged": true,
+  "introduction_source_gate_passed": false,
+  "unresolved_introduction_references": [
+    {
+      "product": "au-cn-p11",
+      "group": "advisor_greeting",
+      "missing": [
+        "service.requirements"
+      ]
+    },
+    {
+      "product": "au-cn-p11",
+      "group": "rongbuk_upgrade",
+      "missing": [
+        "service.requirements"
+      ]
+    },
+    {
+      "product": "au-cn-p11",
+      "group": "peach_culture",
+      "missing": [
+        "service.requirements"
+      ]
+    },
+    {
+      "product": "au-cn-p11",
+      "group": "no_shopping",
+      "missing": [
+        "service.requirements"
+      ]
+    },
+    {
+      "product": "au-cn-p9",
+      "group": "advisor_greeting",
+      "missing": [
+        "service.requirements"
+      ]
+    },
+    {
+      "product": "au-cn-p9",
+      "group": "no_shopping",
+      "missing": [
+        "service.requirements"
+      ]
+    }
+  ],
+  "new_model_cost": 0,
+  "fact_count": 112,
+  "material_count": 60,
+  "verified_material_count": 60,
+  "ordered_group_count": 60,
+  "draft_sha256": "a7b74bfa4786dd0316cca14bf4bfb691b460477face5e033ad0ba57abfe751f1"
+}
