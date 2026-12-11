@@ -7,6 +7,22 @@ from beta.catalog_release import default_configuration, compile_catalog_release
 from beta.advisor_context import advisor_context, prepare_advisor_context
 
 
+def test_invitation_system_projection_preserves_receipt_not_reply_claims():
+    context={'recorded_contact_invitations':[{'message_id':'m','invitation_id':'i',
+        'content':'A previous reply contains a wrong date and an invitation.',
+        'created_at':'2026-12-11T10:00:00','delivery_confirmed':False,
+        'execution_state':'recorded_for_rehearsal'}],
+        'invitation_history':{'has_older':True},'trip':{}}
+    before=deepcopy(context)
+    result=prepare_advisor_context(snapshot(),'sales',context)
+    receipt=result['recorded_contact_invitations'][0]
+    assert context==before
+    assert 'content' not in receipt and receipt['message_id']=='m' and receipt['invitation_id']=='i'
+    assert receipt['delivery_confirmed'] is False and result['invitation_history']==context['invitation_history']
+    assert receipt['created_at']==context['recorded_contact_invitations'][0]['created_at']
+    assert 'read_history' in receipt['content_location']
+
+
 def snapshot(value='Twin room; subject to date confirmation.'):
     evidence=[{'source_id':'business-sheet','source_kind':'business_document'}]
     entity=Entity(id='route',kind='route',names={'en':'Sample route'},status='approved',

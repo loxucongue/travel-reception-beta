@@ -25,6 +25,15 @@ class DateDifference(Arguments):
         return self
 
 
+class TimingProposal(Arguments):
+    topic: str = Field(min_length=1, description='Existing trip.dates topic for the event being proposed. Departure, arrival and return are different events; choose the matching customer constraint.')
+    candidate_date: date
+
+
+class CheckTiming(Arguments):
+    proposals: list[TimingProposal] = Field(min_length=1, max_length=12)
+
+
 class Search(Arguments):
     query: str
     kinds: list[Literal['destination', 'experience', 'module', 'route', 'knowledge']] = []
@@ -242,6 +251,7 @@ class Followup(Arguments):
 
 
 CONTRACTS = {
+    'check_timing': (CheckTiming, 'Compare proposed exact event dates with current sourced trip.dates constraints. Save customer corrections first, then select the matching timing topic. Returns calendar compatibility and the original event meaning/place; it does not verify transport, inventory, a whole trip, or customer acceptance of an alternative. Unknown precision remains unknown. A finish date cannot establish compatibility with a departure window.'),
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
     'calculate_dates': (DateDifference, 'Calculate between explicit ISO dates with start/end, or shift start by signed offset_days (e.g. -30). Use this for calendar arithmetic instead of mental calculation. Offset is arithmetic, not authority for a booking policy. Do not invent a day when the customer only supplied a month; quote accepts a departure_window.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),

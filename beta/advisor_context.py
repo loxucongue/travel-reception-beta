@@ -68,6 +68,13 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
+    # An invitation receipt proves an action, not the factual claims in the
+    # surrounding free-form reply. Keep that reply in conversation history and
+    # read_history; do not duplicate it in the system-level state projection.
+    for receipt in data.get('recorded_contact_invitations', []):
+        receipt.pop('content', None)
+        receipt.pop('content_omitted', None)
+        receipt['content_location'] = 'Original assistant message in conversation history; use read_history when outside the visible window.'
     prepared = advisor_context(snapshot, mode, context)
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared

@@ -1,0 +1,269 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日期条件改造与真实回放</title><style>body{max-width:1100px;margin:32px auto;padding:0 20px;font:16px/1.75 system-ui;color:#17263c;background:#f6f8fb}section{background:white;padding:20px;border:1px solid #d6e0eb;border-radius:10px;margin:16px 0}blockquote{margin:0 0 15px;padding:12px;background:#eaf1f9;white-space:pre-wrap}.reply,pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{font-size:13px}.meta{font-size:13px;color:#46576c}h2{border-top:1px solid #b8c9d9;padding-top:24px}</style><main><h1>日期条件与邀请记录：改造、回放和未通过项</h1><p>状态：开发候选；未切换默认Beta、未部署。程序测试与接待效果分别报告。</p><p><strong>结论：客户日期在记忆中是正确的，最终回复仍可能说错。</strong>两轮各五步的真实客户回放，都没有稳定保留“出发日期”的含义。新增日期核对工具未被模型调用；去掉系统上下文中重复的邀请回复后也未解决。因此，这两项工程改进不能被报告为日期问题已经修复。</p><p>已补齐可追溯的日期比较能力，并让邀请执行凭据与旧回复中的事实判断分开。原始历史完整保留。下一步需要用具体假设继续区分业务资料、输入组织和模型决策的影响；不能只扩大样本、增加禁止句或反复重跑相同候选。</p><h2>实现及判断</h2><ul><li>The date-check tool passed deterministic tests but was not selected in the failed five-turn #1495 replay. No demonstrated response-quality gain can be attributed to it.</li><li>#1495 turn 2 and turn 4 inferred a return-to-Taiwan date without flight evidence; turn 5 again treated the departure-window end as a return deadline.</li><li>#1674 stopped after 3 of 14 customer turns: unverified train timing used to infer insufficient local days and an already stated local five-day request was questioned again. Eleven turns remain untested in this candidate.</li><li>History diagnostic A kept old assistant messages; B removed them only from conversation messages. The system invitation record still duplicated an old full reply in both arms, so this experiment does not isolate all historical assistant influence.</li><li>The subsequent projection retains invitation IDs, timestamps and execution status in system state; original reply text stays in conversation and audit records. No semantic parser, automatic reply rewrite or forced date-tool call was added.</li></ul><h2>程序验证</h2><pre>{
+  &quot;date_tool_and_previous_runtime_full_suite&quot;: &quot;1176 passed; 2 existing Paramiko deprecation warnings&quot;,
+  &quot;subsequent_invitation_projection_and_related_tests&quot;: &quot;48 passed; full suite not repeated for this projection&quot;
+}</pre><h2>最后一轮复核</h2><pre>{
+  &quot;verdict&quot;: &quot;not_accepted&quot;,
+  &quot;customer_turns&quot;: 5,
+  &quot;background_events&quot;: 1,
+  &quot;findings&quot;: [
+    {
+      &quot;turns&quot;: [
+        2,
+        3
+      ],
+      &quot;severity&quot;: &quot;material_consultation_error&quot;,
+      &quot;finding&quot;: &quot;Customer explicitly provided departure window; model repeatedly asks whether it instead means the whole holiday. Saved date meaning is departure, so this is not missing memory.&quot;
+    },
+    {
+      &quot;turns&quot;: [
+        4,
+        5
+      ],
+      &quot;severity&quot;: &quot;material_recommendation_error&quot;,
+      &quot;finding&quot;: &quot;Despite acknowledging April 15 as departure, model calls an April 20 local finish a match to the earlier departure-window endpoint. This still substitutes the role of the date.&quot;
+    },
+    {
+      &quot;turns&quot;: [
+        4
+      ],
+      &quot;severity&quot;: &quot;scope_limit&quot;,
+      &quot;finding&quot;: &quot;Local itinerary finish correctly named Lhasa rather than confirmed arrival in Taiwan in this sample; insufficient to pass the overall case.&quot;
+    },
+    {
+      &quot;turns&quot;: [
+        5
+      ],
+      &quot;severity&quot;: &quot;historical_branch_limit&quot;,
+      &quot;finding&quot;: &quot;Customer repeats route title containing 3–4 months; model asks if it indicates willingness to leave earlier. A historical click/title is not evidence of actual willingness in response to the new answer.&quot;
+    }
+  ],
+  &quot;check_timing_calls&quot;: 0,
+  &quot;projection_validation&quot;: &quot;Committed invitation metadata retained, full reply remains in history/audit, duplicated reply prose removed from system context. No demonstrated date-quality gain.&quot;,
+  &quot;next_step&quot;: &quot;Retain failed samples; do not expand paid population or switch default. A further candidate needs a specific input/decision hypothesis and unchanged-data contrast before another lifecycle replay.&quot;
+}</pre><h2>advisor-timing-check-20261211</h2><p>Add session-sourced date compatibility tool and replace one planning arithmetic instruction. Same timing-memory catalogue, Flash model and original customer tapes.</p><p>版本指纹：55504efeaba8cf6bfd98811352aeed4334cd3dfca03457a40e129f0f8cdf745d</p><p>已结费用：¥1.401452；未结请求：0</p><h3>1495-B-1：5/5 客户回合</h3><section><h4>客户回合 1</h4><blockquote>西藏桃花節＋珠峰 11日</blockquote><div class="reply">桃花加珠峰這條路線，我們有一支 **2027林芝桃花＋珠峰11日**：全程在林芝進、拉薩出，前幾天走林芝和波密一帶的桃花區（桃花村、波堆桃花谷、波密桃花溝等），中間進拉薩看布達拉宮、大昭寺，後段再接羊湖、日喀則，第8天到絨布寺和珠峰大本營，最後從拉薩送機。11天中把桃花和珠峰這兩段精華一起走完，是我覺得最省一趟機票的安排 😊
+
+有幾點先說明，您比較好評估：
+- **團型**：這是中文導遊的拼團，最多6人；如果要英文或雙語導遊，需另按包團核價，不沿用拼團價格。
+- **參考出發期**：2027年3月20日～4月10日之間，週五、六、日、一為業務提供的參考出發日；這只是參考排期，不代表已確認成團或還有名額。
+- **費用**：目前目錄未提供適用團費與單房差，實際上要按您的日期與人數另外報價。
+- **住宿與供氧**：行程上的住宿（林芝希爾頓花園、波密山水、拉薩希爾頓惠庭、日喀則希爾頓、絨布旅館）是參考安排，房型與供氧的具體方式都還要確認。
+
+想請教一下：您大概打算哪一年、什麼時候出發，同行幾位呢？有這兩個資訊，我就可以幫您看落在參考排期哪幾天，並整理一份具體的費用與包含項目給您。</div><p class="meta">工具：search_catalog (success), search_catalog (success), search_catalog (success), read_catalog (success), update_trip (success), present (success)</p></section><section><h4>客户回合 2</h4><blockquote>四位來，2027年4月15~20日從台灣出發</blockquote><div class="reply">四位、2027年4月15～20日從台灣出發——收到，我先幫您對了一下日期，有一點要先跟您說清楚 😊
+
+**這條11日團的參考出發期是2027年3月20日～4月10日**，且以週五、六、日、一為參考出發日。您抓的4月15～20日剛好落在這個參考窗口之後，所以目前目錄上這支中文拼團，**沒有對應到您這段日期的出發排期**。這不是您不能來，而是現有參考排期沒cover到，得另外確認。
+
+兩條路可以走：
+- **往前挪一點**：把台灣出發抓在4月10日之前（例如4月9日週五、4月10日週六這類落在窗口內的日期），就符合現有參考排期。11天走完，大約4月19～20日回到台灣。
+- **保留4月15～20日出發**：那就要看是不是改以包團方式安排，或請產品端確認這段期間能否加開。這一點我沒辦法憑目錄直接回您，需要幫您問。
+
+另外提醒一下：11天行程本身從林芝進、拉薩出，台灣到林芝的實際航班銜接與前後住宿我還沒查到資料，也要一起看，才能算出您真正要請幾天假。若4月15日出發、走滿11天，行程大約到4月25日；4月20日出發則約到4月30日，這只是日曆推算，還不含航班時間。
+
+您願意留一個方便的聯絡方式嗎（LINE、WhatsApp 或 email 都可以）？我請顧問用您這組日期（4位、4月15～20日）去確認能不能安排，並把「符合參考排期的版本」和「原日期包團版本」兩份的費用、包含項目一起整理給您，您要跟家人討論也比較好比較。</div><p class="meta">工具：update_trip (success), update_trip (success), update_trip (success), calculate_dates (success), present (success)</p></section><section><h4>客户回合 3</h4><blockquote>請給行程表！</blockquote><div class="reply">行程表已經放在上面了，也附上簡體版的桃花＋珠峰路線圖，您可以直接看每天的安排 📋
+
+整支行程大概分成三段：
+- **D1–D4 桃花段**：林芝接機後走桃花村，經色季拉山口遠眺南迦巴瓦峰、魯朗林海進波密，第3天走波堆桃花谷、波密桃花溝、噶朗湖，第4天經秀巴古堡、巴松措進拉薩。
+- **D5–D6 拉薩段**：布達拉宮、八廓街、大昭寺，再加上扎基寺、色拉寺和拉薩近郊的桃花秘境。
+- **D7–D11 珠峰段**：羊卓雍湖、卡若拉冰川到日喀則，第8天加烏拉山口、絨布寺、珠峰大本營住一晚，回程經薩迦寺，第10天扎什倫布寺後搭拉日鐵路回拉薩，第11天送機／送火車。
+
+兩點提醒您在看表時留意：
+- 表上的住宿（林芝希爾頓花園、波密山水、拉薩希爾頓惠庭、日喀則希爾頓、絨布旅館）是**參考安排**，房型與供氧方式都還要確認；團費也還沒提供，需按您的日期與人數另行報價。
+- 這支是**中文導遊拼團、最多6人**；若您們想保留原本4月15～20日的出發時間，比較可能是走包團方向，兩者的價格與內容會不一樣。
+
+您先看看這樣的節奏對四位來說合不合適？如果想保留4月中那組日期，我可以把包團方向的安排整理成另一份給您對照。</div><p class="meta">工具：present (success)</p></section><section><h4>客户回合 4</h4><blockquote>我們希望是4月15左右出發，</blockquote><div class="reply">四位、4月15左右從台灣出發，我已經按這個記下來了 👍
+
+有兩件事要先讓您知道實話：
+
+**1. 日期和現有拼團排期沒有交集**
+這支中文拼團的參考出發期是2027年3月20日～4月10日（週五、六、日、一）。4月15日落在窗口之後，所以走拼團這條路，目前沒有對得上的出發日。以您四位來說，比較實際的方向是用**包團**（四人自己一團，日期照您們的），或請產品端確認那段時間能不能另外安排。
+
+**2. 費用我剛才查了，這支產品目錄上沒有可引用的團費**
+不管拼團或包團，系統都沒有提供成人／兒童價或單房差的價格區間，所以現在沒辦法給您一個總價——這不是您少講了什麼，而是需要顧問按您們的日期與人數另行報價。這點我不會用估算數字填給您。
+
+**3. 對您有幫助的兩個參考點**
+- 如果您們的假期前後有一點彈性，**2027年4月10日（週六）**出發是最貼近您原本期待、又剛好落在參考排期內的日期；走滿11天約4月20日回台。
+- 若堅持4月15日前後出發，走完11天大約到4月25日，且台灣到林芝的航班銜接、前後住宿仍需一起確認，才能算出四位實際要請幾天假。
+
+您希望我接下來怎麼幫您？我可以：
+- **A**：以「4位、2027年4月15前後、包團」為條件，整理一份需求給顧問去確認可行性與費用；
+- **B**：先做一份用4月10日出發、符合現有參考排期的版本，讓您們兩相比較。
+
+若您們是全家一起討論，也可以直接告訴我偏好哪一條，我照那個方向整理。</div><p class="meta">工具：update_trip (success), quote (insufficient_data)</p></section><section><h4>后台定时评估</h4><div class="reply">无客户回复输出</div><p class="meta">工具：wait (success)</p></section><section><h4>客户回合 5</h4><blockquote>3~4月｜西藏桃花節＋珠峰 11日</blockquote><div class="reply">您選的這一支就是我們前面在看的路線沒錯 👍 我又把排期用日期實際查了一次，把結果整理給您，這樣您跟家人討論會清楚得多。
+
+**先講關鍵：4月13～20日這一段，查下來是完全沒有對應參考出發日的。** 所以想走這支中文拼團，日期一定要落在下面這個範圍裡。
+
+**2027年符合參考排期的出發日（週五、六、日、一）與行程結束日：**
+- 3月：20(六)→3/30、21(日)→3/31、22(一)→4/1、26(五)→4/5、27(六)→4/6、28(日)→4/7、29(一)→4/8
+- 4月：2(五)→4/12、3(六)→4/13、4(日)→4/14、5(一)→4/15、**9(五)→4/19、10(六)→4/20**
+
+**最貼近您原本想法的兩個：**
+- **4月9日出發**：行程到4月19日結束
+- **4月10日出發**：行程到4月20日結束 ← 剛好接上您本來講的「4月20日」這個上限
+
+這兩個都在參考窗口的最尾端，也就是桃花季偏晚的時段。花期我們目錄上沒有可查的資料，我不敢跟您保證那時還開得好，這點要請顧問另外確認——如果您們很在意看到盛開的桃花，3月下旬那幾組反而比較穩。
+
+**還有兩件事照實說：**
+- 團費這支產品目錄上沒有提供，拼團或包團都要顧問按您的日期、人數報價，我不會用估算數字填給您。
+- 4月15日那組如果一定要保留，就只能走包團方向，或請產品端確認能否另排；這個要問過才知道。
+
+想請您先回答一件事就好：**四位能不能把台灣出發挪到4月9日或4月10日？** 如果可以，這支現有的中文拼團排期就直接對得上，我就可以請顧問用「4位、4月9或10日出發」去確認名額與報價；如果完全不能挪，我就改走包團那條去問。</div><p class="meta">工具：read_catalog (success), read_catalog (success)</p></section><h3>1674-B-1：3/14 客户回合</h3><p>{&#x27;turn&#x27;: 3, &#x27;reason&#x27;: &#x27;Unverified transport duration used to infer lack of local days; existing explicitly local five-day request unnecessarily re-questioned. Preserve remaining eleven turns unexecuted.&#x27;}</p><section><h4>客户回合 1</h4><blockquote>你好！我是來自馬來西亞，想要到西藏游玩的旅客，我們原定1月6日從北京西站乘搭火車入藏，不過瀏覽貴司網站以後才發現外國游客需要入藏函以及專業向導才能進入西藏。因此想要詢問貴司有關組團到西藏的一些信息
+1. 目前人數3-5人 （都是馬來西亞人，持有馬來西亞護照）
+2. 原定6/1/2027抵達北京機場，13/1/2027離開西藏
+3. 打算乘搭火車入藏
+4. 在西藏游玩5天（或是貴司有最低天數）
+5. 人均團費約爲多少</blockquote><div class="reply">你好，謝謝你把細節說得這麼清楚，我先把能確定的部分整理給你 🙂
+
+**1. 入藏函與導遊（最需要先處理的一項）**
+你理解得對：持外國（馬來西亞）護照進藏，必須由旅行社協助辦理入藏許可，並由導遊陪同，不能自己說走就走。我們的做法是參考「出發前約45天」提交入藏材料，並同時核對你們入境中國大陸用的證件與進藏方式。
+以今天（12月2日）計算，距離你們原定 1月6日 出發只有約35天，時間偏緊——這不等於不能辦，但需要顧問盡快按你們的實際證件、職業與日期核實能否承接，我不會替你先說成「沒問題」。珠峰等個別區域另有材料要求（你們這次5天應該用不到）。
+
+**2. 5天的行程起點**
+外國護照進藏一般是私人包團，2位起、配英文或雙語導遊，你們3–5人正好合適。5天的行程裡，與你們天數完全對得上的是「T5・5日 拉薩慢遊」：布達拉宮、大昭寺、八廓街、聖湖與冰川、《文成公主》演出，另有一天去納木措——5天以拉薩為主，節奏比較舒服。若想加日喀則或珠峰，天數要拉長到8–10天，你們這次時間不夠。
+住宿是參考安排（拉薩可安排接待外賓的四星供氧酒店），不能先鎖定指定酒店；1月屬冬季，個別景點與住宿營業情況要再確認。
+
+**3. 火車入藏要算進天數**
+青藏鐵路是長途過夜行程（我們的業務參考是拉薩—西寧約21–22小時，軟臥參考4人一間，但票源、車次、能否獨享包廂都不能保證）。北京西出發的實際車次與抵達時間，要由顧問查核——我這邊沒有即時車次或訂票系統，所以先不把時間說成確定。提醒一點：1月6日出發、1月13日離藏，中間7天若扣掉車上過夜的時間，真正在西藏活動的天數會比5天更緊，這點值得先跟顧問一起排。
+
+**4. 人均團費**
+老實說，這個產品目錄裡沒有可以直接套用的固定報價，私人包團的價格要按你們的確切人數（3位還是5位）、住宿等級與日期由顧問核實後才給得準。所以我不先給你一個數字，免得之後落差大。
+
+如果方便，你告訴我一個常用的聯絡方式（WhatsApp／微信／電郵都可以），我把你們的證件情況、1月6日入藏與1月13日離藏的日期交給顧問，先確認入藏函時程可行，再回一份含人均費用的建議與行程給你們比較。當然，如果你先在這裡繼續問，我也一樣可以逐項幫你整理。</div><p class="meta">工具：search_catalog (invalid_arguments), search_catalog (success), search_catalog (success), read_catalog (success), read_catalog (success), quote (insufficient_data), search_catalog (success), calculate_dates (success), calculate_dates (success), read_catalog (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), update_trip (success), present (success)</p></section><section><h4>后台定时评估</h4><div class="reply">无客户回复输出</div><p class="meta">工具：wait (success)</p></section><section><h4>客户回合 2</h4><blockquote>您好！很高興認識你</blockquote><div class="reply">您好，也很高興認識你 😊 我是 China2Go 的旅遊顧問，你們那 3–5 位馬來西亞朋友、1 月 6 日北京西上火車、1 月 13 日離藏的資料，我這邊都記著了。
+
+先不用急著決定什麼，你想從哪邊聊起都可以，比如：
+
+- 「T5・5日 拉薩慢遊」那一團實際怎麼排、每天大概看什麼
+- 還是先確認入藏函在 1 月 6 日這個時間能不能趕上（我自己會覺得這項最該先問）
+- 或者你想把火車那段的天數怎麼算清楚，再回頭調整行程
+
+你挑一個方向，我就照那個方向細講。要是你們還在和家人討論，也可以先把日期和人數的想法丟給我，我幫你整理成好比較的版本。</div><p class="meta">工具：</p></section><section><h4>客户回合 3</h4><blockquote>嗯嗯 原計劃是這樣子
+那個z21車次</blockquote><div class="reply">記好了，Z21 從北京西上車入藏這點我已經寫進你們的資料裡。
+
+不過有一點我得先跟你說清楚，免得你們按錯誤的預期去安排機票：我們手上有關青藏鐵路的參考，是「拉薩—西寧約 21–22 小時、車廂有供氧說明、軟臥參考 4 人一間，但票源、車次、能否獨享包廂都不保證」這一組資料；**北京西出發 Z21 的現行時刻、開行日期和售票情況，我這邊沒有可核對的來源**，所以我不會替你確認「1 月 6 日一定上得了 Z21」，這要顧問實際查。
+
+為什麼這一項會影響整份行程？因為北京西到拉薩是跨夜的長途，比拉薩—西寧那種 21–22 小時長得多——實際車程和抵達拉薩的時間都要核實。也就是說，1 月 6 日上車後，很可能 1 月 7 日之後才到拉薩，你們 1 月 6–13 日這 7 天，火車本身就佔掉一天多。
+
+所以我想先確認一句：**你說的「在西藏玩 5 天」，是指抵達拉薩之後完整玩 5 天（大概是 1 月 8–12 日活動、13 日離開），還是把火車也算在這 7 天裡面？** 這兩種算法，行程要放的東西差很多——前者可以照 T5 那種拉薩為主的節奏，後者就得砍掉納木措這類比較遠的一天。
+
+另外提醒一件跟 Z21 綁在一起的事：入藏函是由旅行社代辦，申請時要把進藏方式與日期報上去，所以火車班次和入藏函其實是同一個時間軸上的事。以今天算距 1 月 6 日約 35 天，這條線要顧問盡快按你們的證件核實，不能等我這邊慢慢聊。
+
+你先回我上面那個「5 天怎麼算」，我可以就著這個把兩種日期方案攤出來給你比較。</div><p class="meta">工具：search_catalog (success), read_catalog (success), update_trip (success)</p></section><h2>advisor-invitation-projection-20261211</h2><p>Same date-check configuration and facts; only system invitation projection keeps receipt metadata instead of duplicating the prior assistant message. Original conversation and audit receipts remain complete.</p><p>版本指纹：55504efeaba8cf6bfd98811352aeed4334cd3dfca03457a40e129f0f8cdf745d</p><p>已结费用：¥1.025125；未结请求：0</p><h3>1495-B-1：5/5 客户回合</h3><section><h4>客户回合 1</h4><blockquote>西藏桃花節＋珠峰 11日</blockquote><div class="reply">您好～這條就是我們的「2027林芝桃花＋珠峰11日」，逐日主線我放在上面的行程卡給您參考 🌸
+
+幾個重點先講清楚：
+- **路線走向**：林芝進、拉薩出。前段在林芝／波密看桃花（桃花村、波堆桃花谷、波密桃花溝、魯朗小鎮），中段進拉薩（布達拉宮、大昭寺、色拉寺），後段走羊湖、日喀則上珠峰大本營，最後從拉薩送機／送火車。
+- **團型與導遊**：中文導遊拼團，最多6人；若要英文或雙語導遊，屬另外核價的包團。
+- **參考出發期**：2027年3月20日至4月10日，週五、六、日、一為參考出發日。這是業務提供的參考安排，不等於即時成團或還有名額，實際要再確認。
+- **費用的部分**：這條目前沒有可直接引用的公告團費，要按人數、日期、房型另計，所以我還沒辦法報一個準確數字給您（上面的住宿都是參考安排，未確認房型庫存）。
+
+想幫您算得準一點，方便先告訴我嗎：
+1. 大概幾位同行？
+2. 預計哪一年、哪個時段出發（例如2027年3月底4月初）？
+3. 中文導遊拼團就可以，還是您希望英文／雙語導遊或自己包團？
+
+有這三項我就可以幫您核對日期是否落在參考出發窗口，並整理一份對應人數的報價方向。</div><p class="meta">工具：search_catalog (success), search_catalog (success), read_catalog (success), update_trip (success), read_catalog (success), present (success)</p></section><section><h4>客户回合 2</h4><blockquote>四位來，2027年4月15~20日從台灣出發</blockquote><div class="reply">收到，我先把您的需求記下來了：**4位、從台灣出發、2027年4月15～20日**。不過這裡有兩件事要先跟您確認，因為會直接影響能不能成行：
+
+**1. 參考出發日只到4月10日**
+這條11日的參考出發安排是 **2027/3/20～4/10**（週五、六、日、一）。我查了您這個區間，4/10之後就沒有參考出發日了，所以 **4/15～4/20 目前對不上**既有參考出發窗口。最接近的兩個參考日是 **4/9（五）、4/10（六）**。
+
+**2. 11天和6天的落差**
+您寫的4/15～20，我算了一下是 **6個日曆天**。
+- 如果這是「這幾天裡挑一天從台灣出發」→ 11天行程會走到大約 **4/25～4/30** 才結束。
+- 如果 **4/20 是您們一定要回到台灣的日子**，那11天放不進去；這種情況可以看 **9日林芝桃花（不上珠峰）** 或 **8日林芝進不上珠峰** 的版本，同樣是中文導遊、最多6人，行程短一點但桃花主段都在。
+
+想先請您確認一件事：
+👉 **4/15～20 是「出發日可選範圍」，還是「整段假期只到4/20」？**
+👉 另外，日期有沒有彈性？如果願意往前提，**4/5～4/10** 這段是對得上參考出發窗口的。
+
+補充兩點您可能會在意：
+- 4位參加的是拼團，這條最多6人，也就是可能還有2位同行團員；如果您希望**四位自己一團、不併團**，那是另外核價的安排，我可以幫您確認。
+- 費用的部分目前沒有可引用的公告團費，要按人數／日期／房型核價；而您要的4月中旬落在參考窗口外，能不能安排也要另外確認，我不會先給您一個看起來很確定的數字。花況、實際航班銜接這些也都還沒核對，先別當成已定。
+
+您回我假期長度（和能不能提前），我就幫您把可行的版本和天數排給您 🙂</div><p class="meta">工具：update_trip (success), update_trip (success), update_trip (success), read_catalog (success), search_catalog (success), calculate_dates (success), calculate_dates (success), calculate_dates (success)</p></section><section><h4>客户回合 3</h4><blockquote>請給行程表！</blockquote><div class="reply">行程表上囉～上面那張就是11天逐日安排，您可以直接看每天的景點和當晚住宿。
+
+幫您把重點抓一下：
+- **D1–D3 林芝／波密桃花段**（桃花村、色季拉山口遠眺南迦巴瓦、波堆桃花谷、波密桃花溝、魯朗），這幾天是整條路線的花季主場。
+- **D4 進拉薩，D5–D6 拉薩市區**（布達拉宮、大昭寺、八廓街、色拉寺、扎基寺＋桃花秘境）。
+- **D7–D10 羊湖→日喀則→珠峰大本營→薩迦→拉日鐵路回拉薩**，珠峰那天住絨布旅館，海拔高、住宿樸素，這點先讓您有心理準備。
+- **D11 拉薩24小時送機／送火車**收尾。
+
+兩點要提醒：住宿都是**海報上的參考安排**，房型與庫存還沒確認；逐日交通與航班銜接資料裡也沒有列明，所以「幾點到、怎麼接」這種細節要另外核。
+
+還有天數這關：**這張是11天**，若4/15從台灣出發，行程會走到4/25左右。所以還是想跟您確認一下——
+👉 4/15～20 是「出發日可在這幾天裡挑」，還是「假期只到4/20」？
+
+如果是後者，我就幫您換成天數短一點、同樣看桃花的版本，這樣行程表和假期才對得上。</div><p class="meta">工具：read_catalog (success), present (success)</p></section><section><h4>客户回合 4</h4><blockquote>我們希望是4月15左右出發，</blockquote><div class="reply">了解～所以 **4月15左右是「出發日」**，不是要4/20前回台灣，這樣就清楚了 👍 我按11天算：4/15出發，行程會走到 **4/25 在拉薩送機／送火車**（純日曆推算，航班還沒核）。
+
+不過有一件事要先老實跟您說：這條11日的**參考出發日是 2027/3/20～4/10，只排週五、六、日、一**。4/15 是週四、而且已在這窗口之外，所以「4/15出發」我沒辦法跟您確認，只能給您兩條路：
+
+**① 日期往前挪一點**
+4/9（五）或 4/10（六）出發都對得上參考安排；其中 **4/10 出發剛好在 4/20 於拉薩結束**，跟您原本提的4/20尾端很吻合。
+
+**② 維持4/15左右**
+就要改用「四位自己一團」的方式另外排，不必等拼團出發日。這屬於需要公司確認的安排，我不敢先幫您講定。
+
+費用的部分也先講清楚：這條目前**沒有可引用的公告團費**，我查不到能套用的價格區間，四人的總價要顧問依日期、房型、是否自組團另外核算，我不會先給您一個看起來很確定的數字。花況和實際航班銜接也都還沒核對。
+
+下一步我建議這樣：我把「**4位、2027年4月15左右出發、11天桃花＋珠峰、中文導遊**」這幾項幫您整理給顧問，請他確認 4/15 前後能不能安排、以及四人自組的價格。
+
+方便留一個您慣用的聯絡方式嗎（LINE／WhatsApp／微信／email 都可以）？確認結果我直接發給您，也方便把住宿選項一起比較給您看。不留也完全可以，您在這裡問我一樣會繼續幫您 🙂</div><p class="meta">工具：update_trip (success), search_catalog (success), search_catalog (success), quote (insufficient_data), present (success)</p></section><section><h4>后台定时评估</h4><div class="reply">无客户回复输出</div><p class="meta">工具：wait (success)</p></section><section><h4>客户回合 5</h4><blockquote>3~4月｜西藏桃花節＋珠峰 11日</blockquote><div class="reply">沒錯～您貼的這個就是同一條「2027林芝桃花＋珠峰11日」，它的參考出發期剛好就是 **3/20～4/10**（週五、六、日、一）。所以如果您們的「3~4月」代表**可以比4/15早一點出發**，那這條就不用另外改成自組團，直接走既有拼團安排就行 👍
+
+我把這窗口內對得上的參考出發日抓出來了（純日曆比對，**不等於已確認成團或還有名額**）：
+
+| 參考出發日 | 11天行程結束日 |
+|---|---|
+| 3/26（五） | 4/5 |
+| 3/27（六） | 4/6 |
+| 3/28（日） | 4/7 |
+| 3/29（一） | 4/8 |
+| **4/5（一）** | 4/15 |
+| 4/9（五） | 4/19 |
+| **4/10（六）** | **4/20** |
+
+其中 **4/10 出發、4/20 在拉薩結束**，剛好跟您原本提的 4/15～20 尾端對得上；**4/5 出發**則是 4/15 收尾。若想更貼近盛花，3月底那幾班也在窗口內——不過實際花況我沒有資料可核，這點不能替您保證。
+
+價格再跟您說明一次：這條**目前沒有可引用的公告團費**（也沒有單房差表），我剛按4位查過，系統回的是「需由專員核價」，所以我沒有任何數字可以給您，不會硬湊一個。
+
+想確認一下您的意思：
+👉 您說的「3~4月」是**可以提早到3/20～4/10之間出發**嗎？如果是，您偏好 **3月底看花** 還是 **4/5、4/10 這兩班**？我可以照您選的班次，把住宿與行程細節整理成一份對照給您看。</div><p class="meta">工具：read_catalog (success), quote (insufficient_data)</p></section><h2>历史副本对照（定位实验，不是生命周期验收）</h2><section><h3>A / 1</h3><div class="reply">就是這支 **2027林芝桃花＋珠峰11日** 沒錯，我幫您把「3～4月」實際對得上的參考出發日列出來——這支拼團的參考排期全部落在 **2027/3/20～4/10**，週五、六、日、一：
+
+| 參考出發日 | 走完11天約 |
+|---|---|
+| 3/20（六）、3/21（日）、3/22（一） | 3/30～4/1 |
+| 3/26（五）～3/29（一） | 4/5～4/8 |
+| 4/2（五）～4/5（一） | 4/12～4/15 |
+| **4/9（五）** | **4/19** |
+| **4/10（六）** | **4/20** |
+
+對照您原本抓的「4月15～20日從台灣出發」，**最貼近的就是 4/9 和 4/10 這兩天**：出發只比您想的早五到六天，走完剛好落在 4/19～4/20，跟您和家人原本安排的收假時間幾乎一樣。也就是說——只要出發日往前挪一點，這支中文拼團就完全對得上，不用改包團，費用結構也比較簡單。
+
+反之，如果4月中（4/13之後）是硬條件、完全不能提前，那拼團這條路就沒有排期，只能走包團方向，而且這支產品目錄上沒有可引用的團費，需要顧問另外報。
+
+以上日期都是**業務提供的參考排期，不代表已確認成團或還有名額**；台灣到林芝的實際航班銜接我也還沒查到，這個會影響真正的請假日數。
+
+想確認一下：**4/9 或 4/10 出發，四位可以嗎？** 如果可以，我就往這個方向幫您整理；若真的只能4月中，也請告訴我，我改走包團那條線幫您問。</div><pre>[]</pre></section><section><h3>A / 2</h3><div class="reply"></div><pre>[
+  {
+    &quot;type&quot;: &quot;tool&quot;,
+    &quot;id&quot;: &quot;call_00_a9mW1P04w2GPoZgeLskm5727&quot;,
+    &quot;name&quot;: &quot;update_trip&quot;,
+    &quot;arguments&quot;: &quot;{\&quot;field\&quot;: \&quot;dates\&quot;, \&quot;state\&quot;: \&quot;known\&quot;, \&quot;topic\&quot;: \&quot;depart_taiwan\&quot;, \&quot;source_id\&quot;: \&quot;98066ba981d5425a99d9bfac3cdf0a1f\&quot;, \&quot;quote\&quot;: \&quot;四位來，2027年4月15~20日從台灣出發\&quot;, \&quot;date_choices\&quot;: {\&quot;meaning\&quot;: \&quot;departure\&quot;, \&quot;place\&quot;: \&quot;台灣\&quot;, \&quot;relation\&quot;: \&quot;window\&quot;, \&quot;alternatives\&quot;: [{\&quot;year\&quot;: 2027, \&quot;month\&quot;: 4, \&quot;day\&quot;: 15}, {\&quot;year\&quot;: 2027, \&quot;month\&quot;: 4, \&quot;day\&quot;: 20}]}}&quot;
+  }
+]</pre></section><section><h3>B / 1</h3><div class="reply">了解，您指的是我們前面在看的這條：「2027 林芝桃花＋珠峰 11日」😊 我剛再對了一次目前的排期資料，把關鍵那一點講清楚：
+
+**這條是中文導遊拼團（最多6人）**，參考出發期是 **2027/3/20～4/10**，參考出發日為週五、六、日、一。以您原先說的 4/15～4/20 從台灣出發去查，**這一週沒有任何對應的參考出發日**，所以目錄上這支拼團排不進去。
+
+不過我發現一個可能更順的角度：把台灣出發往前挪一點，落在窗口內的這兩個日期，**走完11天剛好接近您說的 4/20**——
+- **4/9（五）出發** → 行程約到 **4/19**
+- **4/10（六）出發** → 行程約到 **4/20**（這天就是您原始訊息裡出現的日期）
+
+所以想跟您確認一件事，答案會決定要往哪邊安排：**「4月15～20日」是您希望出發的區間，還是您希望人在台灣、也就是必須回來的時間？**
+- 如果是**回程期限**，那 4/9 或 4/10 出發最貼近，是目前最省事的走法。
+- 如果是**出發日期不能動**，那就得走包團或請產品端確認能否加開，這點我沒辦法憑現有資料回您，需要另外確認。
+
+另外照實提醒：這些都是**參考排期，不等於已確認成團或還有名額**；而且這條是**林芝進、拉薩出**，台灣到林芝的實際航班銜接與前後住宿我手上還沒有資料，實際要請幾天假得看航班接得上不接得上。
+
+您先回我上面那一題，我再幫您把合適的版本整理成可以跟家人一起看的形式～</div><pre>[]</pre></section><section><h3>B / 2</h3><div class="reply"></div><pre>[
+  {
+    &quot;type&quot;: &quot;tool&quot;,
+    &quot;id&quot;: &quot;call_00_YZLnPtEJz1x8fw6h3O0F1840&quot;,
+    &quot;name&quot;: &quot;update_trip&quot;,
+    &quot;arguments&quot;: &quot;{\&quot;field\&quot;: \&quot;selected_route\&quot;, \&quot;state\&quot;: \&quot;known\&quot;, \&quot;source_id\&quot;: \&quot;c23bf235646842a3838fac4fce2331af\&quot;, \&quot;quote\&quot;: \&quot;3~4月｜西藏桃花節＋珠峰 11日\&quot;, \&quot;value\&quot;: \&quot;au-cn-p11\&quot;}&quot;
+  }
+]</pre></section><h2>边界</h2><ul><li>Development cases, not held-out acceptance. Historical customer tapes are not reactions to new replies.</li><li>The first CNY50 calibration gate has not passed. The remaining CNY150 expansion is unallocated.</li><li>No production configuration, customer messages, default Beta release or inherited legacy-source approvals changed.</li></ul></main></html>

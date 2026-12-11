@@ -94,6 +94,13 @@ class CatalogExecutor:
         elif name == 'read_history':
             from beta.context import read_history
             result=read_history(db,session.id,**args)
+        elif name == 'check_timing':
+            from beta.timing_check import check_timing
+            trip=db.get(Record,session.payload['trip_id'])
+            if not trip or trip.kind!='trip':raise ValueError('Missing trip')
+            # Session-dependent read: use current saved corrections, never a
+            # prefetched result from an earlier turn or an untrusted caller.
+            result=check_timing(db,session,trip,args['proposals'])
         elif name == 'quote':
             from beta.price_prerequisites import validate_acknowledgements
             from beta.party_composition import bind_quote_party
