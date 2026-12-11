@@ -139,7 +139,6 @@ class CatalogExecutor:
                 raise InvalidCustomerSource()
             if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
             grouped = args['field'] in ('interests','concerns')
-            if bool(args['topic']) != grouped: raise ValueError('Topic is only required for interests and concerns')
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
             if args.get('duration_details') is not None:
                 value=args['duration_details']

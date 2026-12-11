@@ -135,7 +135,7 @@ TripField = Literal['current_priority', 'origin', 'destination', 'dates', 'durat
 
 class NeedReference(Arguments):
     field: TripField
-    topic: str = ''
+    topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
 
     @model_validator(mode='after')
     def grouped_topic(self):
@@ -174,9 +174,7 @@ class CheckPlan(Arguments):
         description='Customer-provided available days, if known. Omit when undecided; the original route length is not the customer holiday limit. The tool can still calculate documented module duration and inspect missing connections.')
 
 
-class UpdateTrip(Arguments):
-    field: TripField
-    topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
+class UpdateTrip(NeedReference):
     value: Any = Field(None, description='For party_size (persons), an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition, for duration use duration_details instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.')
     duration_details: TravelDuration | None = Field(None, description='For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Preserve the customer stated basis. Catalogue tour length does not determine their available time or establish transport feasibility.')
     party_composition: PartyComposition | None = Field(None, description='For composition only, instead of value: patch customer-stated adults, children, child_ages or room_request. Omit unchanged components to retain them and their sources; explicit null clears a component. Record adults/children from the customer, never infer adult-only from silence or age thresholds. Qualitative family/solo is travel_party; private/shared purchase is service_mode. Room requests do not establish included bedding or a fee exemption.')

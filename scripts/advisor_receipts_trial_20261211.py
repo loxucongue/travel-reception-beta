@@ -14,9 +14,10 @@ OUT=ROOT/'private/advisor-receipts-20261211'
 SOURCE=ROOT/'private/advisor-history-20261211/lifecycles'
 URL='sqlite:///'+(OUT/'replays.db').as_posix()
 PRIOR_BATCHES=('lifecycle-20261211/calibration','advisor-quality-20261211','advisor-history-20261211')
+ALLOCATION_CNY=6
 
 
-def freeze():
+def freeze(configuration_transform=None):
     if OUT.exists():raise ValueError('Preserve prior evidence')
     master=environment();auth=trial.read(ROOT/'private/lifecycle-budget-20261211.json')
     prior=[trial.read(ROOT/f'private/{folder}/settlement.json') for folder in PRIOR_BATCHES]
@@ -24,7 +25,7 @@ def freeze():
     expected=auth['authorization']['spent_at_start']+sum(r['known_cost_cny'] for r in prior)
     with master() as db:spent=db.get(Record,'model-budget').payload['reserved_cny']
     if abs(spent-expected)>1e-6:raise ValueError('Master ledger changed; reconcile allocations')
-    amount=6
+    amount=ALLOCATION_CNY
     from beta.budget import reserve
     rid=reserve({'model':'deepseek-flash-receipts-allocation',
         'cumulative_task_ceiling_cny':auth['authorization']['spent_at_start']+50},amount)
@@ -38,6 +39,8 @@ def freeze():
     trial.OUT=OUT;trial.URL=URL;sessions=trial.configure(amount)
     Base.metadata.create_all(factory(URL)[0])
     cfg=trial.read(SOURCE/'configuration.json');graph=trial.read(SOURCE/'catalog.json')
+    if configuration_transform is not None:
+        cfg=configuration_transform(cfg)
     trial.write(OUT/'configuration.json',cfg);trial.write(OUT/'catalog.json',graph)
     snap=compile_catalog_release(cfg,graph,trial=True)
     with sessions() as db:
@@ -49,10 +52,10 @@ def freeze():
     manifest.update(release_id=release_id,digest=snap['digest'],model_spec=snap['model_spec'],
         files={str(p.relative_to(ROOT)):trial.hash_file(p) for p in files},
         candidate='Typed date meaning/precision and atomic rehearsal invitation receipts. Same original advisor method and same current-source catalogue as prior continuous trial.',
-        budget='New bounded allocation CNY6 from remaining first CNY50 calibration. No new authorization.',
+        budget=f'New bounded allocation CNY{amount} from remaining first CNY50 calibration. No new authorization.',
         scope='Original customer-only tape and new assistant outputs; no old assistant text. Review references after each step; not real customer reaction or conversion evidence.')
     trial.write(OUT/'manifest.json',manifest)
-    print('Frozen CNY6 candidate; no default release changed')
+    print(f'Frozen CNY{amount} candidate; no default release changed')
 
 
 if __name__=='__main__':

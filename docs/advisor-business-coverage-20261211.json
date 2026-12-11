@@ -2,17 +2,76 @@
   "status": "implementation_candidate_not_released",
   "source": "Dec11 read-only production input comparison; current Dec6 business-source catalogue",
   "requirements": [
-    {"requirement": "以公司顾问身份，按客户实际表达交流", "implementation": "scripts/advisor_methods_20261211.py: identity, sales response_style", "acceptance": "模型回答不把内部目录核查当作客户任务；跨语言不改变服务模式", "status": "candidate"},
-    {"requirement": "先回答当前问题，再决定追问或邀联", "implementation": "existing consultation/contact methods replaced by candidate", "acceptance": "补人数、询价、餐食、局部问题及考虑收尾真实节点", "status": "candidate"},
-    {"requirement": "明确选线后可完成有序图文介绍", "implementation": "existing present introduction + introduction execution records", "acceptance": "完整/部分展示、插话、重看及重启", "status": "runtime_exists_data_incomplete", "gap": "frozen test catalogue has one Jiangnan introduction package; Tibet and Beijing need source-scoped package preparation"},
-    {"requirement": "不把讨论、推荐当成客户已选", "implementation": "beta/advisor_context.py uses separate recorded relationships; no text matching", "acceptance": "test_advisor_context: no inferred-choice preload; no mutation", "status": "free_test_passed"},
-    {"requirement": "使用适用报价与条件", "implementation": "existing quote execution and price provenance", "acceptance": "有适用价与无适用价分别验证；旧价不当当前价", "status": "runtime_exists_data_incomplete", "gap": "Only three Jiangnan reference prices in frozen candidate; no restored legacy Tibet prices"},
-    {"requirement": "顾虑与价格比较解释自身价值", "implementation": "candidate comparison/consultation methods", "acceptance": "年龄、住宿、团型、价格比较，不编造竞品缺点", "status": "candidate"},
-    {"requirement": "已邀请后继续正常咨询，尊重拒联", "implementation": "candidate contact method + existing communication records", "acceptance": "1535 tips node, 1908 stop-contact node, continuous lifecycle", "status": "candidate"},
-    {"requirement": "沉默后用新价值触达或等待", "implementation": "candidate reengagement + existing followup scheduler", "acceptance": "actual due event; no invented customer utterance; inbound cancels stale task", "status": "candidate_requires_lifecycle"},
-    {"requirement": "公司说明、证件与特殊业务按适用资料回答", "implementation": "existing knowledge retrieval and scoped facts", "acceptance": "来源与适用对象检查，不默认所有旧业务政策已迁移", "status": "requires_source_coverage_review"},
-    {"requirement": "人工接管、取消及发送权限", "implementation": "existing execution guards unchanged", "acceptance": "full regression and affected runtime tests", "status": "regression_running"}
+    {
+      "requirement": "以公司顾问身份，按客户实际表达交流",
+      "implementation": "scripts/advisor_methods_20261211.py: identity, sales response_style",
+      "acceptance": "模型回答不把内部目录核查当作客户任务；跨语言不改变服务模式",
+      "status": "candidate",
+      "latest_review": "有真实中文样例；仍需完整市场与语言范围验收。"
+    },
+    {
+      "requirement": "先回答当前问题，再决定追问或邀联",
+      "implementation": "existing consultation/contact methods replaced by candidate",
+      "acceptance": "补人数、询价、餐食、局部问题及考虑收尾真实节点",
+      "status": "candidate",
+      "latest_review": "江南独旅与天数承接有可用样例；日期理解失败仍保留。"
+    },
+    {
+      "requirement": "明确选线后可完成有序图文介绍",
+      "implementation": "existing present introduction + introduction execution records",
+      "acceptance": "完整/部分展示、插话、重看及重启",
+      "status": "runtime_exists_data_incomplete",
+      "gap": "frozen test catalogue has one Jiangnan introduction package; Tibet and Beijing need source-scoped package preparation"
+    },
+    {
+      "requirement": "不把讨论、推荐当成客户已选",
+      "implementation": "beta/advisor_context.py uses separate recorded relationships; no text matching",
+      "acceptance": "test_advisor_context: no inferred-choice preload; no mutation",
+      "status": "free_test_passed"
+    },
+    {
+      "requirement": "使用适用报价与条件",
+      "implementation": "existing quote execution and price provenance",
+      "acceptance": "有适用价与无适用价分别验证；旧价不当当前价",
+      "status": "runtime_exists_data_incomplete",
+      "gap": "Only three Jiangnan reference prices in frozen candidate; no restored legacy Tibet prices",
+      "latest_review": "江南单人未套用双人价；六条继承产品价格缺口未解除。"
+    },
+    {
+      "requirement": "顾虑与价格比较解释自身价值",
+      "implementation": "candidate comparison/consultation methods",
+      "acceptance": "年龄、住宿、团型、价格比较，不编造竞品缺点",
+      "status": "candidate"
+    },
+    {
+      "requirement": "已邀请后继续正常咨询，尊重拒联",
+      "implementation": "candidate contact method + existing communication records",
+      "acceptance": "1535 tips node, 1908 stop-contact node, continuous lifecycle",
+      "status": "candidate",
+      "latest_review": "邀联方法重复回放及拒收反例见最新报告；仅为已跑样本的证据。"
+    },
+    {
+      "requirement": "沉默后用新价值触达或等待",
+      "implementation": "candidate reengagement + existing followup scheduler",
+      "acceptance": "actual due event; no invented customer utterance; inbound cancels stale task",
+      "status": "candidate_requires_lifecycle",
+      "latest_review": "实际后台演练既有补充亮点，也有选择wait；拒收后的任务已取消。"
+    },
+    {
+      "requirement": "公司说明、证件与特殊业务按适用资料回答",
+      "implementation": "existing knowledge retrieval and scoped facts",
+      "acceptance": "来源与适用对象检查，不默认所有旧业务政策已迁移",
+      "status": "requires_source_coverage_review"
+    },
+    {
+      "requirement": "人工接管、取消及发送权限",
+      "implementation": "existing execution guards unchanged",
+      "acceptance": "full regression and affected runtime tests",
+      "status": "regression_running",
+      "latest_review": "参数分类修正后71项相关回归、最终完整回归1110项通过；未部署，未验证真实渠道发送。"
+    }
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
-  "review_limit": "Developer review is not business acceptance. No paid model result is marked passed here."
+  "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
+  "latest_evidence": "advisor-breadth-20261211.html"
 }

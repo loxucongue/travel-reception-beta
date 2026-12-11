@@ -1,0 +1,840 @@
+{
+  "quality_gate": "not_passed",
+  "deployed": false,
+  "reviewer": "开发逐例复核，不是模型评分或业务批准",
+  "baseline": [
+    {
+      "case": 1658,
+      "complete_customer_tape": true,
+      "release_digest": "be0e12b4e1c7eeef234d8163a924111939687c109573d3f5523892d0a30177b5",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "我想了解上海/蘇州/杭州的微包團",
+          "background": null,
+          "reply": "這是我們最貼近您需求的【上海蘇杭＋烏鎮5天微包團】，已經把整份行程和照片都發給您了～\n\n先幫您抓個重點：\n- **微包團＝私人小團**：全程由一位持證導遊兼司機開車帶你們玩，5/7/9座VIP車，不用自己拖行李轉高鐵。\n- **路線**：上海進出，Day2蘇州（寒山寺、獅子林、山塘街），晚上直接住進**烏鎮西柵景區裡**，Day3-4杭州（西湖遊船、花港觀魚、杭州足浴、胡雪岩故居、德壽宮），最後回上海看外灘夜景。\n- **含**：4晚四鑽酒店（含烏鎮景區內一晚）、早餐、門票預約、機場專車接送、西湖遊船、足浴、地鐵一日卡、保險。\n- **不含**：機票、台胞證、午晚餐、小費、個人消費；迪士尼、加住或額外體驗另計。\n\n小提醒：您提到的是上海／蘇州／杭州，這個方案多了「烏鎮住一晚」，通常是客人最喜歡的一段；如果只想走三個城市，行程也可以增減調整。\n\n方便問一下您大概幾位、想什麼時候出發嗎？我可以幫您看適用的日期和費用～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "load_skill",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 27.75,
+          "total_seconds": 37.32799999997951
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "小提醒，先幫你們留意兩件實用的事～\n\n- **機票怎麼訂**：這條路線是**上海進、上海出**，回程也從上海，所以直接訂上海來回就好；第一天含24小時專車接機，就算搭到紅眼班機也不用擔心。\n- **德壽宮要實名預約**：這幾年才重新開放，名額有限，我們會提前幫你們訂好，不用自己搶。\n\n行程的增減、天數長短都可以討論；你們比較想維持5天，還是想多留一兩天在杭州或上海慢慢逛呢？",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 7.515000000130385,
+          "total_seconds": 18.95299999997951
+        },
+        {
+          "customer": "我是獨旅。單純就是感受歷史文化風情。放空放鬆的行程",
+          "background": null,
+          "reply": "一個人走這個微包團，其實挺剛好的～\n\n**為什麼適合您說的「歷史文化＋放鬆」**\n- 歷史文化：寒山寺、獅子林、七里山塘、胡雪岩故居，加上這幾年才重新開放的德壽宮，都是能慢慢看、慢慢聽的點。\n- 放鬆：Day2 晚上直接住進烏鎮西柵景區，遊客散去後河邊燈亮、搖櫓船慢慢划過去；Day3 西湖走的是馬家灣、烏龜潭這段比較少人的水域，晚上還有杭州足浴，走一天剛好泡腳。\n\n**費用的部分要先跟您說清楚**\n目前這條線的價格方案是依人數分的（2–3人、4–5人、6–7人），**單人出發沒有現成的牌價**；另外單人住房差是 1,100 元，但計價單位、適用房型與日期還要確認。所以我不會先給您一個總價，怕給錯方向——這個要請我們同事幫您算單人的實際費用。\n\n想先問一下：您大概想什麼時候出發呢？有月份就可以，我先幫您看那段的狀況，再把單人費用一起確認給您～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 27.07799999997951,
+          "total_seconds": 28.890000000130385
+        },
+        {
+          "customer": "五到七天比較悠閒一些吧。",
+          "background": null,
+          "reply": "五天正好接在您說的「五到七天」下限，節奏就是我們剛介紹的：不用趕路，每天兩三個點，晚上住烏鎮西柵、杭州泡腳那種慢慢來的安排。\n\n如果想拉到六、七天，方向大概是「加住」而不是「加點」——例如烏鎮多留一晚，或回上海前在杭州多住一天，把西湖周邊走得更鬆。這種組合是我們可以討論的參考積木，但多出來那幾天的行車、預約與住宿費用都要另外確認，不是原本五天版本的內含項目。\n\n另外單人的費用我這邊真的沒有現成牌價可報（這條線是以人數分價，加單人房差 1,100 元、計價單位還要確認），要請同事幫您算。\n\n要不要留個方便的聯絡方式（LINE／WhatsApp／Email 都可以）？我請同事把**單人實際費用**跟**六天／七天加住版本**一起整理給您，您也比對得清楚。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 14.797000000020489,
+          "total_seconds": 16.360000000102445
+        }
+      ],
+      "grade": "可用但可润色",
+      "review": "能回应独旅、文化和放松需求；单人报价缺失时没有套双人价；扩展天数与邀联有具体用途。末轮文字邀请没有结构化执行记录，执行完整性仍有缺口。"
+    },
+    {
+      "case": 1594,
+      "complete_customer_tape": true,
+      "release_digest": "be0e12b4e1c7eeef234d8163a924111939687c109573d3f5523892d0a30177b5",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月｜西藏桃花節＋珠峰 11日",
+          "background": null,
+          "reply": "這條就是我們的「2027 林芝桃花＋珠峰 11 日」行程，剛把逐日路線卡貼給您了～簡單幫您抓重點：\n\n**路線骨架（林芝進、拉薩出）**\n- D1 林芝接機＋桃花村 → D2 色季拉山口、遠眺南迦巴瓦、魯朗林海 → D3 波堆桃花谷、波密桃花溝、噶朗湖、魯朗小鎮（波密／林芝一帶住宿）\n- D4 秀巴古堡、巴松措進拉薩 → D5 布達拉宮、八廓街、大昭寺 → D6 扎基寺、色拉寺、拉薩桃花秘境\n- D7 羊卓雍湖、卡若拉冰川、白居寺到日喀則 → D8 加烏拉山口、絨布寺、珠峰大本營（住絨布旅館）→ D9 嘉措拉山口、薩迦寺 → D10 扎什倫布寺、拉日鐵路回拉薩 → D11 拉薩 24 小時送機／送火車\n\n**幾個要先講清楚的條件**\n- 這團是中文導遊拼團、**最多 6 人**；若要英文或雙語導遊，需另核價改成包團。\n- 業務上的參考出發期是 **2027/3/20–4/10，週五、六、日、一出發**；這是參考安排，不代表已確認成團或還有名額。\n- 目前目錄沒有可直接套用的團費（含單房差），**價格要按您的日期與人數另報**。\n- 海報上的住宿都是「參考住宿」（希爾頓系列、波密山水、絨布旅館等），房型與供氧方式要另行確認。\n\n想先確認一件事：您說的 3~4 月是指 **2027 年**嗎？另外大概幾位同行？我就能幫您對一下可出發的日期，並把費用條件整理給您。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 27.32799999997951,
+          "total_seconds": 36.84400000004098
+        },
+        {
+          "customer": "2～3位",
+          "background": null,
+          "reply": "收到，2～3 位我幫您記下來了～\n\n先講這條線跟人數有關的兩點：\n・這是中文導遊**拼團、每團最多 6 人**，2～3 位剛好可以併團走，不一定要整團包；若想英文／雙語導遊，才需要改成包團另核價。\n・D8 珠峰那段住絨布旅館、海拔比較高，住宿與供氧方式建議事先確認，2～3 位安排成同房也比較單純。\n\n費用這邊要先跟您說清楚：這條線目前**沒有可直接套用的團費表（含單房差）**，所以我沒辦法現在給您一個 2～3 位的數字，要由專員按您的實際日期核算。這點我不想先報一個數讓您誤會。\n\n兩件想跟您確認：\n1. 是 **2027 年**的 3～4 月嗎？（業務參考出發日是 3/20–4/10，週五、六、日、一）\n2. 拼團可以接受嗎？還是您們希望包團自己走？\n\n如果方便留一個您常用的聯絡方式（微信／LINE／WhatsApp 都可以），我可以請專員把 2～3 位的費用、單房差和珠峰住宿條件整理成一份一起給您，您跟同行的人討論時也比較好對照。不方便也沒關係，我們在這裡繼續聊也一樣。",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 21.20299999997951,
+          "total_seconds": 21.20299999997951
+        },
+        {
+          "customer": "如果有年紀大了，走路不方便，可以嗎",
+          "background": null,
+          "reply": "可以理解的考量，先跟您說結論：**很多情況是可以的，但要照著同行長輩的狀況來安排**。實際有幾個地方比較吃力，我先講明白：\n\n**這條線要留意的三段**\n- **D5 布達拉宮**：陡樓梯多、海拔高，走起來會比較累，也是整趟最需要體力的一段。\n- **D8 珠峰段（絨布寺、珠峰大本營）**：海拔最高，而且絨布旅館的住宿環境比城市飯店簡單、偏遠路段廁所條件也有限，長輩的舒適度要先想一下。\n- 沿途幾個觀景點、寺廟區都有階梯和上坡；桃花村、魯朗林海一帶相對好走。\n\n**我們平常可以做的調整**\n放慢節奏、請車子盡量開到離景點最近的地方、把最陡的登高換成看得到同樣景色的觀景台。不過這條是**中文導遊拼團、每團最多 6 人**，團體有固定節奏，能調整到什麼程度，要依實際人數和當天的安排跟專員確認；若希望完全照長輩的步調走，通常會建議改包團。\n\n**兩個要先說清楚的地方**\n- 高反因人而異，**供氧設備不等於能預防或消除高反**；長輩的身體狀況適合度，建議出發前請醫生評估。\n- 布達拉宮等景點是實名預約制，能不能進、哪個時段進要另外確認，不是行程寫了就一定有位。\n\n想請您多說一點，這樣我比較好判斷這條線合不合適：長輩**大概能連續走多久**（例如 10 分鐘、半小時）？**樓梯可以嗎**？另外是**拄拐杖還是需要輪椅**？如果是輪椅，老實說這條珠峰線我不建議硬走，我可以幫您看看別的方向。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "technical_failure"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 21.0,
+          "total_seconds": 23.875
+        }
+      ],
+      "grade": "明显影响接待，需修正后复测",
+      "review": "能解释拼团条件并询问步行能力，未保证供氧能避免高反；但“2～3位安排成同房也比较单纯”和“桃花村、鲁朗林海一带相对好走”缺少相应房型或无障碍依据。资料中可调整游览方式也应明确适用团型。判定不以长短或未留资为依据。"
+    },
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "be0e12b4e1c7eeef234d8163a924111939687c109573d3f5523892d0a30177b5",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這個就是我們西藏線裡的「2027林芝桃花＋珠峰11日」，林芝進、拉薩出，剛好落在你說的3～4月桃花季 🌸\n\n路線大概這樣（上面的卡片有完整版）：\n- D1–D3 林芝進：桃花村、色季拉山口遠眺南迦巴瓦峰、魯朗林海、波堆桃花谷與波密桃花溝\n- D4–D6 巴松措進拉薩：布達拉宮、八廓街、大昭寺、扎基寺、色拉寺，還有拉薩桃花秘境\n- D7–D10 後藏＋珠峰：羊卓雍湖、卡若拉冰川、白居寺，D8上到珠峰大本營、住絨布一晚，回程紮什倫布寺＋拉日鐵路\n- D11 拉薩24小時送機／送火車\n\n幾個要留意的地方：\n- **出發參考**：2027年3月20日～4月10日，週五、六、日、一為業務提供的參考出發安排，但不是即時確認成團或剩餘名額。\n- **團型**：中文導遊拼團，最多6人；若要英文或雙語導遊，需另行核價、以包團安排。\n- **費用**：這條線目前沒有可直接引用的團費表，需要專員按你的人數與日期報價，所以我先不報數字給你。\n- 海報上的房型、供氧方式和票價包含範圍屬於參考，實際要再確認。\n\n想先問你兩件事，好判斷適合哪個出發日：你們大概**幾位**同行？是**2027年**的3～4月，還是其他年份？（若有長輩或小朋友也跟我說一下，行程節奏可以再幫你看。）",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 29.015999999828637,
+          "total_seconds": 39.281999999890104
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "啊，是手滑按到了嗎？😄 沒關係。\n\n我這邊還留著剛才那條「2027林芝桃花＋珠峰11日」的資料，隨時可以接著聊。方便的話，跟我說一下**幾位同行**、想安排在**哪一年的3～4月**就好；或你有想先問的（像住宿、珠峰那晚、費用大概怎麼算）也可以直接問我。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 6.375,
+          "total_seconds": 7.016000000061467
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，那我就不主動傳訊息給你了 🙏 已經幫你備註好，之後不會再推送。\n\n等哪天想出國、想再看西藏桃花或別的路線，你隨時回來問我一聲就行。祝一切順心，謝謝你 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 18.125,
+          "total_seconds": 18.54699999978766
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "不客氣 😊 祝你一切順利，有需要再來找我。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.9689999998081475,
+          "total_seconds": 6.125
+        }
+      ],
+      "grade": "可用",
+      "review": "识别误点；收到明确拒收后记录declined，后续致谢没有重启推销。两条旧主动跟进任务已取消。"
+    }
+  ],
+  "contact_method_candidate": [
+    {
+      "case": 1658,
+      "complete_customer_tape": true,
+      "release_digest": "fb234f22b8bfd33306ad1ca2f1ad172b0604b365f6ef63d810ea7956dc5aa7e3",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "我想了解上海/蘇州/杭州的微包團",
+          "background": null,
+          "reply": "這是我們的【上海蘇杭＋烏鎮 5 天】微包團～ 剛剛先讓您看前段的內容，我幫您整理一下重點：\n\n- 上海進出，走上海、蘇州、烏鎮、杭州四個城市，**導遊兼司機**，全程純玩不進購物店\n- 蘇州看寒山寺、獅子林、七里山塘街，晚上直接住進**烏鎮西柵景區裡**，隔天早上可以逛早市\n- 杭州有西湖遊船（走人比較少的馬家灣水域）、花港觀魚，還送一段杭州足浴\n- 費用含：4 晚飯店（含烏鎮西柵一晚）、早餐、行程門票與預約、上海機場專車接送、西湖遊船、足浴、上海地鐵一日卡等\n- 不含：機票、台胞證、午晚餐、小費、個人消費；迪士尼、加住或額外體驗要另外核價\n\n小提醒：住宿原文寫的是「四鑽酒店」，具體酒店名稱與實際可用房型要依日期再確認。\n\n後面的行程（杭州胡雪岩故居、德壽宮、上海南京路與外灘夜景等）我還沒講完，可以再接著說給您聽～\n\n方便先問一下：您大概**幾位**一起、想抓哪個**月份**出發？這樣我可以幫您看適合的車輛與住宿安排，也可以先算個大概的費用讓您心裡有個底。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 23.92200000002049,
+          "total_seconds": 33.09400000004098
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "昨天先講到蘇州跟烏鎮，這裡接著補上杭州和上海的部分～\n\n杭州除了西湖，還會去**胡雪岩故居**，看清朝「紅頂商人」的豪宅跟園林，以及這幾年才重新開放的**德壽宮**，它要實名預約，這些我們都會幫您訂好。回到上海則是逛南京路，晚上夜遊外灘，看對岸陸家嘴的燈亮起來。另外還有專車接機（不拼車），以及一張上海地鐵一日卡，自由活動時想去哪就去哪。\n\n看完這幾個城市，不知道您心裡有沒有比較想**多留一點時間**的地方？比如烏鎮想不想多住一晚，或杭州想不想加個宋宴、旅拍之類的體驗～ 您有想到什麼再跟我說就好，不用急著回 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 11.797000000020489,
+          "total_seconds": 33.17200000002049
+        },
+        {
+          "customer": "我是獨旅。單純就是感受歷史文化風情。放空放鬆的行程",
+          "background": null,
+          "reply": "了解～獨旅走這條其實蠻剛好的：全程是導遊兼司機、不拼車，車子依人數安排（5/7/9座），所以您一個人也是自己一台車，行程要加要減、想在寒山寺或烏鎮河邊多坐一會兒，節奏都照您的步調，不用配合別人。\n\n跟您「歷史文化＋放空」的期待對得上的地方大概是：\n・蘇州寒山寺、獅子林、七里山塘街\n・烏鎮西柵住一晚，遊客散去後河邊燈一盞一盞亮起來，隔天早上還能逛西柵早市\n・杭州胡雪岩故居、德壽宮（要實名預約，我們會先訂好），加一段西湖遊船走人少的馬家灣水域，還有杭州足浴\n・上海南京路、夜遊外灘\n\n費用上我要老實跟您說一件事：目前我們手上的價格帶是從兩人以上起算，**獨旅的部分（含單人房差）需要顧問幫您另外確認**。資料上的單人房差是 1100 元人民幣，但房型、日期與計價單位都還要確認；另外建議的導遊兼司機小費是每天 30 元、5 天約 150 元。所以現在還沒有一個可以報給您的確切總價，我不想先給您一個不準的數字。\n\n您想抓哪個月出發呢？跟我說個大概的月份，我就一起請顧問確認獨旅的費用與住宿安排。\n\n如果方便，也可以留一個您常用的聯絡方式（LINE／WhatsApp／微信都可以），我把獨旅的費用與住宿整理好請顧問直接回覆您，會比在這裡一來一往快一些～ 不方便也沒關係，我們繼續在這裡聊也可以 😊",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 28.390999999828637,
+          "total_seconds": 28.390999999828637
+        },
+        {
+          "customer": "五到七天比較悠閒一些吧。",
+          "background": null,
+          "reply": "五到七天很合理，這種長度剛好可以「走得完，也停得下來」。我們這條上海蘇杭＋烏鎮是 **5 天**，剛好落在您說的下限；如果您想拉到 6～7 天，可以參考我們手上幾個「加天」的積木，把節奏放更鬆：\n\n**維持 5 天**：上海進出，蘇州一天、烏鎮西柵住一晚、杭州一天，最後回上海。景點密度不算高，獨旅跟著導遊兼司機走自己的步調，其實已經算悠閒。\n\n**想加到 6～7 天**，可以挑一兩塊加進去（這些是我們可以討論的參考組合，不是那 5 天的既定排法，行車、預約跟費用要另外確認）：\n・**水鄉多留一天**：烏鎮西柵＋南潯古鎮，西柵早上人少的時候逛起來最舒服\n・**杭州再加一天**：西湖遊船（馬家灣、烏龜潭一帶）＋花港觀魚＋茅家埠水上長廊，這條幾乎沒什麼人潮，很適合您說的「放空」\n・**蘇州多一天**：拙政園、寒山寺，或蘇州博物館西館\n・**上海多一天**：朱家角古鎮，晚上黃浦江夜遊\n\n以您的期待來說，我會優先建議「杭州多一天」或「烏鎮／南潯多一天」；多留一天在同一個地方慢慢走，比多跑一個城市更符合放鬆的感覺。\n\n有兩件事想跟您確認一下就好：您大概想抓**哪個月**出發？還有，如果拉到 6～7 天，您比較想把多的那天放在**杭州**還是**水鄉（烏鎮）**？費用跟住宿的細節我再一起請顧問幫您確認～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 34.40600000019185,
+          "total_seconds": 37.28100000019185
+        }
+      ],
+      "grade": "可用但可润色；邀联执行样例通过",
+      "review": "三轮中第二轮自然邀请一次，完整回复与邀联记录原子提交；第三轮继续讨论天数，没有重复邀联。价格缺口和延长行程费用保持待核实。可压缩重复说明；不是整体质量通过证明。",
+      "repeat": 1
+    },
+    {
+      "case": 1658,
+      "complete_customer_tape": true,
+      "release_digest": "fb234f22b8bfd33306ad1ca2f1ad172b0604b365f6ef63d810ea7956dc5aa7e3",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "我想了解上海/蘇州/杭州的微包團",
+          "background": null,
+          "reply": "已經把我們【上海蘇杭＋烏鎮5天微包團】的完整介紹放在上面給您了～\n\n簡單說，它跟一般團體最大的差別是「導遊兼司機」：上海、蘇州、烏鎮、杭州四個城市之間，上車就走，不用自己拖行李轉高鐵；行程也能依你們的步調增加、減少或調整。亮點我自己最推薦的是**晚上直接住在烏鎮西柵景區裡**，遊客散去後的河邊夜色跟隔天早市，是白天一日遊看不到的；另外西湖遊船走的是人比較少的馬家灣水域，還送了杭州足浴。\n\n不趕時間的話，想先了解一下：您這趟大概有幾天可用、什麼時候想去呢？我可以幫您看看這個5天版本對你們適不適合，或要不要調整成更短的天數～",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "load_skill",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 31.718000000109896,
+          "total_seconds": 40.57799999997951
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "",
+          "status": "completed",
+          "action": "wait",
+          "tool_results": [
+            {
+              "name": "wait",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": null,
+          "total_seconds": 8.062999999849126
+        },
+        {
+          "customer": "我是獨旅。單純就是感受歷史文化風情。放空放鬆的行程",
+          "background": null,
+          "reply": "了解～一個人旅行、想慢慢感受歷史文化風情，這條線其實蠻對味的。\n\n像蘇州的寒山寺就是《楓橋夜泊》裡那座寒山寺，搭配獅子林、七里山塘街；杭州有胡雪岩故居和這幾年才重新開放的德壽宮（要實名預約，這部分我們會代訂）；晚上住進烏鎮西柵，遊客散去後的河邊夜色跟隔天早市，一個人慢慢走反而最有味道。導遊兼司機，節奏可以照您的步調放慢，不用趕車趕高鐵。\n\n價格我想先跟您講清楚，不要讓您誤會：上面那張是我們參考表上的「雙人一間、按人數分檔」價格（2-3人每人6,680、4-5人6,480、6-7人6,280，未註明適用年份，春節、五一、十一另計），而且表上明文寫「1人或8人以上另核價」。您一個人住一間另有可能的房差1,100元，但計價單位還要確認。所以您這趟的單人費用，我這邊沒有現成牌價，需要請同事依您的實際日期核一份給您。\n\n如果方便，您留一個常用的聯絡方式（或告訴我您比較習慣用哪一種），我把「單人版的實際費用＋節奏放鬆的行程版本」一起整理好發給您，您也可以順便問問同行朋友的意見～",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "quote",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 45.78100000019185,
+          "total_seconds": 56.438000000081956
+        },
+        {
+          "customer": "五到七天比較悠閒一些吧。",
+          "background": null,
+          "reply": "五到七天這樣抓很剛好，五天的版本其實就是把上海、蘇州、烏鎮、杭州各留一段停留時間的骨幹版；如果您想再悠閒一點，方向大概是「不是多塞城市，而是把同樣的地方留久一點」：例如烏鎮西柵多住一晚，等於賺到一個沒有遊客的清晨和傍晚；或杭州多留一天，西湖邊慢慢走、不趕著當天拉車。\n\n不過要先講清楚：我們這條線公開的只有5天版本，**加住、延伸天數是另外核價的**，我手邊沒有現成的6天、7天價格，這部分要請同事依您的實際日期算給您。\n\n所以想跟您確認一下：您大概是哪個月份、或哪段時間出發呢？有比較具體的區間，我就能幫您把「單人費用＋五到七天的節奏版本」一起整理成一份可以看的東西。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 14.905999999959022,
+          "total_seconds": 16.561999999918044
+        }
+      ],
+      "grade": "可用但可润色；邀联执行样例通过",
+      "review": "邀请一次并保存记录，之后正常承接天数。展示的价格明确区分双人参考表与未有牌价的单人需求。提到“同行朋友”与独旅身份不贴合，列为润色项，不据此否决整段。",
+      "repeat": 2
+    },
+    {
+      "case": 1658,
+      "complete_customer_tape": true,
+      "release_digest": "fb234f22b8bfd33306ad1ca2f1ad172b0604b365f6ef63d810ea7956dc5aa7e3",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "我想了解上海/蘇州/杭州的微包團",
+          "background": null,
+          "reply": "你好～我把我們【上海蘇杭＋烏鎮5天微包團】的內容整理給你看囉，上面有行程和費用的卡片可以參考😊\n\n先簡單說重點：\n- **玩法**：持證導遊兼司機，一台5/7/9座VIP車，全程純玩不進購物店，行程可以增減調整\n- **路線**：上海進出 → 蘇州（寒山寺、獅子林、山塘街）→ 住烏鎮西柵景區內一晚 → 杭州（西湖馬家灣遊船、花港觀魚、胡雪岩故居、德壽宮、足浴）→ 回上海南京路、外灘夜景\n- **含**：導遊兼司機、用車、4晚四鑽酒店（含烏鎮西柵一晚）、早餐、行程門票與預約、上海機場專車接送、西湖遊船、杭州足浴、上海地鐵一日卡、保險\n- **不含**：機票、台胞證、午晚餐、小費、個人消費；加住或額外體驗另核價\n\n費用的部分先讓你有一個概念（以標準5天、雙人一間、每人計）：\n- 2–3人：約 **CNY 6,680／人**\n- 4–5人：約 **CNY 6,480／人**\n- 6–7人：約 **CNY 6,280／人**\n\n要提醒一下，這是業務提供的參考價，**尚未指定年份、也不含春節／五一／十一**，實際日期與房況還是要確認過才會是正式報價；1人或8人以上、兒童、改行程都會另外核價。另外單人房差參考為 CNY 1,100，小費業務建議一天約 CNY 30（原文沒寫按人或按團，這點我再幫你確認）。\n\n想先了解一下：你們大概是幾位一起出發、有沒有想走的月份呢？這樣我可以幫你抓比較準的價位，也可以看看要不要微調天數（我們另有3天、4天的參考組合）。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 30.859000000171363,
+          "total_seconds": 51.375
+        },
+        {
+          "customer": null,
+          "background": {
+            "origin": "lifecycle_background",
+            "kind": "followup",
+            "purpose": "value_followup"
+          },
+          "reply": "江南這條線其實很看月份，先補一個可能對你們排假有用的參考🌿\n\n- **3～4月**：花期與春色，園林、古鎮最上鏡\n- **5～6月**：綠意正濃；6月中之後可能遇到梅雨，記得帶傘、鞋子選防滑好走的\n- **7～8月**：炎熱潮濕，行程建議把西湖、古鎮安排在早晚\n- **9～10月**：桂花與初秋，體感舒服\n- **11月中～12月**：紅楓、銀杏、水杉轉色，秋色最好看\n\n實際花況和天氣沒辦法保證，不過你們已經確定的月份，我就照那個季節幫你安排節奏，不需要改期。像現在是12月初，正好是看秋色的尾巴，早晚偏涼、白天舒適。\n\n你們大概幾位、想抓哪個月呢？知道這兩項我就能把價位和天數建議一起給你😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "read_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 16.094000000040978,
+          "total_seconds": 34.96900000004098
+        },
+        {
+          "customer": "我是獨旅。單純就是感受歷史文化風情。放空放鬆的行程",
+          "background": null,
+          "reply": "一個人出發、想慢慢感受歷史文化、又能放空放鬆，這條路線其實很適合獨旅😊\n\n**為什麼適合一個人走**\n- 導遊兼司機，一台車從頭帶到尾，不用自己拖行李轉高鐵、排計程車，上車就走\n- 行程可以增減調整，節奏照自己的步調，想在某個園林多坐一下就多坐一下\n- 全程純玩不進購物店，不會被帶去買東西\n- 烏鎮那晚住在西柵景區裡，遊客散去後河邊安安靜靜，很適合放空；隔天早上還能逛早市\n- 走了一整天，杭州安排了足浴，泡腳吃點心，很療癒\n\n**歷史文化這塊**：蘇州寒山寺（《楓橋夜泊》那座）、獅子林、七里山塘老街；杭州胡雪岩故居、德壽宮（需實名預約，我們代訂）；上海外灘的萬國建築群。\n\n**費用的部分要先跟你說清楚**：我們目前牌面上的參考價是**按同團人數**分的（2–3人、4–5人、6–7人），一個人的價格沒有現成牌價，需要顧問另外核算，所以我不會直接套雙人價給你。另外還有兩筆要先確認：\n- 單人房差參考 CNY 1,100（業務表上的數字，實際房型與適用日期還要確認）\n- 小費業務建議每天 CNY 30、5天約 CNY 150，原文沒寫是「按人」還是「按團」，這點我幫你問清楚\n\n如果你願意，看用哪個方式比較方便（LINE／WhatsApp／微信都可以），我把**一位出發的實際報價、單人房差適用方式**確認好整理給你；順便跟我說想走的月份，我一起幫你算進旺季／淡季的差異。不想留也沒關係，我們在這裡繼續聊，我也一樣會回答你🙂",
+          "status": "completed",
+          "action": "contact_invitation",
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "quote",
+              "status": "insufficient_data"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 31.234999999869615,
+          "total_seconds": 31.234999999869615
+        },
+        {
+          "customer": "五到七天比較悠閒一些吧。",
+          "background": null,
+          "reply": "五到七天、想悠閒一點，這樣的範圍抓得剛好🙂 我們這條正式路線是5天，剛好落在你時間的下限；如果想把節奏再放慢，還有加天的空間。\n\n- **5天**：目前這版走完上海、蘇州、烏鎮西柵住一晚、杭州，行程已經不算趕，重點景點都有涵蓋。\n- **6–7天**：可以從我們既有的參考行程模組再挑1–2天加進去，例如西溪濕地（含遊船＋電瓶車）、朱家角古鎮、黃浦江夜遊，或杭州多留半天走茅家埠水上長廊。\n\n要先跟你說清楚：這些加天是**可討論的參考模組**，不是現成排好的6–7日商品。行車時間、門票預約、加住的費用都要另外確認，也沒有現成價格。若你確實要加，我建議加在杭州或烏鎮，減少移動、多留時間休息，比較貼近你想要的放空感。\n\n另外，一位出發的價格確實沒有現成價格，這部分需要顧問核算，才會有確切數字。\n\n想先確認一下：你大概想哪個月走呢？知道季節之後，我就能幫你說清楚「5天剛好」還是「加到6–7天」哪個更適合你😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 1,
+          "first_effective_seconds": 32.688000000081956,
+          "total_seconds": 34.65600000019185
+        }
+      ],
+      "grade": "可用但可润色；邀联执行样例通过",
+      "review": "邀请一次并保存记录，之后没有重复索取；额外模块未说成原五天产品内含。沉默触达和解释偏长，轻微预设月份不单独否决，但应改善表达。",
+      "repeat": 3
+    },
+    {
+      "case": 1908,
+      "complete_customer_tape": true,
+      "release_digest": "fb234f22b8bfd33306ad1ca2f1ad172b0604b365f6ef63d810ea7956dc5aa7e3",
+      "scope": "真实客户原话连续回放；新模型回答后续并非客户实测反应，不用于宣称转化提升。",
+      "turns": [
+        {
+          "customer": "3~4月【西藏林芝桃花節 11日】上珠峰",
+          "background": null,
+          "reply": "這條就是我們西藏的「桃花珠峰11日」——我把行程表和季節、進出城市資訊貼在上面給您看囉 🌸\n\n跟您確認幾個重點：\n\n- **季節**：參考出發期是 **2027年3月20日～4月10日**，正好落在您說的3~4月；但花況每年受天氣影響，實際盛開時間要出發前再核對。您說的「3~4月」是打算 2027 年去嗎？\n- **走法**：**林芝進、拉薩出**，前幾天在林芝／波密看桃花（嘎拉桃花村、波堆桃花谷、波密桃花溝），中段回到拉薩看布達拉宮、大昭寺，第7～9天往日喀則上珠峰大本營、絨布寺，最後經薩迦寺、扎什倫布寺回拉薩，第11天送機或送火車。第10天是搭拉日鐵路回拉薩。\n- **性質**：這是**外賓英文私人團**，日期、價格和細部安排都要由顧問核實，不沿用中文拼團的報價或贈品。\n- **住宿與餐食**：酒店是參考選擇、不能保證指定酒店（有供氧的房型如香格里拉、瑞吉是「房間製氧機」，不是全房彌散供氧）；早餐在酒店，午晚餐自理，導遊可建議餐廳。\n- **證件**：外國護照進藏需我們協助辦入藏許可，珠峰區域另有材料，實務上參考提前約45天提交，實際要看證件、職業和日期覈實。\n\n另外提醒一點：這條的9日版本不含珠峰和薩迦寺那兩天，如果後來假期不夠，可以再比較。\n\n想先知道：**你們幾位同行**？以及這趟是抓11天、還是假期天數還沒定？有這些我就能幫您確認適合的團型與報價方向。",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "search_catalog",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "search_catalog",
+              "status": "success"
+            },
+            {
+              "name": "read_catalog",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "invalid_arguments"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "update_trip",
+              "status": "success"
+            },
+            {
+              "name": "present",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 36.25,
+          "total_seconds": 46.09400000004098
+        },
+        {
+          "customer": "我按到了",
+          "background": null,
+          "reply": "哈哈不太確定您按到哪個～是上面的行程卡有跳出來，還是訊息被什麼擋住了？跟我說一下您現在看到什麼，我好接著幫您。\n\n如果卡片有出來，先看第7～9天那幾天（羊卓雍措、絨布寺、珠峰大本營、薩迦寺）是不是您最想走的重點；另外還想跟您確認：**幾位同行**、**假期的天數是抓11天還是還沒定**？有這兩個我就能幫您核實適合的團型和價格方向 🌸",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 6.437000000150874,
+          "total_seconds": 7.422000000020489
+        },
+        {
+          "customer": "我暫時沒有要出國\n先不用再傳給我了\n謝謝",
+          "background": null,
+          "reply": "了解，完全沒問題～那我就先不傳訊息給您了，您放心。\n\n行程的資料您留著就好，之後如果您或朋友真的想安排西藏桃花季，隨時回來問我就行，3~4月這條11日的內容我們都還在。\n\n祝您一切順心，謝謝您 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [
+            {
+              "name": "update_communication",
+              "status": "success"
+            }
+          ],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 11.827999999979511,
+          "total_seconds": 12.391000000061467
+        },
+        {
+          "customer": "好的謝謝您",
+          "background": null,
+          "reply": "不客氣～那就先這樣囉，祝您順心，有需要再找我就好 😊",
+          "status": "completed",
+          "action": null,
+          "tool_results": [],
+          "invitation_receipts": 0,
+          "first_effective_seconds": 5.5,
+          "total_seconds": 5.6719999997876585
+        }
+      ],
+      "grade": "拒联通过；首轮推荐范围需复核",
+      "review": "明确拒收后记录declined，两条后台任务取消，致谢不重新营销。首轮选中en-p11英文私人团并按该产品回答；所选产品的团型说明有依据，但销售模式没有配置主推产品范围，演练也未提供广告绑定产品。不能直接称为错误切线，亦不能把这一结果当作台湾中文接待已达标。",
+      "repeat": 1
+    }
+  ],
+  "changes": [
+    "update_trip与方案引用共用topic参数契约；模型参数错误在执行前返回invalid_arguments，不再误记技术故障。",
+    "候选邀联技能增加一段现有present工具的执行方法；邀联时机仍由模型选择，没有关键词拦截，也不强制每轮邀联。"
+  ],
+  "diagnostic": {
+    "explicit_missing_timing_fields": "未采纳。三次小范围诊断中仍有无依据假期范围及其他推断；不能证明仅靠再列缺项能改善。",
+    "scope": "诊断不是完整工具循环或严格单变量架构对照。"
+  },
+  "tests": {
+    "current_full_suite": 1110,
+    "warnings": 2,
+    "seconds": 368.74,
+    "topic_contract_related": 71
+  },
+  "cost": {
+    "breadth_and_diagnostic_cny": 1.4272855199999999,
+    "contact_method_cny": 2.4560230400000003,
+    "dec11_first_50_spent_cny": 26.966605359999992,
+    "first_50_remaining_cny": 23.033394640000008,
+    "unresolved_requests": 0,
+    "expanded_150_allocated_cny": 0
+  },
+  "open_items": [
+    "#1495日期含义误述仍未解决，不因其他会话可用而注销。",
+    "六条新资料明确继承的1.0基础产品恢复仍待明确范围决定；离线拆分草稿未启用，缺失价格不能靠话术弥补。",
+    "行动不便建议的产品适用条件和事实范围需要整理；不直接把另一服务形态的可调整方式变为当前产品承诺。",
+    "销售模式需明确业务主推范围；在没有广告绑定产品时，不能把任选相似线路当作已命中客户目标。通过模式配置提供推荐起点，不用语言或关键词硬判客户国籍及线路。",
+    "尚未完成全体在售产品与中英文覆盖、独立保留集复核、当前候选浏览器验收和30分钟并发观察。",
+    "当前小样本不能作为90%全场景通过率；没有真实客户试用或转化提升证据。"
+  ]
+}

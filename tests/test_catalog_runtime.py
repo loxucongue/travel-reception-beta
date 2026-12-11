@@ -214,7 +214,7 @@ def test_disabled_skills_removed_and_release_snapshot_frozen():
     assert snapshot['config']['identity']!='changed'
 
 
-@pytest.mark.parametrize('problem',['missing_value','source_excerpt','source_id'])
+@pytest.mark.parametrize('problem',['missing_value','source_excerpt','source_id','missing_topic','unexpected_topic'])
 def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
     engine=create_engine('sqlite:///'+str(tmp_path/'repair.db'))
     Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
@@ -237,6 +237,10 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
                     args.update(value='Accommodation matters',quote='I want a nice hotel')
                 elif problem=='source_id':
                     args.update(value='Accommodation matters',source_id='invented-id')
+                elif problem=='missing_topic':
+                    args.update(value='Accommodation matters',topic='')
+                elif problem=='unexpected_topic':
+                    args.update(field='accessibility',value='Accommodation matters')
                 yield {'type':'tool','id':'a','name':'update_trip','arguments':json.dumps(args)}
             elif self.round==2:
                 result=json.loads(messages[-1]['content'])
@@ -247,9 +251,12 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
                     assert result['status']=='invalid_arguments'
                     assert result['source_excerpt']=='I care about accommodation.'
                     assert result['state_changed'] is False
-                else:
+                elif problem=='source_id':
                     assert result['code']=='invalid_customer_source'
                     assert result['retryable'] is True and result['state_changed'] is False
+                else:
+                    assert result['status']=='invalid_arguments'
+                    assert any('Topic is required only' in field['message'] for field in result['fields'])
                 with sessions() as db:
                     assert db.get(Record,'t').payload['concerns']=={}
                 args['value']='Accommodation matters'
