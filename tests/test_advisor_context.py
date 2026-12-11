@@ -1,0 +1,129 @@
+from copy import deepcopy
+import json
+import pytest
+
+from beta.catalog import Catalog, Entity, CatalogFact
+from beta.catalog_release import default_configuration, compile_catalog_release
+from beta.advisor_context import advisor_context, prepare_advisor_context
+
+
+def snapshot(value='Twin room; subject to date confirmation.'):
+    evidence=[{'source_id':'business-sheet','source_kind':'business_document'}]
+    entity=Entity(id='route',kind='route',names={'en':'Sample route'},status='approved',
+        source_version='v1', evidence=evidence,
+        facts=[CatalogFact(id='room',key='room',value=value,status='approved',audience='customer',evidence=evidence)])
+    return compile_catalog_release(default_configuration('catalog'),Catalog(entities=[entity]),trial=True)
+
+
+def test_projection_reads_current_source_and_preserves_relationships_without_writes():
+    snap=snapshot(); context={'trip':{'selected_route':{'state':'known','value':'route'},
+        'recommended_routes':['route']},'method_entity_ids':['route']}
+    before=deepcopy((snap,context)); result=prepare_advisor_context(snap,'sales',context)
+    product=result['current_product_evidence']['products'][0]
+    assert product['facts'][0]['value']=='Twin room; subject to date confirmation.'
+    assert product['facts'][0]['evidence'][0]['source_id']=='business-sheet'
+    assert product['relationships']==['inspected_this_turn','recorded_selection','recorded_recommendation']
+    assert (snap,context)==before
+    assert 'current_product_evidence' not in context
+
+
+def test_inferred_choice_and_raw_customer_words_do_not_trigger_preload():
+    result=advisor_context(snapshot(),'sales',{'trip':{'selected_route':{'state':'inferred','value':'route'}},
+        'latest_message':'I choose Sample route'})
+    assert result['products']==[]
+
+
+def test_disabled_or_denied_read_does_not_leak_product_content():
+    snap=snapshot('PRIVATE-MARKER')
+    snap['config']['tools'].remove('read_catalog')
+    c={'trip':{'discussing_routes':['route']}}
+    assert 'PRIVATE-MARKER' not in json.dumps(advisor_context(snap,'sales',c))
+    snap=snapshot('PRIVATE-MARKER')
+    snap['rules']=[{'id':'no-read','kind':'permission','key':'tool:read_catalog','value':False,
+        'scope':{'product_ids':['route']},'status':'approved','audience':'customer',
+        'evidence':[{'source_id':'policy','source_kind':'business_document'}]}]
+    assert 'PRIVATE-MARKER' not in json.dumps(advisor_context(snap,'sales',c))
+
+
+def test_budget_omits_whole_fact_and_keeps_reload_not_false_exclusion():
+    result=advisor_context(snapshot(),'sales',{'trip':{'discussing_routes':['route']}},max_chars=10)
+    assert not result['products']
+    assert result['omitted'][0]['reload']['arguments']=={'ids':['route'],'detail_level':'complete'}
+
+
+def test_no_reuse_across_release_change_and_no_selected_state_for_recommendation():
+    context={'trip':{'recommended_routes':['route']}}
+    a=advisor_context(snapshot('first'),'sales',context)
+    b=advisor_context(snapshot('corrected'),'sales',context)
+    assert a['release_digest']!=b['release_digest']
+    assert b['products'][0]['facts'][0]['value']=='corrected'
+    assert b['products'][0]['relationships']==['recorded_recommendation']
+
+
+def test_conflicting_facts_kept_together():
+    snap=snapshot(); duplicate=deepcopy(snap['catalog']['entities'][0]['facts'][0])
+    duplicate.update(id='room-second',value='Different source condition')
+    snap['catalog']['entities'][0]['facts'].append(duplicate)
+    facts=advisor_context(snap,'sales',{'method_entity_ids':['route']})['products'][0]['facts']
+    assert len(facts)==2
+
+
+@pytest.mark.parametrize('change',['internal','expired','other_mode','retired'])
+def test_fact_visibility_matches_customer_read(change):
+    snap=snapshot('HIDDEN-MARKER'); fact=snap['catalog']['entities'][0]['facts'][0]
+    if change=='internal':fact['audience']='internal'
+    if change=='expired':fact['valid_until']='2000-01-01'
+    if change=='other_mode':fact['scope']['service_modes']=['platform']
+    if change=='retired':fact['status']='retired'
+    result=advisor_context(snap,'sales',{'trip':{'discussing_routes':['route']}})
+    assert 'HIDDEN-MARKER' not in json.dumps(result)
+
+
+def test_latest_route_revision_does_not_preload_old_selection():
+    old=advisor_context(snapshot(),'sales',{'trip':{'selected_route':{'state':'known','value':'route'}}})
+    latest=advisor_context(snapshot(),'sales',{'trip':{'selected_route':{'state':'undecided','value':None}}})
+    assert old['products'] and not latest['products']
+
+
+def test_fresh_read_is_not_crowded_out_by_old_discussions():
+    snap=snapshot()
+    for id in ['old1','old2','old3']:
+        entity=deepcopy(snap['catalog']['entities'][0]);entity['id']=id
+        snap['catalog']['entities'].append(entity)
+    result=advisor_context(snap,'sales',{'trip':{'discussing_routes':['old1','old2','old3']},
+        'method_entity_ids':['route']})
+    assert result['products'][0]['id']=='route'
+    assert result['omitted'][0]['id']=='old3'
+
+
+def test_candidate_methods_preserve_modes_and_product_data():
+    from scripts.advisor_methods_20261211 import advisor_methods
+    cfg=default_configuration('catalog'); before=deepcopy(cfg)
+    cfg['skills']['reengagement']={'summary':'Followup','instructions':'Original method'}
+    before=deepcopy(cfg)
+    result=advisor_methods(cfg)
+    assert cfg==before
+    assert result['modes']['platform']==before['modes']['platform']
+    assert result['policy']==before['policy'] and result['tools']==before['tools']
+    compile_catalog_release(result,Catalog(),trial=True)
+
+
+def test_focus_keeps_customer_correction_not_assistant_interpretation():
+    from types import SimpleNamespace
+    from beta.advisor_context import conversation_focus
+    rows=[SimpleNamespace(id='c1',payload={'role':'user','content':'Depart between April 15 and 20'}),
+          SimpleNamespace(id='a1',payload={'role':'assistant','content':'You only have six days'}),
+          SimpleNamespace(id='c2',payload={'role':'user','content':'We hope to depart around April 15'})]
+    result=conversation_focus(rows)
+    assert [e['event_id'] for e in result['customer_statements_newest_first']]==['c2','c1']
+    assert 'six days' not in json.dumps(result)
+    assert rows[1].payload['content']=='You only have six days'
+
+
+def test_focus_preserves_whole_sources_under_budget():
+    from types import SimpleNamespace
+    from beta.advisor_context import conversation_focus
+    row=SimpleNamespace(id='long',payload={'role':'user','content':'abcdefgh'})
+    result=conversation_focus([row],max_chars=5)
+    assert not result['customer_statements_newest_first']
+    assert result['omitted_customer_event_ids']==['long']

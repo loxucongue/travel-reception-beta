@@ -1,0 +1,191 @@
+{
+  "model": "deepseek-flash",
+  "scope": "Two real historical nodes, not 14 independent customers or full lifecycles",
+  "runs": [
+    {
+      "stage": "四组初始对照",
+      "arm": "A",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 596,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\A\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "A",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 411,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\A\\node-870-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "B",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 582,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\B\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "B",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 551,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\B\\node-870-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "C",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 504,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\C\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "C",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 502,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\C\\node-870-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "D",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 713,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\D\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "四组初始对照",
+      "arm": "D",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 536,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\D\\node-870-4-r1.json"
+    },
+    {
+      "stage": "增加原话重点",
+      "arm": "C",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 575,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\focus-v2\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\focus-v2\\C\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "增加原话重点",
+      "arm": "C",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 439,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\focus-v2\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\focus-v2\\C\\node-870-4-r1.json"
+    },
+    {
+      "stage": "增加原话重点",
+      "arm": "D",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 725,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\focus-v2\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\focus-v2\\D\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "增加原话重点",
+      "arm": "D",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 510,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\focus-v2\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\focus-v2\\D\\node-870-4-r1.json"
+    },
+    {
+      "stage": "只修正来源适用范围",
+      "arm": "D",
+      "case": 1495,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 556,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\source-v3\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\source-v3\\D\\node-1495-4-r1.json"
+    },
+    {
+      "stage": "只修正来源适用范围",
+      "arm": "D",
+      "case": 870,
+      "turn": 4,
+      "status": "recorded",
+      "characters": 549,
+      "code_and_data_manifest": "private\\advisor-quality-20261211\\source-v3\\manifest.json",
+      "output_path": "private\\advisor-quality-20261211\\source-v3\\D\\node-870-4-r1.json"
+    }
+  ],
+  "cost_cny": 3.9922648000000014,
+  "unsettled_requests": 0,
+  "gate": "not_passed",
+  "reviewer": "developer; not blinded, not business approval; no model judge",
+  "findings": [
+    {
+      "case": 1495,
+      "result": "significantly_impairs_reception",
+      "evidence": "Baseline writes >=6 days into duration from a departure window. Candidates leave duration unknown but still treat April20 as a target ending or repeatedly ask an already expressed departure question. Final wording and persisted state must be evaluated separately."
+    },
+    {
+      "case": 870,
+      "result": "mixed_useful_but_not_stable",
+      "evidence": "Some candidate outputs retrieve document-specific health conditions. Others omit them or lead with internal data limitations. Not all verbosity is a critical failure; missing prices are a separate configuration limitation."
+    }
+  ],
+  "coverage": {
+    "planned_nodes": 8,
+    "completed_unique_nodes": 2,
+    "initial_arms": 4,
+    "initial_runs": 8,
+    "focus_retests": 4,
+    "source_retests": 2,
+    "lifecycle_runs": 0,
+    "held_out_executed": 0,
+    "critical_repeated_three_times": false
+  },
+  "source_correction": "Six AU Chinese records explicitly inherit Taiwan 1.0 in HTML section4-s3; source-market label is not a documented Taiwan exclusion. Corrected only candidate metadata; legacy fares and introduction packages not restored.",
+  "tests": {
+    "pre_focus_full_passed": 1082,
+    "focus_full_passed": 1084,
+    "final_targeted_passed": 36,
+    "note": "Final targeted checks include source-review and fresh-read priority added after full-suite collection. Paid outputs precede the final priority-order change; no claim of final-version model acceptance."
+  },
+  "not_completed": [
+    "remaining six node comparisons",
+    "six continuous dialogues",
+    "held-out acceptance and critical repeats",
+    "40-scenario final acceptance",
+    "UI and soak acceptance",
+    "default Beta release"
+  ],
+  "next_dependency": "User decision on completing six explicitly inherited Taiwan base products in isolated Beta candidate; request sent, not treated as approved.",
+  "production_modified": false,
+  "default_beta_changed": false
+}
