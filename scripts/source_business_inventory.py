@@ -1,11 +1,12 @@
 """Read-only China2Go inventory: business configuration and material schema only."""
 import json
+import os
 from pathlib import Path
 import paramiko
 
 def connect_source():
     cfg={}
-    for line in Path('E:/ai_code/travel_ai_Chatwoot/.env.deploy').read_text(encoding='utf-8-sig').splitlines():
+    for line in Path(os.environ.get('CHINA2GO_DEPLOY_ENV','E:/ai_code/travel_ai_Chatwoot/.env.deploy')).read_text(encoding='utf-8-sig').splitlines():
         if '=' in line and not line.lstrip().startswith('#'):
             k,v=line.split('=',1);cfg[k.strip()]=v.strip().strip('"').strip("'")
     assert cfg['DEPLOY_HOST']=='47.84.62.157'
