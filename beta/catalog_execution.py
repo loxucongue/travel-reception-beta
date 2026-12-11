@@ -4,7 +4,7 @@ from beta.catalog import PlanItem, TravelPlan
 from beta.catalog_actions import CONTRACTS, PURE_READS, NeedReference, read_call
 from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
-from beta.domain import Claim, CountRange, Evidence, TripNeeds
+from beta.domain import Claim, CountRange, Evidence, TripNeeds, GROUPED_TRIP_FIELDS
 from beta.communication import CommunicationState, followup_block_reason
 
 
@@ -138,7 +138,7 @@ class CatalogExecutor:
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
                 raise InvalidCustomerSource()
             if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
-            grouped = args['field'] in ('interests','concerns')
+            grouped = args['field'] in GROUPED_TRIP_FIELDS
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
             if args.get('duration_details') is not None:
                 value=args['duration_details']

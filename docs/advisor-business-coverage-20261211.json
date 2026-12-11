@@ -83,5 +83,12 @@
     "real_customer_count": 0,
     "status": "mode_separation_examples_passed_not_full_language_acceptance",
     "style_comparison": "rejected_after_4_turns_no_further_expansion"
+  },
+  "timing_memory_review_20261211": {
+    "implementation": "TripNeeds v2: independent date claims with place, meaning and bounds; existing update_trip uses stable topic. One-time isolated migration provided, not applied to deployed data.",
+    "tests": "1143 passed; 2 real tapes, 8 customer turns, neither complete",
+    "verdict": "not_accepted: departure/return fit and transport recommendations still misinterpreted despite improved recorded facts",
+    "evidence": "advisor-timing-memory-20261211.html",
+    "no_deployment": true
   }
 }

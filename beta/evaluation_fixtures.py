@@ -4,7 +4,7 @@ from typing import Literal
 from datetime import datetime, timedelta
 from beta.db import put, Record, uid
 from beta.catalog import TravelPlan
-from beta.domain import Claim, Evidence, TripNeeds
+from beta.domain import Claim, Evidence, TripNeeds, GROUPED_TRIP_FIELDS
 from typing import Any
 from beta.communication import CommunicationState, CommunicationUpdate
 
@@ -119,7 +119,7 @@ def install_fixture(db, session, data):
         else:
             if not trip:
                 raise ValueError('Replay requires a trip')
-            grouped = item.field in ('interests', 'concerns')
+            grouped = item.field in GROUPED_TRIP_FIELDS
             if bool(item.topic) != grouped or item.field not in TripNeeds.model_fields:
                 raise ValueError('Invalid replay trip field')
             needs[item.field] = ({**needs.get(item.field, {}), item.topic: claim} if grouped else claim)

@@ -340,7 +340,7 @@ def test_missing_need_value_does_not_write_empty_memory(context,state):
 
 
 def test_undecided_need_can_keep_null_value_with_source(context):
-    result=execute(context,'update_trip',{'field':'dates','state':'undecided',
+    result=execute(context,'update_trip',{'field':'dates','topic':'departure','state':'undecided',
         'source_id':'message','quote':'Please replace day two.'},'undecided')
     assert result['claim']['value'] is None
     assert result['claim']['state']=='undecided'
@@ -351,16 +351,16 @@ def test_date_alternatives_survive_reopen_and_explicit_correction(context):
     with factory() as db:
         put(db,'message',{'role':'user','content':'2027年9月或10月，还没决定'},owner='session',id='choices')
         db.commit()
-    args={'field':'dates','state':'undecided','source_id':'choices','quote':'2027年9月或10月',
+    args={'field':'dates','topic':'departure','state':'undecided','source_id':'choices','quote':'2027年9月或10月',
         'date_choices':{'alternatives':[{'year':2027,'month':9},{'year':2027,'month':10}]}}
     saved=execute(context,'update_trip',args,'save-choices')['claim']
     assert [d['month'] for d in saved['value']['alternatives']]==[9,10]
     assert all(d['day'] is None for d in saved['value']['alternatives'])
     with factory() as db:
-        assert db.get(Record,'trip').payload['dates']==saved
+        assert db.get(Record,'trip').payload['dates']['departure']==saved
         put(db,'message',{'role':'user','content':'改成2027年10月8日'},owner='session',id='correction')
         db.commit()
-    corrected=execute(context,'update_trip',{'field':'dates','state':'known','source_id':'correction',
+    corrected=execute(context,'update_trip',{'field':'dates','topic':'departure','state':'known','source_id':'correction',
         'quote':'2027年10月8日','date_choices':{'alternatives':[{'year':2027,'month':10,'day':8}]}},'correct-date')['claim']
     assert corrected['value']['alternatives']==[{'year':2027,'month':10,'day':8}]
     with factory() as db:
@@ -376,10 +376,75 @@ def test_date_alternatives_survive_reopen_and_explicit_correction(context):
     [{'month':9},{'month':9}], [], [{'month':'9'}]])
 def test_invalid_date_choices_never_write(context,choices):
     with pytest.raises(ValueError):
-        execute(context,'update_trip',{'field':'dates','state':'undecided','source_id':'message',
+        execute(context,'update_trip',{'field':'dates','topic':'departure','state':'undecided','source_id':'message',
             'quote':'We are 3 adults.','date_choices':{'alternatives':choices}})
     with context[0]() as db:
-        assert db.get(Record,'trip').payload['dates']['state']=='unknown'
+        assert db.get(Record,'trip').payload['dates']=={}
+
+
+def test_independent_city_dates_keep_sources_and_correct_only_target(context):
+    factory, _ = context
+    with factory() as db:
+        put(db, 'message', {'role':'user','content':'1月6日抵达北京，1月13日离开西藏'}, owner='session', id='two-dates')
+        db.commit()
+    arrival = execute(context, 'update_trip', {'field':'dates','topic':'beijing_arrival','state':'known',
+        'source_id':'two-dates','quote':'1月6日抵达北京',
+        'date_choices':{'meaning':'arrival','place':'北京','alternatives':[{'month':1,'day':6}]}}, 'arrive')['claim']
+    departure = execute(context, 'update_trip', {'field':'dates','topic':'tibet_departure','state':'known',
+        'source_id':'two-dates','quote':'1月13日离开西藏',
+        'date_choices':{'meaning':'departure','place':'西藏','alternatives':[{'month':1,'day':13}]}}, 'leave')['claim']
+    plan = execute(context, 'revise_plan', {'operation':'create','module_ids':['a'],
+        'bind_needs':[{'field':'dates','topic':'beijing_arrival'}, {'field':'dates','topic':'tibet_departure'}]}, 'date-plan')['plan']
+    with factory() as db:
+        dates = db.get(Record, 'trip').payload['dates']
+        assert dates == {'beijing_arrival':arrival, 'tibet_departure':departure}
+        assert arrival['value']['alternatives'][0]['year'] is None
+        put(db, 'message', {'role':'user','content':'离开西藏改成最晚1月14日'}, owner='session', id='leave-correction')
+        db.commit()
+    execute(context, 'update_trip', {'field':'dates','topic':'tibet_departure','state':'known',
+        'source_id':'leave-correction','quote':'离开西藏改成最晚1月14日',
+        'date_choices':{'meaning':'departure','place':'西藏','relation':'not_after','alternatives':[{'month':1,'day':14}]}}, 'correct-leave')
+    with factory() as db:
+        trip = db.get(Record, 'trip').payload
+        assert trip['dates']['beijing_arrival'] == arrival
+        assert trip['dates']['tibet_departure']['value']['relation'] == 'not_after'
+        assert trip['duration']['state'] == 'unknown'
+    checked = execute(context, 'check_plan', {'plan_id':plan['id']}, 'check-dates')
+    assert {c['field']:c['status'] for c in checked['customer_conditions']} == {
+        'dates:beijing_arrival':'unchanged', 'dates:tibet_departure':'changed'}
+    assert checked['needs_reassessment'] is True
+
+
+def test_releasing_one_deadline_retains_other_timing_and_history(context):
+    factory, _ = context
+    with factory() as db:
+        put(db,'message',{'role':'user','content':'5月1日出发，5月10日回。回程现在未定'},owner='session',id='timing')
+        db.commit()
+    for topic, quote, meaning, day in [('start','5月1日出发','departure',1),('home','5月10日回','return',10)]:
+        execute(context,'update_trip',{'field':'dates','topic':topic,'state':'known','source_id':'timing','quote':quote,
+            'date_choices':{'meaning':meaning,'alternatives':[{'month':5,'day':day}]}},'save-'+topic)
+    execute(context,'update_trip',{'field':'dates','topic':'home','state':'undecided','source_id':'timing',
+        'quote':'回程现在未定'},'unset-home')
+    with factory() as db:
+        dates=db.get(Record,'trip').payload['dates']
+        assert dates['start']['state']=='known'
+        assert dates['home']['value'] is None and dates['home']['state']=='undecided'
+        history=list(db.scalars(select(Record).where(Record.kind=='need_change')))
+        assert len(history)==3 and any(r.payload['topic']=='home' and r.payload['before'].get('state')=='known' for r in history)
+
+
+@pytest.mark.parametrize('relation',['not_after','not_before'])
+def test_bound_requires_one_endpoint_and_date_updates_require_a_topic(context,relation):
+    args={'field':'dates','topic':'leave','state':'known','source_id':'message','quote':'We are 3 adults.',
+        'date_choices':{'meaning':'departure','relation':relation,'alternatives':[{'month':1,'day':2},{'month':1,'day':3}]}}
+    with pytest.raises(ValueError,match='one stated endpoint'):
+        execute(context,'update_trip',args,'two-bounds')
+    args['date_choices']['alternatives']=args['date_choices']['alternatives'][:1]
+    args.pop('topic')
+    with pytest.raises(ValueError,match='stable topic'):
+        execute(context,'update_trip',args,'missing-topic')
+    with context[0]() as db:
+        assert db.get(Record,'trip').payload['dates']=={}
 
 
 def test_source_failure_does_not_disclose_record_existence(context):

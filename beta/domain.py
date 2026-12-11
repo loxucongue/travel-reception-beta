@@ -59,10 +59,11 @@ class TravelDateOption(BaseModel):
 class TravelDateChoices(BaseModel):
     """Agent-interpreted meaning and precision; never a selected booking."""
     model_config = ConfigDict(extra='forbid')
-    meaning: Literal['departure', 'return', 'holiday', 'unspecified'] = Field('unspecified',
-        description='What the customer dates refer to. A departure window does not establish a return deadline or holiday duration.')
-    relation: Literal['alternatives', 'window', 'approximate'] = Field('alternatives',
-        description='alternatives: separate options; window: two customer-stated endpoints; approximate: one customer-stated anchor, without inventing numeric bounds.')
+    meaning: Literal['departure', 'arrival', 'return', 'local_service', 'holiday', 'unspecified'] = Field('unspecified',
+        description='Role of this one timing constraint. Arrival in a transit city, departure from that city, arrival at the destination and return home are independent constraints. A departure window does not establish a return deadline or holiday duration.')
+    place: str = Field('', description='Customer-stated place for this event, such as arrival at Beijing or departure from Tibet. Empty means not stated; do not infer home or destination from reply language.')
+    relation: Literal['alternatives', 'window', 'approximate', 'not_after', 'not_before'] = Field('alternatives',
+        description='alternatives: separate options; window: two endpoints of this same constraint; approximate: one stated anchor; not_after/not_before: one inclusive customer-stated deadline/earliest date. Do not invent numerical flexibility bounds.')
     alternatives: list[TravelDateOption] = Field(min_length=1, max_length=24)
 
     @model_validator(mode='after')
@@ -72,6 +73,8 @@ class TravelDateChoices(BaseModel):
             raise ValueError('Duplicate date alternatives')
         if self.relation=='approximate' and len(keys)!=1:
             raise ValueError('An approximate date has one anchor, not invented endpoints')
+        if self.relation in ('not_after','not_before') and len(keys)!=1:
+            raise ValueError('A date bound needs its one stated endpoint')
         if self.relation=='window':
             if len(keys)!=2:
                 raise ValueError('A window needs its two stated endpoints')
@@ -119,13 +122,18 @@ class Customer(Document):
     trip_ids: list[str]=Field(default_factory=list)
 
 
+GROUPED_TRIP_FIELDS = ('interests', 'concerns', 'dates')
+
+
 class TripNeeds(Document):
+    schema_version: Literal[2] = 2
     customer_id: str
     conversation_ids: list[str]=Field(default_factory=list)
     current_priority: Claim=Field(default_factory=Claim)
     origin: Claim=Field(default_factory=Claim, description='Customer-stated departure place; independent of reply language, nationality and the operating timezone.')
     destination: Claim=Field(default_factory=Claim)
-    dates: Claim=Field(default_factory=Claim)
+    dates: dict[str,Claim]=Field(default_factory=dict,
+        description='Independent timing constraints keyed by stable topic. Updating one arrival/departure/deadline preserves the others and their individual customer evidence.')
     duration: Claim=Field(default_factory=Claim)
     party_size: Claim=Field(default_factory=Claim)
     composition: Claim=Field(default_factory=Claim)

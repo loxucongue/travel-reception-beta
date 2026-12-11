@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
-from beta.domain import TravelDateChoices, TravelDateWindow, TravelDuration
+from beta.domain import TravelDateChoices, TravelDateWindow, TravelDuration, GROUPED_TRIP_FIELDS
 from beta.party_composition import PartyComposition
 
 
@@ -135,12 +135,12 @@ TripField = Literal['current_priority', 'origin', 'destination', 'dates', 'durat
 
 class NeedReference(Arguments):
     field: TripField
-    topic: str = Field('', description='Required stable topic key for interests and concerns; empty for every other field.')
+    topic: str = Field('', description='Required stable topic key for dates, interests and concerns; empty for other fields. For dates use one key per customer constraint (for example arrival_beijing or leave_tibet). Reuse its key when correcting that constraint; preserve unrelated dates.')
 
     @model_validator(mode='after')
     def grouped_topic(self):
-        if bool(self.topic) != (self.field in ('interests','concerns')):
-            raise ValueError('Topic is required only for interests and concerns')
+        if bool(self.topic.strip()) != (self.field in GROUPED_TRIP_FIELDS):
+            raise ValueError('A stable topic is required only for dates, interests and concerns')
         return self
 
 
@@ -181,7 +181,7 @@ class UpdateTrip(NeedReference):
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Exact supporting words from source_id, interpreted in context. A generic acknowledgement does not establish assumptions from your own previous answer.')
-    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Record meaning (departure/return/holiday/unspecified) and relation (alternatives/window/approximate) from customer evidence. A departure window is not a trip end date. Approximate dates keep one stated anchor, not invented +/- days. Unknown year/day stays unknown; a correction replaces the previous dates without changing duration. Keep other independently stated date constraints in sourced concerns if needed.')
+    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Save arrival at a transit city and departure from Tibet separately, with their own exact quotes; these endpoints do not establish a whole holiday. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
 
     @model_validator(mode='after')
     def recorded_value(self):

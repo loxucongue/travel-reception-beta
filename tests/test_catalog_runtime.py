@@ -95,7 +95,7 @@ def test_business_outcome_activates_method_without_becoming_success(tmp_path,mon
     asyncio.run(reception(sessions,'next',Followup))
 
 
-@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3', 'scoped-methods-v5'])
+@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3', 'scoped-methods-v5', 'communication-receipts-v7'])
 def test_changed_execution_contract_requires_recompile(old_contract):
     import pytest
     from beta.catalog_release import release_tool_contracts
@@ -256,7 +256,7 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
                     assert result['retryable'] is True and result['state_changed'] is False
                 else:
                     assert result['status']=='invalid_arguments'
-                    assert any('Topic is required only' in field['message'] for field in result['fields'])
+                    assert any('topic' in field['message'].lower() for field in result['fields'])
                 with sessions() as db:
                     assert db.get(Record,'t').payload['concerns']=={}
                 args['value']='Accommodation matters'

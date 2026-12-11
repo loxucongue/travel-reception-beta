@@ -32,13 +32,13 @@ def test_date_window_is_not_a_duration_and_correction_keeps_precision(env):
     factory,snapshot=env
     with factory() as db:
         s=db.get(Record,'s');e=CatalogExecutor(db,s,snapshot,s.revision)
-        result=e.execute('update_trip',{'field':'dates','state':'known','source_id':'u','quote':'4月15至20日出发',
+        result=e.execute('update_trip',{'field':'dates','topic':'origin_departure','state':'known','source_id':'u','quote':'4月15至20日出发',
             'date_choices':{'meaning':'departure','relation':'window','alternatives':[{'month':4,'day':15},{'month':4,'day':20}]}},'a')
         assert result['claim']['value']['meaning']=='departure'
         assert db.get(Record,'t').payload['duration']['state']=='unknown'
         put(db,'message',{'role':'user','content':'15日左右出发'},owner='s',id='v')
         db.flush()
-        result=e.execute('update_trip',{'field':'dates','state':'undecided','source_id':'v','quote':'15日左右出发',
+        result=e.execute('update_trip',{'field':'dates','topic':'origin_departure','state':'undecided','source_id':'v','quote':'15日左右出发',
             'date_choices':{'meaning':'departure','relation':'approximate','alternatives':[{'month':4,'day':15}]}},'b')
         assert len(result['claim']['value']['alternatives'])==1
         assert result['claim']['value']['alternatives'][0]['year'] is None

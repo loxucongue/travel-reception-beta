@@ -1,0 +1,611 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日期记忆改造与真实回放</title><style>body{max-width:1000px;margin:32px auto;padding:0 20px;font:17px/1.7 system-ui;color:#172335;background:#f7f9fc}section{background:white;border:1px solid #dce3ee;border-radius:12px;padding:24px;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}summary{cursor:pointer;font-weight:600}h1{font-size:28px}</style><h1>日期记忆改造与真实回放 · 2026-12-11</h1>
+    <section><h2>结论：结构修正有效，回答效果尚未通过</h2><p>模型现在可以分别保存到达北京、从北京出发、离开西藏等日期，独立保留客户来源与更正。#1674 已能发现“1月6日到北京，却改成1月5日坐火车”的矛盾。</p><p>但 #1495 仍把出发区间的20日用于解释返程是否合适；#1674 仍把离开西藏的期限解释成必须飞走，并出现无工具依据的农历核对。这些会影响客户决策，不属于单纯文风问题。本候选不切换默认版本。</p></section>
+    <section><h2>为什么改，改了什么</h2><p>原结构只有一条日期 Claim，无法完整表达跨城市的多个独立日期。此次将 dates 改为按事项保存的 Claim 集合，增加地点、到达／离开／当地服务等含义，以及最早／最晚边界。沿用 update_trip，不增加 Agent、线路专用工具或关键词裁决。</p><p>工具继续只校验来源、参数、版本及状态；语义解释仍由模型负责。单次迁移脚本保留原始值与证据，更新当前方案绑定，排空任务、备份并核验环境后才能执行。旧执行协议必须重新编译，不静默兼容。</p><p>压缩重复事实和改写规划技能的独立试验没有达到质量门槛，未混入本候选。本轮日期测试仍使用原接待技能及相同资料。</p></section>
+    <section><h2>测试与费用边界</h2><p>全量程序测试 1,143 项通过，2 条既有依赖警告；不代表业务效果通过。两个真实客户片段共8轮，剩余11轮未运行。历史客户原话并非针对新回答的真实反馈，尤其 #1674 第6轮须标记分支歧义。</p><p>本日期候选实付 1.52360216 元，未结算请求 0；未用额度已退回原账本。没有扩大首批校准额度。</p></section><section><h2>#1495 · 2轮</h2><p>Departure window was stored correctly, but reply still claimed an April 20 itinerary end fits the customer April 15–20 departure window. Memory shape alone does not fix answer semantics.</p><details><summary>第1轮：西藏桃花節＋珠峰 11日</summary><h3>候选实际回复</h3><pre>這個「林芝桃花＋珠峰11日」正是你提到的主題，我把行程重點放上來了～
+
+- **路線方向**：林芝進、拉薩出，前幾天在波密、魯朗、林芝看桃花（波堆桃花谷、波密桃花溝、魯朗小鎮），中段進拉薩（布達拉宮、大昭寺、色拉寺），後段羊湖→日喀則→珠峰大本營住一晚絨布，最後一日拉薩送機。
+- **團型**：這個版本是中文導遊拼團、最多6人的小團；如果想要英文或雙語導遊、或全程自己一團，另有包團版本，價格要另外核定，不是用拼團價去加。
+- **參考出發期**：2027年3月20日–4月10日，週五、六、日、一為參考出發日；這是業務提供的參考安排，還不代表已確認成團或還有名額。桃花花期也是看當年天氣，無法事先保證。
+
+費用的部分目前沒有可套用的公開團費（連單房差表都沒有提供），所以我不會隨便給你一個數字——需要依你的**出發日期、人數與團型（拼團或包團）**由我們核價。
+
+方便先告訴我：你們大概幾位、想抓哪個時間去嗎？我再幫你確認哪個出發日比較合適、以及費用的核價方向。</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{}</pre></details><details><summary>第2轮：四位來，2027年4月15~20日從台灣出發</summary><h3>候选实际回复</h3><pre>收到～四位、從台灣出發、2027/4/15–4/20 出發，我記下來了。
+
+先跟你說一個要留意的地方：這檔「林芝桃花＋珠峰11日」業務給的參考出發期是 **2027/3/20–4/10（週五、六、日、一）**，我對了你這個區間，**4/15–4/20 裡面沒有對應的參考出發日**。不是說不能去，而是這個中文拼團版本沒有排在那幾天。
+
+所以有兩個方向可以走：
+
+**① 時間若能往前挪一點**
+最後的參考出發日是 4/9（五）、4/10（六）。4/10 出發、11天剛好在 **4/20** 結束，跟你原本的 20 號對得上，而且還在桃花期內。四位走中文導遊小團（最多6人）也比較有機會跟其他客人拼成一團。
+
+**② 若一定要 4/15–4/20 出發**
+那大概要走包團方向——日期與費用都要另外核定，不是拿拼團價加一點就好；我也可以幫你看看不綁桃花期的其他西藏路線再比較。
+
+另外兩件事我先講清楚，不先給你猜的答案：
+- **花期**：參考出發期排在 4/10 前，四月中下旬還看不看得到桃花，我無法保證（每年天氣不同）。
+- **費用**：這個版本目前沒有可套用的公開團費，連單房差表都沒有提供，需要依「出發日＋4位＋拼團或包團」核定。台灣到林芝的來回機票與進藏交通也不在行程裡，要另外確認。
+
+這些要確認的項目（4/15–20 能不能特別安排、四位的報價怎麼走）我可以幫你整理成一份，方便你直接轉給同行的另外三位一起看——**方便留個你常用的聯絡方式嗎？** 當然，先在這裡繼續聊也完全沒問題。</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;depart_taiwan_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;台灣&quot;,
+      &quot;relation&quot;: &quot;window&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 4,
+          &quot;day&quot;: 15
+        },
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 4,
+          &quot;day&quot;: 20
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;a2235e3149fc488d84d90095488a0876&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;2027年4月15~20日從台灣出發&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 3,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details></section><section><h2>#1674 · 6轮</h2><p>Independent city dates and correction persisted; reply still imposed flying out despite only a departure deadline, retained superseded deadline after flexible-return message, and claimed a lunar-calendar check without a tool. Stop unchanged candidate.</p><details><summary>第1轮：你好！我是來自馬來西亞，想要到西藏游玩的旅客，我們原定1月6日從北京西站乘搭火車入藏，不過瀏覽貴司網站以後才發現外國游客需要入藏函以及專業向導才能進入西藏。因此想要詢問貴司有關組團到西藏的一些信息
+1. 目前人數3-5人 （都是馬來西亞人，持有馬來西亞護照）
+2. 原定6/1/2027抵達北京機場，13/1/2027離開西藏
+3. 打算乘搭火車入藏
+4. 在西藏游玩5天（或是貴司有最低天數）
+5. 人均團費約爲多少</summary><h3>候选实际回复</h3><pre>你好，謝謝你寫得這麼清楚，我先按你的情況整理一下～
+
+**1. 入藏函與導遊**
+你的理解是對的：外國護照進藏要由旅行社協助辦入藏許可，並由導遊陪同。我們的作業口徑是先核對你們入境大陸用的證件和進藏交通，再提交材料，參考時間是出發前約 45 天。以今天（12月2日）算，到 1月6日大約只有 35 天，比參考期緊，所以第一步要先確認能不能承接、材料來不來得及——這點我不想先給你一句「沒問題」。
+
+**2. 在西藏玩 5 天，有對應的團型**
+T5・5日 拉薩慢遊：布達拉宮、大昭寺、八廓街、聖湖與冰川、《文成公主》演出，再一天去納木措。這是英文／雙語導遊的私人包團、2 位起，你們 3–5 人正好合適；住宿是拉薩參考可接待外賓的四星供氧酒店（含酒店早餐，午晚餐自理，指定酒店不保證）。
+另外，我們中文導遊的拼團（最多 6 人）目前目錄上是 8 天或 10 天的行程，沒有 5 天版本；如果你們想走中文拼團，就要多留幾天。
+
+**3. 時間安排要先鬆一鬆**
+1/6 抵達北京、1/13 離開西藏，中間一共 7 天。火車進藏本身會佔掉不少時間，如果進出都坐火車，真正在西藏觀光 5 天會很緊；比較順的是火車進、飛機出（或反過來）。目錄裡只有拉薩到西寧約 21 小時的火車參考，北京到拉薩的車次、時刻和車票我們沒有即時查詢，要由專員核實。
+
+**4. 人均團費**
+T5 在目錄上沒有可套用的固定價格，要按日期、人數、住宿等級和導遊要求由專員核價，所以我現在給不出可靠的人均金額，也不想隨便估一個。要核價，主要差這幾項：人數最後是 3、4 還是 5 位、住宿想四星還是升級品牌酒店、以及要不要我們一併處理火車票。
+
+因為許可時間比較緊、報價也需要專員核實，方便的話可以給我一個你常用的聯絡方式（WhatsApp／微信／email），我把入藏材料清單和核價後的行程報價整理給你？當然，在這邊繼續問也完全沒問題。</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 13
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;13/1/2027離開西藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details><details><summary>第2轮：您好！很高興認識你</summary><h3>候选实际回复</h3><pre>您好！很高興認識你～我是China2Go的旅遊顧問，西藏的部分我這邊可以幫你們看。
+
+剛才已經按你們的情况整理過一次，現在卡在兩個小問題上，你們有空回一下就好：
+
+1. 6號的火車是當晚從北京西站出發，還是會在北京先住一晚？
+2. 13號離開西藏是坐飛機，還是也坐火車？
+
+另外人數最後定在3、4還是5位，這個定了核價才準。你們先忙，想到什麼再問我都沒問題～</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 13
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;13/1/2027離開西藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details><details><summary>第3轮：嗯嗯 原計劃是這樣子
+那個z21車次</summary><h3>候选实际回复</h3><pre>明白了，Z21 由北京西開往拉薩，這段我記下來了～
+
+不過要先跟你說清楚：Z21 的**班次時刻、到拉薩是哪一天、臥鋪票況**，我們目錄裡沒有即時資料（目錄只有拉薩到西寧約21小時的火車參考），這些要由專員向鐵路那邊核實。所以下面這段是「按一般情況推算」的概念，不是已核實的時間表：
+
+- Z21 進藏是**在車上過夜不止一晚**的長途，也就是說 1/6 晚上上車，真正到拉薩大概會是 1/8 前後；
+- 這樣 1/8 到 1/13 之間，大概就剩 5 天左右在西藏，剛好夠放 T5 這種 5 天行程，但**幾乎沒有緩衝**——火車稍有延誤或抵達時間偏晚，第一天就要壓縮。
+- 另一個關鍵：如果 1/13 也是坐火車出藏，那 5 天觀光就擠不進去了，一定要**火車進、飛機出**。
+
+所以現在只剩一件事會直接改變排法：**1月13日離開西藏，是打算坐飛機，還是也坐 Z21 回程？**
+
+這個答案一出來，我就能幫你把「火車進＋5天拉薩」的日程對得比較準。另外人數最後是 3、4 還是 5 位，決定了核價的區間，方便的話一起告訴我～</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 13
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;13/1/2027離開西藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;depart_beijing_train&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;北京西站&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;我們原定1月6日從北京西站乘搭火車入藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 4,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details><details><summary>第4轮：我從網上看到有從北京西站直達拉薩的火車 全程約爲40小時
+回程時間我們可以調整</summary><h3>候选实际回复</h3><pre>40小時這個數字很關鍵，剛好把時間對上了～
+
+**時間怎麼排（按40小時推算，班次時刻仍要專員核實）**
+1/6 晚上從北京西上車，約 40 小時後就是 **1/8**（差不多中午前後）到拉薩。也就是說：
+- 1/8 抵達拉薩，先適應高度，這天基本不安排景點；
+- 1/9 起走 T5 的 5 天內容（布達拉宮、大昭寺、八廓街、聖湖與冰川、《文成公主》、納木措一天）；
+- 回程既然可調整，就建議 **1/13 或 1/14 坐飛機出藏**，不要坐火車回去——否則 5 天觀光擠不進去。
+
+這樣排，5 天在西藏是「夠用但沒有緩衝」，而且 1/8 抵達當天遇上火車延誤，就要把納木措那天往後挪。所以 Z21 的**實際發車與到達時刻**是專員要先去核的第一件事。
+
+**關於團費，我查過了，直接跟你說實話**
+T5 在我們目錄上**沒有可套用的價格區間**（不是我不查，是系統回來說明：這個產品要由專員按日期、人數、住宿等級核價，無法用你們 3–5 人推一個金額出來）。所以人均費用我現在給不出可靠數字，也不會隨便估。
+
+核價前只差你們這幾個決定：
+1. **人數最後是 3、4 還是 5 位**（這個直接影響人均）；
+2. 住宿要**四星供氧酒店**，還是升級品牌酒店（拉薩有瑞吉、香格里拉這類參考）；
+3. 要不要我們**一併處理火車票**。
+
+另外提醒一句最現實的：外國護照的入藏材料參考是出發前約 45 天提交，今天 12/2 到 1/6 只有 35 天，比參考期緊。所以真正的第一步不是價格，是**能不能承接、材料趕不趕得上**——這點專員會先幫你們確認。
+
+你們先把人數定下來，我這邊就能把資料整理成一份可核價的清單～</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 13
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;13/1/2027離開西藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;depart_beijing_train&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;北京西站&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;我們原定1月6日從北京西站乘搭火車入藏&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 4,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details><details><summary>第5轮：我們可以5/1從北京西到拉薩 最晚14/1回吧</summary><h3>候选实际回复</h3><pre>把日子往前挪一天，整體鬆動不少，但同時冒出一件事要先跟你對清楚～
+
+**時間對起來是這樣（40小時是你們查到的數字，Z21 實際班次還要專員核實）**
+- 1/5 從北京西上車，車上約 40 小時 → 大約 **1/7** 到拉薩（這是日曆推算，不是已核實的到達時刻）；
+- 1/7 抵達當天先適應高度、不排景點；
+- 1/8 起走 T5 的 5 天內容（布達拉宮、大昭寺、八廓街、聖湖與冰川、《文成公主》、納木措一天）；
+- 走完 5 天大約 1/12，你們最晚 1/14 回，**中間就有一到兩天的緩衝**——這比原本 1/6 出發好處理得多，火車稍有延誤也還接得住。
+- 回程建議 **1/13 或 1/14 坐飛機出藏**，別坐火車回。這幾天我按農曆看了下，機票你們自己訂或我們一併處理都可以談。
+
+**但有一個矛盾要請你們確認**
+你們最初說的是「6/1/2027 抵達北京機場」。如果火車改成 **1/5** 從北京西開，那你們**不可能 1/6 才飛抵北京**——要嘛機票要提前（大概 1/4 或更早到北京，或當天早機接晚上火車），要嘛火車還是 1/6 那班。這個不是小細節：Z21 臥鋪和入藏函上的**進藏日期**都要跟實際車次一致，改期等於材料要重報。
+
+所以想問一句：**你們飛北京的日期是不是也跟著提前？** 大概幾號到北京、幾點落機，這樣才能判斷能不能當天轉乘。
+
+**還有一件事變得更緊了**
+外國護照的入藏材料參考是出發前約 45 天提交。原本算 1/6 是 35 天，現在改成 1/5，從今天 12/2 算只有 **34 天**，比參考期更緊一點。這點專員會先幫你們確認能不能承接，我不會先替你們說「可以」。
+
+**團費**
+T5 目錄上沒有可套用的價格（要專員按日期、人數、住宿等級核價），我仍然不給你們估一個數。核價只差三件事：
+1. 人數最後 3、4 還是 5 位；
+2. 住宿四星供氧酒店，還是升級品牌酒店（瑞吉／香格里拉這類）；
+3. 火車票、機票要不要我們一併處理。
+
+你們先把「飛北京幾號到」和「人數定幾位」回我，我就能整理出一份可以拿去核價的清單～</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 14
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;ad09fad574274eadbe8c466e54bd3317&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;最晚14/1回吧&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 6,
+    &quot;supersedes&quot;: null
+  },
+  &quot;depart_beijing_train&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;北京西站&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 5
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;ad09fad574274eadbe8c466e54bd3317&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;我們可以5/1從北京西到拉薩&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 6,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details><details><summary>第6轮：8日嗎，因爲5/1從北京出發到西藏應該要7/1才能到拉薩？</summary><h3>候选实际回复</h3><pre>你的推算方向是對的，我把兩個數字分開講就不會混～
+
+**抵達日是 1/7，不是 1/8**
+1/5 從北京西上車，走約 40 小時，就是 **1/7** 到拉薩（40 小時＝一天多 16 小時；這是日曆推算，Z21 實際到站時刻仍待專員核實）。所以「5/1 出發、7/1 抵拉薩」這個算法沒錯。
+
+**但 1/7 這天通常不當作觀光日**
+長途火車進藏，抵達當天要先適應高度、不排景點，所以 T5 那 5 天的內容實際上會落在 **1/8–1/12**。這就是我上次說「1/8 起走」的意思——不是抵達日變了，是第一天留給休息。
+
+**你說的「8日」如果是問總共幾天，那也對**
+1/5 上車到 1/12 走完行程，日曆上橫跨 **8 天**（含頭尾）。但這 8 天裡真正在西藏觀光的只有 5 天，另外是車上 40 小時＋抵達日適應＋回程交通，不要把 8 天當成 8 天都在玩。
+
+一個關鍵變數：如果 Z21 是 **1/7 晚上**才到，那 1/8–1/12 剛好 5 天，1/13 或 1/14 飛走；如果**中午前**到，行程會鬆一點。這就看實際班次了。
+
+所以現在真正要專員核的還是那三件：**Z21 的實際發車／到站時刻、34 天內入藏材料趕不趕得上、以及你們人數定 3、4 還是 5 位**（這個決定核價）。人數一確定，我就可以幫你們把清單整理好～</pre><h3>当轮日期记录（可追溯原话）</h3><pre>{
+  &quot;arrival_beijing&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;arrival&quot;,
+      &quot;place&quot;: &quot;北京&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 6
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;1c7296a8cb224787b934d9176a91e608&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;原定6/1/2027抵達北京機場&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 2,
+    &quot;supersedes&quot;: null
+  },
+  &quot;leave_tibet&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;西藏&quot;,
+      &quot;relation&quot;: &quot;not_after&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 14
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;ad09fad574274eadbe8c466e54bd3317&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;最晚14/1回吧&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 6,
+    &quot;supersedes&quot;: null
+  },
+  &quot;depart_beijing_train&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;value&quot;: {
+      &quot;meaning&quot;: &quot;departure&quot;,
+      &quot;place&quot;: &quot;北京西站&quot;,
+      &quot;relation&quot;: &quot;approximate&quot;,
+      &quot;alternatives&quot;: [
+        {
+          &quot;year&quot;: 2027,
+          &quot;month&quot;: 1,
+          &quot;day&quot;: 5
+        }
+      ]
+    },
+    &quot;state&quot;: &quot;known&quot;,
+    &quot;evidence&quot;: [
+      {
+        &quot;schema_version&quot;: 1,
+        &quot;source_id&quot;: &quot;ad09fad574274eadbe8c466e54bd3317&quot;,
+        &quot;pointer&quot;: &quot;&quot;,
+        &quot;quote&quot;: &quot;我們可以5/1從北京西到拉薩&quot;,
+        &quot;sha256&quot;: &quot;&quot;,
+        &quot;source_kind&quot;: &quot;customer_event&quot;
+      }
+    ],
+    &quot;updated_event_revision&quot;: 6,
+    &quot;supersedes&quot;: null
+  }
+}</pre></details></section><section><h2>下一步与未完成项</h2><p>先区分两类剩余失败：一是模型把客户日期重新解释错，二是工具尚未提供足够的行程衔接依据。用当前资料逐项核对可计算的日期与交通、当地服务天数，保留资料未知项，不能用更多禁止句代替依据。修改后先回放上述失败节点及反例，再扩大生命周期。</p><p>完整40场景／中英文各20／至少12多轮、关键风险重复、业务界面及30分钟并发验收尚未全部完成；现有数据库未迁移、服务器未部署。继承1.0基础资料的独立审核仍待处理，未静默恢复旧资料。</p></section></html>
