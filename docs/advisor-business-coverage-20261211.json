@@ -75,7 +75,7 @@
   ],
   "source_policy": "Legacy 1.0 documents inform methods and isolated comparisons only. No default-catalogue restoration without resolving prior removal instruction.",
   "review_limit": "Developer case review, not business acceptance. Positive sampled outcomes do not establish whole-catalogue or multilingual acceptance.",
-  "latest_evidence": "advisor-timing-check-20261211.html",
+  "latest_evidence": "advisor-baseline-audit-20261211.html",
   "inherited_dependency_review": "docs/inherited-business-review-20261211.html",
   "synthetic_language_checks": {
     "scenarios": 2,
@@ -126,5 +126,42 @@
     },
     "default_release_changed": false,
     "next": "No unchanged paid repetition or population expansion. Prepare a materially different, controlled business-input hypothesis; inherited-source approval and integrated acceptance remain open."
+  },
+  "baseline_audit": {
+    "shared_failure": "1495 departure window misread as six-day holiday occurs in original 1.0 too; old replies are not gold answers",
+    "source_attribution": "1674 selected later replies are inferred_human, not verified 1.0 AI; internal notes excluded",
+    "rejected_change": "Source-bound calculation context: A and B 3 repeats each, no demonstrated improvement; runtime restored to 4d13dd3",
+    "candidate_program_checks": 88,
+    "report_source_safety_checks": 5,
+    "calibration_used_cny": 49.308974,
+    "calibration_remaining_cny": 0.691026,
+    "unallocated_expansion_cny": 150,
+    "runtime_changed_by_this_experiment": false,
+    "deployed": false
+  },
+  "integration_candidate": {
+    "digest": "95aa98816874ad16d8e87ad47fb5d5ec89c6b5323bfcfb844b4d5bdd8863d597",
+    "status": "compiled_offline_not_accepted_not_active",
+    "included": [
+      "Existing date-memory/tool and receipt projection runtime",
+      "Contact completion method",
+      "Dec6 HTML Mandarin private option",
+      "Dec6 HTML private-product tip terms"
+    ],
+    "excluded": [
+      "Rejected operand-context runtime change",
+      "Legacy base catalogue restoration",
+      "Unproven method simplification",
+      "Real sending and deployment"
+    ],
+    "counts": {
+      "entities": 401,
+      "financial_terms": 26,
+      "prices": 3,
+      "introductions": 1,
+      "materials": 505
+    },
+    "related_checks": 52,
+    "model_acceptance": "not_run"
   }
 }
