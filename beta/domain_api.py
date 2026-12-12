@@ -138,10 +138,21 @@ def install(app,user,db_session):
         # Ignore user-editable filesystem paths; the object key is always its hash.
         path=(root/data.sha256).resolve()
         if not path.is_relative_to(root) or not path.is_file():raise HTTPException(404,'Material file missing')
-        if hashlib.sha256(path.read_bytes()).hexdigest()!=data.sha256:
+        content=path.read_bytes()
+        if hashlib.sha256(content).hexdigest()!=data.sha256:
             raise HTTPException(409,'Material integrity mismatch')
         allowed={'image/png','image/jpeg','image/webp','image/gif','application/pdf','video/mp4'}
         mime=data.mime_type if data.mime_type in allowed else 'application/octet-stream'
+        # Historical archives may label PNGs as JPEGs. Never promote an attachment to inline.
+        if mime.startswith('image/'):
+            if content.startswith(b'\x89PNG\r\n\x1a\n'):
+                mime='image/png'
+            elif content.startswith(b'\xff\xd8\xff'):
+                mime='image/jpeg'
+            elif content.startswith((b'GIF87a',b'GIF89a')):
+                mime='image/gif'
+            elif content.startswith(b'RIFF') and content[8:12]==b'WEBP':
+                mime='image/webp'
         return FileResponse(path,media_type=mime,headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'},
             filename=None if mime in allowed else data.sha256)
 

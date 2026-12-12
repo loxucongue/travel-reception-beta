@@ -17,6 +17,7 @@ class Probe(BaseModel):
     mode: str
     language: Literal['zh', 'en']
     as_of: date
+    inspect_linked_media: bool = False
     departure: date | None = None
     party: int = Field(default=2, ge=1, le=100)
     children: int = Field(default=0, ge=0, le=100)
@@ -50,13 +51,17 @@ def inspect_catalog(snapshot, probe, blob_root):
     if mode not in cfg['modes']:
         raise ValueError('Unknown mode')
     svc = CatalogService(snapshot['catalog'], probe.as_of, mode)
-    blobs = {m.id:m.sha256 for m in svc.catalog.materials}
+    material_by_id = {m.id:m for m in svc.catalog.materials}
     checked = {}
     def exists(mid):
-        key = blobs[mid]
+        key = material_by_id[mid].sha256
         if key not in checked:
             checked[key] = valid_blob(Path(blob_root).resolve(),key)
         return checked[key]
+
+    def display_name(entity):
+        names = entity.get('names',{})
+        return names.get(probe.language) or next(iter(names.values()),entity['id'])
 
     rows = []
     for item in svc.catalog.entities:
@@ -82,7 +87,23 @@ def inspect_catalog(snapshot, probe, blob_root):
         reason = ('disabled' if not show else 'no_package' if not packages else 'scope' if not eligible
                   else 'conflict' if len(eligible)>1 else 'unavailable_item' if intro['status']!='success'
                   else 'missing_blob' if missing else 'available')
-        facts = route['facts'] if allowed('read_catalog') else []
+        readable = allowed('read_catalog')
+        facts = route['facts'] if readable else []
+        linked = []
+        if show and readable:
+            for ref in route['material_references']:
+                mid=ref['id']
+                checked_here=probe.inspect_linked_media or mid in shown
+                linked.append(dict(id=mid,caption=ref['caption'],in_package=mid in shown,
+                    image=material_by_id[mid].mime_type in {'image/png','image/jpeg','image/webp','image/gif'},
+                    integrity=('valid' if exists(mid) else 'failed') if checked_here else 'unchecked',
+                    location=ref['location']['value'] if ref['location']['state']=='known' else None,
+                    season=ref['season']['value'] if ref['season']['state']=='known' else None))
+        destinations={did:display_name(svc.entities[did]) for did in route['destination_ids']
+                      if did in svc.entities and readable and 'read_catalog' in cfg['tools']
+                      and not permission_denied(snapshot,'read_catalog',[did],mode)}
+        markets=sorted({f['value']['source_market'] for f in facts if f['key']=='product_scope'
+                        and isinstance(f['value'],dict) and isinstance(f['value'].get('source_market'),str)})
         keys = Counter(f['key'] for f in facts)
         sale = cfg['modes'][mode]
         coverage = approved_coverage(cfg,mode,route,probe.language) if show else {}
@@ -94,7 +115,9 @@ def inspect_catalog(snapshot, probe, blob_root):
         row.update(
             intro=reason, items=items, missing=missing, shown_images=len(shown),
             package_modes=[p.service_modes for p in packages],
-            public_facts=len(facts), topics=sorted(keys), themes=route.get('themes',[]) if facts else [],
+            destinations=destinations, source_markets=markets, linked_media=linked,
+            summary=route.get('summary','') if readable else '',
+            public_facts=len(facts), topics=sorted(keys), themes=route.get('themes',[]) if readable else [],
             materials=len(route['material_ids']) if show else 0,
             other_materials=len(set(route['material_ids'])-shown) if show else 0,
             coverage=sorted(coverage), fees={k:keys[k] for k in ('included','excluded')},
@@ -105,4 +128,5 @@ def inspect_catalog(snapshot, probe, blob_root):
             invites=sale['proactive_contact'] and show, handoff=allowed('handoff'),
             read_enabled=allowed('read_catalog'), search_enabled=allowed('search_catalog'))
     return {'rows':rows,'digest':snapshot['digest'],'probe':probe.model_dump(mode='json'),
-            'scope':'configuration_only','checked_blobs':len(checked)}
+            'scope':'configuration_only','checked_blobs':len(checked),
+            'invalid_blobs':sum(not ok for ok in checked.values())}

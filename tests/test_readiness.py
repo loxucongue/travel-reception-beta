@@ -93,3 +93,34 @@ def test_probe_blob_corruption(tmp_path):
     assert valid_blob(tmp_path,name)
     (tmp_path/name).write_bytes(b'wrong')
     assert not valid_blob(tmp_path,name)
+
+
+def test_linked_external_media_and_market_scope_are_separate_from_intro(tmp_path):
+    data=catalog()
+    cfg=default_configuration('demo')
+    route=data['entities'][0]
+    evidence=route['evidence']
+    route.update(destination_ids=['d'],material_ids=['photo','blocked','retired'])
+    data['entities'].append(dict(id='d',kind='destination',names={'zh':'西藏','en':'Tibet'},
+                                 status='approved',source_version='v1',evidence=evidence))
+    route['facts'].append(dict(id='market',key='product_scope',value={'source_market':'Test region'},
+                               status='approved',audience='customer',evidence=evidence))
+    data['materials']=[dict(id=key,entity_ids=['r'],sha256=sha256(key.encode()).hexdigest(),blob_path='private',
+                         mime_type='image/jpeg',caption=key,status=status,evidence=evidence,
+                         usage_permission=dict(state='known',value=allowed,evidence=evidence))
+                         for key,allowed,status in [('photo',True,'approved'),('blocked',False,'approved'),('retired',True,'retired')]]
+    def probe(check):
+        return inspect_catalog(compile_catalog_release(cfg,data,trial=True),
+                               Probe(**SAMPLE,inspect_linked_media=check),tmp_path)
+    plain=probe(False)
+    row=plain['rows'][0]
+    assert row['source_markets']==['Test region'] and row['destinations']=={'d':'西藏'}
+    assert [m['id'] for m in row['linked_media']]==['photo']
+    assert row['linked_media'][0]['integrity']=='unchecked' and plain['checked_blobs']==0
+    failed=probe(True)
+    assert failed['invalid_blobs']==1 and failed['rows'][0]['intro']=='available'
+    assert failed['rows'][0]['linked_media'][0]['integrity']=='failed'
+    (tmp_path/sha256(b'photo').hexdigest()).write_bytes(b'photo')
+    assert probe(True)['rows'][0]['linked_media'][0]['integrity']=='valid'
+    cfg['tools'].remove('read_catalog')
+    assert not probe(True)['rows'][0]['linked_media']

@@ -10,9 +10,9 @@ const availability:Record<string,string>={disabled:'展示关闭',scope:'模式�
 const label=(x:boolean)=>x?'开启':'关闭';
 function cells(r:any){
  if(r.unavailable)return columns.map(()=>['待审核','产品尚未进入可用目录，请核对资料审核状态。']);
- const sample=r.quote_status?(r.offer_count?'有报价':r.reference_count?'仅参考':'需核对'):r.fares.retail?'有零售价':r.fares.reference?'有参考价':'待核价';
+ const sample=r.quote_status==='not_applicable'?'条件不符':r.quote_status?(r.offer_count?'有报价':r.reference_count?'仅参考':'需核对'):r.fares.retail?'有零售价':r.fares.reference?'有参考价':'待核价';
  return [
- [r.search_enabled?r.themes.length+' 个主题':'搜索关闭','可供检索的主题 · '+(r.themes.join('、')||'待补或未开放')+'。素材关联 '+r.materials+' 项，需核实是否适合首次介绍。'],
+ [!r.search_enabled?'搜索关闭':!r.read_enabled?'读取关闭':r.themes.length?r.themes.length+' 个主题':r.summary?'有简介':r.materials?'有关联素材':'待补主题','可供检索的主题 · '+(r.themes.join('、')||'待补或未开放')+'。素材关联 '+r.materials+' 项，需核实是否适合首次介绍。'],
  [availability[r.intro],r.intro==='available'?'取出 '+r.items.length+' 项，含 '+r.shown_images+' 张图片。下方为原资料预览，请核对图文语言和适用市场。':'检查模式范围、引用、素材完整性和展示权限。'],
  [r.coverage.length===2?'可直接展示':r.coverage.length?'部分可展示':'需核对授权','可读包含 '+r.fees.included+' 项，不含 '+r.fees.excluded+' 项。当前语言可直接展示 · '+(r.coverage.map((k:string)=>k==='included'?'包含':'不含').join('、')||'无')+'。仍可按权限查阅资料。'],
  [r.quote_enabled?sample:'报价关闭','零售价记录 '+(r.fares.retail||0)+' 条，参考价记录 '+(r.fares.reference||0)+' 条。'+(r.quote_status?'指定条件返回 '+r.offer_count+' 个报价、'+r.reference_count+' 个参考结果。请再核实适用市场和服务条件。':'选择出发日后可按人数和团型试算。') ],
@@ -40,9 +40,12 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
  const [departure,setDay]=useState(''),[party,setParty]=useState('2'),[children,setChildren]=useState('0'),[group,setGroup]=useState('shared');
  const [q,setQ]=useState(''),[filter,setFilter]=useState(''),[error,setError]=useState(''),[result,setResult]=useState<any>(),[selected,select]=useState<[string,number]>(['',1]);
  const [refresh,recheck]=useState(0);
+ const [area,setArea]=useState(''),[inspectMedia,inspect]=useState(false);
+ const mediaSrc=(id:string)=>'/__reception_beta/api/'+(active?.kind==='draft'?'domain/catalog/'+encodeURIComponent(catalog.id):'releases/'+encodeURIComponent(version))+'/materials/'+encodeURIComponent(id)+(active?.kind==='draft'?'/preview':'/content');
  const active=versions.find(v=>v.id===version);
  function chooseVersion(v:Version){
-  setResult(null);setVersion(v.id);
+  if(v.id===version)return;
+  setResult(null);setVersion(v.id);setArea('');
   setMode(current=>current in v.modes?current:Object.keys(v.modes)[0]||'');
  }
  useEffect(()=>{let live=true;request(path+'/versions').then((vs:Version[])=>{
@@ -53,12 +56,15 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
   let live=true;setError('');setResult(null);
   if(!asOf||!party||!children||Number(children)>Number(party)||Number(party)<1||Number(children)<0||Number(party)>100||departure&&departure<asOf){setError('请核对人数、儿童数及出发日期。');return}
   const timer=setTimeout(()=>request(path+'/readiness/'+encodeURIComponent(version),'POST',{
-    mode,language,as_of:asOf,departure:departure||null,party:Number(party),children:Number(children),group
+    mode,language,inspect_linked_media:inspectMedia,as_of:asOf,departure:departure||null,party:Number(party),children:Number(children),group
   }).then(data=>{if(live)setResult(data)}).catch(e=>{if(live)setError(String(e))}),240);
   return()=>{live=false;clearTimeout(timer)}
- },[path,version,mode,language,asOf,departure,party,children,group,refresh,request]);
- const rows=(result?.rows||[]).filter((r:any)=>(r.name+' '+r.id).toLowerCase().includes(q.trim().toLowerCase())&&
-  (!filter||filter==='issues'&&r.intro!=='available'||filter==='fees'&&r.coverage?.length!==2||filter==='ready'&&r.intro==='available'));
+ },[path,version,mode,language,asOf,departure,party,children,group,refresh,request,inspectMedia]);
+ const areas=new Map<string,string>();
+ for(const r of result?.rows||[])for(const [id,name] of Object.entries(r.destinations||{}))areas.set(id,String(name));
+ const rows=(result?.rows||[]).filter((r:any)=>(!area||Object.prototype.hasOwnProperty.call(r.destinations||{},area))&&
+  [r.name,r.id,...Object.values(r.destinations||{})].join(' ').toLowerCase().includes(q.trim().toLowerCase())&&
+  (!filter||filter==='issues'&&r.intro!=='available'||filter==='fees'&&r.coverage?.length!==2||filter==='ready'&&r.intro==='available'||filter==='media'&&r.linked_media?.some((m:any)=>m.integrity==='failed')||filter==='review'&&r.reviews?.length));
  const focus=rows.find((x:any)=>x.id===selected[0])||rows[0],col=selected[1];
  const detail=focus&&cells(focus)[col];
  return <section className="readiness">
@@ -68,6 +74,7 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
     {versions.map(v=><option key={v.id} value={v.id}>{v.kind==='draft'?'草稿':'冻结版'} · {v.name} · {v.id.slice(-6)}</option>)}</select></label>
    <label>接待模式<select value={mode} onChange={e=>setMode(e.target.value)}>{Object.entries(active?.modes||{}).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>
    <label>费用说明语言<select value={language} onChange={e=>setLang(e.target.value)}><option value="zh">中文</option><option value="en">英文</option></select></label>
+   <label>检查文件<select value={inspectMedia?'all':'intro'} onChange={e=>{inspect(e.target.value==='all');setFilter('')}}><option value="intro">仅介绍包</option><option value="all">含线路直接关联素材</option></select></label>
    <label>业务日期<input type="date" value={asOf} onChange={e=>setAsOf(e.target.value)}/></label>
    <label>试算出发日<input type="date" min={asOf} value={departure} onChange={e=>setDay(e.target.value)}/></label>
    <label>总人数<input type="number" min="1" max="100" value={party} onChange={e=>setParty(e.target.value)}/></label>
@@ -75,20 +82,31 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
    <label>试算团型<select value={group} onChange={e=>setGroup(e.target.value)}><option value="shared">拼团</option><option value="private">独立团</option><option value="custom">定制</option></select></label>
   </div>
   {error?<p role="alert">{error}</p>:!result?<p role="status">正在核对产品引用和文件…</p>:<>
-   <div className="cw-row"><input aria-label="查找产品" placeholder="查找产品" value={q} onChange={e=>setQ(e.target.value)}/><select aria-label="筛选检查项" value={filter} onChange={e=>setFilter(e.target.value)}><option value="">所有线路</option><option value="issues">介绍包需处理</option><option value="ready">介绍包可取出</option><option value="fees">费用展示需核对</option></select>
-    <span>{rows.length} / {result.rows.length} 条 · 已检查 {result.checked_blobs} 个文件 · {result.digest.slice(0,10)}</span></div>
+   <div className="cw-row"><input aria-label="查找产品" placeholder="查找产品" value={q} onChange={e=>setQ(e.target.value)}/><select aria-label="按目的地筛选" value={area} onChange={e=>setArea(e.target.value)}><option value="">全部目的地</option>{[...areas].map(([id,name])=><option key={id} value={id}>{name}</option>)}{area&&!areas.has(area)&&<option value={area}>当前范围无此目的地</option>}</select><select aria-label="筛选检查项"  value={filter} onChange={e=>setFilter(e.target.value)}><option value="">所有线路</option><option value="issues">介绍包需处理</option><option value="ready">介绍包可取出</option><option value="fees">费用展示需核对</option><option value="media">已查文件异常</option><option value="review">有人工复核</option></select>
+    <span>{rows.length} / {result.rows.length} 条 · 已检查 {result.checked_blobs} 个文件 · {result.invalid_blobs} 个异常 · {result.digest.slice(0,10)}</span></div>
    <p>点击单元格检查依据。可取出仅代表工具返回，产品适用范围、资料语言和接待效果仍需复核。</p>
    <div className="matrix-wrap"><table><thead><tr><th>产品</th>{columns.map(c=><th key={c}>{c}</th>)}</tr></thead>
     <tbody>{rows.map((r:any)=><tr key={r.id}><th scope="row">{r.name}</th>{cells(r).map(([label],i)=><td key={i}><button aria-pressed={focus.id===r.id&&i===col} aria-label={r.name+' '+columns[i]+' '+label} className={i===1&&r.intro!=='available'?'issue':''} onClick={()=>{select([r.id,i]);requestAnimationFrame(()=>document.querySelector('.matrix-detail')?.scrollIntoView({block:'nearest'}))}}>{label}</button></td>)}</tr>)}</tbody></table></div>
    {!focus?<p>没有匹配的产品。</p>:<section className="cw-card matrix-detail" aria-live="polite">
     <div className="cw-heading"><h3>{focus.name} · {columns[col]}</h3>{active?.kind==='draft'?<button onClick={()=>open(focus.id,pages[col])}>定位到{pages[col]}</button>:<span>冻结版只读</span>}</div>
     <p>{detail[1]}</p>
+    <p>目的地 · {Object.values(focus.destinations||{}).join('、')||'未指定或不可读'}　资料市场 · {focus.source_markets?.join('、')||'未单独标明'}。客人身份和服务资格需另行确认。</p>
+    {col===0&&focus.summary&&<p>产品简介 · {focus.summary}</p>}
+    {[0,1,5].includes(col)&&!!focus.linked_media?.length&&<details className="linked" key={focus.id}>
+     <summary>查看线路直接关联素材（{focus.linked_media.length}）</summary>
+     <p>“介绍包外”只代表本次展示包没有包含。不同语言的同一张图或曾经展示的内容，不一定适合再次发送。</p>
+     <div>{focus.linked_media.map((m:any)=><figure key={m.id}>
+       {m.integrity!=='failed'&&<a href={mediaSrc(m.id)} target="_blank" rel="noreferrer">{m.image?<img src={mediaSrc(m.id)} loading="lazy" alt={m.caption||'线路关联图'}/>:'打开素材'}</a>}
+       <figcaption><b>{m.in_package?'介绍包内':'介绍包外'} · {m.integrity==='unchecked'?'文件未检查':m.integrity==='valid'?'文件哈希通过':'文件异常'}</b>
+       <p>{m.caption||'说明待补'}</p><small>地点 · {typeof m.location==='string'?m.location:'未核实'}　季节 · {typeof m.season==='string'?m.season:'未核实'}</small></figcaption>
+     </figure>)}</div>
+    </details>}
     <p>咨询效果 · {focus.reviews?.length?focus.reviews.length+' 段人工复核（按冻结版、模式与语言汇总，非本次试算结果）':'此版本和模式暂无对应复核'}</p>
     {focus.reviews?.map((r:any)=><a key={r.session_id} href={'#/演练?session='+encodeURIComponent(r.session_id)} target="_blank" rel="noreferrer">查看会话 {r.session_id.slice(0,6)} · {({usable:'可用',polish:'可润色',major:'明显影响接待',critical:'不可接受'} as Record<string,string>)[r.grade]}　</a>)}
     {mode==='en_advisor'&&col===6&&<p>先在原平台提供帮助。客户希望取得完整资料且愿意继续时，再询问合适的接收方式。</p>}
     {col===1&&focus.package_modes?.map((scope:string[],i:number)=><p key={i}>适用模式 · {scope.map(k=>active?.modes[k]||k).join('、')||'全部模式'}</p>)}
     {col===1&&focus.intro==='available'&&<IntroductionPreview items={focus.items} image={item=>{
-      const src='/__reception_beta/api/'+(active?.kind==='draft'?'domain/catalog/'+encodeURIComponent(catalog.id):'releases/'+encodeURIComponent(version))+'/materials/'+encodeURIComponent(item.material_id)+(active?.kind==='draft'?'/preview':'/content');
+      const src=mediaSrc(item.material_id);
       return <a href={src} target="_blank" rel="noreferrer" title="查看原图"><img loading="lazy" alt="线路图片 · 查看原图" src={src}/></a>
     }}/>}
    </section>}

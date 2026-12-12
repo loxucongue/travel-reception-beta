@@ -24,3 +24,9 @@
 .intro-preview>div{margin:12px 0}
 .intro-preview p{margin:4px 0}
 .intro-limit{color:#556580;font-size:13px}
+.readiness .cw-row select{min-width:0;max-width:100%}
+.readiness .linked summary{cursor:pointer;color:var(--cw-blue);font-weight:600}
+.readiness .linked>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.readiness .linked figure{margin:0;max-width:390px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--cw-line);border-radius:10px;padding:12px}
+.readiness .linked img{display:block;width:100%;height:154px;background:#f5f7fb;object-fit:contain;margin-bottom:10px}
+.readiness .linked figcaption{font-size:13px;line-height:1.6}

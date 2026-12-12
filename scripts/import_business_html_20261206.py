@@ -3,7 +3,7 @@
 HTML is source evidence, never executable Agent instructions. All sections are
 retained; only explicitly reviewed projections enter the rehearsal catalogue.
 """
-import base64, hashlib, io, json, mimetypes, re, shutil, sys, warnings
+import base64, hashlib, io, json, re, shutil, sys, warnings
 from pathlib import Path
 from urllib.parse import unquote
 from bs4 import BeautifulSoup
@@ -96,12 +96,14 @@ def extract():
             if Path(entry['name']).suffix.lower() not in ('.jpg','.jpeg','.png','.webp'):continue
             original=ROOT/entry['path'];raw=original.read_bytes()
             if sha(raw)!=entry['sha256']:raise ValueError('ZIP asset hash changed')
-            with Image.open(io.BytesIO(raw)) as im:im.verify()
+            with Image.open(io.BytesIO(raw)) as im:
+                mime=Image.MIME.get(im.format,'application/octet-stream')
+                im.verify()
             target=ROOT/'data/blobs'/entry['sha256']
             if not target.exists():target.write_bytes(raw)
             item={'source_id':'zip-'+archive['key'],'source_type':'archive','name':entry['name'],
                 'sha256':entry['sha256'],'blob_path':target.relative_to(ROOT).as_posix(),
-                'mime_type':mimetypes.guess_type(entry['name'])[0],'status':'extracted'}
+                'mime_type':mime,'status':'extracted'}
             code=re.match(r'^((?:Z[A-Z]|[A-HMSTX])\d+)_',Path(entry['name']).name)
             if code:item['asset_code']=code[1]
             elif Path(entry['name']).stem.startswith('圖'):
