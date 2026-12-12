@@ -14,7 +14,7 @@ from test_catalog_execution import context,execute
 def test_direct_text_fields_are_discoverable_and_distinct_from_card_dimensions():
     from beta.catalog_actions import Present
     choices=Present.model_json_schema()['properties']['reply_fields']['items']['enum']
-    assert set(choices)=={'start_place','end_place','duration_days','included','excluded','room_supplement','tip'}
+    assert set(choices)=={'start_place','end_place','duration_days','included','excluded','room_supplement','tip','stay_pattern'}
     Present.model_validate(dict(kind='reply',ids=['r'],reply_fields=['tip']))
     Present.model_validate(dict(kind='recommendation',ids=['r'],dimensions=['group_terms']))
     for args in (dict(kind='reply',ids=['r'],dimensions=['group_terms']),
@@ -107,6 +107,17 @@ def test_public_text_approval_is_bound_to_mode_language_and_qualifiers():
     assert not approved_coverage(cfg,'sales',{**item,'facts':[fact,fact]},'zh')
     fact['qualifying_facts'][0]['value']='條款乙'
     assert not approved_coverage(cfg,'sales',item,'zh')
+
+
+def test_overnights_missing_schedule_and_disabled_access_do_not_write(context):
+    factory,snapshot=context
+    args=dict(kind='reply',ids=['a'],reply_fields=['stay_pattern'])
+    result=execute(context,'present',args,'missing')
+    assert result['status']=='insufficient_data' and result['reason']=='overnight_span_unconfirmed'
+    snapshot['config']['tools'].remove('read_catalog')
+    assert execute(context,'present',args,'disabled')['reason']=='tool_permission_denied'
+    with factory() as db:
+        assert not db.scalar(select(Record).where(Record.kind=='message',Record.payload['role'].as_string()=='assistant'))
 
 
 def test_specific_product_coverage_and_missing_terms(context):

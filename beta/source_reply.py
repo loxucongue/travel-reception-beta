@@ -53,6 +53,20 @@ def coverage_line(key, fact, language):
     return f"{label} {fact['value']}"
 
 
+def stay_text(sequence, en):
+    missing = sequence.get('unknown_overnight_after_days')
+    if missing:
+        nights = ', '.join(map(str, missing))
+        return (f'I still need to check nights {nights} before I can say how often you would change hotels.'
+                if en else f'第 {nights} 晚的住宿地點還要核實，確認後才知道整趟要換幾次飯店。')
+    changes = sequence.get('reference_label_changes')
+    if changes is None:
+        return None
+    return (f'The overnight locations listed in the sample itinerary change {changes} time'
+            + ('s' if changes != 1 else '') + '. The actual hotels and number of moves still need confirmation.'
+            if en else f'逐晚對照參考行程，住宿地點的名稱有 {changes} 次變化。實際飯店和要搬幾次行李，還要再確認。')
+
+
 def present_reply(db, session, snapshot, service, args, job_id):
     if args.get('invitation'):
         # Check before creating a card. A denied invitation must leave the
@@ -82,6 +96,17 @@ def present_reply(db, session, snapshot, service, args, job_id):
     terms = service.entities[product].get('financial_terms',[])
     coverage=approved_coverage(snapshot['config'],mode,service.entities[product],args['display_language'])
     for key in args['reply_fields']:
+        if key=='stay_pattern':
+            itinerary=service.itinerary(product)
+            sequence=itinerary['overnight_sequence']
+            text=stay_text(sequence,en)
+            if not text:
+                return {'status':'insufficient_data','field':key,'reason':'overnight_span_unconfirmed',
+                        'correction':'No complete daily schedule. Offer to check the lodging plan.'}
+            fields[key]={'sequence':sequence,'public_digest':digest(itinerary),
+                         'modules':[day['module_id'] for day in itinerary['days']]}
+            lines.append(text)
+            continue
         if key in ('included','excluded'):
             if key not in coverage:
                 return {'status':'insufficient_data','reason':'no_approved_standalone_text','field':key,

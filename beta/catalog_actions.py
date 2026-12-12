@@ -129,9 +129,9 @@ class Present(AdvisorReply):
     ids: list[str] = Field(default_factory=list, max_length=12, description='Product IDs for catalogue displays. For a quote the saved record supplies its product; if provided, ids must match it. No IDs for a contact invitation.')
     reasons: dict[str, str] = {}
     kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote', 'reply', 'contact_invitation', 'consultation']
-    reply_fields: list[Literal['start_place','end_place','duration_days','room_supplement','tip','included','excluded']] = Field(
-        default_factory=list,max_length=7,
-        description='Only for kind=reply. Choose the few direct text fields needed to answer this message. included and excluded need approved wording in this language. Use quote_source_id alone for a simple fare, calendar_source_id alone for a count. Leave dimensions empty.')
+    reply_fields: list[Literal['start_place','end_place','duration_days','room_supplement','tip','included','excluded','stay_pattern']] = Field(
+        default_factory=list,max_length=8,
+        description='Only for kind=reply. For changes of accommodation or consecutive stays use stay_pattern to present the overnight record and missing nights directly. Choose the few direct text fields needed to answer this message. included and excluded need approved wording in this language. Use quote_source_id alone for a simple fare, calendar_source_id alone for a count. Leave dimensions empty.')
     calendar_source_id: str = Field('',description='For a standalone reply with no product: copy calendar_record_id from calculate_dates. This presents a conditional inclusive calendar count only. Add the useful unresolved question in follow_up.')
     follow_up: str = Field('',max_length=1200,description='Only for kind=reply. Optional single new question. Default empty after a complete answer or when the guest has left a preference open. Check previous questions first.')
     invitation: str = Field('',max_length=600,description='Optional for kind=reply only. A voluntary first invitation after the rendered facts, describing a concrete next benefit. Mutually exclusive with follow_up. Omit when already invited, not useful or not permitted.')

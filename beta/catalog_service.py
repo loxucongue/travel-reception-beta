@@ -41,6 +41,36 @@ def schedule_dimensions(entity):
         entity['kind']=='module' and entity['module_ids']) else set()
 
 
+def overnight_sequence(days, duration):
+    '''Compare adjacent documented overnight labels, never infer hotel identity from a city.'''
+    if (type(duration) is not int or duration < 2 or len(days) != duration
+            or days[-1]['overnight'].get('state') != 'unknown'):
+        return {'status': 'insufficient_data', 'reason': 'overnight_span_unconfirmed'}
+    unknown = []
+    labels = []
+    for day in days[:-1]:
+        claim = day['overnight']
+        label = claim.get('value')
+        if claim.get('state') != 'known' or not isinstance(label, str) or not label.strip():
+            unknown.append(day['day'])
+            label = None
+        labels.append(label)
+    changes, same = [], []
+    for day, (previous, current) in enumerate(zip(labels, labels[1:]), 2):
+        if previous is None or current is None:
+            continue
+        (same if previous == current else changes).append(day)
+    return {
+        'status': 'insufficient_data' if unknown else 'success',
+        'unknown_overnight_after_days': unknown,
+        'same_label_as_previous_night_on_days': same,
+        'different_label_from_previous_night_on_days': changes,
+        'reference_label_changes': None if unknown else len(changes),
+        'scope': 'Adjacent exact labels in this reference itinerary. Labels may denote cities, not hotels. '
+                 'Use the nightly sources below. Unknown nights prevent a trip-wide answer. '
+                 'Actual hotel moves, room assignments and luggage handling are unconfirmed.'}
+
+
 def itinerary_fact_view(fact):
     """Already-public facts: retain value, identity, source and nonempty applicability.
 
@@ -268,6 +298,8 @@ class CatalogService:
         has_evidence=any(day['state']!='unknown' for day in days)
         return {'state':'documented' if days and documented_days==len(days) else ('partial' if has_evidence else 'unknown'),
                 'days':days,
+                'overnight_sequence':overnight_sequence(days, original.duration_days.value
+                    if original.duration_days.state=='known' else None),
                 'coverage':{'scheduled_days':len(days),
                     'documented_days_by_dimension':{key:sum(day['coverage'][key]=='documented' for day in days)
                         for key in ('source_text','activities','overnight','transport')},

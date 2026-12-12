@@ -10,7 +10,9 @@ class CommunicationUpdate(BaseModel):
     value: Literal['current_platform','alternate_channel','undecided',
                    'not_provided','provided','customer_reports_added','unusable','allowed','declined'] = Field(
         description='channel_preference: current_platform, alternate_channel, undecided; '
-                    'contact_status: not_provided, provided, customer_reports_added, unusable; '
+                    'contact_status: not_provided, provided (guest shares contact details; receipt only), '
+                    'customer_reports_added (guest explicitly reports an already completed connection; '
+                    'permission, a handle or a phone number alone do not establish this), unusable; '
                     'external_consent (permission to add/contact elsewhere) and proactive_permission: allowed, declined, undecided')
     source_id: str
     quote: str = Field(min_length=1)

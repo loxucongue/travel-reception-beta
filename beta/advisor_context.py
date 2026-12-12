@@ -147,6 +147,9 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             'duration_days', 'start_place', 'end_place', 'facts',
             'applicable_rules', 'financial_terms', 'available_introductions',
             'available_dimensions', 'availability') if k in item}
+        schedule = item.get('itinerary', {})
+        if schedule.get('overnight_sequence',{}).get('status'):
+            product['overnight_sequence'] = schedule['overnight_sequence']
         product['relationships'] = relationships
         product['not_loaded'] = ['itinerary', 'materials']
         product['reload'] = reload

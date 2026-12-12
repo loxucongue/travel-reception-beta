@@ -1,4 +1,5 @@
 from copy import deepcopy
+from scripts.advisor_readiness import readiness, RISKS
 from scripts.advisor_results_20261213 import audit, quantiles
 from scripts.advisor_results_view import turn
 
@@ -35,3 +36,34 @@ def test_durations_and_untrusted_text():
     assert quantiles([None,0,2,1])=={'p50':1,'p95':2}
     rendered=turn(dict(input='<script>',output='</pre>',tool_evidence=[]))
     assert '<script>' not in rendered and '&lt;/pre&gt;' in rendered
+
+
+def test_review_only_renders_reasons_for_new_successful_cards():
+    result={'status':'success','presentation_id':'p','cards':[{'id':'route-a','reason':'<test>',
+                                                             'material_references':[{}]}]}
+    data=dict(output='ok',tool_evidence=[{'name':'present','result':result}])
+    assert '&lt;test&gt;' in turn(data) and '关联素材 1 项' in turn(data)
+    result['already_presented']=True
+    assert '&lt;test&gt;' not in turn(data)
+    result.update(already_presented=False,status='not_applicable')
+    assert '&lt;test&gt;' not in turn(data)
+
+
+def test_mixed_repeats_and_missing_reviews_never_inflate_coverage():
+    cases=[dict(source_conversation_id=900000+i, language='en' if i<20 else 'zh',
+                held_out=i<8, turns=['a','b'],origin='authored_branch') for i in range(40)]
+    manifest={'digest':'frozen','cases':cases}
+    records=[dict(case=cid, repeat=n,label=f'{cid}-{n}',faults=[])
+             for cid in range(900000,900040) for n in range(1,4 if cid in RISKS else 2)]
+    reviews={r['label']:dict(grade='可用',digest='frozen',critical=False,reason='checked')
+             for r in records}
+    summary=readiness(manifest,records,reviews)
+    assert summary['reviewed_acceptable']==40 and summary['expected_runs']==52
+    assert not summary['reasons'] and not summary['release_authorized']
+    reviews[records[0]['label']]['digest']='previous'
+    reviews[records[-1]['label']]['critical']=True
+    records[2]['faults']=['failure']
+    result=readiness(manifest,records[1:],reviews)
+    assert result['reviewed_acceptable']==39 and result['missing_runs']==[(900000,1)]
+    assert result['critical'] and result['technical']
+    assert readiness(manifest,records,reviews)['missing_grades']==[records[0]['label']]

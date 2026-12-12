@@ -25,21 +25,28 @@ textarea{width:100%;margin-top:10px}footer{padding:18px 0;color:#496a65}#counter
 <h1>客户说完这句话，顾问怎么接？</h1>脱敏回放和独立测试题分别展示。只在本地演练，未向客户发送。</div></header>
 <main><nav><select id="filter" aria-label="样本类型"><option value="">全部样本</option>
 <option>历史连续</option><option>历史节点</option><option>编写场景</option><option>保留场景</option></select>
+<select id="version" aria-label="测试版本"><option value="">全部版本</option></select>
+<select id="grade" aria-label="开发复核"><option value="">全部结果</option><option>需优先查看</option><option>不可接受</option><option>明显影响接待</option><option>可用但可润色</option><option>可用</option><option>未分级</option></select>
 <input id="query" type="search" placeholder="搜索编号、回复或顾虑" aria-label="搜索">
 <button type="button" id="save">导出本次复核</button></nav>
 <p class="muted" id="counter"></p>
-<p class="muted">历史节点沿用当时的上文。连续回放沿用客户发言顺序，回复由本轮系统重新生成，后一句可能接的是原顾问的话。定时跟进按模拟时钟执行。图文仅显示演练记录和数量。评分只在本页保留，请在关闭前导出。</p>"""
+<p class="muted">历史节点沿用当时的上文。连续回放沿用客户发言顺序，回复由本轮系统重新生成，后一句可能接的是原顾问的话。定时跟进按模拟时钟执行。图文展示记录列出数量及可取得的推荐理由，未嵌入原图。“需优先查看”汇集执行异常、明显影响接待或不可接受的记录。开发复核仅供参考，未分级不表示通过。评分只在本页保留，请在关闭前导出。</p>"""
 
 END = """<footer>内部评审资料，请勿转发。没有留下联系方式不自动判为失败。</footer></main>
 <script>
 const rows=[...document.querySelectorAll('details')], q=document.querySelector('#query'),f=document.querySelector('#filter');
+const version=document.querySelector('#version'),grade=document.querySelector('#grade');
+for(const v of new Set(rows.map(row=>row.dataset.version)))version.add(new Option(v,v));
+const focus=row=>row.dataset.fault==='1'||['不可接受','明显影响接待'].includes(row.dataset.grade);
 function update(){
 const seen=new Set();let shown=0;
 for(const row of rows){
-row.hidden=(f.value && row.dataset.type!==f.value)||!row.textContent.toLowerCase().includes(q.value.trim().toLowerCase());
+const mismatch=grade.value==='需优先查看'?!focus(row):grade.value&&grade.value!==row.dataset.grade;
+row.hidden=!!(mismatch||(version.value&&version.value!==row.dataset.version)||
+ (f.value&&row.dataset.type!==f.value)||!row.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
 if(!row.hidden){seen.add(row.dataset.id);shown++}}
 document.querySelector('#counter').textContent='显示 '+shown+' 份记录，涉及 '+seen.size+' 个会话或场景编号。重复运行单列。'}
-q.oninput=f.onchange=update;update();
+q.oninput=f.onchange=version.onchange=grade.onchange=update;update();
 document.querySelector('#save').onclick=()=>{
 const data=rows.map(r=>({key:r.dataset.key,quality:r.querySelector('select').value,note:r.querySelector('textarea').value})).filter(r=>r.quality||r.note);
 const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
@@ -53,6 +60,17 @@ def turn(t):
            and e['result'].get('kind')=='introduction' and e['result'].get('presentation_id')]
     extra=''.join(f'<em>线路介绍 · {escape(z["product_id"])} · 本次记录 {len(z["items"])} 项 · '
                   + ('已完成' if z.get('complete') else '部分完成')+'</em>' for z in intro)
+    for tool in t.get('tool_evidence',[]):
+        result=tool['result']
+        if (tool['name']!='present' or result.get('status')!='success'
+                or not result.get('presentation_id') or result.get('already_presented')):
+            continue
+        for card in result.get('cards',[]):
+            caption=escape(str(card.get('id','')))
+            count=len(card.get('material_references') or [])
+            extra+=f'<em>展示卡片 · {caption} · 关联素材 {count} 项</em>'
+            if card.get('reason'):
+                extra+='<pre>'+escape(card['reason'])+'</pre>'
     kind='客户发言' if 'input' in t else '模拟沉默跟进'
     lead=f'<pre class="guest">{escape(t["input"])}</pre>' if 'input' in t else ''
     action=t.get('terminal_action') or m.get('action') or ''
@@ -79,18 +97,40 @@ def record(path,manifest,notes):
         cid=r['case']['source_conversation_id']
         rows=r['dialogue']
         kind=('保留场景' if r['case']['held_out'] else '编写场景') if r['case']['origin']=='authored_branch' else '历史连续'
-        title=f'{len(r["case"]["turns"])} 轮 · 第 {r["repeat"]} 次'
+        done=sum('input' in t and t.get('job_status')=='completed' for t in rows)
+        title=f'{done}/{len(r["case"]["turns"])} 轮 · 第 {r["repeat"]} 次'
+        if r['case']['origin']=='authored_branch':
+            title=escape(r['case']['review_focus'])+' · '+title
         faults=audit(r,manifest)['faults']
     key=path.relative_to(BASE).as_posix()
     caption=manifest['digest'][:8]
+    names = {'initial':'起始版','methods':'顾问方法','focused':'产品条件','service':'逐晚核对','delivery':'住宿直出'}
+    version = names.get(path.parents[1].name, '对照') + ' · ' + caption
     detail=''.join(turn(t) for t in rows)
+    if not fixed:
+        if r.get('timing_audit',{}).get('review_required') and kind=='历史连续':
+            detail='<p class="muted">原会话有消息可能早于新回复完成，需注意插话及上下文变化。</p>'+detail
+        if rows:
+            values=rows[-1].get('communication',{})
+            fields={'provided':'已提供，待核','customer_reports_added':'客户自报已加，未核实','unusable':'不可用',
+                    'not_provided':'未提供','allowed':'同意','declined':'拒绝','undecided':'未决定'}
+            status=[]
+            for k,title_text in [('external_consent','站外联系'),('proactive_permission','主动跟进'),('contact_status','资料状态')]:
+                value=values.get(k,{}).get('value')
+                if value in fields:
+                    status.append(title_text+' · '+fields[value])
+            if status:
+                detail+='<p>系统记录（请与原话核对）　'+'　'.join(status)+'</p>'
     note=notes.get(key)
+    grade = (note or '').partition('　')[0]
+    if grade not in ('可用','可用但可润色','明显影响接待','不可接受'):
+        grade='未分级'
     if note:
         detail='<aside>开发复核　'+escape(note)+'</aside>'+detail
     if faults:
         detail='<aside>执行记录待核查</aside>'+detail
-    return f"""<details data-type="{kind}" data-id="{cid}" data-key="{escape(key)}">
-<summary>#{cid}　{kind} · {title}<small>版本 {caption}</small></summary>
+    return f"""<details data-type="{kind}" data-version="{escape(version)}" data-grade="{grade}" data-fault="{int(bool(faults))}" data-id="{cid}" data-key="{escape(key)}">
+<summary>#{cid}　{kind} · {title}<small>{escape(version)}　·　{grade}</small></summary>
 <section>{detail}<select aria-label="整段评价"><option value="">选择整段评价</option><option>可用</option><option>可用但可润色</option><option>明显影响接待</option><option>不可接受</option></select>
 <textarea aria-label="复核意见" placeholder="哪一步最有帮助，哪里需要调整？请勿填写联系方式"></textarea></section></details>"""
 
@@ -98,14 +138,16 @@ def record(path,manifest,notes):
 def render():
     notes = read(BASE/'review-notes.json') if (BASE/'review-notes.json').exists() else {}
     content=[]
-    for folder in sorted(BASE.glob('*/*/D'), reverse=True):
+    folders=sorted(BASE.glob('*/*/D'),key=lambda p: (p/'manifest.json').stat().st_mtime
+                   if (p/'manifest.json').exists() else 0,reverse=True)
+    for folder in folders:
         if not (folder/'manifest.json').exists():
             continue
         manifest=read(folder/'manifest.json')
         paths=[*sorted(folder.glob('*-B-*.json')),*sorted(folder.glob('node-*.json'))]
         for path in paths:
             data=read(path)
-            if not data.get('pending') and ('response' in data or 'dialogue' in data):
+            if ('response' in data or 'dialogue' in data) and (not data.get('pending') or data.get('failure')):
                 content.append(record(path,manifest,notes))
     target=BASE/'顾问接待复盘.html'
     target.write_text(PAGE+''.join(content)+END,'utf8')
