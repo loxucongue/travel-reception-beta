@@ -3,6 +3,7 @@ import {ConditionalFare} from './ConditionalFare';
 
 export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'en'}){
  const t=(zh:string,en:string)=>language==='en'?en:zh;
+ const group=(v:string)=>v==='shared'?t('拼团','Shared tour'):v==='private'?t('独团','Private tour'):v==='custom'?t('定制','Custom tour'):t('团型待核实','Group type unconfirmed');
  const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v==='person_trip'?t('人／全程','person / trip'):v==='room'?t('间','room'):v;
  const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
  return <section aria-label={t('报价资料','Quotation evidence')}>
@@ -11,6 +12,7 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  {!count&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
  {r?.offers?.map((o:any)=><section key={o.offer_id}>
  <h4>{o.reference_only?t('有条件团费参考','Conditional fare reference'):t('指定日期团费','Fare for the queried date')}</h4>
+ <p>{group(o.group_type)}</p>
  <p><strong>{o.currency} {o.amount}</strong> / {unit(o.unit)} · {t('团费合计','Fare total')} {o.currency} {o.total}</p>
  <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children} · {o.departure||t('出发日未定','Departure undecided')}</p>
  <p>{t('资料日期范围','Recorded validity')}: {o.valid_from} – {o.valid_until}</p>
@@ -30,7 +32,26 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  </section>)}
  {[...(r?.conditional_offers||[]),...(r?.conditional_references||[])].map((o:any)=><ConditionalFare key={o.offer_id} offer={o} language={language}/>)}
  {r?.customer_prerequisites?.map((p:any)=><section key={p.token}><h4>{t('报价前需说明并确认','Conditions to discuss before quoting')}</h4><p>{p.description}</p><p>{t('此方案尚未返回金额，也不代表名额已确认。','No amount has been returned for this option, and availability is not confirmed.')}</p></section>)}
- {!!r?.financial_terms?.length&&<details><summary>{t('附加费用及条件 · 未自动计入合计','Additional terms · not automatically added to totals')}</summary>{r.financial_terms.map((f:any)=><section key={f.id}><p>{f.description}{f.amount!=null&&` · ${f.currency} ${f.amount}`}</p><p>{f.conditions?.join('；')}</p></section>)}</details>}
+ {r?.fare_coverage&&<section>
+ <h4>{t('产品费用范围 · 以适用条件为准','Product coverage · subject to applicable terms')}</h4>
+ {['included','excluded'].map(k=>{
+   const item=r.fare_coverage[k];
+   const rows=item?.state==='documented'?item.facts.filter((f:any)=>f.status==='approved'&&f.audience==='customer'&&typeof f.value==='string'):[];
+   return <div key={k}><strong>{k==='included'?t('包含','Included'):t('不含','Excluded')}</strong>
+    {rows.map((f:any)=><div key={f.id}>{f.value}
+     {!!f.qualifying_facts?.length&&<small> · {t('需核对适用条件','Subject to eligibility checks')}</small>}
+    </div>)}
+    {(!rows.length||rows.length!==item?.facts?.length)&&<p>{t('部分或全部项目待核实','Coverage requires clarification')}</p>}
+   </div>;
+ })}
+ </section>}
+ {!!r?.financial_terms?.length&&<section><h4>{t('适用条件和附加费 · 不自动加到团费','Conditions and supplements · not automatically added to the fare')}</h4>
+ {r.financial_terms.map((f:any)=><section key={f.id}>
+ <p>{f.description}</p>
+ {f.conditions?.map((c:string,i:number)=><p key={i}>{c}</p>)}
+ {(f.valid_from||f.valid_until)&&<p>{f.valid_from||'…'} – {f.valid_until||'…'}</p>}
+ {f.amount!=null&&<p>{t('符合上述条件时','When these conditions apply')} · {f.currency} {f.amount} / {unit(f.unit)}</p>}
+ </section>)}</section>}
  {r?.supplement_scenarios&&<section aria-label={t('所选附加费用试算','Selected charge scenario')}>
  <h4>{t('团费加所选附加费用 · 条件试算','Fare plus selected charges · conditional calculation')}</h4>
  {r.supplement_scenarios.calculations.map((c:any)=><section key={c.offer_id}>

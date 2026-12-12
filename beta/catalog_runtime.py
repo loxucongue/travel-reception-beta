@@ -213,7 +213,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
             prompt_snapshot={**snapshot,'config':{**config,'tools':[t['function']['name'] for t in tool_contracts]}}
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+('[Advisor reply] ' if m.payload.get('actor')=='advisor' else '')+m.payload['content']} for m in history[-40:]]
-        runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[]}
+        runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[],
+                         'active_release_id':session.payload['release_id']}
         runtime_context['conversation_focus']=conversation_focus(history)
         if advisor_followup:
             runtime_context['human_control']={'owner':'advisor','permission':'one_light_followup_only',

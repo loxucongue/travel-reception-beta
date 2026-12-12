@@ -112,7 +112,7 @@ def verify():
     return manifest
 
 
-async def node(args):
+async def node(args, *, batch_ceiling=None):
     import beta.catalog_runtime as runtime
     from beta.advisor_context import prepare_advisor_context
     manifest=verify();arm_manifest=read(OUT/args.arm/'manifest.json')
@@ -121,7 +121,8 @@ async def node(args):
     target=OUT/args.arm/f'node-{args.case}-{args.turn}-r{args.repeat}.json'
     if target.exists():raise ValueError('Preserve existing attempt')
     runtime.prepare_advisor_context=prepare_advisor_context if args.arm in 'CD' else lambda s,m,c:{k:deepcopy(v) for k,v in c.items() if k!='conversation_focus'}
-    sessions=configure(14 if args.repeat==1 else 36.84)
+    limit=14 if args.repeat==1 else 36.84
+    sessions=configure(limit if batch_ceiling is None else min(limit,batch_ceiling))
     prior,excluded=historical_prefix(case,clock,customer_text)
     result={'case':args.case,'turn':args.turn,'arm':args.arm,'repeat':args.repeat,'input':customer_text,
         'status':'pending','historical_prefix':prior,'business_time':clock,

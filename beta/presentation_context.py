@@ -8,6 +8,13 @@ from copy import deepcopy
 
 
 def model_tool_result(name, arguments, result):
+    if name == 'quote' and 'financial_terms' in result:
+        view = deepcopy(result)
+        view['fare_scope'] = {
+            'base': 'Use only the matching offer and its party, service, date and eligibility. Keep reference and conditional amounts labelled.',
+            'coverage': 'Read included and excluded with their qualifications. An unlisted component is unknown.',
+            'charges': 'Each financial term applies under its own conditions. Party size does not establish room allocation or willingness to pay. Only supplement_scenarios records conditional combined calculations; this is not a booking.'}
+        return view
     if name != 'present' or result.get('status') != 'success':
         return deepcopy(result)
     receipt = {key: deepcopy(result[key]) for key in (

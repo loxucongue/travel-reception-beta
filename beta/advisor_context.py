@@ -9,6 +9,44 @@ import json
 
 from beta.catalog_actions import read_call
 from beta.business_clock import business_now
+from beta.evidence_projection import compact_evidence
+
+
+def _product_view(product):
+    """Factor repeated, identical qualifications only within one public product."""
+    facts = product.get('facts', [])
+    by_id = {f['id']: f for f in facts}
+    for f in facts:
+        qualifiers = f.get('qualifying_facts')
+        if qualifiers and len(by_id) == len(facts) and all(q.get('id') and by_id.get(q['id']) == q for q in qualifiers):
+            f['qualifying_fact_ids'] = [q['id'] for q in f.pop('qualifying_facts')]
+    return product
+
+
+def _conditions_view(product):
+    """Keep whole topics, including conflicting records and their dependencies."""
+    facts = product.get('facts', [])
+    keys = {'service', 'reference_scope', 'product_scope', 'arrival_departure',
+            'departure_reference', 'departure_schedule', 'included', 'excluded',
+            'group_terms', 'room', 'accommodation', 'pricing_condition',
+            'price_scope', 'price_status', 'price_availability', 'service_options'}
+    pending = {f['id'] for f in facts if f['key'] in keys}
+    keep = set()
+    while pending:
+        keep.update(pending)
+        pending = {ref for f in facts if f['id'] in keep
+                   for ref in f.get('qualifying_fact_ids', []) if ref not in keep}
+    return {**product, 'facts': [f for f in facts if f['id'] in keep],
+            'not_loaded': [*product['not_loaded'],
+                           *sorted({f['key'] for f in facts if f['id'] not in keep})]}
+
+
+def _service_view(product):
+    # Retain *all* qualifications for each retained value. If even the complete
+    # condition set won't fit, expose just the itinerary boundary and reload.
+    view = {k: v for k, v in product.items() if k not in ('facts', 'financial_terms')}
+    view['not_loaded'] = [*view['not_loaded'], 'facts', 'financial_terms']
+    return view
 
 
 def advisor_context(snapshot, mode, context, *, max_chars=18000):
@@ -31,6 +69,13 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         add(id, 'recorded_discussion')
     for id in trip.get('recommended_routes', []):
         add(id, 'recorded_recommendation')
+    # A displayed route may have no saved selection. Re-read one recent
+    # reference from this release only; an old quotation is never reused.
+    for shown in context.get('recorded_introductions', []):
+        if (shown.get('release_id') and shown['release_id'] == context.get('active_release_id')
+                and (shown.get('next_item_index') or 0) > 0 and shown.get('product_id')):
+            add(shown['product_id'], 'previously_shown_only')
+            break
 
     products, omitted = [], []
     remaining = max_chars
@@ -53,21 +98,36 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         product['relationships'] = relationships
         product['not_loaded'] = ['itinerary', 'materials']
         product['reload'] = reload
-        size = len(json.dumps(product, ensure_ascii=False))
+        _product_view(product)
+        size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining:
-            # Never cut a fact away from its qualifications to hit a size target.
-            omitted.append({'id': id, 'relationships': relationships, 'reason': 'whole_product_exceeds_capacity', 'reload': reload})
+            product = _conditions_view(product)
+            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
+        if size > remaining:
+            product = _service_view(product)
+            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
+        if size > remaining:
+            omitted.append({'id': id, 'relationships': relationships, 'reason': 'service_boundary_exceeds_capacity', 'reload': reload})
             continue
         products.append(product)
         remaining -= size
     return {'release_digest': snapshot['digest'], 'as_of': business_now().date().isoformat(),
         'products': products, 'omitted': omitted,
-        'scope': 'Read-only current-release product evidence. Relationships describe saved notes or actual reads, not a new customer choice. Reconcile the latest customer words before using older needs. Facts keep their conditions and source; missing information is not a negative answer. Prices still require quote with current needs. Day schedules and image collections remain available through read_catalog; introduction execution remains in recorded_introductions. This preparation neither displays content nor books or contacts anyone.'}
+        'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Product start/end and days cover local service only. Customer departure, joining, leaving and arriving home are distinct events. A shown option is not a choice. Use quote for current fares. A room supplement depends on its conditions, not party size alone.'}
 
 
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
+    # Rebuild from current claims on each pass, including after a correction.
+    # The same calendar date may refer to multiple different events.
+    dated = {topic: {k: claim[k] for k in ('state', 'value') if k in claim}
+             for topic, claim in data.get('trip', {}).get('dates', {}).items()
+             if claim.get('state') in ('known', 'inferred') and claim.get('value')}
+    if dated:
+        data['timing_scope'] = {
+            'events': dated,
+            'use': 'Read each event together with the original customer wording. A window for one event is not the length of the trip. Calendar math checks intervals only. Compare proposals with the same event using check_timing. Separate local service end, onward departure and arrival home; connections need their own evidence.'}
     # An invitation receipt proves an action, not the factual claims in the
     # surrounding free-form reply. Keep that reply in conversation history and
     # read_history; do not duplicate it in the system-level state projection.
