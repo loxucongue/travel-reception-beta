@@ -58,6 +58,8 @@ def operate(db,session,actor_id,body):
     result={'action':action,'revision':session.revision,'rehearsal_only':True,'job_id':None}
     if action in ('takeover','advisor_reply'):
         session.payload={**session.payload,'handoff':'Operator advisor control'}
+        from beta.consultation import transfer
+        transfer(db,session,actor_id)
     if action in ('advisor_reply','advisor_supplement'):
         message=put(db,'message',{'role':'assistant','actor':'advisor','content':content,'actor_id':actor_id,
             'occurred_at':business_now().isoformat(),'revision':session.revision,'rehearsal_only':True},owner=session.id)
@@ -85,7 +87,7 @@ def operate(db,session,actor_id,body):
                 'job_id':id,'purpose':'advisor_followup','status':'pending','due_at':due.isoformat(),'source_revision':session.revision}}
             result['followup_job_id']=id
     elif action=='resume_ai':
-        session.payload={**session.payload,'handoff':None}
+        session.payload={**session.payload,'handoff':None,'handoff_card':None}
         last=db.scalar(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at.desc(),Record.id.desc()).limit(1))
         if last and last.payload.get('role')=='user':
             job=Job(kind='reception',owner=session.id,dedup_key='operator-resume:'+event_id,

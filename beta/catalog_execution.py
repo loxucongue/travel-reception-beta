@@ -4,6 +4,7 @@ from beta.catalog import PlanItem, TravelPlan
 from beta.catalog_actions import CONTRACTS, PURE_READS, NeedReference, read_call
 from beta.catalog_service import CatalogService
 from beta.db import Job, Record, put, uid
+from beta.consultation import event_time
 from beta.domain import Claim, CountRange, Evidence, TripNeeds, GROUPED_TRIP_FIELDS
 from beta.communication import CommunicationState, followup_block_reason
 
@@ -120,7 +121,15 @@ class CatalogExecutor:
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:
-            result = self._write(name, args)
+            from beta.consultation import active_question,record_reply
+            if name in ('present','handoff'):
+                if limited and args.get('commitment'):
+                    return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
+                active_question(db,session,args.get('answer_to'),ids)
+            payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment')}
+            result = self._write(name, payload)
+            if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
+                record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
                 result.get('operation') in ('difference','shift') and result.get('inclusive_calendar_days')):
@@ -149,6 +158,8 @@ class CatalogExecutor:
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
                 raise InvalidCustomerSource()
+            if source.payload.get('guest_image'):
+                raise ValueError('An unparsed attachment cannot establish a travel fact')
             if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
             grouped = args['field'] in GROUPED_TRIP_FIELDS
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
@@ -168,7 +179,7 @@ class CatalogExecutor:
             if grouped: old = old.get(args['topic'], {})
             for evidence in old.get('evidence', []):
                 old_source = db.get(Record, evidence['source_id'])
-                if old_source and old_source.created_at > source.created_at:
+                if old_source and event_time(old_source) > event_time(source):
                     raise ValueError('Older evidence cannot overwrite newer needs')
             evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=args['quote'])]
             if args.get('party_composition') is not None:
@@ -180,6 +191,12 @@ class CatalogExecutor:
             claim = Claim(value=value, state=args['state'], evidence=evidence,
                           updated_event_revision=session.revision).model_dump(mode='json')
             updated = {**trip.payload,args['field']:({**trip.payload.get(args['field'],{}),args['topic']:claim} if grouped else claim)}
+            if args['field']=='concerns':
+                from beta.consultation import question_change
+                if args['concern_product'] and service.entities.get(args['concern_product'],{}).get('kind')!='route':
+                    raise ValueError('Unknown product for this concern')
+                if args['state']=='known':
+                    question_change(db,session,updated,args,source)
             TripNeeds.model_validate(updated)
             put(db,'need_change',{'trip_id':trip.id,'field':args['field'],'topic':args['topic'],'before':old,'after':claim},owner=session.id)
             trip.payload=updated; trip.revision+=1
@@ -188,13 +205,18 @@ class CatalogExecutor:
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
                 raise InvalidCustomerSource()
+            if source.payload.get('guest_image'):
+                raise ValueError('Use the guest words for contact preferences, not an attachment marker')
             if args['quote'] not in source.payload['content']:
                 raise SourceExcerptMismatch(source)
             state = CommunicationState.model_validate(session.payload.get('communication', {})).model_dump(mode='json')
             old = state[args['field']]
+            if old.get('value')=='declined' and args['value']!='declined':
+                if args['value']!='allowed' or any(e['source_id']==source.id for e in old['evidence']):
+                    raise ValueError('Only later explicit customer permission can replace a refusal')
             for evidence in old['evidence']:
                 old_source = db.get(Record, evidence['source_id'])
-                if old_source and old_source.created_at > source.created_at:
+                if old_source and event_time(old_source) > event_time(source):
                     raise ValueError('Older evidence cannot overwrite newer communication state')
             claim = Claim(value=args['value'], state='known', evidence=[Evidence(source_id=source.id,
                 source_kind='customer_event', quote=args['quote'])], updated_event_revision=session.revision).model_dump(mode='json')
@@ -214,6 +236,11 @@ class CatalogExecutor:
                 args.pop('invitation',None)
                 args.pop('calendar_source_id',None)
                 args.pop('reply_fields',None)
+            if args['kind']=='consultation':
+                reply=put(db,'message',{'role':'assistant','content':args['customer_message'],'job_id':self.origin_job_id,
+                    'release_id':session.payload['release_id'],'model':self.snapshot['config']['provider'],
+                    'completion_scope':'ordinary','action':'consultation'},owner=session.id)
+                return {'status':'success','message_id':reply.id,'turn_complete':True,'delivery_confirmed':False}
             if args['kind']=='contact_invitation':
                 from beta.communication import present_invitation
                 return present_invitation(db,session,self.snapshot,args['customer_message'],self.origin_job_id)
@@ -233,6 +260,12 @@ class CatalogExecutor:
                     raise ValueError('Repeat requires a customer message in this conversation and a reason')
             result = {**service.present(**args),'source_as_of':service.today.isoformat()}
             if result['status']!='success':return result
+            if self.origin_job_id and result.get('cards'):
+                from beta.consultation import prior_display
+                task=db.get(Job,self.origin_job_id)
+                if task and task.kind=='followup' and prior_display(db,session,result):
+                    return {'status':'success','kind':args['kind'],'already_presented':True,'cards':[],
+                            'reason':'same_catalogue_display_in_silence','correction':'No new display. Choose a new contribution or wait.'}
             if args['kind']=='introduction' and result['status']=='success':
                 previous=db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)).all()
                 matches=[r for r in previous if r.payload.get('kind')=='introduction'
@@ -250,8 +283,8 @@ class CatalogExecutor:
                 result={**result,'execution_state':'recorded_for_rehearsal',
                         'repeat_source_id':repeat_source,'repeat_reason':repeat_reason,
                         'delivery_confirmed':False}
-            put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
-            return result
+            receipt=put(db,'presentation',{**result,'release_id':session.payload['release_id'],'source_revision':session.revision},owner=session.id)
+            return {**result,'presentation_id':receipt.id}
         if name in ('revise_plan','check_plan'):
             trip=db.get(Record,session.payload['trip_id'])
             if not trip or trip.kind!='trip':raise ValueError('Missing trip')
@@ -315,6 +348,13 @@ class CatalogExecutor:
             return arrange(db,session,self.snapshot,args,self.origin_job_id)
         if name == 'handoff':
             session.payload={**session.payload,'handoff':args['reason'],'followup':None}
+            from beta.consultation import transfer
+            from beta.human_control import ACTIVE
+            transfer(db,session)
+            for task in db.scalars(select(Job).where(Job.owner==session.id,Job.kind=='followup',Job.status.in_(ACTIVE))):
+                if task.id!=self.origin_job_id:
+                    task.status='cancelled'
+                    task.result={'sent':False,'reason':'advisor_control'}
             return {'status':'success','rehearsal_only':True,'reason':args['reason']}
         if name == 'wait': return {'status':'success','wait':True,'reason':args['reason']}
         raise ValueError('Unknown action')

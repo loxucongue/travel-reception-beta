@@ -125,6 +125,19 @@ class Customer(Document):
 GROUPED_TRIP_FIELDS = ('interests', 'concerns', 'dates')
 
 
+class ConsultationQuestion(Document):
+    topic: str
+    session_id: str
+    source_id: str
+    quote: str
+    product_id: str = ''
+    status: Literal['open','partial','answered','resolved','withdrawn','corrected']
+    remaining: str = ''
+    answer_id: str = ''
+    feedback_id: str = ''
+    feedback: str = ''
+
+
 class TripNeeds(Document):
     schema_version: Literal[2] = 2
     customer_id: str
@@ -147,7 +160,8 @@ class TripNeeds(Document):
     discussing_routes: list[str]=Field(default_factory=list)
     recommended_routes: list[str]=Field(default_factory=list)
     selected_route: Claim=Field(default_factory=Claim)
-    pending_questions: list[dict[str,Any]]=Field(default_factory=list)
+    decision_participants: Claim=Field(default_factory=Claim)
+    pending_questions: list[ConsultationQuestion]=Field(default_factory=list)
 
 
 class Fact(Document):

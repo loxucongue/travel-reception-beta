@@ -293,7 +293,35 @@ def install(app, user, db_session):
             raise HTTPException(422,'当前版本与目录或模式不符')
         try:
             snapshot=compile_catalog_release(cfg,catalog.payload,trial=True) if v.kind=='draft' else v.payload
-            return inspect_catalog(snapshot,body,os.environ.get('BETA_BLOB_ROOT','data/blobs'))
+            inspection=inspect_catalog(snapshot,body,os.environ.get('BETA_BLOB_ROOT','data/blobs'))
+            if v.kind=='release':
+                indexed={r['id']:r for r in inspection['rows']}
+                seen=set()
+                # Old assessments remain in the audit trail, not on the live
+                # session after a correction, new reply or change of ownership.
+                from sqlalchemy.orm import aliased
+                session_row, message = aliased(Record), aliased(Record)
+                latest = (select(message.id).where(message.owner==session_row.id, message.kind=='message')
+                          .order_by(message.created_at.desc(),message.id.desc()).limit(1)
+                          .correlate(session_row).scalar_subquery())
+                entries = (select(Record).join(session_row,session_row.id==Record.owner)
+                           .where(Record.kind=='advisor_review',session_row.kind=='session',
+                                  Record.payload['release_id'].as_string()==version,
+                                  Record.payload['revision'].as_integer()==session_row.revision,
+                                  Record.payload['last_message_id'].as_string()==latest)
+                           .order_by(Record.created_at.desc(),Record.id.desc()))
+                for entry in db.scalars(entries):
+                    value=entry.payload
+                    if (value['digest']!=snapshot['digest'] or value['mode']!=body.mode or value['language']!=body.language
+                            or value['route_id'] not in indexed or (entry.owner,value['route_id']) in seen):
+                        continue
+                    row=indexed[value['route_id']]
+                    sessions=row.setdefault('reviews',[])
+                    sessions.append({'session_id':entry.owner,'grade':value['quality'],'role':value['role']})
+                    seen.add((entry.owner,value['route_id']))
+                    # Individual manual reviews never approve a configuration.
+                    row['effect']='reviewed_samples'
+            return inspection
         except ValueError as exc:
             raise HTTPException(422,'目录校验未通过，请检查模式、产品范围及引用') from exc
 

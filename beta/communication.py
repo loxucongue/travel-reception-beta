@@ -6,12 +6,12 @@ from beta.domain import Claim
 
 class CommunicationUpdate(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    field: Literal['channel_preference', 'contact_status', 'proactive_permission']
+    field: Literal['external_consent','channel_preference', 'contact_status', 'proactive_permission']
     value: Literal['current_platform','alternate_channel','undecided',
                    'not_provided','provided','customer_reports_added','unusable','allowed','declined'] = Field(
         description='channel_preference: current_platform, alternate_channel, undecided; '
                     'contact_status: not_provided, provided, customer_reports_added, unusable; '
-                    'proactive_permission: allowed, declined, undecided')
+                    'external_consent (permission to add/contact elsewhere) and proactive_permission: allowed, declined, undecided')
     source_id: str
     quote: str = Field(min_length=1)
 
@@ -20,6 +20,7 @@ class CommunicationUpdate(BaseModel):
         allowed = {
             'channel_preference': {'current_platform', 'alternate_channel', 'undecided'},
             'contact_status': {'not_provided', 'provided', 'customer_reports_added', 'unusable'},
+            'external_consent': {'allowed','declined','undecided'},
             'proactive_permission': {'allowed', 'declined', 'undecided'},
         }
         if self.value not in allowed[self.field]:
@@ -31,6 +32,7 @@ class CommunicationState(BaseModel):
     model_config = ConfigDict(extra='forbid')
     channel_preference: Claim = Field(default_factory=Claim)
     contact_status: Claim = Field(default_factory=Claim)
+    external_consent: Claim = Field(default_factory=Claim)
     proactive_permission: Claim = Field(default_factory=Claim)
 
 
@@ -40,10 +42,20 @@ def followup_block_reason(payload, purpose, policy=None):
         return claim.state == 'known' and claim.value in values
     if known(state.proactive_permission, {'declined'}):
         return 'customer_declined_proactive_contact'
+    verification = payload.get('verified_contact',{}).get('status')
+    if verification=='added' and (policy or {}).get('stop_followups_after_contact_added',False):
+        return 'advisor_confirmed_external_contact_added'
     if purpose == 'contact_invitation':
+        if verification in ('valid','added'):
+            return 'contact_verified'
+        if payload.get('unreviewed_images'):
+            return 'attachment_pending_review'
+        if known(state.external_consent, {'declined'}):
+            return 'customer_declined_external_contact'
         if known(state.channel_preference, {'current_platform'}):
             return 'customer_prefers_current_platform'
-        if known(state.contact_status, {'provided', 'customer_reports_added'}):
+        if (known(state.contact_status, {'provided', 'customer_reports_added'}) and
+                not (verification=='invalid' and state.contact_status.evidence and state.contact_status.evidence[-1].source_id==payload['verified_contact'].get('source_id'))):
             return 'contact_already_provided'
     if (policy or {}).get('stop_followups_after_contact_added',False) and known(state.contact_status, {'customer_reports_added'}):
         return 'customer_reports_external_contact_added'
@@ -62,6 +74,12 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
     reason=invitation_block_reason(session.payload,snapshot['config'])
     if reason:
         return {'status':'not_applicable','reason':reason}
+    from beta.db import Record
+    from sqlalchemy import select
+    if db.scalar(select(Record.id).where(
+            Record.owner==session.id,Record.kind=='contact_invitation',
+            Record.payload['source_revision'].as_integer()==session.revision).limit(1)):
+        return {'status':'not_applicable','reason':'invited_since_last_guest_event'}
     reply=put(db,'message',{'role':'assistant','content':text,'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config']['provider'],
         'completion_scope':'ordinary','action':'contact_invitation',

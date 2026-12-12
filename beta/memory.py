@@ -30,7 +30,7 @@ async def summarize(sessions, job_id, provider_factory=Provider):
         job=db.get(Job,job_id)
         s=db.get(Record,job.owner)
         if not s or s.revision != job.payload['revision']:
-            job.status='cancelled';db.commit();return
+            job.status='cancelled';job.result={**job.result,'reason':'summary_revision_superseded'};db.commit();return
         snapshot=db.get(Record,s.payload['release_id']).payload
         events=[{'id':m.id,**m.payload} for m in db.scalars(select(Record).where(Record.owner==s.id,Record.kind=='message').order_by(Record.created_at,Record.id))]
         customer_events=[event for event in events if event.get('role')=='user'][-60:]
@@ -56,7 +56,7 @@ async def summarize(sessions, job_id, provider_factory=Provider):
         job=db.get(Job,job_id)
         s=db.scalar(select(Record).where(Record.id==job.owner).with_for_update())
         if job.status!='running' or not s or s.revision != job.payload['revision']:
-            job.status='cancelled';db.commit();return
+            job.status='cancelled';job.result={**job.result,'reason':job.result.get('reason','summary_revision_superseded')};db.commit();return
         s.payload={**s.payload,'summary':{**result.model_dump(),'source_revision':s.revision,
             'release_id':s.payload['release_id'],'message_count':len(events),
             'summary_scope':'customer_events_only',

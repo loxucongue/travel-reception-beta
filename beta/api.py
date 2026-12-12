@@ -376,6 +376,9 @@ def create_app(url=None):
             raise HTTPException(403)
         return r
 
+    from beta.advisor_desk import register as register_advisor_desk
+    register_advisor_desk(app,user,db_session,own_session,require,record,current_contract)
+
     class OperatorAction(BaseModel):
         model_config=ConfigDict(extra='forbid')
         action: str = Field(pattern='^(takeover|advisor_reply|advisor_supplement|resume_ai)$')

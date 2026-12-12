@@ -1,0 +1,20 @@
+.chatgrid.withDesk{grid-template-columns:170px minmax(0,1fr) minmax(285px,26%);gap:12px;align-items:start}
+.desk{background:#fff;border:1px solid #dbe5e9;border-radius:10px;overflow:hidden;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.desk header{display:flex;justify-content:space-between;padding:14px 14px 8px;align-items:center}
+.desk header strong{font-size:16px}
+.deskScroll{max-height:62vh;overflow:auto;padding:12px 14px}
+.deskTabs{border-bottom:1px solid #dbe5e9;display:flex;padding:0 7px;justify-content:space-between}
+.desk button{background:#edf5f5;color:#155456;font-size:13px;margin:3px 4px 3px 0;padding:6px 9px}
+.deskTabs button{margin:0;padding:10px 5px;background:white;border-radius:0;color:#536376;border-bottom:3px solid transparent}
+.deskTabs button[aria-pressed=true]{border-color:#147568;color:#126558;font-weight:700}
+.deskSummary{background:#eaf6f2;color:#154e48;border-radius:8px;padding:12px}
+.desk p{margin:5px 0;white-space:pre-wrap}
+.desk h4{margin:17px 0 7px;font-size:14px}
+.desk small{font-size:12px;color:#586f79}
+.deskRow{border-bottom:1px solid #e4ecf1;padding:8px 0}
+.desk fieldset{border:none;padding:0;margin:0;min-width:0}
+.desk details{margin:10px 0}
+.desk summary{cursor:pointer;color:#1d6462}
+.desk img,.desk input,.desk textarea,.desk select{width:100%;margin:5px 0;display:block;min-width:0}
+@media(max-width:1190px){.chatgrid.withDesk{grid-template-columns:160px minmax(0,1fr)}.desk{grid-column:1/-1}.deskScroll{max-height:none}.deskTabs{justify-content:flex-start;gap:18px}}
+@media(max-width:780px){.chatgrid.withDesk{grid-template-columns:minmax(0,1fr)}}

@@ -83,6 +83,9 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
    {!focus?<p>没有匹配的产品。</p>:<section className="cw-card matrix-detail" aria-live="polite">
     <div className="cw-heading"><h3>{focus.name} · {columns[col]}</h3>{active?.kind==='draft'?<button onClick={()=>open(focus.id,pages[col])}>定位到{pages[col]}</button>:<span>冻结版只读</span>}</div>
     <p>{detail[1]}</p>
+    <p>咨询效果 · {focus.reviews?.length?focus.reviews.length+' 段人工复核（按冻结版、模式与语言汇总，非本次试算结果）':'此版本和模式暂无对应复核'}</p>
+    {focus.reviews?.map((r:any)=><a key={r.session_id} href={'#/演练?session='+encodeURIComponent(r.session_id)} target="_blank" rel="noreferrer">查看会话 {r.session_id.slice(0,6)} · {({usable:'可用',polish:'可润色',major:'明显影响接待',critical:'不可接受'} as Record<string,string>)[r.grade]}　</a>)}
+    {mode==='en_advisor'&&col===6&&<p>先在原平台提供帮助。客户希望取得完整资料且愿意继续时，再询问合适的接收方式。</p>}
     {col===1&&focus.package_modes?.map((scope:string[],i:number)=><p key={i}>适用模式 · {scope.map(k=>active?.modes[k]||k).join('、')||'全部模式'}</p>)}
     {col===1&&focus.intro==='available'&&<IntroductionPreview items={focus.items} image={item=>{
       const src='/__reception_beta/api/'+(active?.kind==='draft'?'domain/catalog/'+encodeURIComponent(catalog.id):'releases/'+encodeURIComponent(version))+'/materials/'+encodeURIComponent(item.material_id)+(active?.kind==='draft'?'/preview':'/content');

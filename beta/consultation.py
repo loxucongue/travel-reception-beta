@@ -1,0 +1,166 @@
+"""Session-scoped progress. Customer interpretation belongs to the agent.
+Only persisted guest events and actual visible receipts can advance progress.
+"""
+from hashlib import sha256
+from datetime import timezone
+from sqlalchemy import select
+from beta.db import Record, put
+from beta.domain import ConsultationQuestion, TripNeeds
+
+CLOSED = {'resolved', 'withdrawn', 'corrected'}
+
+
+def event_time(source):
+    value=source.created_at
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+def rows(db, sid, *kinds):
+    return db.scalars(select(Record).where(Record.owner == sid, Record.kind.in_(kinds))
+                      .order_by(Record.created_at.desc(), Record.id.desc()))
+
+
+def question_change(db, session, trip, args, source):
+    questions = trip.get('pending_questions', [])
+    prior = next((q for q in questions if q['session_id'] == session.id and q['topic'] == args['topic']), None)
+    if args['feedback']:
+        if not prior or prior['source_id'] == source.id:
+            raise ValueError('Customer feedback needs a later message about an existing question')
+        if args['feedback']=='resolved':
+            answer = db.get(Record, prior['answer_id']) if prior['answer_id'] else None
+            if not answer or event_time(answer) >= event_time(source):
+                raise ValueError('Resolution requires customer feedback after a recorded answer')
+        new = {**prior,'status':args['feedback'],'feedback_id':source.id,'feedback':args['quote']}
+    else:
+        if prior and source.id in (prior['source_id'],prior['feedback_id']):
+            return
+        new = ConsultationQuestion(topic=args['topic'],session_id=session.id,source_id=source.id,
+                                   quote=args['quote'],status='open',product_id=args['concern_product']).model_dump()
+    trip['pending_questions'] = [new, *(q for q in questions if q is not prior)]
+    if prior != new:
+        put(db,'question_event',{'before':prior,'after':new},owner=session.id)
+        if prior:
+            for task in rows(db,session.id,'deliverable'):
+                if task.payload.get('topic')==prior['topic'] and task.payload['status'] not in ('done','cancelled'):
+                    task.payload={**task.payload,'review_source':source.id,'status':'checking'}
+                    task.revision+=1
+
+
+def active_question(db, session, topic, products):
+    if not topic:
+        return
+    trip = db.scalar(select(Record).where(Record.id==session.payload['trip_id'],Record.kind=='trip').with_for_update())
+    question = next((q for q in trip.payload.get('pending_questions',[]) if q['topic']==topic and
+                     q['session_id']==session.id and q['status'] not in CLOSED), None)
+    if not question or (products and question['product_id'] and question['product_id'] not in products):
+        raise ValueError('Choose an open question for this session and product')
+
+
+def record_reply(db, session, args, receipt_id):
+    topic, commitment = args.get('answer_to'), args.get('commitment')
+    if not topic and not commitment:
+        return
+    receipt = db.get(Record,receipt_id)
+    if not receipt or receipt.owner!=session.id or receipt.kind not in ('message','presentation'):
+        raise ValueError('Missing visible answer')
+    if topic:
+        trip = db.scalar(select(Record).where(Record.id==session.payload['trip_id']).with_for_update())
+        questions = trip.payload['pending_questions']
+        q = next(q for q in questions if q['topic']==topic and q['session_id']==session.id and q['status'] not in CLOSED)
+        if q['answer_id'] != receipt.id:
+            after={**q,'answer_id':receipt.id,'status':'partial' if args.get('remaining') else 'answered',
+                   'remaining':args.get('remaining','')}
+            trip.payload={**trip.payload,'pending_questions':[after,*(x for x in questions if x is not q)]}
+            TripNeeds.model_validate(trip.payload)
+            trip.revision+=1
+            put(db,'question_event',{'before':q,'after':after,'release_id':session.payload['release_id']},owner=session.id)
+    if commitment:
+        add_task(db,session,receipt,commitment,topic or '')
+
+
+def add_task(db, session, source, commitment, topic='', actor=''):
+    clause=commitment['excerpt'].strip()
+    if (not clause or source.owner!=session.id or source.kind!='message'
+            or clause not in source.payload['content'] or source.payload['role'] not in ('user','assistant')):
+        raise ValueError('An exact request or promise in this conversation is required')
+    key=sha256(f'{session.id}:{source.id}:{clause}'.encode()).hexdigest()
+    existing=db.get(Record,key)
+    if existing:
+        if existing.payload['channel']!=commitment['channel']:
+            raise ValueError('Existing commitment has a different channel')
+        return existing
+    return put(db,'deliverable',{'topic':topic,'source_id':source.id,'channel':commitment['channel'],
+        'excerpt':clause,'status':'pending','owner_id':'','recorded_by':actor,'rehearsal_only':True,
+        'release_id':session.payload['release_id']},owner=session.id,id=key)
+
+
+def transfer(db,session,actor=''):
+    """Small durable pointer independent of the derived handoff preview."""
+    if session.payload.get('handoff_card'):
+        return
+    card=put(db,'handoff_card',{'revision':session.revision,'release_id':session.payload['release_id'],
+        'actor_id':actor,'reason':session.payload['handoff'],'rehearsal_only':True},owner=session.id)
+    session.payload={**session.payload,'handoff_card':card.id}
+
+
+def display_keys(cards):
+    return {(card['id'],tuple(sorted(card.get('material_ids',[]))),tuple(sorted(card.get('details',{}))))
+            for card in cards}
+
+
+def prior_display(db,session,result):
+    # Only immutable display IDs and selected dimensions are compared. Guest
+    # requests and changes in factual coverage are never classified by words.
+    proposed=display_keys(result.get('cards',[]))
+    if not proposed:
+        return False
+    for row in rows(db,session.id,'presentation'):
+        if row.payload.get('release_id')==session.payload['release_id'] and proposed==display_keys(row.payload.get('cards',[])):
+            return True
+    return False
+
+
+def work_context(db, session):
+    tasks=[{k:r.payload[k] for k in ('source_id','excerpt','channel','status')} for r in rows(db,session.id,'deliverable')
+           if r.payload['status'] not in ('done','cancelled')]
+    files=[{'event_id':r.payload['message_id'],'review':r.payload['review']} for r in rows(db,session.id,'guest_image')]
+    result={}
+    displayed=[]
+    visible=select(Record).where(Record.owner==session.id,Record.kind=='presentation',
+        Record.payload['release_id'].as_string()==session.payload['release_id'],
+        Record.payload['kind'].as_string().in_(('introduction','itinerary','comparison','recommendation'))
+    ).order_by(Record.created_at.desc(),Record.id.desc()).limit(12)
+    for item in db.scalars(visible):
+        data=item.payload
+        if data.get('release_id')!=session.payload['release_id']:
+            continue
+        for card in data.get('cards',[]):
+            displayed.append({'product':card['id'],'media':card.get('material_ids',[]),'dimensions':list(card.get('details',{}))})
+        if data.get('kind')=='introduction':
+            displayed.append({'product':data.get('product_id'),'media':[i['material_id'] for i in data.get('items',[]) if i.get('material_id')],
+                              'introduction_through':data.get('next_item_index')})
+        if len(displayed)>=12:
+            break
+    if displayed:
+        result['recent_visible_topics']=displayed
+    if session.payload.get('verified_contact'):
+        result['contact_review']={k:session.payload['verified_contact'][k] for k in ('status','source_id','rehearsal_only')}
+    if tasks:
+        result['unfinished_help']=tasks
+    if files:
+        result['guest_attachments']=files[:3]
+        result['image_review_pending']=bool(session.payload.get('unreviewed_images'))
+    return result
+
+
+def focus_questions(trip,session_id):
+    questions=[q for q in trip.pop('pending_questions',[]) if q['session_id']==session_id]
+    if not questions:
+        return
+    active=[q for q in questions if q['status'] not in CLOSED]
+    if trip.get('concerns'):
+        closed={q['topic'] for q in questions if q['status'] in CLOSED}
+        trip['concerns']={k:v for k,v in trip['concerns'].items() if k not in closed}
+    trip['pending_questions']=active[:3]
+    trip['other_topics']=[{k:q[k] for k in ('topic','status','feedback','feedback_id','source_id')}
+                          for q in questions if q not in active[:3]]

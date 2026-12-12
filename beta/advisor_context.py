@@ -10,7 +10,7 @@ import json
 from beta.catalog_actions import read_call
 from beta.business_clock import business_date
 from beta.evidence_projection import compact_evidence
-from beta.presentation_context import add_charge_coverage, project_age_bounds
+from beta.presentation_context import add_charge_coverage, charge_options, project_age_bounds
 
 
 def history_message(row):
@@ -42,10 +42,10 @@ def timing_sources(trip):
     return sources
 
 
-def _product_view(product):
+def _product_view(product, presentation_enabled=True):
     """Factor repeated, identical qualifications only within one public product."""
     if product.get('kind') == 'route':
-        add_charge_coverage(product)
+        add_charge_coverage(product,presentation_enabled)
     facts = product.get('facts', [])
     by_id = {f['id']: f for f in facts}
     for f in facts:
@@ -132,7 +132,8 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         product['relationships'] = relationships
         product['not_loaded'] = ['itinerary', 'materials']
         product['reload'] = reload
-        _product_view(product)
+        _product_view(product,'present' in snapshot.get('config',{}).get('tools',()))
+        charge_options(product,snapshot,mode,product['id'])
         size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining:
             product = _conditions_view(product)
@@ -173,7 +174,8 @@ def guest_focus(data, config, mode):
                 row['event']=value.get('meaning')
                 row['alternatives']=value.get('alternatives')
         evidence.append(row)
-    reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{})},config)
+    reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{}),
+        'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
     progress={'guest_sources':evidence[:8],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     if reason:
