@@ -30,6 +30,10 @@ def present_quote(db, session, snapshot, service, args):
     # An optional caller-supplied ID is an assertion, never an override.
     if product_id not in service.entities or (args['ids'] and args['ids'] != [product_id]):
         return invalid
+    from beta.scoped_rules import permission_denied
+    if any(tool not in snapshot['config']['tools'] or
+           permission_denied(snapshot,tool,[product_id],session.payload['mode']) for tool in ('quote','present')):
+        return {'status':'not_applicable','reason':'tool_permission_denied'}
     binding = payload['quote_binding']
     if (binding['source_revision'] != session.revision or
             binding['pricing_context'] != pricing_context(db, session) or

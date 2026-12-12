@@ -71,7 +71,12 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True):
                 'outside_scope':['journey to meeting point','travel home','live transport times','leave duration']}
         return view
     if name == 'calculate_dates' and result.get('status') == 'success':
-        return {**deepcopy(result), 'scope_of_result': {
+        view=deepcopy(result)
+        if presentation_enabled and result.get('calendar_record_id'):
+            from beta.source_reply import calendar_text
+            view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
+            view['automatic_text_preview']={lang:calendar_text(result,lang=='en') for lang in ('zh','en')}
+        return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
             'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days')
                                         if arguments.get(k) is not None},
@@ -82,7 +87,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True):
         add_charge_coverage(view)
         if presentation_enabled and result.get('quote_record_id') and arguments.get('product_id') and any(
                 result.get(k) for k in ('offers','references','conditional_offers','conditional_references')):
-            view['presentation_arguments'] = {'kind':'quote', 'ids':[arguments['product_id']],
+            from beta.source_reply import fare_text
+            view['automatic_text_preview'] = {lang:fare_text(result,lang=='en') for lang in ('zh','en')}
+            view['presentation_arguments'] = {'kind':'reply', 'ids':[arguments['product_id']],
                                               'quote_source_id':result['quote_record_id']}
         view['fare_options'] = [
             {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),

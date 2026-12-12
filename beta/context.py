@@ -47,7 +47,15 @@ def introduction_context(db, session_id):
         Record.kind=='presentation', Record.owner==session_id,
         Record.payload['kind'].as_string()=='introduction')
         .order_by(Record.created_at.desc(), Record.id.desc()).limit(31)))
-    return {'last_single_product_display':latest_display(db,session_id),
+    quotes = db.scalars(select(Record).where(
+        Record.kind=='presentation', Record.owner==session_id,
+        Record.payload['kind'].as_string()=='quote')
+        .order_by(Record.created_at.desc(),Record.id.desc()).limit(3))
+    seen = [{'product_id':q.payload.get('product_id'),'source_revision':q.payload.get('source_revision'),
+             'query':q.payload.get('query'),'presentation_id':q.id} for q in quotes]
+    displays = {'recent_quote_displays':seen,
+                'quote_history_scope':'Guest already saw these cards. A missing saved calculation does not mean the guest needs another card. Price again for a relevant change or request. Otherwise respond to the new detail.'} if seen else {}
+    return {**displays,'last_single_product_display':latest_display(db,session_id),
         'recorded_introductions':[
         {'id':row.id, **{key:row.payload.get(key) for key in (
             'product_id','package_id','package_version','release_id',
@@ -134,7 +142,8 @@ def presentation_source(entry):
     exactly the shown partial items, their scope and source quotations.
     """
     view=deepcopy(entry)
-    view['arguments'].pop('reasons',None)
+    for field in ('reasons','follow_up','customer_message'):
+        view['arguments'].pop(field,None)
     for card in view['result'].get('cards',[]):
         card.pop('reason',None)
     view['context_view']={'kind':'displayed_catalogue_evidence',

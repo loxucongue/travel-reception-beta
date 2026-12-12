@@ -52,6 +52,16 @@ class SkillDefinition(BaseModel):
     activate_on: list[SkillActivation] = Field(default_factory=list)
 
 
+class DirectTextApproval(BaseModel):
+    """Approval covers the public value AND its qualifications in one scope."""
+    model_config=ConfigDict(extra='forbid')
+    mode: str
+    product_id: str
+    language: Literal['zh','en']
+    fact_id: str
+    public_digest: str = Field(pattern='^[0-9a-f]{64}$')
+
+
 class ReceptionConfiguration(BaseModel):
     model_config=ConfigDict(extra='forbid')
     name: str
@@ -60,6 +70,7 @@ class ReceptionConfiguration(BaseModel):
     modes: dict[str,Mode]
     skills: dict[str,SkillDefinition] = Field(default_factory=dict)
     scoped_methods: dict[str,ScopedMethod] = Field(default_factory=dict)
+    direct_text_approvals: list[DirectTextApproval] = Field(default_factory=list,exclude_if=lambda v:not v)
     skill_requirements: dict[str,list[str]] = Field(default_factory=dict)
     tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
     policy: Policy = Field(default_factory=Policy)
@@ -83,6 +94,9 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         require_authorized_model(model_spec)
     graph=Catalog.model_validate(catalog)
     entity_ids = {e.id for e in graph.entities}
+    for approval in cfg.get('direct_text_approvals',[]):
+        if approval['mode'] not in cfg['modes'] or approval['product_id'] not in entity_ids:
+            raise ValueError('Unknown direct text approval scope')
     for rule in graph.rules:
         if rule.kind=='permission' and (rule.key not in {'tool:'+name for name in CONTRACTS} or type(rule.value) is not bool):
             raise ValueError('Permission rules must name an existing tool and use a boolean')

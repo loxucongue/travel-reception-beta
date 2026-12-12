@@ -1,0 +1,147 @@
+"""Compose guest-visible facts from owned records in the same transaction as their receipts."""
+from beta.db import Record, put
+from beta.config import digest
+from beta.quote_presentation import present_quote
+from beta.scoped_rules import permission_denied
+
+
+def fare_text(quote, en):
+    # Only summarize simple adult bands. All eligibility rules, exceptions and
+    # multi-component calculations stay on the attached, unabridged card.
+    rows = [row for key in ('offers','references','conditional_offers','conditional_references')
+            for row in quote.get(key, [])]
+    if not rows:
+        return 'The fare still needs confirmation. See the outstanding details below.' if en else '團費還需要核對，待確認的條件已列在報價明細裡。'
+    detail = 'Please see the fare details and applicable conditions on the attached card.' if en else '各項費用和適用條件，幫您列在報價明細裡了。'
+    groups = {'shared':('拼團','shared tour'), 'private':('包團','private tour')}
+    lines = []
+    for row in rows:
+        conditions = row.get('applies_when') or {}
+        group = row.get('group_type')
+        lo, hi = row.get('party_min'), row.get('party_max')
+        if (group not in groups or row.get('unit')!='person' or not lo or not hi or
+                conditions.get('children')!=0 or not row.get('currency') or not row.get('amount')):
+            return detail
+        size = str(lo) if lo==hi else f'{lo}–{hi}'
+        price = f"{row['currency']} {row['amount']}"
+        lines.append(f"{size} adult{'s' if hi!=1 else ''}, {groups[group][1]} — {price} per person"
+                     if en else f'{size} 位成人{groups[group][0]}，每位 {price}')
+    if len(lines)>3 or len(set(lines))!=len(lines):
+        return detail
+    return (('For eligible departures, the indicative fare is\n' if en else '適用團期的參考團費是\n')
+            + '\n'.join(lines) + ('\nSee the card for conditions.' if en else '，適用條件請看明細喔。'))
+
+
+def approved_coverage(config,mode,product,lang):
+    # The publicly visible value, all qualifiers and their sources must still
+    # match the reviewed release. A partial or ambiguous match is not a grant.
+    entries = {}
+    for key in ('included','excluded'):
+        facts = [f for f in product.get('facts',[]) if f.get('key')==key]
+        if len(facts)!=1 or not isinstance(facts[0].get('value'),str):
+            continue
+        fact=facts[0]
+        expected=dict(mode=mode,product_id=product['id'],language=lang,
+                      fact_id=fact['id'],public_digest=digest(fact))
+        if expected in config.get('direct_text_approvals',[]):
+            entries[key]=fact
+    return entries
+
+
+def present_reply(db, session, snapshot, service, args, job_id):
+    if args['calendar_source_id']:
+        return calendar_reply(db,session,snapshot,args,job_id)
+    product, = args['ids']
+    mode = session.payload['mode']
+    if product not in service.entities:
+        return {'status':'not_applicable','reason':'product_not_available'}
+    if args['reply_fields'] and ('read_catalog' not in snapshot['config']['tools'] or
+            permission_denied(snapshot,'read_catalog',[product],mode)):
+        return {'status':'not_applicable','reason':'tool_permission_denied'}
+    en = args['display_language']=='en'
+    labels = {'start_place':('當地行程起點','Local tour starts in'), 'end_place':('當地行程終點','Local tour ends in'),
+              'duration_days':('行程天數','Duration')}
+    lines, fields = [], {}
+    terms = service.entities[product].get('financial_terms',[])
+    coverage=approved_coverage(snapshot['config'],mode,service.entities[product],args['display_language'])
+    for key in args['reply_fields']:
+        if key in ('included','excluded'):
+            if key not in coverage:
+                return {'status':'insufficient_data','reason':'no_approved_standalone_text','field':key,
+                        'correction':'Read the qualified facts first. Use the applicable source card or explain the evidence in the guest language.'}
+            fact=coverage[key]
+            fields[key]={'fact_id':fact['id'],'public_digest':digest(fact)}
+            label={'included':('團費包含','Included'),'excluded':('團費未含','Excluded')}[key][int(en)]
+            lines.append(f"{label} {fact['value']}")
+            continue
+        if key in ('room_supplement','tip'):
+            applicable = [t['id'] for t in terms if t['kind']==key]
+            if key=='tip' and applicable:
+                return {'status':'not_applicable','reason':'specific_terms_available',
+                        'correction':'Check the dated financial_terms for the guest before describing the tipping policy.'}
+            fields[key]={'term_ids':applicable,'amount_due':None}
+            if key=='room_supplement':
+                lines.append('Any room supplement depends on the actual room arrangements and applicable terms.'
+                             if en else '房差要看實際分房和適用條件，光看人數還不能確定要不要補喔。')
+            else:
+                lines.append('The tipping rate, whether it is required and who collects it still need checking.'
+                             if en else '小費怎麼算、是否必付、由誰收取，這幾點還需要核實喔。')
+            continue
+        claim = service.entities[product].get(key) or {}
+        if claim.get('state')!='known' or not claim.get('evidence') or not claim.get('value'):
+            return {'status':'insufficient_data','reason':'missing_route_fact','field':key,
+                    'correction':'Omit this field and explain what remains unconfirmed.'}
+        fields[key] = claim['value']
+        suffix = (' days' if en else ' 天') if key=='duration_days' else ''
+        lines.append(f"{labels[key][int(en)]} {claim['value']}{suffix}")
+    receipt = {'product_id':product,'fields':fields,'release_digest':snapshot['digest'],
+               'source_revision':session.revision,'display_language':args['display_language']}
+    if args['quote_source_id']:
+        card = present_quote(db,session,snapshot,service,args)
+        if card['status']!='success':
+            return card
+        if card.get('already_presented'):
+            return {**card,'kind':'reply','turn_complete':False}
+        lines.insert(0,fare_text(card['quotation'],en))
+        receipt.update(quote_source_id=args['quote_source_id'],presentation_id=card['presentation_id'])
+    return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
+
+
+def calendar_binding(db,session):
+    trip=db.get(Record,session.payload['trip_id'])
+    return {'source_revision':session.revision,
+            'timing_digest':digest({k:trip.payload.get(k) for k in ('dates','duration')})}
+
+
+def calendar_text(result,en):
+    start,end,n=result['start'],result['end'],result['inclusive_calendar_days']
+    if en:
+        return (f'Counting {start} through {end} inclusively gives {n} calendar day' +
+                ('s' if n!=1 else '') + '. We still need to check connections and time on the ground.')
+    return f'如果從 {start} 算到 {end}，含頭尾是 {n} 天喔。實際能玩多久，還要看抵達和回程的時間。'
+
+
+def calendar_reply(db,session,snapshot,args,job_id):
+    source=db.get(Record,args['calendar_source_id'])
+    if ('calculate_dates' not in snapshot['config']['tools'] or
+            permission_denied(snapshot,'calculate_dates',[],session.payload['mode'])):
+        return {'status':'not_applicable','reason':'tool_permission_denied'}
+    if (not source or source.owner!=session.id or source.kind!='tool' or
+            source.payload.get('name')!='calculate_dates' or source.payload.get('release_digest')!=snapshot['digest'] or
+            source.payload.get('calendar_binding')!=calendar_binding(db,session)):
+        return {'status':'not_applicable','reason':'calendar_context_changed',
+                'correction':'After recording relevant guest changes, calculate the intended date interval again.'}
+    result=source.payload['result']
+    receipt={'calendar_source_id':source.id,'release_digest':snapshot['digest'],
+             'source_revision':session.revision,'display_language':args['display_language']}
+    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en')],receipt)
+
+
+def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
+    if args['follow_up'].strip():
+        lines.append(args['follow_up'])
+    reply = put(db,'message',{'role':'assistant','content':'\n'.join(lines),'job_id':job_id,
+        'release_id':session.payload['release_id'],'model':snapshot['config'].get('provider'),
+        'completion_scope':'ordinary','action':'sourced_reply','source_receipt':receipt},owner=session.id)
+    return {'status':'success','kind':'reply','message_id':reply.id,'turn_complete':True,
+            'delivery_confirmed':False,**receipt}

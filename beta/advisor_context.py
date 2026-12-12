@@ -36,6 +36,9 @@ def timing_sources(trip):
                       if e.get('source_kind') == 'customer_event' and e.get('source_id') and e.get('quote')]
         sources[topic] = {'state': claim.get('state', 'unknown'),
                           'guest_quote_event_ids': references}
+        if topic.startswith('dates.'):
+            sources[topic]['guest_words']=[e['quote'] for e in claim.get('evidence',[])
+                              if e.get('source_kind')=='customer_event' and e.get('source_id') in references and e.get('quote')]
     return sources
 
 

@@ -60,7 +60,7 @@ def test_offer_options_keep_conditions_and_reference_the_original():
     before=deepcopy(result)
     view=model_tool_result('quote',{'product_id':'r'},result)
     assert result==before
-    assert view['presentation_arguments']=={'kind':'quote','quote_source_id':'source','ids':['r']}
+    assert view['presentation_arguments']=={'kind':'reply','quote_source_id':'source','ids':['r']}
     options={o['offer_id']:o for o in view['fare_options']}
     assert options['a']['group_type']=='shared' and options['a']['unresolved_inputs']==['children']
     assert options['b']['basis']=='references' and options['b']['group_type']=='private'

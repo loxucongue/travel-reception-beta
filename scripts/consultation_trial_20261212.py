@@ -16,9 +16,9 @@ from scripts.settle_lifecycle_20261211 import settle
 ROOT = trial.ROOT
 PRIVATE = ROOT/'private'
 SOURCE = PRIVATE/'chat-quality-20261212/card/D'
-AUTH = PRIVATE/'consultation-budget-20261212.json'
-BASE = PRIVATE/'consultation-20261212'
-CAPS = [15, 25, 50, 30]
+AUTH = PRIVATE/'source-reply-budget-20261212.json'
+BASE = PRIVATE/'source-reply-20261212'
+CAPS = [10, 15, 15, 50, 30]
 NODES = [(1495,4),(1674,6),(870,3),(870,4),(870,5),(1535,3),(1276,2),(1908,3)]
 read, write = trial.read, trial.write
 
@@ -44,7 +44,7 @@ def allocate(stage, batch, url, sessions):
         if receipt['authorization'] != AUTH.name or receipt['status'] != 'settled_allocation':
             raise ValueError('Outstanding allocation')
         start += receipt['cost_and_reservations_cny']
-    if stage >= 3:
+    if stage >= 4:
         review = read(BASE/str(stage-1)/'review.json')
         if review.get('expand') is not True or not review.get('evidence'):
             raise ValueError('Stop at review gate')
@@ -72,16 +72,18 @@ def allocate(stage, batch, url, sessions):
 def freeze(stage, folder, url):
     original = check_source()
     cfg, graph = read(SOURCE/'configuration.json'), read(SOURCE/'catalog.json')
-    if stage >= 2:
-        from beta.chat_quality import consultation_candidate
-        cfg = consultation_candidate(cfg)
+    from beta.chat_quality import consultation_candidate
+    cfg = consultation_candidate(cfg)
+    if stage>=3:
+        from scripts.source_reply_sales import prepare_sales
+        cfg=prepare_sales(cfg,graph)
     profiles = read(SOURCE/'profiles.json')
     for p in profiles.values():
         if (p['model'], p['key_env'], p['base_url']) != ('deepseek-flash','BETA_TEST_MODEL_KEY','https://api.deepseek.com'):
             raise ValueError('Check profile')
         p['cumulative_task_ceiling_cny'] = CAPS[stage-1]
     cases = [c for c in original['cases'] if c['privacy_review']=='reviewed' and 'timeline' in c]
-    if stage >= 3:
+    if stage >= 4:
         cases = read(BASE/f'cases-{stage}.json')
         if any(c['privacy_review'] != 'reviewed' for c in cases):
             raise ValueError('Unreviewed customer tape')
@@ -91,7 +93,14 @@ def freeze(stage, folder, url):
         write(dest/'profiles.json',profiles)
     os.environ['MODEL_PROFILES'] = (target/'profiles.json').read_text('utf8')
     snap = compile_catalog_release(cfg,graph,trial=True)
-    if snap['model_spec'] != original['model_spec'] or (stage==1 and snap['digest']!=original['digest']):
+    control = PRIVATE/'consultation-20261212/2/v1/D'
+    for key, value in [('configuration',cfg),('catalog',graph)]:
+        if stage>=3 and key=='configuration':
+            continue
+        f = control/(key+'.json')
+        if read(f)!=value or trial.hash_file(f)!=read(control/'manifest.json')['files'][str(f.relative_to(ROOT))]:
+            raise ValueError('Control facts or method changed')
+    if snap['model_spec'] != original['model_spec']:
         raise ValueError('Changed comparison inputs')
     with factory(url)[1]() as db:
         release = put(db,'release',snap,owner='consultation-'+folder.name)
@@ -103,7 +112,7 @@ def freeze(stage, folder, url):
     write(folder/'cases.json',cases)
     files = [*sorted((ROOT/'beta').glob('*.py')),Path(__file__),Path(trial.__file__),Path(replay.__file__),
              ROOT/'scripts/replay_integrity.py', ROOT/'scripts/rehearsal_environment.py', AUTH,
-             ROOT/'scripts/consultation_transcript.py',
+             ROOT/'scripts/consultation_transcript.py',ROOT/'scripts/source_reply_sales.py',
              target/'configuration.json',target/'catalog.json',folder/'cases.json',
              target/'profiles.json',folder/'profiles.json', folder.parent/'allocation.json']
     manifest = dict(cases=cases, release_id=release_id, digest=snap['digest'], model_spec=snap['model_spec'],
@@ -142,7 +151,7 @@ async def execute(args,folder,url):
     for ident in args.ids:
         case,_,turn = ident.partition('-')
         pair = (int(case),int(turn or '0'))
-        if pair[1] and (args.stage>2 or pair not in NODES):
+        if pair[1] and (args.stage>3 or pair not in NODES):
             raise ValueError('Unknown node')
         if pair[0] not in {c['source_conversation_id'] for c in manifest['cases']}:
             raise ValueError('Unknown tape')
@@ -153,7 +162,7 @@ async def execute(args,folder,url):
 
 if __name__ == '__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('stage',type=int,choices=range(1,5))
+    cli.add_argument('stage',type=int,choices=range(1,6))
     cli.add_argument('action',choices=['allocate','freeze','run','settle'])
     cli.add_argument('version',nargs='?',default='v1')
     cli.add_argument('ids',nargs='*')

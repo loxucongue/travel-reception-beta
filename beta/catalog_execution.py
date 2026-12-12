@@ -122,6 +122,11 @@ class CatalogExecutor:
         else:
             result = self._write(name, args)
         binding={}
+        if (name=='calculate_dates' and result.get('status')=='success' and
+                result.get('operation') in ('difference','shift') and result.get('inclusive_calendar_days')):
+            from beta.source_reply import calendar_binding
+            binding={'calendar_binding':calendar_binding(db,session)}
+            result={**result,'calendar_record_id':call_id}
         if name=='quote' and 'quote_kind' in result:
             from beta.quote_presentation import pricing_context
             binding={'quote_binding':{'source_revision':session.revision,'pricing_context':pricing_context(db,session)}}
@@ -204,9 +209,16 @@ class CatalogExecutor:
                     cancel(db,pending,reason)
             return {'status':'success', 'claim':claim}
         if name == 'present':
+            if args['kind']!='reply':
+                args.pop('follow_up',None)
+                args.pop('calendar_source_id',None)
+                args.pop('reply_fields',None)
             if args['kind']=='contact_invitation':
                 from beta.communication import present_invitation
                 return present_invitation(db,session,self.snapshot,args['customer_message'],self.origin_job_id)
+            if args['kind']=='reply':
+                from beta.source_reply import present_reply
+                return present_reply(db,session,self.snapshot,service,args,self.origin_job_id)
             args.pop('customer_message','')
             if args['kind']=='quote':
                 from beta.quote_presentation import present_quote

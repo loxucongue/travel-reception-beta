@@ -39,6 +39,7 @@ def test_date_sources_do_not_convert_other_events_into_duration_or_confirmation(
     assert sources['duration']=={'state':'unknown','guest_quote_event_ids':[]}
     assert sources['dates.flight']['guest_quote_event_ids']==['new']
     assert sources['dates.return']['state']=='inferred'
+    assert sources['dates.flight']['guest_words']==['leave around 15th']
     trip['duration']={'state':'declined','evidence':[
         {'source_id':'n','source_kind':'customer_event','quote':'prefer not to say'}]}
     assert timing_sources(trip)['duration']=={'state':'declined','guest_quote_event_ids':['n']}

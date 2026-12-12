@@ -20,6 +20,46 @@ def query(ctx, children=0, id='price'):
     return execute(ctx,'quote',{'product_id':'r','party_size':3,'children':children,'group_type':'shared','query_scope':'reference'},id)
 
 
+def test_sourced_text_and_quote_are_atomic(quoted):
+    entity=quoted[1]['catalog']['entities'][0]
+    entity['start_place']={'value':'林芝 / Nyingchi','state':'known','evidence':entity['evidence']}
+    query(quoted)
+    args=dict(kind='reply',ids=['r'],reply_fields=['start_place','end_place'],quote_source_id='price')
+    assert execute(quoted,'present',args,'missing')['reason']=='missing_route_fact'
+    args.update(reply_fields=['start_place'], follow_up='您想哪個月出發呢？')
+    result=execute(quoted,'present',args,'reply')
+    assert result['turn_complete']
+    assert execute(quoted,'present',args,'again')['already_presented']
+    with quoted[0]() as db:
+        msg=db.get(Record,result['message_id']).payload
+        from beta.source_reply import fare_text
+        assert msg['content'].splitlines()==[fare_text(db.get(Record,result['presentation_id']).payload['quotation'],False),'當地行程起點 林芝 / Nyingchi',args['follow_up']]
+        assert msg['content'].endswith(args['follow_up'])
+        assert msg['source_receipt']['presentation_id']==result['presentation_id']
+        assert 'PRIVATE' not in str(msg)
+        assert len(list(db.scalars(select(Record).where(Record.kind=='presentation'))))==1
+
+
+def test_sourced_reply_does_not_bypass_permissions_or_own_price(quoted):
+    query(quoted)
+    args=dict(kind='reply',ids=['r'],quote_source_id='price')
+    quoted[1]['config']['tools'].remove('quote')
+    assert execute(quoted,'present',args,'blocked')['reason']=='tool_permission_denied'
+    with pytest.raises(ValueError):
+        Present.model_validate({**args,'reply_fields':['internal_price']})
+
+
+def test_simple_fare_preserves_bands_and_guest_language():
+    from beta.source_reply import fare_text
+    row={'currency':'CNY','amount':'10780','unit':'person','party_min':2,'party_max':2,
+         'group_type':'shared','applies_when':{'children':0}}
+    quote={'conditional_offers':[row]}
+    assert '2 位成人拼團，每位 CNY 10780' in fare_text(quote,False)
+    assert '2 adults, shared tour' in fare_text(quote,True)
+    row['applies_when']={}
+    assert '10780' not in fare_text(quote,False)
+
+
 def show(ctx, source='price', id='display', **more):
     return execute(ctx,'present',{'kind':'quote','ids':['r'],'quote_source_id':source,**more},id)
 
