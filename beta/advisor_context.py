@@ -172,7 +172,7 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         remaining -= size
     return {'release_digest': snapshot['digest'], 'as_of': business_date().isoformat(),
         'products': products, 'omitted': omitted,
-        'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Product start/end and days cover local service only. Customer departure, joining, leaving and arriving home are distinct events. A shown option is not a choice. Use quote for current fares. A room supplement depends on its conditions, not party size alone.'}
+        'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Days and endpoints describe the route, not ticket coverage, nights or operating season. Guest departure, joining, leaving and arriving home differ. Shown does not mean chosen. Use quote for fares. Party size alone cannot establish a supplement.'}
 
 
 def guest_focus(data, config, mode):

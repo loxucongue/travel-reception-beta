@@ -133,8 +133,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
                 item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
             item['itinerary_scope'] = {
-                'covers':'Local service between the documented endpoints only.',
-                'outside_scope':['journey to meeting point','travel home','live transport times','leave duration']}
+                'covers':'Itinerary days and endpoints describe the local route. They establish neither '
+                         'ticket inclusion nor exclusion, overnight count, operating season or return home.',
+                'fare_evidence_in_view':sorted({f['key'] for f in item.get('facts', [])
+                                                if f.get('key') in ('included','excluded')}),
+                'fare_scope':'Check explicit terms for the item asked about. Missing evidence leaves it open.'}
             days=item.get('itinerary',{}).get('days',[])
             sequence=item.get('itinerary',{}).get('overnight_sequence',{})
             if sequence.get('reason')=='overnight_span_unconfirmed':

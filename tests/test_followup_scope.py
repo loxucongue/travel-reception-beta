@@ -163,3 +163,73 @@ def test_scheduled_search_limits_the_provider_projection_and_preserves_audit(tmp
         assert 'other_destination_index' not in trace.payload['result']
         assert not db.get(Job,job_id).result['sent']
         assert len(list(db.scalars(select(Record).where(Record.owner==sid,Record.kind=='message'))))==1
+
+
+def test_received_file_metadata_and_open_promises_require_session_evidence(context):
+    from beta.consultation import work_context
+    from beta.db import put
+    factory,snapshot=context
+    snapshot['config']['provider']='unconfigured'
+    with factory() as db:
+        session=db.get(Record,'session')
+        put(db,'message',dict(role='user',content='The picture was a landmark.'),owner='session')
+        put(db,'guest_image',dict(message_id='foreign',review='contact'),owner='other')
+        put(db,'deliverable',dict(source_id='other-message',excerpt='Different guest',
+            status='pending',channel='here'),owner='other')
+        assert work_context(db,session)==dict(guest_attachments=[],image_review_pending=False,
+                                               unfinished_help=[])
+        image=put(db,'guest_image',dict(message_id='photo',review='pending',sha256='private'),owner='session')
+        session.payload={**session.payload,'unreviewed_images':[image.id]}
+        db.commit()
+        view=work_context(db,session)
+        assert view['image_review_pending']
+        assert view['guest_attachments']==[dict(event_id='photo',review='pending')]
+    execute(context,'present',dict(kind='consultation',customer_message='Would a check help?'),'offer')
+    with factory() as db:
+        assert not work_context(db,db.get(Record,'session'))['unfinished_help']
+    promise='I will check the tipping policy and reply here.'
+    args=dict(kind='consultation',customer_message=promise,commitment={'excerpt':promise,'channel':'here'})
+    sent=execute(context,'present',args,'confirm')
+    assert execute(context,'present',args,'confirm')==sent
+    with factory() as db:
+        assert work_context(db,db.get(Record,'session'))['unfinished_help']==[
+            dict(status='pending',channel='here',source_id=sent['message_id'],excerpt=promise)]
+
+
+def test_endpoint_and_day_count_do_not_set_transport_or_overnight_terms():
+    raw=dict(status='success',items=[dict(kind='route',id='r',facts=[
+        dict(key='service',value='Starts at the airport')]),
+        dict(kind='route',id='s',facts=[dict(key='excluded',value='Lunch')])])
+    before=deepcopy(raw)
+    first,second=model_tool_result('read_catalog',{},raw)['items']
+    assert first['itinerary_scope']['fare_evidence_in_view']==[]
+    assert second['itinerary_scope']['fare_evidence_in_view']==['excluded']
+    assert all('outside_scope' not in i['itinerary_scope'] for i in [first,second])
+    assert raw==before
+
+
+def test_discovery_carries_only_public_and_applicable_service_context():
+    from beta.catalog_service import CatalogService
+
+    def fact(fid, key, **fields):
+        return dict(id=fid, key=key, value=fid, status='approved',
+                    evidence=[dict(source_id='guide',source_kind='business_document')],
+                    **fields)
+
+    faq=entity('faq','knowledge',facts=[
+        fact('origin','product_scope',audience='customer'),
+        fact('party','source_service_scope',audience='customer',scope={'service_modes':['private']}),
+        fact('cost','source_service_scope',audience='internal'),
+        fact('terms','reviewed_reference',audience='customer',qualifier_fact_ids=['origin','party'])])
+    for mode in ['private','shared']:
+        service=CatalogService(Catalog(entities=[faq]),mode=mode)
+        match=service.search('faq',['knowledge'],[],{}, {})['matches'][0]
+        conditions=match['planning_conditions']
+        assert [v['id'] for v in conditions['product_scope']]==['origin']
+        facts=service.read(['faq'],['reviewed_reference'])['items'][0]['facts']
+        if mode=='private':
+            assert [v['id'] for v in conditions['source_service_scope']]==['party']
+            assert {f['id'] for f in facts[0]['qualifying_facts']}=={'origin','party'}
+        else:
+            assert 'source_service_scope' not in conditions
+            assert not facts

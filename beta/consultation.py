@@ -143,7 +143,11 @@ def work_context(db, session):
     tasks=[{k:r.payload[k] for k in ('source_id','excerpt','channel','status')} for r in rows(db,session.id,'deliverable')
            if r.payload['status'] not in ('done','cancelled')]
     files=[{'event_id':r.payload['message_id'],'review':r.payload['review']} for r in rows(db,session.id,'guest_image')]
-    result={}
+    # Empty evidence must be explicit. A guest may mention a photo that never
+    # reached the channel, or a previous reply may have offered a check.
+    result={'guest_attachments': files[:3],
+            'image_review_pending': bool(session.payload.get('unreviewed_images')),
+            'unfinished_help': tasks}
     displayed=[]
     visible=select(Record).where(Record.owner==session.id,Record.kind=='presentation',
         Record.payload['release_id'].as_string()==session.payload['release_id'],
@@ -164,11 +168,6 @@ def work_context(db, session):
         result['recent_visible_topics']=displayed
     if session.payload.get('verified_contact'):
         result['contact_review']={k:session.payload['verified_contact'][k] for k in ('status','source_id','rehearsal_only')}
-    if tasks:
-        result['unfinished_help']=tasks
-    if files:
-        result['guest_attachments']=files[:3]
-        result['image_review_pending']=bool(session.payload.get('unreviewed_images'))
     return result
 
 

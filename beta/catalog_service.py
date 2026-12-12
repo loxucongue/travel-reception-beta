@@ -183,7 +183,8 @@ class CatalogService:
                             'matched_query_words':sorted(w for w in words if w in headings or w in summary or w in body),
                             'destination_ids':entity['destination_ids'],
                             'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
-                                for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope')},
+                                for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope','source_service_scope')
+                                if key != 'source_service_scope' or facts.get(key)},
                             'related_routes':self.related_routes(entity['id']),
                             'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|schedule_dimensions(entity)), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
