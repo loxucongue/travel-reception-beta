@@ -635,7 +635,8 @@ class CatalogService:
             if item.kind=='fact':
                 fact=facts.get(item.reference_id)
                 if not fact:missing.append(item.id);continue
-                items.append({'id':item.id,'kind':'text','value':fact['value'],'evidence':fact['evidence'],
+                items.append({'id':item.id,'kind':'text','fact_key':fact['key'],'fact_id':fact['id'],
+                              'value':fact['value'],'evidence':fact['evidence'],
                               **({'qualifying_facts':fact['qualifying_facts']} if fact.get('qualifying_facts') else {})})
             else:
                 if item.reference_id not in product['material_ids']:missing.append(item.id);continue

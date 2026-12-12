@@ -177,7 +177,26 @@ async def run(args):
                 db.commit()
             print(data['failure'], flush=True); return
     data['customer_tape_complete'] = sum('input' in t for t in data['dialogue']) == len(case['turns'])
+    from beta.replay_timing import observe_tail, timing_audit
+    data['timing_audit'] = timing_audit(data['dialogue'], case.get('timeline') or ())
     if data['customer_tape_complete']:
+        if getattr(args, 'observe_silence', False) and 'tail' not in data:
+            data['pending'] = {'stage': 'silence_observation'}
+            write(output_path, data)
+            try:
+                active['turn'] = 'silence'
+                data['tail'] = await observe_tail(sessions, parent_id, checkpoint, sid, data['dialogue'], provider)
+                data.pop('pending')
+            except Exception as exc:
+                data['failure'] = type(exc).__name__ + ': ' + str(exc)[:180]
+                with sessions() as db:
+                    pause_replay(db, data)
+                    db.commit()
+                raise
+            finally:
+                with sessions() as db:
+                    data['spent_and_reserved_cny'] = db.get(Record, 'model-budget').payload['reserved_cny']
+                write(output_path, data)
         with sessions() as db:
             parent = db.get(Job, parent_id); parent.status = 'completed'; db.commit()
     write(output_path, data)
@@ -217,6 +236,7 @@ if __name__ == '__main__':
     parser.add_argument('--arm', choices=['A', 'B'], default='B')
     parser.add_argument('--repeat', type=int, default=1)
     parser.add_argument('--turns', type=int, default=1)
+    parser.add_argument('--observe-silence', action='store_true', help='Run scheduled work after final input within the same budget')
     args = parser.parse_args()
     if args.action == 'init': initialize()
     elif args.action == 'settle': settle()

@@ -1,0 +1,108 @@
+"""Read-only probes over one catalog snapshot. Never record a simulated sale."""
+from collections import Counter
+from datetime import date
+from hashlib import sha256
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from beta.catalog_service import CatalogService
+from beta.scoped_rules import permission_denied
+from beta.source_reply import approved_coverage
+
+
+class Probe(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    mode: str
+    language: Literal['zh', 'en']
+    as_of: date
+    departure: date | None = None
+    party: int = Field(default=2, ge=1, le=100)
+    children: int = Field(default=0, ge=0, le=100)
+    group: Literal['shared','private','custom'] = 'shared'
+
+    @model_validator(mode='after')
+    def check(self):
+        if self.children > self.party:
+            raise ValueError('Children exceed party size')
+        if self.departure and self.departure < self.as_of:
+            raise ValueError('Departure precedes business day')
+        return self
+
+
+def valid_blob(root, key):
+    path = (root / key).resolve()
+    if not path.is_relative_to(root) or not path.is_file():
+        return False
+    digest = sha256()
+    try:
+        with path.open('rb') as source:
+            for block in iter(lambda: source.read(1024 * 1024), b''):
+                digest.update(block)
+    except OSError:
+        return False
+    return digest.hexdigest() == key
+
+
+def inspect_catalog(snapshot, probe, blob_root):
+    cfg, mode = snapshot['config'], probe.mode
+    if mode not in cfg['modes']:
+        raise ValueError('Unknown mode')
+    svc = CatalogService(snapshot['catalog'], probe.as_of, mode)
+    blobs = {m.id:m.sha256 for m in svc.catalog.materials}
+    checked = {}
+    def exists(mid):
+        key = blobs[mid]
+        if key not in checked:
+            checked[key] = valid_blob(Path(blob_root).resolve(),key)
+        return checked[key]
+
+    rows = []
+    for item in svc.catalog.entities:
+        if item.kind != 'route':
+            continue
+        rid = item.id
+        def allowed(name):
+            return name in cfg['tools'] and not permission_denied(snapshot,name,[rid],mode)
+        route = svc.entities.get(rid)
+        row = {'id':rid, 'name':item.names.get(probe.language) or next(iter(item.names.values()),rid),
+               'status':item.status, 'effect':'unverified'}
+        rows.append(row)
+        if not route:
+            row['unavailable'] = True
+            continue
+        packages = [x for x in svc.catalog.introductions if x.product_id == rid and x.status=='approved']
+        eligible = [x for x in packages if not x.service_modes or mode in x.service_modes]
+        show = allowed('present')
+        intro = svc.introduce([rid]) if show else {}
+        items = intro.get('items',[])
+        shown = {i['material_id'] for i in items if i['kind']=='material'}
+        missing = sorted(mid for mid in shown if not exists(mid))
+        reason = ('disabled' if not show else 'no_package' if not packages else 'scope' if not eligible
+                  else 'conflict' if len(eligible)>1 else 'unavailable_item' if intro['status']!='success'
+                  else 'missing_blob' if missing else 'available')
+        facts = route['facts'] if allowed('read_catalog') else []
+        keys = Counter(f['key'] for f in facts)
+        sale = cfg['modes'][mode]
+        coverage = approved_coverage(cfg,mode,route,probe.language) if show else {}
+        quote = {}
+        if probe.departure and allowed('quote'):
+            quote = svc.quote(rid,probe.departure.isoformat(),probe.party,probe.children,probe.group)
+        fares = Counter(p.kind for p in svc.catalog.prices if p.id in route['offer_ids']
+                        and p.product_id==rid and p.audience=='customer')
+        row.update(
+            intro=reason, items=items, missing=missing, shown_images=len(shown),
+            package_modes=[p.service_modes for p in packages],
+            public_facts=len(facts), topics=sorted(keys), themes=route.get('themes',[]) if facts else [],
+            materials=len(route['material_ids']) if show else 0,
+            other_materials=len(set(route['material_ids'])-shown) if show else 0,
+            coverage=sorted(coverage), fees={k:keys[k] for k in ('included','excluded')},
+            quote_enabled=allowed('quote'), fares=dict(fares),
+            quote_status=quote.get('status'),quote_kind=quote.get('quote_kind'),
+            offer_count=len(quote.get('offers',[])), reference_count=len(quote.get('references',[])),
+            scheduled=allowed('schedule_followup'), silence=cfg['policy'].get('silence_evaluation_enabled',False),
+            invites=sale['proactive_contact'] and show, handoff=allowed('handoff'),
+            read_enabled=allowed('read_catalog'), search_enabled=allowed('search_catalog'))
+    return {'rows':rows,'digest':snapshot['digest'],'probe':probe.model_dump(mode='json'),
+            'scope':'configuration_only','checked_blobs':len(checked)}

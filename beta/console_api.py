@@ -15,6 +15,7 @@ from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 
 from beta.catalog import Catalog
+from beta.readiness import Probe, inspect_catalog
 from beta.catalog_release import compile_catalog_release
 from beta.config import digest
 from beta.db import Record, now, public, put
@@ -267,6 +268,34 @@ def install(app, user, db_session):
                 issues.append({**ref, **decision, 'changes': [{'id': c.id, 'status': c.payload['status'],
                                 'item_id': c.payload['item_id']} for c in linked]})
         return {**public(r), 'confirmations': confirmations, 'drafts': drafts, 'manifests': manifests, 'issues': issues}
+
+    @app.get('/api/console/catalogs/{id}/versions')
+    def versions(id: str, actor=Depends(user), db=Depends(db_session)):
+        staff(actor)
+        record(db,id,'catalog')
+        result=[]
+        for r in db.scalars(select(Record).where(Record.kind.in_(['draft','release'])).order_by(Record.created_at.desc())):
+            cfg=r.payload if r.kind=='draft' else r.payload.get('config',{})
+            if cfg.get('catalog_id')==id:
+                result.append({'id':r.id,'kind':r.kind,'name':cfg.get('name'),'modes':{
+                    key:mode.get('name',key) for key,mode in cfg['modes'].items()}})
+        return result
+
+    @app.post('/api/console/catalogs/{id}/readiness/{version}')
+    def readiness(id: str, version: str, body: Probe, actor=Depends(user), db=Depends(db_session)):
+        staff(actor)
+        catalog=record(db,id,'catalog')
+        v=db.get(Record,version)
+        if not v or v.kind not in ('draft','release'):
+            raise HTTPException(404)
+        cfg=v.payload if v.kind=='draft' else v.payload['config']
+        if cfg.get('catalog_id')!=id or body.mode not in cfg['modes']:
+            raise HTTPException(422,'当前版本与目录或模式不符')
+        try:
+            snapshot=compile_catalog_release(cfg,catalog.payload,trial=True) if v.kind=='draft' else v.payload
+            return inspect_catalog(snapshot,body,os.environ.get('BETA_BLOB_ROOT','data/blobs'))
+        except ValueError as exc:
+            raise HTTPException(422,'目录校验未通过，请检查模式、产品范围及引用') from exc
 
     @app.get('/api/console/sources/{manifest_id}')
     def sources(manifest_id: str, actor=Depends(user), db=Depends(db_session)):

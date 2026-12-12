@@ -169,7 +169,7 @@ async def execute(args,folder,url):
     pool = asyncio.Semaphore(2)
     async def run(case,turn,repeat):
         async with pool:
-            job = SimpleNamespace(case=case, turn=turn, turns=100, arm='D' if turn else 'B',repeat=repeat)
+            job = SimpleNamespace(case=case, turn=turn, turns=100, observe_silence=getattr(args,'observe_silence',False), arm='D' if turn else 'B',repeat=repeat)
             if turn:
                 await trial.node(job,batch_ceiling=CAPS[args.stage-1])
             else:
@@ -196,6 +196,7 @@ if __name__ == '__main__':
     cli.add_argument('version',nargs='?',default='v1')
     cli.add_argument('ids',nargs='*')
     cli.add_argument('--repeat',type=int,nargs='+',default=[1])
+    cli.add_argument('--observe-silence', action='store_true', help='Observe scheduled work through the customer window on new continuous runs')
     group=cli.add_mutually_exclusive_group()
     group.add_argument('--continuity',action='store_true')
     group.add_argument('--guest',action='store_true')
