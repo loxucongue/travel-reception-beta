@@ -55,15 +55,24 @@ def overnight_sequence(days, duration):
             unknown.append(day['day'])
             label = None
         labels.append(label)
-    changes, same = [], []
-    for day, (previous, current) in enumerate(zip(labels, labels[1:]), 2):
-        if previous is None or current is None:
+    changes, stays = [], []
+    start = 1
+    for night, current in enumerate(labels, 1):
+        if night == 1:
             continue
-        (same if previous == current else changes).append(day)
+        previous = labels[night-2]
+        if current is not None and previous == current:
+            if night == start + 1:
+                stays.append({'first_night': start})
+            stays[-1].update(last_night=night, nights=night-start+1)
+            continue
+        if previous is not None and current is not None:
+            changes.append(night)
+        start = night
     return {
         'status': 'insufficient_data' if unknown else 'success',
         'unknown_overnight_after_days': unknown,
-        'same_label_as_previous_night_on_days': same,
+        'consecutive_reference_stays': stays,
         'different_label_from_previous_night_on_days': changes,
         'reference_label_changes': None if unknown else len(changes),
         'scope': 'Adjacent exact labels in this reference itinerary. Labels may denote cities, not hotels. '
@@ -243,6 +252,18 @@ class CatalogService:
                 item['reload_omitted']={'tool':'read_catalog','ids':[id],'dimensions':omitted}
             if schedule_dimensions(entity) and ('itinerary' in dimensions or not dimensions and detail_level=='complete'):
                 item['itinerary']=self.itinerary(id)
+            if 'route_outline' in dimensions and 'itinerary' not in dimensions and entity['kind']=='route':
+                # The outline is selective. Compare stops against the same product's
+                # public daily activities, without loading hotel or financial data.
+                schedule = self.itinerary(id)
+                item['outline_scope'] = {
+                    'meaning':'Unlisted stops are unknown. Use this product’s daily activity evidence '
+                              'when comparing stops. The order of a summary does not establish a day number.',
+                    'daily_activities':[
+                        {'day':day['day'],'module_id':day['module_id'],'activities':day['activities']}
+                        for day in schedule['days'] if day['activities']],
+                    'schedule_state':schedule['state'],
+                }
             if departure is not None:
                 from beta.operating_dates import check_operating_date
                 item['departure_check']=check_operating_date(item['operating_conditions'],departure)

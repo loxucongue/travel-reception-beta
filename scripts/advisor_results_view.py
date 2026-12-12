@@ -23,13 +23,14 @@ textarea{width:100%;margin-top:10px}footer{padding:18px 0;color:#496a65}#counter
 </style>
 <header><div><small>CHINA2GO　/　内部演练　/　2026.12.13</small>
 <h1>客户说完这句话，顾问怎么接？</h1>脱敏回放和独立测试题分别展示。只在本地演练，未向客户发送。</div></header>
-<main><nav><select id="filter" aria-label="样本类型"><option value="">全部样本</option>
+<main><aside>先选版本查看结果。「住宿直出」是 40 组完整测试及 12 次重复测试。「历史来源分离」只复查选定问题，不能与前版拼成通过率。复核时请对照整段对话及适用产品。</aside><nav><select id="filter" aria-label="样本类型"><option value="">全部样本</option>
 <option>历史连续</option><option>历史节点</option><option>编写场景</option><option>保留场景</option></select>
 <select id="version" aria-label="测试版本"><option value="">全部版本</option></select>
 <select id="grade" aria-label="开发复核"><option value="">全部结果</option><option>需优先查看</option><option>不可接受</option><option>明显影响接待</option><option>可用但可润色</option><option>可用</option><option>未分级</option></select>
 <input id="query" type="search" placeholder="搜索编号、回复或顾虑" aria-label="搜索">
 <button type="button" id="save">导出本次复核</button></nav>
-<p class="muted" id="counter"></p>
+<p class="muted" id="counter" aria-live="polite"></p>
+<label><input type="checkbox" id="blind" style="min-width:auto"> 独立复核时隐藏开发评价</label>
 <p class="muted">历史节点沿用当时的上文。连续回放沿用客户发言顺序，回复由本轮系统重新生成，后一句可能接的是原顾问的话。定时跟进按模拟时钟执行。图文展示记录列出数量及可取得的推荐理由，未嵌入原图。“需优先查看”汇集执行异常、明显影响接待或不可接受的记录。开发复核仅供参考，未分级不表示通过。评分只在本页保留，请在关闭前导出。</p>"""
 
 END = """<footer>内部评审资料，请勿转发。没有留下联系方式不自动判为失败。</footer></main>
@@ -40,15 +41,17 @@ for(const v of new Set(rows.map(row=>row.dataset.version)))version.add(new Optio
 const focus=row=>row.dataset.fault==='1'||['不可接受','明显影响接待'].includes(row.dataset.grade);
 function update(){
 const seen=new Set();let shown=0;
+const blind=document.querySelector('#blind').checked;grade.disabled=blind;
 for(const row of rows){
 const mismatch=grade.value==='需优先查看'?!focus(row):grade.value&&grade.value!==row.dataset.grade;
-row.hidden=!!(mismatch||(version.value&&version.value!==row.dataset.version)||
+row.querySelectorAll('.review').forEach(el=>{el.hidden=blind});
+row.hidden=!!((!blind&&mismatch)||(version.value&&version.value!==row.dataset.version)||
  (f.value&&row.dataset.type!==f.value)||!row.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
 if(!row.hidden){seen.add(row.dataset.id);shown++}}
 document.querySelector('#counter').textContent='显示 '+shown+' 份记录，涉及 '+seen.size+' 个会话或场景编号。重复运行单列。'}
-q.oninput=f.onchange=version.onchange=grade.onchange=update;update();
+q.oninput=f.onchange=version.onchange=grade.onchange=document.querySelector('#blind').onchange=update;update();
 document.querySelector('#save').onclick=()=>{
-const data=rows.map(r=>({key:r.dataset.key,quality:r.querySelector('select').value,note:r.querySelector('textarea').value})).filter(r=>r.quality||r.note);
+const data=rows.map(r=>({key:r.dataset.key,quality:r.querySelector('select').value,version:r.dataset.version,note:r.querySelector('textarea').value})).filter(r=>r.quality||r.note);
 const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
 link.download='顾问接待复核.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
 </script></html>"""
@@ -104,7 +107,7 @@ def record(path,manifest,notes):
         faults=audit(r,manifest)['faults']
     key=path.relative_to(BASE).as_posix()
     caption=manifest['digest'][:8]
-    names = {'initial':'起始版','methods':'顾问方法','focused':'产品条件','service':'逐晚核对','delivery':'住宿直出'}
+    names = {'initial':'起始版','methods':'顾问方法','focused':'产品条件','service':'逐晚核对','delivery':'住宿直出','outcomes':'历史来源分离'}
     version = names.get(path.parents[1].name, '对照') + ' · ' + caption
     detail=''.join(turn(t) for t in rows)
     if not fixed:
@@ -126,11 +129,11 @@ def record(path,manifest,notes):
     if grade not in ('可用','可用但可润色','明显影响接待','不可接受'):
         grade='未分级'
     if note:
-        detail='<aside>开发复核　'+escape(note)+'</aside>'+detail
+        detail='<aside class="review">开发复核　'+escape(note)+'</aside>'+detail
     if faults:
-        detail='<aside>执行记录待核查</aside>'+detail
+        detail='<aside class="review">执行记录待核查</aside>'+detail
     return f"""<details data-type="{kind}" data-version="{escape(version)}" data-grade="{grade}" data-fault="{int(bool(faults))}" data-id="{cid}" data-key="{escape(key)}">
-<summary>#{cid}　{kind} · {title}<small>{escape(version)}　·　{grade}</small></summary>
+<summary>#{cid}　{kind} · {title}<small>{escape(version)}<span class="review">　·　{grade}</span></small></summary>
 <section>{detail}<select aria-label="整段评价"><option value="">选择整段评价</option><option>可用</option><option>可用但可润色</option><option>明显影响接待</option><option>不可接受</option></select>
 <textarea aria-label="复核意见" placeholder="哪一步最有帮助，哪里需要调整？请勿填写联系方式"></textarea></section></details>"""
 

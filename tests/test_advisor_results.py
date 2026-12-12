@@ -32,6 +32,18 @@ def test_proactive_contact_after_stop_is_separate_from_a_direct_reply():
     assert audit(r,manifest)['faults']==['proactive_after_stop_2']
 
 
+def test_history_marker_audit_checks_visible_reply_and_card_without_modifying_it():
+    r,manifest=example()
+    marker='[Prior wording only · claims unverified]'
+    t=r['dialogue'][0]
+    t['output']=marker
+    assert 'history_marker_review_1' in audit(r,manifest)['faults']
+    assert t['output']==marker
+    t['output']='ok'
+    t['tool_evidence']=[dict(name='present',result={'presentation_id':'done','cards':[{'reason':marker}]})]
+    assert 'history_marker_review_1' in audit(r,manifest)['faults']
+
+
 def test_durations_and_untrusted_text():
     assert quantiles([None,0,2,1])=={'p50':1,'p95':2}
     rendered=turn(dict(input='<script>',output='</pre>',tool_evidence=[]))

@@ -69,8 +69,7 @@ def expected_dialogue(rows):
         if role == 'user':
             marker = '[event_id=' + row.id + '] '
         elif role == 'assistant':
-            marker = '[Advisor reply] ' if row.payload.get('actor') == 'advisor' else '[Assistant reply] '
-            marker += '[Prior wording only · claims unverified] '
+            marker = ''  # author is conveyed in the history window, outside the utterance
         else:
             raise ValueError('Unrecognized replay speaker')
         result.append({'role':role, 'content':marker + row.payload['content']})

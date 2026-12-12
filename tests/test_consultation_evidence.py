@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from beta.advisor_context import history_message, timing_sources
+from beta.advisor_context import history_message, timing_sources, reply_origins
 from scripts.replay_integrity import assert_wire_prefix, expected_dialogue
 
 
@@ -17,14 +17,14 @@ def test_history_source_framing_is_reversible_and_order_checked():
     before = deepcopy(rows)
     messages = [history_message(row) for row in rows]
     assert messages[0]['content']=='[event_id=0] Between the 15th and 20th'
-    assert messages[1]['content'].startswith('[Assistant reply]')
-    assert messages[2]['content'].startswith('[Advisor reply]')
-    assert all('claims unverified' in m['content'] for m in messages[1:3])
+    assert messages[1]['content']==rows[1].payload['content']
+    assert messages[2]['content']==rows[2].payload['content']
+    assert reply_origins(rows)==[{'position':2,'source':'assistant'},{'position':3,'source':'advisor'}]
     assert all(m['content'].endswith(r.payload['content']) for m,r in zip(messages,rows))
     assert rows==before
     body={'messages':[{'role':'system','content':'policy'},*messages]}
     assert_wire_prefix(body,expected_dialogue(rows))
-    messages[1]['content']=rows[1].payload['content']
+    messages[1]['content']='[Assistant reply] '+rows[1].payload['content']
     with pytest.raises(ValueError):
         assert_wire_prefix(body,expected_dialogue(rows))
 

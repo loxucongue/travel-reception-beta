@@ -17,7 +17,7 @@ from beta.evidence_projection import compact_evidence, reference_configured_rule
 from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
 from beta.presentation_context import model_tool_result
-from beta.advisor_context import prepare_advisor_context, conversation_focus, history_message, candidate_boundaries
+from beta.advisor_context import prepare_advisor_context, conversation_focus, history_message, reply_origins, candidate_boundaries
 from beta.chat_quality import CHAT_DELIVERY
 from beta.communication import invitation_context
 from beta.consultation import focus_questions, work_context, record_reply
@@ -230,6 +230,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context['history_window']={
             'total_messages':len(history),'visible_messages':min(40,len(history)),
             'older_messages':max(0,len(history)-40),
+            'prior_replies_by_message_position':reply_origins(history[-40:]),
+            'reply_scope':'Positions count from 1 in this window. Both advisor and assistant messages only record what was said. Verify product claims independently.',
             'first_visible_event_id':history[-40:][0].id if history else None,
             'scope':'Recent original messages plus a secondary customer-only summary. Omitted history is not proof that something never happened. Use read_history when earlier statements or invitations matter; assistant history is not product evidence.'}
         # Persist the actual decision boundary before any model-authored changes.

@@ -50,7 +50,8 @@ def test_same_agent_can_continue_or_wait_without_recounting_as_proactive(env,ans
             event=json.loads(messages[-1]['content'])
             assert event['origin']=='authenticated_operator' and not event['customer_message']
             assert 'advisor_collaboration' in system
-            assert '[Advisor reply]' in messages[-2]['content']
+            assert messages[-2]['role']=='assistant' and '[Advisor reply]' not in messages[-2]['content']
+            assert 'prior_replies_by_message_position' in system and 'advisor' in system
             assert 'update_trip' in {t['function']['name'] for t in tools}
             if answer:yield {'type':'text','text':'The remaining point is the itinerary; here is how we can discuss it.'}
             else:yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"Advisor already covered the current question"}'}

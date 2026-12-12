@@ -37,6 +37,14 @@ def audit(r, manifest):
             faults.append(f'check_execution_{num}')
         if any(c.get('returned_model') not in (None,'deepseek-flash') for c in m.get('model_calls', [])):
             faults.append('model_changed')
+        visible=[t.get('output') or '']
+        for tool in t.get('tool_evidence',[]):
+            result=tool['result']
+            if tool['name']=='present' and result.get('presentation_id'):
+                visible.extend(c.get('reason') or '' for c in result.get('cards',[]))
+        markers=('[Prior wording only · claims unverified]','[Assistant reply]','[Advisor reply]','[event_id=')
+        if any(marker in message for marker in markers for message in visible):
+            faults.append(f'history_marker_review_{num}')
         if stop and 'input' not in t and t.get('output'):
             faults.append(f'proactive_after_stop_{num}')
         permission = t.get('communication',{}).get('proactive_permission',{})

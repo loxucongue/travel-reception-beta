@@ -18,12 +18,15 @@ def history_message(row):
     role = row.payload['role']
     if role == 'user':
         prefix = f'[event_id={row.id}] '
-    elif role == 'assistant':
-        author = 'Advisor' if row.payload.get('actor') == 'advisor' else 'Assistant'
-        prefix = f'[{author} reply] [Prior wording only · claims unverified] '
     else:
         prefix = ''
     return {'role': role, 'content': prefix + row.payload['content']}
+
+
+def reply_origins(rows):
+    """Keep attribution out of the assistant utterances the model may imitate."""
+    return [{'position':index, 'source':'advisor' if row.payload.get('actor')=='advisor' else 'assistant'}
+            for index,row in enumerate(rows,1) if row.payload['role']=='assistant']
 
 
 def timing_sources(trip):

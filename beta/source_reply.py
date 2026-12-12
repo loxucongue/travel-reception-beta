@@ -62,7 +62,13 @@ def stay_text(sequence, en):
     changes = sequence.get('reference_label_changes')
     if changes is None:
         return None
-    return (f'The overnight locations listed in the sample itinerary change {changes} time'
+    spans=sequence.get('consecutive_reference_stays',[])
+    intervals=', '.join(f"{row['first_night']}–{row['last_night']}" for row in spans)
+    same=''
+    if intervals:
+        same=(f'Consecutive nights at the same listed location: {intervals}. '
+              if en else f'參考行程中，第 {intervals} 晚連續列在同一住宿地點。')
+    return same + (f'The overnight locations listed in the sample itinerary change {changes} time'
             + ('s' if changes != 1 else '') + '. The actual hotels and number of moves still need confirmation.'
             if en else f'逐晚對照參考行程，住宿地點的名稱有 {changes} 次變化。實際飯店和要搬幾次行李，還要再確認。')
 

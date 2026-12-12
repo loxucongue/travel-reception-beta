@@ -74,7 +74,8 @@ def test_due_grant_allows_one_limited_turn_and_keeps_human_owner(env,outcome):
             names={t['function']['name'] for t in tools}
             assert not {'schedule_followup','update_trip','revise_plan','update_communication'}&names
             assert 'one_light_followup_only' in system
-            assert any('[Advisor reply]' in m['content'] for m in messages)
+            assert any(m['role']=='assistant' and '[Advisor reply]' not in m['content'] for m in messages)
+            assert 'prior_replies_by_message_position' in system and 'advisor' in system
             if outcome=='wait':yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"Advisor is still checking; no useful followup"}'}
             else:yield {'type':'text','text':'You can continue discussing the details with your advisor here.'}
     with frozen_business_time(DUE):
@@ -157,7 +158,8 @@ def test_annotation_replays_advisor_permission_not_full_reception(env,monkeypatc
         async def stream(self,system,messages,tools,*args):
             if system.startswith('评估接待演练'):yield verdict();return
             assert 'one_light_followup_only' in system
-            assert any('[Advisor reply]' in m['content'] for m in messages)
+            assert any(m['role']=='assistant' and '[Advisor reply]' not in m['content'] for m in messages)
+            assert 'prior_replies_by_message_position' in system and 'advisor' in system
             assert 'update_trip' not in {t['function']['name'] for t in tools}
             yield {'type':'text','text':'Your advisor can continue helping with that arrangement.'}
     with frozen_business_time(DUE):asyncio.run(reception(env[1],jid,Model))
