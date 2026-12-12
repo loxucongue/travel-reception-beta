@@ -114,10 +114,24 @@ def prior_display(db,session,result):
     proposed=display_keys(result.get('cards',[]))
     if not proposed:
         return False
+    seen_media=set()
     for row in rows(db,session.id,'presentation'):
-        if row.payload.get('release_id')==session.payload['release_id'] and proposed==display_keys(row.payload.get('cards',[])):
+        shown=row.payload
+        if shown.get('release_id')!=session.payload['release_id']:
+            continue
+        cards=display_keys(shown.get('cards',[]))
+        # Only the actually shown slice of a package contributes. New
+        # dimensions, new material and other products stay available.
+        if shown.get('kind')=='introduction':
+            seen_media.update((shown.get('product_id'),i['material_id'])
+                              for i in shown.get('items',[]) if i.get('material_id'))
+        for product,media,_ in cards:
+            seen_media.update((product,mid) for mid in media)
+        proposed.difference_update(cards)
+        if not proposed:
             return True
-    return False
+    return all(media and not dimensions and all((product,mid) in seen_media for mid in media)
+               for product,media,dimensions in proposed)
 
 
 def work_context(db, session):

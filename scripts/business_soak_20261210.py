@@ -6,6 +6,8 @@ from sqlalchemy import create_engine,select,func
 from sqlalchemy.orm import sessionmaker
 from beta.db import Base,Record,Job,put,uid
 from beta.domain import TripNeeds
+from beta.customer_events import receive_customer
+from beta.business_clock import business_now
 from beta.catalog_release import compile_catalog_release,default_configuration
 from beta.catalog_runtime import reception
 from scripts.lifecycle_catalog import lifecycle_catalog
@@ -30,13 +32,16 @@ class ProbeProvider:
         else:yield {'type':'text','text':'Local scheduler probe completed; this is not a model-quality result.'}
 
 
-async def run(seconds):
+async def run(seconds, candidate=None):
     os.environ['PAID_MODELS_ENABLED']='false'
-    run_id=uid();path=Path('private/business-quality-20261210')/('soak-'+run_id+'.db')
+    root=Path('private/business-quality-20261210')
+    source=Path(candidate) if candidate else root/'candidate-v2'
+    run_id=uid();path=(source if candidate else root)/('soak-'+run_id+'.db')
+    print(path, flush=True)
     if path.exists():raise ValueError('Fresh isolated database required')
     engine=create_engine('sqlite:///'+str(path),connect_args={'check_same_thread':False,'timeout':20})
     Base.metadata.create_all(engine);sessions=sessionmaker(engine,expire_on_commit=False)
-    graph=json.loads(Path('private/business-quality-20261210/candidate-v2/catalog.json').read_text('utf8'));cfg=json.loads(Path('private/business-quality-20261210/candidate-v2/configuration.json').read_text('utf8'));cfg['provider']='deterministic-local'
+    graph=json.loads((source/'catalog.json').read_text('utf8'));cfg=json.loads((source/'configuration.json').read_text('utf8'));cfg['provider']='deterministic-local'
     snapshot=compile_catalog_release(cfg,graph,trial=True)
     ids=[]
     with sessions() as db:
@@ -57,8 +62,8 @@ async def run(seconds):
         while time.monotonic()<deadline-20:
             begin=time.monotonic()
             with sessions() as db:
-                s=db.get(Record,sid);s.revision+=1
-                m=put(db,'message',{'role':'user','content':'Local probe '+str(index),'revision':s.revision},owner=sid)
+                s=db.get(Record,sid)
+                m=receive_customer(db,s,'Local probe '+str(index),business_now().isoformat())
                 j=Job(kind='reception',owner=sid,dedup_key=uid(),payload={'revision':s.revision,'message_id':m.id})
                 db.add(j);db.commit();jid=j.id
             while True:
@@ -66,10 +71,11 @@ async def run(seconds):
                 with sessions() as db:
                     j=db.get(Job,jid)
                     if j.status not in ('queued','running'):
-                        results.append({'job_id':jid,'status':j.status,'error':j.error,'seconds':time.monotonic()-begin});break
+                        results.append({'job_id':jid,'status':j.status,'error':j.error,'seconds':time.monotonic()-begin,'first':j.result.get('first_effective_seconds'),'calls':j.result.get('model_calls')});break
                 if time.monotonic()-begin>120:raise TimeoutError('Probe job did not drain')
             index+=1
-            await asyncio.sleep(max(0,12-(time.monotonic()-begin)))
+            interval = 12 if not candidate or index % 4 else 32
+            await asyncio.sleep(max(0,min(interval-(time.monotonic()-begin),deadline-time.monotonic())))
     async def observe():
         import psutil
         process=psutil.Process()
@@ -86,14 +92,21 @@ async def run(seconds):
         stop.set();await asyncio.wait_for(runner,120)
     with sessions() as db:
         counts=[list(r) for r in db.execute(select(Job.kind,Job.status,func.count()).group_by(Job.kind,Job.status))]
-    report={'scope':'Local SQLite worker/runtime with deterministic provider; no network/model calls. Not test-server, PostgreSQL or real-model latency acceptance.',
+        cancelled=list(db.scalars(select(Job).where(Job.status=='cancelled')))
+        reasons={}
+        for task in cancelled:
+            key=task.kind+':'+task.result.get('reason','unknown')
+            reasons[key]=reasons.get(key,0)+1
+        tools=list(db.scalars(select(Record).where(Record.kind=='tool')))
+    report={'cancelled':reasons,'tool_calls':len(tools),'successes':sum(r.payload['result'].get('status')=='success' for r in tools),
+            'intervals':[12,12,12,32] if candidate else [12],'candidate_digest':snapshot['digest'],'scope':'Local SQLite worker/runtime with deterministic provider; no network/model calls. Not test-server, PostgreSQL or real-model latency acceptance.',
             'elapsed_seconds':time.monotonic()-started,'requested_seconds':seconds,'error':error,
             'results':results,'samples':samples,'final_jobs':counts,'paid_calls':0}
-    output=Path('private/business-quality-20261210/local-soak.json');output.write_text(json.dumps(report,indent=2),encoding='utf8')
+    output=path.with_suffix('.json') if candidate else Path('private/business-quality-20261210/local-soak.json');output.write_text(json.dumps(report,indent=2),encoding='utf8')
     print(json.dumps({k:v for k,v in report.items() if k not in ('results','samples')}),flush=True)
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--seconds',type=int,default=1800);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--seconds',type=int,default=1800);parser.add_argument('--candidate');args=parser.parse_args()
     if not 30<=args.seconds<=1800:raise ValueError('Probe duration must be 30..1800 seconds')
-    asyncio.run(run(args.seconds))
+    asyncio.run(run(args.seconds,args.candidate))

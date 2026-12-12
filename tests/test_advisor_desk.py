@@ -178,6 +178,14 @@ def test_followup_invitation_and_rehearsal_review(env,setup):
         shown=put(db,'presentation',{'release_id':release.id,'cards':[card]},owner=sid)
         assert prior_display(db,s,{'cards':[{**card,'reason':'說法不同'}]})
         assert not prior_display(db,s,{'cards':[{**card,'material_ids':['new']}]})
+        put(db,'presentation',{'release_id':release.id,'kind':'introduction','product_id':'r',
+                               'complete':False,'items':[{'material_id':'map'}]},owner=sid)
+        def permitted_card(product,media,details=None):
+            return not prior_display(db,s,{'cards':[{'id':product,'material_ids':media,'details':details or {}}]})
+        assert not permitted_card('r',['map'])
+        assert permitted_card('r',['map'],{'included':{}})
+        assert permitted_card('r',['map','new-photo'])
+        assert permitted_card('other',['map'])
         first=present_invitation(db,s,release.payload,'可以留您方便的聯繫方式嗎？',None)
         assert present_invitation(db,s,release.payload,'重复提交',None)['reason']=='invited_since_last_guest_event'
         job=Job(kind='followup',status='running',owner=sid,dedup_key=uid(),payload={'revision':s.revision})
