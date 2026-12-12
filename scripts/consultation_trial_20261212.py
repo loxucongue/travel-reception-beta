@@ -32,7 +32,22 @@ def check_source():
     return original
 
 
-def allocate(stage, batch, url, sessions, *, continuity=False):
+def sales_repair_limit(auth):
+    # This is a final sub-allocation inside the original sales stage, not a new grant.
+    total=0
+    for root in (BASE,PRIVATE/'continuity-20261212'):
+        receipt=read(root/'3/settlement.json')
+        if (receipt['authorization']!=AUTH.name or receipt['status']!='settled_allocation'
+                or Path(receipt['child_ledger'])!=root/'3/replays.db'
+                or not 0<=receipt['cost_and_reservations_cny']<=CAPS[2]):
+            raise ValueError('Verify both prior sales settlements')
+        total+=receipt['cost_and_reservations_cny']
+    if total+2.72>auth['stages'][2]:
+        raise ValueError('Insufficient remaining sales allowance')
+    return total,2.72
+
+
+def allocate(stage, batch, url, sessions, *, continuity=False, guest=False):
     auth = read(AUTH)
     prior = sum(auth['previous_settlements_cny'].values())
     if (auth['stages'] != CAPS or auth['amount_cny'] != sum(CAPS) or
@@ -45,7 +60,12 @@ def allocate(stage, batch, url, sessions, *, continuity=False):
             raise ValueError('Outstanding allocation')
         start += receipt['cost_and_reservations_cny']
     cap = CAPS[stage-1]
-    if continuity:
+    if guest:
+        if continuity or stage!=3 or batch!=PRIVATE/'guest-focus-20261212'/'3':
+            raise ValueError('Guest focus limited to sales subset')
+        consumed,cap=sales_repair_limit(auth)
+        start+=consumed
+    elif continuity:
         if stage!=3 or batch!=PRIVATE/'continuity-20261212'/'3':
             raise ValueError('Repair limited to one sales retest')
         original=read(BASE/'3'/'settlement.json')
@@ -176,20 +196,23 @@ if __name__ == '__main__':
     cli.add_argument('version',nargs='?',default='v1')
     cli.add_argument('ids',nargs='*')
     cli.add_argument('--repeat',type=int,nargs='+',default=[1])
-    cli.add_argument('--continuity',action='store_true')
+    group=cli.add_mutually_exclusive_group()
+    group.add_argument('--continuity',action='store_true')
+    group.add_argument('--guest',action='store_true')
     args=cli.parse_args()
     if not args.version.isalnum():
         raise ValueError('Bad version')
     batch=BASE/str(args.stage)
-    if args.continuity:
-        if (args.stage!=3 or args.version not in ('sales','scope','guided') or
+    if args.continuity or args.guest:
+        versions=('guest',) if args.guest else ('sales','scope','guided')
+        if (args.stage!=3 or args.version not in versions or
                 set(args.ids)-{'870-5','870-3','870-4','1535-3','1908-3','870','1535'} or
                 set(args.repeat)-{1,2,3} or len(args.repeat)!=len(set(args.repeat))):
             raise ValueError('Only the frozen sales subset may be repeated')
-        batch=PRIVATE/'continuity-20261212'/'3'
+        batch=PRIVATE/('guest-focus-20261212' if args.guest else 'continuity-20261212')/'3'
         if args.action!='allocate':
             receipt=read(batch/'allocation.json')
-            if receipt['amount_cny']!=6 or receipt['authorization']!=AUTH.name:
+            if receipt['amount_cny']!=(2.72 if args.guest else 6) or receipt['authorization']!=AUTH.name:
                 raise ValueError('Missing sales sub-allocation')
             CAPS[2]=receipt['amount_cny']
     folder=batch/args.version
@@ -204,7 +227,7 @@ if __name__ == '__main__':
             raise ValueError('Check trial credential')
         if args.action=='allocate':
             check_source()
-            allocate(args.stage,batch,url,sessions,continuity=args.continuity)
+            allocate(args.stage,batch,url,sessions,continuity=args.continuity,guest=args.guest)
         elif args.action=='freeze':
             freeze(args.stage,folder,url)
         else:

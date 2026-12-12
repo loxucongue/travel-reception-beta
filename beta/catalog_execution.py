@@ -211,6 +211,7 @@ class CatalogExecutor:
         if name == 'present':
             if args['kind']!='reply':
                 args.pop('follow_up',None)
+                args.pop('invitation',None)
                 args.pop('calendar_source_id',None)
                 args.pop('reply_fields',None)
             if args['kind']=='contact_invitation':

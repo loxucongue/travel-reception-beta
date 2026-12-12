@@ -105,6 +105,53 @@ def test_redisplay_choice_identifies_new_guest_without_mutating_quote(quoted):
     assert fare==before
 
 
+def test_invitation_and_sourced_fare_share_one_message_and_two_receipts(quoted):
+    from beta.communication import invitation_context
+    quoted[1]['config']['provider']='flash'
+    quoted[1]['config']['modes']['platform']['proactive_contact']=True
+    query(quoted)
+    args=dict(kind='reply',ids=['r'],quote_source_id='price',
+              invitation='Would you like me to share a summary via WhatsApp?',display_language='en')
+    sent=execute(quoted,'present',args,'together')
+    assert sent['turn_complete'] and sent['kind']=='reply'
+    assert execute(quoted,'present',args,'together')==sent
+    with quoted[0]() as db:
+        msg=db.get(Record,sent['message_id']).payload
+        assert msg['action']=='contact_invitation' and msg['content'].endswith(args['invitation'])
+        assert msg['source_receipt']['presentation_id']==sent['presentation_id']
+        assert len(msg['content'])>len(args['invitation'])
+        invitations=invitation_context(db,'session')['recorded_contact_invitations']
+        assert len(invitations)==1 and invitations[0]['message_id']==sent['message_id']
+        assert not db.get(Record,'session').payload.get('communication')
+    assert execute(quoted,'present',args,'again')['reason']=='first_invitation_already_recorded'
+
+
+@pytest.mark.parametrize('block',['mode','declined','provided','current_platform','customer_reports_added'])
+def test_blocked_invitation_leaves_quote_available_for_standalone_answer(quoted,block):
+    if block!='mode':
+        quoted[1]['config']['modes']['platform']['proactive_contact']=True
+        key={'declined':'proactive_permission','current_platform':'channel_preference'}.get(block,'contact_status')
+        with quoted[0]() as db:
+            s=db.get(Record,'session')
+            s.payload={**s.payload,'communication':{key:{'value':block,'state':'known',
+                'evidence':[{'source_id':'message','source_kind':'customer_event'}]}}}
+            db.commit()
+    query(quoted)
+    args=dict(kind='reply',ids=['r'],quote_source_id='price')
+    failed=execute(quoted,'present',dict(**args,invitation='WhatsApp?'),'blocked')
+    assert failed['status']=='not_applicable'
+    with quoted[0]() as db:
+        assert not db.scalar(select(Record).where(Record.kind.in_(['presentation','contact_invitation'])))
+    assert execute(quoted,'present',args,'alone')['turn_complete']
+
+
+def test_invitation_is_not_a_generic_text_slot():
+    for args in (dict(kind='introduction',ids=['r']),
+                 dict(kind='reply',ids=['r'],quote_source_id='x',follow_up='When?')):
+        with pytest.raises(ValueError):
+            Present.model_validate({**args,'invitation':'WhatsApp?'})
+
+
 def test_only_new_guest_source_can_request_same_terms_again(quoted):
     from beta.catalog_execution import CatalogExecutor
     from beta.db import Job

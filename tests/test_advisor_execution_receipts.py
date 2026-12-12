@@ -92,6 +92,33 @@ def test_blocked_invitation_does_not_create_message_or_receipt(env,blocked):
         assert not list(db.scalars(select(Record).where(Record.kind=='message',Record.payload['role'].as_string()=='assistant')))
 
 
+def test_sourced_reply_with_invitation_ends_turn_and_preserves_contact_history(env):
+    factory,_=env
+    class Model:
+        def __init__(self,_): self.round=0
+        async def stream(self,system,messages,*args,**kwargs):
+            self.round+=1
+            if self.round==1:
+                yield {'type':'tool','id':'dates','name':'calculate_dates',
+                       'arguments':json.dumps({'start':'2027-04-15','end':'2027-04-20'})}
+                return
+            assert self.round==2
+            reply=json.loads(messages[-1]['content'])['presentation_arguments']
+            yield {'type':'tool','id':'answer','name':'present','arguments':json.dumps(
+                {**reply,'invitation':'方便加 LINE 嗎？我可以把日期整理給您比較。'})}
+    asyncio.run(reception(factory,'j',Model))
+    with factory() as db:
+        job=db.get(Job,'j')
+        assert job.status=='completed' and job.result['action']=='contact_invitation'
+        assert job.result['sent'] is False
+        msg=db.get(Record,job.result['message_id'])
+        assert msg.payload['source_receipt']['calendar_source_id']
+        assert '6 天' in msg.payload['content'] and 'LINE' in msg.payload['content']
+        invites=invitation_context(db,'s')['recorded_contact_invitations']
+        assert [i['message_id'] for i in invites]==[msg.id]
+        assert db.get(Record,'s').payload.get('communication') is None
+
+
 def test_invitation_is_complete_reply_no_second_generation_and_available_next_turn(env):
     factory,snapshot=env
     text='可以先與家人討論；若方便，我把資料整理給您，您常用哪個聯絡方式呢？'

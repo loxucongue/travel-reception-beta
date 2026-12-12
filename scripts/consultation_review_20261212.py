@@ -21,8 +21,23 @@ def audit_receipts(path):
             if row is None:
                 raise ValueError('Receipt outside session or missing')
             return json.loads(row[0])
+        invitations=set()
+        for owner,raw in db.execute("select owner,payload from records where kind='contact_invitation'"):
+            receipt=json.loads(raw)
+            message=owned(receipt['message_id'],'message',owner)
+            if (receipt['message_id'] in invitations or message['action']!='contact_invitation'
+                    or message['job_id']!=receipt['job_id'] or message['release_id']!=receipt['release_id']
+                    or receipt['delivery_confirmed'] or not message['content'].strip()):
+                raise ValueError('Invitation receipt mismatch')
+            invitations.add(receipt['message_id'])
+            counts['invitations']+=1
+            if message.get('source_receipt'):
+                if message['source_receipt']['source_revision']!=receipt['source_revision']:
+                    raise ValueError('Invitation and answer belong to different revisions')
+                counts['invitation_with_source']+=1
         rows=db.execute("""select owner, payload from records where kind='message'
-                           and json_extract(payload,'$.action')='sourced_reply'""")
+                           and (json_extract(payload,'$.action')='sourced_reply'
+                           or json_extract(payload,'$.source_receipt') is not null)""")
         for owner,raw in rows:
             msg=json.loads(raw)
             ref=msg['source_receipt']
@@ -44,6 +59,13 @@ def audit_receipts(path):
                             or card['product_id']!=ref['product_id'] or card['release_id']!=msg['release_id']
                             or card['display_language']!=ref['display_language'] or card['delivery_confirmed']):
                         raise ValueError('Mismatched quotation')
+                    if card.get('repeat_source_id'):
+                        guest=owned(card['repeat_source_id'],'message',owner)
+                        prior=owned(card['previous_presentation_id'],'presentation',owner)
+                        if (guest['role']!='user' or prior['product_id']!=card['product_id']
+                                or prior['source_revision']>=card['source_revision']):
+                            raise ValueError('Invalid redisplay source')
+                        counts['redisplay_with_guest_event']+=1
             counts.update(ref.get('fields',{}).keys())
     return dict(counts)
 
@@ -63,7 +85,9 @@ def trace(row):
             if result.get('calendar_source_id'):
                 rendered.append('试算天数')
             notes.append('程序引用了 '+ '、'.join(rendered))
-            follow=event['arguments'].get('follow_up') or event['arguments'].get('customer_message')
+            if event['arguments'].get('repeat_source_id'):
+                notes.append('本轮提供了客户要求重看的消息依据。')
+            follow=event['arguments'].get('follow_up') or event['arguments'].get('invitation') or event['arguments'].get('customer_message')
             if follow:
                 notes.append('模型另写的部分为「'+follow+'」')
     return '\n\n'.join([row_text(row),*notes])
@@ -131,28 +155,34 @@ def comparison(before, after, notes):
     return ''.join(out)
 
 
-def build(*, continuity=False):
+def build(*, continuity=False, guest=False):
     root=PRIVATE/'continuity-20261212' if continuity else ROOT
+    if guest:
+        root=PRIVATE/'guest-focus-20261212'
     cases = {c['source_conversation_id']:c for c in read(PRIVATE/'chat-quality-20261212/cases.json')}
     control = PRIVATE/'consultation-20261212/2/v1/D'
     if continuity:
         control=ROOT/'3/sales/D'
+    if guest:
+        control=PRIVATE/'continuity-20261212/3/guided/D'
     control_rows = {(r['case'],r['turn'],r['repeat']):r for r in map(read,control.glob('node-*.json'))}
     groups = {'改造前':control_rows}
     metrics = {}
-    live_control=control if continuity else PRIVATE/'consultation-20261212/2/continuous/D'
+    live_control=control if (guest or continuity) else PRIVATE/'consultation-20261212/2/continuous/D'
     lives = [('改造前',read(f)) for f in sorted(live_control.glob('*-B-*.json'))]
     paired={}
     def order(path):
         return ['sales','scope','guided'].index(path.parent.name) if continuity else str(path)
     for manifest_path in sorted(root.glob('*/*/manifest.json'),key=order):
         folder = manifest_path.parent
-        if continuity:
+        if guest:
+            label='本轮 · 客户原话与可选邀联'
+        elif continuity:
             label={'sales':'改动一 · 展示记录与重复报价','scope':'改动二 · 历史资料范围与追问','guided':'改动三 · 适用条件及重新询价'}[folder.name]
         else:
             label = f'阶段 {folder.parent.name} · {folder.name}'
         manifest = read(manifest_path)
-        if continuity and (read(control/'catalog.json')!=read(folder/'D/catalog.json')
+        if (guest or continuity) and (read(control/'catalog.json')!=read(folder/'D/catalog.json')
                            or read(control/'manifest.json')['model_spec']!=manifest['model_spec']):
             raise ValueError('Control catalogue or model changed')
         by_key = {}
@@ -177,7 +207,7 @@ def build(*, continuity=False):
             run=read(path)
             if run['digest']!=manifest['digest'] or run.get('pending'):
                 raise ValueError('Check lifecycle state')
-            if continuity:
+            if continuity or guest:
                 before=read(control/path.name)
                 if (before['model_spec']!=run['model_spec'] or before['case']!=run['case']
                         or tape(before)!=tape(run) or not all(x['customer_tape_complete'] for x in (before,run))):
@@ -196,18 +226,20 @@ def build(*, continuity=False):
     notes=read(assessment) if assessment.exists() else {}
     if notes:
         out.append('<h2>开发复核</h2><p>'+escape(notes['summary'])+'</p>')
-    if continuity:
-        for file in sorted((root/'3/guided/D').glob('*-B-*.json')):
+    if continuity or guest:
+        latest='guest' if guest else 'guided'
+        for file in sorted((root/'3'/latest/'D').glob('*-B-*.json')):
             out.append(comparison(read(control/file.name),read(file),notes))
     if paired:
-        out.append('<p>改动一测试五个节点和两段连续会话。改动二、三单列复测结果，未在该版本重跑的节点不沿用先前结论。以下附同一历史输入的各次答复，展开可查看重复测试。</p>')
+        if continuity:
+            out.append('<p>改动一测试五个节点和两段连续会话。改动二、三单列复测结果，未在该版本重跑的节点不沿用先前结论。以下附同一历史输入的各次答复，展开可查看重复测试。</p>')
         metrics['paired_lifecycles']=paired
         out.append('<h2>同一客户消息序列的展示对照</h2>')
         for file,pair in paired.items():
             a,b=pair['before'],pair['after']
             out.append(box(file,
                 f"客户发言 {b['guest_turns']} 轮。完整介绍 {a['introductions']} → {b['introductions']} 次，"
-                f"报价展示 {a['quotes']} → {b['quotes']} 次，定时评估 {a['timers']} → {b['timers']} 次。"
+                f"报价展示 {a['quotes']} → {b['quotes']} 次，定时评估 {a['timers']} → {b['timers']} 次，邀联记录 {a['invitations']} → {b['invitations']} 次。"
                 "次数只反映工具记录，是否合适需对照下方完整对话。"))
     tested={key[:2] for label,rows in groups.items() if label in metrics for key in rows}
     if tested-set(REVIEWS):
@@ -248,5 +280,7 @@ def build(*, continuity=False):
 if __name__ == '__main__':
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('--continuity',action='store_true')
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--continuity',action='store_true')
+    group.add_argument('--guest',action='store_true')
     build(**vars(parser.parse_args()))

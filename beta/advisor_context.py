@@ -150,6 +150,41 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Product start/end and days cover local service only. Customer departure, joining, leaving and arriving home are distinct events. A shown option is not a choice. Use quote for current fares. A room supplement depends on its conditions, not party size alone.'}
 
 
+def guest_focus(data, config, mode):
+    """Project active guest evidence next to the request, without assigning intent."""
+    from beta.communication import invitation_block_reason
+    trip=data.get('trip',{})
+    evidence=[]
+    claims=[(key,trip.get(key) or {}) for key in
+            ('party_size','travel_party','current_priority','duration')]
+    claims.extend(('dates.'+topic,c) for topic,c in trip.get('dates',{}).items())
+    for key,claim in claims:
+        quotes=[{'event_id':e['source_id'],'words':e['quote']} for e in claim.get('evidence',[])
+                if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')
+                and len(e['quote'])<=240]
+        if not quotes:
+            continue
+        row={'field':key,'state':claim['state'],'guest_evidence':quotes[-1]}
+        if claim['state']=='known' and key=='party_size':
+            row['whole_party_or_range']=claim.get('value')
+        if key.startswith('dates.') and claim['state']=='known':
+            value=claim.get('value')
+            if isinstance(value,dict):
+                row['event']=value.get('meaning')
+                row['alternatives']=value.get('alternatives')
+        evidence.append(row)
+    reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{})},config)
+    progress={'guest_sources':evidence[:8],
+              'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
+    if reason:
+        progress['contact']={'blocked':reason}
+    elif data.get('recorded_contact_invitations'):
+        progress['contact']={'invitation_on_record':True}
+    elif 'present' in config['tools']:
+        progress['contact']={'first_invitation':'Check the preceding conversation for any invitation or refusal in plain text. If still open and sharing would help, offer one specific useful next step.'}
+    return progress
+
+
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
@@ -170,6 +205,8 @@ def prepare_advisor_context(snapshot, mode, context):
         receipt.pop('content', None)
         receipt.pop('content_omitted', None)
         receipt['content_location'] = 'Original assistant message in conversation history; use read_history when outside the visible window.'
+    if data.get('conversation_focus'):
+        data['conversation_focus']['current_guest']=guest_focus(data,snapshot['config'],mode)
     prepared = advisor_context(snapshot, mode, context)
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared

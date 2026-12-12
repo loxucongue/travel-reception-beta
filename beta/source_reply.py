@@ -49,6 +49,18 @@ def approved_coverage(config,mode,product,lang):
 
 
 def present_reply(db, session, snapshot, service, args, job_id):
+    if args.get('invitation'):
+        # Check before creating a card. A denied invitation must leave the
+        # unmodified quote available to answer the question alone.
+        from beta.communication import invitation_block_reason
+        from sqlalchemy import select
+        reason=invitation_block_reason(session.payload,snapshot['config'])
+        if not reason and db.scalar(select(Record.id).where(
+                Record.kind=='contact_invitation',Record.owner==session.id).limit(1)):
+            reason='first_invitation_already_recorded'
+        if reason:
+            return {'status':'not_applicable','reason':reason,
+                    'correction':'Nothing displayed. Retry the answer without invitation.'}
     if args['calendar_source_id']:
         return calendar_reply(db,session,snapshot,args,job_id)
     product, = args['ids']
@@ -141,6 +153,11 @@ def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
     receipt['extra_question_appended']=bool(args['follow_up'].strip())
     if args['follow_up'].strip():
         lines.append(args['follow_up'])
+    if args.get('invitation'):
+        from beta.communication import present_invitation
+        lines.append(args['invitation'])
+        result=present_invitation(db,session,snapshot,'\n'.join(lines),job_id,source_receipt=receipt)
+        return {**result, 'kind':'reply', **receipt}
     reply = put(db,'message',{'role':'assistant','content':'\n'.join(lines),'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config'].get('provider'),
         'completion_scope':'ordinary','action':'sourced_reply','source_receipt':receipt},owner=session.id)

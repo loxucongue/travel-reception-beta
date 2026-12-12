@@ -186,3 +186,27 @@ def test_history_boundaries_need_guest_title_and_public_read_access():
     fact['audience']='customer'
     snap['config']['tools'].remove('read_catalog')
     assert not candidate_boundaries(snap,'sales',{},[guest])
+
+
+def test_guest_focus_preserves_whole_ranges_and_rebuilds_on_change():
+    snap=snapshot()
+    def claim(quote,value):
+        return dict(state='known',value=value,evidence=[
+            dict(source_id='g',source_kind='customer_event',quote=quote)])
+    trip={'party_size':claim('2 or 3',{'min':2,'max':3}),
+          'dates':{'holiday':claim('March or April',{'meaning':'holiday',
+               'alternatives':[{'year':None,'month':3},{'year':None,'month':4}]})},
+          'current_priority':dict(state='inferred',evidence=[
+              dict(source_kind='advisor',source_id='a',quote='false commitment')])}
+    context={'conversation_focus':{'trigger':'guest_message'},'trip':trip}
+    def view():
+        return prepare_advisor_context(snap,'sales',context)['conversation_focus']['current_guest']
+    first=view()
+    assert 'false commitment' not in str(first)
+    assert first['guest_sources'][0]['whole_party_or_range']=={'min':2,'max':3}
+    assert first['guest_sources'][1]['alternatives']==[{'year':None,'month':3},{'year':None,'month':4}]
+    trip['dates']['holiday']=claim('April instead',{'meaning':'holiday','alternatives':[{'month':4}]})
+    assert 'March' not in str(view())
+    context['recorded_contact_invitations']=[{'message_id':'i'}]
+    assert view()['contact']=={'invitation_on_record':True}
+    assert 'current_guest' not in context['conversation_focus']

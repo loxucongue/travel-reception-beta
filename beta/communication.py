@@ -50,17 +50,22 @@ def followup_block_reason(payload, purpose, policy=None):
     return None
 
 
-def present_invitation(db, session, snapshot, text, job_id):
-    """Commit the Agent's complete reply and receipt atomically, rehearsal only."""
+def invitation_block_reason(payload, config):
+    if not config['modes'][payload['mode']]['proactive_contact']:
+        return 'external_contact_invitation_disabled'
+    return followup_block_reason(payload,'contact_invitation',config['policy'])
+
+
+def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=None):
+    """Commit one reply with the invitation and optional fact receipt together."""
     from beta.db import put
-    if not snapshot['config']['modes'][session.payload['mode']]['proactive_contact']:
-        return {'status':'not_applicable','reason':'external_contact_invitation_disabled'}
-    reason=followup_block_reason(session.payload,'contact_invitation',snapshot['config']['policy'])
+    reason=invitation_block_reason(session.payload,snapshot['config'])
     if reason:
         return {'status':'not_applicable','reason':reason}
     reply=put(db,'message',{'role':'assistant','content':text,'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config']['provider'],
-        'completion_scope':'ordinary','action':'contact_invitation'},owner=session.id)
+        'completion_scope':'ordinary','action':'contact_invitation',
+        **({'source_receipt':source_receipt} if source_receipt else {})},owner=session.id)
     receipt=put(db,'contact_invitation',{'message_id':reply.id,'job_id':job_id,
         'release_id':session.payload['release_id'],'source_revision':session.revision,
         'execution_state':'recorded_for_rehearsal','delivery_confirmed':False},owner=session.id)
