@@ -58,7 +58,6 @@ def system_context(snapshot, mode, context):
     activated_names=set()
     method_actions=list(context.get('current_turn_actions',[]))
     if sources.get('release_digest')==snapshot['digest']:
-        method_actions.extend(sources.get('method_actions',[]))
         selected.extend(e['arguments'] for e in sources.get('sources',[])
                         if e.get('tool')=='load_skill' and e.get('result',{}).get('status')=='success')
     for name,skill in snapshot['config']['skills'].items():
@@ -251,7 +250,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         if summary and summary.get('release_id')==session.payload['release_id'] and summary.get('source_revision',0)<=session.revision:
             runtime_context['summary']={'priority':'secondary; newer customer messages and sourced needs take precedence',**summary}
         source_results=source_context(db,session.id,snapshot,mode=mode)
-        if source_results['sources'] or source_results['omitted_reload_if_needed'] or source_results['successful_tools'] or source_results['method_actions']:
+        if source_results['sources'] or source_results['omitted_reload_if_needed'] or source_results['successful_tools']:
             runtime_context['retrieved_evidence']=source_results
         if followup:
             # A timer starts a new decision, not continuation of the previous

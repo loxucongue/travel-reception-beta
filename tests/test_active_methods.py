@@ -109,6 +109,18 @@ def test_calendar_and_past_tools_do_not_load_planning_or_introduction():
          'retrieved_evidence':{'release_digest':snap['digest'],
              'successful_tools':['present','check_plan','calculate_dates'], 'sources':[]}}
     assert not system_context(snap,'sales',ctx)[0]
+
+
+def test_prior_operations_do_not_turn_into_permanent_methods():
+    snap=snapshot()
+    ctx={'current_turn_actions':[], 'retrieved_evidence':{
+        'release_digest':snap['digest'],'sources':[],
+        'successful_tools':['present','check_plan'],
+        'method_actions':[{'tool':'present','arguments':{'kind':'introduction'}},
+                          {'tool':'check_plan','arguments':{}}]}}
+    assert not system_context(snap,'sales',ctx)[0]
+    ctx['current_turn_actions']=[{'tool':'present','arguments':{'kind':'introduction'}}]
+    assert [m['name'] for m in system_context(snap,'sales',ctx)[0]]==['introduction']
     ctx['current_turn_actions']=[{'tool':'revise_plan','arguments':{'operation':'replace'}}]
     assert [m['name'] for m in system_context(snap,'sales',ctx)[0]]==['planning']
     # New turn has the same history, but none of its own chosen actions yet.

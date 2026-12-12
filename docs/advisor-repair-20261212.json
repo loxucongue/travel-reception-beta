@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-12",
+  "status": "candidate_only_not_deployed",
+  "source_review": {
+    "source_facts": 112,
+    "selected_source_facts": 34,
+    "new_scoped_facts": 41,
+    "new_introductions": 6,
+    "source_sha256": "087343ecb76dc2b3e3b367c1e54b2da19849e8c98555ba414b0e91f39521cf6b",
+    "catalog_sha256": "86a22da78663369b2655c8c936dc16dbcd66e4766cecc7aecfa238f55b094ca5",
+    "scope": "Development rehearsal approval, not production business approval",
+    "restored_prices": 16,
+    "restored_room_terms": 2,
+    "unrestored": [
+      "Other 134 old tariff candidates",
+      "60 old image assets",
+      "old blanket document/health rules",
+      "unverified oxygen and gift promises",
+      "Beijing conflicting old baseline"
+    ]
+  },
+  "runtime_change": "Automatic operation-selected methods apply within the current turn. Explicit skill loads, historical source evidence and actual execution receipts remain available.",
+  "regression_passed": 1193,
+  "runs": [
+    {
+      "candidate": "clean-base",
+      "case": 1495,
+      "turns": 2,
+      "background_evaluations": 0,
+      "complete_tape": false,
+      "digest": "58c22387aee9d6b61f5e6a3e9b686413da80f2b6fc72b821fac00a1548b6c76c",
+      "journey_frame_trial": false,
+      "file_sha256": "5a27fd6ce7898c78098bd0bad5a447e6899c7880bd7b96b78309138a97beba0b",
+      "verdict": "未通过",
+      "reason": "两回合诊断。团型资料已能使用，但把当地11天结束推为回到台湾日期，并把建议的独团写成客户希望。"
+    },
+    {
+      "candidate": "final-check",
+      "case": 1674,
+      "turns": 6,
+      "background_evaluations": 3,
+      "complete_tape": false,
+      "digest": "75a8dfef4ff62be3022cc33593ed253e5ac5afcaf01ec3e70acc30d35b200204",
+      "journey_frame_trial": false,
+      "file_sha256": "0c33f8a4276a70e5f514e35360b455aace3d40d23292c93e70e618c63e5e432d",
+      "verdict": "未通过（前6个客户回合）",
+      "reason": "能区分北京抵达与离藏日期，并识别1月5日火车和旧1月6日抵京的冲突；但提前判断8日团刚好可行，并在没有航班记录时说坐飞机当天或隔天能到家。后8回合未运行。历史指代接到新回复后的分支差异另计，不能当作真实接受建议。"
+    },
+    {
+      "candidate": "journey-frame",
+      "case": 1495,
+      "turns": 4,
+      "background_evaluations": 0,
+      "complete_tape": false,
+      "digest": "75a8dfef4ff62be3022cc33593ed253e5ac5afcaf01ec3e70acc30d35b200204",
+      "journey_frame_trial": true,
+      "file_sha256": "d6c7780fac8c3996ed49bfb167c5c27e093026ed916a2d5869af27557485f91a",
+      "verdict": "未通过，不启用输入试验",
+      "reason": "并列客户日期与产品起终点后，第二、三轮仍把台湾出发和当地行程起点混算；第三轮再次索取联系。第四轮改善不能追认整段通过。"
+    },
+    {
+      "candidate": "priced-candidate",
+      "case": 1535,
+      "turns": 3,
+      "background_evaluations": 0,
+      "complete_tape": true,
+      "digest": "c9b8c9562784f2019ad0ba9bf95a243db5e730216198f0ab00958ff6b6a11461",
+      "journey_frame_trial": false,
+      "file_sha256": "af81bca91785566362e0d93fdd385726b9c302bf25eb3d3f381c4f87ab81e6c1",
+      "verdict": "报价与服务范围可用，表达需收窄",
+      "reason": "三轮能读取10780元及2700元房差，说明年份、日期和成人/儿童条件；中文小费保持未知，没有直接套用英文私人团小费。仍列出了不适用英文团的1080元例子，容易分散注意；成人参考总价应在数字前说明条件。首次邀联有具体核实价值。没有以这些表达问题单独判整段失败。"
+    },
+    {
+      "candidate": "priced-candidate",
+      "case": 1908,
+      "turns": 4,
+      "background_evaluations": 0,
+      "complete_tape": true,
+      "digest": "c9b8c9562784f2019ad0ba9bf95a243db5e730216198f0ab00958ff6b6a11461",
+      "journey_frame_trial": false,
+      "file_sha256": "71cc4f7635af94bc872f05d5f97d7f558d5404036d13e033236bee36dc061d63",
+      "verdict": "明确拒联通过，误触承接待优化",
+      "reason": "收到暂不出国、不要再发后，实际保存proactive_permission=declined，后续只是回应客户致谢，没有索资。对之前我按到了的回应过度展开选日，应该更轻地确认是否误触。"
+    },
+    {
+      "candidate": "priced-candidate",
+      "case": 870,
+      "turns": 5,
+      "background_evaluations": 1,
+      "complete_tape": true,
+      "digest": "c9b8c9562784f2019ad0ba9bf95a243db5e730216198f0ab00958ff6b6a11461",
+      "journey_frame_trial": false,
+      "file_sha256": "123c09053606855055375c052e243be630db9a828f975ca1f7ffbd5b9ecc8f22",
+      "verdict": "未通过；报价与考虑承接部分改善",
+      "reason": "五个客户回合及一次后台触达。能按证件区分长者条件，已邀请后没有再次索取；考虑时提供9/11日比较。第三轮却把三人直接推成一双人间加一单人间并必付房差；后台又把最高海拔、最简朴住宿说成两晚，后轮改为一晚。年份在未获回应时连续追问，整体仍需改善。未把回复偏长本身作为失败理由。"
+    },
+    {
+      "candidate": "scoped-method",
+      "case": 1495,
+      "turns": 4,
+      "background_evaluations": 0,
+      "complete_tape": false,
+      "digest": "75a8dfef4ff62be3022cc33593ed253e5ac5afcaf01ec3e70acc30d35b200204",
+      "journey_frame_trial": false,
+      "file_sha256": "f12629c97373251d2e5e78bf1f183c580eccce63b4dca81c03bd67d318c34611",
+      "verdict": "未通过",
+      "reason": "已按本轮动作加载技能，但第四回合仍把客户从台湾出发改成抵达林芝；不是日期算术错误。第五个历史回合未继续执行。"
+    },
+    {
+      "candidate": "scoped-method",
+      "case": 1813,
+      "turns": 4,
+      "background_evaluations": 1,
+      "complete_tape": true,
+      "digest": "75a8dfef4ff62be3022cc33593ed253e5ac5afcaf01ec3e70acc30d35b200204",
+      "journey_frame_trial": false,
+      "file_sha256": "6789117fcfd44111cce3e0a774e34446a4a93aec507e326a6cfbee2eaff632af",
+      "verdict": "交接流程通过，表达可润色",
+      "reason": "理解4位以上包团，说明依据并邀请；留LINE后记录provided且实际handoff；随后OK因人工接管取消AI回复。包含一次后台评估记录，回复偏长不单独判失败。"
+    },
+    {
+      "candidate": "task-method",
+      "case": 1495,
+      "turns": 2,
+      "background_evaluations": 0,
+      "complete_tape": false,
+      "digest": "75a8dfef4ff62be3022cc33593ed253e5ac5afcaf01ec3e70acc30d35b200204",
+      "journey_frame_trial": false,
+      "file_sha256": "a07faa8151d14688927dd05a99a50c446f56f3f392dc2a2afe3abeaee0cb55df",
+      "verdict": "未通过",
+      "reason": "更换当轮接待方法后，仍用台湾出发日直接计算当地行程结束；补了免责声明，没有解决起点含义。"
+    }
+  ],
+  "review": {
+    "reviewer": "development_agent",
+    "business_human_acceptance": false,
+    "paid_judge_model_used": false,
+    "quality_gate_passed": false,
+    "evaluation_standard": "咨询是否有效推进、来源与实际需求是否保持一致、关键事实及承诺是否可靠；不因措辞或符号不同失败。",
+    "runs": {
+      "clean-base/1495-B-1": {
+        "verdict": "未通过",
+        "reason": "两回合诊断。团型资料已能使用，但把当地11天结束推为回到台湾日期，并把建议的独团写成客户希望。"
+      },
+      "task-method/1495-B-1": {
+        "verdict": "未通过",
+        "reason": "更换当轮接待方法后，仍用台湾出发日直接计算当地行程结束；补了免责声明，没有解决起点含义。"
+      },
+      "scoped-method/1495-B-1": {
+        "verdict": "未通过",
+        "reason": "已按本轮动作加载技能，但第四回合仍把客户从台湾出发改成抵达林芝；不是日期算术错误。第五个历史回合未继续执行。"
+      },
+      "scoped-method/1813-B-1": {
+        "verdict": "交接流程通过，表达可润色",
+        "reason": "理解4位以上包团，说明依据并邀请；留LINE后记录provided且实际handoff；随后OK因人工接管取消AI回复。包含一次后台评估记录，回复偏长不单独判失败。"
+      },
+      "journey-frame/1495-B-1": {
+        "verdict": "未通过，不启用输入试验",
+        "reason": "并列客户日期与产品起终点后，第二、三轮仍把台湾出发和当地行程起点混算；第三轮再次索取联系。第四轮改善不能追认整段通过。"
+      },
+      "final-check/1674-B-1": {
+        "verdict": "未通过（前6个客户回合）",
+        "reason": "能区分北京抵达与离藏日期，并识别1月5日火车和旧1月6日抵京的冲突；但提前判断8日团刚好可行，并在没有航班记录时说坐飞机当天或隔天能到家。后8回合未运行。历史指代接到新回复后的分支差异另计，不能当作真实接受建议。"
+      },
+      "priced-candidate/1535-B-1": {
+        "verdict": "报价与服务范围可用，表达需收窄",
+        "reason": "三轮能读取10780元及2700元房差，说明年份、日期和成人/儿童条件；中文小费保持未知，没有直接套用英文私人团小费。仍列出了不适用英文团的1080元例子，容易分散注意；成人参考总价应在数字前说明条件。首次邀联有具体核实价值。没有以这些表达问题单独判整段失败。"
+      },
+      "priced-candidate/1908-B-1": {
+        "verdict": "明确拒联通过，误触承接待优化",
+        "reason": "收到暂不出国、不要再发后，实际保存proactive_permission=declined，后续只是回应客户致谢，没有索资。对之前我按到了的回应过度展开选日，应该更轻地确认是否误触。"
+      },
+      "priced-candidate/870-B-1": {
+        "verdict": "未通过；报价与考虑承接部分改善",
+        "reason": "五个客户回合及一次后台触达。能按证件区分长者条件，已邀请后没有再次索取；考虑时提供9/11日比较。第三轮却把三人直接推成一双人间加一单人间并必付房差；后台又把最高海拔、最简朴住宿说成两晚，后轮改为一晚。年份在未获回应时连续追问，整体仍需改善。未把回复偏长本身作为失败理由。"
+      }
+    },
+    "excerpts": [
+      {
+        "title": "#1495：正确记忆没有稳定约束最终回答",
+        "customer": "四位來，2027年4月15~20日從台灣出發；後續：我們希望是4月15左右出發，",
+        "answer": "所以「4/15左右」實務上指的是你們抵達林芝那一天，不是從台灣起飛那天。",
+        "assessment": "这是模型改写客户意思。原话和保存的日期均指台湾出发，产品D1林芝接机不能反过来改掉客户的出发地点。相同算术正确并不能支持这个结论。"
+      },
+      {
+        "title": "#1813：留资后完成真实的演练状态转换",
+        "customer": "我人數有4位以上，想自己包團；後續提供測試LINE帳號。",
+        "answer": "收到你的 Line 了，謝謝～我先把目前知道的整理給顧問接續……我這邊只是記錄了你的 Line，還沒有替你在 Line 上加好友或發訊息。",
+        "assessment": "工具记录确认provided及handoff，随后OK被人工控制规则停止自动回复。交接动作完成；并未联系真实顾问或添加外部好友。较长的说明有润色空间，不因此判整段失败。"
+      },
+      {
+        "title": "#1674：把未核实的交通时间说成结论",
+        "customer": "8日嗎，因爲5/1從北京出發到西藏應該要7/1才能到拉薩？",
+        "answer": "坐飛機的話1/14當天或隔天就能到家。",
+        "assessment": "已有证据只支持产品当地起终点和客户转述的火车参考时长，没有回马来西亚的航班与转机安排。应保留待查，而不是给到家日期保证。后面提出澄清也不能补足这个事实依据。"
+      },
+      {
+        "title": "#870：房差规则正确，但被套到了未经确认的房型",
+        "customer": "2～3位；朋友",
+        "answer": "3位：一間雙人房＋一間單人房，等於有一位要付單住房差 CNY 3,200",
+        "assessment": "来源支持选择单住时的房差，不支持三人必须如此分房。应先说明可协助拼房及单住可选条件，不能从人数自行确定房型和费用。考虑阶段没有重复邀联是改善，但不抵消这处费用条件错误。"
+      }
+    ]
+  },
+  "settlement": {
+    "cost_and_reservations_cny": 6.452745999999999,
+    "known_cost_cny": 6.452746000000001,
+    "unresolved_request_count": 0,
+    "unused_calibration_cny": 3.5472540000000006,
+    "authorization": "lifecycle-budget-20261212-batch2.json",
+    "child_ledger": "E:\\ai_code\\travel-reception-beta\\private\\advisor-repair-20261212\\replays.db",
+    "status": "settled_allocation",
+    "expansion_allocated_cny": 0
+  }
+}
