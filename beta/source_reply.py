@@ -97,7 +97,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
     receipt = {'product_id':product,'fields':fields,'release_digest':snapshot['digest'],
                'source_revision':session.revision,'display_language':args['display_language']}
     if args['quote_source_id']:
-        card = present_quote(db,session,snapshot,service,args)
+        card = present_quote(db,session,snapshot,service,args,job_id)
         if card['status']!='success':
             return card
         if card.get('already_presented'):
@@ -138,6 +138,7 @@ def calendar_reply(db,session,snapshot,args,job_id):
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
+    receipt['extra_question_appended']=bool(args['follow_up'].strip())
     if args['follow_up'].strip():
         lines.append(args['follow_up'])
     reply = put(db,'message',{'role':'assistant','content':'\n'.join(lines),'job_id':job_id,

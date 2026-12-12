@@ -114,12 +114,12 @@ class Present(Arguments):
         default_factory=list,max_length=7,
         description='Only for kind=reply. Choose the few direct text fields needed to answer this message. included and excluded need approved wording in this language. Use quote_source_id alone for a simple fare, calendar_source_id alone for a count. Leave dimensions empty.')
     calendar_source_id: str = Field('',description='For a standalone reply with no product: copy calendar_record_id from calculate_dates. This presents a conditional inclusive calendar count only. Add the useful unresolved question in follow_up.')
-    follow_up: str = Field('',max_length=1200,description='Optional next question only. All selected facts and calendar assumptions are already in the reply. For example, ask whether the traveller means leaving the destination or arriving home. Omit for a complete answer.')
+    follow_up: str = Field('',max_length=1200,description='Optional single new question. Default empty after a complete answer or when the guest has left a preference open. Check previous questions first.')
     customer_message: str = Field('', max_length=6000, description='For contact_invitation: the complete customer-facing reply, including the useful answer and voluntary invitation you choose to make. This action commits that reply once and ends the turn; do not send a second text reply. Records an invitation, not contact consent or acquisition. Choose timing and wording from the conversation and service mode.')
     quote_source_id: str = Field('', description='For kind=quote or a priced reply, copy quote_record_id from a quote result in this conversation. The program renders the saved amounts, conditions and gaps; do not supply amounts yourself. Refresh quote after a new customer turn or a change to pricing-related needs.')
     display_language: Literal['zh', 'en'] = Field('zh', description='Rendered answer and quotation labels; choose the guest language. Source terms stay verbatim and must be explained accurately in the guest language.')
-    repeat_source_id: str = Field('', description='For an introduction explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
-    repeat_reason: str = Field('', description='Brief reason for repeating the introduction; the model interprets the customer request.')
+    repeat_source_id: str = Field('', description='For an introduction or identical quote explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
+    repeat_reason: str = Field('', description='Brief reason for repeating the display; the model interprets the customer request.')
     introduction_limit: int | None = Field(None, ge=1, le=50, description='Omit for the complete remaining ordered introduction. Set only when intentionally choosing a shorter part for this conversation. The result records exactly what was presented and whether anything remains.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Only for recommendation, comparison or itinerary cards. Catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
@@ -128,6 +128,9 @@ class Present(Arguments):
 
     @model_validator(mode='after')
     def quote_fields(self):
+        if self.kind in ('reply','quote') and (self.repeat_source_id or self.repeat_reason):
+            if not (self.quote_source_id and self.repeat_source_id.strip() and self.repeat_reason.strip()):
+                raise ValueError('Repeating a price needs its quote source, customer event and reason')
         if self.reply_fields and (self.kind!='reply' or self.calendar_source_id):
             raise ValueError('Use reply_fields only for a product reply')
         if self.calendar_source_id:
@@ -139,7 +142,7 @@ class Present(Arguments):
         if self.kind == 'reply':
             if (self.customer_message or self.dimensions or len(self.ids)!=1 or not (self.reply_fields or self.quote_source_id) or
                     len(set(self.reply_fields))!=len(self.reply_fields) or
-                    self.reasons or self.material_ids or self.repeat_source_id or self.repeat_reason or
+                    self.reasons or self.material_ids or
                     self.introduction_limit is not None):
                 raise ValueError('Reply requires one product, quote_source_id and/or reply_fields. Leave dimensions empty.')
             return self
@@ -153,7 +156,7 @@ class Present(Arguments):
             raise ValueError('Catalogue presentations require product IDs and no customer_message')
         if self.kind == 'quote':
             if (len(self.ids)>1 or not self.quote_source_id or self.reasons or self.dimensions or
-                    self.material_ids or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
+                    self.material_ids or self.introduction_limit is not None):
                 raise ValueError('Quote display requires a quote source and at most one matching product; no generated amounts, reasons, media or introduction options')
         elif self.quote_source_id:
             raise ValueError('Quote source is only for kind=quote')

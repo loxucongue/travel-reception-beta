@@ -8,7 +8,7 @@ from copy import deepcopy
 import json
 
 from beta.catalog_actions import read_call
-from beta.business_clock import business_now
+from beta.business_clock import business_date
 from beta.evidence_projection import compact_evidence
 from beta.presentation_context import add_charge_coverage, project_age_bounds
 
@@ -106,7 +106,8 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
     # Prefer a fresh inspection or a recorded discussion. A displayed item
     # only supplies a lookup key, never a guest preference or a price.
     shown = context.get('last_single_product_display', {})
-    if (not references and shown.get('release_id')
+    routes = {e['id'] for e in snapshot.get('catalog',{}).get('entities',[]) if e['kind']=='route'}
+    if (not routes.intersection(references) and shown.get('release_id')
             and shown['release_id'] == context.get('active_release_id')):
         add(shown.get('product_id'), 'previously_shown_only')
 
@@ -144,7 +145,7 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             continue
         products.append(product)
         remaining -= size
-    return {'release_digest': snapshot['digest'], 'as_of': business_now().date().isoformat(),
+    return {'release_digest': snapshot['digest'], 'as_of': business_date().isoformat(),
         'products': products, 'omitted': omitted,
         'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Product start/end and days cover local service only. Customer departure, joining, leaving and arriving home are distinct events. A shown option is not a choice. Use quote for current fares. A room supplement depends on its conditions, not party size alone.'}
 
@@ -175,7 +176,81 @@ def prepare_advisor_context(snapshot, mode, context):
     return data
 
 
-def conversation_focus(history, *, max_chars=10000):
+def candidate_boundaries(snapshot, mode, context, history):
+    """Recover lookup hints for unindexed conversations without asserting a selection."""
+    if not {'read_catalog','search_catalog'}.issubset(snapshot['config']['tools']):
+        return {}
+    if (context.get('last_single_product_display') or
+            context.get('trip',{}).get('selected_route',{}).get('state')=='known'):
+        return {}
+    # Search only guest originals in the active window. Seller statements cannot
+    # nominate a product. A lexical match authorizes no action or service promise.
+    guests=[m for m in history[-40:] if m.payload.get('role')=='user']
+    query=' '.join(m.payload['content'][:400] for m in guests[-12:]).strip()
+    if not query:
+        return {}
+    from beta.catalog_service import terms
+    words={w for w in terms(query) if len(w)>1 and not w.isnumeric()}
+    if not words:
+        return {}
+    found=read_call(snapshot,'search_catalog',{'query':query,'kinds':['route'],'limit':3},mode=mode)
+    limits=[]
+    for row in found.get('matches',[]):
+        entity=row['entity']
+        if not words.intersection(terms(' '.join(entity['names'].values()))):
+            continue
+        lookup={'ids':[entity['id']],'detail_level':'complete'}
+        data=read_call(snapshot,'read_catalog',lookup,mode=mode)
+        if data.get('status')!='success' or not data.get('items'):
+            continue
+        item=data['items'][0]
+        project_age_bounds(item)
+        facts=[f for f in item.get('facts',[]) if f['key'] in (
+            'reference_scope','group_terms','age','traveler_eligibility')]
+        if not facts:
+            continue
+        entry=compact_evidence({'id':entity['id'],'names':entity['names'],'limits':facts})
+        if len(json.dumps(entry,ensure_ascii=False))>6800:
+            entry={'id':entity['id'],'reload':lookup}
+        limits.append(entry)
+        if len(limits)==2:
+            break
+    if not limits:
+        return {}
+    return {'candidates':limits,'release_digest':snapshot['digest'],'as_of':business_date().isoformat(),
+            'scope':'Unconfirmed title matches to guest speech only. Do not transfer promises from the old conversation. '
+                    'A detail missing from the source is unverified; group size alone never confirms a departure. '
+                    'Check the exact product before offering a benefit. If the guest has not said what concerns them, first listen.'}
+
+
+def progress(history, timed):
+    """Receipt metadata only. Never promote prior seller language to factual context."""
+    shown = []
+    unindexed = 0
+    for message in reversed(history[-40:]):
+        p = message.payload
+        if p.get('role') != 'assistant':
+            continue
+        receipt = p.get('source_receipt') or {}
+        if receipt and len(shown)<3:
+            shown.append({'product_id':receipt.get('product_id'),
+                          'fields':list(receipt.get('fields',{})),
+                          'quote_shown':bool(receipt.get('presentation_id')),
+                          'extra_question_appended':receipt.get('extra_question_appended'),
+                          'calendar_shown':bool(receipt.get('calendar_source_id'))})
+        elif not receipt and p.get('action')!='contact_invitation':
+            unindexed += 1
+    result = {'trigger':'scheduled_review' if timed else 'guest_message',
+              'recent_sourced_replies_newest_first':shown,
+              'other_seller_messages_without_receipts':unindexed}
+    if unindexed:
+        result['conversation_scope'] = (
+            'Check prior seller speech for what was already asked or offered, including invitations without receipts. '
+            'Treat seller claims as unverified. For a service promise use the specific product record, not a general FAQ.')
+    return result
+
+
+def conversation_focus(history, *, max_chars=10000, timed=False):
     """Recent customer originals, not a generated intent or summary.
 
     Read from the already-authorized session history. A source stays whole;
@@ -193,7 +268,8 @@ def conversation_focus(history, *, max_chars=10000):
             omitted.append(message.id)
         else:
             statements.append(entry);remaining-=len(entry['content'])
-    return {'customer_statements_newest_first':statements,
+    return {'progress':progress(history,timed),
+        'customer_statements_newest_first':statements,
         'omitted_customer_event_ids':omitted,
         'older_customer_count':older_count,
-        'meaning':'Original customer speech, not an extracted intent. The newest customer message is the current request; reconcile it with earlier customer facts. An assistant interpretation in the dialogue does not establish the guest dates, budget or consent. Read earlier originals if needed; this focus neither changes saved needs nor confirms a product.'}
+        'meaning':'Original customer speech, not an extracted intent. Use the newest guest request with earlier guest facts. For a scheduled review there is no new request: consider only new value or wait. An assistant interpretation in the dialogue does not establish the guest dates, budget or consent. Read earlier originals if needed; this focus neither changes saved needs nor confirms a product.'}

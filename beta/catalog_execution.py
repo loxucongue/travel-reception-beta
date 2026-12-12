@@ -222,7 +222,7 @@ class CatalogExecutor:
             args.pop('customer_message','')
             if args['kind']=='quote':
                 from beta.quote_presentation import present_quote
-                return present_quote(db,session,self.snapshot,service,args)
+                return present_quote(db,session,self.snapshot,service,args,self.origin_job_id)
             args.pop('quote_source_id','');args.pop('display_language','zh')
             introduction_limit=args.pop('introduction_limit',None)
             repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')

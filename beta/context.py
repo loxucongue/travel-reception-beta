@@ -4,7 +4,7 @@ from copy import deepcopy
 from sqlalchemy import select, or_, and_
 from beta.db import Record
 from beta.evidence_projection import compact_evidence
-from beta.business_clock import business_now
+from beta.business_clock import business_date
 
 SOURCE_TOOLS={'read_catalog','search_catalog','compare_options','quote','load_skill','calculate_dates','present'}
 INFORMATIONAL_TOOLS={'read_catalog','search_catalog','compare_options','quote'}
@@ -267,7 +267,7 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
                 omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
                     'reason':'historical_quote_context; figures remain in original history, not current pricing evidence. Query current conditions before sharing a price.'})
                 continue
-        if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_now().date().isoformat():
+        if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_date().isoformat():
             omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
                 'reason':'business_date_changed_or_unknown; reload to check current validity and price notice conditions'})
             continue

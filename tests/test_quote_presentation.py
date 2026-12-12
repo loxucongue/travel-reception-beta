@@ -64,6 +64,77 @@ def show(ctx, source='price', id='display', **more):
     return execute(ctx,'present',{'kind':'quote','ids':['r'],'quote_source_id':source,**more},id)
 
 
+def test_same_day_utc_customer_and_local_timer_share_catalogue_date(quoted):
+    with frozen_business_time('2026-12-05T23:55:00Z'):
+        assert query(quoted)['source_as_of']=='2026-12-06'
+    with frozen_business_time('2026-12-06T08:00:00+08:00'):
+        assert show(quoted)['status']=='success'
+    with frozen_business_time('2026-12-06T16:00:00Z'):
+        assert show(quoted,id='next-day')['reason']=='quote_context_changed'
+
+
+def test_new_calculation_does_not_replay_same_terms_or_hide_changed_terms(quoted):
+    from beta.presentation_context import model_tool_result
+    query(quoted)
+    first=show(quoted)
+    query(quoted,id='new')
+    args=dict(kind='reply',ids=['r'],quote_source_id='new',follow_up='Again?')
+    blocked=execute(quoted,'present',args,'again')
+    assert blocked['already_presented'] and not blocked['turn_complete']
+    assert blocked['presentation_id']==first['presentation_id']
+    assert model_tool_result('present',args,blocked)['reason']=='same_quote_already_shown'
+    with quoted[0]() as db:
+        assert len(list(db.scalars(select(Record).where(Record.kind=='message'))))==1
+    assert 'quotation' in show(quoted,'new','translation',display_language='en')
+    query(quoted,children=1,id='family')
+    assert 'quotation' in show(quoted,'family','change')
+
+
+def test_redisplay_choice_identifies_new_guest_without_mutating_quote(quoted):
+    from beta.presentation_context import model_tool_result
+    fare=query(quoted)
+    before=deepcopy(fare)
+    args={'product_id':'r'}
+    old=dict(presentation_id='original',language='zh')
+    timer=model_tool_result('quote',args,fare,prior_display=old)
+    assert 'redisplay_only_if_price_requested_again' not in timer
+    view=model_tool_result('quote',args,fare,prior_display={**old,'latest_guest_event':'new-guest'})
+    assert 'presentation_arguments' not in view
+    choice=Present.model_validate(view['redisplay_only_if_price_requested_again'])
+    assert choice.repeat_source_id=='new-guest' and choice.quote_source_id=='price'
+    assert fare==before
+
+
+def test_only_new_guest_source_can_request_same_terms_again(quoted):
+    from beta.catalog_execution import CatalogExecutor
+    from beta.db import Job
+    query(quoted)
+    first=show(quoted)
+    with quoted[0]() as db:
+        session=db.get(Record,'session')
+        session.revision+=1
+        put(db,'message',{'role':'user','content':'Show me again'},owner='session',id='ask')
+        db.add(Job(kind='followup',id='timer',dedup_key='timer',owner='session',payload={}))
+        db.commit()
+    query(quoted,id='reprice')
+    request=dict(repeat_source_id='ask',repeat_reason='Guest requested price again')
+    assert show(quoted,'reprice','old',repeat_source_id='message',repeat_reason='old')['already_presented']
+    with quoted[0]() as db:
+        s=db.get(Record,'session')
+        result=CatalogExecutor(db,s,quoted[1],s.revision,'timer').execute('present',
+            dict(kind='quote',quote_source_id='reprice',**request),'auto')
+        assert result['already_presented']
+    args=dict(kind='reply',ids=['r'],quote_source_id='reprice',**request)
+    result=execute(quoted,'present',args,'repeat')
+    assert result['turn_complete']
+    with quoted[0]() as db:
+        card=db.get(Record,result['presentation_id']).payload
+        assert card['previous_presentation_id']==first['presentation_id']
+        assert card['repeat_source_id']=='ask'
+    query(quoted,id='recheck')
+    assert show(quoted,'recheck','twice',**request)['already_presented']
+
+
 def test_exact_source_numbers_conditions_and_unpriced_party(quoted):
     priced=query(quoted)
     assert priced['quote_record_id']=='price'

@@ -11,6 +11,11 @@ def business_now():
     return _fixed.get() or datetime.now(ZoneInfo('Asia/Shanghai'))
 
 
+def business_date():
+    """Use one catalogue day for live requests, UTC imports and local timers."""
+    return business_now().astimezone(ZoneInfo('Asia/Shanghai')).date()
+
+
 @contextmanager
 def frozen_business_time(value):
     instant = datetime.fromisoformat(value) if isinstance(value, str) else value

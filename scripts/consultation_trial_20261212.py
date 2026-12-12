@@ -32,7 +32,7 @@ def check_source():
     return original
 
 
-def allocate(stage, batch, url, sessions):
+def allocate(stage, batch, url, sessions, *, continuity=False):
     auth = read(AUTH)
     prior = sum(auth['previous_settlements_cny'].values())
     if (auth['stages'] != CAPS or auth['amount_cny'] != sum(CAPS) or
@@ -44,6 +44,16 @@ def allocate(stage, batch, url, sessions):
         if receipt['authorization'] != AUTH.name or receipt['status'] != 'settled_allocation':
             raise ValueError('Outstanding allocation')
         start += receipt['cost_and_reservations_cny']
+    cap = CAPS[stage-1]
+    if continuity:
+        if stage!=3 or batch!=PRIVATE/'continuity-20261212'/'3':
+            raise ValueError('Repair limited to one sales retest')
+        original=read(BASE/'3'/'settlement.json')
+        if (original['authorization']!=AUTH.name or original['status']!='settled_allocation'
+                or not 0<=original['cost_and_reservations_cny']<=cap-6):
+            raise ValueError('Insufficient sales allowance or prior batch still open')
+        start+=original['cost_and_reservations_cny']
+        cap=6
     if stage >= 4:
         review = read(BASE/str(stage-1)/'review.json')
         if review.get('expand') is not True or not review.get('evidence'):
@@ -54,7 +64,6 @@ def allocate(stage, batch, url, sessions):
             read(PRIVATE/auth['parent_authorization'])['authorization'] not in master['authorizations']):
             raise ValueError('Reconcile original ledger')
         start = master['reserved_cny']
-    cap = CAPS[stage-1]
     batch.mkdir(parents=True)
     reservation = reserve({'model':'deepseek-flash-consultation-allocation',
                            'cumulative_task_ceiling_cny':start+cap}, cap)
@@ -167,10 +176,22 @@ if __name__ == '__main__':
     cli.add_argument('version',nargs='?',default='v1')
     cli.add_argument('ids',nargs='*')
     cli.add_argument('--repeat',type=int,nargs='+',default=[1])
+    cli.add_argument('--continuity',action='store_true')
     args=cli.parse_args()
     if not args.version.isalnum():
         raise ValueError('Bad version')
     batch=BASE/str(args.stage)
+    if args.continuity:
+        if (args.stage!=3 or args.version not in ('sales','scope','guided') or
+                set(args.ids)-{'870-5','870-3','870-4','1535-3','1908-3','870','1535'} or
+                set(args.repeat)-{1,2,3} or len(args.repeat)!=len(set(args.repeat))):
+            raise ValueError('Only the frozen sales subset may be repeated')
+        batch=PRIVATE/'continuity-20261212'/'3'
+        if args.action!='allocate':
+            receipt=read(batch/'allocation.json')
+            if receipt['amount_cny']!=6 or receipt['authorization']!=AUTH.name:
+                raise ValueError('Missing sales sub-allocation')
+            CAPS[2]=receipt['amount_cny']
     folder=batch/args.version
     url='sqlite:///'+(batch/'replays.db').as_posix()
     if (batch/'settlement.json').exists():
@@ -183,7 +204,7 @@ if __name__ == '__main__':
             raise ValueError('Check trial credential')
         if args.action=='allocate':
             check_source()
-            allocate(args.stage,batch,url,sessions)
+            allocate(args.stage,batch,url,sessions,continuity=args.continuity)
         elif args.action=='freeze':
             freeze(args.stage,folder,url)
         else:

@@ -2,8 +2,8 @@
 from copy import deepcopy
 from sqlalchemy import select
 from beta.config import digest
-from beta.db import Record, put
-from beta.business_clock import business_now
+from beta.db import Job, Record, put
+from beta.business_clock import business_date
 
 PRICE_NEEDS = ('party_size', 'composition', 'travel_party', 'dates', 'duration', 'selected_route')
 
@@ -15,7 +15,38 @@ def pricing_context(db, session):
     return digest({key:trip.payload.get(key) for key in PRICE_NEEDS})
 
 
-def present_quote(db, session, snapshot, service, args):
+def matching_quote(db, session, product_id, quotation, language=None):
+    """Compare complete terms against the latest card, ignoring only the call ID."""
+    stmt = select(Record).where(
+        Record.kind=='presentation', Record.owner==session.id,
+        Record.payload['kind'].as_string()=='quote',
+        Record.payload['release_id'].as_string()==session.payload['release_id'],
+        Record.payload['product_id'].as_string()==product_id)
+    if language:
+        stmt = stmt.where(Record.payload['display_language'].as_string()==language)
+    latest = db.scalar(stmt.order_by(Record.created_at.desc(),Record.id.desc()).limit(1))
+    def signature(value):
+        return digest({k:v for k,v in value.items() if k!='quote_record_id'})
+    if latest and quotation and signature(latest.payload['quotation']) == signature(quotation):
+        return latest
+
+
+def repeat_requested(db, session, previous, args, job_id):
+    if not args.get('repeat_source_id') or not args.get('repeat_reason','').strip():
+        return False
+    job = db.get(Job,job_id) if job_id else None
+    if job_id and (not job or job.owner!=session.id or job.kind=='followup'
+                   or job.payload.get('trigger')=='advisor_supplement'):
+        return False
+    guest = db.scalar(select(Record).where(
+        Record.kind=='message',Record.owner==session.id,
+        Record.payload['role'].as_string()=='user')
+        .order_by(Record.created_at.desc(),Record.id.desc()).limit(1))
+    return bool(guest and guest.id==args['repeat_source_id'] and guest.created_at>=previous.created_at
+                and previous.payload['source_revision']<session.revision)
+
+
+def present_quote(db, session, snapshot, service, args, job_id=None):
     source = db.get(Record, args['quote_source_id'])
     invalid = {'status':'not_applicable','reason':'quote_source_not_available',
                'correction':'Call quote for the intended product in this conversation, then use its quote_record_id.'}
@@ -37,7 +68,7 @@ def present_quote(db, session, snapshot, service, args):
     binding = payload['quote_binding']
     if (binding['source_revision'] != session.revision or
             binding['pricing_context'] != pricing_context(db, session) or
-            payload['result'].get('source_as_of') != business_now().date().isoformat()):
+            payload['result'].get('source_as_of') != business_date().isoformat()):
         return {'status':'not_applicable','reason':'quote_context_changed',
                 'correction':'The customer turn, pricing-related notes or business date changed. Reassess and query quote again before presenting. The old calculation stays in history.'}
     previous = db.scalar(select(Record).where(Record.kind=='presentation',Record.owner==session.id,
@@ -47,6 +78,13 @@ def present_quote(db, session, snapshot, service, args):
         return {'status':'success','kind':'quote','already_presented':True,
                 'display_language':args['display_language'],
                 'quote_source_id':source.id,'presentation_id':previous.id}
+    identical = matching_quote(db,session,product_id,payload['result'],args['display_language'])
+    if identical and not repeat_requested(db,session,identical,args,job_id):
+        return {'status':'success','kind':'quote','already_presented':True,
+                'display_language':args['display_language'],'product_id':product_id,
+                'quote_source_id':identical.payload['quote_source_id'],'presentation_id':identical.id,
+                'reason':'same_quote_already_shown',
+                'correction':'Nothing was shown. For an explicit price request copy redisplay_only_if_price_requested_again from quote with its repeat_source_id and repeat_reason, plus other requested reply_fields. Otherwise address the new point without quote_source_id or wait.'}
     result = {'status':'success','kind':'quote','product_id':product_id,
         'names':deepcopy(service.entities[product_id]['names']),
         'quote_source_id':source.id,'source_as_of':payload['result']['source_as_of'],
@@ -54,6 +92,9 @@ def present_quote(db, session, snapshot, service, args):
         'query':deepcopy(payload['arguments']), 'quotation':deepcopy(payload['result']),
         'execution_state':'recorded_for_rehearsal','delivery_confirmed':False,
         'scope':'The guest can see this source-based quotation card in rehearsal. Its conditions and gaps are unchanged. No separate component prices, booking or external delivery have been created.'}
+    if identical:
+        result.update(repeat_source_id=args['repeat_source_id'],repeat_reason=args['repeat_reason'],
+                      previous_presentation_id=identical.id)
     row = put(db,'presentation',{**result,'release_id':session.payload['release_id'],
         'source_revision':session.revision},owner=session.id)
     return {**result,'presentation_id':row.id}

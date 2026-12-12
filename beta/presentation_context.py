@@ -56,7 +56,7 @@ def project_age_bounds(item):
                 row['completed_years_inclusive'] = [lo, hi - 1]
 
 
-def model_tool_result(name, arguments, result, *, presentation_enabled=True):
+def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None):
     if name == 'read_catalog' and result.get('status') == 'success':
         view = deepcopy(result)
         for item in view.get('items', []):
@@ -91,6 +91,18 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True):
             view['automatic_text_preview'] = {lang:fare_text(result,lang=='en') for lang in ('zh','en')}
             view['presentation_arguments'] = {'kind':'reply', 'ids':[arguments['product_id']],
                                               'quote_source_id':result['quote_record_id']}
+        if prior_display and 'presentation_arguments' in view:
+            view['same_calculation_already_shown'] = prior_display
+            source=prior_display.get('latest_guest_event')
+            if source:
+                view['redisplay_only_if_price_requested_again'] = {
+                    **view.pop('presentation_arguments'), 'repeat_source_id':source,
+                    'repeat_reason':'The guest asks to see the price again.'}
+                view['repeat_guidance'] = (
+                    'If the latest guest asks for the fare again, use this entire redisplay object, adding '
+                    'reply_fields for any other questions. Otherwise address only the new point.')
+            else:
+                view['repeat_guidance'] = 'Already shown. No later guest request. Address only a new point or wait.'
         view['fare_options'] = [
             {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),
              'applies_when':deepcopy(o.get('applies_when')),
@@ -107,7 +119,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True):
     receipt = {key: deepcopy(result[key]) for key in (
         'status', 'kind', 'product_id', 'names', 'package_id', 'package_version',
         'start_item_index', 'next_item_index', 'total_items', 'complete',
-        'already_presented', 'execution_state', 'delivery_confirmed',
+        'already_presented', 'reason', 'correction', 'execution_state', 'delivery_confirmed',
         'rehearsal_only', 'repeat_source_id', 'repeat_reason', 'source_as_of',
         'quote_source_id', 'presentation_id', 'display_language', 'unavailable_ids'
     ) if key in result}

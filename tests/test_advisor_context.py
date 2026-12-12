@@ -143,3 +143,46 @@ def test_focus_preserves_whole_sources_under_budget():
     result=conversation_focus([row],max_chars=5)
     assert not result['customer_statements_newest_first']
     assert result['omitted_customer_event_ids']==['long']
+
+
+def test_receipts_describe_scope_without_reusing_words_or_price():
+    from types import SimpleNamespace
+    from beta.advisor_context import conversation_focus
+    history=[SimpleNamespace(payload={'role':'assistant','content':'unverified 9876'}),
+             SimpleNamespace(payload={'role':'assistant','content':'9876',
+               'source_receipt':{'product_id':'r','presentation_id':'p','fields':{'included':'9876'}}})]
+    focus=conversation_focus(history,timed=True)
+    assert '9876' not in str(focus)
+    p=focus['progress']
+    assert p['trigger']=='scheduled_review' and p['other_seller_messages_without_receipts']==1
+    assert p['recent_sourced_replies_newest_first']==[
+        {'product_id':'r','fields':['included'],'quote_shown':True,'extra_question_appended':None,'calendar_shown':False}]
+
+
+def test_general_inspection_does_not_displace_shown_product():
+    shown={'release_id':'current','product_id':'route'}
+    ctx={'method_entity_ids':['faq'],'active_release_id':'current','last_single_product_display':shown}
+    view=advisor_context(snapshot(),'sales',ctx)
+    assert view['products'][0]['relationships']==['previously_shown_only']
+    ctx['active_release_id']='other'
+    assert not advisor_context(snapshot(),'sales',ctx)['products']
+
+
+def test_history_boundaries_need_guest_title_and_public_read_access():
+    from types import SimpleNamespace
+    from beta.advisor_context import candidate_boundaries
+    snap=snapshot('Reachability requires confirmation')
+    fact=snap['catalog']['entities'][0]['facts'][0]
+    fact['key']='reference_scope'
+    guest=SimpleNamespace(payload={'role':'user','content':'Sample route'})
+    seller=SimpleNamespace(payload={'role':'assistant','content':'Sample route has a guarantee'})
+    assert not candidate_boundaries(snap,'sales',{},[seller])
+    limits=candidate_boundaries(snap,'sales',{},[guest,seller])
+    assert 'Reachability requires confirmation' in str(limits)
+    assert 'has a guarantee' not in str(limits)
+    assert not candidate_boundaries(snap,'sales',{'last_single_product_display':{'product_id':'other'}},[guest])
+    fact['audience']='internal'
+    assert not candidate_boundaries(snap,'sales',{},[guest])
+    fact['audience']='customer'
+    snap['config']['tools'].remove('read_catalog')
+    assert not candidate_boundaries(snap,'sales',{},[guest])

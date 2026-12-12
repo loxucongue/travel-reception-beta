@@ -5,7 +5,7 @@ from copy import deepcopy
 import json
 import re
 
-from beta.business_clock import business_now
+from beta.business_clock import business_date
 from beta.catalog import Catalog, TravelPlan, customer_catalog
 
 
@@ -77,7 +77,7 @@ class CatalogService:
     def __init__(self, catalog, today=None, mode=None):
         self.mode = mode
         self.catalog = Catalog.model_validate(catalog)
-        self.today = today or business_now().date()
+        self.today = today or business_date()
         self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today, mode)}
         from beta.scoped_rules import resolve_rules
         raw=[r.model_dump(mode='json') for r in self.catalog.rules]
