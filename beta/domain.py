@@ -60,7 +60,7 @@ class TravelDateChoices(BaseModel):
     """Agent-interpreted meaning and precision; never a selected booking."""
     model_config = ConfigDict(extra='forbid')
     meaning: Literal['departure', 'arrival', 'return', 'local_service', 'holiday', 'unspecified'] = Field('unspecified',
-        description='Role of this one timing constraint. Arrival in a transit city, departure from that city, arrival at the destination and return home are independent constraints. A departure window does not establish a return deadline or holiday duration.')
+        description='Role of this one timing constraint. Arrival in a transit city, departure from that city, arrival at the destination and return home are independent constraints. Use return with an empty place for a return deadline with no stated endpoint. It sets neither a departure from the destination nor an arrival home. Keep the stated bounds separate from earlier assumptions.')
     place: str = Field('', description='Customer-stated place for this event, such as arrival at Beijing or departure from Tibet. Empty means not stated; do not infer home or destination from reply language.')
     relation: Literal['alternatives', 'window', 'approximate', 'not_after', 'not_before'] = Field('alternatives',
         description='alternatives: separate options; window: two endpoints of this same constraint; approximate: one stated anchor; not_after/not_before: one inclusive customer-stated deadline/earliest date. Do not invent numerical flexibility bounds.')

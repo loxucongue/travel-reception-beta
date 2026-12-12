@@ -112,7 +112,7 @@ class Commitment(Arguments):
 
 
 class AdvisorReply(Arguments):
-    answer_to: str = Field('',max_length=100,description='Optional open concern topic answered by this visible message or card. Use the stable topic from update_trip.')
+    answer_to: str = Field('',max_length=100,description='Omit for ordinary answers. Only to update an existing concern, copy its exact open topic key from pending_questions or update_trip. Never put question text here.')
     remaining: str = Field('',max_length=220,description='With answer_to, what remains to be checked for a partial answer. Never mark an issue resolved on behalf of a guest.')
     commitment: Commitment | None = None
 
@@ -247,7 +247,7 @@ class UpdateTrip(NeedReference):
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Copy the complete relevant clause verbatim, including original line breaks and punctuation. Keep the action, qualifiers and uncertainty with the number. A generic acknowledgement does not establish assumptions from your own previous answer.')
-    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Save arrival at a transit city and departure from Tibet separately, with their own exact quotes; these endpoints do not establish a whole holiday. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
+    date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Preserve the stated action, not a timetable inferred from it. A return with unclear endpoint uses meaning=return, place empty. Clarify the endpoint before calculating how long the guest can stay. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
 
     @model_validator(mode='after')
     def recorded_value(self):

@@ -46,14 +46,19 @@ def question_change(db, session, trip, args, source):
                     task.revision+=1
 
 
-def active_question(db, session, topic, products):
+def question_error(db, session, topic, products):
     if not topic:
         return
     trip = db.scalar(select(Record).where(Record.id==session.payload['trip_id'],Record.kind=='trip').with_for_update())
-    question = next((q for q in trip.payload.get('pending_questions',[]) if q['topic']==topic and
-                     q['session_id']==session.id and q['status'] not in CLOSED), None)
-    if not question or (products and question['product_id'] and question['product_id'] not in products):
-        raise ValueError('Choose an open question for this session and product')
+    if not trip:
+        raise ValueError('Missing trip')
+    available=[q['topic'] for q in trip.payload.get('pending_questions',[])
+               if q['session_id']==session.id and q['status'] not in CLOSED and
+               (not products or not q['product_id'] or q['product_id'] in products)]
+    if topic not in available:
+        return {'status':'not_applicable','reason':'unavailable_question_topic',
+                'open_topics':available,
+                'correction':'Nothing submitted. Use an exact matching open topic key or omit answer_to and remaining for an ordinary reply.'}
 
 
 def record_reply(db, session, args, receipt_id):

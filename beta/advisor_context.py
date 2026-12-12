@@ -63,7 +63,7 @@ def _conditions_view(product):
             'departure_reference', 'departure_schedule', 'included', 'excluded',
             'group_terms', 'room', 'accommodation', 'pricing_condition',
             'price_scope', 'price_status', 'price_availability', 'service_options',
-            'age', 'service_scope', 'scope'}
+            'age', 'service_scope', 'scope', 'itinerary_precision', 'traveler_eligibility'}
     pending = {f['id'] for f in facts if f['key'] in keys}
     keep = set()
     while pending:
@@ -111,6 +111,24 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             and shown['release_id'] == context.get('active_release_id')):
         add(shown.get('product_id'), 'previously_shown_only')
 
+    # When the model inspected several products but recorded no selection,
+    # an oversized read may be reduced to a directory while a different
+    # product's group limits survive. Restore current public terms only.
+    evidence = context.get('retrieved_evidence', {})
+    if (not routes.intersection(references) and evidence.get('release_digest') == snapshot['digest']
+            and 'quote' in snapshot['config']['tools'] and 'read_catalog' in snapshot['config']['tools']):
+        missing = evidence.get('omitted_reload_if_needed', [])
+        indexed = {item.get('id') for entry in missing if entry.get('tool') == 'read_catalog'
+                   for item in entry.get('previously_read_objects', []) if item.get('kind') == 'route'}
+        for entry in [*evidence.get('sources', []), *missing]:
+            if entry.get('tool') != 'quote':
+                continue
+            rid = entry.get('arguments', {}).get('product_id')
+            if rid in indexed and rid in routes:
+                add(rid, 'previous_price_lookup_only_not_selected')
+                if len(routes.intersection(references)) >= 2:
+                    break
+
     products, omitted = [], []
     remaining = max_chars
     for id, relationships in references.items():
@@ -135,7 +153,7 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         _product_view(product,'present' in snapshot.get('config',{}).get('tools',()))
         charge_options(product,snapshot,mode,product['id'])
         size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
-        if size > remaining:
+        if size > remaining or 'previous_price_lookup_only_not_selected' in relationships:
             product = _conditions_view(product)
             size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining:
@@ -172,6 +190,9 @@ def guest_focus(data, config, mode):
             value=claim.get('value')
             if isinstance(value,dict):
                 row['event']=value.get('meaning')
+                row['place']=value.get('place','')
+                row['relation']=value.get('relation')
+                row['scope']='Recorded interpretation. Use the quoted action, place and uncertainty. A return deadline alone does not specify when the guest must leave the destination.'
                 row['alternatives']=value.get('alternatives')
         evidence.append(row)
     reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{}),
@@ -182,6 +203,11 @@ def guest_focus(data, config, mode):
         progress['contact']={'blocked':reason}
     elif data.get('recorded_contact_invitations'):
         progress['contact']={'invitation_on_record':True}
+        receipt=data['recorded_contact_invitations'][0]
+        if receipt.get('source_revision') is not None:
+            progress['contact'].update(
+                last_offer_revision=receipt['source_revision'],
+                scope='I already asked. Continue here, including in plain replies. Acknowledgement alone leaves the offer open. If the guest takes it up, help with their chosen channel.')
     elif 'present' in config['tools']:
         progress['contact']={'first_invitation':'Check the preceding conversation for any invitation or refusal in plain text. If still open and sharing would help, offer one specific useful next step.'}
     return progress

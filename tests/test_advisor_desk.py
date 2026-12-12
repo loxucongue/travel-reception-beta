@@ -36,8 +36,10 @@ def test_concern_and_receipts(env,setup):
         save(m)
         with pytest.raises(ValueError):
             save(m,feedback='resolved')
-        with pytest.raises(ValueError):
-            call('present',kind='consultation',answer_to='other',customer_message='好的')
+        before=list(db.scalars(select(Record.id).where(Record.owner==sid,Record.kind=='message')))
+        error=call('present',kind='consultation',answer_to='other',customer_message='好的')
+        assert error['reason']=='unavailable_question_topic' and error['open_topics']==['cost']
+        assert list(db.scalars(select(Record.id).where(Record.owner==sid,Record.kind=='message')))==before
         result=call('present',kind='consultation',answer_to='cost',customer_message='我會整理餐費明細',remaining='餐费',
                     commitment={'excerpt':'整理餐費明細'})
         assert result['turn_complete']
@@ -48,6 +50,7 @@ def test_concern_and_receipts(env,setup):
         db.commit()
         assert c.get(path).json()['questions'][0]['status']=='resolved'
         assert 'cost' not in c.get(path).json()['notes']['concerns']
+        assert call('present',kind='consultation',answer_to='cost',customer_message='好的')['open_topics']==[]
         projected=dict(db.get(Record,s.payload['trip_id']).payload)
         focus_questions(projected,s.id)
         assert 'cost' not in projected['concerns'] and 'cost' in db.get(Record,s.payload['trip_id']).payload['concerns']

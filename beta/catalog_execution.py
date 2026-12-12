@@ -121,13 +121,15 @@ class CatalogExecutor:
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:
-            from beta.consultation import active_question,record_reply
+            from beta.consultation import question_error,record_reply
+            result=None
             if name in ('present','handoff'):
                 if limited and args.get('commitment'):
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
-                active_question(db,session,args.get('answer_to'),ids)
-            payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment')}
-            result = self._write(name, payload)
+                result=question_error(db,session,args.get('answer_to'),ids)
+            if result is None:
+                payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment')}
+                result = self._write(name, payload)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))
         binding={}
@@ -200,7 +202,10 @@ class CatalogExecutor:
             TripNeeds.model_validate(updated)
             put(db,'need_change',{'trip_id':trip.id,'field':args['field'],'topic':args['topic'],'before':old,'after':claim},owner=session.id)
             trip.payload=updated; trip.revision+=1
-            return {'status':'success','claim':claim}
+            result={'status':'success','claim':claim}
+            if args['field']=='concerns' and args['state']=='known' and not args['feedback']:
+                result['answer_to_if_addressed']=args['topic']
+            return result
         if name == 'update_communication':
             source = db.get(Record, args['source_id'])
             if not source or source.kind != 'message' or source.owner != session.id or source.payload.get('role') != 'user':
