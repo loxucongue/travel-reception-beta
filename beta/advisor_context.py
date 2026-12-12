@@ -13,6 +13,32 @@ from beta.evidence_projection import compact_evidence
 from beta.presentation_context import add_charge_coverage, project_age_bounds
 
 
+def history_message(row):
+    """Frame only stored conversation turns. Tool continuations use native roles."""
+    role = row.payload['role']
+    if role == 'user':
+        prefix = f'[event_id={row.id}] '
+    elif role == 'assistant':
+        author = 'Advisor' if row.payload.get('actor') == 'advisor' else 'Assistant'
+        prefix = f'[{author} reply] [Prior wording only · claims unverified] '
+    else:
+        prefix = ''
+    return {'role': role, 'content': prefix + row.payload['content']}
+
+
+def timing_sources(trip):
+    """Only point at recorded claims. Never promote a model note to a guest fact."""
+    topics = {**{f'dates.{k}': c for k, c in trip.get('dates', {}).items()},
+              'duration': trip.get('duration', {})}
+    sources = {}
+    for topic, claim in topics.items():
+        references = [e['source_id'] for e in claim.get('evidence', [])
+                      if e.get('source_kind') == 'customer_event' and e.get('source_id') and e.get('quote')]
+        sources[topic] = {'state': claim.get('state', 'unknown'),
+                          'guest_quote_event_ids': references}
+    return sources
+
+
 def _product_view(product):
     """Factor repeated, identical qualifications only within one public product."""
     if product.get('kind') == 'route':
@@ -128,10 +154,11 @@ def prepare_advisor_context(snapshot, mode, context):
     dated = {topic: {k: claim[k] for k in ('state', 'value') if k in claim}
              for topic, claim in data.get('trip', {}).get('dates', {}).items()
              if claim.get('state') in ('known', 'inferred') and claim.get('value')}
-    if dated:
+    if data.get('trip', {}).get('dates') or data.get('trip', {}).get('duration'):
         data['timing_scope'] = {
             'events': dated,
-            'use': 'Read each event together with the original customer wording. A window for one event is not the length of the trip. Calendar math checks intervals only. Compare proposals with the same event using check_timing. Separate local service end, onward departure and arrival home; connections need their own evidence.'}
+            'claim_sources': timing_sources(data['trip']),
+            'use': 'Match each event to its guest quote in trip. No duration record means no saved trip length. A date window applies to one event. Check the same event with check_timing. Calendar math cannot verify transfers, onward departure or arrival home.'}
     # An invitation receipt proves an action, not the factual claims in the
     # surrounding free-form reply. Keep that reply in conversation history and
     # read_history; do not duplicate it in the system-level state projection.

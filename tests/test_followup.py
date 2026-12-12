@@ -47,7 +47,7 @@ def test_due_event_after_assistant_reply_is_not_customer_memory(tmp_path):
         def __init__(self,_):pass
         async def stream(self,system,messages,*_):
             assert [m['role'] for m in messages]==['user','assistant','user']
-            assert messages[-2]['content']=='您慢慢考虑'
+            assert messages[-2]['content']=='[Assistant reply] [Prior wording only · claims unverified] 您慢慢考虑'
             assert '[event_id=' not in messages[-1]['content']
             assert json.loads(messages[-1]['content'])['customer_message'] is False
             # Even if the model mistakes the timer for consent, the ordinary

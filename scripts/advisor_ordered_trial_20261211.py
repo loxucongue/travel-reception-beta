@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts import advisor_trial_20261211 as trial
-from scripts.replay_integrity import historical_prefix, seed_history, assert_history_order, assert_wire_prefix
+from scripts.replay_integrity import historical_prefix, seed_history, assert_history_order, assert_wire_prefix, expected_dialogue
 from scripts.advisor_conversation_methods_20261211 import conversation_methods
 from beta.catalog_release import compile_catalog_release
 from beta.db import Record, Job, put, uid
@@ -77,9 +77,7 @@ async def node(args):
             rows=seed_history(db,session.id,prior)
             current=receive_customer(db,session,text,clock);rows.append(current)
             assert_history_order(db,session.id,[r.id for r in rows])
-            expected.extend({'role':r.payload['role'],'content':
-                ('[event_id='+r.id+'] ' if r.payload['role']=='user' else '')+
-                ('[Advisor reply] ' if r.payload.get('actor')=='advisor' else '')+r.payload['content']} for r in rows[-40:])
+            expected.extend(expected_dialogue(rows))
             job=Job(kind='evaluation_turn',status='running',dedup_key=uid(),owner=session.id,
                 payload={'revision':session.revision,'message_id':current.id})
             db.add(job);db.flush();sid,jid=session.id,job.id;db.commit()

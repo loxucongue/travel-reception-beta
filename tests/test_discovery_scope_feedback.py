@@ -42,6 +42,13 @@ def test_agent_can_explicitly_broaden_query_without_scope_side_effects():
     assert search(s,kinds=['experience'],destination_ids=['a'])==first
 
 
+def test_partial_destination_hit_does_not_establish_the_other_query_terms():
+    result=service().search('Garden timetable 車次', ['route'], [], {}, {})
+    assert result['matches'][0]['matched_query_words']==['garden']
+    assert result['coverage']['query_words_absent_from_returned_entries']==['timetable','車次']
+    assert service().search('', [], [], {}, {})['coverage']['query_words_absent_from_returned_entries']==[]
+
+
 def test_no_scope_does_not_claim_missing_or_hide_remaining_results():
     result=search(service())
     assert result['query_scope']['excluded_examples']==[]

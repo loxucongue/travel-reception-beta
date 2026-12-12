@@ -114,6 +114,6 @@ def test_invitation_is_complete_reply_no_second_generation_and_available_next_tu
         def __init__(self,_):pass
         async def stream(self,system,messages,*args,**kwargs):
             assert text not in system and 'recorded_contact_invitations' in system
-            assert any(m['role']=='assistant' and m['content']==text for m in messages)
+            assert any(m['role']=='assistant' and m['content']=='[Assistant reply] [Prior wording only · claims unverified] '+text for m in messages)
             yield {'type':'text','text':'我先幫您確認住宿安排。'}
     asyncio.run(reception(factory,'next',Next))

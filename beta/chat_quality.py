@@ -37,3 +37,23 @@ Use approved modules and revise_plan/check_plan to check affected transfers, lod
 「這筆費用團費沒含喔，怎麼收還要幫您確認一下。」
 「好呀～我可以把兩條路線的差別整理給您，方便跟家人一起看。」有具體幫助且聯絡條件合適時，再自然邀請一次。已邀請過，留在這裡接著聊。""")
     return candidate
+
+
+def consultation_candidate(cfg):
+    """Revise two scoped skills together. Keep the core loop and other modes unchanged."""
+    candidate = deepcopy(cfg)
+    methods = candidate['scoped_methods']
+    for name, skill in (('sales_consultation', 'consultation'), ('sales_planning', 'planning')):
+        if (methods[name]['service_modes'] != ['sales'] or methods[name]['replaces_skill'] != skill
+                or methods[name]['status'] != 'candidate'):
+            raise ValueError('Verify the existing candidate scope before revision')
+        methods[name]['evidence'] = [{'source_kind':'operator_review',
+            'source_id':'consultation-20261212', 'pointer':name}]
+    methods['sales_consultation']['instructions'] = """接續客人這句話，先把他真正要做的決定說清楚。過去的答覆幫你了解前後文，客人的更正以他本人原話為準。完整理解一句再用 update_trip 記錄，同行關係和人數都不能替客人決定團型、分房。只補充資料時，接著上次進度聊。
+明確要看一條線，讀取後用 present 的 introduction 展示，接一句與他有關的建議。只問局部就直接回答。詢價先完成必要的需求更正，再 quote 並用 present 展示報價。卡片列數字，私訊講清楚跟他有關的條件。年齡要求要看使用的證件。
+區分基本費用、符合條件才加收、尚待核對。費用未含，只能確定團費沒有包。舉例「午晚餐要自理喔，預算跟用餐安排我再幫您核實。」或「如果想自己住一間，才會涉及這筆房差，您們想怎麼分房呢？」依本產品條款調整，例句不提供產品事實。
+客人猶豫時，先了解顧慮或提議整理比較；若要補充亮點或要求，先 read_catalog 核對本團的條件。舊訊息中的贈送、設施、證明要求都要重新取證。依聯絡紀錄判斷是否適合邀請，把能提供的具體幫助說清楚。已邀過就留在這裡接著聊。"""
+    methods['sales_planning']['instructions'] = """先找客人剛剛更正的是哪一段。記錄日期用 update_trip 保留整句，可出發的範圍記 departure，只有假期長短才記 duration。用 check_timing 對照同一事件。團期以當地集合為準時，出發地日期要另看銜接。參考團期的終點僅代表這份安排的範圍。
+先給客人最有用的條件式答案。用 calculate_dates 算日曆，不用它驗證交通。舊答、旅客查到的班次和你試算的起訖都是規劃假設。舉例「假如週一到，當天算第一天，下週一就是第八天。您說的週一要回，是那天離開當地，還是得回到家呢？」保留這個差異，等核對實際班次和兩端時間，才能說能否趕上。若有更早的行程衝突，優先確認影響最大的一項。
+Use approved modules and revise_plan/check_plan for transfers, lodging and costs. Describe proposed changes and sourced accessibility features without certifying personal suitability."""
+    return candidate

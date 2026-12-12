@@ -17,7 +17,7 @@ from beta.evidence_projection import compact_evidence, reference_configured_rule
 from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
 from beta.presentation_context import model_tool_result
-from beta.advisor_context import prepare_advisor_context, conversation_focus
+from beta.advisor_context import prepare_advisor_context, conversation_focus, history_message
 from beta.chat_quality import CHAT_DELIVERY
 from beta.communication import invitation_context
 
@@ -213,7 +213,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             tool_contracts=[t for t in tool_contracts if t['function']['name'] in ADVISOR_TOOLS]
             prompt_snapshot={**snapshot,'config':{**config,'tools':[t['function']['name'] for t in tool_contracts]}}
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
-        messages=[{'role':m.payload['role'],'content':('[event_id='+m.id+'] ' if m.payload['role']=='user' else '')+('[Advisor reply] ' if m.payload.get('actor')=='advisor' else '')+m.payload['content']} for m in history[-40:]]
+        messages=[history_message(m) for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[],
                          'active_release_id':session.payload['release_id']}
         runtime_context['conversation_focus']=conversation_focus(history)

@@ -120,7 +120,7 @@ def test_candidate_evaluation_replays_timer_without_new_customer_message(env,mon
                     'evidence':['replayed scheduled event'],'explanation':'fixture'})}
                 return
             assert business_now().isoformat()=='2026-11-29T14:05:00+08:00'
-            assert messages[-2]['content']=='Three people noted.'
+            assert messages[-2]['content']=='[Assistant reply] [Prior wording only · claims unverified] Three people noted.'
             assert json.loads(messages[-1]['content'])['origin']=='system_scheduler'
             assert 'Wrong answer' not in str(messages) and 'Now four' not in str(messages)
             calls.append(messages)

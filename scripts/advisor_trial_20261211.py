@@ -24,7 +24,7 @@ from beta.providers import Provider
 from beta.evaluation_checkpoint import collect_turn
 from scripts.rehearsal_environment import environment
 from scripts.advisor_methods_20261211 import advisor_methods
-from scripts.replay_integrity import historical_prefix, seed_history, assert_history_order, assert_wire_prefix
+from scripts.replay_integrity import historical_prefix, seed_history, assert_history_order, assert_wire_prefix, expected_dialogue
 
 OUT=ROOT/'private/advisor-quality-20261211'
 URL='sqlite:///'+(OUT/'replays.db').as_posix()
@@ -144,9 +144,7 @@ async def node(args, *, batch_ceiling=None):
             message=receive_customer(db,session,customer_text,clock)
             rows.append(message)
             assert_history_order(db,session.id,[r.id for r in rows])
-            expected.extend({'role':r.payload['role'],'content':
-                ('[event_id='+r.id+'] ' if r.payload['role']=='user' else '')+
-                ('[Advisor reply] ' if r.payload.get('actor')=='advisor' else '')+r.payload['content']} for r in rows[-40:])
+            expected.extend(expected_dialogue(rows))
             job=Job(kind='evaluation_turn',status='running',dedup_key=uid(),owner=session.id,
                 payload={'revision':session.revision,'message_id':message.id})
             db.add(job);db.flush();sid,jid=session.id,job.id;db.commit()

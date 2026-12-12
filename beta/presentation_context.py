@@ -24,12 +24,18 @@ def add_charge_coverage(view):
         return
     kinds = {t['kind'] for t in terms if t.get('kind')}
     missing = [k for k in _TERM_KINDS if k not in kinds]
-    if missing:
+    supplements = [t['id'] for t in terms if t.get('kind') == 'room_supplement' and t.get('id')]
+    if missing or supplements:
         view['charge_coverage'] = {
             'not_documented_in_returned_terms': missing,
             'unknown_for_these_categories': ['amount', 'mandatory_or_optional', 'who_collects', 'payment_time'],
             'scope': ('This product and query only. An exclusion only states what the fare omits. '
                       'For a missing term, give the known inclusion status and offer to verify the rest.')}
+        if supplements:
+            view['charge_coverage']['room_supplement'] = {
+                'term_ids': supplements,
+                'verify_against': 'Actual room occupancy and each term’s conditions',
+                'not_established_by_party_size': ['number of single rooms', 'amount due', 'room availability']}
 
 
 def project_age_bounds(item):
@@ -67,6 +73,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True):
     if name == 'calculate_dates' and result.get('status') == 'success':
         return {**deepcopy(result), 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
+            'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days')
+                                        if arguments.get(k) is not None},
+            'feasibility': 'Unchecked. State the calendar result conditionally on these endpoints. Check separately what the end date means to the guest.',
             'not_verified': ['transport timetable', 'arrival home', 'leave needed', 'connection feasibility']}}
     if name == 'quote' and 'financial_terms' in result:
         view = deepcopy(result)

@@ -12,10 +12,14 @@ from beta.catalog import Catalog, TravelPlan, customer_catalog
 def terms(text):
     # Retrieval tokens, not intent decisions. Semantic interpretation stays with the Agent.
     text = text.casefold()
-    words = set(re.findall(r'[^\W_]+', text))
+    words = query_words(text)
     for run in re.findall(r'[\u3400-\u9fff]+', text):
         words.update(run[i:i+2] for i in range(len(run)-1))
     return words
+
+
+def query_words(text):
+    return set(re.findall(r'[^\W_]+', text.casefold()))
 
 
 def grouped_facts(entity):
@@ -88,6 +92,7 @@ class CatalogService:
         if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
         if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
         query_terms = terms(query)
+        words = query_words(query)
         matches = []
         outside_scope = []
         catalogue_counts={}
@@ -133,6 +138,7 @@ class CatalogService:
             # no destination-specific keywords or suitability decisions here.
             preference_score = sum(any(same_value(actual,value) for actual in filter_values.get(key, [])) for key, value in preferences.items())
             matches.append({'entity': {k: entity[k] for k in ('id', 'kind', 'names', 'summary', 'themes', 'duration_days', 'applicable_rules')},
+                            'matched_query_words':sorted(w for w in words if w in headings or w in summary or w in body),
                             'destination_ids':entity['destination_ids'],
                             'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
                                 for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope')},
@@ -144,12 +150,15 @@ class CatalogService:
         lexical_count=sum(bool(m['lexical_score']) for m in matches)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
         outside_scope.sort(key=lambda x:x['lexical_score'],reverse=True)
+        missing_words = words.difference(*(m['matched_query_words'] for m in matches[:limit]))
         return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
                 'query_scope':{'kinds':kinds,'destination_ids':destination_ids,
                     'matching_public_entries_excluded_by_scope':len(outside_scope),
                     'excluded_examples':outside_scope[:3],
                     'meaning':'These directory entries are excluded, not accepted matches or recommendations. If the requested kinds or destinations were your search assumption rather than the guest requirement, consider another query with appropriate filters. Inspect facts and conditions before using an option. Only public entries for this service mode are considered; no current availability is established.'},
                 'coverage':{'customer_visible_catalogue_counts':catalogue_counts,
+                    'query_words_absent_from_returned_entries':sorted(missing_words),
+                    'word_scope':'Literal words in these public entries only. Partial matches and aliases can still rank. A matching name alone does not verify a requested fact.',
                     'eligible_after_explicit_filters':eligible_count,
                     'lexical_matches':lexical_count,'ranked_candidates':len(matches),
                     'returned':min(limit,len(matches)),'has_more_ranked_candidates':len(matches)>limit,

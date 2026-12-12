@@ -61,6 +61,22 @@ def assert_history_order(db, session_id, expected_ids):
         raise ValueError('Replay history order differs from source; paid execution forbidden')
 
 
+def expected_dialogue(rows):
+    """Build the wire contract independently of the runtime projection."""
+    result = []
+    for row in rows[-40:]:
+        role = row.payload['role']
+        if role == 'user':
+            marker = '[event_id=' + row.id + '] '
+        elif role == 'assistant':
+            marker = '[Advisor reply] ' if row.payload.get('actor') == 'advisor' else '[Assistant reply] '
+            marker += '[Prior wording only · claims unverified] '
+        else:
+            raise ValueError('Unrecognized replay speaker')
+        result.append({'role':role, 'content':marker + row.payload['content']})
+    return result
+
+
 def assert_wire_prefix(body, expected):
     """Check actual provider input, excluding the system and current tool loop."""
     actual = body['messages'][1:1+len(expected)]
