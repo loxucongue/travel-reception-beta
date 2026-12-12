@@ -5,13 +5,84 @@ model call needs the committed display scope/progress; read tools remain the
 source for factual reasoning. This projection never changes or edits a reply.
 """
 from copy import deepcopy
+from typing import get_args
+
+from beta.catalog import FinancialTerm
 
 
-def model_tool_result(name, arguments, result):
+_TERM_KINDS = get_args(FinancialTerm.model_fields['kind'].annotation)
+
+
+def add_charge_coverage(view):
+    """Describe only the terms visible on this particular public result.
+
+    A narrow read without financial_terms says nothing about their existence.
+    Do not inspect private/expired rows or infer a zero charge from absence.
+    """
+    terms = view.get('financial_terms')
+    if not isinstance(terms, list):
+        return
+    kinds = {t['kind'] for t in terms if t.get('kind')}
+    missing = [k for k in _TERM_KINDS if k not in kinds]
+    if missing:
+        view['charge_coverage'] = {
+            'not_documented_in_returned_terms': missing,
+            'unknown_for_these_categories': ['amount', 'mandatory_or_optional', 'who_collects', 'payment_time'],
+            'scope': ('This product and query only. An exclusion only states what the fare omits. '
+                      'For a missing term, give the known inclusion status and offer to verify the rest.')}
+
+
+def project_age_bounds(item):
+    """Express half-open age bands in whole completed years, keeping source bounds."""
+    for fact in item.get('facts', []):
+        value = fact.get('value')
+        if fact.get('key') != 'age' or not isinstance(value, dict):
+            continue
+        rows = value.get('conditions')
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            span = row.get('age_years') if isinstance(row, dict) else None
+            if not isinstance(span, dict):
+                continue
+            lo, hi = span.get('minimum_inclusive'), span.get('maximum_exclusive')
+            if type(lo) is int and type(hi) is int and 0 <= lo < hi:
+                row['completed_years_inclusive'] = [lo, hi - 1]
+
+
+def model_tool_result(name, arguments, result, *, presentation_enabled=True):
+    if name == 'read_catalog' and result.get('status') == 'success':
+        view = deepcopy(result)
+        for item in view.get('items', []):
+            project_age_bounds(item)
+            if item.get('kind') != 'route':
+                continue
+            add_charge_coverage(item)
+            if presentation_enabled and len(item.get('available_introductions', [])) == 1:
+                item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
+            item['itinerary_scope'] = {
+                'covers':'Local service between the documented endpoints only.',
+                'outside_scope':['journey to meeting point','travel home','live transport times','leave duration']}
+        return view
+    if name == 'calculate_dates' and result.get('status') == 'success':
+        return {**deepcopy(result), 'scope_of_result': {
+            'calculated': 'Calendar dates only, under the supplied assumptions.',
+            'not_verified': ['transport timetable', 'arrival home', 'leave needed', 'connection feasibility']}}
     if name == 'quote' and 'financial_terms' in result:
         view = deepcopy(result)
+        add_charge_coverage(view)
+        if presentation_enabled and result.get('quote_record_id') and arguments.get('product_id') and any(
+                result.get(k) for k in ('offers','references','conditional_offers','conditional_references')):
+            view['presentation_arguments'] = {'kind':'quote', 'ids':[arguments['product_id']],
+                                              'quote_source_id':result['quote_record_id']}
+        view['fare_options'] = [
+            {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),
+             'applies_when':deepcopy(o.get('applies_when')),
+             'unresolved_inputs':deepcopy(o.get('unresolved_customer_inputs', []))}
+            for key in ('offers','references','conditional_offers','conditional_references')
+            for o in result.get(key, []) if o.get('offer_id')]
         view['fare_scope'] = {
-            'base': 'Use only the matching offer and its party, service, date and eligibility. Keep reference and conditional amounts labelled.',
+            'base': 'Use the offer currency. No exchange rate was verified. Each option belongs to its own group type. A calculation does not confirm the guest has chosen it or that alternatives are unavailable. Keep reference and conditional amounts labelled with their party, service and eligibility.',
             'coverage': 'Read included and excluded with their qualifications. An unlisted component is unknown.',
             'charges': 'Each financial term applies under its own conditions. Party size does not establish room allocation or willingness to pay. Only supplement_scenarios records conditional combined calculations; this is not a booking.'}
         return view
@@ -35,12 +106,15 @@ def model_tool_result(name, arguments, result):
         'External delivery, inventory and booking are not confirmed by display.'
     )
     if result.get('kind') == 'introduction':
+        if result.get('complete') and not result.get('already_presented'):
+            receipt['meaning'] += ' The complete introduction is on screen. A single short personal question or answer is usually enough.'
         receipt['shown_items'] = [
             {key: deepcopy(item[key]) for key in ('id', 'kind', 'material_id') if key in item}
             for item in result.get('items', [])
         ]
     elif result.get('kind') == 'quote':
-        receipt['meaning'] += ' The quotation card uses the exact quote_source_id result, with its original conditions and gaps.'
+        receipt['meaning'] += (' The displayed card already gives the price breakdown, conditions and gaps from quote_source_id. '
+                               'Focus chat on the guest-specific difference or unanswered question. Restate a figure only if it helps answer the guest.')
     else:
         receipt['shown_cards'] = [
             {'id': card['id'], 'names': deepcopy(card['names']),

@@ -47,6 +47,33 @@ def test_new_call_ids_and_restart_do_not_repeat_quote(quoted):
         assert len(list(db.scalars(select(Record).where(Record.kind=='presentation'))))==1
 
 
+def test_owned_quote_alone_binds_display_and_reuses_original_receipt(quoted):
+    priced=query(quoted)
+    args={'kind':'quote','quote_source_id':'price'}
+    shown=execute(quoted,'present',args,'display')
+    assert shown['product_id']=='r' and shown['quotation']==priced
+    assert show(quoted,id='again')['presentation_id']==shown['presentation_id']
+    with pytest.raises(ValueError):
+        Present.model_validate({**args,'ids':['r','other']})
+    with pytest.raises(ValueError):
+        Present.model_validate({'kind':'introduction'})
+
+
+def test_omitted_product_never_bypasses_source_or_trip_validation(quoted):
+    query(quoted)
+    with quoted[0]() as db:
+        source=db.get(Record,'price')
+        put(db,'tool',deepcopy(source.payload),owner='other',id='foreign')
+        trip=db.get(Record,'trip')
+        trip.payload={**trip.payload,'travel_party':{'state':'known','value':'friends'}}
+        db.commit()
+    for source,reason in [('foreign','quote_source_not_available'),('price','quote_context_changed')]:
+        result=execute(quoted,'present',{'kind':'quote','quote_source_id':source},'check-'+source)
+        assert result['reason']==reason and 'quotation' not in result
+    with quoted[0]() as db:
+        assert db.scalar(select(Record).where(Record.kind=='presentation')) is None
+
+
 @pytest.mark.parametrize('change',['revision','needs','date','release','handoff'])
 def test_changed_context_requires_new_quote(quoted,change):
     query(quoted)

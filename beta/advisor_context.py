@@ -10,16 +10,20 @@ import json
 from beta.catalog_actions import read_call
 from beta.business_clock import business_now
 from beta.evidence_projection import compact_evidence
+from beta.presentation_context import add_charge_coverage, project_age_bounds
 
 
 def _product_view(product):
     """Factor repeated, identical qualifications only within one public product."""
+    if product.get('kind') == 'route':
+        add_charge_coverage(product)
     facts = product.get('facts', [])
     by_id = {f['id']: f for f in facts}
     for f in facts:
         qualifiers = f.get('qualifying_facts')
         if qualifiers and len(by_id) == len(facts) and all(q.get('id') and by_id.get(q['id']) == q for q in qualifiers):
             f['qualifying_fact_ids'] = [q['id'] for q in f.pop('qualifying_facts')]
+    project_age_bounds(product)
     return product
 
 
@@ -29,7 +33,8 @@ def _conditions_view(product):
     keys = {'service', 'reference_scope', 'product_scope', 'arrival_departure',
             'departure_reference', 'departure_schedule', 'included', 'excluded',
             'group_terms', 'room', 'accommodation', 'pricing_condition',
-            'price_scope', 'price_status', 'price_availability', 'service_options'}
+            'price_scope', 'price_status', 'price_availability', 'service_options',
+            'age', 'service_scope', 'scope'}
     pending = {f['id'] for f in facts if f['key'] in keys}
     keep = set()
     while pending:
@@ -44,7 +49,7 @@ def _conditions_view(product):
 def _service_view(product):
     # Retain *all* qualifications for each retained value. If even the complete
     # condition set won't fit, expose just the itinerary boundary and reload.
-    view = {k: v for k, v in product.items() if k not in ('facts', 'financial_terms')}
+    view = {k: v for k, v in product.items() if k not in ('facts', 'financial_terms', 'charge_coverage')}
     view['not_loaded'] = [*view['not_loaded'], 'facts', 'financial_terms']
     return view
 

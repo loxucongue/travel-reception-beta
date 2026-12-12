@@ -87,6 +87,20 @@ def initialize():
     print(json.dumps({'allocated_existing_cny': amount, 'cases': [c['source_conversation_id'] for c in cases], 'release': rid}))
 
 
+def pause_replay(db, data):
+    """Leave the tape paused, but don't strand a failed child as running."""
+    parent = db.get(Job, data['parent_id'])
+    pending = data.get('pending') or {}
+    if pending.get('stage') == 'turn':
+        child = db.get(Job, pending['job_id'])
+        if child and child.owner == parent.owner == data['session_id'] and (
+                child.kind == 'evaluation_turn' and child.status == 'running'):
+            child.status = 'failed'
+            child.error = data['failure']
+            child.result = {**child.result, 'sent': False}
+    parent.status = 'paused'
+
+
 async def run(args):
     import beta.catalog_runtime as runtime
     manifest = read(OUT / 'manifest.json')
@@ -159,7 +173,8 @@ async def run(args):
         except Exception as exc:
             data['failure'] = type(exc).__name__ + ': ' + str(exc)[:180]; write(output_path, data)
             with sessions() as db:
-                parent = db.get(Job, parent_id); parent.status = 'paused'; db.commit()
+                pause_replay(db, data)
+                db.commit()
             print(data['failure'], flush=True); return
     data['customer_tape_complete'] = sum('input' in t for t in data['dialogue']) == len(case['turns'])
     if data['customer_tape_complete']:

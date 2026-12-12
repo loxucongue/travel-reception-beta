@@ -40,3 +40,18 @@ def test_discount_trace_has_exact_band_scope_not_a_general_threshold():
         'party_min':4,'party_max':5,'children':0,'valid_from':'2027-10-10','valid_until':'2027-10-10'}
     assert calculation['adjustments'][0]['amount']=='-200'
     assert result['offers'][0]['total']=='36500'
+
+
+def test_quote_preserves_source_zero_rows_but_explains_only_effective_adjustments():
+    g=graph()
+    p=g.prices[0]
+    p.prerequisites=[]
+    p.party_min=4
+    p.party_max=5
+    p.calculation=PriceCalculation(base_amount='7500',adjustments=[
+        {'label':'unrelated optional charge','amount':'0.00'},
+        {'label':'party discount','amount':'-200'}],evidence=[E],status='approved')
+    offer=CatalogService(g,today=date(2026,12,5)).quote('r','2027-10-10',5,0,'shared')['offers'][0]
+    assert len(p.calculation.adjustments)==2
+    assert [a['amount'] for a in offer['calculation']['adjustments']]==['-200']
+    assert offer['total']=='36500'

@@ -84,7 +84,7 @@ class SupplementSelection(Arguments):
 
 
 class Quote(Arguments):
-    product_id: str
+    product_id: str = Field(description='Before quoting, finish any current updates to party_size, composition, travel_party, dates, duration or selected_route. Changes to those needs invalidate a saved quote. Then use the catalogue product ID.')
     query_scope: Literal['current_trip','reference'] = Field('current_trip', description='current_trip binds known party/child counts from saved customer needs; save those needs first and omit redundant count parameters. reference queries a deliberately different example, clearly separate from this customer price; it cannot establish a component fare for their party.')
     departure: str = ''
     departure_window: TravelDateWindow | None = Field(None,
@@ -107,7 +107,7 @@ class Quote(Arguments):
 
 
 class Present(Arguments):
-    ids: list[str] = Field(default_factory=list, max_length=12)
+    ids: list[str] = Field(default_factory=list, max_length=12, description='Product IDs for catalogue displays. For a quote the saved record supplies its product; if provided, ids must match it. No IDs for a contact invitation.')
     reasons: dict[str, str] = {}
     kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote', 'contact_invitation']
     customer_message: str = Field('', max_length=6000, description='Only for contact_invitation: the complete customer-facing reply, including the useful answer and voluntary invitation you choose to make. This action commits that reply once and ends the turn; do not send a second text reply. Records an invitation, not contact consent or acquisition. Choose timing and wording from the conversation and service mode.')
@@ -127,12 +127,12 @@ class Present(Arguments):
             if (not self.customer_message.strip() or self.ids or self.reasons or self.quote_source_id or
                     self.material_ids or self.dimensions or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
                 raise ValueError('Invitation presentation requires a complete customer_message and no catalogue display fields')
-        elif self.customer_message or not self.ids:
+        elif self.customer_message or (self.kind!='quote' and not self.ids):
             raise ValueError('Catalogue presentations require product IDs and no customer_message')
         if self.kind == 'quote':
-            if (len(self.ids)!=1 or not self.quote_source_id or self.reasons or self.dimensions or
+            if (len(self.ids)>1 or not self.quote_source_id or self.reasons or self.dimensions or
                     self.material_ids or self.repeat_source_id or self.repeat_reason or self.introduction_limit is not None):
-                raise ValueError('Quote display requires one product and a quote source; no generated amounts, reasons, media or introduction options')
+                raise ValueError('Quote display requires a quote source and at most one matching product; no generated amounts, reasons, media or introduction options')
         elif self.quote_source_id:
             raise ValueError('Quote source is only for kind=quote')
         return self
@@ -185,11 +185,11 @@ class CheckPlan(Arguments):
 
 class UpdateTrip(NeedReference):
     value: Any = Field(None, description='For party_size (persons), an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition, for duration use duration_details instead. Other fields retain the sourced value as valid JSON. The supporting quote identifies evidence, not the value. Known/inferred require a value; undecided/declined may be null.')
-    duration_details: TravelDuration | None = Field(None, description='For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Preserve the customer stated basis. Catalogue tour length does not determine their available time or establish transport feasibility.')
+    duration_details: TravelDuration | None = Field(None, description='For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Record the duration the guest states. A span of possible starts belongs only in date_choices. Catalogue tour length, calendar calculations and past advisor estimates do not establish available time or transport feasibility.')
     party_composition: PartyComposition | None = Field(None, description='For composition only, instead of value: patch customer-stated adults, children, child_ages or room_request. Omit unchanged components to retain them and their sources; explicit null clears a component. Record adults/children from the customer, never infer adult-only from silence or age thresholds. Qualitative family/solo is travel_party; private/shared purchase is service_mode. Room requests do not establish included bedding or a fee exemption.')
     state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
-    quote: str = Field(min_length=1, description='Exact supporting words from source_id, interpreted in context. A generic acknowledgement does not establish assumptions from your own previous answer.')
+    quote: str = Field(min_length=1, description='Copy the complete relevant clause verbatim, including original line breaks and punctuation. Keep the action, qualifiers and uncertainty with the number. A generic acknowledgement does not establish assumptions from your own previous answer.')
     date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Save arrival at a transit city and departure from Tibet separately, with their own exact quotes; these endpoints do not establish a whole holiday. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
 
     @model_validator(mode='after')

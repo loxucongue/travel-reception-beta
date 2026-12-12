@@ -440,7 +440,9 @@ class CatalogService:
                            'group_type':p.group_type, 'children':children,
                            'party_min':p.party_min, 'party_max':p.party_max,
                            'calculation': {'base_amount':str(p.calculation.base_amount),
-                               'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments],
+                               # Keep zero placeholders in the source tariff for audit.
+                               # They do not describe a fee or a discount on this offer.
+                               'adjustments':[a.model_dump(mode='json') for a in p.calculation.adjustments if a.amount != 0],
                                'applies_to':{'product_id':product_id,'offer_id':p.id,'group_type':p.group_type,
                                    'party_min':p.party_min,'party_max':p.party_max,'children':children,
                                    'valid_from':p.valid_from.isoformat(),'valid_until':p.valid_until.isoformat()},

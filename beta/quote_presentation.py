@@ -26,7 +26,9 @@ def present_quote(db, session, snapshot, service, args):
     if payload.get('release_digest') != snapshot['digest']:
         return invalid
     product_id = payload['arguments']['product_id']
-    if args['ids'] != [product_id] or product_id not in service.entities:
+    # The owned, release-bound calculation determines the single product.
+    # An optional caller-supplied ID is an assertion, never an override.
+    if product_id not in service.entities or (args['ids'] and args['ids'] != [product_id]):
         return invalid
     binding = payload['quote_binding']
     if (binding['source_revision'] != session.revision or
