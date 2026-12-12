@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from beta.catalog_service import CatalogService
 from beta.scoped_rules import permission_denied
-from beta.source_reply import approved_coverage
+from beta.source_reply import approved_coverage, coverage_line
 
 
 class Probe(BaseModel):
@@ -44,6 +44,37 @@ def valid_blob(root, key):
     except OSError:
         return False
     return digest.hexdigest() == key
+
+
+def quote_preview(result):
+    """Fixed-date test only. Retain the QuoteView fields, never raw source or operator data."""
+    def keep(row, keys):
+        return {k:row[k] for k in keys.split() if k in row}
+    view=keep(result,'missing financial_terms_pending')
+    view['offers']=[]
+    for offer in result.get('offers',[]):
+        row=keep(offer,'offer_id reference_only amount total currency unit departure party_size children group_type valid_from valid_until')
+        row['eligibility']=keep(offer.get('eligibility') or {},'weekday_names minimum_notice_days excluded_dates')
+        view['offers'].append(row)
+    view['references']=[keep(r,'offer_id amount currency unit reference_total party_size children validity_state valid_from valid_until months requested_departure description excluded_conditions unconfirmed_conditions')
+                        for r in result.get('references',[])]
+    view['customer_prerequisites']=[{'token':str(i),'description':p['description']}
+                                    for i,p in enumerate(result.get('customer_prerequisites',[]))]
+    view['financial_terms']=[keep(t,'id description conditions valid_from valid_until amount currency unit')
+                             for t in result.get('financial_terms',[])]
+    if result.get('fare_coverage'):
+        view['fare_coverage']={}
+        for key in ('included','excluded'):
+            item=result['fare_coverage'].get(key) or {}
+            rows=[]
+            for f in item.get('facts',[]):
+                # Preserve a gap marker for any item the card would omit.
+                if f.get('status')!='approved' or f.get('audience')!='customer' or not isinstance(f.get('value'),str):
+                    rows.append({})
+                    continue
+                rows.append({**keep(f,'status audience value id'),'qualifying_facts':[True] if f.get('qualifying_facts') else []})
+            view['fare_coverage'][key]={'state':item.get('state'),'facts':rows}
+    return view
 
 
 def inspect_catalog(snapshot, probe, blob_root):
@@ -106,13 +137,20 @@ def inspect_catalog(snapshot, probe, blob_root):
                         and isinstance(f['value'],dict) and isinstance(f['value'].get('source_market'),str)})
         keys = Counter(f['key'] for f in facts)
         sale = cfg['modes'][mode]
-        coverage = approved_coverage(cfg,mode,route,probe.language) if show else {}
+        coverage = approved_coverage(cfg,mode,route,probe.language) if show and readable else {}
         quote = {}
         if probe.departure and allowed('quote'):
             quote = svc.quote(rid,probe.departure.isoformat(),probe.party,probe.children,probe.group)
         fares = Counter(p.kind for p in svc.catalog.prices if p.id in route['offer_ids']
                         and p.product_id==rid and p.audience=='customer')
+        gaps=set(quote.get('missing',[]))
+        if not quote.get('offers') and not quote.get('references'):
+            gaps.update(reason for entry in quote.get('inapplicable',[]) for reason in entry.get('reasons',[]))
         row.update(
+            presentation_enabled=show,
+            fee_preview={k:coverage_line(k,f,probe.language) for k,f in coverage.items()},
+            quote_preview=quote_preview(quote) if quote and show else None,
+            quote_gaps=sorted(gaps),
             intro=reason, items=items, missing=missing, shown_images=len(shown),
             package_modes=[p.service_modes for p in packages],
             destinations=destinations, source_markets=markets, linked_media=linked,

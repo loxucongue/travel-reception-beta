@@ -7,14 +7,22 @@
 .readiness label{display:grid;gap:5px;max-width:100%}
 .readiness .controls label{min-width:0}
 .readiness .controls label select{width:100%}
-.readiness .matrix-detail{scroll-margin:12px}
+.readiness .matrix-detail{scroll-margin:12px;overflow-wrap:anywhere}
+.readiness .sample-card{max-width:760px;background:#f6f9fd;border:1px solid var(--cw-line);padding:16px;border-radius:10px;line-height:1.6}
+.readiness .sample-card h4:first-child{margin-top:0}
+.readiness .sample-card p{margin:6px 0;white-space:pre-wrap}
 .readiness .matrix-detail img{max-height:340px}
 .readiness select,.readiness input{min-width:0;max-width:100%;padding:8px;border:1px solid var(--cw-line);border-radius:6px}
 .readiness .controls input{width:100%;box-sizing:border-box}
 .readiness .matrix-wrap{overflow:auto;max-height:430px;border:1px solid var(--cw-line);border-radius:8px}
 .readiness table{width:100%;border-spacing:0;background:white;font-size:13px}
 .readiness th,.readiness td{padding:7px;border-bottom:1px solid var(--cw-line);text-align:left}
-.readiness th{min-width:137px;max-width:190px;overflow-wrap:anywhere}
+.readiness .matrix-wrap table{border-collapse:separate;min-width:100%}
+.readiness .matrix-wrap :is(th,td){padding:7px}
+.readiness .matrix-wrap th:first-child{position:sticky;left:0;white-space:normal;overflow-wrap:anywhere;min-width:135px;max-width:180px;box-shadow:1px 0 var(--cw-line)}
+.readiness .matrix-wrap thead th:first-child{z-index:2}
+.readiness .matrix-wrap tbody th{background:white}
+@media(max-width:480px){.readiness .matrix-wrap th:first-child{min-width:102px;max-width:110px}}
 .readiness thead th{background:#edf2fc;position:sticky;top:0;min-width:96px;z-index:1}
 .readiness tbody button{width:100%;padding:5px;white-space:nowrap;border-color:transparent;background:#f3f6fb}
 .readiness tbody .issue{background:#fff3e1;color:#924100}

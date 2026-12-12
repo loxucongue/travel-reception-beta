@@ -1,6 +1,36 @@
 import React,{useEffect,useState} from 'react';
 import {IntroductionPreview} from './IntroductionPreview';
+import {QuoteView} from './QuoteView';
 import './readiness.css';
+
+const gapNames:Record<string,string>={
+ child_price:'缺少适用的儿童计价条件，不能直接按成人计算',conditional_price_confirmation:'价格条件尚未转成可计算规则',
+ price_validity:'缺少完整有效期',party_conditions:'缺少适用人数范围',amount_or_unit:'金额或计价单位待核对',
+ approved_price_calculation:'计价方法待审核',approved_price_eligibility:'适用条件待审核',approved_price_prerequisites:'报价前的确认条件待审核',
+ reference_terms_review:'参考价格的条件待审核',reference_condition_conversion:'参考条件尚待整理',
+ applicable_retail_price:'找不到符合本次条件的对客价格，仍可另行核价',departure_weekday:'出发星期不符合部分价格条件',
+ minimum_notice_days:'部分价格要求更早确认',excluded_date:'查询日期在部分价格的排除范围内'
+};
+
+function FeeCheck({row:r}:{row:any}){
+ if(!r.presentation_enabled||!r.read_enabled)return <p>本模式未同时开放读取和展示，不能直接引用费用原文。</p>;
+ return <section className="sample-card" aria-label="费用原文核对">
+  <h4>可直接回复的费用原文</h4>
+  {['included','excluded'].map(key=><p key={key}>{r.fee_preview[key]||
+   ((key==='included'?'包含':'不含')+' · '+(!r.fees[key]?'没有可读取的对应条目':r.fees[key]>1?'存在多条记录，需核实适用范围':'本版本、模式及语言下未取得可直接引用的文字'))}</p>)}
+  <small>原文直引与报价卡的授权分开核对。没有可直引文字时，不能据此认定产品不包含该项目。</small>
+ </section>
+}
+
+function FareCheck({row:r,language}:{row:any,language:'zh'|'en'}){
+ if(!r.quote_enabled||!r.quote_status)return null;
+ return <>
+  {!!r.quote_gaps.length&&<section aria-label="试算条件待核实"><h4>试算中需要核实的条件</h4><ul>{r.quote_gaps.map((k:string)=><li key={k}>{gapNames[k]||'该项条件待审核'}</li>)}</ul></section>}
+  {r.quote_preview?<section className="sample-card"><h4>报价卡预览 · 仅按本次条件试算</h4>
+    <QuoteView result={r.quote_preview} language={language}/>
+   </section>:<p>本模式允许查价，未开放展示，客户不会收到这张报价卡。</p>}
+ </>
+}
 
 type Version={id:string;kind:string;name:string;modes:Record<string,string>};
 type Request=(path:string,method?:string,body?:unknown)=>Promise<any>;
@@ -10,12 +40,12 @@ const availability:Record<string,string>={disabled:'展示关闭',scope:'模式�
 const label=(x:boolean)=>x?'开启':'关闭';
 function cells(r:any){
  if(r.unavailable)return columns.map(()=>['待审核','产品尚未进入可用目录，请核对资料审核状态。']);
- const sample=r.quote_status==='not_applicable'?'条件不符':r.quote_status?(r.offer_count?'有报价':r.reference_count?'仅参考':'需核对'):r.fares.retail?'有零售价':r.fares.reference?'有参考价':'待核价';
+ const sample=r.quote_status==='needs_customer_confirmation'?'待客户确认':r.quote_status==='not_applicable'?'条件不符':r.quote_status?(r.offer_count?'有报价':r.reference_count?'仅参考':'需核对'):r.fares.retail?'有零售价':r.fares.reference?'有参考价':'待核价';
  return [
  [!r.search_enabled?'搜索关闭':!r.read_enabled?'读取关闭':r.themes.length?r.themes.length+' 个主题':r.summary?'有简介':r.materials?'有关联素材':'待补主题','可供检索的主题 · '+(r.themes.join('、')||'待补或未开放')+'。素材关联 '+r.materials+' 项，需核实是否适合首次介绍。'],
  [availability[r.intro],r.intro==='available'?'取出 '+r.items.length+' 项，含 '+r.shown_images+' 张图片。下方为原资料预览，请核对图文语言和适用市场。':'检查模式范围、引用、素材完整性和展示权限。'],
- [r.coverage.length===2?'可直接展示':r.coverage.length?'部分可展示':'需核对授权','可读包含 '+r.fees.included+' 项，不含 '+r.fees.excluded+' 项。当前语言可直接展示 · '+(r.coverage.map((k:string)=>k==='included'?'包含':'不含').join('、')||'无')+'。仍可按权限查阅资料。'],
- [r.quote_enabled?sample:'报价关闭','零售价记录 '+(r.fares.retail||0)+' 条，参考价记录 '+(r.fares.reference||0)+' 条。'+(r.quote_status?'指定条件返回 '+r.offer_count+' 个报价、'+r.reference_count+' 个参考结果。请再核实适用市场和服务条件。':'选择出发日后可按人数和团型试算。') ],
+ [!r.presentation_enabled?'展示关闭':!r.read_enabled?'读取关闭':r.coverage.length===2?'可直接展示':r.coverage.length?'部分可展示':'需核对授权','可读包含 '+r.fees.included+' 项，不含 '+r.fees.excluded+' 项。当前语言可直接展示 · '+(r.coverage.map((k:string)=>k==='included'?'包含':'不含').join('、')||'无')+'。'],
+ [!r.quote_enabled?'报价关闭':!r.presentation_enabled?'仅可查询':sample,'零售价记录 '+(r.fares.retail||0)+' 条，参考价记录 '+(r.fares.reference||0)+' 条。'+(r.quote_status?'指定条件返回 '+r.offer_count+' 个报价、'+r.reference_count+' 个参考结果。请再核实适用市场和服务条件。':'选择出发日后可按人数和团型试算。') ],
  [r.read_enabled?r.public_facts+' 项事实':'读取关闭','统计可读事实，包含共享资料。以实际咨询检验能否解答住宿、节奏、额外费用等顾虑。'],
  [r.scheduled||r.silence?'可评估':'未启用','主动安排工具'+label(r.scheduled)+'，回复后自动评估'+label(r.silence)+'。介绍包外关联素材 '+r.other_materials+' 项，实际使用前仍需检查触达权限与已展示记录。'],
  [r.invites?'可提议':'原地服务','邀联工具'+label(r.invites)+'，交接工具'+label(r.handoff)+'。仍须遵循该模式接待方法与客户意愿，不能据此认定已取得联系方式。']
@@ -90,6 +120,9 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
    {!focus?<p>没有匹配的产品。</p>:<section className="cw-card matrix-detail" aria-live="polite">
     <div className="cw-heading"><h3>{focus.name} · {columns[col]}</h3>{active?.kind==='draft'?<button onClick={()=>open(focus.id,pages[col])}>定位到{pages[col]}</button>:<span>冻结版只读</span>}</div>
     <p>{detail[1]}</p>
+    {!focus.unavailable&&col===2&&<FeeCheck row={focus}/>}
+    {col===3&&result.probe.departure&&<p>出发 {result.probe.departure} · {result.probe.party} 人（含儿童 {result.probe.children} 人） · {({shared:'拼团',private:'独立团',custom:'定制'} as Record<string,string>)[result.probe.group]} · 按 {result.probe.as_of} 查询</p>}
+    {!focus.unavailable&&col===3&&<FareCheck row={focus} language={result.probe.language}/>}
     <p>目的地 · {Object.values(focus.destinations||{}).join('、')||'未指定或不可读'}　资料市场 · {focus.source_markets?.join('、')||'未单独标明'}。客人身份和服务资格需另行确认。</p>
     {col===0&&focus.summary&&<p>产品简介 · {focus.summary}</p>}
     {[0,1,5].includes(col)&&!!focus.linked_media?.length&&<details className="linked" key={focus.id}>

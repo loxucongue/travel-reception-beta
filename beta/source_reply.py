@@ -48,6 +48,11 @@ def approved_coverage(config,mode,product,lang):
     return entries
 
 
+def coverage_line(key, fact, language):
+    label={'included':('團費包含','Included'),'excluded':('團費未含','Excluded')}[key][int(language=='en')]
+    return f"{label} {fact['value']}"
+
+
 def present_reply(db, session, snapshot, service, args, job_id):
     if args.get('invitation'):
         # Check before creating a card. A denied invitation must leave the
@@ -83,8 +88,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
                         'correction':'Read the qualified facts first. Use the applicable source card or explain the evidence in the guest language.'}
             fact=coverage[key]
             fields[key]={'fact_id':fact['id'],'public_digest':digest(fact)}
-            label={'included':('團費包含','Included'),'excluded':('團費未含','Excluded')}[key][int(en)]
-            lines.append(f"{label} {fact['value']}")
+            lines.append(coverage_line(key,fact,args['display_language']))
             continue
         if key in ('room_supplement','tip'):
             applicable = [t['id'] for t in terms if t['kind']==key]
