@@ -18,6 +18,25 @@ SOURCE_DIRECTORY_CHARS=4000
 DATED_SOURCE_TOOLS=SOURCE_TOOLS-{'load_skill','calculate_dates'}
 
 
+def latest_display(db, session_id):
+    """Only the identity of what was shown, independent of quote validity."""
+    item = Record.payload
+    keys = ('kind', 'release_id', 'product_id', 'next_item_index', 'cards')
+    row = db.execute(select(*(item[key] for key in keys)).where(
+        Record.kind=='presentation', Record.owner==session_id)
+        .order_by(Record.created_at.desc(), Record.id.desc()).limit(1)).first()
+    if not row:
+        return {}
+    kind, release_id, product_id, progress, cards = row
+    if kind in ('recommendation', 'itinerary'):
+        product_id = cards[0].get('id') if cards and len(cards)==1 else None
+    elif kind != 'quote' and not (kind == 'introduction' and progress):
+        return {}
+    if not product_id or not release_id:
+        return {}
+    return {'kind':kind, 'product_id':product_id, 'release_id':release_id}
+
+
 def introduction_context(db, session_id):
     """Keep actual introduction execution independent of other display traffic.
 
@@ -28,7 +47,8 @@ def introduction_context(db, session_id):
         Record.kind=='presentation', Record.owner==session_id,
         Record.payload['kind'].as_string()=='introduction')
         .order_by(Record.created_at.desc(), Record.id.desc()).limit(31)))
-    return {'recorded_introductions':[
+    return {'last_single_product_display':latest_display(db,session_id),
+        'recorded_introductions':[
         {'id':row.id, **{key:row.payload.get(key) for key in (
             'product_id','package_id','package_version','release_id',
             'execution_state','start_item_index','next_item_index','total_items',

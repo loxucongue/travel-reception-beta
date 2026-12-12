@@ -20,13 +20,13 @@ def projection(monkeypatch, facts, **extra):
 
 def test_rehearsal_receipt_scoped_to_active_release(monkeypatch):
     projection(monkeypatch, [])
-    receipt = {'release_id':'v','product_id':'p','next_item_index':1}
-    ctx = {'active_release_id':'v','recorded_introductions':[receipt]}
+    receipt = {'release_id':'v','product_id':'p','kind':'quote'}
+    ctx = {'active_release_id':'v','last_single_product_display':receipt}
     assert advisor_context({'digest':'d'}, 'sales', ctx)['products'][0]['relationships']==['previously_shown_only']
-    for field,value in [('next_item_index',0),('release_id','old'),('next_item_index',None)]:
-        c = {**ctx,'recorded_introductions':[{**receipt,field:value}]}
-        assert not advisor_context({'digest':'d'}, 'sales', c)['products']
+    assert not advisor_context({'digest':'d'},'sales',{**ctx,'active_release_id':'old'})['products']
     assert 'trip' not in ctx
+    ctx['trip']={'selected_route':{'state':'known','value':'other'}}
+    assert advisor_context({'digest':'d'},'sales',ctx)['products'][0]['relationships']==['recorded_selection']
 
 
 def test_large_product_keeps_scope_conditions_conflicts_and_reload(monkeypatch):
@@ -46,6 +46,25 @@ def test_large_product_keeps_scope_conditions_conflicts_and_reload(monkeypatch):
     row['qualifying_facts'][0]['value']='different'
     result=advisor_context({'digest':'d'},'sales',ctx)['products'][0]
     assert result['facts'][1]['qualifying_facts'][0]['value']=='different'
+
+
+def test_display_identity_uses_latest_owned_display_only(tmp_path):
+    from beta.context import latest_display
+    from beta.db import Base, factory, put
+    engine,sessions=factory('sqlite:///'+str(tmp_path/'display.db'))
+    Base.metadata.create_all(engine)
+    with sessions() as db:
+        for i,(kind,fields,expected) in enumerate([
+                ('introduction',{'next_item_index':0},None),
+                ('introduction',{'next_item_index':1},'p'),
+                ('quote',{'quotation':{'amount':'stale'}},'p'),
+                ('recommendation',{'cards':[{'id':'r'}]},'r'),
+                ('comparison',{'cards':[{'id':'r'},{'id':'q'}]},None)]):
+            put(db,'presentation',{'kind':kind,'product_id':'p','release_id':'v',**fields},owner='s',id=str(i))
+            db.commit()
+            result=latest_display(db,'s')
+            assert result.get('product_id')==expected and 'stale' not in str(result)
+            assert not latest_display(db,'other')
 
 
 def test_timing_focus_keeps_meaning_without_converting_events():

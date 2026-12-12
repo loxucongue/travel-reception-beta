@@ -69,13 +69,12 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         add(id, 'recorded_discussion')
     for id in trip.get('recommended_routes', []):
         add(id, 'recorded_recommendation')
-    # A displayed route may have no saved selection. Re-read one recent
-    # reference from this release only; an old quotation is never reused.
-    for shown in context.get('recorded_introductions', []):
-        if (shown.get('release_id') and shown['release_id'] == context.get('active_release_id')
-                and (shown.get('next_item_index') or 0) > 0 and shown.get('product_id')):
-            add(shown['product_id'], 'previously_shown_only')
-            break
+    # Prefer a fresh inspection or a recorded discussion. A displayed item
+    # only supplies a lookup key, never a guest preference or a price.
+    shown = context.get('last_single_product_display', {})
+    if (not references and shown.get('release_id')
+            and shown['release_id'] == context.get('active_release_id')):
+        add(shown.get('product_id'), 'previously_shown_only')
 
     products, omitted = [], []
     remaining = max_chars
