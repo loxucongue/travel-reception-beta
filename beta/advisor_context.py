@@ -10,7 +10,7 @@ import json
 from beta.catalog_actions import read_call
 from beta.business_clock import business_date
 from beta.evidence_projection import compact_evidence
-from beta.presentation_context import add_charge_coverage, charge_options, project_age_bounds
+from beta.presentation_context import add_charge_coverage, charge_options, followup_search_view, project_age_bounds
 
 
 def history_message(row):
@@ -146,7 +146,7 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             continue
         item = result['items'][0]
         product = {k: deepcopy(item[k]) for k in (
-            'id', 'names', 'kind', 'supplier_id', 'source_version', 'evidence',
+            'id', 'names', 'kind', 'supplier_id', 'destination_ids', 'source_version', 'evidence',
             'duration_days', 'start_place', 'end_place', 'facts',
             'applicable_rules', 'financial_terms', 'available_introductions',
             'available_dimensions', 'availability') if k in item}
@@ -219,6 +219,27 @@ def guest_focus(data, config, mode):
     return progress
 
 
+def scheduled_product_scope(data, prepared):
+    '''A current, single displayed route can focus background research only.'''
+    if (data.get('conversation_focus', {}).get('progress', {}).get('trigger') != 'scheduled_review'
+            or data.get('advisor_collaboration') or data.get('human_control') or prepared['omitted']):
+        return
+    shown = data.get('last_single_product_display', {})
+    routes = [p for p in prepared['products'] if p['kind'] == 'route']
+    if (not shown.get('release_id') or shown['release_id'] != data.get('active_release_id')
+            or len(routes) != 1 or routes[0]['id'] != shown.get('product_id')
+            or len(routes[0].get('destination_ids', [])) != 1):
+        return
+    product = routes[0]
+    scope = {'product_id': product['id'], 'destination_id': product['destination_ids'][0],
+             'meaning': 'Previously shown, not necessarily chosen. Use only applicable evidence for new value or wait.'}
+    sequence = product.get('overnight_sequence', {})
+    if sequence.get('status') == 'insufficient_data':
+        scope['stay_scope'] = {'status': 'unverified', 'unknown': ['same hotel', 'number of hotel changes']}
+        scope['stay_scope']['meaning'] = 'The gap itself is not new information. Check prior answers before deciding whether to follow up.'
+    return scope
+
+
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
@@ -244,6 +265,14 @@ def prepare_advisor_context(snapshot, mode, context):
     prepared = advisor_context(snapshot, mode, context)
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
+    scope = scheduled_product_scope(data, prepared)
+    if scope:
+        data['conversation_focus']['scheduled_product_scope'] = scope
+        evidence = data.get('retrieved_evidence', {})
+        if evidence.get('release_digest') == snapshot['digest']:
+            for entry in evidence.get('sources', []):
+                if entry.get('tool') == 'search_catalog' and 'result' in entry:
+                    entry['result'] = followup_search_view(entry['result'], entry.get('arguments', {}), scope)
     return data
 
 

@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 
-CHAT_DELIVERY = """The guest reads plain text in a phone chat. Use this style for every guest message, including customer_message inside a tool. Write the actual message, with natural sentences and line breaks. No Markdown, headings, emphasis markers, outlines, tables or report-style lists. Use plain URLs when needed. Keep structured tool arguments in their required format.
+CHAT_DELIVERY = """The guest reads plain text in a phone chat. Use this style for every guest message, including customer_message inside a tool. Write the actual message, with natural sentences and line breaks. No Markdown, headings, emphasis markers, outlines, tables or report-style lists. Use plain URLs when needed. Use product names with guests. Keep lookup IDs in structured tool arguments.
 One message, one focus. Give the useful answer in the guest's language, then stop or ask one easy question. Aim for one chat bubble, normally 40–90 Chinese characters or 20–45 English words. After showing a card, add just the personal implication or next question. For multiple questions, requested detail or necessary conditions use short paragraphs. Keep uncertainties, drop recaps. Answer only to the depth of evidence: e.g. excluded from a package tells you nothing about the rate or whether payment is optional."""
 
 

@@ -1,5 +1,5 @@
 """Compose guest-visible facts from owned records in the same transaction as their receipts."""
-from beta.db import Record, put
+from beta.db import Job, Record, put
 from beta.config import digest
 from beta.quote_presentation import present_quote
 from beta.scoped_rules import permission_denied
@@ -73,6 +73,23 @@ def stay_text(sequence, en):
             if en else f'逐晚對照參考行程，住宿地點的名稱有 {changes} 次變化。實際飯店和要搬幾次行李，還要再確認。')
 
 
+def repeated_scheduled_fields(db, session, job_id, receipt):
+    '''Compare only committed, same-language evidence in the current conversation.'''
+    task = db.get(Job, job_id) if job_id else None
+    if not task or task.kind != 'followup' or task.owner != session.id:
+        return False
+    from beta.consultation import rows
+    for row in rows(db, session.id, 'message'):
+        msg = row.payload
+        if msg.get('role') != 'assistant' or msg.get('release_id') != session.payload['release_id']:
+            continue
+        prior = msg.get('source_receipt') or {}
+        if all(prior.get(k) == receipt[k] for k in ('product_id', 'release_digest', 'display_language')):
+            if all(prior.get('fields', {}).get(k) == v for k, v in receipt['fields'].items()):
+                return True
+    return False
+
+
 def present_reply(db, session, snapshot, service, args, job_id):
     if args.get('invitation'):
         # Check before creating a card. A denied invitation must leave the
@@ -106,6 +123,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
             itinerary=service.itinerary(product)
             sequence=itinerary['overnight_sequence']
             text=stay_text(sequence,en)
+            if not text and service.entities[product]['kind']=='route' and sequence.get('reason')=='overnight_span_unconfirmed':
+                text=('I still need to check where you would stay each night before I can confirm '
+                      'whether you can keep the same hotel.' if en else
+                      '每晚住哪裡還要再核對，我現在還不能確定能不能全程住同一家飯店。')
             if not text:
                 return {'status':'insufficient_data','field':key,'reason':'overnight_span_unconfirmed',
                         'correction':'No complete daily schedule. Offer to check the lodging plan.'}
@@ -143,6 +164,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
         lines.append(f"{labels[key][int(en)]} {claim['value']}{suffix}")
     receipt = {'product_id':product,'fields':fields,'release_digest':snapshot['digest'],
                'source_revision':session.revision,'display_language':args['display_language']}
+    if (fields and not args['quote_source_id'] and not args.get('invitation')
+            and not args['follow_up'].strip() and repeated_scheduled_fields(db, session, job_id, receipt)):
+        return {'status':'success','kind':'reply','turn_complete':False,'already_presented':True,
+                'reason':'same_fields_in_silence','correction':'No new facts shown. Choose new value or wait.'}
     if args['quote_source_id']:
         card = present_quote(db,session,snapshot,service,args,job_id)
         if card['status']!='success':

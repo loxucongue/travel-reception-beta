@@ -77,6 +77,27 @@ def quote_preview(result):
     return view
 
 
+def stay_coverage(svc, snapshot, mode, route):
+    """Only reference overnight labels from readable modules in a verified day span."""
+    duration = route.get('duration_days', {})
+    if duration.get('state') == 'known' and duration.get('value') == 1 and len(route['module_ids']) <= 1:
+        return {'state':'day_trip'}
+    trip = svc.itinerary(route['id'])
+    if trip['overnight_sequence'].get('reason') == 'overnight_span_unconfirmed':
+        return {'state':'unverified'}
+    nights = []
+    for day in trip['days'][:-1]:
+        claim = day['overnight']
+        location = claim.get('value')
+        if (claim.get('state') != 'known' or not claim.get('evidence')
+                or not isinstance(location, str) or not location.strip()
+                or permission_denied(snapshot, 'read_catalog', [day['module_id']], mode)):
+            location = None
+        nights.append({'night':day['day'], 'location':location})
+    missing = sum(not n['location'] for n in nights)
+    return {'state':'partial' if missing else 'documented', 'nights':nights, 'missing':missing}
+
+
 def inspect_catalog(snapshot, probe, blob_root):
     cfg, mode = snapshot['config'], probe.mode
     if mode not in cfg['modes']:
@@ -155,6 +176,7 @@ def inspect_catalog(snapshot, probe, blob_root):
             package_modes=[p.service_modes for p in packages],
             destinations=destinations, source_markets=markets, linked_media=linked,
             summary=route.get('summary','') if readable else '',
+            stays=stay_coverage(svc,snapshot,mode,route) if readable else None,
             public_facts=len(facts), topics=sorted(keys), themes=route.get('themes',[]) if readable else [],
             materials=len(route['material_ids']) if show else 0,
             other_materials=len(set(route['material_ids'])-shown) if show else 0,

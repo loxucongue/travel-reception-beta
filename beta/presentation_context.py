@@ -93,7 +93,35 @@ def charge_options(view, snapshot, mode, product_id):
         scope['use']='If a coverage option directly names the charge, prefer the matching combined reply to show the known coverage and what still needs checking together. No free text, fare or inferred recipient required.'
 
 
-def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None):
+def followup_search_view(result, arguments, scope):
+    """Show unrelated destination articles as lookup pointers for a scheduled review.
+
+    The tool query, exact matches and audit trail stay intact. A model can
+    deliberately inspect another region, including by repeating a scoped search.
+    """
+    if not scope or arguments.get('destination_ids') or result.get('status')!='success':
+        return result
+    local, elsewhere = [], []
+    for match in result.get('matches', []):
+        item = match.get('entity', {})
+        destinations = match.get('destination_ids', [])
+        if (item.get('kind')=='knowledge' and destinations and
+                scope['destination_id'] not in destinations and item.get('id')):
+            elsewhere.append({'id':item['id'], 'destination_ids':destinations})
+        else:
+            local.append(match)
+    if not elsewhere:
+        return result
+    return {**result, 'matches': local,
+            'other_destination_index': {'entries':elsewhere, 'detail_count':len(local), 'current_product_id':scope['product_id'],
+                'meaning':'Search also matched other regions. Their details do not establish terms '
+                          'for this product. For an intentional comparison read those IDs or search '
+                          'with explicit destination_ids. A missing local term is unknown.'}}
+
+
+def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None):
+    if name=='search_catalog':
+        return deepcopy(followup_search_view(result,arguments,followup_scope))
     if name == 'read_catalog' and result.get('status') == 'success':
         view = deepcopy(result)
         for item in view.get('items', []):
@@ -108,7 +136,10 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 'covers':'Local service between the documented endpoints only.',
                 'outside_scope':['journey to meeting point','travel home','live transport times','leave duration']}
             days=item.get('itinerary',{}).get('days',[])
-            if days:
+            sequence=item.get('itinerary',{}).get('overnight_sequence',{})
+            if sequence.get('reason')=='overnight_span_unconfirmed':
+                item['itinerary_scope']['overnights']=sequence
+            elif days:
                 item['itinerary_scope']['overnights']={
                     'reference_days':[d['day'] for d in days if d.get('overnight',{}).get('state')=='known'],
                     'scope':'Use the overnight field with its qualifications. A documented arrangement is not a reservation. Names and visit locations alone establish neither overnight altitude ranking nor hotel changes.'}

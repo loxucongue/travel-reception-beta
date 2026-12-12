@@ -38,6 +38,23 @@ const columns=['启发兴趣','图文介绍','费用解释','报价','顾虑解�
 const pages=['关联素材','图文介绍','事实与行程','价格与条款','事实与行程','关联素材','概览'];
 const availability:Record<string,string>={disabled:'展示关闭',scope:'模式不符',no_package:'缺介绍包',conflict:'多个适用包',unavailable_item:'引用不可用',missing_blob:'文件异常',available:'可取出'};
 const label=(x:boolean)=>x?'开启':'关闭';
+function StayCheck({stay}:{stay?:{state:string; nights?:{night:number;location:string|null}[]}}){
+ if(!stay)return null;
+ const nights=stay.nights||[];
+ const missing=nights.filter(n=>!n.location).map(n=>n.night);
+ return <section className="sample-card" aria-label="逐晚住宿核对">
+  <h4>逐晚住宿核对</h4>
+  {stay.state==='day_trip'?<p>行程标注为一天，未按跨日行程统计。</p>:!nights.length?
+   <p>暂无可逐晚核对的行程。请核对天数、每日安排与住宿字段。游览地点不能作为当晚住宿依据。</p>:<>
+    <p>共 {nights.length} 晚，{nights.length-missing.length} 晚有参考地点{missing.length?'。第 '+missing.join('、')+' 晚待核实。':'。'}</p>
+    <ol className="stay-nights">{nights.map(n=><li key={n.night} className={n.location?'':'stay-gap'}>
+      <span>第 {n.night} 晚</span><strong>{n.location||'待核实'}</strong></li>)}</ol>
+    <p>同一地点可以有不同酒店。实际入住、连住和换房次数仍需另行确认。</p>
+  </>}
+ </section>
+}
+
+function stayGap(row:any){return ['partial','unverified'].includes(row.stays?.state)}
 function cells(r:any){
  if(r.unavailable)return columns.map(()=>['待审核','产品尚未进入可用目录，请核对资料审核状态。']);
  const sample=r.quote_status==='needs_customer_confirmation'?'待客户确认':r.quote_status==='not_applicable'?'条件不符':r.quote_status?(r.offer_count?'有报价':r.reference_count?'仅参考':'需核对'):r.fares.retail?'有零售价':r.fares.reference?'有参考价':'待核价';
@@ -46,7 +63,7 @@ function cells(r:any){
  [availability[r.intro],r.intro==='available'?'取出 '+r.items.length+' 项，含 '+r.shown_images+' 张图片。下方为原资料预览，请核对图文语言和适用市场。':'检查模式范围、引用、素材完整性和展示权限。'],
  [!r.presentation_enabled?'展示关闭':!r.read_enabled?'读取关闭':r.coverage.length===2?'可直接展示':r.coverage.length?'部分可展示':'需核对授权','可读包含 '+r.fees.included+' 项，不含 '+r.fees.excluded+' 项。当前语言可直接展示 · '+(r.coverage.map((k:string)=>k==='included'?'包含':'不含').join('、')||'无')+'。'],
  [!r.quote_enabled?'报价关闭':!r.presentation_enabled?'仅可查询':sample,'零售价记录 '+(r.fares.retail||0)+' 条，参考价记录 '+(r.fares.reference||0)+' 条。'+(r.quote_status?'指定条件返回 '+r.offer_count+' 个报价、'+r.reference_count+' 个参考结果。请再核实适用市场和服务条件。':'选择出发日后可按人数和团型试算。') ],
- [r.read_enabled?r.public_facts+' 项事实':'读取关闭','统计可读事实，包含共享资料。以实际咨询检验能否解答住宿、节奏、额外费用等顾虑。'],
+ [!r.read_enabled?'读取关闭':r.stays?.state==='unverified'?'未列逐晚住宿':r.stays?.missing?'待核 '+r.stays.missing+' 晚':r.stays?.state==='documented'?'可查 '+r.stays.nights.length+' 晚':r.public_facts+' 项事实',r.read_enabled?'可读事实 '+r.public_facts+' 项，含共享资料。此处核对逐晚住宿依据，仍需结合咨询验证其他顾虑。':'此模式未开放资料读取。'],
  [r.scheduled||r.silence?'可评估':'未启用','主动安排工具'+label(r.scheduled)+'，回复后自动评估'+label(r.silence)+'。介绍包外关联素材 '+r.other_materials+' 项，实际使用前仍需检查触达权限与已展示记录。'],
  [r.invites?'可提议':'原地服务','邀联工具'+label(r.invites)+'，交接工具'+label(r.handoff)+'。仍须遵循该模式接待方法与客户意愿，不能据此认定已取得联系方式。']
  ];
@@ -94,7 +111,7 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
  for(const r of result?.rows||[])for(const [id,name] of Object.entries(r.destinations||{}))areas.set(id,String(name));
  const rows=(result?.rows||[]).filter((r:any)=>(!area||Object.prototype.hasOwnProperty.call(r.destinations||{},area))&&
   [r.name,r.id,...Object.values(r.destinations||{})].join(' ').toLowerCase().includes(q.trim().toLowerCase())&&
-  (!filter||filter==='issues'&&r.intro!=='available'||filter==='fees'&&r.coverage?.length!==2||filter==='ready'&&r.intro==='available'||filter==='media'&&r.linked_media?.some((m:any)=>m.integrity==='failed')||filter==='review'&&r.reviews?.length));
+  (!filter||filter==='stays'&&stayGap(r)||filter==='issues'&&r.intro!=='available'||filter==='fees'&&r.coverage?.length!==2||filter==='ready'&&r.intro==='available'||filter==='media'&&r.linked_media?.some((m:any)=>m.integrity==='failed')||filter==='review'&&r.reviews?.length));
  const focus=rows.find((x:any)=>x.id===selected[0])||rows[0],col=selected[1];
  const detail=focus&&cells(focus)[col];
  return <section className="readiness">
@@ -112,14 +129,15 @@ export function Readiness({catalog,open,request}:{catalog:any;open:(id:string,ta
    <label>试算团型<select value={group} onChange={e=>setGroup(e.target.value)}><option value="shared">拼团</option><option value="private">独立团</option><option value="custom">定制</option></select></label>
   </div>
   {error?<p role="alert">{error}</p>:!result?<p role="status">正在核对产品引用和文件…</p>:<>
-   <div className="cw-row"><input aria-label="查找产品" placeholder="查找产品" value={q} onChange={e=>setQ(e.target.value)}/><select aria-label="按目的地筛选" value={area} onChange={e=>setArea(e.target.value)}><option value="">全部目的地</option>{[...areas].map(([id,name])=><option key={id} value={id}>{name}</option>)}{area&&!areas.has(area)&&<option value={area}>当前范围无此目的地</option>}</select><select aria-label="筛选检查项"  value={filter} onChange={e=>setFilter(e.target.value)}><option value="">所有线路</option><option value="issues">介绍包需处理</option><option value="ready">介绍包可取出</option><option value="fees">费用展示需核对</option><option value="media">已查文件异常</option><option value="review">有人工复核</option></select>
+   <div className="cw-row"><input aria-label="查找产品" placeholder="查找产品" value={q} onChange={e=>setQ(e.target.value)}/><select aria-label="按目的地筛选" value={area} onChange={e=>setArea(e.target.value)}><option value="">全部目的地</option>{[...areas].map(([id,name])=><option key={id} value={id}>{name}</option>)}{area&&!areas.has(area)&&<option value={area}>当前范围无此目的地</option>}</select><select aria-label="筛选检查项"  value={filter} onChange={e=>{setFilter(e.target.value);if(e.target.value==="stays")select(["",4])}}><option value="">所有线路</option><option value="issues">介绍包需处理</option><option value="ready">介绍包可取出</option><option value="fees">费用展示需核对</option><option value="stays">住宿资料待核</option><option value="media">已查文件异常</option><option value="review">有人工复核</option></select>
     <span>{rows.length} / {result.rows.length} 条 · 已检查 {result.checked_blobs} 个文件 · {result.invalid_blobs} 个异常 · {result.digest.slice(0,10)}</span></div>
    <p>点击单元格检查依据。可取出仅代表工具返回，产品适用范围、资料语言和接待效果仍需复核。</p>
    <div className="matrix-wrap"><table><thead><tr><th>产品</th>{columns.map(c=><th key={c}>{c}</th>)}</tr></thead>
-    <tbody>{rows.map((r:any)=><tr key={r.id}><th scope="row">{r.name}</th>{cells(r).map(([label],i)=><td key={i}><button aria-pressed={focus.id===r.id&&i===col} aria-label={r.name+' '+columns[i]+' '+label} className={i===1&&r.intro!=='available'?'issue':''} onClick={()=>{select([r.id,i]);requestAnimationFrame(()=>document.querySelector('.matrix-detail')?.scrollIntoView({block:'nearest'}))}}>{label}</button></td>)}</tr>)}</tbody></table></div>
+    <tbody>{rows.map((r:any)=><tr key={r.id}><th scope="row">{r.name}</th>{cells(r).map(([label],i)=><td key={i}><button aria-pressed={focus.id===r.id&&i===col} aria-label={r.name+' '+columns[i]+' '+label} className={i===1&&r.intro!=='available'||i===4&&stayGap(r)?'issue':''} onClick={()=>{select([r.id,i]);requestAnimationFrame(()=>document.querySelector('.matrix-detail')?.scrollIntoView({block:'nearest'}))}}>{label}</button></td>)}</tr>)}</tbody></table></div>
    {!focus?<p>没有匹配的产品。</p>:<section className="cw-card matrix-detail" aria-live="polite">
     <div className="cw-heading"><h3>{focus.name} · {columns[col]}</h3>{active?.kind==='draft'?<button onClick={()=>open(focus.id,pages[col])}>定位到{pages[col]}</button>:<span>冻结版只读</span>}</div>
     <p>{detail[1]}</p>
+    {col===4&&focus.read_enabled&&<StayCheck stay={focus.stays}/>}
     {!focus.unavailable&&col===2&&<FeeCheck row={focus}/>}
     {col===3&&result.probe.departure&&<p>出发 {result.probe.departure} · {result.probe.party} 人（含儿童 {result.probe.children} 人） · {({shared:'拼团',private:'独立团',custom:'定制'} as Record<string,string>)[result.probe.group]} · 按 {result.probe.as_of} 查询</p>}
     {!focus.unavailable&&col===3&&<FareCheck row={focus} language={result.probe.language}/>}

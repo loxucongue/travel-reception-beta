@@ -1,6 +1,6 @@
 from copy import deepcopy
 from scripts.advisor_readiness import readiness, RISKS
-from scripts.advisor_results_20261213 import audit, quantiles
+from scripts.advisor_results_20261213 import audit, quantiles, route_id_pattern
 from scripts.advisor_results_view import turn
 
 
@@ -79,3 +79,28 @@ def test_mixed_repeats_and_missing_reviews_never_inflate_coverage():
     assert result['reviewed_acceptable']==39 and result['missing_runs']==[(900000,1)]
     assert result['critical'] and result['technical']
     assert readiness(manifest,records,reviews)['missing_grades']==[records[0]['label']]
+
+
+def test_review_internal_lookup_id_without_failing_public_names_or_rewriting():
+    r, manifest = example()
+    keys = route_id_pattern({'entities':[
+        dict(kind='route',id='en-r8',names={'en':'Winter route'}),
+        dict(kind='route',id='north-loop',names={'en':'North-Loop'}),
+        dict(kind='route',id='west',names={'en':'Western mountains'})]})
+    t = r['dialogue'][0]
+    t['output'] = 'North-Loop, west. en-r89'
+    assert audit(r,manifest,keys)['faults']==[]
+    t['output'] = '冬季路線（EN-R8）'
+    assert audit(r,manifest,keys)['faults']==['route_id_review_1']
+    assert t['output']=='冬季路線（EN-R8）'
+
+
+def test_proactive_card_without_text_after_stop_requires_review():
+    r, manifest = example()
+    r['dialogue'][0].update(communication={'proactive_permission':{'state':'known','value':'declined'}})
+    result = dict(status='success',presentation_id='new')
+    r['dialogue'].append(dict(job_status='completed',output='',
+                              tool_evidence=[dict(name='present',result=result)]))
+    assert audit(r,manifest)['faults']==['proactive_after_stop_2']
+    result['already_presented']=True
+    assert audit(r,manifest)['faults']==[]

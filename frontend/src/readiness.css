@@ -38,3 +38,9 @@
 .readiness .linked figure{margin:0;max-width:390px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--cw-line);border-radius:10px;padding:12px}
 .readiness .linked img{display:block;width:100%;height:154px;background:#f5f7fb;object-fit:contain;margin-bottom:10px}
 .readiness .linked figcaption{font-size:13px;line-height:1.6}
+
+.readiness .stay-nights{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;padding:0;margin:12px 0}
+.readiness .stay-nights li{border:1px solid #cfe4dd;background:#f2faf7;color:#185647;border-radius:7px;display:grid;gap:3px;padding:9px 12px;line-height:1.5}
+.readiness .stay-nights span{font-size:12px}
+.readiness .stay-nights .stay-gap{background:#fff5e7;border-color:#f6dab3;color:#884407}
+@media(max-width:520px){.readiness .stay-nights{grid-template-columns:repeat(2,minmax(0,1fr))}.readiness .stay-nights li{padding:7px 8px}}

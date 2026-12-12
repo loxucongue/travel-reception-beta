@@ -45,7 +45,10 @@ def overnight_sequence(days, duration):
     '''Compare adjacent documented overnight labels, never infer hotel identity from a city.'''
     if (type(duration) is not int or duration < 2 or len(days) != duration
             or days[-1]['overnight'].get('state') != 'unknown'):
-        return {'status': 'insufficient_data', 'reason': 'overnight_span_unconfirmed'}
+        return {'status': 'insufficient_data', 'reason': 'overnight_span_unconfirmed',
+                'reference_label_changes': None,
+                'scope': 'No verified nightly sequence. Even one base city or a day trip does not '
+                         'confirm consecutive rooms, hotel continuity or how often guests must pack.'}
     unknown = []
     labels = []
     for day in days[:-1]:

@@ -1,7 +1,7 @@
 """Local, self-contained review. Only redacted guest-visible excerpts and evidence counts."""
 from html import escape
 import json
-from scripts.advisor_results_20261213 import BASE, read, audit
+from scripts.advisor_results_20261213 import BASE, read, audit, route_id_pattern
 
 PAGE = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,7 @@ def turn(t):
     return f'<article><small>{kind}　·　{"　·　".join(info)}</small>{lead}{extra}<pre>{answer}</pre></article>'
 
 
-def record(path,manifest,notes):
+def record(path,manifest,notes,route_ids=None):
     r=read(path)
     fixed='response' in r
     if fixed:
@@ -104,7 +104,7 @@ def record(path,manifest,notes):
         title=f'{done}/{len(r["case"]["turns"])} 轮 · 第 {r["repeat"]} 次'
         if r['case']['origin']=='authored_branch':
             title=escape(r['case']['review_focus'])+' · '+title
-        faults=audit(r,manifest)['faults']
+        faults=audit(r,manifest,route_ids)['faults']
     key=path.relative_to(BASE).as_posix()
     caption=manifest['digest'][:8]
     names = {'initial':'起始版','methods':'顾问方法','focused':'产品条件','service':'逐晚核对','delivery':'住宿直出','outcomes':'历史来源分离'}
@@ -131,7 +131,15 @@ def record(path,manifest,notes):
     if note:
         detail='<aside class="review">开发复核　'+escape(note)+'</aside>'+detail
     if faults:
-        detail='<aside class="review">执行记录待核查</aside>'+detail
+        issues=[]
+        for fault in faults:
+            if fault.startswith('route_id_review_'):
+                issues.append('第 '+fault.split('_')[-1]+' 段可能带出了内部线路编号')
+            elif fault.startswith('history_marker_review_'):
+                issues.append('第 '+fault.split('_')[-1]+' 段可能带出了历史记录标记')
+            else:
+                issues.append('执行记录待核查')
+        detail='<aside class="review">'+'，'.join(dict.fromkeys(issues))+'</aside>'+detail
     return f"""<details data-type="{kind}" data-version="{escape(version)}" data-grade="{grade}" data-fault="{int(bool(faults))}" data-id="{cid}" data-key="{escape(key)}">
 <summary>#{cid}　{kind} · {title}<small>{escape(version)}<span class="review">　·　{grade}</span></small></summary>
 <section>{detail}<select aria-label="整段评价"><option value="">选择整段评价</option><option>可用</option><option>可用但可润色</option><option>明显影响接待</option><option>不可接受</option></select>
@@ -147,11 +155,12 @@ def render():
         if not (folder/'manifest.json').exists():
             continue
         manifest=read(folder/'manifest.json')
+        route_ids=route_id_pattern(read(folder/'catalog.json'))
         paths=[*sorted(folder.glob('*-B-*.json')),*sorted(folder.glob('node-*.json'))]
         for path in paths:
             data=read(path)
             if ('response' in data or 'dialogue' in data) and (not data.get('pending') or data.get('failure')):
-                content.append(record(path,manifest,notes))
+                content.append(record(path,manifest,notes,route_ids))
     target=BASE/'顾问接待复盘.html'
     target.write_text(PAGE+''.join(content)+END,'utf8')
     print(len(content),target)
