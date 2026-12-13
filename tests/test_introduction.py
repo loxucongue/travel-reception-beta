@@ -91,3 +91,58 @@ def test_default_after_explicit_short_part_only_presents_remainder(context):
  rest=execute(context,'present',{'ids':['r'],'kind':'introduction'},'remaining')
  assert rest['complete'] and rest['start_item_index']==1 and len(rest['items'])==1
  assert first['items'][0]['id']!=rest['items'][0]['id']
+
+
+def bilingual():
+    data=catalog()
+    route=data['entities'][0]
+    route['material_ids']=['map','translated']
+    data['materials']=[dict(id=mid,sha256=i*64,blob_path='blobs/'+i*64,
+        mime_type='image/jpeg',entity_ids=['r'],evidence=[E],status='approved',
+        usage_permission=dict(state='known',value=True,evidence=[E]))
+        for mid,i in zip(route['material_ids'],'ab')]
+    route['facts'][0].update(key='introduction_copy',value={
+        'zh':'行程總覽','en':'Trip overview','by_mode':{'sales':{'zh':'行程总览'}}})
+    package=data['introductions'][0]
+    package['service_modes']=[]
+    package['items'][0]=dict(id='first',kind='material',reference_id='map',
+        material_by_language={'en':'translated'},image_role='overview')
+    return data
+
+
+def test_localized_package_uses_display_language_without_resetting_progress(context):
+    context[1]['catalog']=Catalog.model_validate(bilingual()).model_dump(mode='json')
+    args=dict(kind='introduction',ids=['r'],display_language='en')
+    first=execute(context,'present',{**args,'introduction_limit':1},'cover')
+    assert first['items'][0]['material_id']=='translated'
+    assert first['items'][0]['image_role']=='overview'
+    rest=execute(context,'present',{**args,'display_language':'zh'},'change-language')
+    assert rest['start_item_index']==1 and rest['items'][0]['value']=='行程總覽'
+    assert execute(context,'present',args,'again')['already_presented']
+    manual=execute(context,'present',{**args,'repeat_source_id':'message','repeat_reason':'Requested replay'},'manual')
+    assert manual['items'][1]['value']=='Trip overview'
+    assert manual['complete'] and manual['display_language']=='en'
+    assert execute(context,'present',{**args,'repeat_source_id':'message','repeat_reason':'Requested replay'},'duplicate')['already_presented']
+
+
+def test_copy_for_other_markets_not_in_read_and_unapproved_variants_never_used():
+    data=bilingual()
+    assert CatalogService(data,mode='sales').introduce(['r'])['items'][1]['value']=='行程总览'
+    assert '行程总览' not in str(CatalogService(data,mode='platform').read(['r']))
+    data['materials'][1]['status']='retired'
+    service=CatalogService(data,mode='sales')
+    assert service.introduce(['r'],'en')['status']=='insufficient_data'
+    assert service.introduce(['r'],'zh')['items'][0]['material_id']=='map'
+    data['materials'][1]['entity_ids']=[]
+    with pytest.raises(ValueError,match='outside product'):
+        Catalog.model_validate(data)
+
+
+def test_missing_translation_does_not_claim_complete_delivery():
+    data=bilingual()
+    del data['entities'][0]['facts'][0]['value']['en']
+    result=CatalogService(data,mode='platform').introduce(['r'],'en')
+    assert result['status']=='insufficient_data' and 'items' not in result
+    data['entities'][0]['facts'][0]['value']['en']='  '
+    with pytest.raises(ValueError,match='Invalid introduction'):
+        Catalog.model_validate(data)

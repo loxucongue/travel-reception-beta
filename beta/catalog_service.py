@@ -144,7 +144,8 @@ class CatalogService:
             facts = grouped_facts(entity)
             headings = json.dumps([entity['names'], entity['aliases'], entity['themes']], ensure_ascii=False).casefold()
             summary = entity['summary'].casefold()
-            body = json.dumps({key:[f['value'] for f in items] for key,items in facts.items()}, ensure_ascii=False).casefold()
+            body = json.dumps({key:[f['value'] for f in items] for key,items in facts.items()
+                               if key != 'introduction_copy'}, ensure_ascii=False).casefold()
             lexical = sum(4 if token in headings else 2 if token in summary else 1 if token in body else 0
                           for token in query_terms)
             excluded_by=[]
@@ -639,11 +640,11 @@ class CatalogService:
                     *(['holiday_duration_fit'] if holiday_days is None else [])],
                 'result_scope':'Each checks entry has its own result; a check name is not a passed result. Supported records do not confirm inventory, supplier acceptance of a changed plan, or all customer requirements.'}
 
-    def present(self, ids, reasons, kind, dimensions=None, material_ids=None):
+    def present(self, ids, reasons, kind, dimensions=None, material_ids=None, display_language='zh'):
         material_ids=list(dict.fromkeys(material_ids or []))
         if kind == 'introduction':
             if material_ids:raise ValueError('Introduction materials follow the configured ordered package')
-            return self.introduce(ids)
+            return self.introduce(ids,display_language)
         if kind not in ('recommendation', 'comparison', 'itinerary'): raise ValueError('Unknown presentation kind')
         dimensions = dimensions or []
         data = self.read(ids, dimensions)
@@ -680,7 +681,7 @@ class CatalogService:
                            'evidence': e['evidence']} for e in data['items']],
                 'unavailable_ids': data['unavailable_ids']}
 
-    def introduce(self, ids):
+    def introduce(self, ids, display_language='zh'):
         if len(ids)!=1:raise ValueError('Introduce one route at a time')
         product=self.entities.get(ids[0])
         if not product:return {'status':'insufficient_data','missing':['approved_product']}
@@ -692,14 +693,22 @@ class CatalogService:
             if item.kind=='fact':
                 fact=facts.get(item.reference_id)
                 if not fact:missing.append(item.id);continue
+                value=fact['value']
+                if fact['key']=='introduction_copy':
+                    value=value.get(display_language)
+                    if not value:
+                        missing.append(item.id)
+                        continue
                 items.append({'id':item.id,'kind':'text','fact_key':fact['key'],'fact_id':fact['id'],
-                              'value':fact['value'],'evidence':fact['evidence'],
+                              'value':value,'evidence':fact['evidence'],
                               **({'qualifying_facts':fact['qualifying_facts']} if fact.get('qualifying_facts') else {})})
             else:
-                if item.reference_id not in product['material_ids']:missing.append(item.id);continue
-                reference=next(r for r in product['material_references'] if r['id']==item.reference_id)
-                items.append({'id':item.id,'kind':'material','material_id':item.reference_id,
+                mid=item.material_by_language.get(display_language,item.reference_id)
+                if mid not in product['material_ids']:missing.append(item.id);continue
+                reference=next(r for r in product['material_references'] if r['id']==mid)
+                items.append({'id':item.id,'kind':'material','material_id':mid,
+                              **({'image_role':item.image_role} if item.image_role else {}),
                               'reference':reference})
         if missing:return {'status':'insufficient_data','missing_items':missing,'package_id':package.id}
         return {'status':'success','kind':'introduction','package_id':package.id,'package_version':package.version,
-                'product_id':product['id'],'items':items,'rehearsal_only':True}
+                'product_id':product['id'],'items':items,'display_language':display_language,'rehearsal_only':True}

@@ -256,7 +256,9 @@ class CatalogExecutor:
             if args['kind']=='quote':
                 from beta.quote_presentation import present_quote
                 return present_quote(db,session,self.snapshot,service,args,self.origin_job_id)
-            args.pop('quote_source_id','');args.pop('display_language','zh')
+            args.pop('quote_source_id','')
+            if args['kind']!='introduction':
+                args.pop('display_language')
             introduction_limit=args.pop('introduction_limit',None)
             repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')
             if repeat_source or repeat_reason:

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><title>China2Go · 线路图文演练</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#163431;background:#f5f6f3}
+header{background:#123b36;color:white;padding:18px max(5vw,20px);display:flex;justify-content:space-between;align-items:center}
+small,footer{font-size:13px;color:#56736b}header small{color:#d2e7db}main{margin:32px auto;max-width:1050px;display:grid;grid-template-columns:minmax(260px,345px) minmax(320px,1fr);gap:34px;padding:0 22px}
+aside{position:sticky;top:16px;align-self:start}h1{font-size:26px;line-height:1.35;margin:0 0 12px}h2{margin:0;font-size:19px}
+label{display:block;margin-top:16px;font-weight:650}select{font:inherit;width:100%;padding:9px;border:1px solid #b7c5bd;border-radius:7px;background:white;color:inherit}
+section{padding:24px;border:1px solid #d7e2dc;border-radius:14px;background:#e9efeb;min-width:0}
+figure{margin:16px 0 0;border-radius:13px;max-width:470px;background:white;overflow:hidden}img{width:100%;height:auto;max-height:415px;object-fit:contain;background:#fdfdfb;display:block}
+figcaption{padding:13px 18px 16px;white-space:pre-wrap}a{display:block}summary{cursor:pointer;color:#216353;font-weight:600}details{border-top:1px solid #cad7cb;padding-top:16px;margin-top:22px}p{margin:8px 0 16px}
+#closing{margin-top:10px;background:white;border-radius:12px;padding:14px;max-width:470px}
+#count{font-weight:600;color:#206752}.tag{color:#885113;font-size:13px;margin-top:26px}
+footer{margin-top:20px} @media(max-width:760px){main{display:block;margin-top:18px;padding:0 14px}aside{position:static;margin-bottom:20px}section{padding:14px}header{flex-wrap:wrap}h1{font-size:22px}}
+</style>
+<header><b>China2Go　/　顾问接待 2.0</b><small>本机演练 · 不发送消息</small></header>
+<main><aside><h1>客户想看这条线路</h1>
+<small>图文取自演练工具实际展示记录。选择不同条件，看看客人会收到什么。点击图片可看原图。</small>
+<label for="route">线路</label><select id="route"></select>
+<label for="mode">接待模式</label><select id="mode"></select>
+<label for="lang">回复语言</label><select id="lang"><option value="zh">中文</option><option value="en">English</option></select>
+<label for="known">客人已经说了什么</label><select id="known"><option>还没有说人数和出发时间</option><option>两位，日期未提</option><option>已说出发时间，未提人数</option><option>两位，日期也说了</option><option>和家人商量，暂时只在这里聊</option></select>
+<details><summary>怎样判断介绍合不合适</summary><p>让客人先看懂路线、画面和亮点。只问价格或房型时先解决问题。只看到广告、没表达兴趣时不代替客人选线。</p><p>问一个真正有用的新问题。听到顾虑，先回应顾虑。适合邀请联系时说清能提供什么帮助，尊重留在当前平台的选择。</p></details>
+<footer id="version"></footer></aside>
+<section><h2>01　选线后的图文</h2><small id="count"></small><div id="chat"></div>
+<div class="tag">02　接话示例 · 非模型实测</div><div id="closing"></div>
+<footer>示例用来比较不同情况下怎么继续。真实接待会根据客人的最新问题判断，未预设固定问句。</footer></section></main>
+<dialog id="viewer" style="max-width:95vw;max-height:96vh;padding:0;border:0;border-radius:10px">
+<button style="position:sticky;top:8px;float:right;margin-right:12px;padding:6px 14px;cursor:pointer;z-index:1;border-radius:20px;border:1px solid #b7c5bd;background:white;color:#163431" type="button" onclick="document.getElementById('viewer').close()">关闭原图</button>
+<img id="large" alt="参考大图" style="width:auto;max-width:94vw;max-height:none;display:block">
+</dialog>
+<script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id),route=$('route'),mode=$('mode'),lang=$('lang'),known=$('known');
+const modes={sales:'中文销售',au_chinese:'澳洲中文',en_advisor:'英文顾问',platform:'原平台咨询'};
+for(const [id,it] of Object.entries(data.book))route.add(new Option(it.name,id));
+const examples={
+ zh:['這趟大概想什麼時候出發呢？','你們兩位大概想哪個月出發呢？','這趟大概幾位一起去呢？','看完這條路線，你們比較想先了解費用，還是每天的步調呢？','好呀，我們就在這裡聊～我可以把這條線的重點整理成一小段，方便您轉給家人看。'],
+ cn:['这趟大概想什么时候出发呢？','两位一起出行的话，大概想哪个月出发呢？','这趟大概几位一起去呢？','看完这条路线，您更想先了解费用，还是每天的节奏呢？','好呀，我们就在这里聊。我可以把这条线的重点整理成一小段，方便您转给家人看。'],
+ en:['When are you thinking of travelling?','Which month works best for the two of you?','How many of you would be travelling?','Would it help to look at the costs or the pace of the trip first?','Of course, we can stay here. I can put the highlights in a short note for you to share with your family.']};
+function closeExample(){$('closing').textContent=examples[lang.value==='en'?'en':mode.value==='au_chinese'?'cn':'zh'][known.selectedIndex]}
+function show(){
+ const pairs=data.book[route.value].views[mode.value+'/'+lang.value],chat=$('chat');
+ chat.replaceChildren();$('count').textContent=pairs.length+' 张图片 · '+pairs.length+' 段文字';
+ for(const [key,line] of pairs){
+  const f=document.createElement('figure'),a=document.createElement('a'),img=document.createElement('img'),cap=document.createElement('figcaption');
+  img.src=a.href=data.assets[key];img.alt='线路参考图';
+  a.onclick=(event)=>{event.preventDefault();$('large').src=img.src;$('viewer').showModal();$('viewer').scrollTop=0};
+  cap.textContent=line;a.append(img);f.append(a,cap);chat.append(f)}
+ closeExample()
+}
+function choose(){
+ const prev=mode.value;mode.replaceChildren();
+ for(const [k,v] of Object.entries(modes))if(data.book[route.value].views[k+'/'+lang.value])mode.add(new Option(v,k));
+ if(data.book[route.value].views[prev+'/'+lang.value])mode.value=prev;
+ show()
+}
+$('version').textContent=Object.keys(data.book).length+' 条线路 · '+data.count+' 种可展示组合 · '+data.digest.slice(0,12);
+route.value='au-cn-p11';
+known.onchange=closeExample;route.onchange=choose;mode.onchange=lang.onchange=show;choose()
+</script></html>

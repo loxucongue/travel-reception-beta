@@ -43,6 +43,17 @@ class CatalogFact(Document):
 
     @model_validator(mode='after')
     def structured_calendar(self):
+        if self.key == 'introduction_copy':
+            def valid(values):
+                return (isinstance(values,dict) and bool(values) and
+                        all(lang in ('zh','en') and isinstance(text,str) and text.strip()
+                            for lang,text in values.items()))
+            if not isinstance(self.value,dict):
+                raise ValueError('Introduction needs localized text')
+            overrides=self.value.get('by_mode',{})
+            if (not valid({k:v for k,v in self.value.items() if k!='by_mode'})
+                    or not isinstance(overrides,dict) or not all(valid(v) for v in overrides.values())):
+                raise ValueError('Invalid introduction translation')
         if self.key == 'departure_schedule':
             from beta.operating_dates import ReferenceDepartureSchedule
             self.value=ReferenceDepartureSchedule.model_validate(self.value).model_dump(mode='json')
@@ -325,6 +336,15 @@ class IntroductionItem(Document):
     id: str
     kind: Literal['fact', 'material']
     reference_id: str
+    image_role: Literal['overview','scene'] | None = Field(None, exclude_if=lambda v: v is None)
+    # Alternate assets occupy the same slot, including on a language change.
+    material_by_language: dict[Literal['en','zh'], str] = Field(default_factory=dict, exclude_if=lambda v: not v)
+
+    @model_validator(mode='after')
+    def material_variants(self):
+        if (self.material_by_language or self.image_role) and self.kind != 'material':
+            raise ValueError('Only image items have language variants')
+        return self
 
 
 class Introduction(Document):
@@ -361,8 +381,10 @@ class Catalog(Document):
             facts={f.id for f in product.facts}
             for item in package.items:
                 if item.kind=='fact' and item.reference_id not in facts:raise ValueError('Introduction fact outside product')
-                if item.kind=='material' and (item.reference_id not in materials or package.product_id not in materials[item.reference_id].entity_ids):
-                    raise ValueError('Introduction material outside product')
+                if item.kind=='material':
+                    for mid in (item.reference_id, *item.material_by_language.values()):
+                        if mid not in materials or package.product_id not in materials[mid].entity_ids:
+                            raise ValueError('Introduction material outside product')
         if len(financial_terms)!=len(self.financial_terms):raise ValueError('Duplicate financial term ID')
         if any(t.product_id not in entities for t in self.financial_terms):raise ValueError('Missing financial term product')
         for term in self.financial_terms:
@@ -429,6 +451,9 @@ def customer_catalog(catalog: Catalog, today: date, mode=None):
                 not scope_applies(fact.scope, application_entity, mode)):
             return None
         result = fact.model_dump(mode='json')
+        if fact.key == 'introduction_copy':
+            translations = result['value']
+            translations.update(translations.pop('by_mode', {}).get(mode, {}))
         refs = result.pop('qualifier_fact_ids', [])
         if refs:
             originals_by_id = {f.id: f for f in originals[source_entity['id']].facts}

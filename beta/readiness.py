@@ -132,7 +132,7 @@ def inspect_catalog(snapshot, probe, blob_root):
         packages = [x for x in svc.catalog.introductions if x.product_id == rid and x.status=='approved']
         eligible = [x for x in packages if not x.service_modes or mode in x.service_modes]
         show = allowed('present')
-        intro = svc.introduce([rid]) if show else {}
+        intro = svc.introduce([rid],probe.language) if show else {}
         items = intro.get('items',[])
         shown = {i['material_id'] for i in items if i['kind']=='material'}
         missing = sorted(mid for mid in shown if not exists(mid))
