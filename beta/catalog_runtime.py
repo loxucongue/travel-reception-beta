@@ -452,6 +452,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 db.commit()
                                 return
                             prior_display = None
+                            fare_option = None
+                            if call['name']=='quote' and result.get('quote_kind')=='unpriced':
+                                from beta.presentation_context import manual_fare_option
+                                fare_option=manual_fare_option(result,config,session.payload,
+                                    timed=can_wait or advisor_followup,
+                                    invited=bool(runtime_context.get('recorded_contact_invitations')))
                             if call['name']=='quote' and result.get('quote_record_id'):
                                 from beta.quote_presentation import matching_quote
                                 prior = matching_quote(db,session,parsed[i]['product_id'],result)
@@ -469,7 +475,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         model_result=reference_configured_rules(
                             model_tool_result(call['name'],parsed.get(i,{}),result,
                                               presentation_enabled='present' in config['tools'],prior_display=prior_display,
-                                              snapshot=snapshot,mode=mode,followup_scope=followup_scope),configured_rules)
+                                              snapshot=snapshot,mode=mode,followup_scope=followup_scope,
+                                              fare_option=fare_option),configured_rules)
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:

@@ -119,7 +119,23 @@ def followup_search_view(result, arguments, scope):
                           'with explicit destination_ids. A missing local term is unknown.'}}
 
 
-def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None):
+def manual_fare_option(result, config, payload, *, timed, invited):
+    """A tool affordance, not a decision. Execution rechecks live permissions."""
+    if (timed or invited or 'present' not in config['tools'] or
+            result.get('quote_kind')!='unpriced' or
+            'applicable_recorded_price_band' not in result.get('missing',[])):
+        return None
+    from beta.communication import invitation_block_reason
+    if invitation_block_reason(payload,config):
+        return None
+    return {'tool':'present','kind':'contact_invitation',
+            'scope':'For a request to estimate here, help here and omit the invitation. Otherwise, if the guest wants a personal quote, a useful next step is to offer a cost breakdown for the party. '
+                    'Answer first and use one optional invitation in customer_message instead of asking another intake question. '
+                    'Check the conversation for refusal, an earlier offer, contact already given or a wish to stay here. '
+                    'If any apply, keep helping here. No estimate, booking, contact or delivery has been made.'}
+
+
+def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None):
     if name=='search_catalog':
         return deepcopy(followup_search_view(result,arguments,followup_scope))
     if name == 'read_catalog' and result.get('status') == 'success':
@@ -181,6 +197,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     'reply_fields for any other questions. Otherwise address only the new point.')
             else:
                 view['repeat_guidance'] = 'Already shown. No later guest request. Address only a new point or wait.'
+        if fare_option and presentation_enabled and not prior_display:
+            view['optional_next_step']=fare_option
         view['fare_options'] = [
             {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),
              'applies_when':deepcopy(o.get('applies_when')),

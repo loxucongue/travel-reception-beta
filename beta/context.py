@@ -264,8 +264,17 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
             binding=price_source.payload.get('quote_binding',{})
             if (binding.get('source_revision')!=session.revision or
                     binding.get('pricing_context')!=pricing_context(db,session)):
-                omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,
-                    'reason':'historical_quote_context; figures remain in original history, not current pricing evidence. Query current conditions before sharing a price.'})
+                old=price_source.payload['result']
+                missing_band=(p['name']=='quote' and old.get('quote_kind')=='unpriced'
+                              and 'applicable_recorded_price_band' in old.get('missing',[]))
+                boundary={'reason':'historical_quote_context; figures remain in original history, not current pricing evidence. Query current conditions before sharing a price.'}
+                if missing_band:
+                    # No stale amounts or previous party counts used as current evidence.
+                    boundary={'prior_catalogue_gap':'no_applicable_rate_for_previous_query',
+                              'reason':'historical_quote_context; no recorded price for the prior request. '
+                                       'Answer using current product terms. Asking the same question or rerunning '
+                                       'unchanged inputs will not supply the missing rate. Recheck changed conditions.'}
+                omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,**boundary})
                 continue
         if p['name'] in DATED_SOURCE_TOOLS and p['result'].get('source_as_of')!=business_date().isoformat():
             omitted.append({'tool':p['name'],'arguments':p['arguments'],'source_call_id':row.id,**reload,

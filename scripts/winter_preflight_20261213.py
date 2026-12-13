@@ -34,6 +34,18 @@ def verify(trial):
     report=Counter(vehicle_references=len(vehicles),available_assets=len(public))
     for mode in trial['config']['modes']:
         service=CatalogService(graph,mode=mode)
+        for dims,needed in [
+            (['itinerary','combination','transport','season'],{'planning_scope','arrival_departure'}),
+            (['itinerary','lodging','route_outline'],{'accommodation_spec','planning_scope'}),
+            (['lodging'],{'accommodation_spec'}),
+        ]:
+            item=service.read([PRODUCT],dims)['items'][0]
+            facts=[q for f in item['facts'] for q in f.get('qualifying_facts',[])]
+            nested=[q for f in facts for q in f.get('qualifying_facts',[])]
+            facts.extend(nested)
+            assert needed <= {f['key'] for f in facts}
+            assert all(f['evidence'] for f in facts)
+            report['focused_conditions']+=1
         for count in [2,4,15]:
             q=service.quote(PRODUCT,'2027-01-20',count,0,'private')
             assert not any(q.get(k) for k in ('offers','references','conditional_offers','conditional_references'))

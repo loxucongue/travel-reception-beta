@@ -66,7 +66,8 @@ def _conditions_view(product):
             'departure_reference', 'departure_schedule', 'included', 'excluded',
             'group_terms', 'room', 'accommodation', 'pricing_condition',
             'price_scope', 'price_status', 'price_availability', 'service_options',
-            'age', 'service_scope', 'scope', 'itinerary_precision', 'traveler_eligibility'}
+            'age', 'service_scope', 'scope', 'itinerary_precision', 'traveler_eligibility',
+            'planning_scope', 'source_service_scope', 'accommodation_spec'}
     pending = {f['id'] for f in facts if f['key'] in keys}
     keep = set()
     while pending:
@@ -127,7 +128,10 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             if entry.get('tool') != 'quote':
                 continue
             rid = entry.get('arguments', {}).get('product_id')
-            if rid in indexed and rid in routes:
+            # A prior rate gap can require fresh terms even if no oversized
+            # read was saved. This is neither selection nor a current quote.
+            gap=entry.get('prior_catalogue_gap')=='no_applicable_rate_for_previous_query'
+            if rid in routes and (rid in indexed or gap):
                 add(rid, 'previous_price_lookup_only_not_selected')
                 if len(routes.intersection(references)) >= 2:
                     break
