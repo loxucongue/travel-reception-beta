@@ -100,6 +100,10 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
     # Fresh inspected alternatives must not be crowded out by older notes.
     for id in context.get('method_entity_ids', []):
         add(id, 'inspected_this_turn')
+    discussion = context.get('last_text_discussion', {})
+    if discussion.get('release_id') and discussion['release_id']==context.get('active_release_id'):
+        for rid in discussion['ids']:
+            add(rid,'discussed_in_text_not_selected')
     selected = trip.get('selected_route', {})
     if selected.get('state') == 'known':
         add(selected.get('value'), 'recorded_selection')
@@ -275,7 +279,15 @@ def prepare_advisor_context(snapshot, mode, context):
         receipt['content_location'] = 'Original assistant message in conversation history; use read_history when outside the visible window.'
     if data.get('conversation_focus'):
         data['conversation_focus']['current_guest']=guest_focus(data,snapshot['config'],mode)
+    discussion = data.pop('last_text_discussion', {})
     prepared = advisor_context(snapshot, mode, context)
+    discussed = [p['id'] for p in prepared['products'] if 'discussed_in_text_not_selected' in p['relationships']]
+    if discussed and data.get('conversation_focus'):
+        data['conversation_focus']['previous_route_discussion'] = {
+            'ids': discussed, 'message_id': discussion['message_id'],
+            'scope': 'For a follow-up price or service question, use the variant in this message. '
+                     'A similarly named product can be compared separately with its own terms. '
+                     'If several routes are possible, clarify the variant. Discussion is not selection.'}
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
     scope = scheduled_product_scope(data, prepared)
@@ -293,7 +305,9 @@ def candidate_boundaries(snapshot, mode, context, history):
     """Recover lookup hints for unindexed conversations without asserting a selection."""
     if not {'read_catalog','search_catalog'}.issubset(snapshot['config']['tools']):
         return {}
-    if (context.get('last_single_product_display') or
+    if ((context.get('last_text_discussion',{}).get('release_id')
+            and context['last_text_discussion']['release_id']==context.get('active_release_id'))
+            or context.get('last_single_product_display') or
             context.get('trip',{}).get('selected_route',{}).get('state')=='known'):
         return {}
     # Search only guest originals in the active window. Seller statements cannot

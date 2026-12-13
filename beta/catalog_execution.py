@@ -242,9 +242,19 @@ class CatalogExecutor:
                 args.pop('calendar_source_id',None)
                 args.pop('reply_fields',None)
             if args['kind']=='consultation':
+                ids=list(dict.fromkeys(args['ids']))
+                if ids:
+                    from beta.scoped_rules import permission_denied
+                    mode=session.payload['mode']
+                    if ('read_catalog' not in self.snapshot['config']['tools']
+                            or permission_denied(self.snapshot,'read_catalog',ids,mode)
+                            or any(service.entities.get(i,{}).get('kind')!='route' for i in ids)):
+                        return {'status':'not_applicable','reason':'unavailable_discussion_route',
+                                'correction':'Reference only visible routes in this reply, or omit ids for general help.'}
                 reply=put(db,'message',{'role':'assistant','content':args['customer_message'],'job_id':self.origin_job_id,
                     'release_id':session.payload['release_id'],'model':self.snapshot['config']['provider'],
-                    'completion_scope':'ordinary','action':'consultation'},owner=session.id)
+                    'completion_scope':'ordinary','action':'consultation',
+                    **({'discussed_route_ids':ids} if ids else {})},owner=session.id)
                 return {'status':'success','message_id':reply.id,'turn_complete':True,'delivery_confirmed':False}
             if args['kind']=='contact_invitation':
                 from beta.communication import present_invitation

@@ -37,6 +37,20 @@ def latest_display(db, session_id):
     return {'kind':kind, 'product_id':product_id, 'release_id':release_id}
 
 
+def latest_discussion(db, session_id):
+    # Text-only context is tied to its actual message. A newer presentation,
+    # even a comparison, supersedes it. No product choice is inferred.
+    row = db.scalar(select(Record).where(Record.owner == session_id,
+        (Record.kind == 'presentation') | ((Record.kind == 'message') &
+        (Record.payload['action'].as_string() == 'consultation') &
+        (Record.payload['discussed_route_ids'].as_string().is_not(None))))
+        .order_by(Record.created_at.desc(), Record.id.desc()).limit(1))
+    if not row or row.kind != 'message' or row.payload.get('role') != 'assistant':
+        return {}
+    return {'message_id': row.id, 'release_id': row.payload['release_id'],
+            'ids': row.payload['discussed_route_ids']}
+
+
 def introduction_context(db, session_id):
     """Keep actual introduction execution independent of other display traffic.
 
@@ -55,7 +69,9 @@ def introduction_context(db, session_id):
              'query':q.payload.get('query'),'presentation_id':q.id} for q in quotes]
     displays = {'recent_quote_displays':seen,
                 'quote_history_scope':'Guest already saw these cards. A missing saved calculation does not mean the guest needs another card. Price again for a relevant change or request. Otherwise respond to the new detail.'} if seen else {}
-    return {**displays,'last_single_product_display':latest_display(db,session_id),
+    discussion = latest_discussion(db,session_id)
+    return {**displays,'last_single_product_display':{} if discussion else latest_display(db,session_id),
+        'last_text_discussion':discussion,
         'recorded_introductions':[
         {'id':row.id, **{key:row.payload.get(key) for key in (
             'product_id','package_id','package_version','release_id',

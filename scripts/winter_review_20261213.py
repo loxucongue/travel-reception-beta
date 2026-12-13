@@ -164,6 +164,39 @@ def refine():
         'Review one unresolved concern. Share one small, relevant detail the guest has not seen, in their language. '
         'For a conditional benefit or vehicle use only the row that fits known needs. When the party is open, explain the choice without inventing a threshold. '
         'If the last question or invitation is still open and nothing useful is new, wait. A previous offer is not completed work.')
+    # Make the source scope available alongside narrowly selected facts.
+    reference={e['id']:e for e in graph['entities'] if e['id'] in ('3-s15-q3','3-s15-q12')}
+    for key in ('3-s15-q3','3-s15-q12'):
+        entry=reference[key]
+        fact=next(f for f in entry['facts'] if f['key']=='reviewed_reference')
+        if key=='3-s15-q12':
+            old='机票不包含；'
+            if old not in fact['value']:
+                raise ValueError('Check the flight reference scope')
+            fact['value']=fact['value'].replace(old,'仅该澳洲参考报价不含机票，其他产品的机票条款另核；')
+        else:
+            fact['value']+=' 个案所需证件和办理先后顺序均待核，未确定必须先取得签证。'
+        entry['summary']=fact['value']
+        entry['evidence'].append(review)
+        fact['evidence'].append(review)
+    for key in ('en-p9','en-p11'):
+        product=routes[key]
+        product['names']['en']=product['names']['zh'].split(' 桃花')[0]+' · English private tour'
+        product['evidence'].append(review)
+        service=next(f['id'] for f in product['facts'] if f['key']=='service')
+        season=next(f for f in product['facts'] if f['key']=='season')
+        season['qualifier_fact_ids']=list(dict.fromkeys([*season.get('qualifier_fact_ids',[]),service]))
+    for key in outlines:
+        product=routes[key]
+        level=next(f['id'] for f in product['facts'] if f['key']=='itinerary_precision')
+        outline=next(f for f in product['facts'] if f['key']=='route_outline')
+        outline['qualifier_fact_ids']=list(dict.fromkeys([*outline.get('qualifier_fact_ids',[]),level]))
+    route['summary']+=' 哈尔滨出发，吉林市游览结束，长春或哈尔滨送机送站地点待核。'
+    route['evidence'].append(review)
+    cfg['skills']['reengagement']['instructions']+=(
+        ' A summary without details is not proof that no daily plan exists. Read the relevant itinerary before describing gaps.')
+    cfg['scoped_methods']['sales_consultation']['instructions']+=(
+        ' 客人希望在这里看资料，能提供就当下展示。约定稍后交付需先确认时间和要办的事。')
     from beta.catalog_release import compile_catalog_release
     return compile_catalog_release(cfg,graph,trial=True)
 

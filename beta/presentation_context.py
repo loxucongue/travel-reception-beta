@@ -35,7 +35,7 @@ def add_charge_coverage(view, presentation_enabled=True):
         if presentation_enabled and product and 'tip' in missing:
             view['charge_coverage']['unconfirmed_tip_reply']={
                 'kind':'reply','ids':[product],'reply_fields':['tip']}
-            view['charge_coverage']['use']='For this charge alone the tool explains the unknown rate, obligation and recipient. No quote_source_id or customer_message needed.'
+            view['charge_coverage']['use']='For this charge alone the tool explains what needs checking. The guest cannot establish how a supplier collects a fee. Leave follow_up empty for unresolved fees.'
         if supplements:
             view['charge_coverage']['room_supplement'] = {
                 'term_ids': supplements,
@@ -247,7 +247,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
     )
     if result.get('kind') == 'introduction':
         if result.get('complete') and not result.get('already_presented'):
-            receipt['meaning'] += ' The complete introduction is on screen. A single short personal question or answer is usually enough.'
+            receipt['meaning'] += ' The complete introduction is on screen. Move on to an unanswered guest question or one unknown preference. Repeating the route summary may contradict the displayed plan.'
         receipt['shown_items'] = [
             {key: deepcopy(item[key]) for key in ('id', 'kind', 'material_id') if key in item}
             for item in result.get('items', [])
