@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from beta.catalog_service import CatalogService
 from beta.scoped_rules import permission_denied
-from beta.source_reply import approved_coverage, coverage_line
+from beta.source_reply import approved_coverage, coverage_line, simplified
 
 
 class Probe(BaseModel):
@@ -169,7 +169,7 @@ def inspect_catalog(snapshot, probe, blob_root):
             gaps.update(reason for entry in quote.get('inapplicable',[]) for reason in entry.get('reasons',[]))
         row.update(
             presentation_enabled=show,
-            fee_preview={k:coverage_line(k,f,probe.language) for k,f in coverage.items()},
+            fee_preview={k:coverage_line(k,f,probe.language,simplified(snapshot,mode)) for k,f in coverage.items()},
             quote_preview=quote_preview(quote) if quote and show else None,
             quote_gaps=sorted(gaps),
             intro=reason, items=items, missing=missing, shown_images=len(shown),

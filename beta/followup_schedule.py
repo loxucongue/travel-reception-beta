@@ -9,13 +9,16 @@ from beta.communication import followup_block_reason
 from beta.followups import followup_window
 
 
-def due_time(args, policy, at, last_followup_at=None):
+def due_time(args, policy, at, last_followup_at=None, *, mode=None):
     timing=args.get('timing','explicit')
     if timing=='explicit':
         value=datetime.fromisoformat(args['due_at'])
         if value.tzinfo is None or value<=at:raise ValueError('Future time with timezone required')
         return value
     if timing=='after_response':
+        override=(mode or {}).get('value_followup_minutes')
+        if args['purpose']=='value_followup' and override is not None:
+            return at+timedelta(minutes=override)
         key='followup_alternative_delay_minutes' if args['purpose']=='alternative_introduction' else 'followup_reply_delay_minutes'
         return at+timedelta(minutes=policy.get(key,Policy.model_fields[key].default))
     local=at.astimezone(ZoneInfo(policy.get('timezone','Asia/Taipei')))
@@ -50,7 +53,8 @@ def arrange(db, session, snapshot, args, origin_job_id=None):
         origin=db.get(Job,origin_job_id)
         if not origin or origin.owner!=session.id or origin.status!='running' or origin.payload.get('revision')!=session.revision:
             return {'status':'not_applicable','reason':'invalid_origin_turn'}
-    when=due_time(args,policy,business_now(),session.payload.get('last_followup_at'))
+    when=due_time(args,policy,business_now(),session.payload.get('last_followup_at'),
+                  mode=config.get('modes',{}).get(session.payload.get('mode')))
     window=followup_window(db,session,policy,when)
     if not window['allowed']:return {'status':'not_applicable','reason':window['reason'],'window':window}
     active=select(Job).where(Job.kind=='followup',Job.owner==session.id,
@@ -83,7 +87,9 @@ def finish_turn(db, origin, session, policy, response_id=None):
         else:
             reason=followup_block_reason(session.payload,task.payload['purpose'],policy)
         if reason:cancel(db,task,reason);continue
-        try:when=due_time(task.payload['schedule'],policy,business_now(),session.payload.get('last_followup_at'))
+        snapshot=db.get(Record,session.payload['release_id']).payload
+        mode=snapshot['config']['modes'][session.payload['mode']]
+        try:when=due_time(task.payload['schedule'],policy,business_now(),session.payload.get('last_followup_at'),mode=mode)
         except ValueError:cancel(db,task,'explicit_time_elapsed_before_completion');continue
         window=followup_window(db,session,policy,when)
         if not window['allowed']:cancel(db,task,window['reason']);continue
@@ -107,7 +113,8 @@ def finish_turn(db, origin, session, policy, response_id=None):
                 response and response.kind=='message' and response.owner==session.id and response.payload.get('role')=='assistant'):
             origin.payload={**origin.payload,'silence_evaluation_checked':True}
             snapshot=db.get(Record,session.payload['release_id']).payload
-            when=due_time({'timing':'after_response','purpose':'value_followup'},policy,business_now())
+            when=due_time({'timing':'after_response','purpose':'value_followup'},policy,business_now(),
+                          mode=snapshot['config']['modes'][session.payload['mode']])
             result=arrange(db,session,snapshot,{'purpose':'value_followup','timing':'explicit','due_at':when.isoformat()})
             if result.get('status')=='success':
                 task=db.get(Job,result['job_id'])

@@ -8,7 +8,7 @@ from sqlalchemy import select, text
 from beta.db import Job, Record, factory
 
 
-def settle(batch, master_path):
+def settle(batch, master_path, *, reason='Calibration gate not passed; unused cases preserved; unknown usage retained'):
     allocation = json.loads((batch / 'allocation.json').read_text('utf8'))
     child_path = batch / 'replays.db'
     child = factory('sqlite:///' + child_path.as_posix())[1]
@@ -22,7 +22,7 @@ def settle(batch, master_path):
             raise ValueError('Child amount outside its allocation')
         costs = [r.payload for r in db.scalars(select(Record).where(Record.kind == 'cost'))]
         budget.payload = {**budget.payload, 'approved': False,
-            'closed_reason': 'Calibration gate not passed; unused cases preserved; unknown usage retained'}
+            'closed_reason': reason}
         for job in db.scalars(select(Job).where(Job.status == 'evaluation_pending')):
             job.status = 'cancelled'
             job.result = {**job.result, 'reason': 'outside_closed_calibration_window', 'sent': False}

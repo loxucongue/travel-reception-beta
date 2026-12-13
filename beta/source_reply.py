@@ -5,15 +5,24 @@ from beta.quote_presentation import present_quote
 from beta.scoped_rules import permission_denied
 
 
-def fare_text(quote, en):
+def simplified(snapshot, mode):
+    return (snapshot or {}).get('config',{}).get('modes',{}).get(mode,{}).get('chinese_script')=='Hans'
+
+
+def fare_text(quote, en, hans=False):
     # Only summarize simple adult bands. All eligibility rules, exceptions and
     # multi-component calculations stay on the attached, unabridged card.
     rows = [row for key in ('offers','references','conditional_offers','conditional_references')
             for row in quote.get(key, [])]
+    if hans and not en and not rows:
+        return '团费还需要核对，具体条件请看报价明细。'
     if not rows:
         return 'The fare still needs confirmation. See the outstanding details below.' if en else '團費還需要核對，待確認的條件已列在報價明細裡。'
     detail = 'Please see the fare details and applicable conditions on the attached card.' if en else '各項費用和適用條件，幫您列在報價明細裡了。'
     groups = {'shared':('拼團','shared tour'), 'private':('包團','private tour')}
+    if hans and not en:
+        detail='各项费用和适用条件，帮您列在报价明细里了。'
+        groups={'shared':('拼团','shared tour'), 'private':('包团','private tour')}
     lines = []
     for row in rows:
         conditions = row.get('applies_when') or {}
@@ -28,6 +37,8 @@ def fare_text(quote, en):
                      if en else f'{size} 位成人{groups[group][0]}，每位 {price}')
     if len(lines)>3 or len(set(lines))!=len(lines):
         return detail
+    if hans and not en:
+        return '适用团期的参考团费是\n' + '\n'.join(lines) + '，适用条件请看明细。'
     return (('For eligible departures, the indicative fare is\n' if en else '適用團期的參考團費是\n')
             + '\n'.join(lines) + ('\nSee the card for conditions.' if en else '，適用條件請看明細喔。'))
 
@@ -48,15 +59,19 @@ def approved_coverage(config,mode,product,lang):
     return entries
 
 
-def coverage_line(key, fact, language):
+def coverage_line(key, fact, language, hans=False):
+    if hans and language=='zh':
+        return {'included':'团费包含','excluded':'团费未含'}[key]+' '+fact['value']
     label={'included':('團費包含','Included'),'excluded':('團費未含','Excluded')}[key][int(language=='en')]
     return f"{label} {fact['value']}"
 
 
-def stay_text(sequence, en):
+def stay_text(sequence, en, hans=False):
     missing = sequence.get('unknown_overnight_after_days')
     if missing:
         nights = ', '.join(map(str, missing))
+        if hans and not en:
+            return f'第 {nights} 晚的住宿地点还要核实，确认后才知道要换几次酒店。'
         return (f'I still need to check nights {nights} before I can say how often you would change hotels.'
                 if en else f'第 {nights} 晚的住宿地點還要核實，確認後才知道整趟要換幾次飯店。')
     changes = sequence.get('reference_label_changes')
@@ -64,6 +79,9 @@ def stay_text(sequence, en):
         return None
     spans=sequence.get('consecutive_reference_stays',[])
     intervals=', '.join(f"{row['first_night']}–{row['last_night']}" for row in spans)
+    if hans and not en:
+        same=f'参考行程中，第 {intervals} 晚连续列在同一住宿地点。' if intervals else ''
+        return same+f'住宿地点的名称有 {changes} 次变化。实际酒店和搬行李的次数还要确认。'
     same=''
     if intervals:
         same=(f'Consecutive nights at the same listed location: {intervals}. '
@@ -113,8 +131,11 @@ def present_reply(db, session, snapshot, service, args, job_id):
             permission_denied(snapshot,'read_catalog',[product],mode)):
         return {'status':'not_applicable','reason':'tool_permission_denied'}
     en = args['display_language']=='en'
+    hans = not en and simplified(snapshot,mode)
     labels = {'start_place':('當地行程起點','Local tour starts in'), 'end_place':('當地行程終點','Local tour ends in'),
               'duration_days':('行程天數','Duration')}
+    if hans:
+        labels={'start_place':('当地行程起点',),'end_place':('当地行程终点',),'duration_days':('行程天数',)}
     lines, fields = [], {}
     terms = service.entities[product].get('financial_terms',[])
     coverage=approved_coverage(snapshot['config'],mode,service.entities[product],args['display_language'])
@@ -122,10 +143,11 @@ def present_reply(db, session, snapshot, service, args, job_id):
         if key=='stay_pattern':
             itinerary=service.itinerary(product)
             sequence=itinerary['overnight_sequence']
-            text=stay_text(sequence,en)
+            text=stay_text(sequence,en,hans)
             if not text and service.entities[product]['kind']=='route' and sequence.get('reason')=='overnight_span_unconfirmed':
                 text=('I still need to check where you would stay each night before I can confirm '
                       'whether you can keep the same hotel.' if en else
+                      '每晚住哪里还要核对，目前没法确定能否全程住同一家酒店。' if hans else
                       '每晚住哪裡還要再核對，我現在還不能確定能不能全程住同一家飯店。')
             if not text:
                 return {'status':'insufficient_data','field':key,'reason':'overnight_span_unconfirmed',
@@ -140,7 +162,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
                         'correction':'Read the qualified facts first. Use the applicable source card or explain the evidence in the guest language.'}
             fact=coverage[key]
             fields[key]={'fact_id':fact['id'],'public_digest':digest(fact)}
-            lines.append(coverage_line(key,fact,args['display_language']))
+            lines.append(coverage_line(key,fact,args['display_language'],hans))
             continue
         if key in ('room_supplement','tip'):
             applicable = [t['id'] for t in terms if t['kind']==key]
@@ -148,7 +170,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
                 return {'status':'not_applicable','reason':'specific_terms_available',
                         'correction':'Check the dated financial_terms for the guest before describing the tipping policy.'}
             fields[key]={'term_ids':applicable,'amount_due':None}
-            if key=='room_supplement':
+            if hans:
+                lines.append('房差要看实际分房和适用条件，只看人数还不能确定是否要补。' if key=='room_supplement'
+                             else '小费怎么算、是否必付、由谁收取，这几点还需要核实。')
+            elif key=='room_supplement':
                 lines.append('Any room supplement depends on the actual room arrangements and applicable terms.'
                              if en else '房差要看實際分房和適用條件，光看人數還不能確定要不要補喔。')
             else:
@@ -174,7 +199,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
             return card
         if card.get('already_presented'):
             return {**card,'kind':'reply','turn_complete':False}
-        lines.insert(0,fare_text(card['quotation'],en))
+        lines.insert(0,fare_text(card['quotation'],en,hans))
         receipt.update(quote_source_id=args['quote_source_id'],presentation_id=card['presentation_id'])
     return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
 
@@ -185,11 +210,13 @@ def calendar_binding(db,session):
             'timing_digest':digest({k:trip.payload.get(k) for k in ('dates','duration')})}
 
 
-def calendar_text(result,en):
+def calendar_text(result,en,hans=False):
     start,end,n=result['start'],result['end'],result['inclusive_calendar_days']
     if en:
         return (f'Counting {start} through {end} inclusively gives {n} calendar day' +
                 ('s' if n!=1 else '') + '. We still need to check connections and time on the ground.')
+    if hans:
+        return f'从 {start} 到 {end}，含首尾共 {n} 天。实际能玩多久，还要看抵达和回程时间。'
     return f'如果從 {start} 算到 {end}，含頭尾是 {n} 天喔。實際能玩多久，還要看抵達和回程的時間。'
 
 
@@ -206,7 +233,7 @@ def calendar_reply(db,session,snapshot,args,job_id):
     result=source.payload['result']
     receipt={'calendar_source_id':source.id,'release_digest':snapshot['digest'],
              'source_revision':session.revision,'display_language':args['display_language']}
-    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en')],receipt)
+    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):

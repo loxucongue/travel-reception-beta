@@ -150,9 +150,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
     if name == 'calculate_dates' and result.get('status') == 'success':
         view=deepcopy(result)
         if presentation_enabled and result.get('calendar_record_id'):
-            from beta.source_reply import calendar_text
+            from beta.source_reply import calendar_text, simplified
             view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
-            view['automatic_text_preview']={lang:calendar_text(result,lang=='en') for lang in ('zh','en')}
+            view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
         return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
             'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days')
@@ -165,8 +165,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         charge_options(view,snapshot,mode,arguments.get("product_id"))
         if presentation_enabled and result.get('quote_record_id') and arguments.get('product_id') and any(
                 result.get(k) for k in ('offers','references','conditional_offers','conditional_references')):
-            from beta.source_reply import fare_text
-            view['automatic_text_preview'] = {lang:fare_text(result,lang=='en') for lang in ('zh','en')}
+            from beta.source_reply import fare_text, simplified
+            view['automatic_text_preview'] = {lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
             view['presentation_arguments'] = {'kind':'reply', 'ids':[arguments['product_id']],
                                               'quote_source_id':result['quote_record_id']}
         if prior_display and 'presentation_arguments' in view:

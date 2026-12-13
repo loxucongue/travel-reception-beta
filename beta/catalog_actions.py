@@ -311,7 +311,7 @@ class Handoff(AdvisorReply, Reason):
 class Followup(Arguments):
     purpose: Literal['contact_invitation', 'alternative_introduction', 'value_followup']
     timing: Literal['explicit', 'after_response', 'daily'] = 'explicit'
-    due_at: str = Field('', description='Timezone-aware timestamp, required only for explicit timing. after_response uses followup_alternative_delay_minutes for alternative_introduction, otherwise followup_reply_delay_minutes, measured from completed reply. daily uses the configured local daily time.')
+    due_at: str = Field('', description='Timezone-aware timestamp, required only for explicit timing. after_response uses followup_alternative_delay_minutes for alternative_introduction, the configured mode delay for value_followup when specified, otherwise followup_reply_delay_minutes, measured from completed reply. daily uses the configured local daily time.')
 
     @model_validator(mode='after')
     def one_timing(self):
