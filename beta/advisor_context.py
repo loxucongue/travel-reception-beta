@@ -196,6 +196,11 @@ def guest_focus(data, config, mode):
         row={'field':key,'state':claim['state'],'guest_evidence':quotes[-1]}
         if claim['state']=='known' and key=='party_size':
             row['whole_party_or_range']=claim.get('value')
+            if isinstance(claim.get('value'),dict):
+                row['settled_headcount']=None
+                row['for_reply_and_handoff']=(
+                    'Still open. Preserve both bounds or the guest’s latest wording, including “at least”. '
+                    'If the final count is irrelevant, say “your group”. Room sharing and any extra cost remain open.')
         if key.startswith('dates.') and claim['state']=='known':
             value=claim.get('value')
             if isinstance(value,dict):
@@ -211,6 +216,10 @@ def guest_focus(data, config, mode):
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     if reason:
         progress['contact']={'blocked':reason}
+        if reason=='customer_declined_proactive_contact':
+            progress['contact']['service']='Acknowledge a stop request briefly and end there. Answer fresh inbound questions here without restarting outreach.'
+        elif reason=='customer_prefers_current_platform':
+            progress['contact']['service']='Provide the requested help in this chat, including estimates and checks.'
     elif data.get('recorded_contact_invitations'):
         progress['contact']={'invitation_on_record':True}
         receipt=data['recorded_contact_invitations'][0]
@@ -219,7 +228,7 @@ def guest_focus(data, config, mode):
                 last_offer_revision=receipt['source_revision'],
                 scope='I already asked. Continue here, including in plain replies. Acknowledgement alone leaves the offer open. If the guest takes it up, help with their chosen channel.')
     elif 'present' in config['tools']:
-        progress['contact']={'first_invitation':'Check the preceding conversation for any invitation or refusal in plain text. If still open and sharing would help, offer one specific useful next step.'}
+        progress['contact']={'first_invitation':'Check the guest’s requested channel first. If they want help here, provide it here. Otherwise consider a useful first offer only when no prior offer or refusal appears in the conversation.'}
     return progress
 
 

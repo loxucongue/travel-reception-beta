@@ -29,6 +29,8 @@ def verify(trial):
     vehicles,=[f['value']['options'] for f in winter['facts'] if isinstance(f['value'],dict) and 'options' in f['value']]
     assert [refs[assets[v['material_id']]['sha256']] for v in vehicles]==['HB57','HB58','HB56','HB55','HB54']
     assert all(v['material_id'] in winter['material_ids'] for v in vehicles)
+    assert [(v['min_guests'],v['max_guests'],v['vehicle']) for v in vehicles]==[
+        (2,3,'5座SUV'),(4,5,'7座商务'),(6,6,'9座'),(7,8,'豪华大9座'),(9,14,'14座中巴')]
     public={refs[m['sha256']] for m in assets.values() if m['sha256'] in refs and m['status']=='approved'}
     assert public==set(media)-{'HB67'}
     report=Counter(vehicle_references=len(vehicles),available_assets=len(public))

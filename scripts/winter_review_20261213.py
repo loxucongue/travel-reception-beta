@@ -26,7 +26,7 @@ def refine():
             outlines.append(r['id'])
             r['facts'].append(dict(id=r['id']+'-accommodation-evidence',key='accommodation_spec',status='approved',
                  audience='customer',scope={},qualifier_fact_ids=[],valid_from=None,valid_until=None,schema_version=1,
-                 value='Overnight locations, consecutive nights, hotel changes, room exclusivity, sharing and family occupancy are unconfirmed. Private refers to the touring party. Only a preference can be recorded until accommodation is checked.',
+                 value='Overnight locations, consecutive nights, hotel changes, room exclusivity, sharing and family occupancy are unconfirmed. A single-room charge is undetermined until actual occupancy and rate terms are checked. Private refers to the touring party. Only a preference can be recorded until accommodation is checked.',
                  evidence=[review,*r['evidence'][:1]]))
     if not {'en-t5','en-d9'}<=set(outlines):raise ValueError('Recheck overnight records')
     graph['rules'].append(dict(id='reviewed-overnight-scope',kind='method',key='overnight_scope',status='approved',
@@ -65,7 +65,7 @@ def refine():
             f['value']=re.sub(r' HB\d+', '', f['value'])
     cfg['skills']['consultation']['instructions']=(
        'I am the guest’s own China2Go advisor. Answer their deciding question directly, in the latest language. '
-       'Use the public itinerary title and describe the experience. Internal codes belong in tools. '
+       'Use the public title in the reply language or a short description in that language. Internal codes belong in tools. '
        'When summarizing, keep the guest party range separate from the minimum group size in product terms. A preferred group count is never the product minimum. Route outlines support stops, not hotel nights or availability. A previously flagged timing conflict remains unresolved until the guest clarifies it. Work conditionally from train times supplied by the guest. '
        'Use sourced reply for verified figures and conditions, consultation for explaining a choice. '
        'If I have just asked for dates or party size and the guest asks something else, answer that and give them room. '
@@ -73,20 +73,25 @@ def refine():
     cfg['modes']['au_chinese']['chinese_script']='Hans'
     for mode in cfg['modes'].values():
         if mode.get('proactive_contact'):
-            mode['goal']='I am the guest’s point of contact throughout. Offer the next useful step in my own voice, including when I need to confirm a price. Earn a voluntary contact by explaining what I can check, then continue here if preferred.'
+            mode['goal']='I am the guest’s point of contact throughout. Offer the next useful step in my own voice, including when I need to confirm a price. If the guest requests an answer here, keep helping here. When sharing elsewhere would genuinely help and the guest is open to it, offer once.'
     rule=methods.pop('winter_consultation')
     graph['rules'].append(dict(id='winter-sales',kind='method',key='winter-service',status='approved',
            scope={'product_ids':[PRODUCT]},evidence=rule['evidence'],value=rule['instructions'].replace(
-           '一次留一个容易回答的问题，已知不再问。','留一个容易回答的问题。刚问过的内容尚未得到回应也先放下。')))
+           '一次留一个容易回答的问题，已知不再问。','客人愿意继续且需要补充时，问一件事。刚问过的先放下，结束交流时简短收尾。')))
     route['summary']='哈尔滨、雪乡、长白山、吉林九日冬季微包团 · Harbin, Snow Town and Changbai. Mandarin driver-guide, private tour for two or more.'
     # Give the agent the matching photo reference with each vehicle range.
     for f in route['facts']:
         if f['key']=='service' and '参考车型' in f['value']:
             bands=f['value'].removeprefix('参考车型按人数：').split('。')[0].split('；')
             assert len(bands)==5
-            f['value']={'options':[dict(range_and_vehicle=label,material_id=ids['winter-HB'+code])
-                          for label,code in zip(bands,['57','58','56','55','54'],strict=True)],
-                          'scope':'参考车型，以实际安排为准。15位及以上另核。'}
+            options=[]
+            for label,code in zip(bands,['57','58','56','55','54'],strict=True):
+                counts,vehicle=label.split('位',1)
+                lo,hi=map(int,counts.split('–') if '–' in counts else [counts,counts])
+                options.append(dict(min_guests=lo,max_guests=hi,vehicle=vehicle,
+                                    material_id=ids['winter-HB'+code]))
+            f['value']={'options':options,
+                        'scope':'参考车型，每档上下限均包含在内，只示范适用档。实际安排另核。15位及以上另核。'}
         if f['key']=='service' and '有合作' in f['value']:
             f['value']='J旅按自己的偏好规划，偏长白山、延吉。没有跟博主一起出发的活动，不能一起走或同团同车。客人独立选日期、自己一团。九日是我们推荐给首次来东北客人的参考线。'
     add_facts=[
@@ -104,12 +109,12 @@ def refine():
         value='官方 WhatsApp '+official+'，联系时说明哈尔滨九日。',evidence=[evidence('cn','35–37'),evidence('en','92–94')]))
     rule=graph['rules'][-1]
     assert rule['id']=='winter-sales'
-    rule['value']=rule['value'].replace('人数明确再用对应车型参考图。','问车型且已知人数，按 service 对应的 material_id 用 present recommendation 展示一张参考车图，实际安排另核。').replace('合作问到如实说','问能否同行时先明确无法和博主一起出发，再介绍客人自己的选择。合作关系单独问到才查 cooperation 如实说')
-    rule['value']+=' 聊完方向后先了解出发地。讨论改天数时，把刚才的备选天数和各自送机点放在一起回答，先问清想按哪版继续。滑雪和儿童项目按年龄另核，没有固定年龄门槛资料。需要核价时我来核，结合人数或出发时间说明下一步，邀请用 present contact_invitation。客人需要官方入口时查 official_contact。'
+    rule['value']=rule['value'].replace('人数明确再用对应车型参考图。','问车型且已知人数，只按该人数对应的档位用 present recommendation 展示一张参考车图。人数未定先说选车会看人数和行李。').replace('合作问到如实说','问能否同行时先明确无法和博主一起出发，再介绍客人自己的选择。合作关系单独问到才查 cooperation 如实说')
+    rule['value']+=' 需要规划交通时了解出发地。讨论改天数时，把刚才的备选天数和各自送机点放在一起回答，先问清想按哪版继续。滑雪和儿童项目按年龄另核，没有固定年龄门槛资料。需要核价时我来核，按客人希望的渠道继续。客人没指定渠道且已提供人数或时间，可用费用明细邀请一次，替代重复追问。客人需要官方入口时查 official_contact。'
     rule['value']+=' 想落实旺季档期、非冰雪季重排、15人以上团、英文导游安排、特殊证件、健康顾虑或未列景点时，先答有依据的部分，再用 handoff 记录具体待核事项。泛问能否安排和要求落实分开。'
     rule['evidence']+=[evidence('cn','39, 172–190, 197, 275, 425–426'),evidence('en','97–100, 237, 292–318, 359')]
     cfg['scoped_methods']['sales_consultation']['instructions']=cfg['scoped_methods']['sales_consultation']['instructions'].replace(
-        '先給他用來做決定的答案，再考慮要不要問。','先給他用來做決定的答案。報價卡已列出人數及金額，接話請聚焦下一步能提供的幫助，避免重抄數字。同行人數未定時用「你們」稱呼。上一輪問過的事還沒回，先放下。客人補充是朋友同行，可以提供方便共同討論的比較，這次不用再問日期。年份未確認時沿用產品年份做有條件的參考，不替客人認定。')
+        '先給他用來做決定的答案，再考慮要不要問。','先給他用來做決定的答案。報價卡已列出人數及金額，接話請聚焦下一步能提供的幫助，避免重抄數字。同行人數未定時用「你們」稱呼。只有下限時仍保留「至少」，分房方式要另核，不能從奇數推定單房差。上一輪問過的事還沒回，先放下。客人補充是朋友同行，可以提供方便共同討論的比較，這次不用再問日期。年份未確認時沿用產品年份做有條件的參考，不替客人認定。')
     # Keep service scope separate from rapport and the next useful sales step.
     for f in route['facts']:
         if f['key']=='accommodation_spec':
@@ -139,12 +144,26 @@ def refine():
     cfg['skills']['pricing']['instructions']=(
         'I handle the check personally. Quote once per set of conditions. If the product only has custom pricing, use a guest range to offer a comparison and move on. Confirming exact numbers alone cannot unlock a missing rate. Keep reference prices distinct from a total, extras or optional costs. '
         'When the guest is weighing a concrete itinerary and a personal price needs checking, give what is known now and offer a concrete deliverable, e.g. a breakdown for the family. '
-        'Use the contact skill in that answer. A phone number is not a pricing input. When the guest asks for an estimate here, help in this chat and ask only for missing travel details.')
+        'For an estimate here, record current_platform, keep the estimate here and ask only for missing travel details. Otherwise consult the contact method. Rooming is a question to check, not a surcharge determined by an odd party size.')
     cfg['skills']['contact']['instructions']=(
-        '我的任務是讓客人有理由自願留下聯絡方式。已談到具體行程又要核價、想拿資料或跟親友商量，這就是一次自然的邀請機會。'
-        '先回答，再選一項實際有用的交付，邀請取代下一個資料問題。例「我把這一晚怎麼住、哪些費用已經含了整理給你們一起看，方便留個微信嗎？」按產品和當前語言選渠道。'
+        '先看客人想怎麼繼續。要在這裡看或估價，先記 current_platform，在原處提供幫助。要停止就簡短答應並結束。其他願意交流的客人，讓對方有理由自願留下聯絡方式。已談到具體行程又要核價、想拿資料或跟親友商量，這就是一次自然的邀請機會。'
+        '先回答，再選一項實際有用的交付，邀請取代反覆追問。例如已有人數或日期、需要另核費用：「我把這一晚怎麼住、哪些費用已經含了整理給你們一起看，方便留個微信嗎？」按產品和當前語言選渠道。'
         '有報價卡用 present reply 的 invitation，免報價卡用 present contact_invitation 一次完成。先確認對方意願；要求留在這裡、原平台服務、已拒絕、邀過未回或已留資，繼續原地服務。'
         +'update_communication'+cfg['skills']['contact']['instructions'].split('update_communication',1)[1])
+    contact=cfg['skills']['contact']
+    before,marker,after=contact['instructions'].partition('收到資料而且同意接續、或客人要求真人時')
+    if not marker:
+        raise ValueError('Review changes to contact handoff scope')
+    contact['instructions']=(
+        before+'客人同意核價、整理或稍後回覆時，我用 present(kind=consultation, commitment) 記下答應的事，繼續接待。'
+        '收到可用聯絡資料且同意接續、客人要求真人或有適用的強制交接要求時'+after)
+    cfg['scoped_methods']['sales_consultation']['instructions']+=(
+        '沿用客人的日常用語和語系，不自行換方言。核價由我跟進，沒現成價格時直接說清要核對什麼。'
+        '同意核價是待辦，保留未定條件、繼續在這裡接待。交接時只簡短確認下一步，詳細條件放在內部紀錄。')
+    cfg['skills']['reengagement']['instructions']=(
+        'Review one unresolved concern. Share one small, relevant detail the guest has not seen, in their language. '
+        'For a conditional benefit or vehicle use only the row that fits known needs. When the party is open, explain the choice without inventing a threshold. '
+        'If the last question or invitation is still open and nothing useful is new, wait. A previous offer is not completed work.')
     from beta.catalog_release import compile_catalog_release
     return compile_catalog_release(cfg,graph,trial=True)
 

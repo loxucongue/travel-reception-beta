@@ -89,7 +89,7 @@ def report(path):
 
 
 if __name__=='__main__':
-    for phase in ('pilot','validation'):
+    for phase in ('pilot','validation','continuation'):
         for target in sorted((WORK/phase).glob('*/D')):
             if (target/'manifest.json').exists():
                 report(target)

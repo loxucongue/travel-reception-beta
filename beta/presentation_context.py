@@ -136,6 +136,17 @@ def manual_fare_option(result, config, payload, *, timed, invited):
 
 
 def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None):
+    if name=='update_communication' and result.get('status')=='success':
+        field=arguments.get('field')
+        value=result.get('claim',{}).get('value')
+        # Only use committed preferences. Never infer intent from message text.
+        cue={
+            ('proactive_permission','declined'):'When this is a stop request, a brief acknowledgement completes the turn. No sales question. Answer any explicit open question here.',
+            ('channel_preference','current_platform'):'Keep the next step and any estimate in this chat.',
+            ('contact_status','provided'):'Acknowledge receipt briefly in first person. Put the work still owed in the internal handoff. No need to repeat guest details or quote conditions.',
+        }.get((field,value))
+        if cue:
+            return {**deepcopy(result),'service_now':cue}
     if name=='search_catalog':
         return deepcopy(followup_search_view(result,arguments,followup_scope))
     if name == 'read_catalog' and result.get('status') == 'success':
@@ -199,6 +210,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 view['repeat_guidance'] = 'Already shown. No later guest request. Address only a new point or wait.'
         if fare_option and presentation_enabled and not prior_display:
             view['optional_next_step']=fare_option
+        if result.get('query_party_bounds'):
+            view['party_scope']={'final_count':None,'bounds':deepcopy(result['query_party_bounds']),
+                                 'meaning':'Compare the range as requested. Neither endpoint confirms attendance or room occupancy.'}
+        if result.get('quote_kind')=='unpriced' and not result.get('supplement_scenarios'):
+            view['room_cost_status']={'payable':None,'verify':'Actual room allocation and applicable terms, even for odd-sized parties.'}
         view['fare_options'] = [
             {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),
              'applies_when':deepcopy(o.get('applies_when')),

@@ -13,6 +13,8 @@ from scripts.settle_lifecycle_20261211 import settle
 AUTH=WORK.parent/'winter-budget-20261213.json'
 ID='winter-advisor-20261213-100'
 LIMITS={'pilot':15,'validation':85}
+# Re-use only the settled, unused part of validation. No new authorization.
+BATCHES={**LIMITS,'continuation':60.84}
 START=592.98449952
 SCENARIOS=[
  ('au_chinese',['我们俩一月去，想看哈尔滨雪乡长白山九日的行程','雪乡那晚几户共用厕所吗？','发个英文地图给我先生看，中文继续聊。']),
@@ -81,14 +83,30 @@ def prepare(phase):
         review=read(WORK/'pilot/review.json')
         if not review['expand'] or not review['reason']:raise ValueError('Pilot review required')
         previous+=read(WORK/'pilot/settlement.json')['cost_and_reservations_cny']
+    cap=BATCHES[phase]
+    if phase=='continuation':
+        settled=read(WORK/'validation/settlement.json')
+        previous+=settled['cost_and_reservations_cny']
+        if (settled['status']!='settled_allocation' or settled['authorization']!=AUTH.name
+                or settled['cost_and_reservations_cny']+cap>LIMITS['validation']
+                or previous+cap>START+sum(LIMITS.values())):
+            raise ValueError('Insufficient prior allocation remainder')
     path.mkdir(exist_ok=False)
-    cap=LIMITS[phase]
     with maker() as db:
         db.execute(text('BEGIN IMMEDIATE'))
         record=db.get(Record,'model-budget')
         b=record.payload
         if abs(b['reserved_cny']-previous)>1e-6 or previous+cap>b['limit_cny']:
             raise ValueError('Reconcile ledger')
+        if phase=='continuation':
+            for earlier in LIMITS:
+                allocation=read(WORK/earlier/'allocation.json')
+                receipt=read(WORK/earlier/'settlement.json')
+                original=db.get(Record,allocation['master_reservation_id']).payload
+                if (original['status']!='settled_allocation' or original['model']!=ID or original['phase']!=earlier
+                        or original['charged_cny']!=receipt['cost_and_reservations_cny']
+                        or original['child_ledger']!=str(WORK/earlier/'replays.db')):
+                    raise ValueError('Verify prior ledger')
         reservation=put(db,'cost',dict(reserved_cny=cap,model=ID,status='reserved',phase=phase))
         record.payload={**b,'reserved_cny':b['reserved_cny']+cap}
         allocation=dict(master_reservation_id=reservation.id,master_start_cny=b['reserved_cny'],
@@ -107,7 +125,7 @@ def freeze(phase,label):
     snap=read(WORK/'trial.json')
     profile=read(BASE/'validation/delivery/profiles.json')['flash_quality']
     assert (profile['model'],profile['key_env'],profile['base_url'])==('deepseek-flash','BETA_TEST_MODEL_KEY','https://api.deepseek.com')
-    profile['cumulative_task_ceiling_cny']=LIMITS[phase]
+    profile['cumulative_task_ceiling_cny']=BATCHES[phase]
     profiles={'flash_quality':profile}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     if snap!=compile_catalog_release(snap['config'],snap['catalog'],trial=True):raise ValueError('Release drift')
@@ -136,7 +154,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('action',choices=['authorize','prepare','freeze','run','settle'])
     p.add_argument('ids',nargs='*')
-    p.add_argument('--phase',choices=LIMITS,default='pilot')
+    p.add_argument('--phase',choices=BATCHES,default='pilot')
     p.add_argument('--label',default='v1')
     p.add_argument('--repeat',type=int,choices=[1,2,3],default=1)
     a=p.parse_args()
@@ -152,6 +170,6 @@ if __name__=='__main__':
             allocation=read(path/'allocation.json')
             reservation=db.get(Record,allocation['master_reservation_id']).payload
             if reservation['model']!=ID or reservation['status']!='reserved' or reservation['phase']!=a.phase:raise ValueError('Closed')
-        existing.CAPS[2]=LIMITS[a.phase]
+        existing.CAPS[2]=BATCHES[a.phase]
         args=SimpleNamespace(ids=a.ids,stage=3,repeat=[a.repeat],version=a.label,observe_silence=True)
         asyncio.run(existing.execute(args,path/a.label,'sqlite:///'+(path/'replays.db').as_posix()))
