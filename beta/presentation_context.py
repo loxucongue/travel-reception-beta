@@ -43,6 +43,39 @@ def add_charge_coverage(view, presentation_enabled=True):
                 'not_established_by_party_size': ['number of single rooms', 'amount due', 'room availability']}
 
 
+def focus_party_options(product, party):
+    """Limit unsolicited suggestions to a single evidenced band. Full reads stay intact."""
+    headcount = party.get('value')
+    confirmed = (party.get('state') == 'known' and type(headcount) is int and headcount > 0
+                 and any(e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')
+                         for e in party.get('evidence', [])))
+    for fact in product.get('facts', []):
+        value = fact.get('value')
+        if not isinstance(value, dict) or value.get('applies_by') != 'party_size' or not product.get('id') or not fact.get('key'):
+            continue
+        rows = value.get('options')
+        if not isinstance(rows, list):
+            continue
+        matches = [row for row in rows if confirmed and isinstance(row, dict)
+                   and type(row.get('min_guests')) is int and type(row.get('max_guests')) is int
+                   and row['min_guests'] <= headcount <= row['max_guests']]
+        # Omit the whole table if two bands overlap. Never narrow a guest's range.
+        value['options'] = matches if len(matches)==1 else []
+        value['projection'] = {
+            'purpose': 'Scheduled follow-up only. An empty list gives no applicable suggestion.',
+            'guest_count': headcount if confirmed else None,
+            'reload': {'tool':'read_catalog','arguments':{'ids':[product['id']], 'dimensions':[fact['key']]}}}
+
+
+def focus_dimensions(product_id, dimensions, party):
+    # Search results and cards store the same fact under a dimension key.
+    for key, block in (dimensions or {}).items():
+        rows = block.get('items') if isinstance(block, dict) else block
+        if isinstance(rows, list):
+            focus_party_options({'id':product_id, 'facts':[
+                {**row, 'key':key} for row in rows if isinstance(row,dict)]}, party)
+
+
 def project_age_bounds(item):
     """Express half-open age bands in whole completed years, keeping source bounds."""
     for fact in item.get('facts', []):

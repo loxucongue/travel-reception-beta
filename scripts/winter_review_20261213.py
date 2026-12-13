@@ -90,8 +90,8 @@ def refine():
                 lo,hi=map(int,counts.split('–') if '–' in counts else [counts,counts])
                 options.append(dict(min_guests=lo,max_guests=hi,vehicle=vehicle,
                                     material_id=ids['winter-HB'+code]))
-            f['value']={'options':options,
-                        'scope':'参考车型，每档上下限均包含在内，只示范适用档。实际安排另核。15位及以上另核。'}
+            f['value']={'applies_by':'party_size','options':options,
+                        'scope':'人数和行李决定参考车型，每档严格含上下限。实际用车另核。15位及以上另核。'}
         if f['key']=='service' and '有合作' in f['value']:
             f['value']='J旅按自己的偏好规划，偏长白山、延吉。没有跟博主一起出发的活动，不能一起走或同团同车。客人独立选日期、自己一团。九日是我们推荐给首次来东北客人的参考线。'
     add_facts=[
@@ -118,7 +118,8 @@ def refine():
     # Keep service scope separate from rapport and the next useful sales step.
     for f in route['facts']:
         if f['key']=='accommodation_spec':
-            f['value']+=' 参考方案保留雪乡一晚。客人想取消这一晚属于另行设计，不能直接确定可换住宿地、车程或差价。'
+            f['value']+=' 雪乡按家庭分房，家庭组数、每间容量和实际间数均待核，不能用总人数除以二。参考方案保留雪乡一晚。取消这一晚属于另行设计，替代住宿地、车程和差价待核。'
+            f['evidence'] += [evidence('cn','83, 107, 243'),review]
             f['evidence'].append(evidence('cn','331–332'))
     # Carry required conditions through narrow reads. The catalogue handles
     # visibility, scope and recursive evidence; never copy the bare values.
@@ -163,7 +164,8 @@ def refine():
     cfg['skills']['reengagement']['instructions']=(
         'Review one unresolved concern. Share one small, relevant detail the guest has not seen, in their language. '
         'For a conditional benefit or vehicle use only the row that fits known needs. When the party is open, explain the choice without inventing a threshold. '
-        'If the last question or invitation is still open and nothing useful is new, wait. A previous offer is not completed work.')
+        'If the last question or invitation is still open and nothing useful is new, wait. An offer to check is not work in progress. '
+        'For a requested individual quote with no applicable rate, offer a practical breakdown for this party instead of another intake question. Respect the chosen channel and any previous invitation.')
     # Make the source scope available alongside narrowly selected facts.
     reference={e['id']:e for e in graph['entities'] if e['id'] in ('3-s15-q3','3-s15-q12')}
     for key in ('3-s15-q3','3-s15-q12'):

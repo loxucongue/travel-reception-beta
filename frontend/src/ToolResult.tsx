@@ -11,10 +11,19 @@ const durationValue=(v:any):string|null=>{
  const days=typeof d==='number'?`${d}天`:d&&typeof d==='object'?d.min!=null&&d.max!=null?`${d.min}–${d.max}天`:d.min!=null?`至少${d.min}天`:d.max!=null?`不超过${d.max}天`:'天数未定':'天数未定';
  return `${labels[v.scope]}：${days}`;
 };
-function Qualifiers({items}:{items:any[]|undefined}){
- return items?.length?<div role="note" aria-label="关联限定"><strong>需同时理解的说明</strong><ul>{items.map(item=><li key={item.id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul></div>:null;
+function factValue(v:any):React.ReactNode{
+ if(v?.applies_by==='party_size'&&Array.isArray(v.options)&&v.options.length&&v.options.every((x:any)=>
+   Number.isInteger(x?.min_guests)&&Number.isInteger(x?.max_guests)&&x.min_guests>0&&x.max_guests>=x.min_guests&&typeof x.vehicle==='string')){
+  return <div><strong>按人数参考车型</strong><ul>{v.options.map((x:any,i:number)=>
+   <li key={i}>{x.min_guests===x.max_guests?x.min_guests:`${x.min_guests}–${x.max_guests}`} 位 · {x.vehicle}</li>)}</ul>
+   {typeof v.scope==='string'&&<small>{v.scope}</small>}</div>;
+ }
+ return typeof v==='object'?JSON.stringify(v):String(v);
 }
-const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{typeof item.value==='object'?JSON.stringify(item.value):String(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
+function Qualifiers({items}:{items:any[]|undefined}){
+ return items?.length?<div role="note" aria-label="关联限定"><strong>需同时理解的说明</strong><ul>{items.map(item=><li key={item.id}>{factValue(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul></div>:null;
+}
+const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{factValue(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
 function Material({id,reference,releaseId,introLanguage,role}:{id:string,reference:any,releaseId:string,introLanguage?:string,role?:string}){
  const introLabel=role==='overview'
   ?(introLanguage==='en'?'Route overview':'行程概覽')

@@ -70,3 +70,61 @@ def test_invalid_product_and_disabled_access_do_not_create_a_reply(executor):
     assert discuss(ex,[],'c')['status']=='success'
     with pytest.raises(ValidationError):
         Present(kind='contact_invitation',ids=['one'],customer_message='Can I send it?')
+
+def test_scheduled_band_projection_uses_evidenced_count_only():
+    from copy import deepcopy
+    from beta.presentation_context import focus_party_options
+    source = {'source_kind':'customer_event','source_id':'abc','quote':'four'}
+    options = [{'min_guests':2,'max_guests':3},{'min_guests':4,'max_guests':5},
+               {'min_guests':9,'max_guests':14}]
+    product = dict(id='one', facts=[dict(key='service', value={'options':options, 'applies_by':'party_size'})])
+    claim = dict(value=4, state='known',evidence=[source])
+    for update, expected in [
+        ({}, [options[1]]), ({'value':14}, [options[2]]), ({'value':15}, []),
+        ({'state':'inferred'}, []), ({'value':{'min':3,'max':5}}, []),
+        ({'evidence':[]}, []), ({'value':None}, []), ({'value': True}, [])]:
+        view=deepcopy(product)
+        focus_party_options(view,{**claim,**update})
+        value=view['facts'][0]['value']
+        assert value['options']==expected
+        assert value['projection']['reload']['arguments']=={'ids':['one'],'dimensions':['service']}
+    duplicate=deepcopy(product)
+    duplicate['facts'][0]['value']['options'].append(options[1])
+    focus_party_options(duplicate,claim)
+    assert not duplicate['facts'][0]['value']['options']
+
+
+def test_followup_only_does_not_change_raw_evidence_or_restricted_catalog():
+    from copy import deepcopy
+    snap=snapshot()
+    band={'min_guests':9,'max_guests':14,'vehicle':'sample'}
+    data={'trip':{},'conversation_focus':{'progress':{'trigger':'scheduled_review'}},
+          'retrieved_evidence':{'release_digest':snap['digest'],'sources':[
+              {'tool':'read_catalog','result':{'items':[{'id':'one','facts':[
+                  {'key':'service','value':{'applies_by':'party_size','options':[band]}}]}]}}]}}
+    before=deepcopy(data)
+    assert 'sample' not in str(prepare_advisor_context(snap,'sales',data))
+    assert data==before
+    data['conversation_focus']['progress']['trigger']='customer'
+    assert 'sample' in str(prepare_advisor_context(snap,'sales',data))
+
+def test_prior_search_conditions_cannot_reintroduce_other_bands():
+    snap = snapshot()
+    fact = {'value':{'applies_by':'party_size','options':[
+        {'min_guests':2,'max_guests':3,'vehicle':'smaller'},
+        {'min_guests':4,'max_guests':5,'vehicle':'larger'}]}}
+    hit = {'entity':{'id':'one'},'planning_conditions':{'service':[fact]}}
+    state = {'trip':{},'conversation_focus':{'progress':{'trigger':'scheduled_review'}},
+             'retrieved_evidence':{'release_digest':snap['digest'],'sources':[
+                 {'tool':'search_catalog','result':{'matches':[hit]}}]}}
+    assert 'larger' not in str(prepare_advisor_context(snap,'sales',state))
+    state['trip']['party_size'] = dict(value=4, state='known', evidence=[
+        {'source_id':'3','source_kind':'customer_event','quote':'four of us'}])
+    focused = prepare_advisor_context(snap,'sales',state)
+    assert 'larger' in str(focused) and 'smaller' not in str(focused)
+    assert len(fact['value']['options'])==2
+    card = {'id':'one','details':{'service':{'items':[fact]}}}
+    state['retrieved_evidence']['sources'] = [{'tool':'present','result':{'cards':[card]}}]
+    focused = prepare_advisor_context(snap,'sales',state)
+    assert 'larger' in str(focused) and 'smaller' not in str(focused)
+    assert len(fact['value']['options'])==2

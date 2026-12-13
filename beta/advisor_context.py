@@ -10,7 +10,7 @@ import json
 from beta.catalog_actions import read_call
 from beta.business_clock import business_date
 from beta.evidence_projection import compact_evidence
-from beta.presentation_context import add_charge_coverage, charge_options, followup_search_view, project_age_bounds
+from beta.presentation_context import add_charge_coverage, charge_options, followup_search_view, project_age_bounds, focus_party_options, focus_dimensions
 
 
 def history_message(row):
@@ -290,6 +290,25 @@ def prepare_advisor_context(snapshot, mode, context):
                      'If several routes are possible, clarify the variant. Discussion is not selection.'}
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
+    if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
+        party = data.get('trip', {}).get('party_size') or {}
+        for product in prepared['products']:
+            focus_party_options(product, party)
+        evidence = data.get('retrieved_evidence', {})
+        if evidence.get('release_digest') == snapshot['digest']:
+            for entry in evidence.get('sources', []):
+                result = entry.get('result') or {}
+                if entry.get('tool') == 'read_catalog':
+                    for product in result.get('items', []):
+                        focus_party_options(product, party)
+                if entry.get('tool') not in ('search_catalog', 'present', 'compare_options'):
+                    continue
+                for match in result.get('matches', []):
+                    entity = match.get('entity') or {}
+                    focus_party_options(entity, party)
+                    focus_dimensions(entity.get('id'), match.get('planning_conditions'), party)
+                for card in result.get('cards', []):
+                    focus_dimensions(card.get('id'), card.get('details'), party)
     scope = scheduled_product_scope(data, prepared)
     if scope:
         data['conversation_focus']['scheduled_product_scope'] = scope
