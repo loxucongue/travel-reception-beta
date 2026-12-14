@@ -223,6 +223,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[],
                          'active_release_id':session.payload['release_id']}
         runtime_context['conversation_focus']=conversation_focus(history,timed=can_wait)
+        inspected_packages=set()
         if advisor_followup:
             runtime_context['human_control']={'owner':'advisor','permission':'one_light_followup_only',
                 'advisor_message_id':session.payload['advisor_followup']['advisor_message_id'],
@@ -454,12 +455,20 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             prior_display = None
                             fare_option = None
                             service = {}
-                            if call['name'] in ('update_trip','quote','calculate_dates','present') and i in parsed:
+                            if call['name'] in ('update_trip','quote','calculate_dates','check_timing','present') and i in parsed:
                                 # State cached at the top of the model round can precede a correction
                                 # submitted earlier in this same batch.
                                 trip_row=db.get(Record,session.payload['trip_id'])
                                 service=service_evidence(call['name'],parsed[i],result,trip_row.payload,
                                                          runtime_context['conversation_focus'])
+                            if call['name'] in ('read_catalog','quote') and i in parsed:
+                                from beta.advisor_context import introduction_choice
+                                choice=introduction_choice(call['name'],parsed[i],result,runtime_context,
+                                                           config['tools'],inspected_packages)
+                                service.update(choice)
+                                if call['name']=='read_catalog' and choice:
+                                    for action in choice['presentation_choice']['present_if_selected']:
+                                        inspected_packages.add(action['ids'][0])
                             if call['name']=='quote' and result.get('quote_kind')=='unpriced':
                                 from beta.presentation_context import manual_fare_option
                                 fare_option=manual_fare_option(result,config,session.payload,
@@ -485,6 +494,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                               prior_display=prior_display,
                                               snapshot=snapshot,mode=mode,followup_scope=followup_scope,
                                               fare_option=fare_option),configured_rules)
+                        if call['name']=='calculate_dates' and service:
+                            from beta.advisor_context import calendar_options
+                            options=calendar_options(model_result,service,runtime_context['conversation_focus'],
+                                'present' in config['tools'] and not advisor_followup and not supplement)
+                            if options:
+                                service['response_options']=options
                         if service:
                             model_result={**model_result,'current_consultation':service}
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})

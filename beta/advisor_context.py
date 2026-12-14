@@ -268,17 +268,54 @@ def separate_date_estimates(data):
                     'For planning, give the local itinerary end separately and clarify any needed connection.'}
 
 
+def introduction_choice(name, arguments, result, context, tools, inspected=()):
+    """Attach an available action, never turn a read or a quote into a selection."""
+    focus=context.get('conversation_focus',{})
+    if (name not in ('read_catalog','quote') or 'present' not in tools or 'read_catalog' not in tools
+            or focus.get('progress',{}).get('trigger')!='guest_message' or context.get('advisor_collaboration')
+            or context.get('human_control')
+            or result.get('status') not in ('success','insufficient_data')):
+        return {}
+    options=[]
+    shown=delivery_progress(context).get('shown_by_product',{})
+    if name=='read_catalog':
+        ids=[item['id'] for item in result.get('items',[]) if item.get('kind')=='route'
+             and item.get('available_introductions')]
+    else:
+        pid=arguments.get('product_id')
+        ids=[pid] if pid and pid in inspected else []
+    for pid in ids:
+        delivery=shown.get(pid,{})
+        if not delivery.get('full_intro_seen'):
+            options.append({'kind':'introduction','ids':[pid]})
+    if not options:
+        return {}
+    return {'presentation_choice':{
+        'present_if_selected':options,
+        'scope':'A lookup or calculated fare is not a display. No complete introduction receipt in this window. '
+                'For a newly selected tour, present the ordered pictures first, then answer remaining questions. '
+                'A party size can accompany a selection. For price-only, comparison or a detail, just answer it.'}}
+
+
 def service_evidence(name, arguments, result, trip, focus):
     """Join trusted turn state to the point where the agent uses a result.
 
     Work from committed claims (including earlier writes in a tool batch).
     Never rewrite a tool outcome, determine intent or authorize an action.
     """
-    if result.get('status') not in ('success','insufficient_data'):
+    if result.get('status') not in ('success','insufficient_data') and not (
+            name=='check_timing' and result.get('status') in ('conflict','needs_customer_confirmation')):
         return {}
     progress = focus.get('progress', {})
     asked = progress.get('already_asked', {})
     evidence = {}
+    if name=='check_timing' and result.get('journey'):
+        journey=result['journey']
+        evidence['journey_scope']={
+            'calendar_status':journey['status'],'unverified':journey.get('missing',[]),
+            'transport_verified':False,
+            'scope':'Only a calendar calculation. Give any shortfall or missing condition first. '
+                    'No verified timetable, usable spare time or return connection.'}
     if name=='calculate_dates' and result.get('operation')=='local_itinerary':
         from beta.source_reply import local_start_sources, LOCAL_START_GAP
         anchors=list(local_start_sources(trip,result['start']))
@@ -305,6 +342,11 @@ def service_evidence(name, arguments, result, trip, focus):
         if bounds:
             evidence['return_constraints'] = bounds
             evidence['connection_evidence'] = connection_evidence()
+            if any(not b['endpoint_in_excerpt'] for b in bounds):
+                evidence['open_connection']={
+                    'missing':'Where the guest needs to be by the return date',
+                    'offer':'Confirm the local dates only. If the guest needs the round trip checked, ask '
+                            'what place they must reach. The outbound duration gives no return timetable.'}
             evidence['scope'] = (
                 'A return constraint does not establish a local departure date. Check guest words for the endpoint, '
                 'including translations. With an open endpoint, give only local start and finish under the guest’s '
@@ -322,6 +364,36 @@ def connection_evidence():
             'unresolved_by_dates':['actual arrival at tour start','return connection','usable spare days'],
             'answer_scope':'Give the conditional local end date. A connection needs separate transport '
                            'evidence for the actual endpoint. This remains open even if there is a calendar gap.'}
+
+
+def calendar_options(view, service, focus, enabled):
+    """Offer the agent a bounded, usable alternative to extrapolating from a day count."""
+    if (not enabled or focus.get('progress',{}).get('trigger')!='guest_message'
+            or not view.get('calendar_record_id') or view.get('status')!='success'):
+        return {}
+    missing_start=bool(service.get('presentation_gap'))
+    open_return=bool(service.get('open_connection'))
+    if not (missing_start or open_return):
+        return {}
+    asked=focus['progress'].get('already_asked',{})
+    data={'scope':'A tentative date supplied to a calculator is not a confirmed connection. '
+                  'Use this option only for a question about connections. Keep unrelated enquiries separate.'}
+    if missing_start:
+        data['verified']='No customer-supported start for this calculation. No conclusion on time available.'
+        data['next_step']='If the guest gave an arrival estimate, record their own words as inferred and recalculate. Otherwise clarify the missing leg.'
+    elif view.get('presentation_arguments'):
+        data['conditional_calendar_reply']=view['presentation_arguments']
+    if open_return and 'return_endpoint' not in asked:
+        data['clarification']={'asked_for':['return_endpoint'],
+            'examples':['您說最晚回，是指那天離開當地，還是要在那天前到家呢？',
+                        'Is that the day you want to leave, or the day you need to be home?']}
+    elif missing_start and 'transport' not in asked and 'dates' not in asked:
+        data['clarification']={'asked_for':['transport'],
+            'examples':['我先把交通時間跟當地行程分開看。您抵達當地的時間定了嗎？',
+                        'Do you have an arrival time yet? That will tell us when the local tour can start.']}
+    else:
+        data['next_step_if_asked_before']='Keep the connection open without repeating the question.'
+    return data
 
 
 def guest_focus(data, config, mode):
@@ -446,6 +518,15 @@ def scheduled_product_scope(data, prepared):
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
+    # Current tool messages remain in the running conversation. Prior calendars
+    # refer to a past turn and cannot be reused as current display receipts.
+    retrieved=data.get('retrieved_evidence',{})
+    if retrieved.get('release_digest')==snapshot['digest'] and 'sources' in retrieved:
+        for old in retrieved['sources']:
+            if old.get('source_call_id') and old.get('tool') in ('calculate_dates','check_timing'):
+                old.pop('result',None)
+                old.pop('arguments',None)
+                old['scope']='Past calculation only. Recalculate from the current guest constraints if needed.'
     separate_date_estimates(data)
     # Preserve the exact promise in the transcript and desk. Don't repeat
     # future-tense promises as if they were current execution evidence.

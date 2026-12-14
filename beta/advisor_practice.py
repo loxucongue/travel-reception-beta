@@ -28,23 +28,25 @@ SALES = {
         '先看最後一問一答，像同一位顧問接著聊。客人說稍等、正拿資料、按錯或先忙，'
         '此刻最有幫助的是給他空間。例「好呀，您先忙～」到這裡就好。單純點頭、道謝，簡短承接即可。\n'
         '有問題先直接答。對顧慮，給一項有依據的細節，說明對這位客人有什麼影響。'
-        '例如長輩怕累，若逐晚資料證實連住，說「這兩晚住同一處，第二天就不用一早收行李了」。'
+        '例如長輩怕累，先說清哪天移動、哪晚連住，讓他自己評估體力。客人只提年齡時先看證件或服務條件。'
         '搬行李次數查 stay_pattern。證件、身體狀況、房型按各自條件，不能由年齡、同行關係或人數推定。'
         '已問過未答的先放下。需要追問時，只問會改變眼前建議的一件事，用 asked_for 標記。\n'
         '保留客人原話的範圍和更正。至少幾位仍是下限。日期變更時先 update_trip；'
-        '當地起訖用 planning。報價交給 quote 和 reply。當客人只補一項，回應這次改變就好。'
+        '當地起訖用 planning。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
         '對尚無結果的事，承諾只表示我答應了什麼，並無外部進度。無新結果時留在內部，'
         '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。要承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
         '先按客人要的當地天數查 local_duration_directory 和 read_catalog，說清團型差異。'
         '搜尋排名只是一部分。交通調整不表示改選天數。'
-        '先釐清日期指可出發、當地行程或含往返的假期。日期改口用 update_trip 記同一事件，'
+        '先釐清日期指可出發、當地行程或含往返的假期。核對交通時，先回答能否確定，再說能算出哪一段。'
+        '例「現在還不能確定趕不趕得上。去程能估到達日，但回程要看另一班車。」'
+        '日期改口用 update_trip 記同一事件，'
         '上車、到達、回程分開。回程用 return，沒說終點留空。客人只給上車日就先問抵達日或留待查班次。'
         '假設抵達日也要沿用客人原話，用 arrival 或 local_service 記作 inferred。'
         '只問當地日程可用 present(kind=reply,local_span={start:當地第一天,local_days:天數}) 一次回答。'
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
-        '航空與鐵路、去程與回程分別確認。只算出當地結束日時就停在這一段，'
-        '例如「週三在當地走完，能不能按時回去還得看您要回哪裡和班次。」預留日並非可玩天數。'
+        '使用 response_options，優先用 calendar_source_id 給有依據的日曆結果，再釐清一件事。'
+        '當地結束和回程之間的日期是待核交通段。談後續玩法前，先核實是否有可用的時間。'
         '調整已選方案用 revise_plan、check_plan 核對交通、住宿與費用。'),
     'contact': (
         '先給客人要看的資料。若已看過、開始比較、詢價或和家人商量，找一個能替他省事的具體幫助。'
@@ -73,6 +75,7 @@ def build_practice(config):
             evidence=[dict(source_kind='operator_review',source_id='advisor-practice-20261214',pointer=name)])
     skills=cfg['skills']
     skills['introduction']['instructions']=(
+        '客人發來具體線路標題，單獨點選、重複點選或順帶報人數，通常都是想先看行程。'
         '明確點選或要完整行程，先 read_catalog，用 present(kind=introduction, ids=[產品], display_language=資料語言) '
         '交付整套地圖和亮點圖文，依 shown_by_product 判斷已展示進度。重複點選只需一套，重看按客人要求。'
         '補人數可能仍是接續介紹。只問價格、局部、比較或只有廣告曝光，就服務眼前的問題。'
@@ -89,7 +92,7 @@ def build_practice(config):
         'they give up. For a price concern compare documented inclusions and exclusions. Keep each variant, supplier '
         'and language scope separate. Missing data is unknown. Do not make claims about competitors.')
     skills['pricing']['instructions']=(
-        'A party answer alone may continue the introduction. For a price request show applicable figures with quote '
+        'Calculating a fare does not mean the guest asked for it. Check presentation_choice before ending the turn. For a price request show applicable figures with quote '
         'and reply. Explain which part of the trip is covered, distinguishing outside transport. Preserve headcount '
         'ranges, room choices and optional charges. A missing fare is an unpriced request, not a submitted enquiry. '
         'Give a relevant inclusion once and, if useful and permitted, offer a comparison the guest can share. '

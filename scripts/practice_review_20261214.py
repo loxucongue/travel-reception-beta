@@ -19,9 +19,10 @@ from scripts.service_replay_20261214 import (
 
 
 PARENT=BASE/'pilot'
-WORK=BASE/'practice'
+PRECEDING=BASE/'delivery'
+WORK=BASE/'connections'
 REFERENCE=PARENT/'directdays/candidate.json'
-CAP=10
+CAP=8
 CASES={870,1535,1674,1908,930003,940000,910000,920003,900006,900007,910011}
 
 
@@ -61,21 +62,28 @@ def candidate():
 def reserve():
     observed=evidence()
     candidate()
-    prior=read(PARENT/'settlement.json')
-    if read(PARENT/'review.json')['expand'] is not False or (BASE/'validation').exists():
+    if (BASE/'validation').exists():
         raise ValueError('Review current validation allocation')
     with sessions()() as db:
         db.execute(text('BEGIN IMMEDIATE'))
         master=check(db)
-        previous=db.get(Record,read(PARENT/'allocation.json')['master_reservation_id']).payload
-        spent=prior['cost_and_reservations_cny']
+        spent=0
+        for path in (PARENT,BASE/'practice',PRECEDING):
+            allocation=read(path/'allocation.json')
+            previous=db.get(Record,allocation['master_reservation_id']).payload
+            amount=read(path/'settlement.json')['cost_and_reservations_cny']
+            if (read(path/'review.json')['expand'] is not False or
+                    previous['status']!='settled_allocation' or previous['model']!=KEY or
+                    previous['charged_cny']!=amount or not 0<=amount<=allocation['amount_cny'] or
+                    previous['child_ledger']!=str(path/'replays.db')):
+                raise ValueError('Reconcile closed allocation')
+            spent+=amount
         used=master.payload['reserved_cny']
-        if (previous['status']!='settled_allocation' or previous['model']!=KEY
-                or previous['charged_cny']!=spent or not 0<=spent<=10 or abs(START+spent-used)>1e-6
+        if (abs(START+spent-used)>1e-6
                 or CAP+spent>read(AUTH)['task_cap_cny'] or used+CAP>master.payload['limit_cny']):
             raise ValueError('Reconcile prior reservations')
         WORK.mkdir(exist_ok=False)
-        row=put(db,'cost',dict(model=KEY,status='reserved',reserved_cny=CAP,phase='practice'))
+        row=put(db,'cost',dict(model=KEY,status='reserved',reserved_cny=CAP,phase=WORK.name))
         master.payload={**master.payload,'reserved_cny':used+CAP}
         allocation=dict(master_reservation_id=row.id,master_start_cny=used,amount_cny=CAP,
                         authorization=AUTH.name,scope='Existing balance, isolated repair only')
@@ -97,21 +105,21 @@ def freeze(label):
         raise ValueError('Unreviewed case')
     freeze_rehearsal(WORK,label,cases,snap,CAP,AUTH,KEY,[
         Path(__file__).resolve(),Path(__file__).with_name('service_replay_20261214.py').resolve(),
-        REFERENCE,PRIOR/'cases.json',WORK/'methods.json',PARENT/'settlement.json',PARENT/'review.json'])
+        REFERENCE,PRIOR/'cases.json',WORK/'methods.json',PRECEDING/'settlement.json',PRECEDING/'review.json'])
     write(WORK/label/'candidate.json',snap)
 
 
-def run(label,ids):
+def run(label,ids,repeat):
     with sessions()() as db:
         check(db)
         item=db.get(Record,read(WORK/'allocation.json')['master_reservation_id']).payload
-        if (item['status']!='reserved' or item['model']!=KEY or item['phase']!='practice'
+        if (item['status']!='reserved' or item['model']!=KEY or item['phase']!=WORK.name
                 or item['reserved_cny']!=CAP):
             raise ValueError('No active practice reservation')
     if not ids or not set(map(int,ids))<=CASES:
         raise ValueError('Select reviewed practice cases')
     existing.CAPS[2]=CAP
-    args=SimpleNamespace(ids=ids,stage=3,repeat=[1],version=label,observe_silence=True)
+    args=SimpleNamespace(ids=ids,stage=3,repeat=[repeat],version=label,observe_silence=True)
     asyncio.run(existing.execute(args,WORK/label,'sqlite:///'+(WORK/'replays.db').as_posix()))
 
 
@@ -119,11 +127,12 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('action',choices=['reserve','freeze','run','settle'])
     cli.add_argument('ids',nargs='*')
-    cli.add_argument('--label',default='practice')
+    cli.add_argument('--label',default='consult')
+    cli.add_argument('--repeat',type=int,choices=(1,2,3),default=1)
     a=cli.parse_args()
     if not a.label.isalnum() or a.label=='transcript':
         raise ValueError('Invalid label')
     if a.action=='reserve':reserve()
     if a.action=='freeze':freeze(a.label)
-    if a.action=='run':run(a.label,a.ids)
+    if a.action=='run':run(a.label,a.ids,a.repeat)
     if a.action=='settle':print(settle(WORK,MASTER,reason='Practice review closed; retain unconfirmed charges'))

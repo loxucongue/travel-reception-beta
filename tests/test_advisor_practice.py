@@ -7,6 +7,77 @@ from beta.domain import Claim
 from test_timing_check import env
 
 
+def test_old_calendar_is_trace_only_while_current_reply_uses_existing_result(env):
+    from beta.advisor_context import prepare_advisor_context,service_evidence
+    db,s,snap=env
+    trip_window(db,s,'')
+    trip=db.get(Record,'t').payload
+    previous=dict(tool='calculate_dates',source_call_id='old',
+                  arguments={'start':'2027-01-01'},result={'inclusive_calendar_days':17})
+    data={'trip':trip,'retrieved_evidence':{'release_digest':snap['digest'],'sources':[previous]}}
+    view=prepare_advisor_context(snap,'sales',data)
+    trace=view['retrieved_evidence']['sources'][0]
+    assert trace['source_call_id']=='old' and 'result' not in trace and 'arguments' not in trace
+    assert previous['result']['inclusive_calendar_days']==17
+    result=dict(operation='difference',status='success',calendar_record_id='new')
+    now=service_evidence('calculate_dates',{},result,trip,{})
+    assert 'open_connection' in now
+
+
+def test_calendar_clarification_does_not_publish_an_unverified_span_or_repeat():
+    from beta.advisor_context import calendar_options
+    args=dict(kind='reply',calendar_source_id='current')
+    view=dict(status='success',calendar_record_id='current',presentation_arguments=args)
+    focus=dict(progress=dict(trigger='guest_message'))
+    service=dict(open_connection={'missing':'return endpoint'})
+    choice=calendar_options(view,service,focus,True)
+    assert choice['conditional_calendar_reply']==args
+    assert choice['clarification']['asked_for']==['return_endpoint']
+    service['presentation_gap']='missing arrival'
+    assert 'conditional_calendar_reply' not in calendar_options(view,service,focus,True)
+    focus['progress']['already_asked']={'return_endpoint':{},'dates':{}}
+    assert 'clarification' not in calendar_options(view,service,focus,True)
+    assert not calendar_options(view,service,focus,False)
+    focus['progress']['trigger']='scheduled_review'
+    assert not calendar_options(view,service,focus,True)
+
+
+def test_package_choice_uses_current_receipts_not_the_quote():
+    from beta.advisor_context import introduction_choice
+    context=dict(active_release_id='current',conversation_focus=dict(progress=dict(trigger='guest_message')))
+    tools=['read_catalog','present']
+    read={'status':'success','items':[dict(kind='route',id='r',available_introductions=[{}]),
+                                     dict(kind='route',id='other',available_introductions=[])]}
+    def option():
+        return introduction_choice('read_catalog',{},read,context,tools)
+    assert option()['presentation_choice']['present_if_selected']==[dict(kind='introduction',ids=['r'])]
+    quote=('quote',{'product_id':'r'},{'status':'success'},context,tools)
+    assert not introduction_choice(*quote)
+    assert not introduction_choice(*quote,{'another'})
+    assert introduction_choice(*quote,{'r'})==option()
+    context['recorded_introductions']=[dict(product_id='r',release_id='current',complete=True)]
+    assert not introduction_choice(*quote,{'r'}) and not option()
+    context['recorded_introductions'][0]['release_id']='previous'
+    assert option()
+    context['human_control']={'owner':'advisor'}
+    assert not option()
+    del context['human_control']
+    context['conversation_focus']['progress']['trigger']='scheduled_review'
+    assert not option()
+    context['conversation_focus']['progress']['trigger']='guest_message'
+    tools.remove('present')
+    assert not option()
+
+
+@pytest.mark.parametrize('status',['conflict','insufficient_data','needs_customer_confirmation','success'])
+def test_timetable_never_established_by_calendar_math(status):
+    from beta.advisor_context import service_evidence
+    result=dict(status=status,journey=dict(status=status,missing=['after_allowance']))
+    out=service_evidence('check_timing',{},result,{},{})
+    assert out['journey_scope']['unverified']==['after_allowance']
+    assert out['journey_scope']['transport_verified'] is False
+
+
 def test_duration_directory_includes_unranked_options_respects_filters():
     from test_catalog_v2 import Catalog, CatalogService, entity, E
     def route(key, days):
