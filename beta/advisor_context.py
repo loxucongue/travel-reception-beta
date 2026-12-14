@@ -255,6 +255,54 @@ def separate_date_estimates(data):
                     'For planning, give the local itinerary end separately and clarify any needed connection.'}
 
 
+def service_evidence(name, arguments, result, trip, focus):
+    """Join trusted turn state to the point where the agent uses a result.
+
+    Work from committed claims (including earlier writes in a tool batch).
+    Never rewrite a tool outcome, determine intent or authorize an action.
+    """
+    if result.get('status') not in ('success','insufficient_data'):
+        return {}
+    progress = focus.get('progress', {})
+    asked = progress.get('already_asked', {})
+    evidence = {}
+    if name=='calculate_dates' and result.get('operation')=='local_itinerary':
+        from beta.source_reply import local_start_sources, LOCAL_START_GAP
+        anchors=list(local_start_sources(trip,result['start']))
+        evidence['local_start_sources']=anchors
+        if not anchors:
+            evidence['presentation_gap']=LOCAL_START_GAP
+    if name in ('quote','calculate_dates') or (name=='update_trip' and arguments.get('field')=='dates'):
+        bounds = []
+        for claim in trip.get('dates', {}).values():
+            value = claim.get('value')
+            if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
+                continue
+            if value.get('meaning') != 'return':
+                continue
+            source = next((e for e in reversed(claim.get('evidence',[]))
+                           if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')),None)
+            if not source:
+                continue
+            words = source['quote']
+            place = value.get('place')
+            bounds.append({'guest_event':source['source_id'], 'guest_words':words if len(words)<=240 else None,
+                           'state':claim['state'], 'relation':value.get('relation'),
+                           'endpoint_in_excerpt':place if place and place in words else None})
+        if bounds:
+            evidence['return_constraints'] = bounds
+            evidence['scope'] = (
+                'A return constraint does not establish a local departure date. Check guest words for the endpoint, '
+                'including translations. With an open endpoint, give only local start and finish under the guest’s '
+                'assumptions. No verified route back or spare days follow from a calendar interval or a fare window.')
+    if name in ('quote','calculate_dates','present') and asked:
+        evidence['recent_question_topics'] = list(asked)
+        evidence['question_scope'] = (
+            'Questions I already asked, not confirmed answers. Use the range already available. '
+            'If the guest left one open, answer their latest point without another request for it.')
+    return evidence
+
+
 def guest_focus(data, config, mode):
     """Project active guest evidence next to the request, without assigning intent."""
     from beta.communication import invitation_block_reason
@@ -327,6 +375,12 @@ def guest_focus(data, config, mode):
             progress['contact']['service']='Acknowledge a stop request briefly and end there. Answer fresh inbound questions here without restarting outreach.'
         elif reason=='customer_prefers_current_platform':
             progress['contact']['service']='Provide the requested help in this chat, including estimates and checks.'
+    elif any((data.get('communication',{}).get(key) or {}).get('state')=='known'
+             and data['communication'][key].get('value')==choice
+             for key,choice in [('channel_preference','alternate_channel'),('external_consent','allowed')]):
+        progress['contact']={'continuation':'Follow the latest guest choice. Check consent separately from channel. '
+                             'If the guest is fetching contact details, acknowledge and give them time. '
+                             'Keep remaining trip questions for later. No new invitation needed.'}
     elif data.get('recorded_contact_invitations'):
         progress['contact']={'invitation_on_record':True}
         receipt=data['recorded_contact_invitations'][0]
@@ -502,7 +556,7 @@ def progress(history, timed):
                           'fields':list(receipt.get('fields',{})),
                           'quote_shown':bool(receipt.get('presentation_id')),
                           'extra_question_appended':receipt.get('extra_question_appended'),
-                          'calendar_shown':bool(receipt.get('calendar_source_id'))})
+                          'calendar_shown':bool(receipt.get('calendar_source_id') or receipt.get('local_span'))})
         elif not receipt and p.get('action')!='contact_invitation':
             unindexed += 1
     result = {'trigger':'scheduled_review' if timed else 'guest_message',

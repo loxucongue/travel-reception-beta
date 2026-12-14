@@ -3,8 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from beta.advisor_context import consultation_options, conversation_focus, delivery_progress, guest_focus, prepare_advisor_context
+from beta.advisor_context import (consultation_options, conversation_focus, delivery_progress,
+                                  guest_focus, prepare_advisor_context, service_evidence)
 from beta.catalog_actions import Present
+from beta.presentation_context import model_tool_result
 
 
 def test_delivery_groups_actual_receipts_without_transferring_a_quote():
@@ -77,6 +79,57 @@ def test_changed_deadline_does_not_inherit_endpoint_evidence():
     claim['evidence'][-1]['quote']='周日之前回原地'
     view=prepare_advisor_context(snapshot,'sales',context)
     assert 'place_evidence' not in view['trip']['dates']['old_departure']
+
+
+@pytest.mark.parametrize('tool',['calculate_dates','quote','update_trip'])
+def test_return_evidence_keeps_guest_deadline_separate_from_departure(tool):
+    def constraint(meaning, state, source_kind='customer_event'):
+        return {'state':state, 'value':{'meaning':meaning, 'place':'Rome','relation':'not_after'},
+                'evidence':[{'source_id':'e1','source_kind':source_kind,'quote':'Back by the 14th'}]}
+    trip={'dates':{'old':constraint('return','superseded'),
+                   'out':constraint('departure','known'),
+                   'seller':constraint('return','known','advisor'),
+                   'leave_city':constraint('return','known')}}
+    focus={'progress':{'already_asked':{'dates':{},'return_endpoint':{}}}}
+    original=deepcopy(trip)
+    result=service_evidence(tool,{'field':'dates'},{'status':'success'},trip,focus)
+    assert result['return_constraints']==[{'guest_event':'e1','guest_words':'Back by the 14th',
+                                           'state':'known','relation':'not_after','endpoint_in_excerpt':None}]
+    if tool=='update_trip':
+        assert 'recent_question_topics' not in result
+    else:
+        assert result['recent_question_topics']==['dates','return_endpoint']
+    assert trip==original
+    trip['dates']['leave_city']['evidence'].append(
+        {'source_id':'e2','source_kind':'customer_event','quote':'Back in Rome by the 14th'})
+    assert service_evidence(tool,{'field':'dates'},{'status':'success'},trip,focus)['return_constraints'][0][
+        'endpoint_in_excerpt']=='Rome'
+    assert not service_evidence(tool,{'field':'dates'},{'status':'not_applicable'},trip,focus)
+
+
+def test_local_math_without_customer_start_is_not_offered_as_sourced_reply():
+    result={'status':'success','operation':'local_itinerary','start':'2027-01-06'}
+    data=service_evidence('calculate_dates',{},result,{}, {})
+    assert data['local_start_sources']==[] and data['presentation_gap']
+    assert 'presentation_gap' not in result
+    assert service_evidence('calculate_dates',{},dict(result,operation='difference'),{}, {})=={}
+
+
+def test_contact_continuation_is_not_another_invitation_or_proof_of_receipt():
+    cfg={'modes':{'sales':{'proactive_contact':True}},'policy':{},'tools':['present']}
+    def guest(value,quote):
+        return {'state':'known','value':value,'evidence':[
+            {'source_kind':'customer_event','source_id':'message','quote':quote}]}
+    data={'communication':{'external_consent':guest('allowed','You can add me')}}
+    state=guest_focus(data,cfg,'sales')['contact']
+    assert 'continuation' in state and 'first_invitation' not in state
+    claim={'status':'success','claim':data['communication']['external_consent']}
+    view=model_tool_result('update_communication',{'field':'external_consent'},claim)
+    assert 'service_now' in view and 'service_now' not in claim
+    data['communication']['channel_preference']=guest('current_platform','Keep it here')
+    assert guest_focus(data,cfg,'sales')['contact']['blocked']=='customer_prefers_current_platform'
+    data['communication']['proactive_permission']=guest('declined','No more messages')
+    assert guest_focus(data,cfg,'sales')['contact']['blocked']=='customer_declined_proactive_contact'
 
 
 @pytest.mark.parametrize('trigger,tools,visible',[

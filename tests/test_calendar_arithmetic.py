@@ -9,6 +9,23 @@ from test_quote_window import service
 SNAPSHOT={'config':{'tools':['calculate_dates']},'rules':[], 'catalog':{'entities':[]}}
 
 
+@pytest.mark.parametrize('start,n,end',[('2027-01-07',5,'2027-01-11'),
+    ('2028-02-28',2,'2028-02-29'),('2027-12-31',2,'2028-01-01'),('2027-03-05',1,'2027-03-05')])
+def test_local_span_starts_at_day_one_and_never_verifies_transport(start,n,end):
+    result=read_call(SNAPSHOT,'calculate_dates',dict(start=start,local_days=n))
+    assert result['operation']=='local_itinerary'
+    assert result['end']==end and result['inclusive_calendar_days']==n
+    assert 'transport_schedules' in result['not_checked']
+    assert result['endpoint_time_coverage']['end']=='unknown'
+
+
+@pytest.mark.parametrize('bad',[dict(local_days=True),dict(local_days=0),dict(local_days=-1),
+    dict(local_days=3,offset_days=2),dict(local_days=3,end='2027-02-03'),dict(local_days=10**12)])
+def test_local_days_rejects_ambiguous_or_invalid_operations(bad):
+    with pytest.raises(ValueError):
+        read_call(SNAPSHOT,'calculate_dates',dict(start='2027-02-01',**bad))
+
+
 @pytest.mark.parametrize('start,end,expected',[
     ('2026-12-27','2027-01-01',4),
     ('2027-01-01','2027-01-01',0),

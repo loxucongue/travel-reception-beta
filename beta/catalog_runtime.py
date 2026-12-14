@@ -17,7 +17,7 @@ from beta.evidence_projection import compact_evidence, reference_configured_rule
 from beta.scoped_rules import resolve_rules
 from beta.tool_failures import tool_failure, invalid_json
 from beta.presentation_context import model_tool_result
-from beta.advisor_context import prepare_advisor_context, conversation_focus, history_message, reply_origins, candidate_boundaries
+from beta.advisor_context import prepare_advisor_context, conversation_focus, history_message, reply_origins, candidate_boundaries, service_evidence
 from beta.chat_quality import CHAT_DELIVERY
 from beta.communication import invitation_context
 from beta.consultation import focus_questions, work_context, record_reply
@@ -453,6 +453,13 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 return
                             prior_display = None
                             fare_option = None
+                            service = {}
+                            if call['name'] in ('update_trip','quote','calculate_dates','present') and i in parsed:
+                                # State cached at the top of the model round can precede a correction
+                                # submitted earlier in this same batch.
+                                trip_row=db.get(Record,session.payload['trip_id'])
+                                service=service_evidence(call['name'],parsed[i],result,trip_row.payload,
+                                                         runtime_context['conversation_focus'])
                             if call['name']=='quote' and result.get('quote_kind')=='unpriced':
                                 from beta.presentation_context import manual_fare_option
                                 fare_option=manual_fare_option(result,config,session.payload,
@@ -474,9 +481,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         # not another copy of everything the guest has just seen.
                         model_result=reference_configured_rules(
                             model_tool_result(call['name'],parsed.get(i,{}),result,
-                                              presentation_enabled='present' in config['tools'],prior_display=prior_display,
+                                              presentation_enabled='present' in config['tools'] and not service.get('presentation_gap'),
+                                              prior_display=prior_display,
                                               snapshot=snapshot,mode=mode,followup_scope=followup_scope,
                                               fare_option=fare_option),configured_rules)
+                        if service:
+                            model_result={**model_result,'current_consultation':service}
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:

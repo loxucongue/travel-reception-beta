@@ -15,13 +15,15 @@ class Arguments(BaseModel):
 class DateDifference(Arguments):
     start: date
     end: date | None = None
+    local_days: int | None = Field(None, strict=True, ge=1,
+        description='Local itinerary length, counting start as day one. Use a guest-supplied or explicitly hypothetical local start. Excludes travel to and from the destination.')
     offset_days: int | None = Field(None, strict=True,
-        description='Calendar days added to start, e.g. -30 for 30 days before. Supply end OR offset_days. Arithmetic does not establish a business rule.')
+        description='Calendar days added to start, e.g. -30 for 30 days before. Arithmetic does not establish a business rule.')
 
     @model_validator(mode='after')
     def one_operation(self):
-        if (self.end is None) == (self.offset_days is None):
-            raise ValueError('Supply exactly one of end or offset_days')
+        if sum(value is not None for value in (self.end,self.offset_days,self.local_days))!=1:
+            raise ValueError('Supply exactly one of end, offset_days or local_days')
         return self
 
 
@@ -125,7 +127,13 @@ class AdvisorReply(Arguments):
         return self
 
 
+class LocalSpan(Arguments):
+    start: date
+    local_days: int = Field(strict=True,ge=1)
+
+
 class Present(AdvisorReply):
+    local_span: LocalSpan | None = Field(None,description='For kind=reply, give the hypothetical local start (ISO date) and local_days to calculate and show the local finish and unverified connections in one step. No other sources or message required.')
     asked_for: list[Literal['dates','duration','party_size','composition','origin','budget',
                             'interests','lodging','transport','service_mode','channel',
                             'travel_document_type','return_endpoint','service_language']] = Field(
@@ -165,9 +173,11 @@ class Present(AdvisorReply):
         if self.kind in ('reply','quote') and (self.repeat_source_id or self.repeat_reason):
             if not (self.quote_source_id and self.repeat_source_id.strip() and self.repeat_reason.strip()):
                 raise ValueError('Repeating a price needs its quote source, customer event and reason')
-        if self.reply_fields and (self.kind!='reply' or self.calendar_source_id):
+        if self.local_span and (self.calendar_source_id or self.invitation or self.follow_up or self.asked_for):
+            raise ValueError('Use a standalone local_span or a previously calculated calendar_source_id')
+        if self.reply_fields and (self.kind!='reply' or self.calendar_source_id or self.local_span):
             raise ValueError('Use reply_fields only for a product reply')
-        if self.calendar_source_id:
+        if self.calendar_source_id or self.local_span:
             if (self.kind!='reply' or self.ids or self.quote_source_id or self.customer_message or
                     self.dimensions or self.reasons or self.material_ids or self.repeat_source_id or
                     self.repeat_reason or self.introduction_limit is not None):
@@ -332,7 +342,7 @@ class Followup(Arguments):
 CONTRACTS = {
     'check_timing': (CheckTiming, 'Compare proposed exact event dates with current sourced trip.dates constraints. Save customer corrections first, then select the matching timing topic. Returns calendar compatibility and the original event meaning/place; it does not verify transport, inventory, a whole trip, or customer acceptance of an alternative. Unknown precision remains unknown. A finish date cannot establish compatibility with a departure window.'),
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
-    'calculate_dates': (DateDifference, 'Calculate between explicit ISO dates with start/end, or shift start by signed offset_days (e.g. -30). Use this for calendar arithmetic instead of mental calculation. Offset is arithmetic, not authority for a booking policy. Do not invent a day when the customer only supplied a month; quote accepts a departure_window.'),
+    'calculate_dates': (DateDifference, 'For an itinerary use start (local day one) and local_days (duration), then present the conditional local dates with calendar_source_id. For other arithmetic use start with end OR signed offset_days. Use ISO dates. A month alone belongs in quote.departure_window.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use itinerary for shared/different documented activities and day schedules, stored once at options[].dimensions.itinerary. dimension_comparison distinguishes identical records, different records, missing data and multiple records needing interpretation; different wording is not proof of a different service or a contradiction. Missing activities are not proven exclusions. Interpret source evidence, not assumed overnight altitude or travel time.'),
@@ -364,13 +374,15 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
         ids=[*ids,args['departure_window_ref']['entity_id']]
     if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
+        local=args['local_days'] is not None
+        offset=args['local_days']-1 if local else args['offset_days']
         try:
-            end=args['end'] if args['end'] is not None else args['start']+timedelta(days=args['offset_days'])
+            end=args['end'] if args['end'] is not None else args['start']+timedelta(days=offset)
         except OverflowError as exc:
             raise ValueError('Date shift exceeds supported calendar range') from exc
         elapsed = (end-args['start']).days
         return {'status':'success', 'days':elapsed, 'days_basis':'elapsed_calendar_days',
-                'operation':'difference' if args['end'] is not None else 'shift',
+                'operation':'local_itinerary' if local else ('difference' if args['end'] is not None else 'shift'),
                 'offset_days':args['offset_days'],
                 'inclusive_calendar_days':elapsed+1 if elapsed>=0 else None,
                 'interior_calendar_days':max(elapsed-1,0) if elapsed>=0 else None,

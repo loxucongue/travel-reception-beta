@@ -134,7 +134,7 @@ class CatalogExecutor:
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
-                result.get('operation') in ('difference','shift') and result.get('inclusive_calendar_days')):
+                result.get('operation') in ('difference','shift','local_itinerary') and result.get('inclusive_calendar_days')):
             from beta.source_reply import calendar_binding
             binding={'calendar_binding':calendar_binding(db,session)}
             result={**result,'calendar_record_id':call_id}
@@ -240,6 +240,7 @@ class CatalogExecutor:
                 args.pop('follow_up',None)
                 args.pop('invitation',None)
                 args.pop('calendar_source_id',None)
+                args.pop('local_span',None)
                 args.pop('reply_fields',None)
             if args['kind']=='consultation':
                 ids=list(dict.fromkeys(args['ids']))

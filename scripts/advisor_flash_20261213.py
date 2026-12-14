@@ -102,14 +102,22 @@ def prepare(phase):
 
 
 def freeze(phase,label,cases,snap):
-    path=BASE/phase
+    extras = []
+    if phase=='validation':
+        extras.extend([ROOT/'scripts'/name for name in ('advisor_validation_20261213.py',
+                      'advisor_sales_methods_20261213.py','advisor_scoped_20261213.py')])
+        extras.append(BASE/'calibration/review.json')
+    freeze_rehearsal(BASE/phase,label,cases,snap,STAGES[phase],AUTH,ID,extras)
+
+
+def freeze_rehearsal(path,label,cases,snap,cap,authorization,owner,extras):
     folder=path/label
     target=folder/'D'
     target.mkdir(parents=True,exist_ok=False)
     profile=read(existing.SOURCE/'profiles.json')['flash_quality']
     if (profile['model'],profile['key_env'],profile['base_url'])!=('deepseek-flash','BETA_TEST_MODEL_KEY','https://api.deepseek.com'):
         raise ValueError('Unapproved provider')
-    profile['cumulative_task_ceiling_cny']=STAGES[phase]
+    profile['cumulative_task_ceiling_cny']=cap
     profiles={'flash_quality':profile}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
     rebuilt=compile_catalog_release(snap['config'],snap['catalog'],trial=True)
@@ -118,7 +126,7 @@ def freeze(phase,label,cases,snap):
     with factory('sqlite:///'+(path/'replays.db').as_posix())[1]() as db:
         if not db.get(Record,'model-budget').payload['approved']:
             raise ValueError('Closed')
-        release=put(db,'release',snap,owner=ID)
+        release=put(db,'release',snap,owner=owner)
         db.commit()
     for place in (folder,target):
         write(place/'profiles.json',profiles)
@@ -127,12 +135,9 @@ def freeze(phase,label,cases,snap):
     write(target/'catalog.json',snap['catalog'])
     files=[*sorted((ROOT/'beta').rglob('*.py')),Path(__file__).resolve(),Path(existing.__file__),
            Path(existing.trial.__file__),Path(existing.replay.__file__),ROOT/'scripts/replay_integrity.py',
-           ROOT/'scripts/rehearsal_environment.py',AUTH,path/'allocation.json',folder/'cases.json',
+           ROOT/'scripts/rehearsal_environment.py',authorization,path/'allocation.json',folder/'cases.json',
            folder/'profiles.json',*target.glob('*.json')]
-    if phase=='validation':
-        files.extend([ROOT/'scripts'/name for name in ('advisor_validation_20261213.py',
-                      'advisor_sales_methods_20261213.py','advisor_scoped_20261213.py')])
-        files.append(BASE/'calibration/review.json')
+    files.extend(extras)
     manifest=dict(cases=cases,release_id=release.id,digest=snap['digest'],model_spec=snap['model_spec'],
                   files={str(f.relative_to(ROOT)):existing.trial.hash_file(f) for f in files})
     for place in (folder,target):

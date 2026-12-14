@@ -1,4 +1,6 @@
 """Compose guest-visible facts from owned records in the same transaction as their receipts."""
+from datetime import date
+
 from beta.db import Job, Record, put
 from beta.config import digest
 from beta.quote_presentation import present_quote
@@ -121,6 +123,17 @@ def present_reply(db, session, snapshot, service, args, job_id):
         if reason:
             return {'status':'not_applicable','reason':reason,
                     'correction':'Nothing displayed. Retry the answer without invitation.'}
+    if args.get('local_span'):
+        from beta.catalog_actions import read_call
+        mode=session.payload['mode']
+        result=read_call(snapshot,'calculate_dates',args['local_span'],mode=mode)
+        if result['status']!='success':
+            return result
+        receipt={'local_span':{'start':result['start'],'end':result['end'],
+                               'local_days':result['inclusive_calendar_days']},
+                 'release_digest':snapshot['digest'],'display_language':args['display_language'],
+                 **calendar_binding(db,session)}
+        return render_calendar(db,session,snapshot,args,job_id,result,receipt)
     if args['calendar_source_id']:
         return calendar_reply(db,session,snapshot,args,job_id)
     product, = args['ids']
@@ -212,6 +225,15 @@ def calendar_binding(db,session):
 
 def calendar_text(result,en,hans=False):
     start,end,n=result['start'],result['end'],result['inclusive_calendar_days']
+    if result.get('operation')=='local_itinerary':
+        if en:
+            return (f'If day one is {start}, the {n}-day local itinerary ends on {end}. '
+                    'We still need the arrival time, return destination and connections to check the full trip.')
+        if hans:
+            return (f'如果 {start} 算当地行程的第一天，{n} 天就走到 {end}。'
+                    '能不能按时往返，还要核对抵达时间、回程目的地和班次。')
+        return (f'如果 {start} 算當地行程的第一天，{n} 天就走到 {end}。'
+                '能不能按時往返，還要核對抵達時間、回程目的地和班次喔。')
     if en:
         return (f'Counting {start} through {end} inclusively gives {n} calendar day' +
                 ('s' if n!=1 else '') + '. We still need to check connections and time on the ground.')
@@ -233,6 +255,37 @@ def calendar_reply(db,session,snapshot,args,job_id):
     result=source.payload['result']
     receipt={'calendar_source_id':source.id,'release_digest':snapshot['digest'],
              'source_revision':session.revision,'display_language':args['display_language']}
+    return render_calendar(db,session,snapshot,args,job_id,result,receipt)
+
+
+def local_start_sources(trip, start):
+    """Match a conditional calendar anchor, never infer arrival from a departure."""
+    day=date.fromisoformat(start)
+    for topic,claim in trip.get('dates',{}).items():
+        value=claim.get('value')
+        if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
+            continue
+        if (value.get('meaning') not in ('arrival','local_service') or
+                value.get('relation') not in ('alternatives','approximate')):
+            continue
+        if not any(c.get('year') in (None,day.year) and c.get('month')==day.month
+                   and c.get('day')==day.day for c in value.get('alternatives',[])):
+            continue
+        for e in claim.get('evidence',[]):
+            if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote'):
+                yield {'topic':topic,'source_id':e['source_id'],'state':claim['state']}
+
+
+LOCAL_START_GAP='No local dates displayed. If the guest gave a local start, record that arrival or local_service with their words via update_trip first. Otherwise explain the required duration or ask when they reach the destination. A departure or return deadline cannot establish day one.'
+
+
+def render_calendar(db,session,snapshot,args,job_id,result,receipt):
+    if result.get('operation')=='local_itinerary':
+        trip=db.get(Record,session.payload['trip_id'])
+        anchors=list(local_start_sources(trip.payload,result['start']))
+        if not anchors:
+            return {'status':'insufficient_data','reason':'local_start_not_sourced','correction':LOCAL_START_GAP}
+        receipt['local_start_sources']=anchors
     return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
 
 

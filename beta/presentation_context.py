@@ -201,6 +201,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         cue={
             ('proactive_permission','declined'):'When this is a stop request, a brief acknowledgement completes the turn. No sales question. Answer any explicit open question here.',
             ('channel_preference','current_platform'):'Keep the next step and any estimate in this chat.',
+            ('channel_preference','alternate_channel'):'Follow the guest’s choice. If they are getting their contact details, acknowledge briefly and leave the next move to them. No intake question is needed.',
+            ('external_consent','allowed'):'Permission is not contact details. If the guest is taking the next step now, a simple acknowledgement is enough. Keep unresolved trip questions for later.',
             ('contact_status','provided'):'Acknowledge receipt briefly in first person. Put the work still owed in the internal handoff. No need to repeat guest details or quote conditions.',
         }.get((field,value))
         if cue:
@@ -240,7 +242,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
         return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
-            'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days')
+            'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days','local_days')
                                         if arguments.get(k) is not None},
             'feasibility': 'Unchecked. State the calendar result conditionally on these endpoints. Check separately what the end date means to the guest.',
             'not_verified': ['transport timetable', 'arrival home', 'leave needed', 'connection feasibility']}}

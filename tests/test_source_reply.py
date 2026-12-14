@@ -79,6 +79,76 @@ def test_calendar_is_terminal_in_the_real_loop(env):
         assert not db.scalar(select(Record).where(Record.kind=='contact_invitation'))
 
 
+def record_local_event(context,meaning='arrival',day=7):
+    from beta.db import put
+    source=f'{meaning}-{day}'
+    words=f'2027-01-{day:02} {meaning}'
+    with context[0]() as db:
+        put(db,'message',{'role':'user','content':words},owner='session',id=source)
+        db.commit()
+    return execute(context,'update_trip',dict(field='dates',topic='local',state='known',
+        source_id=source,quote=words,date_choices=dict(meaning=meaning,
+        alternatives=[dict(year=2027,month=1,day=day)])),source+'-write')
+
+
+@pytest.mark.parametrize('meaning,day',[('departure',6),('return',6),('arrival',7)])
+def test_no_sourced_local_start_from_other_event_or_wrong_date(context,meaning,day):
+    context[1]['config']['tools'].append('calculate_dates')
+    record_local_event(context,meaning,day)
+    params=dict(start='2027-01-06',local_days=5)
+    result=execute(context,'calculate_dates',params,'math')
+    assert result['status']=='success'
+    for key,args in [('inline',dict(local_span=params)),('source',dict(calendar_source_id='math'))]:
+        failure=execute(context,'present',dict(kind='reply',**args),key)
+        assert failure['status']=='insufficient_data' and failure['reason']=='local_start_not_sourced'
+    with context[0]() as db:
+        assert not db.scalar(select(Record).where(Record.kind=='message',Record.payload['role'].as_string()=='assistant'))
+
+
+def test_local_span_is_a_single_conditional_message_and_needs_calendar_permission(context):
+    params={'start':'2027-01-07','local_days':5}
+    args=dict(kind='reply',local_span=params,display_language='en')
+    assert execute(context,'present',args,'blocked')['status']=='not_applicable'
+    record_local_event(context)
+    context[1]['config']['tools'].append('calculate_dates')
+    first=execute(context,'present',args,'direct')
+    assert first['turn_complete'] and first['local_span']==dict(params,end='2027-01-11')
+    assert first['local_start_sources']==[dict(topic='local',state='known',source_id='arrival-7')]
+    assert execute(context,'present',args,'direct')==first
+    with context[0]() as db:
+        msg=db.get(Record,first['message_id']).payload
+        assert '2027-01-11' in msg['content'] and 'return destination' in msg['content']
+        assert msg['source_receipt']['local_span']==first['local_span']
+
+
+def test_local_span_rejects_mixed_sources_and_extra_claims():
+    from beta.catalog_actions import Present
+    for extra in [dict(ids=['r']),dict(quote_source_id='q'),dict(calendar_source_id='c'),
+                  dict(kind='consultation'),dict(customer_message='Guaranteed.'),dict(follow_up='No rush.')]:
+        with pytest.raises(ValueError):
+            Present.model_validate({'kind':'reply','local_span':{'start':'2027-01-07','local_days':5},**extra})
+
+
+def test_local_calendar_message_uses_exact_preview_and_tracks_changes(context):
+    record_local_event(context)
+    context[1]['config']['tools'].append('calculate_dates')
+    params={'start':'2027-01-07','local_days':5}
+    result=execute(context,'calculate_dates',params,'local')
+    view=model_tool_result('calculate_dates',params,result)
+    assert view['scope_of_result']['assumptions_from_caller']==params
+    preview=view['automatic_text_preview']
+    assert '2027-01-11' in preview['en'] and '2027-01-11' in preview['zh']
+    args=view['presentation_arguments']
+    receipt=execute(context,'present',args,'local-reply')
+    with context[0]() as db:
+        msg=db.get(Record,receipt['message_id']).payload
+        assert msg['content']==preview['zh']
+        assert msg['source_receipt']['calendar_source_id']=='local'
+    assert execute(context,'present',args,'local-reply')==receipt
+    record_local_event(context,day=8)
+    assert execute(context,'present',args,'stale-interval')['reason']=='calendar_context_changed'
+
+
 def test_forward_shift_uses_same_receipt_as_end_date(context):
     context[1]['config']['tools'].append('calculate_dates')
     result=execute(context,'calculate_dates',{'start':'2027-01-07','offset_days':7},'shift')

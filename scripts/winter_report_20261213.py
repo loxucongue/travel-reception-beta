@@ -11,7 +11,7 @@ def pct(values,q):
     return round(sorted(values)[ceil(q*len(values))-1],1) if values else '—'
 
 
-def report(path):
+def report(path, *, output_path=None):
     entries=[]
     times=[]
     total=[]
@@ -83,7 +83,7 @@ def report(path):
     <small>首个有效结果 P50 / P95 为 {stats['first50']} / {stats['first95']} 秒，整轮为 {stats['total50']} / {stats['total95']} 秒。仅计有计时的客户输入。<br>
     绿色为客户输入，灰色为候选答复和介绍文字。图片来自展示记录。摘要不还原所有收费明细卡。已执行只表示流程结束。历史后续输入沿用原会话，不能视为客户看过新答案后的真实反应。含内部演练资料，仅供本机复核。</small>
     {''.join(entries)}</html>'''
-    dest=WORK/('顾问接待复盘-'+path.parent.name+'.html')
+    dest=output_path or WORK/('顾问接待复盘-'+path.parent.name+'.html')
     dest.write_text(html,'utf8')
     print(path.parent.name,stats)
 
