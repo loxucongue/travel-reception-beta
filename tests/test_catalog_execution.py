@@ -325,15 +325,15 @@ def test_unavailable_selected_material_does_not_record_a_presentation(context):
         assert not list(db.scalars(select(Record).where(Record.kind=='presentation')))
 
 
-@pytest.mark.parametrize('state',['known','inferred'])
-def test_missing_need_value_does_not_write_empty_memory(context,state):
-    args={'field':'concerns','topic':'accommodation','state':state,
+@pytest.mark.parametrize('field,state',[('interests','known'),('interests','inferred'),('concerns','inferred')])
+def test_missing_need_value_does_not_write_empty_memory(context,field,state):
+    args={'field':field,'topic':'accommodation','state':state,
           'source_id':'message','quote':'We are 3 adults.'}
     with pytest.raises(ValueError,match='explicit value'):
         execute(context,'update_trip',args,'missing-value')
     factory,_=context
     with factory() as db:
-        assert db.get(Record,'trip').payload['concerns']=={}
+        assert db.get(Record,'trip').payload[field]=={}
         assert not list(db.scalars(select(Record).where(Record.kind=='need_change')))
     corrected=execute(context,'update_trip',{**args,'value':False},'explicit-value')
     assert corrected['claim']['value'] is False  # False is a value; correctness remains semantic review.

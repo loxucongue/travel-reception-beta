@@ -233,7 +233,11 @@ def test_need_arguments_are_repairable_without_handoff(tmp_path,problem):
             args={'field':'concerns','topic':'accommodation','state':'known',
                   'source_id':'m','quote':'I care about accommodation.'}
             if self.round==1:
-                if problem=='source_excerpt':
+                if problem=='missing_value':
+                    # A literal known concern may use the guest's quote itself.
+                    # An inference still requires an explicit interpretation.
+                    args.update(state='inferred')
+                elif problem=='source_excerpt':
                     args.update(value='Accommodation matters',quote='I want a nice hotel')
                 elif problem=='source_id':
                     args.update(value='Accommodation matters',source_id='invented-id')

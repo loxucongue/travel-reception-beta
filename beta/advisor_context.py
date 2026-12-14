@@ -208,7 +208,13 @@ def guest_focus(data, config, mode):
         if key.startswith('dates.') and claim['state']=='known':
             value=claim.get('value')
             if isinstance(value,dict):
+                # Topic is a mutable storage key. After a correction its name
+                # may describe an earlier event, e.g. a departure vs a return.
+                row['field']='dates'
                 row['event']=value.get('meaning')
+                if row['event']=='return' and not value.get('place'):
+                    row['unconfirmed']=['return endpoint','local departure day','arrival home']
+                    row['for_reply_and_handoff']='Preserve the guest’s return wording. If feasibility depends on the endpoint, ask what they must reach by then.'
                 row['place']=value.get('place','')
                 row['relation']=value.get('relation')
                 row['scope']='Recorded interpretation. Use the quoted action, place and uncertainty. A return deadline alone does not specify when the guest must leave the destination.'
@@ -218,6 +224,19 @@ def guest_focus(data, config, mode):
         'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
     progress={'guest_sources':evidence[:8],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
+    questions=trip.get('pending_questions',[])
+    if questions:
+        progress['concerns_to_review']=[
+            {k:q[k] for k in ('topic','source_id','status','product_id','remaining') if q.get(k)}
+            for q in questions[:3]]
+        progress['concern_scope']='Check original guest words. Answered means I replied, not guest agreement. Address an outstanding gap with one applicable detail or explain what remains open.'
+    if data.get('unfinished_help'):
+        progress['outstanding_promises']=[
+            {'source_id':t['source_id'],'status':t.get('status','pending')}
+            for t in data['unfinished_help'][:3]]
+        progress['promise_scope']=(
+            'A pending promise is only a note of what I owe, not a check underway or confirmation by anyone. '
+            'Keep the open item for handoff. Mention it again only when relevant, with its actual status.')
     if reason:
         progress['contact']={'blocked':reason}
         if reason=='customer_declined_proactive_contact':
@@ -251,7 +270,10 @@ def scheduled_product_scope(data, prepared):
     scope = {'product_id': product['id'], 'destination_id': product['destination_ids'][0],
              'meaning': 'Previously shown, not necessarily chosen. Use only applicable evidence for new value or wait.'}
     sequence = product.get('overnight_sequence', {})
-    if sequence.get('status') == 'insufficient_data':
+    if sequence.get('consecutive_reference_stays'):
+        scope['stay_scope']={'status':'reference_only','unknown':['actual hotel','same room','luggage moves'],
+                             'meaning':'Only the location labels repeat. If useful, show stay_pattern using a sourced reply.'}
+    elif sequence.get('status') == 'insufficient_data':
         scope['stay_scope'] = {'status': 'unverified', 'unknown': ['same hotel', 'number of hotel changes']}
         scope['stay_scope']['meaning'] = 'The gap itself is not new information. Check prior answers before deciding whether to follow up.'
     return scope
@@ -269,7 +291,7 @@ def prepare_advisor_context(snapshot, mode, context):
         data['timing_scope'] = {
             'events': dated,
             'claim_sources': timing_sources(data['trip']),
-            'use': 'Match each event to its guest quote in trip. No duration record means no saved trip length. A date window applies to one event. Check the same event with check_timing. Calendar math cannot verify transfers, onward departure or arrival home.'}
+            'use': 'Use current event meaning and original words. Topic names are update keys which may predate corrections. No duration record means no saved trip length. A date window applies to one event. Check the same event with check_timing. Calendar math cannot verify transfers, onward departure or arrival home.'}
     # An invitation receipt proves an action, not the factual claims in the
     # surrounding free-form reply. Keep that reply in conversation history and
     # read_history; do not duplicate it in the system-level state projection.
@@ -373,10 +395,18 @@ def progress(history, timed):
     """Receipt metadata only. Never promote prior seller language to factual context."""
     shown = []
     unindexed = 0
+    questions = {}
+    later_guest_turns = 0
     for message in reversed(history[-40:]):
         p = message.payload
+        if p.get('role') == 'user':
+            later_guest_turns+=1
         if p.get('role') != 'assistant':
             continue
+        for subject in dict.fromkeys(p.get('asked_for',[])):
+            entry=questions.setdefault(subject,{'latest_message':message.id,
+                'later_guest_messages':later_guest_turns,'times_in_recent_history':0})
+            entry['times_in_recent_history']+=1
         receipt = p.get('source_receipt') or {}
         if receipt and len(shown)<3:
             shown.append({'product_id':receipt.get('product_id'),
@@ -389,6 +419,12 @@ def progress(history, timed):
     result = {'trigger':'scheduled_review' if timed else 'guest_message',
               'recent_sourced_replies_newest_first':shown,
               'other_seller_messages_without_receipts':unindexed}
+    if questions:
+        result['already_asked']=questions
+        result['question_scope']=(
+            'My question labels, not guest facts. Check the actual reply and newer corrections. '
+            'If the guest skipped a question or left it undecided, work with what is known and give a useful detail instead of asking again. '
+            'Missing labels do not prove a topic is new.')
     if unindexed:
         result['conversation_scope'] = (
             'Check prior seller speech for what was already asked or offered, including invitations without receipts. '

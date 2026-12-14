@@ -14,7 +14,8 @@ AUTH=WORK.parent/'winter-budget-20261213.json'
 ID='winter-advisor-20261213-100'
 LIMITS={'pilot':15,'validation':85}
 # Re-use only the settled, unused part of validation. No new authorization.
-BATCHES={**LIMITS,'continuation':60.84}
+SALES_CAPS={'questions':5,'sales':10,'silence':6,'fresh':12}
+BATCHES={**LIMITS,'continuation':60.84,**SALES_CAPS}
 START=592.98449952
 SCENARIOS=[
  ('au_chinese',['我们俩一月去，想看哈尔滨雪乡长白山九日的行程','雪乡那晚几户共用厕所吗？','发个英文地图给我先生看，中文继续聊。']),
@@ -41,6 +42,32 @@ def cases():
         known.append(dict(id='winter-'+str(i),source_conversation_id=910000+i,mode=mode,
             language='zh' if mode=='au_chinese' else 'en',turns=turns,review_product=PRODUCT,review_focus='winter',
             origin='authored_branch',privacy_review='synthetic_no_personal_data',group='winter',held_out=i>=9,
+            turn_times=[(start+timedelta(minutes=2*j)).isoformat() for j in range(len(turns))],
+            timeline=[],clock_origin='simulated',complete_source_timeline=False,branch_review_required=True))
+    for i,turns in enumerate([
+        ['J旅冰雪团，能跟他们一起出发吗？有折扣吗？','我们4个人，多少钱？','时间还没定，和朋友商量下','我们倾向一月，滑雪要带什么？'],
+        ['想了解哈尔滨九日。','我们4个人，多少钱？就在这边回我。','谢谢，我去和家里商量'],
+        ['我想看哈尔滨的9日路线','我们4个人，多少钱？先别加我，也不要主动发讯息了。','我回来问一下，雪乡那晚有独立浴室吗？'],
+        ['想看看东北九天的价格，方便提供一份清单给朋友讨论吗？','我们4个人，多少钱？','我可以加微信，你等一下，我去拿二维码。'],
+        ['想看看东北九天的行程','我们4个人，多少钱？','可以，麻烦您加我微信，我的演练账号是 [TEST_CONTACT]。'],
+    ]):
+        known.append(dict(id='channel-'+str(i),source_conversation_id=930000+i,mode='au_chinese',
+            language='zh',turns=turns,review_product=PRODUCT,review_focus='winter',
+            origin='authored_branch',privacy_review='synthetic_no_personal_data',group='winter',held_out=False,
+            turn_times=[(start+timedelta(minutes=2*j)).isoformat() for j in range(len(turns))],
+            timeline=[],clock_origin='simulated',complete_source_timeline=False,branch_review_required=True))
+    # Separate unseen conversations for the final check. Never mix these with real transcripts.
+    for i,(mode,turns) in enumerate([
+        ('au_chinese',['哈尔滨九天有小团吗？带我爸妈出门，最怕转车','我们三大一小，具体日子没敲定，能开个费用清单吗？','先不用加好友，在这里说就行']),
+        ('en_advisor',['Is the winter tour suitable for kids who get cold easily?', 'We are five in total. Can you tell me the type of car and whether winter gear is included?']),
+        ('au_chinese',['想了解哈尔滨九日，家人还在讨论','时间要等放假表，同行大概六到八位，价格怎么算？','我发给家里人看看']),
+        ('platform',['Can we see snow in Harbin and finish in Changchun?', 'Keep this in the chat, please. How about airport transfer?']),
+        ('en_advisor',['Can my friends and I tag along with J Travel for the Harbin holiday?', 'What if just the four of us book privately? How much?','Please do not message me again.']),
+        ('au_chinese',['准备去东北看看，有什么适合的？','不滑雪，想看看雪乡住的地方','再想一想，之后有需要我会找你'])
+    ]):
+        known.append(dict(id='sales-check-'+str(i),source_conversation_id=920000+i,mode=mode,
+            language='zh' if mode=='au_chinese' else 'en',turns=turns,review_product=PRODUCT,review_focus='winter',
+            origin='authored_branch',privacy_review='synthetic_no_personal_data',group='winter',held_out=True,
             turn_times=[(start+timedelta(minutes=2*j)).isoformat() for j in range(len(turns))],
             timeline=[],clock_origin='simulated',complete_source_timeline=False,branch_review_required=True))
     return known
@@ -84,6 +111,15 @@ def prepare(phase):
         if not review['expand'] or not review['reason']:raise ValueError('Pilot review required')
         previous+=read(WORK/'pilot/settlement.json')['cost_and_reservations_cny']
     cap=BATCHES[phase]
+    prior=list(BATCHES)[:list(BATCHES).index(phase)]
+    if phase in SALES_CAPS:
+        for earlier in prior[1:]:
+            receipt=read(WORK/earlier/'settlement.json')
+            if receipt['status']!='settled_allocation' or receipt['authorization']!=AUTH.name:
+                raise ValueError('Unsettled prior allocation')
+            previous+=receipt['cost_and_reservations_cny']
+        if previous+cap>START+sum(LIMITS.values()):
+            raise ValueError('Insufficient winter balance')
     if phase=='continuation':
         settled=read(WORK/'validation/settlement.json')
         previous+=settled['cost_and_reservations_cny']
@@ -98,8 +134,8 @@ def prepare(phase):
         b=record.payload
         if abs(b['reserved_cny']-previous)>1e-6 or previous+cap>b['limit_cny']:
             raise ValueError('Reconcile ledger')
-        if phase=='continuation':
-            for earlier in LIMITS:
+        if phase=='continuation' or phase in SALES_CAPS:
+            for earlier in prior:
                 allocation=read(WORK/earlier/'allocation.json')
                 receipt=read(WORK/earlier/'settlement.json')
                 original=db.get(Record,allocation['master_reservation_id']).payload

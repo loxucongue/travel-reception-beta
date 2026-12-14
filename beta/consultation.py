@@ -63,11 +63,19 @@ def question_error(db, session, topic, products):
 
 def record_reply(db, session, args, receipt_id):
     topic, commitment = args.get('answer_to'), args.get('commitment')
-    if not topic and not commitment:
+    asked=list(dict.fromkeys(args.get('asked_for',[])))
+    if not topic and not commitment and not asked:
         return
     receipt = db.get(Record,receipt_id)
     if not receipt or receipt.owner!=session.id or receipt.kind not in ('message','presentation'):
         raise ValueError('Missing visible answer')
+    if asked and receipt.kind=='message' and receipt.payload.get('role')=='assistant':
+        # Only a clause committed to this actual message can carry question metadata.
+        body=receipt.payload.get('content','')
+        clause=(args.get('follow_up') or args.get('invitation') if args.get('kind')=='reply'
+                else args.get('customer_message'))
+        if clause and clause.strip() and clause in body:
+            receipt.payload={**receipt.payload,'asked_for':asked}
     if topic:
         trip = db.scalar(select(Record).where(Record.id==session.payload['trip_id']).with_for_update())
         questions = trip.payload['pending_questions']

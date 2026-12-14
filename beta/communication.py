@@ -15,7 +15,7 @@ class CommunicationUpdate(BaseModel):
                     'permission, a handle or a phone number alone do not establish this), unusable; '
                     'external_consent (permission to add/contact elsewhere) and proactive_permission: allowed, declined, undecided')
     source_id: str
-    quote: str = Field(min_length=1)
+    quote: str = Field(min_length=1,description='Exact guest words expressing this communication choice or action. For channel_preference quote the channel choice itself. Party size, price requests and travel needs alone supply no such evidence.')
 
     @model_validator(mode='after')
     def valid_value(self):

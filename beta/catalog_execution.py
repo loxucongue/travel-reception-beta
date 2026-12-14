@@ -128,7 +128,7 @@ class CatalogExecutor:
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
                 result=question_error(db,session,args.get('answer_to'),ids)
             if result is None:
-                payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment')}
+                payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment','asked_for')}
                 result = self._write(name, payload)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))

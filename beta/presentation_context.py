@@ -152,6 +152,30 @@ def followup_search_view(result, arguments, scope):
                           'with explicit destination_ids. A missing local term is unknown.'}}
 
 
+def manual_quote_evidence(snapshot, mode, product_id):
+    """Small public evidence for explaining a manual estimate. No inferred extras."""
+    if not snapshot or not mode or not product_id:
+        return None
+    from beta.catalog_actions import read_call
+    from beta.evidence_projection import compact_evidence
+    from json import dumps
+    query={'ids':[product_id],'dimensions':['included','excluded']}
+    read=read_call(snapshot,'read_catalog',query,mode=mode)
+    if read.get('status')!='success':
+        return None
+    product=next((p for p in read.get('items',[]) if p['id']==product_id and p['kind']=='route'),None)
+    if not product:
+        return None
+    facts=[f for f in product.get('facts',[]) if f['key'] in query['dimensions'] and f.get('evidence')]
+    if not facts:
+        return None
+    # Preserve all qualifications together. On overflow, point to the scoped read.
+    compact=compact_evidence({'facts':facts})
+    if len(dumps(compact,ensure_ascii=False))>2800:
+        return {'read_catalog':query}
+    return {'product_id':product_id,'source_as_of':read.get('source_as_of'),**compact}
+
+
 def manual_fare_option(result, config, payload, *, timed, invited):
     """A tool affordance, not a decision. Execution rechecks live permissions."""
     if (timed or invited or 'present' not in config['tools'] or
@@ -162,8 +186,9 @@ def manual_fare_option(result, config, payload, *, timed, invited):
     if invitation_block_reason(payload,config):
         return None
     return {'tool':'present','kind':'contact_invitation',
-            'scope':'For a request to estimate here, help here and omit the invitation. Otherwise, if the guest wants a personal quote, a useful next step is to offer a cost breakdown for the party. '
-                    'Answer first and use one optional invitation in customer_message instead of asking another intake question. '
+            'scope':'For a personal quotation consider offering one shareable cost breakdown. A price question by itself does not select a channel. '
+                    'Give one concrete, sourced cost detail now. Explain what changes the price in guest language. '
+                    'If this helps, use present(kind=contact_invitation) with the answer and a single channel question together in customer_message. Leave dates open. '
                     'Check the conversation for refusal, an earlier offer, contact already given or a wish to stay here. '
                     'If any apply, keep helping here. No estimate, booking, contact or delivery has been made.'}
 
@@ -219,10 +244,12 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                                         if arguments.get(k) is not None},
             'feasibility': 'Unchecked. State the calendar result conditionally on these endpoints. Check separately what the end date means to the guest.',
             'not_verified': ['transport timetable', 'arrival home', 'leave needed', 'connection feasibility']}}
-    if name == 'quote' and 'financial_terms' in result:
+    if name == 'quote' and ('financial_terms' in result or result.get('quote_kind')=='unpriced'):
         view = deepcopy(result)
-        add_charge_coverage(view,presentation_enabled)
-        charge_options(view,snapshot,mode,arguments.get("product_id"))
+        # Missing price bands can short-circuit before fee evidence is loaded.
+        if 'financial_terms' in result:
+            add_charge_coverage(view,presentation_enabled)
+            charge_options(view,snapshot,mode,arguments.get("product_id"))
         if presentation_enabled and result.get('quote_record_id') and arguments.get('product_id') and any(
                 result.get(k) for k in ('offers','references','conditional_offers','conditional_references')):
             from beta.source_reply import fare_text, simplified
@@ -241,8 +268,6 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     'reply_fields for any other questions. Otherwise address only the new point.')
             else:
                 view['repeat_guidance'] = 'Already shown. No later guest request. Address only a new point or wait.'
-        if fare_option and presentation_enabled and not prior_display:
-            view['optional_next_step']=fare_option
         if result.get('query_party_bounds'):
             view['party_scope']={'final_count':None,'bounds':deepcopy(result['query_party_bounds']),
                                  'meaning':'Compare the range as requested. Neither endpoint confirms attendance or room occupancy.'}
@@ -258,6 +283,16 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             'base': 'Use the offer currency. No exchange rate was verified. Each option belongs to its own group type. A calculation does not confirm the guest has chosen it or that alternatives are unavailable. Keep reference and conditional amounts labelled with their party, service and eligibility.',
             'coverage': 'Read included and excluded with their qualifications. An unlisted component is unknown.',
             'charges': 'Each financial term applies under its own conditions. Party size does not establish room allocation or willingness to pay. Only supplement_scenarios records conditional combined calculations; this is not a booking.'}
+        if result.get('quote_kind')=='unpriced' and 'applicable_recorded_price_band' in result.get('missing',[]):
+            evidence=manual_quote_evidence(snapshot,mode,arguments.get('product_id'))
+            if evidence:
+                view['cost_items_to_explain']=evidence
+            view['meaning_for_guest']=(
+                'A personal quote still needs checking. Asking for dates again cannot produce a price here. '
+                'Help the guest compare one included item and one possible extra if supported. '
+                'Only state what the record covers. No fee or service has been confirmed by this query.')
+            if fare_option and presentation_enabled and not prior_display:
+                view['optional_next_step']=fare_option
         return view
     if name != 'present' or result.get('status') != 'success':
         return deepcopy(result)
@@ -280,7 +315,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
     )
     if result.get('kind') == 'introduction':
         if result.get('complete') and not result.get('already_presented'):
-            receipt['meaning'] += ' The complete introduction is on screen. Move on to an unanswered guest question or one unknown preference. Repeating the route summary may contradict the displayed plan.'
+            receipt['meaning'] += ' The complete introduction is on screen. Move on to an unanswered guest question or one unknown preference. Repeating the route summary may contradict the displayed plan. If the guest requested just this itinerary, close with one short personal question only, via present(kind=consultation, asked_for=[the topic]).'
         receipt['shown_items'] = [
             {key: deepcopy(item[key]) for key in ('id', 'kind', 'material_id') if key in item}
             for item in result.get('items', [])
