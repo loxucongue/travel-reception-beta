@@ -126,6 +126,22 @@ def test_search_index_drops_unrelated_copy_only_for_current_route():
     assert 'OLD COPY' in str(prepare_advisor_context(snap,'sales',context))
 
 
+def test_event_distances_preserve_corrections_and_use_local_business_day():
+    from beta.business_clock import frozen_business_time
+    from beta.advisor_context import days_from_consultation
+    claim=dict(state='inferred',value=dict(meaning='arrival',place='A',relation='approximate',
+        alternatives=[dict(year=2027,month=1,day=6),dict(month=1,day=6)]),
+        evidence=[dict(source_id='original',quote='6 Jan',source_kind='customer_event')])
+    with frozen_business_time('2026-12-01T17:00:00Z'):
+        result=days_from_consultation(dict(active=claim,old=dict(claim,state='superseded'),
+            unverified=dict(claim,evidence=[])))
+        assert result['today']=='2026-12-02'
+        event,=result['by_event']
+        assert event['days_from_today']==35 and event['state']=='inferred'
+        assert event['meaning']=='arrival' and event['relation']=='approximate'
+        assert not days_from_consultation(dict(approx=dict(claim,value={'alternatives':[{'year':2027,'month':1}]})))
+
+
 @pytest.mark.parametrize('change',['internal','expired','other_mode','retired'])
 def test_fact_visibility_matches_customer_read(change):
     snap=snapshot('HIDDEN-MARKER'); fact=snap['catalog']['entities'][0]['facts'][0]

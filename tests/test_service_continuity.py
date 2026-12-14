@@ -47,6 +47,39 @@ def test_subsequent_guest_message_is_not_a_confirmed_answer(topic):
     assert 'confirmed' not in progress['already_asked'][topic]
 
 
+def test_deadline_cannot_inherit_a_departure_place_without_evidence():
+    from beta.advisor_context import service_evidence
+    claim=dict(state='known',value=dict(meaning='departure',place='city A',relation='not_after'),
+               evidence=[dict(source_kind='customer_event',source_id='e',quote='back by the 14th')])
+    trip={'dates':{'old_departure':claim}}
+    def info():
+        return service_evidence('update_trip',{'field':'dates'},{'status':'success'},trip,{})
+    assert info()['unresolved_deadlines'][0]['guest_words']=='back by the 14th'
+    assert 'open_connection' in info() and 'return_constraints' not in info()
+    claim['evidence'][0]['quote']='leave city A by the 14th'
+    assert 'unresolved_deadlines' not in info()
+
+
+def test_proactive_calendar_history_keeps_different_event_versions_in_order():
+    cfg={'tools':['present'],'policy':{},'modes':{'platform':{'proactive_contact':False}}}
+    def claim(rev,event,state,words):
+        return dict(state=state,updated_event_revision=rev,value=dict(meaning=event),
+                    evidence=[dict(source_kind='customer_event',source_id=str(rev),quote=words)])
+    data={'conversation_focus':conversation_focus([],timed=True),'trip':{'dates':{
+        'earlier':claim(2,'departure','known','13日離開'),
+        'later':claim(3,'return','known','最晚14日回'),
+        'idea':claim(4,'local_service','inferred','假如7日到')}}}
+    displayed=data['conversation_focus']['progress']['recent_sourced_replies_newest_first']
+    assert 'previous_calendar' not in guest_focus(data,cfg,'platform')['review_evidence']
+    displayed.append({'calendar_shown':True})
+    before=deepcopy(data)
+    current=guest_focus(data,cfg,'platform')
+    assert [(r['event'],r['state']) for r in current['guest_sources']]==[
+        ('local_service','inferred'),('return','known'),('departure','known')]
+    assert current['review_evidence']['previous_calendar']['new_connection_evidence'] is False
+    assert data==before
+
+
 def test_timer_does_not_create_a_reply_or_advance_pending_tasks():
     cfg={'tools':['present'],'policy':{},'modes':{'platform':{'proactive_contact':False}}}
     data={'conversation_focus':conversation_focus([],timed=True),

@@ -33,7 +33,8 @@ SALES = {
         '已問過未答的先放下。需要追問時，只問會改變眼前建議的一件事，用 asked_for 標記。\n'
         '保留客人原話的範圍和更正。至少幾位仍是下限。日期變更時先 update_trip；'
         '住宿晚數看 documented_night_count。行程天數不等於住宿晚數。'
-        '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖，不能估算多個團期共同結束日。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
+        '提前辦件先用 calendar_distances 對照來源要求。即使跨年也按實際相隔天數，時間可能不足就優先說明需盡快核實。'
+        '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
         '對尚無結果的事，承諾只表示我答應了什麼，並無外部進度。無新結果時留在內部，'
         '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。要承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
@@ -47,7 +48,10 @@ SALES = {
         '只問當地日程可用 present(kind=reply,local_span={start:當地第一天,local_days:天數}) 一次回答。'
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
         '客人更正或核對抵達日，即使上一輪已談過，也要保留假設。用 response_options 的完整動作直接展示。'
-        '要釐清回程地點時選 ask_endpoint_instead，不另填文字。例：週一到、玩五天，就算到週五，往返仍待核。'
+        '缺抵達依據可用 explain_missing_connections。回程地點不明可選 ask_endpoint_instead。'
+        '客人只說「最晚週末回」，就保留「最晚週末回」，終點仍未知。客人提出的假設在跟進時仍是假設。'
+        '日期答覆可用 asked_for 配合 follow_up 問一句，優先釐清相衝的去程。'
+        '例：週一到、玩五天，就算到週五。週末可能全程在轉車，仍無法判斷哪天能到家。'
         '當地結束和回程之間的日期是待核交通段。談後續玩法前，先核實是否有可用的時間。'
         '調整已選方案用 revise_plan、check_plan 核對交通、住宿與費用。'),
     'contact': (
@@ -57,7 +61,8 @@ SALES = {
         '一起報價用 kind=reply 加 invitation。已邀未答就繼續在這裡服務。'
         '只想在原平台、拒絕或停聯時立即尊重。只索取行程圖或翻譯就直接在此交付。'
         'update_communication 逐項引用客人原話。選擇渠道、同意外聯、允許主動跟進是不同的事。'
-        '對方去取碼，不用接著講產品。收到帳號只記 provided 待核，客人說已加才記 customer_reports_added，圖片依核實結果。'
+        '朋友猶豫，幫忙整理一句能轉發的重點或問最在意哪件事，不必再邀一次。對方去取碼，就先等。'
+        '收到帳號只記 provided 待核，客人說已加才記 customer_reports_added，圖片依核實結果。'
         '收到可用聯絡資料且同意接續、要求真人或符合必須交接條件時，用 handoff 留下待核項和仍未定的需求。'
         '客人只需看到我的簡短確認，例如「收到，我稍後用這個方式聯繫您～」。'),
 }

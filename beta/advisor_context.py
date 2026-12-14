@@ -333,6 +333,36 @@ def introduction_choice(name, arguments, result, context, tools, inspected=()):
                 'A party size can accompany a selection. For price-only, comparison or a detail, just answer it.'}}
 
 
+def days_from_consultation(dates):
+    """Calculate from the replay clock. No guessing a missing year or travel leg."""
+    from datetime import date
+    today=business_date()
+    facts=[]
+    for claim in dates.values():
+        value=claim.get('value')
+        if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
+            continue
+        event=next((e['source_id'] for e in reversed(claim.get('evidence',[]))
+                    if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')),None)
+        if not event:
+            continue
+        for option in value.get('alternatives',[]):
+            parts=[option.get(key) for key in ('year','month','day')]
+            if any(type(p) is not int for p in parts):
+                continue
+            try:
+                target=date(*parts)
+            except ValueError:
+                continue
+            facts.append(dict(event_id=event,state=claim['state'],meaning=value.get('meaning'),
+                relation=value.get('relation'),place=value.get('place'),date=target.isoformat(),
+                days_from_today=(target-today).days))
+    if not facts:
+        return {}
+    return {'today':today.isoformat(),'by_event':facts,
+            'scope':'Elapsed calendar days. Compare a lead time only to its matching event. If even the latest possible date falls short, flag urgent verification. No approval or refusal can be inferred.'}
+
+
 def service_evidence(name, arguments, result, trip, focus):
     """Join trusted turn state to the point where the agent uses a result.
 
@@ -359,12 +389,13 @@ def service_evidence(name, arguments, result, trip, focus):
         if not anchors:
             evidence['presentation_gap']=LOCAL_START_GAP
     if name in ('quote','calculate_dates','check_timing') or (name=='update_trip' and arguments.get('field')=='dates'):
+        timing=days_from_consultation(trip.get('dates',{}))
+        if timing:
+            evidence['calendar_distances']=timing
         bounds = []
         for claim in trip.get('dates', {}).values():
             value = claim.get('value')
             if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
-                continue
-            if value.get('meaning') != 'return':
                 continue
             source = next((e for e in reversed(claim.get('evidence',[]))
                            if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')),None)
@@ -372,6 +403,15 @@ def service_evidence(name, arguments, result, trip, focus):
                 continue
             words = source['quote']
             place = value.get('place')
+            if value.get('meaning')!='return':
+                if value.get('relation')=='not_after' and (not place or place not in words):
+                    evidence.setdefault('unresolved_deadlines',[]).append({
+                        'guest_event':source['source_id'],'guest_words':words if len(words)<=240 else None,
+                        'endpoint_in_excerpt':None,'event_interpretation':'verify against the original words'})
+                    evidence['open_connection']={
+                        'missing':'Which event and place the deadline refers to',
+                        'offer':'Use the neutral return_endpoint question alone if the guest is asking about getting back. The record may retain an earlier action or place.'}
+                continue
             bounds.append({'guest_event':source['source_id'], 'guest_words':words if len(words)<=240 else None,
                            'state':claim['state'], 'relation':value.get('relation'),
                            'endpoint_in_excerpt':place if place and place in words else None})
@@ -415,14 +455,16 @@ def calendar_options(view, service, focus, enabled):
     data={'scope':'A tentative date supplied to a calculator is not a confirmed connection. '
                   'Use this option only for a question about connections. Keep unrelated enquiries separate.'}
     if missing_start:
+        if view.get('operation')=='local_itinerary':
+            data['explain_missing_connections']={'kind':'reply','calendar_source_id':view['calendar_record_id'],
+                                                 'timing_requirements_only':True}
+            data['scope']='Use this action to explain why the trip cannot yet be checked without showing guessed dates. Optionally add one question in follow_up with its asked_for topic.'
         data['verified']='No customer-supported start for this calculation. No conclusion on time available.'
         data['next_step']='If the guest gave an arrival estimate, record their own words as inferred and recalculate. Otherwise clarify the missing leg.'
     elif view.get('presentation_arguments'):
         data['conditional_calendar_reply']=view['presentation_arguments']
     if view.get('operation')=='local_itinerary' and not missing_start and view.get('presentation_arguments'):
-        # Let the advisor decide whether a clarification is useful. In a local
-        # span, the question must share the same scope as the calculation.
-        data['scope']='For this local date answer choose one complete present action. It already explains the uncertainty. Use consultation for a different question.'
+        data['scope']='The complete present action states the uncertainty. Optionally add one question in follow_up with its asked_for topic.'
         if open_return and 'return_endpoint' not in asked:
             data['ask_endpoint_instead']={**view['presentation_arguments'],'asked_for':['return_endpoint']}
         return data
@@ -446,7 +488,11 @@ def guest_focus(data, config, mode):
     evidence=[]
     claims=[(key,trip.get(key) or {}) for key in
             ('party_size','travel_party','current_priority','duration')]
-    claims.extend(('dates.'+topic,c) for topic,c in trip.get('dates',{}).items())
+    # A correction may create a different event instead of replacing an
+    # existing one. Preserve both meanings, newest first before truncation.
+    dates=sorted(trip.get('dates',{}).items(),
+                 key=lambda item:item[1].get('updated_event_revision') or 0,reverse=True)
+    claims.extend(('dates.'+topic,c) for topic,c in dates)
     for key,claim in claims:
         quotes=[{'event_id':e['source_id'],'words':e['quote']} for e in claim.get('evidence',[])
                 if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')
@@ -461,12 +507,13 @@ def guest_focus(data, config, mode):
                 row['for_reply_and_handoff']=(
                     'Still open. Preserve both bounds or the guest’s latest wording, including “at least”. '
                     'If the final count is irrelevant, say “your group”. Room sharing and any extra cost remain open.')
-        if key.startswith('dates.') and claim['state']=='known':
+        if key.startswith('dates.') and claim['state'] in ('known','inferred'):
             value=claim.get('value')
             if isinstance(value,dict):
                 # Topic is a mutable storage key. After a correction its name
                 # may describe an earlier event, e.g. a departure vs a return.
                 row['field']='dates'
+                row['recorded_at_revision']=claim.get('updated_event_revision')
                 row['event']=value.get('meaning')
                 if claim.get('place_evidence'):
                     row['place_evidence']=claim['place_evidence']
@@ -484,6 +531,9 @@ def guest_focus(data, config, mode):
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     if any(row.get('event')=='return' for row in evidence):
         progress['connection_evidence']=connection_evidence()
+    timing=days_from_consultation(trip.get('dates',{}))
+    if timing:
+        progress['calendar_distances']=timing
     questions=trip.get('pending_questions',[])
     delivery = delivery_progress(data)
     if delivery:
@@ -510,6 +560,14 @@ def guest_focus(data, config, mode):
             'outstanding_task_count':len(data.get('unfinished_help', [])),
             'scope':'No answer to a previous question can be inferred from silence. '
                     'A task note has no external progress evidence. Check for a different useful detail or wait.'}
+        shown=data['conversation_focus']['progress'].get('recent_sourced_replies_newest_first',[])
+        if any(item.get('calendar_shown') for item in shown):
+            progress['review_evidence']['previous_calendar']={
+                'new_connection_evidence':False,
+                'scope':'The earlier conditional date calculation has already been shared. '
+                        'An earlier departure, a later return requirement and a hypothetical arrival '
+                        'are separate statements, not a verified itinerary or free days. '
+                        'Consider one new route detail unrelated to available time, or wait.'}
     if reason:
         progress['contact']={'blocked':reason}
         if reason=='customer_declined_proactive_contact':
@@ -722,7 +780,7 @@ def progress(history, timed):
                           'fields':list(receipt.get('fields',{})),
                           'quote_shown':bool(receipt.get('presentation_id')),
                           'extra_question_appended':receipt.get('extra_question_appended'),
-                          'calendar_shown':bool(receipt.get('calendar_source_id') or receipt.get('local_span'))})
+                          'calendar_shown':bool(receipt.get('calendar_source_id') or receipt.get('local_span')) and not receipt.get('timing_requirements_only')})
         elif not receipt and p.get('action')!='contact_invitation':
             unindexed += 1
     result = {'trigger':'scheduled_review' if timed else 'guest_message',

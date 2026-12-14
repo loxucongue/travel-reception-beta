@@ -17,8 +17,15 @@ KEY='reply-scope-20261214'
 AUTH=MASTER.parent/(KEY+'.json')
 START=724.75479672
 BATCHES={'calibration':10, 'repeat':15, 'heldout':25}
+# Only recheck the two affected tapes within unspent calibration funds.
+# This is a sublimit, not another authorization or release of held-out cases.
+VERIFY_CAP=5
 ROOT=BASE/KEY
 CASES={1535,1674,870,1908,940000,910000,920003,930003,910011,900006,900007}
+
+
+def batch_cap(batch):
+    return VERIFY_CAP if batch=='verify' else BATCHES[batch]
 
 
 def reserve(batch):
@@ -27,16 +34,18 @@ def reserve(batch):
         db.execute(text('BEGIN IMMEDIATE'))
         row=db.get(Record,'model-budget')
         b=row.payload
-        amount=BATCHES[batch]
+        amount=batch_cap(batch)
         expected=START
         for phase in BATCHES:
-            if phase==batch:
+            if phase==batch or (batch=='verify' and phase=='heldout'):
                 break
             prior=ROOT/phase
             paid=read(prior/'settlement.json')['cost_and_reservations_cny']
             old=db.get(Record,read(prior/'allocation.json')['master_reservation_id']).payload
             review=read(prior/'review.json')
-            targeted=(batch=='repeat' and phase=='calibration' and review.get('targeted_repair') is True)
+            targeted=(batch in ('repeat','verify') and review.get('targeted_repair') is True)
+            if batch=='verify' and phase=='calibration' and paid+amount>BATCHES['calibration']:
+                raise ValueError('No remaining calibration funds')
             if (old['status']!='settled_allocation' or old['model']!=KEY or old['charged_cny']!=paid
                     or old['child_ledger']!=str(prior/'replays.db') or not 0<=paid<=BATCHES[phase]
                     or not review.get('evidence') or (not targeted and review.get('expand') is not True)):
@@ -74,7 +83,7 @@ def reserve(batch):
 
 def run(a):
     folder=ROOT/a.batch
-    amount=BATCHES[a.batch]
+    amount=batch_cap(a.batch)
     if a.action=='settle':
         print(settle(folder,MASTER,reason='Rehearsal closed; keep uncertain requests reserved'))
         return
@@ -82,10 +91,14 @@ def run(a):
         raise ValueError('Select reviewed cases')
     if a.batch=='repeat' and not set(map(int,a.ids))<={1674,870,1535,940000,1908,910000}:
         raise ValueError('Only repeat the calibration cases')
-    if a.action=='start':
+    if a.batch=='verify' and (a.label not in ('trial','timer') or a.repeat!=1 or not set(map(int,a.ids))<={1674,940000}):
+        raise ValueError('Only verify the two affected conversations')
+    if a.label=='timer' and (a.batch!='verify' or a.action!='repair' or a.ids!=['940000']):
+        raise ValueError('Only the scheduled follow-up regression')
+    if a.action in ('start','repair'):
         examples=evidence()
         snap=candidate()
-        if a.batch=='repeat':
+        if a.batch in ('repeat','verify'):
             # Timing diagnostic for slow multi-tool turns only. Retain the
             # original timeout and report any turn exceeding 90s separately.
             snap['config']['policy']['timeout_seconds']=150
@@ -93,8 +106,23 @@ def run(a):
         cases=simulated_receipt([c for c in read(PRIOR/'cases.json') if c['source_conversation_id'] in CASES])
         if len(cases)!=len(CASES) or any(c['privacy_review'] not in ('reviewed','synthetic_no_personal_data') for c in cases):
             raise ValueError('Check tapes')
-        reserve(a.batch)
-        write(folder/'methods.json',examples)
+        if a.action=='repair' and a.label=='timer':
+            prior=read(folder/'trial/manifest.json')
+            path=Path('beta/advisor_context.py')
+            import hashlib
+            if (prior['digest']!=snap['digest'] or read(folder/'methods.json')!=examples
+                    or prior['files'][str(path)]==hashlib.sha256(path.read_bytes()).hexdigest()):
+                raise ValueError('Require updated context and identical release')
+        elif a.action=='repair':
+            prior,allowed={'revision':('trial',{1674,1535,870,940000}),
+                           'confirmed':('revision',{1674,940000})}.get(a.label,('',set()))
+            if (a.batch!='repeat' or not set(map(int,a.ids))<=allowed
+                    or read(folder/'methods.json')!=examples
+                    or read(folder/prior/'candidate.json')['digest']==snap['digest']):
+                raise ValueError('Repair only the observed cases with an updated candidate')
+        else:
+            reserve(a.batch)
+            write(folder/'methods.json',examples)
         freeze_rehearsal(folder,a.label,cases,snap,amount,AUTH,KEY,[
             Path(__file__).resolve(),Path(__file__).with_name('practice_review_20261214.py').resolve(),
             REFERENCE, PRIOR/'cases.json', folder/'methods.json'])
@@ -112,8 +140,8 @@ def run(a):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('action',choices=['start','resume','settle'])
-    cli.add_argument('batch',choices=list(BATCHES))
+    cli.add_argument('action',choices=['start','resume','repair','settle'])
+    cli.add_argument('batch',choices=[*BATCHES,'verify'])
     cli.add_argument('ids',nargs='*')
     cli.add_argument('--repeat',type=int,choices=(1,2,3),default=1)
     cli.add_argument('--label',default='trial')

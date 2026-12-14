@@ -129,7 +129,7 @@ class CatalogExecutor:
                 result=question_error(db,session,args.get('answer_to'),ids)
             if result is None:
                 payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment','asked_for')}
-                if name=='present' and args.get('calendar_source_id'):
+                if name=='present' and (args.get('calendar_source_id') or args.get('local_span')):
                     payload['calendar_questions']=args.get('asked_for',[])
                 result = self._write(name, payload)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
@@ -242,6 +242,7 @@ class CatalogExecutor:
                 args.pop('follow_up',None)
                 args.pop('invitation',None)
                 args.pop('calendar_source_id',None)
+                args.pop('timing_requirements_only',None)
                 args.pop('local_span',None)
                 args.pop('reply_fields',None)
             if args['kind']=='consultation':

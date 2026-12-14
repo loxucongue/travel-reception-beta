@@ -193,7 +193,7 @@ def manual_fare_option(result, config, payload, *, timed, invited):
                     'If any apply, keep helping here. No estimate, booking, contact or delivery has been made.'}
 
 
-def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None):
+def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None, missing_local_start=False):
     if name=='update_communication' and result.get('status')=='success':
         field=arguments.get('field')
         value=result.get('claim',{}).get('value')
@@ -235,13 +235,20 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     'scope':'Use the overnight field with its qualifications. A documented arrangement is not a reservation. Names and visit locations alone establish neither overnight altitude ranking nor hotel changes.'}
         return view
     if name == 'calculate_dates' and result.get('status') == 'success':
+        if missing_local_start and result.get('operation')=='local_itinerary':
+            # The original calculation stays on the trace. Exposing the agent's
+            # own speculative dates as tool evidence creates a false source.
+            return {**{key:result[key] for key in ('operation','calendar_record_id','status') if key in result},
+                    'itinerary_status':'missing_arrival_evidence',
+                    'requested_local_days':arguments.get('local_days'),
+                    'scope_of_result':'Math only. There is no supported arrival for day one, so the finish, connections and usable time are unknown. Give the missing check or record the guest’s actual estimate first.'}
         view=deepcopy(result)
         if presentation_enabled and result.get('calendar_record_id'):
             from beta.source_reply import calendar_text, simplified
             view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
             view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
             if result.get('operation')=='local_itinerary':
-                view['reply_contract']='Use presentation_arguments for a local date answer even on corrections. No free-text additions to a local span. Optional asked_for=["return_endpoint"] renders the endpoint question for you.'
+                view['reply_contract']='Use presentation_arguments even on corrections. Add a question with follow_up and a single matching asked_for tag. Alternatively asked_for=["return_endpoint"] alone renders the endpoint question.'
         return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
             'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days','local_days')

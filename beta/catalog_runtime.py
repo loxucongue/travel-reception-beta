@@ -490,7 +490,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         # not another copy of everything the guest has just seen.
                         model_result=reference_configured_rules(
                             model_tool_result(call['name'],parsed.get(i,{}),result,
-                                              presentation_enabled='present' in config['tools'] and not service.get('presentation_gap'),
+                                              presentation_enabled='present' in config['tools'],
+                                              missing_local_start=bool(service.get('presentation_gap')),
                                               prior_display=prior_display,
                                               snapshot=snapshot,mode=mode,followup_scope=followup_scope,
                                               fare_option=fare_option),configured_rules)

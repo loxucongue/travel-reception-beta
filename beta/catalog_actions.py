@@ -158,7 +158,8 @@ class Present(AdvisorReply):
     reply_fields: list[Literal['start_place','end_place','duration_days','room_supplement','tip','included','excluded','stay_pattern']] = Field(
         default_factory=list,max_length=8,
         description='Only for kind=reply. Use stay_pattern for counting hotel changes, not for an itinerary extension. Choose direct fields only if together they answer the customer question. Otherwise use consultation with a specific answer. included and excluded need approved wording in this language. Use quote_source_id alone for a simple fare, calendar_source_id alone for a count. Leave dimensions empty.')
-    calendar_source_id: str = Field('',description='For a standalone reply with no product: copy calendar_record_id from calculate_dates. This presents a conditional inclusive calendar count only. Add the useful unresolved question in follow_up.')
+    calendar_source_id: str = Field('',description='Copy calendar_record_id from calculate_dates. For an optional question pair follow_up with its single asked_for topic.')
+    timing_requirements_only: bool = Field(False,description='With a local calendar_source_id, explain what is needed to check travel time without displaying any assumed dates.')
     follow_up: str = Field('',max_length=1200,description='Only for kind=reply. Only one new question about a guest preference, without factual commentary. When the reply already gives the answer or records unknown charges, leave empty. Check previous questions first.')
     invitation: str = Field('',max_length=600,description='Optional for kind=reply only. A voluntary first invitation after the rendered facts, describing a concrete next benefit. Mutually exclusive with follow_up. Omit when already invited, not useful or not permitted.')
     customer_message: str = Field('', max_length=6000, description='Only for contact_invitation or consultation. A complete guest message in your voice. For kind=reply omit this field: the system composes the whole reply directly from sourced values.')
@@ -186,7 +187,9 @@ class Present(AdvisorReply):
         if self.kind in ('reply','quote') and (self.repeat_source_id or self.repeat_reason):
             if not (self.quote_source_id and self.repeat_source_id.strip() and self.repeat_reason.strip()):
                 raise ValueError('Repeating a price needs its quote source, customer event and reason')
-        if self.local_span and (self.calendar_source_id or self.invitation or self.follow_up or self.asked_for):
+        if self.timing_requirements_only and not self.calendar_source_id:
+            raise ValueError('Timing requirements need an existing local calculation')
+        if self.local_span and (self.calendar_source_id or self.invitation or bool(self.follow_up.strip())!=bool(self.asked_for)):
             raise ValueError('Use a standalone local_span or a previously calculated calendar_source_id')
         if self.reply_fields and (self.kind!='reply' or self.calendar_source_id or self.local_span):
             raise ValueError('Use reply_fields only for a product reply')

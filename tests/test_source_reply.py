@@ -167,6 +167,46 @@ def test_local_dates_have_one_bound_question_and_no_unverified_extra_claim(conte
         assert '2027-01-11' in msg['content'] and msg['content'].count('?')==1
 
 
+@pytest.mark.parametrize('inline',[True,False])
+@pytest.mark.parametrize('topic,question',[('dates','Will you be arriving in the city earlier to catch the train?'),
+                                           ('party_size','How many people will be travelling?')])
+def test_ask_without_losing_conditional_reply(context,inline,topic,question):
+    record_local_event(context)
+    context[1]['config']['tools'].append('calculate_dates')
+    span=dict(start='2027-01-07',local_days=5)
+    execute(context,'calculate_dates',span,'math')
+    source={'local_span':span} if inline else {'calendar_source_id':'math'}
+    args=dict(kind='reply',display_language='en',asked_for=[topic],follow_up=question,**source)
+    receipt=execute(context,'present',args,'question')
+    with context[0]() as db:
+        msg=db.get(Record,receipt['message_id']).payload
+        assert msg['asked_for']==[topic] and msg['source_receipt']['clarification_topic']==topic
+        assert '2027-01-11' in msg['content'] and msg['content'].endswith(question)
+
+
+def test_missing_arrival_has_action_without_hypothetical_dates(context):
+    from beta.advisor_context import calendar_options
+    context[1]['config']['tools'].append('calculate_dates')
+    span=dict(start='2027-01-07',local_days=5)
+    raw=execute(context,'calculate_dates',span,'math')
+    view=model_tool_result('calculate_dates',span,raw,missing_local_start=True)
+    assert view['itinerary_status']=='missing_arrival_evidence' and view['requested_local_days']==5
+    assert '2027-01-' not in str(view) and 'presentation_arguments' not in view
+    assert raw['end']=='2027-01-11' and 'presentation_arguments' in model_tool_result('calculate_dates',span,raw)
+    action=calendar_options(view,{'presentation_gap':'missing'},dict(progress=dict(trigger='guest_message')),True)
+    args=dict(action['explain_missing_connections'],display_language='en',asked_for=['return_endpoint'])
+    receipt=execute(context,'present',args,'missing')
+    with context[0]() as db:
+        msg=db.get(Record,receipt['message_id']).payload
+        assert receipt['timing_requirements_only'] and 'local_start_sources' not in receipt
+        assert 'arrival time' in msg['content'] and '2027' not in msg['content']
+        assert msg['asked_for']==['return_endpoint']
+    execute(context,'calculate_dates',dict(start='2027-01-07',offset_days=2),'shift')
+    assert execute(context,'present',dict(args,calendar_source_id='shift'),'wrong')['reason']=='local_calculation_required'
+    record_local_event(context,day=8)
+    assert execute(context,'present',args,'stale')['reason']=='calendar_context_changed'
+
+
 def test_forward_shift_uses_same_receipt_as_end_date(context):
     context[1]['config']['tools'].append('calculate_dates')
     result=execute(context,'calculate_dates',{'start':'2027-01-07','offset_days':7},'shift')

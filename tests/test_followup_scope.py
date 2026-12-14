@@ -107,6 +107,8 @@ def test_same_source_fields_are_not_new_value_when_silent(context):
         duplicate = executor.execute('present',args,'silent')
         assert duplicate['already_presented'] and not duplicate['turn_complete']
         assert duplicate['reason']=='same_fields_in_silence' and 'message_id' not in duplicate
+        mixed=executor.execute('present',{**args,'reply_fields':['stay_pattern','tip']},'mixed')
+        assert mixed.get('retry_fields')==['tip'] and 'message_id' not in mixed
         db.commit()
         changed = {**args,'display_language':'zh'}
         assert executor.execute('present',changed,'translated')['turn_complete']

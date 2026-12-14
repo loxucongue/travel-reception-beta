@@ -97,17 +97,18 @@ def repeated_scheduled_fields(db, session, job_id, receipt):
     '''Compare only committed, same-language evidence in the current conversation.'''
     task = db.get(Job, job_id) if job_id else None
     if not task or task.kind != 'followup' or task.owner != session.id:
-        return False
+        return set()
     from beta.consultation import rows
+    seen=set()
     for row in rows(db, session.id, 'message'):
         msg = row.payload
         if msg.get('role') != 'assistant' or msg.get('release_id') != session.payload['release_id']:
             continue
         prior = msg.get('source_receipt') or {}
         if all(prior.get(k) == receipt[k] for k in ('product_id', 'release_digest', 'display_language')):
-            if all(prior.get('fields', {}).get(k) == v for k, v in receipt['fields'].items()):
-                return True
-    return False
+            previous=prior.get('fields',{})
+            seen.update(k for k,v in receipt['fields'].items() if k in previous and previous[k]==v)
+    return seen
 
 
 def present_reply(db, session, snapshot, service, args, job_id):
@@ -202,8 +203,14 @@ def present_reply(db, session, snapshot, service, args, job_id):
         lines.append(f"{labels[key][int(en)]} {claim['value']}{suffix}")
     receipt = {'product_id':product,'fields':fields,'release_digest':snapshot['digest'],
                'source_revision':session.revision,'display_language':args['display_language']}
-    if (fields and not args['quote_source_id'] and not args.get('invitation')
-            and not args['follow_up'].strip() and repeated_scheduled_fields(db, session, job_id, receipt)):
+    duplicate=(repeated_scheduled_fields(db,session,job_id,receipt)
+               if fields and not args['quote_source_id'] and not args.get('invitation')
+               and not args['follow_up'].strip() else set())
+    if duplicate and len(duplicate)<len(fields):
+        return {'status':'not_applicable','reason':'partly_repeated_silent_update',
+                'retry_fields':[k for k in fields if k not in duplicate],
+                'correction':'Nothing shown. Choose only the new fields if useful, or wait.'}
+    if duplicate:
         return {'status':'success','kind':'reply','turn_complete':False,'already_presented':True,
                 'reason':'same_fields_in_silence','correction':'No new facts shown. Choose new value or wait.'}
     if args['quote_source_id']:
@@ -280,25 +287,42 @@ LOCAL_START_GAP='No local dates displayed. If the guest gave a local start, reco
 
 
 def render_calendar(db,session,snapshot,args,job_id,result,receipt):
+    requirements=args.get('timing_requirements_only')
+    if requirements and result.get('operation')!='local_itinerary':
+        return {'status':'not_applicable','reason':'local_calculation_required'}
     if result.get('operation')=='local_itinerary':
         trip=db.get(Record,session.payload['trip_id'])
         anchors=list(local_start_sources(trip.payload,result['start']))
-        if not anchors:
+        if not anchors and not requirements:
             return {'status':'insufficient_data','reason':'local_start_not_sourced','correction':LOCAL_START_GAP}
-        receipt['local_start_sources']=anchors
+        if not requirements:
+            receipt['local_start_sources']=anchors
         questions=args.get('calendar_questions',[])
-        if args.get('follow_up') or args.get('invitation') or questions not in ([],['return_endpoint']):
+        clarification=bool(args.get('follow_up','').strip())
+        if (args.get('invitation') or
+                (clarification and len(questions)!=1) or
+                (not clarification and questions not in ([],['return_endpoint']))):
             return {'status':'not_applicable','reason':'local_calendar_scope',
-                    'correction':'Nothing displayed. Local dates cannot establish onward travel. Retry kind=reply with just the calendar_source_id and display_language. To ask where they must return, add asked_for=["return_endpoint"] alone.'}
-        if questions:
+                    'correction':'Nothing displayed. Use the calendar reply alone or ask one relevant question in follow_up with its single asked_for topic.'}
+        en=args['display_language']=='en'
+        hans=simplified(snapshot,session.payload['mode'])
+        if requirements:
+            receipt['timing_requirements_only']=True
+            text=('The local itinerary starts at the destination. To check whether the trip fits, we still need the arrival time and the return connections.'
+                  if en else '当地行程要从抵达后开始算。能不能排得下，还得对一下到达时间和回程交通。' if hans else
+                  '當地行程要從抵達後開始算。能不能排得下，還得對一下抵達時間和回程交通喔。')
+        else:
+            text=calendar_text(result,en,hans)
+        lines=[text]
+        if clarification:
+            receipt['clarification_topic']=questions[0]
+        elif questions:
             receipt['calendar_question']='return_endpoint'
-            en=args['display_language']=='en'
-            hans=simplified(snapshot,session.payload['mode'])
             question=('Where do you need to be by your return date?' if en else
                       '您说的最晚回程，是指当天离开当地，还是当天要回到哪个城市呢？' if hans else
                       '您說的最晚回程，是指當天離開當地，還是當天要回到哪個城市呢？')
-            lines=[calendar_text(result,en,hans),question]
-            return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
+            lines.append(question)
+        return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
 
 
