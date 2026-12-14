@@ -127,9 +127,10 @@ class AdvisorReply(Arguments):
 
 class Present(AdvisorReply):
     asked_for: list[Literal['dates','duration','party_size','composition','origin','budget',
-                            'interests','lodging','transport','service_mode','channel']] = Field(
+                            'interests','lodging','transport','service_mode','channel',
+                            'travel_document_type','return_endpoint','service_language']] = Field(
         default_factory=list, max_length=4,
-        description='Tag what I actually ask the guest in this message (including follow_up). Omit for answers without questions. This records my question only, never a guest preference.')
+        description='Tag what I actually ask in this message (including follow_up). Distinguish dates from return_endpoint and travel_document_type (type only, never request document numbers). Omit for answers without questions. A tag records a question, never guest confirmation.')
     ids: list[str] = Field(default_factory=list, max_length=12, description='For consultation, include the exact route IDs being discussed, especially a textual recommendation. This creates no card or guest selection. Otherwise product IDs for catalogue displays. For a quote the saved record supplies its product; if provided, ids must match it. No IDs for a contact invitation.')
     reasons: dict[str, str] = {}
     kind: Literal['recommendation', 'comparison', 'itinerary', 'introduction', 'quote', 'reply', 'contact_invitation', 'consultation']
@@ -202,7 +203,7 @@ TripField = Literal['decision_participants','current_priority', 'origin', 'desti
 
 class NeedReference(Arguments):
     field: TripField
-    topic: str = Field('', description='Required stable topic key for dates, interests and concerns; empty for other fields. For dates use one key per customer constraint (for example arrival_beijing or leave_tibet). Reuse its key when correcting that constraint; preserve unrelated dates.')
+    topic: str = Field('', description='Required stable topic key for dates, interests and concerns; empty for other fields. Use neutral date keys (e.g. timing_1, timing_2), one per constraint. On correction reuse its key, interpret meaning and place from the new words alone. Preserve unrelated dates.')
 
     @model_validator(mode='after')
     def grouped_topic(self):

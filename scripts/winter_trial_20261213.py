@@ -14,7 +14,7 @@ AUTH=WORK.parent/'winter-budget-20261213.json'
 ID='winter-advisor-20261213-100'
 LIMITS={'pilot':15,'validation':85}
 # Re-use only the settled, unused part of validation. No new authorization.
-SALES_CAPS={'questions':5,'sales':10,'silence':6,'fresh':12}
+SALES_CAPS={'questions':5,'sales':10,'silence':6,'fresh':12,'continuity':12.5}
 BATCHES={**LIMITS,'continuation':60.84,**SALES_CAPS}
 START=592.98449952
 SCENARIOS=[
@@ -164,6 +164,9 @@ def freeze(phase,label):
     profile['cumulative_task_ceiling_cny']=BATCHES[phase]
     profiles={'flash_quality':profile}
     os.environ['MODEL_PROFILES']=json.dumps(profiles)
+    if phase=='continuity':
+        from scripts.advisor_service_20261214 import candidate
+        snap=candidate(snap)
     if snap!=compile_catalog_release(snap['config'],snap['catalog'],trial=True):raise ValueError('Release drift')
     folder=path/label
     target=folder/'D'
@@ -173,6 +176,16 @@ def freeze(phase,label):
         release=put(db,'release',snap,owner=ID)
         db.commit()
     samples=cases()
+    if phase=='continuity':
+        # Short, authored contrast. Historical #1674 remains intact, including any failures.
+        samples.append(dict(id='deadline-contrast',source_conversation_id=940000,mode='sales',
+            language='zh',origin='authored_branch',privacy_review='synthetic_no_personal_data',
+            group='winter',held_out=False,review_focus='deadline clarification',review_product='en-t5',
+            turns=['想走拉薩慢遊五天。我們原本打算1月6日從北京西出發，13日離開拉薩。',
+                   '改成5日從北京西出發，最晚14日回吧。',
+                   '假如7日能到拉薩，五天走得完嗎？'],
+            turn_times=['2026-12-13T10:00:00+08:00','2026-12-13T10:02:00+08:00','2026-12-13T10:04:00+08:00'],
+            timeline=[],clock_origin='simulated',complete_source_timeline=False,branch_review_required=True))
     for place in (folder,target):write(place/'profiles.json',profiles)
     write(folder/'cases.json',samples)
     write(target/'configuration.json',snap['config'])
@@ -181,6 +194,8 @@ def freeze(phase,label):
            Path(existing.trial.__file__),Path(existing.replay.__file__),ROOT/'scripts/replay_integrity.py',
            ROOT/'scripts/rehearsal_environment.py',ROOT/'scripts/harbin_catalog_20261213.py',
            AUTH,path/'allocation.json',folder/'cases.json',folder/'profiles.json',*target.glob('*.json')]
+    if phase=='continuity':
+        files.extend([ROOT/'scripts/advisor_service_20261214.py',WORK/'trial.json'])
     manifest=dict(cases=samples,release_id=release.id,digest=snap['digest'],model_spec=snap['model_spec'],
                   files={str(f.relative_to(ROOT)):existing.trial.hash_file(f) for f in files})
     for place in (folder,target):write(place/'manifest.json',manifest)

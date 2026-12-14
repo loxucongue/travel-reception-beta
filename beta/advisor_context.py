@@ -183,6 +183,78 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         'scope': 'Read-only product records. qualifying_fact_ids refer to facts within the same product. Check not_loaded before drawing conclusions. Use reload for missing details. Days and endpoints describe the route, not ticket coverage, nights or operating season. Guest departure, joining, leaving and arriving home differ. Shown does not mean chosen. Use quote for fares. Party size alone cannot establish a supplement.'}
 
 
+def delivery_progress(data):
+    """Join visible receipts by product and release, never by similarity or intent."""
+    release = data.get('active_release_id')
+    if not release:
+        return {}
+    progress = {}
+    for item in data.get('recorded_introductions', []):
+        product = item.get('product_id')
+        if not product or item.get('release_id') != release:
+            continue
+        row = progress.setdefault(product, {})
+        if 'latest_intro' not in row:
+            row['latest_intro'] = {k:item[k] for k in
+                ('execution_state','next_item_index','total_items','complete') if k in item}
+        if item.get('complete') is True:
+            row['full_intro_seen'] = True
+    for item in data.get('recent_quote_displays', []):
+        if item.get('release_id') == release and item.get('product_id') and item.get('presentation_id'):
+            progress.setdefault(item['product_id'], {})['quote_seen'] = True
+    if not progress:
+        return {}
+    return {'shown_by_product':dict(list(progress.items())[:33]),
+            'scope':'Visible history only. An older complete introduction and a later partial repeat can coexist. '
+                    'Check new conditions before reusing a price. Missing receipts do not prove absence.'}
+
+
+def consultation_options(focus, products, tools):
+    """Show only scoped packages and receipts. Deciding to show one is a model action."""
+    if 'present' not in tools or 'read_catalog' not in tools:
+        return
+    if focus.get('progress', {}).get('trigger') != 'guest_message':
+        return
+    shown = focus['current_guest'].get('delivery', {}).get('shown_by_product', {})
+    choices = []
+    for product in products:
+        if product.get('kind') != 'route' or not product.get('available_introductions'):
+            continue
+        record = shown.get(product['id'], {})
+        if record.get('full_intro_seen'):
+            continue
+        choices.append({'product_id':product['id'], 'relationships':product['relationships'],
+                        'ordered_package_sizes':[p['item_count'] for p in product['available_introductions']],
+                        'latest_execution':record.get('latest_intro')})
+    if choices:
+        focus['available_introductions'] = {
+            'options':choices,
+            'scope':'No complete receipt in this window. Inspection or pricing alone is not selection. '
+                    'Check the guest request and introduction method before ending this turn. '
+                    'present(kind=introduction, ids=[product_id]) shows the ordered material and allows a follow-up answer.'}
+
+
+def separate_date_estimates(data):
+    """A place absent from the cited words may be a translation or an old assumption.
+
+    Flag its provenance only in the model view. Preserve the original key and
+    interpretation for corrections, and leave the stored claim untouched.
+    """
+    for claim in data.get('trip', {}).get('dates', {}).values():
+        value = claim.get('value')
+        if not isinstance(value, dict) or not value.get('place'):
+            continue
+        words = [e['quote'] for e in claim.get('evidence', [])
+                 if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')]
+        if not words or value['place'] in words[-1]:
+            continue
+        claim['place_evidence'] = {
+            'verbatim_in_latest_quote':False, 'recorded_interpretation':value['place'],
+            'scope':'Check the original guest event for a translation or context. An old place may no longer apply. '
+                    'A return bound by itself establishes neither where to arrive nor when to leave. '
+                    'For planning, give the local itinerary end separately and clarify any needed connection.'}
+
+
 def guest_focus(data, config, mode):
     """Project active guest evidence next to the request, without assigning intent."""
     from beta.communication import invitation_block_reason
@@ -212,7 +284,9 @@ def guest_focus(data, config, mode):
                 # may describe an earlier event, e.g. a departure vs a return.
                 row['field']='dates'
                 row['event']=value.get('meaning')
-                if row['event']=='return' and not value.get('place'):
+                if claim.get('place_evidence'):
+                    row['place_evidence']=claim['place_evidence']
+                if row['event']=='return' and (not value.get('place') or claim.get('place_evidence')):
                     row['unconfirmed']=['return endpoint','local departure day','arrival home']
                     row['for_reply_and_handoff']='Preserve the guest’s return wording. If feasibility depends on the endpoint, ask what they must reach by then.'
                 row['place']=value.get('place','')
@@ -225,6 +299,9 @@ def guest_focus(data, config, mode):
     progress={'guest_sources':evidence[:8],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     questions=trip.get('pending_questions',[])
+    delivery = delivery_progress(data)
+    if delivery:
+        progress['delivery'] = delivery
     if questions:
         progress['concerns_to_review']=[
             {k:q[k] for k in ('topic','source_id','status','product_id','remaining') if q.get(k)}
@@ -237,6 +314,13 @@ def guest_focus(data, config, mode):
         progress['promise_scope']=(
             'A pending promise is only a note of what I owe, not a check underway or confirmation by anyone. '
             'Keep the open item for handoff. Mention it again only when relevant, with its actual status.')
+    if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
+        progress['review_evidence'] = {
+            'new_guest_message':False,
+            'external_verification_results_reported_by_timer':False,
+            'outstanding_task_count':len(data.get('unfinished_help', [])),
+            'scope':'No answer to a previous question can be inferred from silence. '
+                    'A task note has no external progress evidence. Check for a different useful detail or wait.'}
     if reason:
         progress['contact']={'blocked':reason}
         if reason=='customer_declined_proactive_contact':
@@ -282,6 +366,7 @@ def scheduled_product_scope(data, prepared):
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
+    separate_date_estimates(data)
     # Rebuild from current claims on each pass, including after a correction.
     # The same calendar date may refer to multiple different events.
     dated = {topic: {k: claim[k] for k in ('state', 'value') if k in claim}
@@ -303,6 +388,8 @@ def prepare_advisor_context(snapshot, mode, context):
         data['conversation_focus']['current_guest']=guest_focus(data,snapshot['config'],mode)
     discussion = data.pop('last_text_discussion', {})
     prepared = advisor_context(snapshot, mode, context)
+    if data.get('conversation_focus'):
+        consultation_options(data['conversation_focus'], prepared['products'], snapshot['config']['tools'])
     discussed = [p['id'] for p in prepared['products'] if 'discussed_in_text_not_selected' in p['relationships']]
     if discussed and data.get('conversation_focus'):
         data['conversation_focus']['previous_route_discussion'] = {
@@ -397,13 +484,15 @@ def progress(history, timed):
     unindexed = 0
     questions = {}
     later_guest_turns = 0
-    for message in reversed(history[-40:]):
+    positions = {}
+    for position, message in reversed(list(enumerate(history[-40:], 1))):
         p = message.payload
         if p.get('role') == 'user':
             later_guest_turns+=1
         if p.get('role') != 'assistant':
             continue
         for subject in dict.fromkeys(p.get('asked_for',[])):
+            positions.setdefault(subject,position)
             entry=questions.setdefault(subject,{'latest_message':message.id,
                 'later_guest_messages':later_guest_turns,'times_in_recent_history':0})
             entry['times_in_recent_history']+=1
@@ -421,8 +510,18 @@ def progress(history, timed):
               'other_seller_messages_without_receipts':unindexed}
     if questions:
         result['already_asked']=questions
+        result['question_positions_in_visible_history']=positions
+        result['asked_without_any_subsequent_guest_message']=[
+            key for key, q in questions.items() if q['later_guest_messages']==0]
+        # Give the model a verifiable link between a question and the guest's
+        # subsequent words. Do not label a later message as an answer.
+        recent = history[-40:]
+        result['subsequent_guest_positions_by_question']={
+            key:[i for i,m in enumerate(recent[position:],position+1) if m.payload.get('role')=='user']
+            for key,position in positions.items() if key in ('travel_document_type','service_language','return_endpoint')}
         result['question_scope']=(
-            'My question labels, not guest facts. Check the actual reply and newer corrections. '
+            'Positions count from 1 in the visible message window. A later guest message might address another topic. '
+            'Only the actual guest words establish a condition, never my question or a short acknowledgment of another detail. '
             'If the guest skipped a question or left it undecided, work with what is known and give a useful detail instead of asking again. '
             'Missing labels do not prove a topic is new.')
     if unindexed:

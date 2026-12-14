@@ -65,7 +65,8 @@ def introduction_context(db, session_id):
         Record.kind=='presentation', Record.owner==session_id,
         Record.payload['kind'].as_string()=='quote')
         .order_by(Record.created_at.desc(),Record.id.desc()).limit(3))
-    seen = [{'product_id':q.payload.get('product_id'),'source_revision':q.payload.get('source_revision'),
+    seen = [{'product_id':q.payload.get('product_id'),'release_id':q.payload.get('release_id'),
+             'source_revision':q.payload.get('source_revision'),
              'query':q.payload.get('query'),'presentation_id':q.id} for q in quotes]
     displays = {'recent_quote_displays':seen,
                 'quote_history_scope':'Guest already saw these cards. A missing saved calculation does not mean the guest needs another card. Price again for a relevant change or request. Otherwise respond to the new detail.'} if seen else {}
