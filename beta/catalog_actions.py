@@ -32,8 +32,21 @@ class TimingProposal(Arguments):
     candidate_date: date
 
 
+class TransferAllowance(Arguments):
+    extra_days: int = Field(ge=0,le=730,strict=True,description='Extra calendar days outside the local itinerary, not hours. Zero requires evidence too.')
+    source_id: str = Field(min_length=1)
+    quote: str = Field(min_length=1,max_length=320,description='Exact guest statement of this allowance. Omit this leg when unknown.')
+
+
+class JourneyWindow(Arguments):
+    local_days: int = Field(strict=True,ge=1,le=730,description='Proposed length of the local itinerary, not a booking.')
+    before: TransferAllowance | None = None
+    after: TransferAllowance | None = None
+
+
 class CheckTiming(Arguments):
     proposals: list[TimingProposal] = Field(min_length=1, max_length=12)
+    journey: JourneyWindow | None = Field(None,description='For whole-trip duration, propose exactly two current events in order: outbound departure and return deadline. Unknown transfers stay absent.')
 
 
 class Search(Arguments):
@@ -340,7 +353,7 @@ class Followup(Arguments):
 
 
 CONTRACTS = {
-    'check_timing': (CheckTiming, 'Compare proposed exact event dates with current sourced trip.dates constraints. Save customer corrections first, then select the matching timing topic. Returns calendar compatibility and the original event meaning/place; it does not verify transport, inventory, a whole trip, or customer acceptance of an alternative. Unknown precision remains unknown. A finish date cannot establish compatibility with a departure window.'),
+    'check_timing': (CheckTiming, 'Save corrections first. Compare proposed dates against matching trip.dates topics. For a whole holiday include journey to calculate duration and possible local starts, preserving unknown connections. Calendar fit never verifies transport.'),
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
     'calculate_dates': (DateDifference, 'For an itinerary use start (local day one) and local_days (duration), then present the conditional local dates with calendar_source_id. For other arithmetic use start with end OR signed offset_days. Use ISO dates. A month alone belongs in quote.departure_window.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),

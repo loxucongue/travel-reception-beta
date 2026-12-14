@@ -64,7 +64,7 @@ def test_concern_and_receipts(env,setup):
         with pytest.raises(ValueError):
             save(m)
         db.rollback()
-    assert c.get(path).json()['tasks'][0]['status']=='checking'
+    assert c.get(path).json()['tasks'][0]['status']=='needs_review'
 
 
 def test_unlinked_consultation_needs_no_extra_round_or_fabricated_topic(env,setup):
@@ -119,10 +119,20 @@ def test_receipt_review_and_conflicts(env,setup):
     assert c.post(path,json={**data,'evidence':'別的內容'}).status_code==409
     def change(action,version=1,evidence=''):
         return c.post(path,json=dict(action=action,request_id=uid(),target=task['id'],revision=s.revision,version=version,evidence=evidence))
+    from beta.consultation import work_context
+    def progress():
+        with env[1]() as db:
+            return work_context(db,db.get(Record,sid))
+    assert progress()['unfinished_help'][0]['status']=='pending'
     assert change('claim').is_success
+    assert progress()['unfinished_help'][0]['status']=='claimed'
     assert change('checking').status_code==409
     assert change('done',2).status_code==409
-    assert change('done',2,'已在演练核实').json()['tasks'][0]['confirmed']
+    assert change('checking',2).is_success
+    assert progress()['unfinished_help'][0]['status']=='checking'
+    assert change('done',3,'已在演练核实').json()['tasks'][0]['confirmed']
+    assert not progress()['unfinished_help']
+    assert progress()['closed_help']==[dict(source_id=m.id,status='done')]
     assert change('claim',3).status_code==409
     assert client(env,'annotator').post(path,json=data).status_code==403
     assert client(env,'annotator').get(path).status_code==403

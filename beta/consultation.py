@@ -42,7 +42,9 @@ def question_change(db, session, trip, args, source):
         if prior:
             for task in rows(db,session.id,'deliverable'):
                 if task.payload.get('topic')==prior['topic'] and task.payload['status'] not in ('done','cancelled'):
-                    task.payload={**task.payload,'review_source':source.id,'status':'checking'}
+                    # A changed request needs review. Previous desk actions do not
+                    # attest to any work on the new terms.
+                    task.payload={**task.payload,'review_source':source.id,'status':'needs_review','last_event':None}
                     task.revision+=1
 
 
@@ -147,15 +149,40 @@ def prior_display(db,session,result):
                for product,media,dimensions in proposed)
 
 
+def work_receipt(db,session,item):
+    """Only an owned desk action can advance the reported work stage."""
+    task=item.payload
+    key=task.get('last_event')
+    event=db.get(Record,key) if key else None
+    if event and event.kind=='desk_event' and event.owner==session.id and event.payload.get('item_id')==item.id:
+        request=event.payload['request']
+        if (request.get('target')==item.id and request.get('actor')==task.get('owner_id')
+                and request.get('version')==item.revision-1):
+            step={'claim':'claimed','checking':'checking','done':'done','cancelled':'cancelled'}.get(request['action'])
+            if step and step==task['status']:
+                return step
+    return 'needs_review' if task.get('review_source') else 'pending'
+
+
 def work_context(db, session):
-    tasks=[{k:r.payload[k] for k in ('source_id','excerpt','channel','status')} for r in rows(db,session.id,'deliverable')
-           if r.payload['status'] not in ('done','cancelled')]
+    tasks=[]
+    closed=[]
+    for item in rows(db,session.id,'deliverable'):
+        status=work_receipt(db,session,item)
+        task=item.payload
+        if status in ('done','cancelled'):
+            closed.append(dict(source_id=task['source_id'],status=status))
+        else:
+            tasks.append(dict(source_id=task['source_id'],excerpt=task['excerpt'],
+                              channel=task['channel'],status=status))
     files=[{'event_id':r.payload['message_id'],'review':r.payload['review']} for r in rows(db,session.id,'guest_image')]
     # Empty evidence must be explicit. A guest may mention a photo that never
     # reached the channel, or a previous reply may have offered a check.
     result={'guest_attachments': files[:3],
             'image_review_pending': bool(session.payload.get('unreviewed_images')),
             'unfinished_help': tasks}
+    if closed:
+        result['closed_help']=closed[:3]
     displayed=[]
     visible=select(Record).where(Record.owner==session.id,Record.kind=='presentation',
         Record.payload['release_id'].as_string()==session.payload['release_id'],

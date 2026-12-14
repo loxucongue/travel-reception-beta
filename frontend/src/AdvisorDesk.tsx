@@ -3,7 +3,7 @@ import './advisorDesk.css';
 
 const label:Record<string,string>={
  open:'待答', partial:'部分已答', answered:'已答，待反馈', resolved:'客户确认解决', withdrawn:'客户撤回', corrected:'已更正',
- pending:'待核实', checking:'核实中', done:'演练完成', claimed:'已认领', cancelled:'已撤销', current_platform:'只在这里聊',
+ pending:'待核实', needs_review:'需求有更新，需复核', checking:'核实中', done:'演练完成', claimed:'已认领', cancelled:'已撤销', current_platform:'只在这里聊',
  alternate_channel:'偏好其他渠道', allowed:'同意', declined:'拒绝', undecided:'未定', provided:'收到待核', unusable:'不可用',
  customer_reports_added:'客户自报已加', not_provided:'未提供', contact:'联系资料', other:'其他图片', unreadable:'无法辨认',
  valid:'可用', invalid:'不可用', added:'已核实添加', here:'当前会话', external:'其他渠道', unknown:'未知',

@@ -101,7 +101,7 @@ class CatalogExecutor:
             if not trip or trip.kind!='trip':raise ValueError('Missing trip')
             # Session-dependent read: use current saved corrections, never a
             # prefetched result from an earlier turn or an untrusted caller.
-            result=check_timing(db,session,trip,args['proposals'])
+            result=check_timing(db,session,trip,args['proposals'],journey=args['journey'])
         elif name == 'quote':
             from beta.price_prerequisites import validate_acknowledgements
             from beta.party_composition import bind_quote_party

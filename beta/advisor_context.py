@@ -232,6 +232,19 @@ def consultation_options(focus, products, tools):
             'scope':'No complete receipt in this window. Inspection or pricing alone is not selection. '
                     'Check the guest request and introduction method before ending this turn. '
                     'present(kind=introduction, ids=[product_id]) shows the ordered material and allows a follow-up answer.'}
+        # Link a newly supplied headcount to the complete guest message. A tool
+        # lookup may have been initiated by the agent, not requested by the guest.
+        latest=next(iter(focus.get('customer_statements_newest_first',[])),None)
+        for claim in focus['current_guest'].get('guest_sources',[]):
+            if (latest and claim.get('field')=='party_size' and claim.get('state')=='known'
+                    and claim['guest_evidence']['event_id']==latest['event_id']):
+                focus['available_introductions']['party_context']={
+                    'read_whole_event':latest['event_id'],
+                    'party_words':claim['guest_evidence']['words'],
+                    'scope':'The headcount establishes neither a fare request nor a selection. '
+                            'If the guest chose this tour and supplied a party size, show the introduction '
+                            'once before a requested estimate. For price-only or comparison, answer that need.'}
+                break
 
 
 def separate_date_estimates(data):
@@ -272,7 +285,7 @@ def service_evidence(name, arguments, result, trip, focus):
         evidence['local_start_sources']=anchors
         if not anchors:
             evidence['presentation_gap']=LOCAL_START_GAP
-    if name in ('quote','calculate_dates') or (name=='update_trip' and arguments.get('field')=='dates'):
+    if name in ('quote','calculate_dates','check_timing') or (name=='update_trip' and arguments.get('field')=='dates'):
         bounds = []
         for claim in trip.get('dates', {}).values():
             value = claim.get('value')
@@ -291,6 +304,7 @@ def service_evidence(name, arguments, result, trip, focus):
                            'endpoint_in_excerpt':place if place and place in words else None})
         if bounds:
             evidence['return_constraints'] = bounds
+            evidence['connection_evidence'] = connection_evidence()
             evidence['scope'] = (
                 'A return constraint does not establish a local departure date. Check guest words for the endpoint, '
                 'including translations. With an open endpoint, give only local start and finish under the guest’s '
@@ -301,6 +315,13 @@ def service_evidence(name, arguments, result, trip, focus):
             'Questions I already asked, not confirmed answers. Use the range already available. '
             'If the guest left one open, answer their latest point without another request for it.')
     return evidence
+
+
+def connection_evidence():
+    return {'verified_by_calendar':False,
+            'unresolved_by_dates':['actual arrival at tour start','return connection','usable spare days'],
+            'answer_scope':'Give the conditional local end date. A connection needs separate transport '
+                           'evidence for the actual endpoint. This remains open even if there is a calendar gap.'}
 
 
 def guest_focus(data, config, mode):
@@ -346,6 +367,8 @@ def guest_focus(data, config, mode):
         'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
     progress={'guest_sources':evidence[:8],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
+    if any(row.get('event')=='return' for row in evidence):
+        progress['connection_evidence']=connection_evidence()
     questions=trip.get('pending_questions',[])
     delivery = delivery_progress(data)
     if delivery:
@@ -360,8 +383,11 @@ def guest_focus(data, config, mode):
             {'source_id':t['source_id'],'status':t.get('status','pending')}
             for t in data['unfinished_help'][:3]]
         progress['promise_scope']=(
-            'A pending promise is only a note of what I owe, not a check underway or confirmation by anyone. '
-            'Keep the open item for handoff. Mention it again only when relevant, with its actual status.')
+            'pending = my note only. needs_review = changed request, no fresh action. claimed = assigned only. '
+            'Only checking has a recorded start. No external submission, supplier reply or result follows from these. '
+            'Keep this for handoff. If asked, report only the evidenced step. Otherwise focus on the new message.')
+    if data.get('closed_help'):
+        progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
         progress['review_evidence'] = {
             'new_guest_message':False,
@@ -421,6 +447,10 @@ def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
     separate_date_estimates(data)
+    # Preserve the exact promise in the transcript and desk. Don't repeat
+    # future-tense promises as if they were current execution evidence.
+    for item in data.get('unfinished_help',[]):
+        item.pop('excerpt',None)
     # Rebuild from current claims on each pass, including after a correction.
     # The same calendar date may refer to multiple different events.
     dated = {topic: {k: claim[k] for k in ('state', 'value') if k in claim}
@@ -572,7 +602,7 @@ def progress(history, timed):
         recent = history[-40:]
         result['subsequent_guest_positions_by_question']={
             key:[i for i,m in enumerate(recent[position:],position+1) if m.payload.get('role')=='user']
-            for key,position in positions.items() if key in ('travel_document_type','service_language','return_endpoint')}
+            for key,position in positions.items()}
         result['question_scope']=(
             'Positions count from 1 in the visible message window. A later guest message might address another topic. '
             'Only the actual guest words establish a condition, never my question or a short acknowledgment of another detail. '
@@ -603,7 +633,17 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
             omitted.append(message.id)
         else:
             statements.append(entry);remaining-=len(entry['content'])
-    return {'progress':progress(history,timed),
+    current=progress(history,timed)
+    if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
+        # Link, never reinterpret, the guest's next move after an actual question.
+        recent={key:q['times_in_recent_history'] for key,q in current.get('already_asked',{}).items()
+                if q['later_guest_messages']==1}
+        if recent:
+            current['last_exchange']={
+                'asked_before_this_guest_message':recent,'guest_event':statements[0]['event_id'],
+                'scope':'Counts of my questions. Follow this guest message. If the guest moved to another '
+                        'topic, resolve it and finish there. A related need can stay open for later.'}
+    return {'progress':current,
         'customer_statements_newest_first':statements,
         'omitted_customer_event_ids':omitted,
         'older_customer_count':older_count,

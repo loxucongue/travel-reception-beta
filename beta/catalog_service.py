@@ -22,6 +22,28 @@ def query_words(text):
     return set(re.findall(r'[^\W_]+', text.casefold()))
 
 
+def route_lengths(candidates):
+    """Discovery pointers before pruning by words or page size, after visibility and hard filters."""
+    groups = {}
+    for item in candidates:
+        route = item['entity']
+        if route['kind'] != 'route':
+            continue
+        span = route['duration_days']
+        days = span.get('value')
+        key = days if span.get('state') == 'known' and type(days) is int and days > 0 else None
+        groups.setdefault(key, []).append(route['id'])
+    if not groups:
+        return {}
+    return {'local_duration_directory': {
+        'by_days': [{'days': days, 'count': len(groups[days]), 'example_ids': groups[days][:3]}
+                    for days in sorted(k for k in groups if k is not None)],
+        'unknown_count': len(groups.get(None, [])),
+        'scope': 'Visible routes after explicit filters, BEFORE word ranking exclusions and pagination. '
+                 'Read relevant IDs for service, language, dates and other conditions. Local days only. '
+                 'Unknown criteria can remain. This cannot establish a company minimum or a transport connection.'}}
+
+
 def grouped_facts(entity):
     grouped = {}
     for fact in entity['facts']:
@@ -191,11 +213,12 @@ class CatalogService:
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
         matches.sort(key=lambda x: (x['lexical_score'], x['preference_matches']), reverse=True)
         eligible_count=len(matches)
+        directory=route_lengths(matches)
         lexical_count=sum(bool(m['lexical_score']) for m in matches)
         if any(m['lexical_score'] for m in matches): matches = [m for m in matches if m['lexical_score']]
         outside_scope.sort(key=lambda x:x['lexical_score'],reverse=True)
         missing_words = words.difference(*(m['matched_query_words'] for m in matches[:limit]))
-        return {'status': 'success' if matches else 'insufficient_data', 'matches': matches[:limit],
+        return {'status': 'success' if matches else 'insufficient_data', **directory, 'matches': matches[:limit],
                 'query_scope':{'kinds':kinds,'destination_ids':destination_ids,
                     'matching_public_entries_excluded_by_scope':len(outside_scope),
                     'excluded_examples':outside_scope[:3],
