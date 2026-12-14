@@ -106,6 +106,19 @@ function review(){
  });
  if(t().real)rs.append(el('p','foot','沿用历史客户发言。客户后来的回复针对旧对话，不能据此认定新回复产生了转化。'))
 }
+function compareVersion(k){
+ const current=v(),target=t().versions[k],turn=current.turns[active-1];
+ // Only align matching guest inputs. Timed follow-ups and original platform
+ // messages have independent timelines; a shared ordinal would be misleading.
+ let match=-1;
+ if(turn?.guest&&!current.old&&!target.old){
+  const ordinal=current.turns.slice(0,active).filter(r=>r.guest).length;
+  let index=0;
+  match=target.turns.findIndex(r=>r.guest&&++index===ordinal&&r.guest===turn.guest);
+ }
+ choose(focusId,k);
+ if(match>=0)jump(match+1)
+}
 function choose(i,k){
  hide();focusId=i;ver=k;active=0;list();review();$('#title').textContent=t().name;
  atJump=null;const count=v().turns.filter(r=>r.guest||r.who==='guest').length;
@@ -114,9 +127,9 @@ function choose(i,k){
  t().versions.forEach((r,j)=>{
   if(j>=2 && !r.old && t().versions.length>3){
    more.add(new Option(r.label,j,false,k===j));if(k===j)more.className='chosen'
-  }else tab.append(btn(r.label,k===j?'chosen':'',()=>choose(i,j)));
+  }else tab.append(btn(r.label,k===j?'chosen':'',()=>compareVersion(j)));
  });
- if(more.options.length>1){tab.append(more);more.onchange=()=>{if(more.value!=='')choose(i,Number(more.value));else choose(i,0)}}
+ if(more.options.length>1){tab.append(more);more.onchange=()=>compareVersion(Number(more.value))}
  tab.hidden=t().versions.length===1;tab.style.display=tab.hidden?'none':'flex';
  const thread=el('div','thread');let last='';
  v().turns.forEach((row,idx)=>{

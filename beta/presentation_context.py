@@ -240,6 +240,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             from beta.source_reply import calendar_text, simplified
             view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
             view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            if result.get('operation')=='local_itinerary':
+                view['reply_contract']='Use presentation_arguments for a local date answer even on corrections. No free-text additions to a local span. Optional asked_for=["return_endpoint"] renders the endpoint question for you.'
         return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
             'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days','local_days')

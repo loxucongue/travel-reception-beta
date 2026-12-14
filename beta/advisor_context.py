@@ -59,7 +59,7 @@ def _product_view(product, presentation_enabled=True):
     return product
 
 
-def _conditions_view(product):
+def _conditions_view(product, *, essentials=False):
     """Keep whole topics, including conflicting records and their dependencies."""
     facts = product.get('facts', [])
     keys = {'service', 'reference_scope', 'product_scope', 'arrival_departure',
@@ -68,6 +68,9 @@ def _conditions_view(product):
             'price_scope', 'price_status', 'price_availability', 'service_options',
             'age', 'service_scope', 'scope', 'itinerary_precision', 'traveler_eligibility',
             'planning_scope', 'source_service_scope', 'accommodation_spec'}
+    if essentials:
+        keys={'reference_scope','product_scope','departure_schedule','departure_reference',
+              'arrival_departure','group_terms','service_scope','service','scope','traveler_eligibility'}
     pending = {f['id'] for f in facts if f['key'] in keys}
     keep = set()
     while pending:
@@ -79,10 +82,41 @@ def _conditions_view(product):
                            *sorted({f['key'] for f in facts if f['id'] not in keep})]}
 
 
+def attach_itinerary_anchors(product, schedule):
+    """Pair each computed span with its original label or operating fact."""
+    from beta.operating_dates import reference_departures, ReferenceDepartureSchedule
+    sequence=schedule.get('overnight_sequence',{})
+    if sequence.get('status'):
+        product['overnight_sequence']=deepcopy(sequence)
+        if sequence.get('status')=='success':
+            nights=schedule['days'][:-1]
+            product['overnight_sequence']['documented_night_count']=len(nights)
+            product['overnight_sequence']['night_labels']=[
+                [day['day'],day['module_id'],day['overnight']['value']] for day in nights]
+        for group in product['overnight_sequence'].get('consecutive_reference_stays',[]):
+            days=schedule['days'][group['first_night']-1:group['last_night']]
+            group['reference_label']=days[0]['overnight']['value']
+            group['source_modules']=[day['module_id'] for day in days]
+    duration=product.get('duration_days') or {}
+    schedules=[f for f in product.get('facts',[]) if f['key']=='departure_schedule']
+    if duration.get('state')!='known' or len(schedules)!=1:
+        return
+    spec=ReferenceDepartureSchedule.model_validate(schedules[0]['value'])
+    if not spec.weekdays or (spec.end-spec.start).days>62:
+        return  # Long seasons need a customer window through read_catalog.
+    spans=reference_departures(schedules,dict(start=spec.start,end=spec.end),duration['value'])
+    records=spans['records'][0]['matching_reference_dates']
+    if records and all('local_itinerary_last_day' in r for r in records):
+        product['reference_start_to_local_end']={
+            'source':schedules[0]['id'],
+            'dates':{r['date']:r['local_itinerary_last_day'] for r in records},
+            'scope':'Reference local dates only. Use exact pairs, never infer return travel, inventory or conditions.'}
+
+
 def _service_view(product):
     # Retain *all* qualifications for each retained value. If even the complete
     # condition set won't fit, expose just the itinerary boundary and reload.
-    view = {k: v for k, v in product.items() if k not in ('facts', 'financial_terms', 'charge_coverage')}
+    view = {k: v for k, v in product.items() if k not in ('facts', 'financial_terms', 'charge_coverage','reference_start_to_local_end')}
     view['not_loaded'] = [*view['not_loaded'], 'facts', 'financial_terms']
     return view
 
@@ -159,8 +193,7 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             'applicable_rules', 'financial_terms', 'available_introductions',
             'available_dimensions', 'availability') if k in item}
         schedule = item.get('itinerary', {})
-        if schedule.get('overnight_sequence',{}).get('status'):
-            product['overnight_sequence'] = schedule['overnight_sequence']
+        attach_itinerary_anchors(product,schedule)
         product['relationships'] = relationships
         product['not_loaded'] = ['itinerary', 'materials']
         product['reload'] = reload
@@ -169,6 +202,9 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining or 'previous_price_lookup_only_not_selected' in relationships:
             product = _conditions_view(product)
+            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
+        if size > remaining:
+            product = _conditions_view(product,essentials=True)
             size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining:
             product = _service_view(product)
@@ -373,7 +409,7 @@ def calendar_options(view, service, focus, enabled):
         return {}
     missing_start=bool(service.get('presentation_gap'))
     open_return=bool(service.get('open_connection'))
-    if not (missing_start or open_return):
+    if not (missing_start or open_return or view.get('operation')=='local_itinerary'):
         return {}
     asked=focus['progress'].get('already_asked',{})
     data={'scope':'A tentative date supplied to a calculator is not a confirmed connection. '
@@ -383,6 +419,13 @@ def calendar_options(view, service, focus, enabled):
         data['next_step']='If the guest gave an arrival estimate, record their own words as inferred and recalculate. Otherwise clarify the missing leg.'
     elif view.get('presentation_arguments'):
         data['conditional_calendar_reply']=view['presentation_arguments']
+    if view.get('operation')=='local_itinerary' and not missing_start and view.get('presentation_arguments'):
+        # Let the advisor decide whether a clarification is useful. In a local
+        # span, the question must share the same scope as the calculation.
+        data['scope']='For this local date answer choose one complete present action. It already explains the uncertainty. Use consultation for a different question.'
+        if open_return and 'return_endpoint' not in asked:
+            data['ask_endpoint_instead']={**view['presentation_arguments'],'asked_for':['return_endpoint']}
+        return data
     if open_return and 'return_endpoint' not in asked:
         data['clarification']={'asked_for':['return_endpoint'],
             'examples':['您說最晚回，是指那天離開當地，還是要在那天前到家呢？',
@@ -532,6 +575,8 @@ def prepare_advisor_context(snapshot, mode, context):
     # future-tense promises as if they were current execution evidence.
     for item in data.get('unfinished_help',[]):
         item.pop('excerpt',None)
+        if item.get('status')=='pending':
+            item['verified_progress']='Promise recorded only. No work receipt. Acknowledge pauses briefly; mention this again only to answer a status question.'
     # Rebuild from current claims on each pass, including after a correction.
     # The same calendar date may refer to multiple different events.
     dated = {topic: {k: claim[k] for k in ('state', 'value') if k in claim}
@@ -564,6 +609,16 @@ def prepare_advisor_context(snapshot, mode, context):
                      'If several routes are possible, clarify the variant. Discussion is not selection.'}
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
+    if (prepared['products'] and retrieved.get('release_digest')==snapshot['digest']
+            and data.get('conversation_focus',{}).get('progress',{}).get('trigger')=='guest_message'):
+        # Old search hits are discovery pointers, not facts about the current
+        # route. Keep every ID available for a fresh read, including other routes.
+        for old in retrieved.get('sources',[]):
+            if old.get('tool')=='search_catalog' and old.get('source_call_id') and old.get('result',{}).get('matches'):
+                old['result'] = {'previous_candidates':[
+                    {k:match['entity'][k] for k in ('id','kind','names') if k in match['entity']}
+                    for match in old['result']['matches'] if match.get('entity')],
+                    'scope':'Previous lookup only. Inspect the relevant ID to use it.'}
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
         party = data.get('trip', {}).get('party_size') or {}
         for product in prepared['products']:

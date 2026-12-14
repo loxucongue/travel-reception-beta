@@ -76,7 +76,8 @@ def record_reply(db, session, args, receipt_id):
         body=receipt.payload.get('content','')
         clause=(args.get('follow_up') or args.get('invitation') if args.get('kind')=='reply'
                 else args.get('customer_message'))
-        if clause and clause.strip() and clause in body:
+        generated=receipt.payload.get('source_receipt',{}).get('calendar_question')
+        if (generated and asked==[generated]) or (clause and clause.strip() and clause in body):
             receipt.payload={**receipt.payload,'asked_for':asked}
     if topic:
         trip = db.scalar(select(Record).where(Record.id==session.payload['trip_id']).with_for_update())

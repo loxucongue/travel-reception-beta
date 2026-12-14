@@ -149,6 +149,24 @@ def test_local_calendar_message_uses_exact_preview_and_tracks_changes(context):
     assert execute(context,'present',args,'stale-interval')['reason']=='calendar_context_changed'
 
 
+def test_local_dates_have_one_bound_question_and_no_unverified_extra_claim(context):
+    record_local_event(context)
+    context[1]['config']['tools'].append('calculate_dates')
+    execute(context,'calculate_dates',dict(start='2027-01-07',local_days=5),'math')
+    base=dict(kind='reply',calendar_source_id='math',display_language='en')
+    for key,extra in [('a',dict(follow_up='Plenty of time. Another day?')),
+                      ('b',dict(asked_for=['duration'])),('c',dict(invitation='Contact me.'))]:
+        assert execute(context,'present',{**base,**extra},key)['status']=='not_applicable'
+    action=dict(base,asked_for=['return_endpoint'])
+    receipt=execute(context,'present',action,'bound')
+    assert receipt==execute(context,'present',action,'bound')
+    with context[0]() as db:
+        msg=db.get(Record,receipt['message_id']).payload
+        assert msg['asked_for']==['return_endpoint']
+        assert msg['source_receipt']['calendar_question']=='return_endpoint'
+        assert '2027-01-11' in msg['content'] and msg['content'].count('?')==1
+
+
 def test_forward_shift_uses_same_receipt_as_end_date(context):
     context[1]['config']['tools'].append('calculate_dates')
     result=execute(context,'calculate_dates',{'start':'2027-01-07','offset_days':7},'shift')

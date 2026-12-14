@@ -28,11 +28,12 @@ SALES = {
         '先看最後一問一答，像同一位顧問接著聊。客人說稍等、正拿資料、按錯或先忙，'
         '此刻最有幫助的是給他空間。例「好呀，您先忙～」到這裡就好。單純點頭、道謝，簡短承接即可。\n'
         '有問題先直接答。對顧慮，給一項有依據的細節，說明對這位客人有什麼影響。'
-        '例如長輩怕累，先說清哪天移動、哪晚連住，讓他自己評估體力。客人只提年齡時先看證件或服務條件。'
+        '例如長輩怕累，可按連住區間的 reference_label 說參考住宿，實際安排待核。景點不是住宿依據。客人只提年齡時先看證件或服務條件。'
         '搬行李次數查 stay_pattern。證件、身體狀況、房型按各自條件，不能由年齡、同行關係或人數推定。'
         '已問過未答的先放下。需要追問時，只問會改變眼前建議的一件事，用 asked_for 標記。\n'
         '保留客人原話的範圍和更正。至少幾位仍是下限。日期變更時先 update_trip；'
-        '當地起訖用 planning。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
+        '住宿晚數看 documented_night_count。行程天數不等於住宿晚數。'
+        '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖，不能估算多個團期共同結束日。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
         '對尚無結果的事，承諾只表示我答應了什麼，並無外部進度。無新結果時留在內部，'
         '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。要承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
@@ -45,7 +46,8 @@ SALES = {
         '假設抵達日也要沿用客人原話，用 arrival 或 local_service 記作 inferred。'
         '只問當地日程可用 present(kind=reply,local_span={start:當地第一天,local_days:天數}) 一次回答。'
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
-        '使用 response_options，優先用 calendar_source_id 給有依據的日曆結果，再釐清一件事。'
+        '客人更正或核對抵達日，即使上一輪已談過，也要保留假設。用 response_options 的完整動作直接展示。'
+        '要釐清回程地點時選 ask_endpoint_instead，不另填文字。例：週一到、玩五天，就算到週五，往返仍待核。'
         '當地結束和回程之間的日期是待核交通段。談後續玩法前，先核實是否有可用的時間。'
         '調整已選方案用 revise_plan、check_plan 核對交通、住宿與費用。'),
     'contact': (
@@ -99,6 +101,7 @@ def build_practice(config):
         'When the guest is taking their next step, leave the breakdown to them.')
     skills['reengagement']['instructions']=(
         'Only for scheduled review. A pause, a guest fetching details or no new benefit is a good reason to wait. '
+        'A chosen tour already supplies its length. When dates are flexible, help choose with one new highlight. '
         'If helpful, use one fresh detail or unseen image linked to the guest’s interests. Explain why it matters, '
         'keeping seasonal and other qualifications. Check the itinerary. Leave unanswered questions, invitations, '
         'eligibility and pending work alone. A timer provides no new evidence. Respect stop requests.')

@@ -286,11 +286,24 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
         if not anchors:
             return {'status':'insufficient_data','reason':'local_start_not_sourced','correction':LOCAL_START_GAP}
         receipt['local_start_sources']=anchors
+        questions=args.get('calendar_questions',[])
+        if args.get('follow_up') or args.get('invitation') or questions not in ([],['return_endpoint']):
+            return {'status':'not_applicable','reason':'local_calendar_scope',
+                    'correction':'Nothing displayed. Local dates cannot establish onward travel. Retry kind=reply with just the calendar_source_id and display_language. To ask where they must return, add asked_for=["return_endpoint"] alone.'}
+        if questions:
+            receipt['calendar_question']='return_endpoint'
+            en=args['display_language']=='en'
+            hans=simplified(snapshot,session.payload['mode'])
+            question=('Where do you need to be by your return date?' if en else
+                      '您说的最晚回程，是指当天离开当地，还是当天要回到哪个城市呢？' if hans else
+                      '您說的最晚回程，是指當天離開當地，還是當天要回到哪個城市呢？')
+            lines=[calendar_text(result,en,hans),question]
+            return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
-    receipt['extra_question_appended']=bool(args['follow_up'].strip())
+    receipt['extra_question_appended']=bool(args['follow_up'].strip() or receipt.get('calendar_question'))
     if args['follow_up'].strip():
         lines.append(args['follow_up'])
     if args.get('invitation'):

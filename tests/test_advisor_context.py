@@ -84,6 +84,48 @@ def test_conflicting_facts_kept_together():
     assert len(facts)==2
 
 
+def test_anchored_reference_dates_and_nights_stay_with_the_right_source():
+    from beta.catalog_service import overnight_sequence
+    from beta.advisor_context import attach_itinerary_anchors, _service_view
+    facts=[dict(key='departure_schedule',id='ref',evidence=[],
+                value=dict(start='2027-03-20',end='2027-04-10',weekdays=[5]))]
+    product=dict(duration_days=dict(state='known',value=11),facts=facts,not_loaded=[])
+    names=['A','B','A','C','C','C','D','E','D','C',None]
+    days=[dict(day=n,module_id=f'd{n}',overnight=dict(state='known' if name else 'unknown',value=name))
+          for n,name in enumerate(names,1)]
+    schedule=dict(days=days,overnight_sequence=overnight_sequence(days,11))
+    before=deepcopy(schedule)
+    attach_itinerary_anchors(product,schedule)
+    assert schedule==before
+    span,=product['overnight_sequence']['consecutive_reference_stays']
+    assert product['overnight_sequence']['documented_night_count']==10
+    assert product['overnight_sequence']['night_labels'][1]==[2,'d2','B']
+    assert span['reference_label']=='C' and span['source_modules']==['d4','d5','d6']
+    dates=product['reference_start_to_local_end']
+    assert dates['source']=='ref' and dates['dates']=={
+        '2027-03-20':'2027-03-30','2027-03-27':'2027-04-06',
+        '2027-04-03':'2027-04-13','2027-04-10':'2027-04-20'}
+    assert 'reference_start_to_local_end' not in _service_view(product)
+    for alternatives in ([],facts*2,[dict(facts[0],value=dict(facts[0]['value'],weekdays=None))]):
+        projected=dict(duration_days=product['duration_days'],facts=alternatives)
+        attach_itinerary_anchors(projected,{})
+        assert 'reference_start_to_local_end' not in projected
+
+
+def test_search_index_drops_unrelated_copy_only_for_current_route():
+    snap=snapshot()
+    source=dict(source_call_id='old',tool='search_catalog',
+                result=dict(matches=[dict(entity=dict(kind='route',id='alt',names={'zh':'另一条'},summary='OLD COPY'))]))
+    context=dict(trip=dict(discussing_routes=['route']),retrieved_evidence=dict(
+        release_digest=snap['digest'],sources=[source]),conversation_focus=dict(progress=dict(trigger='guest_message')))
+    view=prepare_advisor_context(snap,'sales',context)
+    result=view['retrieved_evidence']['sources'][0]['result']
+    assert result['previous_candidates'][0]['id']=='alt' and 'OLD COPY' not in str(result)
+    assert 'OLD COPY' in str(source)
+    context['trip']={}
+    assert 'OLD COPY' in str(prepare_advisor_context(snap,'sales',context))
+
+
 @pytest.mark.parametrize('change',['internal','expired','other_mode','retired'])
 def test_fact_visibility_matches_customer_read(change):
     snap=snapshot('HIDDEN-MARKER'); fact=snap['catalog']['entities'][0]['facts'][0]
