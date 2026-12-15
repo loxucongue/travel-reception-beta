@@ -93,6 +93,20 @@ def system_context(snapshot, mode, context):
     return methods,data
 
 
+def followup_language(history):
+    """Point at the last guest exchange. Never infer language from market, attachment or a timer."""
+    last_guest=next((row for row in reversed(history) if row.payload.get('role')=='user'),None)
+    data={'guest_event_id':last_guest.id if last_guest else None,
+          'scope':'Continue in the last guest’s requested or conversational language, including free text. '
+                  'Use the exchange itself over a previous rendering, map or source language.'}
+    if last_guest and history[-1].payload.get('role')=='assistant':
+        last=history[-1].payload
+        lang=(last.get('source_receipt') or {}).get('display_language') or last.get('rendered_language')
+        if lang in ('en','zh'):
+            data['previous_rendered_reply']=lang
+    return data
+
+
 def model_input(snapshot, mode, runtime_context):
     methods,data=system_context(snapshot,mode,runtime_context)
     focus=data.pop('conversation_focus',None)
@@ -277,14 +291,14 @@ async def reception(sessions, job_id, provider_factory=Provider):
             messages.append({'role':'user','content':json.dumps({
                 'origin':'system_scheduler', 'event':'followup_due',
                 'task_id':job.id, 'purpose':job.payload['purpose'],
-                'customer_message':False,
+                'customer_message':False, 'conversation_language':followup_language(history),
                 'instruction':'Check open concerns, what was shown and what is new. Offer a useful missing distinction, relevant unseen material or a helpful next step; wait if nothing new. Never infer a concern from silence or send just to solicit contact. This event is not customer speech, consent or a source of customer needs.'
             },ensure_ascii=False)})
         if supplement:
             runtime_context['advisor_collaboration']={'control':'AI remains responsible','advisor_message_id':job.payload['advisor_message_id'],
                 'scope':'An authenticated advisor supplemented this conversation. Continue useful unfinished work using existing display records, or wait if the advisor already answered sufficiently. Do not repeat answered parts. Advisor speech is communication evidence, not customer consent or authority to overwrite product facts.'}
             messages.append({'role':'user','content':json.dumps({'origin':'authenticated_operator','event':'advisor_supplement',
-                'customer_message':False,'advisor_message_id':job.payload['advisor_message_id'],
+                'customer_message':False, 'conversation_language':followup_language(history),'advisor_message_id':job.payload['advisor_message_id'],
                 'instruction':'Evaluate the remaining useful work after the advisor supplement. You may wait if nothing remains. This event is not customer speech or consent.'},ensure_ascii=False)})
     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)

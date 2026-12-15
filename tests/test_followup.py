@@ -29,6 +29,7 @@ def test_followup_can_wait_without_committing_message(tmp_path):
             assert messages[-1]['role']=='user'
             assert event['origin']=='system_scheduler' and event['customer_message'] is False
             assert event['task_id']==jid
+            assert event['conversation_language']['guest_event_id']
             assert '我再考虑一下' in messages[-2]['content']
             yield {'type':'tool','id':'w','name':'wait','arguments':'{"reason":"近期已邀请，无新资料"}'}
     asyncio.run(reception(s,jid,Fake))
@@ -109,3 +110,21 @@ def test_followup_response_links_its_exact_decision_boundary(tmp_path):
         assert case['turns']==[]
         assert case['fixture']['events'][0]['business_time']=='2026-11-29T15:07:00+08:00'
         assert len(case['fixture']['history'])==2
+
+
+def test_followup_language_is_a_conversational_hint_never_a_market_or_map():
+    from types import SimpleNamespace
+    from beta.catalog_runtime import followup_language
+    def row(role, event, **payload):
+        return SimpleNamespace(id=event,payload=dict(role=role,**payload))
+    history=[row('user','request'),row('assistant','status',action='work_status',rendered_language='en')]
+    hint=followup_language(history)
+    assert hint['guest_event_id']=='request' and hint['previous_rendered_reply']=='en'
+    history.append(row('user','change'))
+    assert 'previous_rendered_reply' not in followup_language(history)
+    history.append(row('assistant','map',display_language='en'))
+    assert 'previous_rendered_reply' not in followup_language(history)
+    history.append(row('assistant','quote',source_receipt={'display_language':'zh'}))
+    assert followup_language(history)['previous_rendered_reply']=='zh'
+    assert followup_language(history)['guest_event_id']=='change'
+    assert followup_language([])['guest_event_id'] is None

@@ -294,7 +294,7 @@ class CatalogExecutor:
                 content,receipt=rendered
                 message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
                     release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
-                    completion_scope='ordinary',action='work_status',work_receipt=receipt),owner=session.id)
+                    completion_scope='ordinary',action='work_status',work_receipt=receipt,rendered_language=args['display_language']),owner=session.id)
                 return dict(status='success',turn_complete=True,message_id=message.id,
                             work_receipt=receipt,delivery_confirmed=False)
             if args['kind']!='reply':

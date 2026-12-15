@@ -87,7 +87,7 @@ def report(stage):
             versions.sort(key=lambda entry: ['bad','warn','good'].index(entry['status']))
         else:
             versions[0]['label'] = '修正复测' if stage=='repair' else '本轮'
-        for earlier in (['risk','sales','pair'] if stage=='repair' else ['sales','pair']):
+        for earlier in (['repair','risk'] if stage=='language' else ['risk','sales','pair'] if stage=='repair' else ['sales','pair']):
             file=f'trial/D/{cid}-B-1.json'
             target=ROOT/earlier
             if target==path or not (target/file).exists():
@@ -97,7 +97,7 @@ def report(stage):
             else:
                 _,status,summary,details=load(target/'notes.json')[f'{cid}-B-1']
                 note=dict(status=status,summary=summary,notes=details)
-            versions.append(dict(file='../'+earlier+'/'+file,label={'risk':'第三批','sales':'第二批','pair':'首批'}[earlier],**note))
+            versions.append(dict(file='../'+earlier+'/'+file,label={'repair':'修正复测','risk':'第三批','sales':'第二批','pair':'首批'}[earlier],**note))
         if c.get('simulated_fields'):
             for view in versions:
                 view['summary'] += ' 末轮号码为测试占位，不能据此判断转化。'
@@ -114,5 +114,5 @@ def report(stage):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('stage',choices=['sales','risk','repair','accept'])
+    cli.add_argument('stage',choices=['sales','risk','repair','language','accept'])
     report(cli.parse_args().stage)
