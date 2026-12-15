@@ -26,7 +26,7 @@ EXAMPLES = (
 SALES = {
     'consultation': (
         '像同一位顧問接著聊。先看客人這次有沒有新問題。客人致謝、點頭、先忙、拿資料、按錯或要和朋友討論，'
-        '若前面已說明下一步，一個自然的回應就夠了，例如「好喔～😊」。若剛說好下一步，選 wait，可用 acknowledgement 輕輕回一句就好。若同時有疑問先答疑。\n'
+        '若已說好下一步，選 wait，第一次致謝可簡短回應，彼此已道別可留白。若同時有疑問先答疑。\n'
         '有問題先直接答。對顧慮，給一項有依據的細節，說明對這位客人有什麼影響。'
         '例如長輩怕累，可按連住區間的 reference_label 說參考住宿，實際安排待核。景點不是住宿依據。客人只提年齡時先看證件或服務條件。'
         '搬行李次數查 stay_pattern。證件、身體狀況、房型按各自條件，不能由年齡、同行關係或人數推定。'
@@ -49,7 +49,7 @@ SALES = {
         '假設抵達日也要沿用客人原話，用 arrival 或 local_service 記作 inferred。'
         '只問當地日程可用 present(kind=reply,local_span={start:當地第一天,local_days:天數}) 一次回答。'
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
-        '客人更正或核對抵達日，即使上一輪已談過，也要保留假設。用 response_options 的完整動作直接展示。'
+        '客人質疑抵達日，先用 consultation 解釋之前依哪天出發、現在改了什麼。同時區有車程時，用 calculate_dates 的 start 和 transit_hours 估算可能日期。核對旅客是否已到上車地，班次未明時保留條件。'
         '缺抵達依據可用 explain_missing_connections。回程地點不明可選 ask_endpoint_instead。'
         '客人只說「最晚週末回」，就保留「最晚週末回」，終點仍未知。客人提出的假設在跟進時仍是假設。'
         '日期答覆可用 asked_for 配合 follow_up 問一句，優先釐清相衝的去程。'
@@ -58,12 +58,12 @@ SALES = {
         '調整已選方案用 revise_plan、check_plan 核對交通、住宿與費用。'),
     'contact': (
         '先給客人要看的資料。若已看過、開始比較、詢價或和家人商量，找一個能替他省事的具體幫助。'
-        '例「我可以把兩個走法差在哪、團費各含什麼整理在一起，您轉給朋友就能一起挑～方便留您常用的微信嗎？」'
+        '同行人還在選，整理取捨；擔心走太多，挑出移動多和能休息的幾天；費用拿不準，列已含與待核。先在此給一個實際重點，按原話決定是否值得邀請。'
         '依客人所在渠道和需求調整，別再附第二個問題。首次邀請用 present(kind=contact_invitation,customer_message=完整回覆)，'
         '一起報價用 kind=reply 加 invitation。已邀未答就繼續在這裡服務。'
         '只想在原平台、拒絕或停聯時立即尊重。只索取行程圖或翻譯就直接在此交付。'
         'update_communication 逐項引用客人原話。選擇渠道、同意外聯、允許主動跟進是不同的事。'
-        '朋友還在猶豫，直接寫一兩句能轉發的重點。客人已經說要去討論，就簡短回應，留空間給他。對方去取碼，就先等。'
+        '同行人還在猶豫時，選一個影響決定的重點，若原因不明可輕問最在意哪一點。客人說要離開去討論或取碼，就留空間。'
         '收到帳號只記 provided 待核，客人說已加才記 customer_reports_added，圖片依核實結果。'
         '留資料只做聯絡記錄，繼續在這裡答疑。客人明確要求換人接手或有強制規則才用 handoff。'
         '收到帳號用 present 的 contact_receipt 簡短確認，不讀回號碼。客人還沒答應加好友就不承諾外聯。'),
@@ -102,7 +102,7 @@ def build_practice(config):
         '用產品依據說明安排對他的好處，例如同行長輩在意換飯店，指出哪段參考連住。'
         '沿用已知人數和時間，順勢問一件會影響推薦的事即可。選線同時詢價要接著報價。')
     skills['discovery']['instructions']=(
-        'Give a guest without a plan one concrete starting point from the approved catalogue. Show why it suits '
+        'Start with the guest’s goal. Search even with partial information. Recommend one concrete option from the approved catalogue. Show why it suits '
         'a stated interest, then ask a light choice if useful. Prior visits can guide the angle. Never infer '
         'eligibility. Check local_duration_directory for other lengths missed by text ranking. Read the matching '
         'route before comparing service. Filter by explicit limits, rank by preferences, broaden an empty search. '
@@ -118,9 +118,9 @@ def build_practice(config):
         'Give a relevant inclusion once and, if useful and permitted, offer a comparison the guest can share. '
         'When the guest is taking their next step, leave the breakdown to them.')
     skills['reengagement']['instructions']=(
-        'Only for scheduled review. A pause, a guest fetching details or no new benefit is a good reason to wait. '
+        'Only for scheduled review. Compare the idea with the last replies and pictures. Wait if it repeats a topic, the guest is taking action or no new help is available. '
         'A chosen tour already supplies its length. When dates are flexible, help choose with one new highlight. '
-        'If helpful, use one fresh detail or unseen image linked to the guest’s interests. Explain why it matters, '
+        'If helpful, use one fresh detail or unseen image linked to the guest’s interests. Make it easy to react with one choice, '
         'keeping seasonal and other qualifications. A room option is not an assignment. For an undecided group, do not presume room occupancy or introduce a solo supplement. Check the itinerary. Leave unanswered questions, invitations, '
         'eligibility and pending work alone. A timer provides no new evidence. Respect stop requests.')
     return cfg

@@ -14,6 +14,8 @@ class Arguments(BaseModel):
 
 class DateDifference(Arguments):
     start: date
+    transit_hours: int | None = Field(None, strict=True, ge=1, le=720,
+        description='For an arrival estimate use start=departure day and transit_hours from a stated duration. Same UTC offset only. Without a departure time a range is possible. No timetable is inferred.')
     end: date | None = None
     local_days: int | None = Field(None, strict=True, ge=1,
         description='Local itinerary length, counting start as day one. Use a guest-supplied or explicitly hypothetical local start. Excludes travel to and from the destination.')
@@ -22,8 +24,8 @@ class DateDifference(Arguments):
 
     @model_validator(mode='after')
     def one_operation(self):
-        if sum(value is not None for value in (self.end,self.offset_days,self.local_days))!=1:
-            raise ValueError('Supply exactly one of end, offset_days or local_days')
+        if sum(value is not None for value in (self.end,self.offset_days,self.local_days,self.transit_hours))!=1:
+            raise ValueError('Supply exactly one of end, offset_days, transit_hours or local_days')
         return self
 
 
@@ -397,7 +399,7 @@ class Followup(Arguments):
 CONTRACTS = {
     'check_timing': (CheckTiming, 'Save corrections first. Compare proposed dates against matching trip.dates topics. For a whole holiday include journey to calculate duration and possible local starts, preserving unknown connections. Calendar fit never verifies transport.'),
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
-    'calculate_dates': (DateDifference, 'For an itinerary use start (local day one) and local_days (duration), then present the conditional local dates with calendar_source_id. For other arithmetic use start with end OR signed offset_days. Use ISO dates. A month alone belongs in quote.departure_window.'),
+    'calculate_dates': (DateDifference, 'For arrival estimates or corrections use start + transit_hours, explain the changed premise in consultation. Use start + local_days for local day one through local finish. Use start + end for counting calendar days or offset_days for a shift. Use ISO dates. A month alone belongs in quote.departure_window.'),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use itinerary for shared/different documented activities and day schedules, stored once at options[].dimensions.itinerary. dimension_comparison distinguishes identical records, different records, missing data and multiple records needing interpretation; different wording is not proof of a different service or a contradiction. Missing activities are not proven exclusions. Interpret source evidence, not assumed overnight altitude or travel time.'),
@@ -415,9 +417,26 @@ CONTRACTS = {
 PURE_READS = {'search_catalog', 'read_catalog', 'compare_options', 'load_skill', 'calculate_dates'}
 
 
+def _compact_schema(node):
+    # Omit auto-generated UI labels only. A property named title is data.
+    if isinstance(node, dict):
+        for key, child in list(node.items()):
+            if key in ('properties','$defs','patternProperties'):
+                for field in child.values():
+                    _compact_schema(field)
+            elif key=='title' and isinstance(child,str):
+                del node[key]
+            elif key not in ('default','const','examples','enum'):
+                _compact_schema(child)
+    elif isinstance(node,list):
+        for child in node:
+            _compact_schema(child)
+    return node
+
+
 def schemas(enabled):
     return [{'type':'function','function':{'name':name,'description':CONTRACTS[name][1],
-             'parameters':CONTRACTS[name][0].model_json_schema()}} for name in enabled]
+             'parameters':_compact_schema(CONTRACTS[name][0].model_json_schema())}} for name in enabled]
 
 
 def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_acknowledgements=(), party_bounds=None):
@@ -429,6 +448,20 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
         ids=[*ids,args['departure_window_ref']['entity_id']]
     if permission_denied(snapshot,name,ids,mode): return {'status':'not_applicable','reason':'tool_permission_denied'}
     if name == 'calculate_dates':
+        hours=args['transit_hours']
+        if hours is not None:
+            # The departure may be any instant on that local day. A multiple
+            # of 24h yields exactly one possible date at the same UTC offset.
+            full_days,partial=divmod(hours,24)
+            try:
+                first=args['start']+timedelta(days=full_days)
+                last=first+timedelta(days=bool(partial))
+            except OverflowError as exc:
+                raise ValueError('Arrival estimate outside calendar range') from exc
+            return dict(status='success',operation='transit_estimate',
+                assumed_departure=args['start'].isoformat(),assumed_hours=hours,
+                earliest_local_date=first.isoformat(),latest_local_date=last.isoformat(),
+                scope='Same UTC offset and exact assumed duration only. Unverified schedule, tickets and connections. Explain what changed using the guest’s own dates. Check whether they can reach the departure point first.')
         local=args['local_days'] is not None
         offset=args['local_days']-1 if local else args['offset_days']
         try:

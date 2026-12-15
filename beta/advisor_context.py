@@ -453,7 +453,7 @@ def calendar_options(view, service, focus, enabled):
         return {}
     asked=focus['progress'].get('already_asked',{})
     data={'scope':'A tentative date supplied to a calculator is not a confirmed connection. '
-                  'Use this option only for a question about connections. Keep unrelated enquiries separate.'}
+                  'Use a count only for a question about duration. For a changed departure or disputed arrival, explain the previous and current assumptions in consultation.'}
     if missing_start:
         if view.get('operation')=='local_itinerary':
             data['explain_missing_connections']={'kind':'reply','calendar_source_id':view['calendar_record_id'],
@@ -464,7 +464,7 @@ def calendar_options(view, service, focus, enabled):
     elif view.get('presentation_arguments'):
         data['conditional_calendar_reply']=view['presentation_arguments']
     if view.get('operation')=='local_itinerary' and not missing_start and view.get('presentation_arguments'):
-        data['scope']='The complete present action states the uncertainty. Optionally add one question in follow_up with its asked_for topic.'
+        data['scope']='Local finish only. For a disputed estimate, answer the correction itself in consultation.'
         if open_return and 'return_endpoint' not in asked:
             data['ask_endpoint_instead']={**view['presentation_arguments'],'asked_for':['return_endpoint']}
         return data
@@ -592,7 +592,7 @@ def guest_focus(data, config, mode):
                 last_offer_revision=receipt['source_revision'],
                 scope='I already asked. Continue here, including in plain replies. Acknowledgement alone leaves the offer open. If the guest takes it up, help with their chosen channel.')
     elif 'present' in config['tools']:
-        progress['contact']={'first_invitation':'Check the guest’s requested channel first. If they want help here, provide it here. Otherwise consider a useful first offer only when no prior offer or refusal appears in the conversation.'}
+        progress['contact']={'first_invitation':'Use the conversation to distinguish a decision from a pause. After answering, if sharing a comparison or cost summary helps their decision, offer it with one optional invitation. A skipped question is not a reason to invite. Check for prior offers, refusal and preference to stay here.'}
     return progress
 
 

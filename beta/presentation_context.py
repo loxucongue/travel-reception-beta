@@ -94,7 +94,32 @@ def project_age_bounds(item):
                 row['completed_years_inclusive'] = [lo, hi - 1]
 
 
+def fare_path(snapshot, mode, product_id):
+    """Capability only. The quote tool alone checks live applicability and amounts."""
+    if not snapshot or not product_id or 'quote' not in snapshot.get('config',{}).get('tools',[]):
+        return None
+    from beta.scoped_rules import permission_denied
+    if permission_denied(snapshot,'quote',[product_id],mode):
+        return None
+    route=next((e for e in snapshot['catalog']['entities'] if e['id']==product_id
+                and e.get('kind')=='route' and e.get('status')=='approved'),None)
+    if not route:
+        return None
+    kinds={p['kind'] for p in snapshot['catalog'].get('prices',[])
+           if p['product_id']==product_id and p['id'] in route.get('offer_ids',[])
+           and p['status']=='approved' and p['audience']=='customer'}
+    if 'retail' in kinds:
+        return 'Conditional tariff. Use quote for scope, amount and terms. Minimum group size is not confirmed availability.'
+    if 'reference' in kinds:
+        return 'Reference only. Check quote for an applicable example. A firm fare needs review.'
+    return ('No linked public tariff. More intake cannot unlock a figure. For a price request, offer a concrete '
+            'cost breakdown from the product and record a review if needed. Keep advising here.')
+
+
 def charge_options(view, snapshot, mode, product_id):
+    path=fare_path(snapshot,mode,product_id)
+    if path:
+        view['fare_path']=path
     # Pair unresolved charges with *approved* coverage options in this exact
     # language and market. The agent chooses relevance; exclusion is never
     # inferred by scanning the text for a charge name.
@@ -235,6 +260,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     'scope':'Use the overnight field with its qualifications. A documented arrangement is not a reservation. Names and visit locations alone establish neither overnight altitude ranking nor hotel changes.'}
         return view
     if name == 'calculate_dates' and result.get('status') == 'success':
+        if result.get('operation')=='transit_estimate':
+            return dict(result,response='Use consultation to answer the actual arrival question. An interval count answers a different question.')
         if missing_local_start and result.get('operation')=='local_itinerary':
             # The original calculation stays on the trace. Exposing the agent's
             # own speculative dates as tool evidence creates a false source.
@@ -248,7 +275,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
             view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
             if result.get('operation')=='local_itinerary':
-                view['reply_contract']='Use presentation_arguments even on corrections. Add a question with follow_up and a single matching asked_for tag. Alternatively asked_for=["return_endpoint"] alone renders the endpoint question.'
+                view['reply_contract']='Use this preview only for a local end-date question. Explain corrections and travel assumptions in consultation. Add a question with follow_up and a single matching asked_for tag. Alternatively asked_for=["return_endpoint"] alone renders the endpoint question.'
         return {**view, 'scope_of_result': {
             'calculated': 'Calendar dates only, under the supplied assumptions.',
             'assumptions_from_caller': {k:arguments[k] for k in ('start','end','offset_days','local_days')
