@@ -32,6 +32,10 @@ def add_charge_coverage(view, presentation_enabled=True):
             'scope': ('This product and query only. An exclusion only states what the fare omits. '
                       'For a missing term, give the known inclusion status and offer to verify the rest.')}
         product=view.get('product_id') or view.get('id')
+        if presentation_enabled and product and 'room_supplement' in missing:
+            view['charge_coverage']['unconfirmed_room_reply'] = {
+                'kind':'reply','ids':[product],'reply_fields':['room_supplement']}
+            view['charge_coverage']['allocation_scope'] = 'Occupancy, fees and waivers remain open. A possible bedding arrangement cannot settle the charge.'
         if presentation_enabled and product and 'tip' in missing:
             view['charge_coverage']['unconfirmed_tip_reply']={
                 'kind':'reply','ids':[product],'reply_fields':['tip']}

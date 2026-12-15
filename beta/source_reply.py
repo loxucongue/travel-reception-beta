@@ -191,7 +191,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
                 lines.append('房差要看实际分房和适用条件，只看人数还不能确定是否要补。' if key=='room_supplement'
                              else '小费怎么算、是否必付、由谁收取，这几点还需要核实。')
             elif key=='room_supplement':
-                lines.append('Any room supplement depends on the actual room arrangements and applicable terms.'
+                lines.append('Headcount alone doesn’t tell us whether a single supplement applies. It depends on the room arrangement and the hotel’s terms.'
                              if en else '房差要看實際分房和適用條件，光看人數還不能確定要不要補喔。')
             else:
                 lines.append('The tipping rate, whether it is required and who collects it still need checking.'
@@ -287,7 +287,7 @@ def local_start_sources(trip, start):
         value=claim.get('value')
         if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
             continue
-        if (value.get('meaning') not in ('arrival','local_service') or
+        if (value.get('meaning')!='local_service' or
                 value.get('relation') not in ('alternatives','approximate')):
             continue
         if not any(c.get('year') in (None,day.year) and c.get('month')==day.month
@@ -298,7 +298,7 @@ def local_start_sources(trip, start):
                 yield {'topic':topic,'source_id':e['source_id'],'state':claim['state']}
 
 
-LOCAL_START_GAP='No local dates displayed. If the guest gave a local start, record that arrival or local_service with their words via update_trip first. Otherwise explain the required duration or ask when they reach the destination. A departure or return deadline cannot establish day one.'
+LOCAL_START_GAP='No local dates displayed. Only the guest’s stated first day of local service, including their explicit what-if, supports local_service. An arrival may be at a transit city. Explain the outgoing estimate, conflict or missing connection instead of using that arrival as day one.'
 
 
 def render_calendar(db,session,snapshot,args,job_id,result,receipt):

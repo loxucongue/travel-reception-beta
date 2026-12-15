@@ -26,7 +26,7 @@ def measure(rows):
     return dict(inputs=len(incoming),scheduled=len(rows)-len(incoming),visible_count=len(times),
                 first_effective_median_seconds=median(times) if times else None,
                 longest_seconds=max(times,default=None),actions=dict(actions),
-                model_calls=sum(len(r['metrics']['model_calls']) for r in rows),
+                model_calls=sum(len(r['metrics'].get('model_calls', [])) for r in rows),
                 tool_calls=sum(len(r['tool_evidence']) for r in rows),
                 welcome_body_chars=len(incoming[0]['output']) if incoming else None)
 

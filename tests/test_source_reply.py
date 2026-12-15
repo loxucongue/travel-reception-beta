@@ -79,7 +79,7 @@ def test_calendar_is_terminal_in_the_real_loop(env):
         assert not db.scalar(select(Record).where(Record.kind=='contact_invitation'))
 
 
-def record_local_event(context,meaning='arrival',day=7):
+def record_local_event(context,meaning='local_service',day=7):
     from beta.db import put
     source=f'{meaning}-{day}'
     words=f'2027-01-{day:02} {meaning}'
@@ -91,7 +91,7 @@ def record_local_event(context,meaning='arrival',day=7):
         alternatives=[dict(year=2027,month=1,day=day)])),source+'-write')
 
 
-@pytest.mark.parametrize('meaning,day',[('departure',6),('return',6),('arrival',7)])
+@pytest.mark.parametrize('meaning,day',[('departure',6),('return',6),('arrival',6),('arrival',7),('local_service',7)])
 def test_no_sourced_local_start_from_other_event_or_wrong_date(context,meaning,day):
     context[1]['config']['tools'].append('calculate_dates')
     record_local_event(context,meaning,day)
@@ -113,7 +113,7 @@ def test_local_span_is_a_single_conditional_message_and_needs_calendar_permissio
     context[1]['config']['tools'].append('calculate_dates')
     first=execute(context,'present',args,'direct')
     assert first['turn_complete'] and first['local_span']==dict(params,end='2027-01-11')
-    assert first['local_start_sources']==[dict(topic='local',state='known',source_id='arrival-7')]
+    assert first['local_start_sources']==[dict(topic='local',state='known',source_id='local_service-7')]
     assert execute(context,'present',args,'direct')==first
     with context[0]() as db:
         msg=db.get(Record,first['message_id']).payload

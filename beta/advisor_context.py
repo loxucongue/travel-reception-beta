@@ -364,6 +364,28 @@ def days_from_consultation(dates):
             'scope':'Elapsed calendar days. Compare a lead time only to its matching event. If even the latest possible date falls short, flag urgent verification. No approval or refusal can be inferred.'}
 
 
+def party_scope(trip):
+    """Attach only current, sourced components. A request for rooms is not a guest breakdown."""
+    parts = {}
+    for field in ('party_size', 'composition', 'travel_party'):
+        claim = trip.get(field) or {}
+        if claim.get('state') != 'known':
+            continue
+        sources = [row['source_id'] for row in claim.get('evidence', ())
+                   if row.get('source_kind') == 'customer_event' and row.get('source_id') and row.get('quote')]
+        if sources:
+            parts[field] = {'value': claim.get('value'), 'sources': list(dict.fromkeys(sources))}
+    if not parts.keys() & {'party_size', 'composition'}:
+        return None
+    composition = parts.get('composition', {}).get('value') or {}
+    if not isinstance(composition, dict):
+        return None
+    return {'guest_claims': parts,
+            'unknown': [key for key in ('adults', 'children') if composition.get(key) is None]
+                       + ([] if 'travel_party' in parts else ['relationship']),
+            'scope': 'Use the guest count as people. A room request establishes neither their ages, family ties nor an assigned room.'}
+
+
 def service_evidence(name, arguments, result, trip, focus):
     """Join trusted turn state to the point where the agent uses a result.
 
@@ -376,6 +398,14 @@ def service_evidence(name, arguments, result, trip, focus):
     progress = focus.get('progress', {})
     asked = progress.get('already_asked', {})
     evidence = {}
+    if (name=='quote' or (name=='update_trip' and arguments.get('field') in ('party_size','composition'))):
+        party = party_scope(trip)
+        if party:
+            evidence['party_scope'] = party
+            if name=='quote' and 'children' not in party['unknown'] and party['guest_claims']['composition']['value']['children']:
+                if arguments.get('query_scope')=='reference' or result.get('quote_kind')=='unpriced':
+                    evidence['fare_scope'] = ('For a family total, stay with the recorded mix and explain what is missing. '
+                                              'Another party’s price is only useful if the guest asks for a separate comparison.')
     if name=='update_trip':
         note=result.get('desk_request',{})
         if note.get('status') in ('pending','needs_review','claimed'):
@@ -473,7 +503,7 @@ def calendar_options(view, service, focus, enabled):
                                                  'timing_requirements_only':True}
             data['scope']='Use this action to explain why the trip cannot yet be checked without showing guessed dates. Optionally add one question in follow_up with its asked_for topic.'
         data['verified']='No customer-supported start for this calculation. No conclusion on time available.'
-        data['next_step']='If the guest gave an arrival estimate, record their own words as inferred and recalculate. Otherwise clarify the missing leg.'
+        data['next_step']='Use local_service for a guest-supplied start of touring only. For travel estimates explain the departure premise, keeping local dates open.'
     elif view.get('presentation_arguments'):
         data['conditional_calendar_reply']=view['presentation_arguments']
     if view.get('operation')=='local_itinerary' and not missing_start and view.get('presentation_arguments'):
@@ -547,6 +577,9 @@ def guest_focus(data, config, mode):
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     if any(row.get('event')=='return' or row.get('open_deadline') for row in evidence):
         progress['connection_evidence']=connection_evidence()
+    party = party_scope(trip)
+    if party:
+        progress['party_scope'] = party
     timing=days_from_consultation(trip.get('dates',{}))
     if timing:
         progress['calendar_distances']=timing
@@ -580,6 +613,13 @@ def guest_focus(data, config, mode):
             'outstanding_task_count':len(data.get('unfinished_help', [])),
             'scope':'No answer to a previous question can be inferred from silence. '
                     'A task note has no external progress evidence. Check for a different useful detail or wait.'}
+        previous = data['conversation_focus']['progress'].get('work_shown')
+        if previous and any(task.get('task_id') == previous['task_id'] and
+                            task.get('status') == previous['stage'] for task in data.get('unfinished_help', [])):
+            progress['review_evidence']['unchanged_work'] = {
+                'last_stage_shown':previous['stage'], 'has_new_status':False,
+                'scope':'The latest answer already gave this status. Wait unless an independent, concrete detail now helps. '
+                        'Share that detail alone. An unanswered progress request is not evidence of supplier action.'}
         shown=data['conversation_focus']['progress'].get('recent_sourced_replies_newest_first',[])
         if any(item.get('calendar_shown') for item in shown):
             progress['review_evidence']['previous_calendar']={
@@ -806,6 +846,12 @@ def progress(history, timed):
     result = {'trigger':'scheduled_review' if timed else 'guest_message',
               'recent_sourced_replies_newest_first':shown,
               'other_seller_messages_without_receipts':unindexed}
+    if timed and history:
+        last = history[-1].payload
+        receipt = last.get('work_receipt') or {}
+        if (last.get('role')=='assistant' and last.get('action')=='work_status'
+                and receipt.get('task_id') and receipt.get('stage')):
+            result['work_shown'] = {'task_id':receipt['task_id'], 'stage':receipt['stage']}
     if questions:
         result['already_asked']=questions
         result['question_positions_in_visible_history']=positions

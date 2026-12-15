@@ -5,7 +5,7 @@ import json
 from math import ceil
 from statistics import median
 
-from scripts.replay_chat import build, load
+from scripts.replay_chat import build, load, resolved_rows
 from scripts.sales_gate_20261215 import ROOT, write
 from scripts.sales_pair_report_20261215 import measure
 
@@ -15,6 +15,12 @@ def quantiles(values):
     if not data:
         return None
     return dict(n=len(data),p50=median(data),p95=data[ceil(.95*len(data))-1],maximum=data[-1])
+
+
+def policy_cancel(row):
+    return ('input' not in row and row['job_status']=='cancelled'
+            and row['metrics'].get('reason')=='current_policy' and row['metrics'].get('sent') is False
+            and not row.get('output') and not row.get('tool_evidence'))
 
 
 def collect(stage):
@@ -33,19 +39,19 @@ def collect(stage):
             tape=load(path/'trial/D'/(label+'.json'))
             if tape['digest']!=manifest['digest'] or tape['case']!=c:
                 raise ValueError(label)
-            rows=tape['dialogue']
+            rows=resolved_rows(tape['dialogue'])
             if any(r['metrics'].get('sent') or any(t['result'].get('delivery_confirmed')
                    for t in r['tool_evidence']) for r in rows):
                 raise ValueError('Check channel isolation')
             complete=(tape.get('customer_tape_complete') and not tape.get('pending')
                       and not tape.get('failure') and bool(tape.get('tail'))
-                      and all(r['job_status']=='completed' or (r['job_status']=='cancelled' and
+                      and all(r['job_status']=='completed' or policy_cancel(r) or (r['job_status']=='cancelled' and
                               r.get('terminal_action')=='awaiting_human') for r in rows))
             if [r['input'] for r in rows if 'input' in r]!=c['turns']:
                 complete=False
             timing.extend(r['metrics'] for r in rows if 'input' in r)
             stats[label]=dict(complete=bool(complete),failure=(tape.get('failure') or '').partition(':')[0],
-                **measure(rows),
+                **measure(rows),timer_deferrals=len(tape['dialogue'])-len(rows),policy_cancellations=sum(map(policy_cancel,rows)),
                 intro=[t['result'].get('product_id') for r in rows for t in r['tool_evidence']
                        if t['name']=='present' and t['result'].get('kind')=='introduction'
                        and t['result'].get('items')],
@@ -76,7 +82,12 @@ def report(stage):
                 summary='本次演练未完成。'+summary
             versions.append(dict(file='trial/D/'+label+'.json',label='第'+label.split('-')[-1]+'次',
                                  status=status,summary=summary,notes=details))
-        for earlier in ['sales','pair']:
+        # A successful first attempt must not hide a later critical miss.
+        if len(versions)>1:
+            versions.sort(key=lambda entry: ['bad','warn','good'].index(entry['status']))
+        else:
+            versions[0]['label'] = '修正复测' if stage=='repair' else '本轮'
+        for earlier in (['risk','sales','pair'] if stage=='repair' else ['sales','pair']):
             file=f'trial/D/{cid}-B-1.json'
             target=ROOT/earlier
             if target==path or not (target/file).exists():
@@ -86,9 +97,15 @@ def report(stage):
             else:
                 _,status,summary,details=load(target/'notes.json')[f'{cid}-B-1']
                 note=dict(status=status,summary=summary,notes=details)
-            versions.append(dict(file='../'+earlier+'/'+file,label='第二批' if earlier=='sales' else '首批',**note))
+            versions.append(dict(file='../'+earlier+'/'+file,label={'risk':'第三批','sales':'第二批','pair':'首批'}[earlier],**note))
+        if c.get('simulated_fields'):
+            for view in versions:
+                view['summary'] += ' 末轮号码为测试占位，不能据此判断转化。'
         threads.append(dict(name=name,id=cid,history=c['privacy_review']=='reviewed' and any(e.get('direction')=='outgoing' and e.get('private') is False for e in c.get('timeline',[])),
                             versions=versions))
+    if set(metrics['cases']) != set(notes):
+        raise ValueError('Review does not match all runs')
+    threads.sort(key=lambda thread: ['bad','warn','good'].index(thread['versions'][0]['status']))
     index=path/'review-chat.json'
     write(index,dict(threads=threads))
     build(index)
@@ -97,5 +114,5 @@ def report(stage):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('stage',choices=['sales','risk','accept'])
+    cli.add_argument('stage',choices=['sales','risk','repair','accept'])
     report(cli.parse_args().stage)

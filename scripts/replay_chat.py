@@ -93,9 +93,36 @@ def price_rows(quotation):
     return rows
 
 
+def resolved_rows(dialogue):
+    """A deferred timer snapshot is not a second contact or an unfinished job once resolved."""
+    done=set()
+    rows=[]
+    for row in reversed(dialogue):
+        job=row.get('job_id')
+        if (job in done and row.get('job_status')=='evaluation_pending' and 'input' not in row
+                and not any(row.get(k) for k in ('output','metrics','error','terminal_action','tool_evidence'))):
+            continue
+        if job and row.get('job_status') in ('completed','cancelled') and 'input' not in row:
+            done.add(job)
+        rows.append(row)
+    return rows[::-1]
+
+
+def itinerary_summary(card):
+    itinerary=(card.get('details') or {}).get('itinerary')
+    if not isinstance(itinerary,dict):
+        return ''
+    lines=[]
+    for day in itinerary.get('days',[]):
+        parts=[a['value'] for a in day.get('activities',[]) if isinstance(a.get('value'),str)]
+        if type(day.get('day')) is int and parts:
+            lines.append(f"第{day['day']}天  "+clean('、'.join(parts)))
+    return '\n'.join(['〔行程卡节选 · 已记录的每日活动〕',*lines]) if lines else ''
+
+
 def replay(tape, images, materials, folder):
     turns,quotes,seen = [],{},set()
-    for record in tape['dialogue']:
+    for record in resolved_rows(tape['dialogue']):
         turn = {'who':'agent','at':stamp(record.get('business_time')), 'items':[]}
         if record.get('input'):
             turn['guest'] = clean(record['input'])
@@ -121,6 +148,8 @@ def replay(tape, images, materials, folder):
                     elif element.get('value'):
                         items.append({'text':clean(element['value'])})
             for card in result.get('cards',[]):
+                if result.get('kind')=='itinerary' and (summary:=itinerary_summary(card)):
+                    items.append({'text':summary})
                 if card.get('reason'):
                     items.append({'text':clean(card['reason'])})
                 for mid in card.get('material_ids',[]):
@@ -134,6 +163,8 @@ def replay(tape, images, materials, folder):
             turn['event']='演练交接 · 未实际联系'
         elif record.get('terminal_action')=='wait':
             turn['event']='选择等待 · 未发消息'
+        elif not items and record.get('job_status')=='cancelled' and record.get('metrics',{}).get('reason')=='current_policy':
+            turn['event']='跟进按现行策略取消 · 未发消息'
         elif not items:
             turn['event']='没有可展示的回复'
         turns.append(turn)

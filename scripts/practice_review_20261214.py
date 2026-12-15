@@ -50,7 +50,7 @@ def candidate():
             or digest({k:v for k,v in prior.items() if k!='digest'})!=prior['digest']):
         raise ValueError('Unverified baseline')
     new=compile_catalog_release(build_practice(prior['config']),prior['catalog'],trial=True)
-    if (prior['execution_contract'],new['execution_contract'])!=('advisor-continuity-v9','advisor-continuity-v14'):
+    if (prior['execution_contract'],new['execution_contract'])!=('advisor-continuity-v9','advisor-continuity-v15'):
         raise ValueError('Review desk and terminal action contract migration')
     for key in ('catalog','model_spec','rules'):
         if prior[key]!=new[key]:
