@@ -47,7 +47,15 @@ def test_questions_do_not_promote_assumptions_or_create_tasks():
     p=guest_focus(context,{'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]},'here')
     assert p['concerns_to_review']==[dict(topic='cost',source_id='ev',status='partial',remaining='确认儿童费用')]
     assert p['outstanding_promises']==[dict(source_id='m',status='pending')]
+    assert p['checks_started']==[]
     assert p['contact']['blocked']=='external_contact_invitation_disabled'
+
+
+def test_only_verified_work_belongs_to_checks_in_progress():
+    data={'trip':{},'unfinished_help':[dict(source_id=s,status=s)
+              for s in ('claimed','pending','needs_review','checking')]}
+    p=guest_focus(data,{'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]},'here')
+    assert p['checks_started']==['checking']
 
 
 def test_current_date_meaning_outlives_a_stale_topic_name():

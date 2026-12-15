@@ -547,10 +547,13 @@ def guest_focus(data, config, mode):
         progress['outstanding_promises']=[
             {'source_id':t['source_id'],'status':t.get('status','pending')}
             for t in data['unfinished_help'][:3]]
+        progress['checks_started']=[t['source_id'] for t in data['unfinished_help']
+                                    if t.get('status')=='checking' and t.get('source_id')]
         progress['promise_scope']=(
-            'pending = my note only. needs_review = changed request, no fresh action. claimed = assigned only. '
-            'Only checking has a recorded start. No external submission, supplier reply or result follows from these. '
-            'Keep this for handoff. If asked, report only the evidenced step. Otherwise focus on the new message.')
+            'Only checks_started has a work receipt. Empty = no check evidenced in progress. '
+            'pending = note only. needs_review = changed request. claimed = assigned only. '
+            'Keep pending tasks in the internal handoff reason. To a guest asking for progress, '
+            'describe only the recorded step, e.g. “已記下，還需要確認”.')
     if data.get('closed_help'):
         progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':

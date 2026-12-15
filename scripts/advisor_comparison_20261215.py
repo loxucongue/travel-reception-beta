@@ -16,6 +16,10 @@ from scripts.reply_scope_trial import (ROOT, AUTH, MASTER, KEY, START, candidate
 
 WORK=ROOT/'advisor-20261215'
 RETRY=ROOT/'advisor-20261215-retest'
+FOCUS=ROOT/'advisor-20261215-closing'
+NODES=ROOT/'advisor-20261215-isolated'
+RHYTHM=ROOT/'advisor-20261215-rhythm'
+LEAN=ROOT/'advisor-20261215-lean'
 PARENT=ROOT/'verify/trial'
 CAP=8
 CASES=(1674,870,1535,910000)
@@ -48,6 +52,14 @@ def retry_cap():
     return CAP-1
 
 
+def focus_cap():
+    prior=sum(read(p/'settlement.json')['cost_and_reservations_cny'] for p in (WORK,RETRY))
+    tape=read(RETRY/'trial/D/1674-B-1.json')
+    if not 0<=prior<=CAP-2.8 or not tape.get('customer_tape_complete') or tape.get('failure'):
+        raise ValueError('Check remaining coaching sublimit and comparison')
+    return 2.8
+
+
 def reserve(folder,cap):
     with sessions()() as db:
         db.execute(text('BEGIN IMMEDIATE'))
@@ -55,7 +67,20 @@ def reserve(folder,cap):
         b=row.payload
         expected=START
         prior=['calibration','repeat','verify']
-        if folder==RETRY:
+        if folder in (NODES,RHYTHM,LEAN):
+            prior.extend([WORK.name,RETRY.name,FOCUS.name])
+            if folder in (RHYTHM,LEAN):
+                prior.append(NODES.name)
+            if folder==LEAN:
+                prior.append(RHYTHM.name)
+            if cap!={NODES:1.1,RHYTHM:1,LEAN:0.85}[folder] or sum(read(ROOT/p/'settlement.json')['cost_and_reservations_cny']
+                               for p in prior[3:])+cap>CAP:
+                raise ValueError('Review isolated node budget')
+        elif folder==FOCUS:
+            if cap!=focus_cap():
+                raise ValueError('Check remaining coaching cap')
+            prior.extend([WORK.name,RETRY.name])
+        elif folder==RETRY:
             if cap!=retry_cap():
                 raise ValueError('Check retry cap')
             prior.append(WORK.name)
@@ -100,13 +125,16 @@ def check_balance(cap):
         raise ValueError(f'Provider balance {balance:.2f} CNY below {cap} CNY. No reservation made.')
 
 
-def run(retry=False):
+def run(retry=False,focus=False):
     folder,cap=(RETRY,retry_cap()) if retry else (WORK,CAP)
+    selected=CASES
+    if focus:
+        folder,cap,selected=FOCUS,focus_cap(),(1674,)
     if folder.exists():
         raise ValueError('Previous results exist')
     snap=build()
-    cases=[c for c in read(PARENT/'cases.json') if c['source_conversation_id'] in CASES]
-    if len(cases)!=len(CASES) or any(c.get('held_out') or c['privacy_review'] not in (
+    cases=[c for c in read(PARENT/'cases.json') if c['source_conversation_id'] in selected]
+    if {c['source_conversation_id'] for c in cases}!=set(selected) or len(cases)!=len(selected) or any(c.get('held_out') or c['privacy_review'] not in (
             'reviewed','synthetic_no_personal_data') for c in cases):
         raise ValueError('Unreviewed tape')
     methods=evidence()
@@ -118,12 +146,14 @@ def run(retry=False):
         PARENT/'candidate.json',folder/'methods.json'])
     write(folder/'trial/candidate.json',snap)
     existing.CAPS[2]=cap
-    opts=SimpleNamespace(ids=list(map(str,CASES)),stage=3,repeat=[1],version='trial',observe_silence=True)
+    opts=SimpleNamespace(ids=list(map(str,selected)),stage=3,repeat=[1],version='trial',observe_silence=True)
     asyncio.run(existing.execute(opts,folder/'trial','sqlite:///'+(folder/'replays.db').as_posix()))
     print(settle(folder,MASTER,reason='Targeted comparison only. No authorization to expand.'))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--retry',action='store_true')
-    run(parser.parse_args().retry)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--retry',action='store_true')
+    group.add_argument('--focus',action='store_true')
+    run(**vars(parser.parse_args()))

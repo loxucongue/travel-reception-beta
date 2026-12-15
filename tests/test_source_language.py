@@ -1,5 +1,16 @@
 from beta.config import Mode
 from beta.source_reply import simplified, calendar_text, fare_text, stay_text, coverage_line
+
+
+def test_unpriced_fare_does_not_point_the_guest_to_nonexistent_details():
+    missing=dict(quote_kind='unpriced',missing=['applicable_recorded_price_band'])
+    assert 'separate check' in fare_text(missing,True)
+    assert '核價' in fare_text(missing,False)
+    assert '核价' in fare_text(missing,False,True)
+    for row in [missing,{},dict(missing=['actual_departure'])]:
+        assert '明細' not in fare_text(row,False)
+        assert '明细' not in fare_text(row,False,True)
+        assert 'below' not in fare_text(row,True)
 from beta.presentation_context import model_tool_result
 
 

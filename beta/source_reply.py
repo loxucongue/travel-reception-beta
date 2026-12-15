@@ -16,10 +16,13 @@ def fare_text(quote, en, hans=False):
     # multi-component calculations stay on the attached, unabridged card.
     rows = [row for key in ('offers','references','conditional_offers','conditional_references')
             for row in quote.get(key, [])]
-    if hans and not en and not rows:
-        return '团费还需要核对，具体条件请看报价明细。'
     if not rows:
-        return 'The fare still needs confirmation. See the outstanding details below.' if en else '團費還需要核對，待確認的條件已列在報價明細裡。'
+        if 'applicable_recorded_price_band' in quote.get('missing',[]):
+            return ('I don’t have a matching fare for this trip. The price needs a separate check.' if en else
+                    '这个行程目前没有能直接套用的团费，需要单独核价。' if hans else
+                    '這趟目前沒有能直接套用的團費，需要另外核價喔。')
+        return ('I still need to confirm the fare.' if en else
+                '团费还需要确认。' if hans else '團費還需要確認喔。')
     detail = 'Please see the fare details and applicable conditions on the attached card.' if en else '各項費用和適用條件，幫您列在報價明細裡了。'
     groups = {'shared':('拼團','shared tour'), 'private':('包團','private tour')}
     if hans and not en:
