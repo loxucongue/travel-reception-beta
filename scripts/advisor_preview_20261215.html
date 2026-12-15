@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>顾问接待对照 · China2Go</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#1b3838;font:15px/1.65 "Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:15px max(4%,calc((100% - 980px)/2));background:white;border-bottom:1px solid #e1e9e5}
+strong{color:#086855;font-size:19px}small,.muted{color:#57716e;font-size:13px}
+main{display:grid;grid-template-columns:340px minmax(0,440px);gap:52px;justify-content:center;margin:auto;padding:32px 16px}
+nav{display:flex;background:#e6ece8;padding:4px;border-radius:13px;gap:4px}button,select{cursor:pointer;min-height:40px;color:inherit;font:inherit;background:transparent;border:none;border-radius:10px}
+button{flex:1;font-size:14px}button[aria-pressed=true]{color:#086855;background:white;font-weight:bold;box-shadow:0 1px 5px #21373412}
+select{display:block;width:100%;padding:6px;background:white;border:1px solid #dae4e0;font-size:14px;margin:10px 0}
+h1{font-size:24px;line-height:1.4;margin:14px 0}aside{padding-top:8px;min-width:0}aside p{margin:12px 0}
+a{color:#076c63;text-decoration:underline;text-underline-offset:4px}footer{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0;font-size:14px}
+section{min-width:0;overflow:hidden;display:flex;flex-direction:column;height:min(850px,calc(100vh - 110px));background:white;border:1px solid #d7e2de;border-radius:24px;box-shadow:0 14px 35px #123f3410}
+.top{padding:16px 14px 12px;text-align:center}.top nav{margin-top:12px}.top b{display:block}
+#chat{flex:1;background:#eaf1ef;padding:16px 12px;overflow:auto;overscroll-behavior:contain}
+.b{border-radius:16px 16px 4px 16px;max-width:86%;margin:0 0 10px auto;background:#cef2df;color:#122e2b;white-space:pre-wrap;width:fit-content;padding:10px 13px;overflow-wrap:anywhere}
+.g{margin:16px auto 10px 0;background:white;border-radius:16px 16px 16px 4px}
+.note{text-align:center;font-size:12px;margin:10px 0;color:#57726c}.new{text-align:right;color:#0a705d;font-size:12px;margin:4px 2px}
+img{width:82%;border-radius:15px;display:block;margin:10px 0 10px auto;max-height:310px;object-fit:contain;background:#fff}
+section>small{text-align:center;padding:10px}#tip{padding:14px;background:#e1eee8;border-left:3px solid #259780;border-radius:4px 12px 12px 4px}
+[hidden]{display:none!important}@media(max-width:780px){main{display:flex;flex-direction:column;padding:12px;gap:8px}section{height:auto;border-radius:16px}#chat{overflow:visible;padding:10px}.top{position:sticky;top:0;background:white;z-index:1}section{overflow:visible}.top{border-radius:16px 16px 0 0}header{padding:8px 14px}aside{padding:0}h1{font-size:19px;margin:4px 0 10px}aside p{margin:8px 0}footer{margin:12px 0}#tip{font-size:13px;padding:8px 12px}}
+</style>
+<header><strong>China2Go</strong>顾问接待对照 <small>本地演练</small></header>
+<main><aside><h1>选好线路怎么讲，聊完怎么收</h1>
+<nav><button id="intro">选线后的介绍</button><button id="end">#1674 连续收尾</button></nav>
+<div id="controls"><select id="mode" aria-label="接待模式和语言"></select>
+<select id="route" aria-label="产品线路"></select></div>
+<p id="tip"></p>
+<footer><a id="detail" target="_blank">查看原线路资料</a><a target="_blank" href="线路资料一览.html#au-cn-p11/6">看 1.0 的 #870</a><a target="_blank" href="聊天回放.html#1674-10">#1674 原回放</a></footer>
+<p class="muted">图文来自介绍工具的隔离执行记录。收尾建议是示例，不是实测回复。Flash 因账户余额不足未完成新一轮回答，未发送给客户。</p>
+</aside>
+<section><div class="top"><b id="title"></b><small id="info"></small><nav><button id="old">上次 2.0</button><button id="fresh">新版介绍包</button></nav></div>
+<div id="chat"></div><small id="foot"></small></section></main>
+<script>
+const {routes,samples}=__DATA__;
+const $=id=>document.getElementById(id);
+const mode=$('mode'),route=$('route'),chat=$('chat');
+const labels={sales:'销售接待',platform:'原平台咨询',en_advisor:'英文顾问',au_chinese:'澳洲中文'};
+for(const [key,group] of Object.entries(routes)){
+ const [m,l]=key.split('/');
+ mode.add(new Option(labels[m]+' · '+(l==='zh'?'中文':'英文')+' · '+Object.keys(group).length+' 条',key));
+}
+let closing=false,fresh=true;
+function choose(){
+ const id=route.value||'au-cn-p11';route.replaceChildren();
+ for(const [k,v] of Object.entries(routes[mode.value])) route.add(new Option(v.name,k));
+ if(routes[mode.value][id])route.value=id;
+ draw();
+}
+function msg(text,cls='b'){
+ const div=document.createElement('div');div.className=cls;div.textContent=text;chat.append(div)
+}
+function draw(){
+ chat.replaceChildren();chat.scrollTop=0;
+ for(const [id,on] of Object.entries({intro:!closing,end:closing,old:!fresh,fresh}))$(id).setAttribute('aria-pressed',on);
+ $('controls').hidden=closing;$('detail').hidden=closing;
+ $('fresh').textContent=closing?'建议回法 · 示意':'新版介绍包';
+ if(closing){
+  $('title').textContent='北京乘火车进藏 · 第 10–12 轮';
+  $('info').textContent=fresh?'按原客户消息拟写，等待模型验证':'上轮 Flash 实际回复';
+  $('tip').textContent='客户说至少三位，人数已经足够继续聊。此前已提过联系和核价，接下来两次致谢，简短回应就好。如果客户又提出问题，先接着解答。';
+  const demo=['好喔～那就先按 3 位來看，其他朋友確定要一起去再調整就好。','不客氣呀～','好呀😊'];
+  samples.forEach((s,i)=>{msg('第 '+(10+i)+' 轮','note');msg(s.guest,'b g');msg(fresh?demo[i]:s.before)});
+  $('foot').textContent='同样的三条客户消息 · 未模拟后续客户反馈';return;
+ }
+ const r=routes[mode.value][route.value],list=r.items.filter(i=>fresh||!i.added);
+ const count=list.filter(i=>i.photo).length,added=r.items.filter(i=>i.added).length;
+ $('detail').href='线路资料一览.html#'+route.value+'/0';
+ $('title').textContent=r.name;
+ $('info').textContent=count+' 张图 · '+(list.length-count)+' 段说明 · 仅展示介绍包';
+ $('tip').textContent=added?'先让客户看懂怎么玩，再讲安排对他有什么用。这条线补了 '+added+' 段说明。点「上次 2.0」可以看原来的介绍。':'这条线原有介绍已经包含服务细节，保留原图文。';
+ $('foot').textContent='点图片看原图 · 最后一句由顾问根据对话决定';
+ list.forEach((v,j)=>{
+  if(v.photo){const a=document.createElement('a'),im=document.createElement('img');a.href=v.photo;a.target='_blank';im.src=v.photo;im.alt=r.name+' · 图文第 '+(j+1)+' 项';a.append(im);chat.append(a)}
+  else{if(v.added)msg('新增说明 · 仅供对照','new');msg(v.text)}
+ });
+}
+$('intro').onclick=()=>{closing=false;fresh=true;draw()};$('end').onclick=()=>{closing=true;fresh=false;draw()};
+$('fresh').onclick=()=>{fresh=true;draw()};$('old').onclick=()=>{fresh=false;draw()};
+mode.onchange=choose;route.onchange=draw;choose();
+</script></html>

@@ -829,6 +829,18 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
             statements.append(entry);remaining-=len(entry['content'])
     current=progress(history,timed)
     if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
+        # Point back into the visible transcript. Never duplicate seller text
+        # (including stale claims or invitations) in the model's system context.
+        recent=history[-40:]
+        previous=next((i for i in range(len(recent),0,-1) if recent[i-1].payload.get('role')=='assistant'),None)
+        if previous:
+            current['advisor_side']={
+                'last_reply_id':recent[previous-1].id,
+                'last_reply_position':previous,
+                'my_question_topics':list(current.get('already_asked',{})),
+                'scope':'See my previous reply in the visible history (1-based). My questions are not guest needs or homework. '
+                        'Do not reintroduce my earlier topics just because I left them open. If we already '
+                        'wrapped up, match their brevity. Keep any actual question or request for help first.'}
         # Link, never reinterpret, the guest's next move after an actual question.
         recent={key:q['times_in_recent_history'] for key,q in current.get('already_asked',{}).items()
                 if q['later_guest_messages']==1}

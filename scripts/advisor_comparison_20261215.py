@@ -1,0 +1,129 @@
+"""Sales coaching comparison on previously reviewed cases within the existing cap."""
+import argparse
+import asyncio
+import os
+import httpx
+from pathlib import Path
+from types import SimpleNamespace
+from sqlalchemy import text
+
+from beta.catalog_release import compile_catalog_release
+from beta.config import digest
+from beta.db import Base, Record, factory, put
+from scripts.advisor_service_pack_20261215 import BASE_DIGEST, enrich
+from scripts.reply_scope_trial import (ROOT, AUTH, MASTER, KEY, START, candidate,
+    evidence, existing, freeze_rehearsal, read, sessions, settle, write)
+
+WORK=ROOT/'advisor-20261215'
+RETRY=ROOT/'advisor-20261215-retest'
+PARENT=ROOT/'verify/trial'
+CAP=8
+CASES=(1674,870,1535,910000)
+
+
+def build():
+    prev=read(PARENT/'candidate.json')
+    if prev['digest']!=BASE_DIGEST or digest({k:v for k,v in prev.items() if k!='digest'})!=BASE_DIGEST:
+        raise ValueError('Review baseline')
+    config=candidate()['config']
+    config['policy']['timeout_seconds']=prev['config']['policy']['timeout_seconds']
+    trial=compile_catalog_release(config,enrich(prev['catalog']),trial=True)
+    if (not trial['trial_only'] or trial['model_spec']['model']!='deepseek-flash'
+            or trial['model_spec']!=prev['model_spec'] or trial['rules']!=prev['rules']
+            or any(config[k]!=v for k,v in prev['config'].items() if k not in ('skills','scoped_methods'))):
+        raise ValueError('Unexpected settings')
+    return trial
+
+
+def retry_cap():
+    # A single interrupted batch only. Never retry a partial conversation or
+    # reclaim any unresolved reservation after a provider rejection.
+    for case in CASES:
+        attempt=read(WORK/f'trial/D/{case}-B-1.json')
+        if attempt['dialogue'] or attempt.get('failure')!='ModelUnavailable: Model HTTP 402':
+            raise ValueError('Only an empty HTTP 402 batch can be retried')
+    previous=read(WORK/'settlement.json')['cost_and_reservations_cny']
+    if not 0<=previous<=1:
+        raise ValueError('Retry would exceed original sublimit')
+    return CAP-1
+
+
+def reserve(folder,cap):
+    with sessions()() as db:
+        db.execute(text('BEGIN IMMEDIATE'))
+        row=db.get(Record,'model-budget')
+        b=row.payload
+        expected=START
+        prior=['calibration','repeat','verify']
+        if folder==RETRY:
+            if cap!=retry_cap():
+                raise ValueError('Check retry cap')
+            prior.append(WORK.name)
+        elif folder!=WORK or cap!=CAP:
+            raise ValueError('Invalid rehearsal')
+        for name in prior:
+            path=ROOT/name
+            closed=db.get(Record,read(path/'allocation.json')['master_reservation_id']).payload
+            cost=read(path/'settlement.json')['cost_and_reservations_cny']
+            if (closed['status']!='settled_allocation' or closed['model']!=KEY
+                    or closed['charged_cny']!=cost or closed['child_ledger']!=str(path/'replays.db')):
+                raise ValueError('Unsettled')
+            expected+=cost
+        auth=read(AUTH)
+        used=b['reserved_cny']
+        if (not b['approved'] or auth not in b['authorizations'] or auth['task_cap_cny']!=50
+                or abs(used-expected)>1e-6 or used+cap>min(START+50,b['limit_cny'])):
+            raise ValueError('Review existing allocation')
+        folder.mkdir(exist_ok=False)
+        hold=put(db,'cost',dict(model=KEY,status='reserved',reserved_cny=cap,phase=folder.name))
+        info=dict(master_reservation_id=hold.id,master_start_cny=used,amount_cny=cap,
+                  authorization=AUTH.name,scope='Previously reviewed tapes only, no held-out expansion')
+        row.payload=dict(b,reserved_cny=used+cap)
+        write(folder/'allocation.json',info)
+        db.commit()
+    engine,child=factory('sqlite:///'+(folder/'replays.db').as_posix())
+    Base.metadata.create_all(engine)
+    with child() as db:
+        put(db,'budget',dict(approved=True,limit_cny=cap,reserved_cny=0,authorizations=[info]),id='model-budget')
+        db.commit()
+
+
+def check_balance(cap):
+    from scripts.rehearsal_environment import environment
+    environment()
+    response=httpx.get('https://api.deepseek.com/user/balance',timeout=10,
+        headers={'Authorization':'Bearer '+os.environ['BETA_TEST_MODEL_KEY']})
+    response.raise_for_status()
+    report=response.json()
+    balance=next(float(row['total_balance']) for row in report['balance_infos'] if row['currency']=='CNY')
+    if not report['is_available'] or balance<cap:
+        raise ValueError(f'Provider balance {balance:.2f} CNY below {cap} CNY. No reservation made.')
+
+
+def run(retry=False):
+    folder,cap=(RETRY,retry_cap()) if retry else (WORK,CAP)
+    if folder.exists():
+        raise ValueError('Previous results exist')
+    snap=build()
+    cases=[c for c in read(PARENT/'cases.json') if c['source_conversation_id'] in CASES]
+    if len(cases)!=len(CASES) or any(c.get('held_out') or c['privacy_review'] not in (
+            'reviewed','synthetic_no_personal_data') for c in cases):
+        raise ValueError('Unreviewed tape')
+    methods=evidence()
+    check_balance(cap)
+    reserve(folder,cap)
+    write(folder/'methods.json',methods)
+    freeze_rehearsal(folder,'trial',cases,snap,cap,AUTH,KEY,[Path(__file__).resolve(),
+        Path(__file__).with_name('advisor_service_pack_20261215.py').resolve(),PARENT/'cases.json',
+        PARENT/'candidate.json',folder/'methods.json'])
+    write(folder/'trial/candidate.json',snap)
+    existing.CAPS[2]=cap
+    opts=SimpleNamespace(ids=list(map(str,CASES)),stage=3,repeat=[1],version='trial',observe_silence=True)
+    asyncio.run(existing.execute(opts,folder/'trial','sqlite:///'+(folder/'replays.db').as_posix()))
+    print(settle(folder,MASTER,reason='Targeted comparison only. No authorization to expand.'))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--retry',action='store_true')
+    run(parser.parse_args().retry)

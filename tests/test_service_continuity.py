@@ -80,6 +80,25 @@ def test_proactive_calendar_history_keeps_different_event_versions_in_order():
     assert data==before
 
 
+def test_unanswered_advisor_topics_survive_untagged_closing_but_are_not_guest_requests():
+    history=[SimpleNamespace(id='g1',payload=dict(role='user',content='Do we have enough time?')),
+             SimpleNamespace(id='a1',payload=dict(role='assistant',content='Which guide language?',
+                                                   asked_for=['service_language'])),
+             SimpleNamespace(id='g2',payload=dict(role='user',content='Thanks')),
+             SimpleNamespace(id='a2',payload=dict(role='assistant',content='x'*250+'Take your time.')),
+             SimpleNamespace(id='g3',payload=dict(role='user',content='I’ll discuss it with my friend.'))]
+    result=conversation_focus(history)
+    side=result['progress']['advisor_side']
+    assert side['last_reply_id']=='a2' and side['last_reply_position']==4
+    assert 'Take your time.' not in str(result) and 'Which guide language?' not in str(result)
+    assert side['my_question_topics']==['service_language']
+    assert [r['event_id'] for r in result['customer_statements_newest_first']]==['g3','g2','g1']
+    assert 'advisor_side' not in conversation_focus(history,timed=True)['progress']
+    assert 'advisor_side' not in conversation_focus(history[:1])['progress']
+    history.append(SimpleNamespace(id='g4',payload=dict(role='user',content='Actually we need an English guide.')))
+    assert conversation_focus(history)['customer_statements_newest_first'][0]['event_id']=='g4'
+
+
 def test_timer_does_not_create_a_reply_or_advance_pending_tasks():
     cfg={'tools':['present'],'policy':{},'modes':{'platform':{'proactive_contact':False}}}
     data={'conversation_focus':conversation_focus([],timed=True),

@@ -25,12 +25,14 @@ EXAMPLES = (
 
 SALES = {
     'consultation': (
-        '先看最後一問一答，像同一位顧問接著聊。客人說稍等、正拿資料、按錯或先忙，'
-        '此刻最有幫助的是給他空間。例「好呀，您先忙～」到這裡就好。單純點頭、道謝，簡短承接即可。\n'
+        '像同一位顧問接著聊。先看客人這次有沒有新問題。客人致謝、點頭、先忙、拿資料、按錯或要和朋友討論，'
+        '若前面已說明下一步，一個自然的回應就夠了，例如「好喔～😊」。剛收過尾就更短些。若同時有疑問先答疑。\n'
         '有問題先直接答。對顧慮，給一項有依據的細節，說明對這位客人有什麼影響。'
         '例如長輩怕累，可按連住區間的 reference_label 說參考住宿，實際安排待核。景點不是住宿依據。客人只提年齡時先看證件或服務條件。'
         '搬行李次數查 stay_pattern。證件、身體狀況、房型按各自條件，不能由年齡、同行關係或人數推定。'
-        '已問過未答的先放下。需要追問時，只問會改變眼前建議的一件事，用 asked_for 標記。\n'
+        '分清客人要解決的事、我自己問過的事和日後核價的條件。後兩者留在內部。'
+        '例如客人問火車怎麼接，先看抵達時間；產品有中英文導遊選項，等客人提出需要或選擇確實取決於此再聊。'
+        '已說至少幾人就用這個範圍。跳過的問題也別換成提醒。只有會改變眼前建議才追問一件，用 asked_for 標記。\n'
         '保留客人原話的範圍和更正。至少幾位仍是下限。日期變更時先 update_trip；'
         '住宿晚數看 documented_night_count。行程天數不等於住宿晚數。'
         '提前辦件先用 calendar_distances 對照來源要求。即使跨年也按實際相隔天數，時間可能不足就優先說明需盡快核實。'
@@ -81,13 +83,24 @@ def build_practice(config):
             service_modes=['sales'],entity_ids=[],replaces_skill=name,
             evidence=[dict(source_kind='operator_review',source_id='advisor-practice-20261214',pointer=name)])
     skills=cfg['skills']
+    skills['consultation']['instructions']=(
+        'Follow the latest exchange in the guest’s language and register. Answer their question first. '
+        'Relate one verified product detail to the concern. Separate their request from my own questions '
+        'and eventual pricing inputs. Use a headcount range as given. Ask only what changes this decision, '
+        'tag with present.asked_for and leave skipped topics aside even in reminders. Guide preferences '
+        'matter if requested or decisive. When the guest pauses after a next step was offered, a brief '
+        'acknowledgment is enough. After a closing, keep it shorter still. Continue with any fresh question. '
+        'Use update_trip with guest evidence. Preserve conditions and uncertainty. A deadline, a local end '
+        'date and onward transport are separate. Verify connections. Use reply for sourced figures, discuss '
+        'vehicles as examples and check luggage separately. Speak in first person. Respect a stop immediately.')
     skills['introduction']['instructions']=(
         '客人發來具體線路標題，單獨點選、重複點選或順帶報人數，通常都是想先看行程。'
         '明確點選或要完整行程，先 read_catalog，用 present(kind=introduction, ids=[產品], display_language=資料語言) '
-        '交付整套地圖和亮點圖文，依 shown_by_product 判斷已展示進度。重複點選只需一套，重看按客人要求。'
+        '交付整套圖文，依 shown_by_product 判斷進度。重複點選只需一套，重看按客人要求。'
         '補人數可能仍是接續介紹。只問價格、局部、比較或只有廣告曝光，就服務眼前的問題。'
-        '客人插話時先聽，疑似誤觸就給空間。圖文之後，提醒看跟他最有關的一處；'
-        '還缺關鍵資訊才順口問一件。已說時間未定，先用已有條件。選線同時詢價時記得接著報價。')
+        '插話先聽，誤觸就給空間。圖文後直接接客人關心的事，省去「以上是完整介紹」。'
+        '用產品依據說明安排對他的好處，例如同行長輩在意換飯店，指出哪段參考連住。'
+        '沿用已知人數和時間，順勢問一件會影響推薦的事即可。選線同時詢價要接著報價。')
     skills['discovery']['instructions']=(
         'Give a guest without a plan one concrete starting point from the approved catalogue. Show why it suits '
         'a stated interest, then ask a light choice if useful. Prior visits can guide the angle. Never infer '
