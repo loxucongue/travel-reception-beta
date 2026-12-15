@@ -132,11 +132,22 @@ def desk_request(db, session, source, topic, excerpt, *, contact=False):
 
 def handoff_evidence(db,session,snapshot,args):
     """The model owns intent. Verify the event and any claimed policy authority."""
-    latest = next(rows(db,session.id,'message'),None)
-    if (not latest or latest.id!=args['source_id'] or latest.payload.get('role')!='user'
-            or latest.payload.get('guest_image') or not args['quote'].strip()
-            or args['quote'] not in latest.payload['content']):
+    # Same wall-clock timestamp is possible on queued or bursty inbound events.
+    # A UUID is never evidence of causal order. Require a unique newest revision.
+    source=db.get(Record,args['source_id'])
+    if (not source or source.owner!=session.id or source.kind!='message'
+            or source.payload.get('role')!='user' or source.payload.get('guest_image')
+            or source.payload.get('revision',session.revision)!=session.revision
+            or not args['quote'].strip() or args['quote'] not in source.payload['content']):
         return None
+    current=db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message',
+                                          Record.id!=source.id,Record.created_at>=source.created_at))
+    for other in current:
+        if (event_time(other)!=event_time(source) or other.payload.get('role')!='user'
+                or not isinstance(source.payload.get('revision'),int)
+                or not isinstance(other.payload.get('revision'),int)
+                or other.payload['revision']>=source.payload['revision']):
+            return None
     if args['basis']=='required_rule':
         from beta.scoped_rules import resolve_rules
         selected=db.get(Record,session.payload['trip_id']).payload.get('selected_route',{})

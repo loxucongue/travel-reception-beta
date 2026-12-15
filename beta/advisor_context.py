@@ -330,7 +330,7 @@ def introduction_choice(name, arguments, result, context, tools, inspected=()):
         'present_if_selected':options,
         'scope':'A lookup or calculated fare is not a display. No complete introduction receipt in this window. '
                 'For a newly selected tour, present the ordered pictures first, then answer remaining questions. '
-                'A party size can accompany a selection. For price-only, comparison or a detail, just answer it.'}}
+                'A party size can accompany a selection. For one picture, use single_image_option and its correct translation. For price-only, comparison or a detail, just answer it.'}}
 
 
 def days_from_consultation(dates):
@@ -356,6 +356,7 @@ def days_from_consultation(dates):
                 continue
             facts.append(dict(event_id=event,state=claim['state'],meaning=value.get('meaning'),
                 relation=value.get('relation'),place=value.get('place'),date=target.isoformat(),
+                written_date=f'{target.year}年{target.month}月{target.day}日',
                 days_from_today=(target-today).days))
     if not facts:
         return {}
@@ -414,6 +415,7 @@ def service_evidence(name, arguments, result, trip, focus):
             place = value.get('place')
             if value.get('meaning')!='return':
                 if value.get('relation')=='not_after' and (not place or place not in words):
+                    evidence['connection_evidence']=connection_evidence()
                     evidence.setdefault('unresolved_deadlines',[]).append({
                         'guest_event':source['source_id'],'guest_words':words if len(words)<=240 else None,
                         'endpoint_in_excerpt':None,'event_interpretation':'verify against the original words'})
@@ -528,6 +530,9 @@ def guest_focus(data, config, mode):
                 row['event']=value.get('meaning')
                 if claim.get('place_evidence'):
                     row['place_evidence']=claim['place_evidence']
+                if value.get('relation')=='not_after' and (not value.get('place') or claim.get('place_evidence')):
+                    row['open_deadline']={'stated':quotes[-1]['words'],'usable_spare_days':None,
+                                          'next':'Quote the deadline as stated. Travel to the unknown endpoint may take the whole interval.'}
                 if row['event']=='return' and (not value.get('place') or claim.get('place_evidence')):
                     row['unconfirmed']=['return endpoint','local departure day','arrival home']
                     row['for_reply_and_handoff']='Preserve the guest’s return wording. If feasibility depends on the endpoint, ask what they must reach by then.'
@@ -540,7 +545,7 @@ def guest_focus(data, config, mode):
         'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
     progress={'guest_sources':evidence[:8],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
-    if any(row.get('event')=='return' for row in evidence):
+    if any(row.get('event')=='return' or row.get('open_deadline') for row in evidence):
         progress['connection_evidence']=connection_evidence()
     timing=days_from_consultation(trip.get('dates',{}))
     if timing:
@@ -594,7 +599,7 @@ def guest_focus(data, config, mode):
              for key,choice in [('channel_preference','alternate_channel'),('external_consent','allowed')]):
         progress['contact']={'continuation':'Follow the latest guest choice. Check consent separately from channel. '
                              'If the guest is fetching contact details, acknowledge and give them time. '
-                             'Keep remaining trip questions for later. No new invitation needed.'}
+                             'Keep this exchange about the channel only. No trip recap or new invitation needed.'}
     elif data.get('recorded_contact_invitations'):
         progress['contact']={'invitation_on_record':True}
         receipt=data['recorded_contact_invitations'][0]

@@ -37,7 +37,7 @@ SALES = {
         '住宿晚數看 documented_night_count。行程天數不等於住宿晚數。'
         '提前辦件先用 calendar_distances 對照來源要求。即使跨年也按實際相隔天數，時間可能不足就優先說明需盡快核實。'
         '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
-        '只補充人數時，例如「好，至少三位，其他朋友等確定再算進來～」。把待辦留在內部，'
+        '只補充人數就接住人數，選了聯絡方式就只接這項。例：「好呀，方便傳一下號碼給我嗎？」若正在取碼就等。把待辦留在內部，'
         '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。缺少適用報價時，把客人原問題用 concerns 的 request_review 留給內部核價，繼續在此服務。承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
         '先按客人要的當地天數查 local_duration_directory 和 read_catalog，說清團型差異。'
@@ -51,7 +51,7 @@ SALES = {
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
         '只問抵達日期時，同時區有車程就用 calculate_dates 的 start 和 transit_hours，再用 reply 的 calendar_source_id 單獨展示去程估算。去程本身有衝突時用 consultation 先回答哪裡接不上。核對旅客是否已到上車地，班次未明時保留條件。'
         '缺抵達依據可用 explain_missing_connections。回程地點不明可選 ask_endpoint_instead。'
-        '客人只說「最晚週末回」，就保留「最晚週末回」，終點仍未知。客人提出的假設在跟進時仍是假設。'
+        '期限的地點只抄該句原文。客人說「最晚週末回」，意思記 return，地點留空。日期參考 written_date，保留假設。'
         '日期答覆可用 asked_for 配合 follow_up 問一句，優先釐清相衝的去程。'
         '例：週一到、玩五天，就算到週五。週末可能全程在轉車，仍無法判斷哪天能到家。'
         '當地結束和回程之間的日期是待核交通段。談後續玩法前，先核實是否有可用的時間。'
@@ -97,7 +97,7 @@ def build_practice(config):
         '客人發來具體線路標題，單獨點選、重複點選或順帶報人數，通常都是想先看行程。'
         '明確點選或要完整行程，先 read_catalog，用 present(kind=introduction, ids=[產品], display_language=資料語言) '
         '交付整套圖文，依 shown_by_product 判斷進度。重複點選只需一套，重看按客人要求。'
-        '補人數可能仍是接續介紹。只問價格、局部、比較或只有廣告曝光，就服務眼前的問題。'
+        '只要某語言的圖時，從 material_references 選對應圖，用 recommendation 指定該圖。介紹包語言跟單張譯圖分開。只問價格、局部、比較或只有廣告曝光，就服務眼前的問題。'
         '插話先聽，誤觸就給空間。圖文後直接接客人關心的事，省去「以上是完整介紹」。'
         '用產品依據說明安排對他的好處，例如同行長輩在意換飯店，指出哪段參考連住。'
         '沿用已知人數和時間，順勢問一件會影響推薦的事即可。選線同時詢價要接著報價。')
@@ -106,7 +106,7 @@ def build_practice(config):
         'a stated interest, then ask a light choice if useful. Prior visits can guide the angle. Never infer '
         'eligibility. Check local_duration_directory for other lengths missed by text ranking. Read the matching '
         'route before comparing service. Filter by explicit limits, rank by preferences, broaden an empty search. '
-        'A suggestion is not a selection.')
+        'For extra time, use verified modules to sketch how to slow the pace. Make it a suggestion and leave new costs open. A suggestion is not a selection.')
     skills['comparison']['instructions']=(
         'Compare the few differences that change this decision. For a shorter trip, explain what they keep and what '
         'they give up. For a price concern compare documented inclusions and exclusions. Keep each variant, supplier '

@@ -48,3 +48,30 @@ def test_service_projection_uses_task_receipt_and_review_trigger():
     for trigger in ('guest_message','scheduled_review'):
         hint=service_evidence('read_catalog',{},dict(status='success'),{}, {'progress':{'trigger':trigger}})
         assert ('review_scope' in hint)==(trigger=='scheduled_review')
+
+
+def test_market_dimensions_distinguish_omitted_from_unconfirmed_terms():
+    from beta.presentation_context import charge_options
+    narrow={'kind':'route','facts':[],'available_dimensions':['financial_terms','materials','service_scope']}
+    charge_options(narrow,None,'platform','demo')
+    assert narrow['package_coverage']['published_inclusions_and_exclusions'] is None
+    assert narrow['read_package_terms']==dict(ids=['demo'],dimensions=['service_scope'])
+    priced={'kind':'route','facts':[{'key':'excluded'}],'available_dimensions':['included','excluded']}
+    charge_options(priced,None,'platform','demo')
+    assert 'package_coverage' not in priced
+    assert priced['read_package_terms']['dimensions']==['included']
+    unscoped={'kind':'route','facts':[]}
+    charge_options(unscoped,None,'platform','demo')
+    assert 'package_coverage' not in unscoped
+
+
+def test_single_image_is_optional_and_only_offered_after_a_scoped_material_read():
+    item=dict(id='demo',kind='route',material_references=[dict(id='m',caption='map')])
+    raw=dict(status='success',items=[item])
+    def current(dimensions,enabled=True):
+        return model_tool_result('read_catalog',{'dimensions':dimensions},raw,presentation_enabled=enabled)['items'][0]
+    choice=current(['materials'])['single_image_option']
+    assert choice['ids']==['demo'] and choice['kind']=='recommendation'
+    assert 'single_image_option' not in current(['materials'],False)
+    assert 'single_image_option' not in current(['itinerary'])
+    assert 'single_image_option' not in item

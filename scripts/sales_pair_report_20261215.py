@@ -28,7 +28,7 @@ def measure(rows):
                 longest_seconds=max(times,default=None),actions=dict(actions),
                 model_calls=sum(len(r['metrics']['model_calls']) for r in rows),
                 tool_calls=sum(len(r['tool_evidence']) for r in rows),
-                welcome_body_chars=len(incoming[0]['output']))
+                welcome_body_chars=len(incoming[0]['output']) if incoming else None)
 
 
 def build():

@@ -17,7 +17,7 @@ def start(db,sid):
     snapshot=db.get(Record,session.payload['release_id']).payload
     def guest(text):
         session.revision+=1
-        event=put(db,'message',dict(role='user',content=text),owner=sid)
+        event=put(db,'message',dict(role='user',content=text,revision=session.revision),owner=sid)
         db.flush()
         return dict(source_id=event.id,quote=text)
     def call(name,**args):
@@ -154,3 +154,44 @@ def test_end_only_this_turn_after_previous_reply_then_reopen(store,response):
         assert not desk(db,s)['human']
         guest('Can I still ask a question?')
         assert call('present',kind='consultation',customer_message='Of course.')['turn_complete']
+
+
+def test_handoff_uses_guest_revision_for_same_clock_tick(store):
+    from beta.consultation import handoff_evidence
+    from datetime import datetime,timezone
+    sid,_=setup(store)
+    with store() as db:
+        session,snap,guest,_=start(db,sid)
+        earlier=guest('I need a person')
+        latest=guest('Keep talking here')
+        for arg,new_id in [(earlier,'zzz'),(latest,'aaa')]:
+            event=db.get(Record,arg['source_id'])
+            event.created_at=datetime(2030,1,1,tzinfo=timezone.utc)
+            event.id=arg['source_id']=new_id
+        db.flush()
+        def current(arg):
+            return handoff_evidence(db,session,snap,dict(**arg,basis='customer_transfer',rule_id=''))
+        assert not current(earlier)
+        assert current(latest)['source_id']=='aaa'
+        same=db.get(Record,'zzz')
+        same.payload={k:v for k,v in same.payload.items() if k!='revision'}
+        db.flush()
+        assert not current(latest)
+
+
+def test_deadline_cannot_inherit_a_place_from_an_earlier_event(store):
+    sid,_=setup(store)
+    with store() as db:
+        session,snap,guest,call=start(db,sid)
+        def save(phrase,place):
+            return call('update_trip',field='dates',state='known',topic='transport',
+                date_choices=dict(meaning='departure',place=place,relation='not_after',
+                                  alternatives=[dict(year=2027,month=1,day=14)]),**guest(phrase))
+        assert save('14日以前離開拉薩','拉薩')['claim']['value']['place']=='拉薩'
+        result=save('改一下，最晚14號回吧','拉薩')
+        assert result['missing']==['deadline_endpoint_in_latest_source']
+        saved=db.get(Record,session.payload['trip_id']).payload['dates']['transport']
+        assert saved['value']['place']=='' and saved['value']['meaning']=='unspecified'
+        assert saved['value']['relation']=='not_after' and saved['value']['alternatives'][0]['day']==14
+        assert saved['evidence'][0]['quote']=='改一下，最晚14號回吧'
+        assert save('We must leave Sydney by Jan 14','Sydney')['claim']['value']['meaning']=='departure'

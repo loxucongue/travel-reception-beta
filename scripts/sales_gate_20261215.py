@@ -91,11 +91,13 @@ def run(stage):
     elif stage=='sales':
         cases=scenarios.sales()
     elif stage=='risk':
-        cases=scenarios.risk()+scenarios.long_tapes()
+        cases=(scenarios.risk()+scenarios.paired([1674,1535])+scenarios.history([1276])
+               +[c for c in scenarios.sales() if c['source_conversation_id'] in (982001,982003)]
+               +scenarios.long_tapes())
     else:
         raise ValueError('Independent set requires separate privacy review')
     ids=[str(c['source_conversation_id']) for c in cases]
-    if (len(set(ids))!={'pair':6,'sales':13,'risk':10}[stage] or len(ids)!=len(set(ids))
+    if (len(set(ids))!={'pair':6,'sales':13,'risk':15}[stage] or len(ids)!=len(set(ids))
             or any(c['privacy_review'] not in ('reviewed','synthetic_no_personal_data')
                    or c['held_out'] for c in cases)):
         raise ValueError('Unexpected sample or privacy status')
@@ -107,7 +109,7 @@ def run(stage):
         *extra,Path(__file__).resolve(),source,SOCIAL/'trial/candidate.json',folder/'methods.json'])
     write(folder/'trial/candidate.json',current)
     existing.CAPS[2]=cap
-    groups=[(ids[:6],[1,2,3]),(ids[6:],[1])] if stage=='risk' else [(ids,[1])]
+    groups=[(ids[6:11],[1]),(ids[:6],[1,2,3]),(ids[11:],[1])] if stage=='risk' else [(ids,[1])]
     async def rehearse():
         for selected,repeats in groups:
             opts=SimpleNamespace(ids=selected,stage=3,repeat=repeats,version='trial',observe_silence=True)

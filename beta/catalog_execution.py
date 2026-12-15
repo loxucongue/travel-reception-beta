@@ -172,10 +172,15 @@ class CatalogExecutor:
                 value=args['duration_details']
             # Evidence is for this update only. A previous departure point,
             # or a translated guess, cannot establish a new return endpoint.
-            uncertain_endpoint = (args['field']=='dates' and value and value.get('meaning')=='return'
+            uncertain_endpoint = (args['field']=='dates' and value
+                                  and (value.get('meaning')=='return' or value.get('relation')=='not_after')
                                   and value.get('place') and value['place'] not in args['quote'])
             if uncertain_endpoint:
+                # A deadline remains useful even if the proposed location was
+                # inferred. Keep the original proposal in the tool trace only.
                 value={**value,'place':''}
+                if value.get('meaning')!='return':
+                    value['meaning']='unspecified'
             if args['state'] == 'known':
                 if args['field'] == 'party_size':
                     if isinstance(value,dict):
@@ -226,7 +231,8 @@ class CatalogExecutor:
                     from beta.consultation import desk_request
                     result['desk_request']=desk_request(db,session,source,args['topic'],args['quote'])
             if uncertain_endpoint:
-                result['missing']=['return_endpoint_in_latest_source']
+                result['missing']=['return_endpoint_in_latest_source' if value['meaning']=='return'
+                                   else 'deadline_endpoint_in_latest_source']
                 result['scope']='Deadline saved. Endpoint left open. Use the exact place as spoken in the corrected clause, or leave it unknown.'
             return result
         if name == 'update_communication':

@@ -117,6 +117,22 @@ def fare_path(snapshot, mode, product_id):
 
 
 def charge_options(view, snapshot, mode, product_id):
+    # Route dimensions already reflect this release, permission scope and market.
+    # A narrow read may have omitted the actual package terms.
+    if view.get('kind')=='route' and 'available_dimensions' in view:
+        available=set(view['available_dimensions'])
+        keys=available & {'included','excluded','service_scope','source_service_scope','included_reference'}
+        visible={f.get('key') for f in view.get('facts',[])}
+        omitted=sorted(keys-visible)
+        if omitted:
+            view['read_package_terms']={'ids':[product_id], 'dimensions':omitted}
+        if not available.intersection({'included','excluded'}):
+            view['package_coverage']={
+                'published_inclusions_and_exclusions':None,
+                'scope':'Confirm only specific entitlements stated by an applicable service record. '
+                        'If asked whether meals, flights or lodging are covered, missing terms leave each item unconfirmed. '
+                        'The ability to request a change is independent of the standard package.',
+                'offer':'Note a guest preference without assuming they must arrange anything themselves.'}
     path=fare_path(snapshot,mode,product_id)
     if path:
         view['fare_path']=path
@@ -226,7 +242,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         cue={
             ('proactive_permission','declined'):'When this is a stop request, a brief acknowledgement completes the turn. No sales question. Answer any explicit open question here.',
             ('channel_preference','current_platform'):'Keep the next step and any estimate in this chat.',
-            ('channel_preference','alternate_channel'):'Follow the guest’s choice. If they are getting their contact details, acknowledge briefly and leave the next move to them. No intake question is needed.',
+            ('channel_preference','alternate_channel'):'Respond to the channel choice alone. If an identifier is still needed and welcome, one short request is enough. If they are getting it, acknowledge and wait. Keep dates, quotes and desk work out of this exchange.',
             ('external_consent','allowed'):'Permission is not contact details. If the guest is taking the next step now, a simple acknowledgement is enough. Keep unresolved trip questions for later.',
             ('contact_status','provided'):'Use present(kind=contact_receipt,display_language=zh or en) if no other question remains. Contact review is internal. No work or outbound contact has begun.',
         }.get((field,value))
@@ -244,6 +260,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             charge_options(item,snapshot,mode,item.get("id"))
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
                 item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
+            if (presentation_enabled and item.get('id') and item.get('material_references')
+                    and 'materials' in arguments.get('dimensions',[])):
+                item['single_image_option']={
+                    'tool':'present','kind':'recommendation','ids':[item['id']],
+                    'choose':'Pick one exact material_id from material_references by caption. Pass material_ids=[that ID] and reasons keyed by product ID. For one map or translation prefer this to a full introduction. The package language describes the package, not the requested picture. Keep speaking the guest’s language.'}
             item['itinerary_scope'] = {
                 'covers':'Itinerary days and endpoints describe the local route. They establish neither '
                          'ticket inclusion nor exclusion, overnight count, operating season or return home.',

@@ -351,7 +351,7 @@ class SocialReply(Arguments):
     language: str = Field(min_length=1, max_length=80,
         description='Choose the written language of the guest, following explicit requests and recent guest turns. Use standard written Chinese unless the guest writes or requests a dialect.')
     text: str = Field(min_length=1, max_length=6000,
-        description='A small social reaction in that language. The guest is pausing. Leave plans, promises and questions for another turn.')
+        description='A single social reaction to the pause itself. For example, if someone is fetching something, ‘Take your time.’ or ‘好呀，不急～’. Stop there. A work update is a separate receipt.')
 
     @field_validator('language','text')
     @classmethod
@@ -362,7 +362,7 @@ class SocialReply(Arguments):
 
 
 class Wait(Reason):
-    acknowledgement: SocialReply | None = Field(None,description='Optional inbound reaction. Omit to simply wait, especially if we just exchanged goodbyes.')
+    acknowledgement: SocialReply | None = Field(None,description='Optional inbound reaction. Prefer silence if we just exchanged goodbyes or the guest is busy taking their next step.')
     close_after_reply_id: str = Field('', description="Inbound only: copy advisor_side.last_reply_id when the guest simply acknowledges our completed exchange. Omit for scheduled reviews.")
 
 
