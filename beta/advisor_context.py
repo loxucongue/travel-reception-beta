@@ -375,6 +375,15 @@ def service_evidence(name, arguments, result, trip, focus):
     progress = focus.get('progress', {})
     asked = progress.get('already_asked', {})
     evidence = {}
+    if name=='update_trip':
+        note=result.get('desk_request',{})
+        if note.get('status') in ('pending','needs_review','claimed'):
+            evidence['desk_note']={'status':note['status'],'checking_started':False,
+                                   'scope':'Local note only. State what needs checking, not activity. No update or future contact is due from this note.'}
+        elif arguments.get('field') in ('party_size','dates','travel_party','duration'):
+            evidence['change_scope']='Guest detail recorded only. If this settles the question, acknowledge just that detail or wait. Repeating a quote or offering an update is unnecessary.'
+    if progress.get('trigger')=='scheduled_review' and name in ('read_catalog','present','quote'):
+        evidence['review_scope']='The timer found no new service result. Start with a useful new detail itself, with its conditions. No progress preamble. Wait if there is nothing new.'
     if name=='check_timing' and result.get('journey'):
         journey=result['journey']
         evidence['journey_scope']={
@@ -427,7 +436,7 @@ def service_evidence(name, arguments, result, trip, focus):
                 'A return constraint does not establish a local departure date. Check guest words for the endpoint, '
                 'including translations. With an open endpoint, give only local start and finish under the guest’s '
                 'assumptions. No verified route back or spare days follow from a calendar interval or a fare window.')
-    if name in ('quote','calculate_dates','present') and asked:
+    if name in ('quote','calculate_dates','present','read_catalog') and asked:
         evidence['recent_question_topics'] = list(asked)
         evidence['question_scope'] = (
             'Questions I already asked, not confirmed answers. Use the range already available. '
@@ -446,6 +455,8 @@ def calendar_options(view, service, focus, enabled):
     """Offer the agent a bounded, usable alternative to extrapolating from a day count."""
     if (not enabled or focus.get('progress',{}).get('trigger')!='guest_message'
             or not view.get('calendar_record_id') or view.get('status')!='success'):
+        return {}
+    if view.get('operation')=='transit_estimate':
         return {}
     missing_start=bool(service.get('presentation_gap'))
     open_return=bool(service.get('open_connection'))

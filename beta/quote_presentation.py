@@ -71,6 +71,11 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
             payload['result'].get('source_as_of') != business_date().isoformat()):
         return {'status':'not_applicable','reason':'quote_context_changed',
                 'correction':'The customer turn, pricing-related notes or business date changed. Reassess and query quote again before presenting. The old calculation stays in history.'}
+    # A price gap certifies neither a fare nor any action by the desk.
+    # Refuse the composite before writing a card. Never edit the agent's prose.
+    if payload['result'].get('quote_kind')=='unpriced' and args.get('follow_up','').strip():
+        return {'status':'not_applicable','reason':'unpriced_question_outside_receipt',
+                'correction':'Nothing displayed. For a sourced gap use reply with quote_source_id and optional approved reply_fields, omitting follow_up and asked_for. For a separate guest decision use consultation. A missing rate proves no desk work.'}
     previous = db.scalar(select(Record).where(Record.kind=='presentation',Record.owner==session.id,
         Record.payload['quote_source_id'].as_string()==source.id,
         Record.payload['display_language'].as_string()==args['display_language']).limit(1))

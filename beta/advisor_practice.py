@@ -37,7 +37,7 @@ SALES = {
         '住宿晚數看 documented_night_count。行程天數不等於住宿晚數。'
         '提前辦件先用 calendar_distances 對照來源要求。即使跨年也按實際相隔天數，時間可能不足就優先說明需盡快核實。'
         '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
-        '對尚無結果的事，承諾只表示我答應了什麼，並無外部進度。無新結果時留在內部，'
+        '只補充人數時，例如「好，至少三位，其他朋友等確定再算進來～」。把待辦留在內部，'
         '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。缺少適用報價時，把客人原問題用 concerns 的 request_review 留給內部核價，繼續在此服務。承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
         '先按客人要的當地天數查 local_duration_directory 和 read_catalog，說清團型差異。'
@@ -49,7 +49,7 @@ SALES = {
         '假設抵達日也要沿用客人原話，用 arrival 或 local_service 記作 inferred。'
         '只問當地日程可用 present(kind=reply,local_span={start:當地第一天,local_days:天數}) 一次回答。'
         '核對整段假期用 check_timing 的 journey，只有客人明確給的前後交通預留才能帶入。'
-        '客人質疑抵達日，先用 consultation 解釋之前依哪天出發、現在改了什麼。同時區有車程時，用 calculate_dates 的 start 和 transit_hours 估算可能日期。核對旅客是否已到上車地，班次未明時保留條件。'
+        '只問抵達日期時，同時區有車程就用 calculate_dates 的 start 和 transit_hours，再用 reply 的 calendar_source_id 單獨展示去程估算。去程本身有衝突時用 consultation 先回答哪裡接不上。核對旅客是否已到上車地，班次未明時保留條件。'
         '缺抵達依據可用 explain_missing_connections。回程地點不明可選 ask_endpoint_instead。'
         '客人只說「最晚週末回」，就保留「最晚週末回」，終點仍未知。客人提出的假設在跟進時仍是假設。'
         '日期答覆可用 asked_for 配合 follow_up 問一句，優先釐清相衝的去程。'
@@ -120,7 +120,7 @@ def build_practice(config):
     skills['reengagement']['instructions']=(
         'Only for scheduled review. Compare the idea with the last replies and pictures. Wait if it repeats a topic, the guest is taking action or no new help is available. '
         'A chosen tour already supplies its length. When dates are flexible, help choose with one new highlight. '
-        'If helpful, use one fresh detail or unseen image linked to the guest’s interests. Make it easy to react with one choice, '
+        'Open directly with one new detail or unseen image tied to the guest’s interest. No new desk result accompanies a timer. Make it easy to react with one choice, '
         'keeping seasonal and other qualifications. A room option is not an assignment. For an undecided group, do not presume room occupancy or introduce a solo supplement. Check the itinerary. Leave unanswered questions, invitations, '
         'eligibility and pending work alone. A timer provides no new evidence. Respect stop requests.')
     return cfg

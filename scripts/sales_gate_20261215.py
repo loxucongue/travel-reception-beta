@@ -81,12 +81,21 @@ def run(stage):
             or current['model_spec']['model']!='deepseek-flash' or not current['trial_only']
             or any(current[k]!=baseline[k] for k in ('catalog','rules','model_spec'))):
         raise ValueError('Trial must use same frozen model, policies and business facts')
-    if stage!='pair':
-        raise ValueError('Next set requires independent sample review')
+    from scripts import sales_scenarios_20261215 as scenarios
     source=SOCIAL/'trial/cases.json'
-    cases=read(source)
+    extra=[Path(scenarios.__file__).resolve(),scenarios.HISTORY]
+    if stage=='pair':
+        cases=read(source)
+        if {c['source_conversation_id'] for c in cases}!={1674,870,1535,910000,981501,981502}:
+            raise ValueError('Unexpected pair set')
+    elif stage=='sales':
+        cases=scenarios.sales()
+    elif stage=='risk':
+        cases=scenarios.risk()+scenarios.long_tapes()
+    else:
+        raise ValueError('Independent set requires separate privacy review')
     ids=[str(c['source_conversation_id']) for c in cases]
-    if (set(ids)!={'1674','870','1535','910000','981501','981502'} or len(ids)!=6
+    if (len(set(ids))!={'pair':6,'sales':13,'risk':10}[stage] or len(ids)!=len(set(ids))
             or any(c['privacy_review'] not in ('reviewed','synthetic_no_personal_data')
                    or c['held_out'] for c in cases)):
         raise ValueError('Unexpected sample or privacy status')
@@ -95,11 +104,15 @@ def run(stage):
     reserve(stage)
     write(folder/'methods.json',references)
     freeze_rehearsal(folder,'trial',cases,current,cap,AUTH,KEY,[
-        Path(__file__).resolve(),source,SOCIAL/'trial/candidate.json',folder/'methods.json'])
+        *extra,Path(__file__).resolve(),source,SOCIAL/'trial/candidate.json',folder/'methods.json'])
     write(folder/'trial/candidate.json',current)
     existing.CAPS[2]=cap
-    opts=SimpleNamespace(ids=ids,stage=3,repeat=[1],version='trial',observe_silence=True)
-    asyncio.run(existing.execute(opts,folder/'trial','sqlite:///'+(folder/'replays.db').as_posix()))
+    groups=[(ids[:6],[1,2,3]),(ids[6:],[1])] if stage=='risk' else [(ids,[1])]
+    async def rehearse():
+        for selected,repeats in groups:
+            opts=SimpleNamespace(ids=selected,stage=3,repeat=repeats,version='trial',observe_silence=True)
+            await existing.execute(opts,folder/'trial','sqlite:///'+(folder/'replays.db').as_posix())
+    asyncio.run(rehearse())
     print(settle(folder,MASTER,reason='One isolated comparison, review before next stage.'))
 
 

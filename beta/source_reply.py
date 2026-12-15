@@ -234,6 +234,18 @@ def calendar_binding(db,session):
 
 
 def calendar_text(result,en,hans=False):
+    if result.get('operation')=='transit_estimate':
+        day,hours=result['assumed_departure'],result['assumed_hours']
+        first,last=result['earliest_local_date'],result['latest_local_date']
+        span=first if first==last else first+(' or ' if en else ' 或 ')+last
+        if en:
+            return (f'Leaving on {day}, a {hours}-hour trip would put you there on {span}, depending on departure time. '
+                    'We still need the actual schedule. This only covers the outward journey.')
+        if hans:
+            return (f'如果 {day} 出发，按 {hours} 小时车程估算，会在 {span} 到，具体要看发车时间。'
+                    '这个估算只算去程，班次和回程衔接还没确定。')
+        return (f'如果 {day} 出發，按 {hours} 小時車程估算，會在 {span} 到，實際要看發車時間喔。'
+                '這裡只算了去程，班次和回程銜接還沒確定。')
     start,end,n=result['start'],result['end'],result['inclusive_calendar_days']
     if result.get('operation')=='local_itinerary':
         if en:
@@ -293,6 +305,11 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
     requirements=args.get('timing_requirements_only')
     if requirements and result.get('operation')!='local_itinerary':
         return {'status':'not_applicable','reason':'local_calculation_required'}
+    if result.get('operation')=='transit_estimate':
+        receipt['estimate_only']=True
+        if args.get('follow_up','').strip() or args.get('calendar_questions'):
+            return {'status':'not_applicable','reason':'estimate_only',
+                    'correction':'Use just calendar_source_id and language for an estimate. For conflicting dates explain the conflict in consultation.'}
     if result.get('operation')=='local_itinerary':
         trip=db.get(Record,session.payload['trip_id'])
         anchors=list(local_start_sources(trip.payload,result['start']))

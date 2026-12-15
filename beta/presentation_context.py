@@ -261,7 +261,13 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         return view
     if name == 'calculate_dates' and result.get('status') == 'success':
         if result.get('operation')=='transit_estimate':
-            return dict(result,response='Use consultation to answer the actual arrival question. An interval count answers a different question.')
+            view=deepcopy(result)
+            if presentation_enabled and result.get('calendar_record_id'):
+                from beta.source_reply import calendar_text, simplified
+                view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
+                view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            view['response']='For an arrival question give this conditional estimate alone. If the departure itself conflicts, explain that conflict in consultation. The return journey has not been calculated.'
+            return view
         if missing_local_start and result.get('operation')=='local_itinerary':
             # The original calculation stays on the trace. Exposing the agent's
             # own speculative dates as tool evidence creates a false source.
@@ -309,6 +315,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         if result.get('query_party_bounds'):
             view['party_scope']={'final_count':None,'bounds':deepcopy(result['query_party_bounds']),
                                  'meaning':'Compare the range as requested. Neither endpoint confirms attendance or room occupancy.'}
+        if result.get('quote_kind')=='unpriced' and result.get('quote_record_id') and arguments.get('product_id') and presentation_enabled and not prior_display:
+            from beta.source_reply import fare_text, simplified
+            view['gap_reply']={'kind':'reply','ids':[arguments['product_id']],'quote_source_id':result['quote_record_id']}
+            view['gap_preview']={lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            view['gap_scope']='Display gap_reply with optional approved reply_fields. Leave follow_up and asked_for empty. A desk note records the need only.'
         if result.get('quote_kind')=='unpriced' and not result.get('supplement_scenarios'):
             view['room_cost_status']={'payable':None,'verify':'Actual room allocation and applicable terms, even for odd-sized parties.'}
         view['fare_options'] = [

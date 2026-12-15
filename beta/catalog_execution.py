@@ -136,7 +136,8 @@ class CatalogExecutor:
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
-                result.get('operation') in ('difference','shift','local_itinerary') and result.get('inclusive_calendar_days')):
+                (result.get('operation')=='transit_estimate' or
+                 (result.get('operation') in ('difference','shift','local_itinerary') and result.get('inclusive_calendar_days')))):
             from beta.source_reply import calendar_binding
             binding={'calendar_binding':calendar_binding(db,session)}
             result={**result,'calendar_record_id':call_id}

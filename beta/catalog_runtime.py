@@ -453,7 +453,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             prior_display = None
                             fare_option = None
                             service = {}
-                            if call['name'] in ('update_trip','quote','calculate_dates','check_timing','present') and i in parsed:
+                            if call['name'] in ('update_trip','quote','calculate_dates','check_timing','present','read_catalog') and i in parsed:
                                 # State cached at the top of the model round can precede a correction
                                 # submitted earlier in this same batch.
                                 trip_row=db.get(Record,session.payload['trip_id'])
