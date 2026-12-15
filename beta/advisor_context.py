@@ -545,20 +545,21 @@ def guest_focus(data, config, mode):
         progress['concern_scope']='Check original guest words. Answered means I replied, not guest agreement. Address an outstanding gap with one applicable detail or explain what remains open.'
     if data.get('unfinished_help'):
         progress['outstanding_promises']=[
-            {'source_id':t['source_id'],'status':t.get('status','pending')}
+            {'status':t.get('status','pending'),**{k:t[k] for k in ('task_id','purpose','topic','source_id') if k in t}}
             for t in data['unfinished_help'][:3]]
         progress['checks_started']=[t['source_id'] for t in data['unfinished_help']
                                     if t.get('status')=='checking' and t.get('source_id')]
         progress['promise_scope']=(
             'Only checks_started has a work receipt. Empty = no check evidenced in progress. '
             'pending = note only. needs_review = changed request. claimed = assigned only. '
-            'Keep pending tasks in the internal handoff reason. To a guest asking for progress, '
-            'describe only the recorded step, e.g. “已記下，還需要確認”.')
+            'Use present kind=work_status with the matching unfinished_help task_id for a progress question. '
+            'Do not infer the stage of a different request.')
     if data.get('closed_help'):
         progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
         progress['review_evidence'] = {
             'new_guest_message':False,
+            'room_allocation':'A party size is not a rooming list. Offer a fresh experience or a rest stop rather than assigning rooms and supplements during silence.',
             'external_verification_results_reported_by_timer':False,
             'outstanding_task_count':len(data.get('unfinished_help', [])),
             'scope':'No answer to a previous question can be inferred from silence. '
@@ -841,9 +842,14 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
                 'last_reply_id':recent[previous-1].id,
                 'last_reply_position':previous,
                 'my_question_topics':list(current.get('already_asked',{})),
+                'end_exchange_option':{'tool':'wait','close_after_reply_id':recent[previous-1].id,
+                    'acknowledgement':'Optional {language, text} social reply. Use the guest’s own language. A second goodbye can be silent. Answer new questions first.'},
+                'recent_replies':[dict(position=i,action=m.payload.get('action','text'),
+                    questions=m.payload.get('asked_for',[])) for i,m in reversed(list(enumerate(recent,1)))
+                    if m.payload.get('role')=='assistant'][:4],
                 'scope':'See my previous reply in the visible history (1-based). My questions are not guest needs or homework. '
                         'Do not reintroduce my earlier topics just because I left them open. If we already '
-                        'wrapped up, match their brevity. Keep any actual question or request for help first.'}
+                        'wrapped up, a redundant goodbye can use wait with close_after_reply_id=last_reply_id. Keep any actual question or request for help first.'}
         # Link, never reinterpret, the guest's next move after an actual question.
         recent={key:q['times_in_recent_history'] for key,q in current.get('already_asked',{}).items()
                 if q['later_guest_messages']==1}

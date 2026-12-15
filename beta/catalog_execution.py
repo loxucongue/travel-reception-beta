@@ -169,6 +169,12 @@ class CatalogExecutor:
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
             if args.get('duration_details') is not None:
                 value=args['duration_details']
+            # Evidence is for this update only. A previous departure point,
+            # or a translated guess, cannot establish a new return endpoint.
+            uncertain_endpoint = (args['field']=='dates' and value and value.get('meaning')=='return'
+                                  and value.get('place') and value['place'] not in args['quote'])
+            if uncertain_endpoint:
+                value={**value,'place':''}
             if args['state'] == 'known':
                 if args['field'] == 'party_size':
                     if isinstance(value,dict):
@@ -205,8 +211,22 @@ class CatalogExecutor:
             put(db,'need_change',{'trip_id':trip.id,'field':args['field'],'topic':args['topic'],'before':old,'after':claim},owner=session.id)
             trip.payload=updated; trip.revision+=1
             result={'status':'success','claim':claim}
+            if args['field'] in ('dates','party_size','composition','selected_route','duration','service_mode') and (
+                    old.get('value')!=value or old.get('state')!=claim['state']):
+                from beta.consultation import rows
+                for task in rows(db,session.id,'deliverable'):
+                    if (task.payload.get('purpose')=='verify_request' and task.payload.get('source_id')!=source.id
+                            and task.payload.get('status') in ('checking','claimed','pending')):
+                        task.payload={**task.payload,'status':'needs_review','review_source':source.id,'last_event':None}
+                        task.revision+=1
             if args['field']=='concerns' and args['state']=='known' and not args['feedback']:
                 result['answer_to_if_addressed']=args['topic']
+                if args['request_review']:
+                    from beta.consultation import desk_request
+                    result['desk_request']=desk_request(db,session,source,args['topic'],args['quote'])
+            if uncertain_endpoint:
+                result['missing']=['return_endpoint_in_latest_source']
+                result['scope']='Deadline saved. Endpoint left open. Use the exact place as spoken in the corrected clause, or leave it unknown.'
             return result
         if name == 'update_communication':
             source = db.get(Record, args['source_id'])
@@ -236,8 +256,40 @@ class CatalogExecutor:
                 if reason:
                     from beta.followup_schedule import cancel
                     cancel(db,pending,reason)
-            return {'status':'success', 'claim':claim}
+            result={'status':'success','claim':claim}
+            if args['field']=='contact_status' and args['value']=='provided':
+                from beta.consultation import desk_request
+                result['desk_request']=desk_request(db,session,source,'','',contact=True)
+            return result
         if name == 'present':
+            work_id=args.pop('work_id')
+            if args['kind']=='contact_receipt':
+                from beta.consultation import rows
+                from beta.source_reply import simplified
+                latest=next(rows(db,session.id,'message'),None)
+                claim=CommunicationState.model_validate(session.payload.get('communication',{})).contact_status
+                if (not latest or latest.payload.get('role')!='user' or claim.value!='provided' or not claim.evidence
+                        or claim.evidence[-1].source_id!=latest.id):
+                    return dict(status='not_applicable',reason='no_new_contact_receipt')
+                content=('Thanks, I’ve got it 😊' if args['display_language']=='en' else
+                         '收到，记下啦😊' if simplified(self.snapshot,session.payload['mode']) else '收到，記下來囉😊')
+                message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
+                    release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
+                    completion_scope='ordinary',action='contact_receipt',contact_source_id=latest.id),owner=session.id)
+                return dict(status='success',turn_complete=True,message_id=message.id,delivery_confirmed=False)
+            if args['kind']=='work_status':
+                from beta.consultation import render_work_status
+                from beta.source_reply import simplified
+                rendered=render_work_status(db,session,work_id,args['display_language'],
+                                            hans=simplified(self.snapshot,session.payload['mode']))
+                if not rendered:
+                    return {'status':'not_applicable','reason':'no_open_task_in_current_release'}
+                content,receipt=rendered
+                message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
+                    release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
+                    completion_scope='ordinary',action='work_status',work_receipt=receipt),owner=session.id)
+                return dict(status='success',turn_complete=True,message_id=message.id,
+                            work_receipt=receipt,delivery_confirmed=False)
             if args['kind']!='reply':
                 args.pop('follow_up',None)
                 args.pop('invitation',None)
@@ -368,7 +420,12 @@ class CatalogExecutor:
             from beta.followup_schedule import arrange
             return arrange(db,session,self.snapshot,args,self.origin_job_id)
         if name == 'handoff':
-            session.payload={**session.payload,'handoff':args['reason'],'followup':None}
+            from beta.consultation import handoff_evidence
+            proof=handoff_evidence(db,session,self.snapshot,args)
+            if not proof:
+                return dict(status='not_applicable',reason='no_current_transfer_authority',
+                            correction='Stay here. For a check use concerns request_review. For contact details record contact_status.')
+            session.payload={**session.payload,'handoff':args['reason'],'followup':None,'handoff_evidence':proof}
             from beta.consultation import transfer
             from beta.human_control import ACTIVE
             transfer(db,session)
@@ -377,5 +434,29 @@ class CatalogExecutor:
                     task.status='cancelled'
                     task.result={'sent':False,'reason':'advisor_control'}
             return {'status':'success','rehearsal_only':True,'reason':args['reason']}
-        if name == 'wait': return {'status':'success','wait':True,'reason':args['reason']}
+        if name == 'wait':
+            origin=db.get(Job,self.origin_job_id) if self.origin_job_id else None
+            review=origin and (origin.kind=='followup' or origin.payload.get('trigger')=='advisor_supplement')
+            if not review:
+                from beta.consultation import rows
+                messages=rows(db,session.id,'message')
+                latest=next(messages,None)
+                previous=next((m for m in messages if m.payload.get('role')=='assistant'),None)
+                if (not latest or latest.payload.get('role')!='user' or latest.payload.get('guest_image')
+                        or not previous or previous.id!=args['close_after_reply_id']):
+                    return dict(status='not_applicable',reason='no_matching_prior_reply',
+                                correction='Answer the guest. Only a redundant closing may reference advisor_side.last_reply_id.')
+            if args['acknowledgement'] is not None:
+                from beta.scoped_rules import permission_denied
+                mode=session.payload['mode']
+                if review or 'present' not in self.snapshot['config']['tools'] or permission_denied(self.snapshot,'present',[],mode):
+                    return dict(status='not_applicable',reason='inbound_reaction_only')
+                message=put(db,'message',dict(role='assistant',content=args['acknowledgement']['text'],
+                    reaction_language=args['acknowledgement']['language'],
+                    job_id=self.origin_job_id,release_id=session.payload['release_id'],
+                    model=self.snapshot['config']['provider'],completion_scope='ordinary',
+                    action='acknowledgement',in_reply_to=latest.id),owner=session.id)
+                return dict(status='success',reason=args['reason'],turn_complete=True,
+                            message_id=message.id,delivery_confirmed=False)
+            return {'status':'success','wait':True,'reason':args['reason']}
         raise ValueError('Unknown action')

@@ -194,8 +194,10 @@ def test_received_file_metadata_and_open_promises_require_session_evidence(conte
     sent=execute(context,'present',args,'confirm')
     assert execute(context,'present',args,'confirm')==sent
     with factory() as db:
-        assert work_context(db,db.get(Record,'session'))['unfinished_help']==[
-            dict(status='pending',channel='here',source_id=sent['message_id'],excerpt=promise)]
+        [work]=work_context(db,db.get(Record,'session'))['unfinished_help']
+        assert db.get(Record,work['task_id']).kind=='deliverable'
+        assert work==dict(task_id=work['task_id'],purpose='promise',topic='',status='pending',
+                          channel='here',source_id=sent['message_id'],excerpt=promise)
 
 
 def test_endpoint_and_day_count_do_not_set_transport_or_overnight_terms():

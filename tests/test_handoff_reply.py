@@ -24,7 +24,7 @@ def test_handoff_reply_committed_once_with_action(tmp_path, reply):
         put(db, 'release', compile_catalog_release(cfg, Catalog(), trial=True), id='release')
         put(db, 'trip', TripNeeds(customer_id='customer').model_dump(mode='json'), id='trip')
         s = put(db, 'session', {'release_id':'release','mode':'sales','trip_id':'trip'}, id='s')
-        put(db, 'message', {'role':'user','content':'Please check two rooms'}, owner=s.id)
+        put(db, 'message', {'role':'user','content':'Please transfer me'}, owner=s.id,id='guest')
         db.add(Job(id='j', kind='reception', owner=s.id, status='running',
                    payload={'revision':s.revision}, dedup_key='j'))
         db.commit()
@@ -33,14 +33,14 @@ def test_handoff_reply_committed_once_with_action(tmp_path, reply):
         def __init__(self, profile): pass
         async def stream(self, *args):
             yield {'type':'tool','id':'h','name':'handoff',
-                   'arguments':json.dumps({'reason':'Inventory check', 'customer_message':reply})}
+                   'arguments':json.dumps({'basis':'customer_transfer','source_id':'guest','quote':'Please transfer me','reason':'Explicit transfer', 'customer_message':reply})}
 
     asyncio.run(reception(sessions, 'j', Model))
     with sessions() as db:
         j = db.get(Job, 'j')
         assert j.status == 'completed' and j.result['action'] == 'handoff'
         assert j.result['sent'] is False
-        assert db.get(Record, 's').payload['handoff'] == 'Inventory check'
+        assert db.get(Record, 's').payload['handoff'] == 'Explicit transfer'
         replies = [r for r in db.scalars(select(Record).where(Record.kind=='message'))
                    if r.payload['role']=='assistant']
         assert len(replies) == bool(reply)

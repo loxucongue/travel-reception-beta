@@ -20,6 +20,10 @@ FOCUS=ROOT/'advisor-20261215-closing'
 NODES=ROOT/'advisor-20261215-isolated'
 RHYTHM=ROOT/'advisor-20261215-rhythm'
 LEAN=ROOT/'advisor-20261215-lean'
+DESK=ROOT/'advisor-20261215-desk'
+CONTINUE=ROOT/'advisor-20261215-continue'
+RECHECK=ROOT/'advisor-20261215-recheck'
+SOCIAL=ROOT/'advisor-20261215-social'
 PARENT=ROOT/'verify/trial'
 CAP=8
 CASES=(1674,870,1535,910000)
@@ -67,7 +71,17 @@ def reserve(folder,cap):
         b=row.payload
         expected=START
         prior=['calibration','repeat','verify']
-        if folder in (NODES,RHYTHM,LEAN):
+        if folder in (DESK,CONTINUE,RECHECK,SOCIAL):
+            prior.extend(p.name for p in (WORK,RETRY,FOCUS,NODES,RHYTHM,LEAN))
+            if folder in (CONTINUE,RECHECK,SOCIAL):
+                prior.append(DESK.name)
+            if folder in (RECHECK,SOCIAL):
+                prior.append(CONTINUE.name)
+            if folder==SOCIAL:
+                prior.append(RECHECK.name)
+            if cap!={RECHECK:6,SOCIAL:7.5}.get(folder,7):
+                raise ValueError('Targeted desk review limit')
+        elif folder in (NODES,RHYTHM,LEAN):
             prior.extend([WORK.name,RETRY.name,FOCUS.name])
             if folder in (RHYTHM,LEAN):
                 prior.append(NODES.name)
@@ -102,7 +116,7 @@ def reserve(folder,cap):
         folder.mkdir(exist_ok=False)
         hold=put(db,'cost',dict(model=KEY,status='reserved',reserved_cny=cap,phase=folder.name))
         info=dict(master_reservation_id=hold.id,master_start_cny=used,amount_cny=cap,
-                  authorization=AUTH.name,scope='Previously reviewed tapes only, no held-out expansion')
+                  authorization=AUTH.name,scope='Reviewed tapes and synthetic desk checks only, no held-out expansion')
         row.payload=dict(b,reserved_cny=used+cap)
         write(folder/'allocation.json',info)
         db.commit()
@@ -125,14 +139,24 @@ def check_balance(cap):
         raise ValueError(f'Provider balance {balance:.2f} CNY below {cap} CNY. No reservation made.')
 
 
-def run(retry=False,focus=False):
+def run(retry=False,focus=False,desk=False,continuation=False):
     folder,cap=(RETRY,retry_cap()) if retry else (WORK,CAP)
     selected=CASES
     if focus:
         folder,cap,selected=FOCUS,focus_cap(),(1674,)
+    if desk:
+        folder,cap=DESK,7
+    if continuation:
+        folder,cap=CONTINUE,7
+        if any(not read(DESK/f'trial/D/{case}-B-1.json').get('customer_tape_complete') for case in CASES):
+            raise ValueError('First desk replay incomplete')
     if folder.exists():
         raise ValueError('Previous results exist')
     snap=build()
+    if continuation:
+        before=read(DESK/'trial/candidate.json')
+        if before['catalog']!=snap['catalog'] or before['digest']==snap['digest']:
+            raise ValueError('Require same catalogue and changed candidate')
     cases=[c for c in read(PARENT/'cases.json') if c['source_conversation_id'] in selected]
     if {c['source_conversation_id'] for c in cases}!=set(selected) or len(cases)!=len(selected) or any(c.get('held_out') or c['privacy_review'] not in (
             'reviewed','synthetic_no_personal_data') for c in cases):
@@ -156,4 +180,6 @@ if __name__=='__main__':
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--retry',action='store_true')
     group.add_argument('--focus',action='store_true')
+    group.add_argument('--desk',action='store_true')
+    group.add_argument('--continuation',action='store_true')
     run(**vars(parser.parse_args()))

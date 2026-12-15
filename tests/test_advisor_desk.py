@@ -96,7 +96,9 @@ def test_consent_independent_and_owner_transfer(env,setup):
         assert invitation_block_reason(s.payload,r['data']['config'])=='customer_declined_external_contact'
         with pytest.raises(ValueError):
             e.execute('update_communication',dict(field='external_consent',value='allowed',source_id=m.id,quote=m.payload['content']),uid())
-        e.execute('handoff',{'reason':'Needs review'},uid())
+        request=event(db,s,'請幫我轉人工')
+        CatalogExecutor(db,s,r['data'],s.revision).execute('handoff',dict(reason='Guest request',
+            basis='customer_transfer',source_id=request.id,quote='請幫我轉人工'),uid())
         db.commit()
         before=c.get(path).json()
         assert before['human'] and before['handoff_card']

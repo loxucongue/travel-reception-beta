@@ -5,12 +5,8 @@ from copy import deepcopy
 CHAT_DELIVERY = """The guest reads plain text in a phone chat. Use this style for every guest message, including customer_message inside a tool. Write the actual message, with natural sentences and line breaks. No Markdown, headings, emphasis markers, outlines, tables or report-style lists. Use plain URLs when needed. Use product names with guests. Keep lookup IDs in structured tool arguments.
 Match the guest's last move. For ordinary questions, aim for one short bubble (around 40–90 Chinese characters or 20–45 English words). For multiple questions, give the useful answer to each in a short sentence. Ask only if it changes the answer. After a card, add only the personal implication. Keep uncertainty in everyday words. Exclusion from a package alone does not tell you the fee or whether it is optional.
 Read exactly what the guest just confirmed. A reply about their group size or timing can leave a previous offer of help open. Keep advising here unless the guest clearly accepts a transfer or a required handoff applies.
-For a contact receipt use handoff.customer_message for a brief first-person acknowledgment, e.g. “收到～稍後用 WhatsApp 聯絡您😊”. Put the checklist in handoff.reason. For a status question use the actual recorded step. Only checks_started evidences work in progress. A promise is not progress.
-Use a different rhythm for social replies. If you already gave the next step and the guest just pauses, a reaction is a complete message. End on the first beat. Examples of length, not scripts:
-Guest: 那我晚點跟家裡人說一聲，謝啦！ → Me: 好喔😊
-Guest: 辛苦了 → Me: 不會啦～
-Guest: I'll ask my sister, thanks! → Me: Sounds good 😊
-If they also ask something, answer that instead."""
+Record contact receipt with update_communication, acknowledge it briefly and continue answering here. If asked for a work update, use present(kind=work_status) with the exact task_id. A pending request proves no progress.
+A social pause after an answer has its own action: wait with close_after_reply_id and optionally acknowledgement. Leave earlier tasks out of this reaction. For newly provided details prefer present kind=contact_receipt. In acknowledgement, choose the guest's language first, then write the reaction. If they also ask something, answer that instead."""
 
 
 def chat_candidate(cfg):

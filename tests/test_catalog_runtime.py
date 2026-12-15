@@ -95,7 +95,7 @@ def test_business_outcome_activates_method_without_becoming_success(tmp_path,mon
     asyncio.run(reception(sessions,'next',Followup))
 
 
-@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3', 'scoped-methods-v5', 'communication-receipts-v7'])
+@pytest.mark.parametrize('old_contract', [None, 'handoff-reply-v3', 'scoped-methods-v5', 'communication-receipts-v7','advisor-continuity-v9'])
 def test_changed_execution_contract_requires_recompile(old_contract):
     import pytest
     from beta.catalog_release import release_tool_contracts

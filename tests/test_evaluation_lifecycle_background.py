@@ -86,7 +86,8 @@ def test_handoff_retains_remaining_customer_sequence_without_stealing_control(en
             if system.startswith('评估接待演练'):yield verdict();return
             calls.append(1)
             yield {'type':'tool','id':'handoff','name':'handoff',
-                   'arguments':json.dumps({'reason':'guest request','customer_message':'An advisor can help with that.'})}
+                   'arguments':json.dumps({'basis':'customer_transfer','source_id':messages[-1]['content'].split('event_id=')[1].split(']')[0],
+                                           'quote':'Please transfer','reason':'guest request','customer_message':'An advisor can help with that.'})}
     asyncio.run(evaluate(env[1],jid,Model))
     assert calls==[1]
     with env[1]() as db:

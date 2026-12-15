@@ -203,7 +203,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             ('channel_preference','current_platform'):'Keep the next step and any estimate in this chat.',
             ('channel_preference','alternate_channel'):'Follow the guest’s choice. If they are getting their contact details, acknowledge briefly and leave the next move to them. No intake question is needed.',
             ('external_consent','allowed'):'Permission is not contact details. If the guest is taking the next step now, a simple acknowledgement is enough. Keep unresolved trip questions for later.',
-            ('contact_status','provided'):'Acknowledge receipt briefly in first person. Put the work still owed in the internal handoff. No need to repeat guest details or quote conditions.',
+            ('contact_status','provided'):'Use present(kind=contact_receipt,display_language=zh or en) if no other question remains. Contact review is internal. No work or outbound contact has begun.',
         }.get((field,value))
         if cue:
             return {**deepcopy(result),'service_now':cue}
@@ -299,7 +299,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             if evidence:
                 view['cost_items_to_explain']=evidence
             view['meaning_for_guest']=(
-                'A personal quote still needs checking. Asking for dates again cannot produce a price here. '
+                'A personal quote still needs checking. Repeating questions about dates, group size or guide language cannot create a missing rate. Use the sourced gap reply. A desk note is private and establishes no work in progress. '
                 'Help the guest compare one included item and one possible extra if supported. '
                 'Only state what the record covers. No fee or service has been confirmed by this query.')
             if fare_option and presentation_enabled and not prior_display:

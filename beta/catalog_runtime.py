@@ -361,9 +361,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         call=calls[i]; call_count+=1
                         with sessions() as db:
                             job,session=current(db,job_id)
-                            if call['name']=='wait' and not can_wait:
-                                result={'status':'not_applicable','reason':'wait only for proactive or operator-supplement evaluation'}
-                            elif i not in parsed: result=prepared[i]
+                            if i not in parsed: result=prepared[i]
                             else:
                                 try:
                                     result=CatalogExecutor(db,session,snapshot,job.payload['revision'],origin_job_id=job_id).execute(call['name'],parsed[i],f'{job_id}:{round_index}:{i}',prepared.get(i))
@@ -414,10 +412,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if call['name'] in ('update_trip','update_communication','revise_plan','present'):
                                     state_changed=True
                                 if first_tool is None: first_tool=time.monotonic()-started
-                                if first_effective is None and call['name']=='present' and not result.get('already_presented'):
+                                if first_effective is None and (call['name']=='present' or result.get('message_id')) and not result.get('already_presented'):
                                     first_effective=time.monotonic()-started
-                            reply_complete=(call['name']=='present' and result.get('turn_complete'))
-                            if result.get('status') == 'success' and (call['name'] == 'handoff' or (can_wait and call['name'] == 'wait') or reply_complete):
+                            reply_complete=(call['name'] in ('present','wait') and result.get('turn_complete'))
+                            if result.get('status') == 'success' and (call['name'] == 'handoff' or call['name'] == 'wait' or reply_complete):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),

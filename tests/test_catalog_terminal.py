@@ -20,7 +20,8 @@ def test_terminal_decision_does_not_generate_or_commit_message(tmp_path, action,
         put(db,'release',compile_catalog_release(cfg,Catalog().model_dump(mode='json'),trial=True),id='r')
         put(db,'trip',TripNeeds(customer_id='c').model_dump(mode='json'),id='t')
         session=put(db,'session',{'release_id':'r','trip_id':'t','mode':'sales'},id='s')
-        put(db,'message',{'role':'user','content':'I will consider the trip.'},owner='s')
+        guest='Please connect me to a person.' if action=='handoff' else 'I will consider the trip.'
+        put(db,'message',{'role':'user','content':guest},owner='s',id='guest')
         db.add(Job(id='j',kind=kind,owner='s',status='running',dedup_key='j',payload={'revision':session.revision,'purpose':'check'}))
         db.commit()
     class Model:
@@ -28,7 +29,9 @@ def test_terminal_decision_does_not_generate_or_commit_message(tmp_path, action,
         async def stream(self,*args):
             self.calls+=1
             assert self.calls==1, 'Terminal decision must not invoke model again'
-            yield {'type':'tool','id':'a','name':action,'arguments':json.dumps({'reason':'No further autonomous action appropriate'})}
+            yield {'type':'tool','id':'a','name':action,'arguments':json.dumps({
+                'reason':'No further autonomous action appropriate',
+                **(dict(source_id='guest',basis='customer_transfer',quote=guest) if action=='handoff' else {})})}
             yield {'type':'tool','id':'b','name':'present','arguments':json.dumps({'ids':['missing'],'reasons':{},'kind':'recommendation'})}
     asyncio.run(reception(sessions,'j',Model))
     with sessions() as db:

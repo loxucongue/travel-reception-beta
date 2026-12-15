@@ -110,12 +110,74 @@ def add_task(db, session, source, commitment, topic='', actor=''):
         'release_id':session.payload['release_id']},owner=session.id,id=key)
 
 
+def desk_request(db, session, source, topic, excerpt, *, contact=False):
+    """Local desk inbox only. No external call and no change of ownership."""
+    purpose = 'review_contact' if contact else 'verify_request'
+    key = sha256(f'{session.id}:{purpose}:{source.id}:{topic}'.encode()).hexdigest()
+    item = db.get(Record,key)
+    if not item:
+        for previous in rows(db,session.id,'deliverable'):
+            data=previous.payload
+            if (data.get('purpose')==purpose and data.get('topic')==topic
+                    and data.get('status') not in ('cancelled','done') and data.get('source_id')!=source.id):
+                previous.payload={**data,'status':'needs_review','review_source':source.id,'last_event':None}
+                previous.revision+=1
+        item = put(db,'deliverable',dict(topic=topic,source_id=source.id,channel='undecided',
+            excerpt='核对客户提供的联系方式及联系意愿' if contact else excerpt,
+            purpose=purpose,status='pending',owner_id='',recorded_by='',rehearsal_only=True,
+            release_id=session.payload['release_id']),owner=session.id,id=key)
+    return dict(task_id=item.id,status=work_receipt(db,session,item),purpose=purpose,
+                delivery_confirmed=False,ownership_changed=False)
+
+
+def handoff_evidence(db,session,snapshot,args):
+    """The model owns intent. Verify the event and any claimed policy authority."""
+    latest = next(rows(db,session.id,'message'),None)
+    if (not latest or latest.id!=args['source_id'] or latest.payload.get('role')!='user'
+            or latest.payload.get('guest_image') or not args['quote'].strip()
+            or args['quote'] not in latest.payload['content']):
+        return None
+    if args['basis']=='required_rule':
+        from beta.scoped_rules import resolve_rules
+        selected=db.get(Record,session.payload['trip_id']).payload.get('selected_route',{})
+        route=next((e for e in snapshot['catalog']['entities']
+                    if selected.get('state')=='known' and e['id']==selected.get('value')),None)
+        rules=resolve_rules(snapshot.get('rules',[]),route,session.payload['mode'])
+        if not any(r['id']==args['rule_id'] and r['kind']=='method'
+                   and r['key']=='handoff_required' and r['value'] for r in rules):
+            return None
+    return {key:args[key] for key in ('basis','rule_id','source_id','quote')}
+
+
+def render_work_status(db,session,work_id,language,*,hans=False):
+    item=db.get(Record,work_id)
+    if (not item or item.kind!='deliverable' or item.owner!=session.id
+            or item.payload.get('release_id')!=session.payload['release_id']):
+        return None
+    status=work_receipt(db,session,item)
+    messages={
+        'pending':('已經記下來了，還要再確認喔。','I’ve noted it. It still needs to be checked.'),
+        'needs_review':('您更新的需求還要再確認。','The updated request still needs checking.'),
+        'claimed':('已經接到您的需求了，還沒有核實結果。','Your request has been picked up. There’s no confirmed result yet.'),
+        'checking':('這件事正在核實，還沒有確定的結果。','This is being checked. There’s no confirmed result yet.'),
+    }
+    if status not in messages:
+        return None
+    text=messages[status][language=='en']
+    if hans and language=='zh':
+        text={'pending':'已经记下来了，还要再确认一下。','needs_review':'您更新的需求还要再确认。',
+              'claimed':'已经接到您的需求了，还没有核实结果。','checking':'这件事正在核实，还没有确定的结果。'}[status]
+    return text,dict(task_id=work_id,stage=status,
+        desk_event=item.payload.get('last_event') if status in ('checking','claimed') else None)
+
+
 def transfer(db,session,actor=''):
     """Small durable pointer independent of the derived handoff preview."""
     if session.payload.get('handoff_card'):
         return
     card=put(db,'handoff_card',{'revision':session.revision,'release_id':session.payload['release_id'],
-        'actor_id':actor,'reason':session.payload['handoff'],'rehearsal_only':True},owner=session.id)
+        'actor_id':actor,'reason':session.payload['handoff'],'rehearsal_only':True,
+        **({'evidence':session.payload['handoff_evidence']} if not actor and session.payload.get('handoff_evidence') else {})},owner=session.id)
     session.payload={**session.payload,'handoff_card':card.id}
 
 
@@ -174,7 +236,8 @@ def work_context(db, session):
         if status in ('done','cancelled'):
             closed.append(dict(source_id=task['source_id'],status=status))
         else:
-            tasks.append(dict(source_id=task['source_id'],excerpt=task['excerpt'],
+            tasks.append(dict(task_id=item.id,topic=task.get('topic',''),purpose=task.get('purpose','promise'),
+                              source_id=task['source_id'],excerpt=task['excerpt'],
                               channel=task['channel'],status=status))
     files=[{'event_id':r.payload['message_id'],'review':r.payload['review']} for r in rows(db,session.id,'guest_image')]
     # Empty evidence must be explicit. A guest may mention a photo that never

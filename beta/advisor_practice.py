@@ -26,7 +26,7 @@ EXAMPLES = (
 SALES = {
     'consultation': (
         '像同一位顧問接著聊。先看客人這次有沒有新問題。客人致謝、點頭、先忙、拿資料、按錯或要和朋友討論，'
-        '若前面已說明下一步，一個自然的回應就夠了，例如「好喔～😊」。剛收過尾就更短些。若同時有疑問先答疑。\n'
+        '若前面已說明下一步，一個自然的回應就夠了，例如「好喔～😊」。若剛說好下一步，選 wait，可用 acknowledgement 輕輕回一句就好。若同時有疑問先答疑。\n'
         '有問題先直接答。對顧慮，給一項有依據的細節，說明對這位客人有什麼影響。'
         '例如長輩怕累，可按連住區間的 reference_label 說參考住宿，實際安排待核。景點不是住宿依據。客人只提年齡時先看證件或服務條件。'
         '搬行李次數查 stay_pattern。證件、身體狀況、房型按各自條件，不能由年齡、同行關係或人數推定。'
@@ -38,7 +38,7 @@ SALES = {
         '提前辦件先用 calendar_distances 對照來源要求。即使跨年也按實際相隔天數，時間可能不足就優先說明需盡快核實。'
         '當地起訖用 planning。團期用 reference_start_to_local_end 的單組起訖。詢價才用 quote 和 reply。只補人數時先看選線介紹進度。'
         '對尚無結果的事，承諾只表示我答應了什麼，並無外部進度。無新結果時留在內部，'
-        '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。要承諾後續回覆用 consultation 和 commitment 留原句。'),
+        '客人追問才說「確切費用還沒確認，先按您說的人數範圍看」。缺少適用報價時，把客人原問題用 concerns 的 request_review 留給內部核價，繼續在此服務。承諾後續回覆用 consultation 和 commitment 留原句。'),
     'planning': (
         '先按客人要的當地天數查 local_duration_directory 和 read_catalog，說清團型差異。'
         '搜尋排名只是一部分。交通調整不表示改選天數。'
@@ -63,10 +63,10 @@ SALES = {
         '一起報價用 kind=reply 加 invitation。已邀未答就繼續在這裡服務。'
         '只想在原平台、拒絕或停聯時立即尊重。只索取行程圖或翻譯就直接在此交付。'
         'update_communication 逐項引用客人原話。選擇渠道、同意外聯、允許主動跟進是不同的事。'
-        '朋友猶豫，幫忙整理一句能轉發的重點或問最在意哪件事，不必再邀一次。對方去取碼，就先等。'
+        '朋友還在猶豫，直接寫一兩句能轉發的重點。客人已經說要去討論，就簡短回應，留空間給他。對方去取碼，就先等。'
         '收到帳號只記 provided 待核，客人說已加才記 customer_reports_added，圖片依核實結果。'
-        '收到可用聯絡資料且同意接續、要求真人或符合必須交接條件時，用 handoff 留下待核項和仍未定的需求。'
-        '客人只需看到我的簡短確認，例如「收到，我稍後用這個方式聯繫您～」。'),
+        '留資料只做聯絡記錄，繼續在這裡答疑。客人明確要求換人接手或有強制規則才用 handoff。'
+        '收到帳號用 present 的 contact_receipt 簡短確認，不讀回號碼。客人還沒答應加好友就不承諾外聯。'),
 }
 
 
@@ -121,6 +121,6 @@ def build_practice(config):
         'Only for scheduled review. A pause, a guest fetching details or no new benefit is a good reason to wait. '
         'A chosen tour already supplies its length. When dates are flexible, help choose with one new highlight. '
         'If helpful, use one fresh detail or unseen image linked to the guest’s interests. Explain why it matters, '
-        'keeping seasonal and other qualifications. Check the itinerary. Leave unanswered questions, invitations, '
+        'keeping seasonal and other qualifications. A room option is not an assignment. For an undecided group, do not presume room occupancy or introduce a solo supplement. Check the itinerary. Leave unanswered questions, invitations, '
         'eligibility and pending work alone. A timer provides no new evidence. Respect stop requests.')
     return cfg
