@@ -33,6 +33,31 @@ def display_text(value, field=''):
     return value
 
 
+def completed_before_budget_stop(tape, snap, directory):
+    """Verify the completed prefix only. Keep the full attempt failed for grades and totals."""
+    last = tape['dialogue'][-1] if tape['dialogue'] else {}
+    if not (tape.get('failure') and tape.get('customer_tape_complete')
+            and 'input' not in last and last.get('job_status') == 'failed'
+            and last.get('error') == 'BudgetExhausted: Model budget exhausted; no request sent'
+            and not (last.get('metrics') or {}).get('model_calls')):
+        return {}
+    wires = rows(directory)
+    prefix = {k:v for k,v in tape.items() if k not in ('failure','pending')}
+    prefix['dialogue'] = tape['dialogue'][:-1]
+    sent = sum(len((r.get('metrics') or {}).get('model_calls', [])) for r in prefix['dialogue'])
+    # The request recorder runs before budget reservation. Never show a prepared
+    # but unsent request as instructions actually delivered to the model.
+    if len(wires) == sent + 1:
+        prepared = wires[-1]
+        fingerprint = sha256(json.dumps(prepared['body'],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        if (prepared['case'] != tape['label'] or prepared['turn'] != 'silence'
+                or prepared['body_sha256'] != fingerprint):
+            raise ValueError('Unexpected final request')
+    elif len(wires) != sent:
+        raise ValueError('Unexpected request count before interrupted timer')
+    return by_turn(prefix, snap, wires[:sent])
+
+
 def alternate(reason, earlier):
     if earlier is None:
         return dict(turns=[],batch=reason,kind='missing',count=0,stats={},digest='无',sha256='无')
@@ -114,6 +139,13 @@ def collect():
             grade = '执行中断' if trial.get('failed') else review.get('grade','未评')
             if trial.get('failed'):
                 trial['summary']='执行中断。只保留实际取得的内容，不与重跑结果拼接。'
+                prefix = completed_before_budget_stop(tape, snap, view.private(p.parent/'requests'/p.stem))
+                if prefix:
+                    if list(prefix) != [t['key'] for t in trial['turns'][:-1]]:
+                        raise ValueError('Completed prefix trace mismatch')
+                    for t in trial['turns'][:-1]:
+                        t['requests'] = view.read_requests(prefix[t['key']],snap,case['mode'])
+                    template.trace_examples(trial, snap, case['mode'])
             else:
                 if trial['kind']!='full' or not customer_done(tape) or not tape.get('tail'):
                     raise ValueError('Incomplete historical conversation '+key)

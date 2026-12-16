@@ -142,6 +142,28 @@ a{text-decoration:none;color:#0d675d}small,summary{color:#53686b}b{font-weight:6
 strong{float:right;color:#346b62}.warn{color:#ad442c}h2{margin-bottom:0}main{margin-top:28px}"""
 
 
+def coverage(attempts):
+    """Show who actually ran, avoiding pooled pass rates across changing versions."""
+    history = [a for a in attempts if a['historical']]
+    if not history:
+        return ''
+    complete = [a for a in history if a['observed'] and a['grade']!='中断']
+    guests = len({a['cid'] for a in history})
+    turns = sum(a['metrics'].get('guest',0) for a in history)
+    full_turns = sum(a['metrics'].get('guest',0) for a in complete)
+    examples = {e for a in complete for e in a['examples']}
+    observed = sum(a['metrics'].get('requests',0) for a in complete)
+    illustrations = sum(a['metrics'].get('illustrations',0) for a in complete)
+    return (f'<p><b>{guests} 位历史客户</b>　/　{len(history)} 次演练　/　{len(complete)} 次含完整尾段'
+            f'　/　{turns} 个已完成客户轮次</p>'
+            f'<details><summary>如何读这份报告</summary><p>客户轮包括中断前的成功问答。'
+            f'下方分版统计只计含完整尾段的 {full_turns} 轮。在这部分的 {observed} 次模型请求中，'
+            f'{illustrations} 次附有示范，实际出现 {len(examples)} 种。点开新版对话中的「模型输入」可以查看具体示范。</p>'
+            '<p>对照页保留相同客户输入，不能重现客户听到不同答复后的真实反应。'
+            '先核对事实与执行，再看沟通时机。措辞可不同，条件价、时间、联系权限和核实进度必须准确。'
+            '中断时只展示真实取得的记录。不同批次的成绩不能拼成一份过关结果。</p></details>')
+
+
 def render(attempts,groups,summary):
     doc=['<!doctype html><html lang="zh"><meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -149,7 +171,7 @@ def render(attempts,groups,summary):
          '<small>CHINA2GO　 /　接待 2.0　 /　隔离演练</small><h1>一次咨询，从开场看到最后</h1>',
          '<article>'+escape(redact(summary))+'</article><nav><a href="本轮顾问对照.html">查看三栏对话 ↗</a>',
          ('<a href="专项反例.html">查看设计场景 ↗</a>' if any(not a['historical'] for a in attempts) else '')+'</nav>',
-         matrix(attempts),
+         coverage(attempts),matrix(attempts),
          '<p>点击卡片查看脱敏原文。1.0 为历史对话。2.0 重放原客户输入，客户没有看到演练结果。旧版与新版配置可能不同，无法对照的记录另有说明。定时器使用模拟时钟。</p>',
          '<p>每次尝试单独点评。重跑沿用同一组输入，中断不拼接、不计入完成数。以下各批次样本有交叉，不能相加作为独立客户数或转化率。</p>']
     for g in sorted(groups,key=lambda x:(x['cohort'],x['historical']),reverse=True):
@@ -157,11 +179,13 @@ def render(attempts,groups,summary):
         name='历史客户' if g['historical'] else '设计专项'
         counts='　'.join(f'{key} {g["grades"][key]}' for key in GRADES if g['grades'].get(key))
         d=g['totals']
+        extra = sum(a['metrics'].get('guest',0) for a in values if a['grade']=='中断')
+        partial = f'另有 {extra} 轮来自中断前的问答，可在下方单独查看。' if extra else ''
         doc.extend([f'<section><h2>{g["cohort"].upper()} 版 · {name} {g["cases"]} 组</h2>',
                     f'<small>配置 {values[0]["version"][:10]} · 代码 {values[0].get("code","")[:10]}　/　共 {g["attempts"]} 次尝试　/　其中 {g["observed"]} 次含沉默尾段　/　{counts}</small>',
-                    f'<p>已跑完客户轮的尝试共 {d.get("guest",0)} 个客户轮次、{d.get("evaluated",0)} 次定时评估、{d.get("requests",0)} 次模型请求。'
+                    f'<p>仅统计客户轮及尾段都完成的演练，共 {d.get("guest",0)} 个客户轮次、{d.get("evaluated",0)} 次定时评估、{d.get("requests",0)} 次模型请求。'
                     f'其中定时评估产生 {d.get("proactive",0)} 次可见回复。共记录 {d.get("invites",0)} 次邀请、{d.get("introductions",0)} 次完整介绍。'
-                    f'{d.get("illustrations",0)} 次请求含示范。出现示范只能证明模型收到了它。</p>',
+                    f'{d.get("illustrations",0)} 次请求含示范。{partial}</p>',
                     '<div class="grid">'])
         for a in sorted(values,key=lambda a:GRADES.index(a['grade']),reverse=True):
             key=a['key']
