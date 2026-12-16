@@ -187,6 +187,7 @@ def additional_pictures(snapshot, item, context, mode):
             for r in context.get('recorded_introductions', [])):
         return
     omit = {mid for t in context.get('recent_visible_topics', []) for mid in t.get('media', [])}
+    omit.update(context.get('_displayed_media', ()))
     for p in snapshot.get('catalog', {}).get('introductions', []):
         if (p['product_id'] == rid and p['status']=='approved' and
                 (not p.get('service_modes') or mode in p['service_modes'])):
@@ -206,24 +207,47 @@ def additional_pictures(snapshot, item, context, mode):
             if len(options)==3:
                 break
     if options:
-        return {'options':options, 'scope':'Outside the introduction and recent receipts. Check prior exchanges for relevance. A caption is a reference only, not proof of location, season or inclusion. If useful present one recommendation with material_ids and reasons. Otherwise wait.'}
+        return {'options':options, 'scope':'Outside the introduction and recorded displays. A caption helps choose a photo but cannot verify a stop, service or season. Choose one only if it adds something for this guest. Use recommendation with material_ids and reasons, or wait.'}
+
+
+def _boundary_only(item, relationships, reload):
+    """Use the original public rows, including nested dependencies, as one unit."""
+    limits = [f for f in item.get('facts', []) if f['key']=='service_scope']
+    if not limits or item.get('kind')!='route':
+        return None
+    return {**{key:item[key] for key in ('id','kind','names','destination_ids','source_version','available_introductions')
+               if key in item}, 'facts':limits, 'relationships':relationships, 'reload':reload,
+            'not_loaded':['all_other_facts','itinerary','materials','financial_terms']}
+
+
+def _view_size(product):
+    return len(json.dumps(compact_evidence(product), ensure_ascii=False))
 
 
 def advisor_context(snapshot, mode, context, *, max_chars=18000):
     references = product_references(snapshot, context)
-    products, omitted = [], []
+    products, omitted, inspected = [], [], []
     remaining = max_chars
     for id, relationships in references.items():
         reload = {'tool': 'read_catalog', 'arguments': {'ids': [id], 'detail_level': 'complete'}}
-        if len(products) >= 3:
+        if len(inspected) >= 3:
             omitted.append({'id': id, 'relationships': relationships, 'reason': 'context_capacity', 'reload': reload})
             continue
         result = read_call(snapshot, 'read_catalog', reload['arguments'], mode=mode)
         if result.get('status') != 'success' or not result.get('items'):
-            # A protected/unavailable object must not disclose its content.
             omitted.append({'id': id, 'relationships': relationships, 'reason': result.get('reason', 'not_readable')})
             continue
         item = result['items'][0]
+        minimal = _boundary_only(item, relationships, reload)
+        inspected.append((id, relationships, reload, item, minimal, _view_size(minimal) if minimal else 0))
+
+    # A comparison should not let one verbose itinerary displace the other
+    # product's complete, short scope. Preserve ranking if even those do not fit.
+    reserved = sum(entry[-1] for entry in inspected)
+    for id, relationships, reload, item, minimal, floor in inspected:
+        fits = reserved <= remaining
+        reserved -= floor
+        capacity = remaining - reserved if fits else remaining
         product = {k: deepcopy(item[k]) for k in (
             'id', 'names', 'kind', 'supplier_id', 'destination_ids', 'source_version', 'evidence',
             'duration_days', 'start_place', 'end_place', 'facts',
@@ -248,17 +272,14 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         if product.pop('financial_terms', None):
             product['not_loaded'].append('financial_terms')
             product['charge_lookup']={'ids':[id], 'dimensions':['financial_terms']}
-        size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
-        if size > remaining or 'previous_price_lookup_only_not_selected' in relationships:
+        if _view_size(product) > capacity or 'previous_price_lookup_only_not_selected' in relationships:
             product = _conditions_view(product)
-            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
-        if size > remaining:
+        if _view_size(product) > capacity:
             product = _conditions_view(product,essentials=True)
-            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
-        if size > remaining:
-            product = _service_view(product)
-            size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
-        if size > remaining:
+        if _view_size(product) > capacity:
+            product = minimal or _service_view(product)
+        size = _view_size(product)
+        if size > capacity:
             omitted.append({'id': id, 'relationships': relationships, 'reason': 'service_boundary_exceeds_capacity', 'reload': reload})
             continue
         products.append(product)
@@ -461,7 +482,7 @@ def service_evidence(name, arguments, result, trip, focus):
             evidence['desk_note']={'status':note['status'],'checking_started':False,
                                    'scope':'Local note only. State what needs checking, not activity. No update or future contact is due from this note.'}
         elif arguments.get('field') in ('party_size','dates','travel_party','duration'):
-            evidence['change_scope']='Guest detail recorded only. If this settles the question, acknowledge just that detail or wait. Repeating a quote or offering an update is unnecessary.'
+            evidence['change_scope']='This saved one detail. Read the rest of the same guest message before deciding what helps. A group size is not a confirmed departure or room assignment.'
     if progress.get('trigger')=='scheduled_review' and name in ('read_catalog','present','quote'):
         evidence['review_scope']='The timer found no new service result. Start with a useful new detail itself, with its conditions. No progress preamble. Wait if there is nothing new.'
     if name=='check_timing' and result.get('journey'):
@@ -579,7 +600,7 @@ def guest_focus(data, config, mode):
     trip=data.get('trip',{})
     evidence=[]
     claims=[(key,trip.get(key) or {}) for key in
-            ('party_size','travel_party','current_priority','duration')]
+            ('party_size','travel_party','current_priority','duration','decision_participants','accessibility','budget')]
     # A correction may create a different event instead of replacing an
     # existing one. Preserve both meanings, newest first before truncation.
     dates=sorted(trip.get('dates',{}).items(),
@@ -622,8 +643,27 @@ def guest_focus(data, config, mode):
         evidence.append(row)
     reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{}),
         'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
-    progress={'guest_sources':evidence[:8],
+    # Prefer the current turn, then preserve the existing date/party evidence.
+    # Decisions, accessibility and budget cannot displace a prior correction.
+    newest = next(iter(data.get('conversation_focus',{}).get('customer_statements_newest_first',[])), {})
+    evidence.sort(key=lambda e:(e['guest_evidence']['event_id']!=newest.get('event_id'),
+                                e['field'] in ('decision_participants','accessibility','budget')))
+    progress={'guest_sources':evidence[:11],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
+    frame = data.get('conversation_focus', {}).get('progress', {})
+    if (frame.get('trigger') == 'guest_message' and frame.get('inbound_event')
+            and newest.get('event_id') == frame['inbound_event']):
+        # A complete latest quote is already present in conversation_focus. Link
+        # its *parts* to current claims, preserving anything the model didn't log.
+        fields = [{'field':row['field'], 'state':row['state']}
+                  for row in evidence if row['guest_evidence']['event_id'] == newest['event_id']]
+        advisor = frame.get('advisor_side', {})
+        progress['exchange'] = {
+            'read_whole_event':newest['event_id'],
+            'previous_reply_position':advisor.get('last_reply_position'),
+            'previous_question_topics':advisor.get('recent_replies',[{}])[0].get('questions',[]),
+            'claims_from_this_event':fields,
+            'scope':'Read the full reply including any new question or decision. Who travels, who decides and what help they want are separate. A saved detail can cover only part of this message.'}
     if any(row.get('event')=='return' or row.get('open_deadline') for row in evidence):
         progress['connection_evidence']=connection_evidence()
     party = party_scope(trip)
@@ -697,8 +737,32 @@ def guest_focus(data, config, mode):
                 last_offer_revision=receipt['source_revision'],
                 scope='I already asked. Continue here, including in plain replies. Acknowledgement alone leaves the offer open. If the guest takes it up, help with their chosen channel.')
     elif 'present' in config['tools']:
-        progress['contact']={'first_invitation':'Use the conversation to distinguish a decision from a pause. After answering, if sharing a comparison or cost summary helps their decision, offer it with one optional invitation. A skipped question is not a reason to invite. Check for prior offers, refusal and preference to stay here.'}
+        progress['contact']={'first_invitation':'No invitation receipt on file. Check the exchange for earlier offers. Permission alone does not make an invitation useful.'}
     return progress
+
+
+def public_service_limits(products):
+    """Keep short, qualified service boundaries close to the decision.
+
+    Use the same permitted projection as the model. Never isolate the value
+    of a qualified record or shorten a condition to make it fit.
+    """
+    result = []
+    for product in products:
+        if product['kind'] != 'route':
+            continue
+        limits = [f for f in product.get('facts', []) if f['key']=='service_scope']
+        if not limits:
+            continue
+        item = {'product_id':product['id'], 'fact_ids':[f['id'] for f in limits]}
+        if (all(isinstance(f['value'], str) and not f.get('qualifying_fact_ids')
+                and not f.get('qualifying_facts') and not f.get('valid_from') and not f.get('valid_until')
+                for f in limits) and sum(len(f['value']) for f in limits) <= 420):
+            item['conditions'] = [f['value'] for f in limits]
+        else:
+            item['see_full_conditions'] = 'Read these facts and their qualifiers in current_product_evidence.'
+        result.append(item)
+    return result
 
 
 def service_continuity(focus, products, snapshot, mode, data):
@@ -721,7 +785,7 @@ def service_continuity(focus, products, snapshot, mode, data):
         rid = route['id']
         receipt = records[rid]
         summary = {'product_id': rid, 'intro_seen': bool(receipt.get('full_intro_seen')),
-                   'price_seen': bool(receipt.get('quote_seen'))}
+                   'quote_card_seen': bool(receipt.get('quote_seen'))}
         # Do not mistake planned or interrupted steps for completed displays.
         sent = set()
         for package in snapshot['catalog'].get('introductions', []):
@@ -742,12 +806,8 @@ def service_continuity(focus, products, snapshot, mode, data):
         'use':('If they need help deciding, give one verifiable detail based on their own words. Look at additional_pictures. Avoid inferring benefits from a schedule or repeating earlier questions. Otherwise wait.'
                if trigger=='scheduled_review' else
                'Compare with the last exchange. Build on what was shown; a receipt does not establish customer preference.')}
-    if (trigger=='guest_message' and 'first_invitation' in guest.get('contact',{})
-            and any(r['intro_seen'] or r['price_seen'] for r in summaries)):
-        guest['contact']['first_invitation']=(
-            'A travel companion alone is not a decision pause. When discussing a decision together, give a takeaway and offer one way '
-            'to send it before asking for more details. Distinguish an actual pause, prior invitation or refusal. '
-            'The contact method governs. A receipt alone is not a reason to invite.')
+    guest['consultation_progress']['price_scope'] = (
+        'Only cards are counted. Check earlier chat for figures already discussed. Recheck their applicability before quoting.')
 
 
 def scheduled_product_scope(data, prepared):
@@ -777,6 +837,7 @@ def scheduled_product_scope(data, prepared):
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
+    data.pop('_displayed_media', None)  # only for filtering suggestions in advisor_context
     # Current tool messages remain in the running conversation. Prior calendars
     # refer to a past turn and cannot be reused as current display receipts.
     retrieved=data.get('retrieved_evidence',{})
@@ -817,6 +878,9 @@ def prepare_advisor_context(snapshot, mode, context):
     if data.get('conversation_focus'):
         consultation_options(data['conversation_focus'], prepared['products'], snapshot['config']['tools'])
         service_continuity(data['conversation_focus'], prepared['products'], snapshot, mode, data)
+        limits = public_service_limits(prepared['products'])
+        if limits:
+            data['conversation_focus']['product_limits_for_reply'] = limits
     discussed = [p['id'] for p in prepared['products'] if 'discussed_in_text_not_selected' in p['relationships']]
     if discussed and data.get('conversation_focus'):
         data['conversation_focus']['previous_route_discussion'] = {
@@ -898,7 +962,7 @@ def candidate_boundaries(snapshot, mode, context, history):
         item=data['items'][0]
         project_age_bounds(item)
         facts=[f for f in item.get('facts',[]) if f['key'] in (
-            'reference_scope','group_terms','age','traveler_eligibility')]
+            'reference_scope','group_terms','age','traveler_eligibility','service_scope')]
         if not facts:
             continue
         entry=compact_evidence({'id':entity['id'],'names':entity['names'],'limits':facts})
@@ -994,6 +1058,7 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
             statements.append(entry);remaining-=len(entry['content'])
     current=progress(history,timed)
     if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
+        current['inbound_event']=statements[0]['event_id']
         # Point back into the visible transcript. Never duplicate seller text
         # (including stale claims or invitations) in the model's system context.
         recent=history[-40:]

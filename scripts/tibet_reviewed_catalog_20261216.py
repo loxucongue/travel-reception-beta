@@ -8,7 +8,8 @@ from scripts.tibet_advisor_20261216 import ROOT, OUT, build, proof
 from scripts.tibet_fare_review_20261216 import _fact
 from pathlib import Path
 
-PARENT = '70ad63f27e9c20d47fbd134f8658736bb00b4eedd905fb1bd6d0aa671a9128ec'
+# Same checked inputs, recompiled under the current execution protocol.
+PARENT = 'e8042579e66a0b74d35babbb666b5ba8fda98fc281b5ad73561ad56d5f14038a'
 JIANGNAN = 'a55c2f534eafe9ee549cf84efaa67ad6d0743d4ab6068576a39206c1ec89b734'
 
 
@@ -51,7 +52,10 @@ def reviewed(parent, document):
 def main():
     current=reviewed(build(),ROOT/'private/business-html-20261206/1.txt')
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/'reviewed-candidate.json').write_text(json.dumps(current,ensure_ascii=False),encoding='utf8')
+    target = OUT / 'reviewed-candidate.json'
+    if target.exists() and json.loads(target.read_text('utf8'))!=current:
+        raise ValueError('Keep the frozen data review intact. Use a separate candidate folder.')
+    target.write_text(json.dumps(current,ensure_ascii=False),encoding='utf8')
     print(current['digest'])
 
 

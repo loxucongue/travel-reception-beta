@@ -50,6 +50,9 @@ class SkillDefinition(BaseModel):
     summary: str = Field(min_length=1, max_length=600)
     instructions: str = Field(min_length=1)
     activate_on: list[SkillActivation] = Field(default_factory=list)
+    auto_events: list[Literal['guest_message', 'scheduled_review', 'advisor_supplement']] = Field(
+        default_factory=list, exclude_if=lambda values: not values,
+        description='Restrict automatic and historical loading to these event types. Explicit reads stay available.')
 
 
 class DirectTextApproval(BaseModel):
@@ -155,7 +158,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        (m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
-    body={'schema_version':2,'execution_contract':'advisor-continuity-v17','config':cfg,'catalog':graph.model_dump(mode='json'),
+    body={'schema_version':2,'execution_contract':'advisor-continuity-v18','config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':schemas(cfg['tools']),
           'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
@@ -165,7 +168,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 def release_tool_contracts(snapshot):
     """Never silently run a release against a different public tool contract."""
     frozen = snapshot.get('tool_contracts')
-    if snapshot.get('execution_contract') != 'advisor-continuity-v17':
+    if snapshot.get('execution_contract') != 'advisor-continuity-v18':
         raise ValueError('Execution contract changed; compile and evaluate a new release')
     if frozen is None or frozen != schemas(snapshot['config']['tools']):
         raise ValueError('Tool contracts changed or were not captured; compile and evaluate a new release')

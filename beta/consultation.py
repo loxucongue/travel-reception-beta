@@ -198,8 +198,7 @@ def display_keys(cards):
 
 
 def prior_display(db,session,result):
-    # Only immutable display IDs and selected dimensions are compared. Guest
-    # requests and changes in factual coverage are never classified by words.
+    # Only invoked for timed follow-ups. Explicit guest replay bypasses this.
     proposed=display_keys(result.get('cards',[]))
     if not proposed:
         return False
@@ -219,8 +218,20 @@ def prior_display(db,session,result):
         proposed.difference_update(cards)
         if not proposed:
             return True
-    return all(media and not dimensions and all((product,mid) in seen_media for mid in media)
-               for product,media,dimensions in proposed)
+    if not seen_media or any(not media or dimensions for _,media,dimensions in proposed):
+        return False
+    fresh = {(product, mid) for product, media, _ in proposed for mid in media} - seen_media
+    if not fresh:
+        return True
+    # Remapped material IDs can still refer to the very same photo. Only a
+    # known hash within this release and product can establish that match.
+    release = db.get(Record, session.payload['release_id'])
+    if not release or release.kind != 'release':
+        return False
+    hashes = {m['id']: m['sha256'] for m in release.payload.get('catalog', {}).get('materials', [])
+              if m.get('sha256')}
+    seen = {(product, hashes[mid]) for product, mid in seen_media if mid in hashes}
+    return all((product, hashes.get(mid)) in seen for product, mid in fresh)
 
 
 def work_receipt(db,session,item):

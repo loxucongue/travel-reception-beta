@@ -64,7 +64,7 @@ def schedule_dimensions(entity):
 
 
 def overnight_sequence(days, duration):
-    '''Compare adjacent documented overnight labels, never infer hotel identity from a city.'''
+    '''Compare documented overnight labels, never infer hotel identity from a city.'''
     if (type(duration) is not int or duration < 2 or len(days) != duration
             or days[-1]['overnight'].get('state') != 'unknown'):
         return {'status': 'insufficient_data', 'reason': 'overnight_span_unconfirmed',
@@ -81,8 +81,18 @@ def overnight_sequence(days, duration):
             label = None
         labels.append(label)
     changes, stays = [], []
+    previous_nights, returns = {}, []
     start = 1
     for night, current in enumerate(labels, 1):
+        # Different endpoints say nothing about revisiting intermediate stops.
+        # Compare exact labels within uninterrupted runs of known nights only.
+        if current is None:
+            previous_nights.clear()
+        else:
+            prior = previous_nights.get(current)
+            if prior and night > prior + 1:
+                returns.append([prior,night])
+            previous_nights[current] = night
         if night == 1:
             continue
         previous = labels[night-2]
@@ -98,11 +108,11 @@ def overnight_sequence(days, duration):
         'status': 'insufficient_data' if unknown else 'success',
         'unknown_overnight_after_days': unknown,
         'consecutive_reference_stays': stays,
+        **({'same_label_after_gap_nights': returns} if returns else {}),
         'different_label_from_previous_night_on_days': changes,
         'reference_label_changes': None if unknown else len(changes),
-        'scope': 'Adjacent exact labels in this reference itinerary. Labels may denote cities, not hotels. '
-                 'Use the nightly sources below. Unknown nights prevent a trip-wide answer. '
-                 'Actual hotel moves, room assignments and luggage handling are unconfirmed.'}
+        'scope': 'Exact nightly labels, possibly cities. Unknowns break continuity. Distinct endpoints '
+                 'cannot rule out returns. Actual hotels, room moves and luggage handling unconfirmed.'}
 
 
 def itinerary_fact_view(fact):
@@ -115,6 +125,15 @@ def itinerary_fact_view(fact):
             if key not in ('schema_version','status','audience','key')
             and (key not in ('valid_from','valid_until') or value is not None)
             and (key!='scope' or any(v for k,v in value.items() if k!='schema_version'))}
+
+
+def service_limits(entity):
+    """Use the same product's public limits even on a partial lookup.
+
+    Specific dependencies still travel with their own qualifying_facts.
+    """
+    limits = [itinerary_fact_view(f) for f in entity.get('facts', []) if f['key']=='service_scope']
+    return {'service_scope': limits} if limits else {}
 
 
 def itinerary_claim_view(claim):
@@ -206,8 +225,8 @@ class CatalogService:
                             'matched_query_words':sorted(w for w in words if w in headings or w in summary or w in body),
                             'destination_ids':entity['destination_ids'],
                             'planning_conditions':{key:[itinerary_fact_view(f) for f in facts.get(key,[])]
-                                for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope','source_service_scope')
-                                if key != 'source_service_scope' or facts.get(key)},
+                                for key in ('operating_conditions','departure','departure_reference','service','service_language','traveler_eligibility','product_scope','source_service_scope','service_scope')
+                                if key not in ('source_service_scope','service_scope') or facts.get(key)},
                             'related_routes':self.related_routes(entity['id']),
                             'available_dimensions':sorted(set(facts)|set(structural_dimensions(entity))|{'materials','financial_terms'}|schedule_dimensions(entity)), 'ambiguous_constraints':ambiguous,
                             'unknown_constraints': unknown, 'lexical_score': lexical, 'preference_matches': preference_score})
@@ -269,6 +288,8 @@ class CatalogService:
                   'unknown_dimensions':[d for d in dimensions if d not in available]}
             if dimensions:
                 item['facts']=[f for f in entity['facts'] if f['key'] in dimensions]
+                if 'service_scope' not in dimensions:
+                    item.update(service_limits(entity))
                 item['coverage']='Partial facts selected by requested dimensions; omitted facts are not evidence of exclusion.'
                 omitted=[]
                 for dimension, fields in [('materials',('material_ids','material_references')),
@@ -401,6 +422,7 @@ class CatalogService:
                 facts['itinerary']=self.itinerary(id)
             result.append({'id': id, 'names': entity['names'], 'available_dimensions':available,
                            'operating_conditions':[f for f in entity['facts'] if f['key']=='operating_conditions'],
+                           **(service_limits(entity) if 'service_scope' not in dimensions else {}),
                            'applicable_rules':entity['applicable_rules'],
                            'dimensions': {key: facts.get(key, {'value': None, 'state': 'unknown'}) for key in dimensions}})
         comparison=[]
@@ -423,7 +445,7 @@ class CatalogService:
             comparison.append({'dimension':dimension,'state':state,'values':values,
                                'unknown_options':unknown,'multiple_record_options':multiple})
         return {'status': 'success', 'dimension_comparison':comparison,
-                'comparison_scope':'Exact approved recorded values, not semantic equivalence or proof that an unrecorded service is excluded. Multiple records may complement each other or have different conditions; inspect them rather than assuming a conflict.',
+                'comparison_scope':'Only the selected values are compared. Equal values may have different qualifying_facts or service_scope in each option. Missing records do not prove exclusions. Multiple records may complement each other or have different conditions.',
                 'options': result,
                 'itinerary_comparison':self.compare_itineraries(ids,
                     {option['id']:option['dimensions']['itinerary'] for option in result})
@@ -432,12 +454,17 @@ class CatalogService:
     def quote(self, product_id, departure, party_size, children, group_type, departure_window=None, *, verified_acknowledgements=(), supplements=None, party_bounds=None):
         result=self._quote(product_id,departure,party_size,children,group_type,departure_window,
                            verified_acknowledgements=verified_acknowledgements,party_bounds=party_bounds)
+        if 'quote_kind' in result:
+            # No matching fare probe may exist for an unpriced trip, but
+            # the same product's constraints on service and departure apply.
+            result.update(service_limits(self.entities[product_id]))
+            result.setdefault('availability',{'state':'unknown','basis':'static_catalogue','confirmed_departures':False})
         # A completed lookup with no applicable offer is not a price band or
         # dated fare. Keep the gaps and acknowledgement path, but describe the
         # actual calculation outcome rather than merely the query shape.
         if 'quote_kind' in result and not any(result.get(key) for key in (
                 'offers', 'references', 'conditional_offers', 'conditional_references')):
-            result={**result,'quote_kind':'unpriced',
+            result={**result,'quote_kind':'unpriced','requires_confirmation':True,
                 'interpretation':'Specialist quotation needed for this arrangement. No confirmed total, adult/child component or room supplement is available. Earlier prices for different conditions do not apply. missing_details and customer_prerequisites describe the unresolved scope; availability is not confirmed.'}
         # A linked supplement is not a standalone rate. Show it only if
         # this query actually returned at least one linked fare.
