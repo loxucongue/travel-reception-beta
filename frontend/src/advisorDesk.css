@@ -18,3 +18,6 @@
 .desk img,.desk input,.desk textarea,.desk select{width:100%;margin:5px 0;display:block;min-width:0}
 @media(max-width:1190px){.chatgrid.withDesk{grid-template-columns:160px minmax(0,1fr)}.desk{grid-column:1/-1}.deskScroll{max-height:none}.deskTabs{justify-content:flex-start;gap:18px}}
 @media(max-width:780px){.chatgrid.withDesk{grid-template-columns:minmax(0,1fr)}}
+.desk .deskInvitation{padding:10px;background:#f2f7f8;border-radius:8px}
+.deskInvitation textarea{line-height:1.5;resize:vertical;cursor:text}
+.deskInvitation small{display:block;margin-bottom:5px}

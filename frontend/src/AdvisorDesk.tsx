@@ -16,6 +16,54 @@ const label:Record<string,string>={
 const title=(v:string)=>label[v]||v;
 const path='/__reception_beta/api';
 
+// Adjacency is evidence for review only. A contact invitation is not a promise.
+export function invitationReview(d:any,events:any[],sid:string,role:string,revision:number){
+ if(!sid||!['admin','reviewer'].includes(role)||!d?.rehearsal_only||!d.release_id||d.revision!==revision)return;
+ const claim=d.communication?.contact_status;
+ if(claim?.value!=='provided'||claim.source_ids?.length!==1||!claim.source_ids[0])return;
+ const contacts=d.tasks.filter((t:any)=>t.purpose==='review_contact'&&t.source_id===claim.source_ids[0]);
+ const task=contacts[0];
+ if(contacts.length!==1||!task.id||task.review_source||!['pending','claimed','checking'].includes(task.status)
+   ||!task.rehearsal_only||task.release_id!==d.release_id)return;
+ // /events is chronological. Never jump over a guest reply or a different advisor message.
+ const messages=events.filter(e=>e.owner===sid&&e.kind==='message');
+ const i=messages.findIndex(m=>m.id===task.source_id);
+ const guest=messages[i],invite=messages[i-1];
+ if(!invite?.id||guest?.data?.role!=='user'||guest.data.guest_image||invite.data?.role!=='assistant'
+   ||invite.data.action!=='contact_invitation'||invite.data.release_id!==d.release_id
+   ||typeof invite.data.content!=='string'||!invite.data.content.trim()
+   ||!(Date.parse(invite.created_at)<Date.parse(guest.created_at))
+   ||messages.filter(m=>m.id===guest.id||m.id===invite.id).length!==2)return;
+ const receipts=d.activity.filter((a:any)=>a.kind==='contact_invitation'&&a.message_id===invite.id);
+ if(receipts.length!==1||receipts[0].release_id!==d.release_id)return;
+ const recorded=d.tasks.filter((t:any)=>!t.purpose&&t.source_id===invite.id&&t.rehearsal_only
+   &&t.release_id===d.release_id&&t.excerpt&&invite.data.content.includes(t.excerpt))
+   .map(({status,excerpt}:{status:string;excerpt:string})=>({status,excerpt}));
+ return {taskId:task.id,messageId:invite.id,content:invite.data.content as string,recorded};
+}
+
+type Review=NonNullable<ReturnType<typeof invitationReview>>;
+function InvitationExcerpt({review,occupied,pick}:{review:Review;occupied:boolean;pick:(text:string)=>void}){
+ const [selection,select]=useState('');
+ const original=React.useRef<HTMLTextAreaElement>(null);
+ const excerpt=(t:HTMLTextAreaElement)=>t.value.slice(t.selectionStart,t.selectionEnd).trim();
+ const recorded=(text:string)=>review.recorded.some((r:{excerpt:string})=>r.excerpt===text);
+ const duplicate=recorded(selection);
+ return <details className="deskInvitation">
+  <summary>回看留资前的邀联 · {review.recorded.length?'已有事项':'待判断'}</summary>
+  <textarea ref={original} readOnly rows={5} aria-label="留资前一条邀联原文" value={review.content}
+   onSelect={e=>select(excerpt(e.currentTarget))}/>
+  {review.recorded.map(({excerpt,status}:{excerpt:string;status:string})=><p key={excerpt}>{title(status)} · {excerpt}</p>)}
+  <small>{occupied?'请先处理已有草稿。':duplicate?'这段原句已记录。':[...selection].length>240?'请选取 240 字以内的原句。':
+   '请判断是否答应交付资料。如有遗漏，选中顾问原句后补记，勿包含联系方式。'}</small>
+  <button type="button" disabled={occupied||!selection||[...selection].length>240||duplicate}
+   onClick={()=>{
+    const text=original.current&&excerpt(original.current);
+    if(text&&[...text].length<=240&&!recorded(text)&&review.content.includes(text))pick(text);
+   }}>把选中原句带入补记框</button>
+ </details>
+}
+
 export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:{
  sid:string;role:string;routes:any[];events:any[];api:(path:string,method?:string,body?:unknown)=>Promise<any>;
  changed:(value:any)=>Promise<void>;error:(msg:string)=>void;revision:number
@@ -23,6 +71,8 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
  const [d,set]=useState<any>(),[busy,lock]=useState(false),[source,choose]=useState(''),[note,write]=useState(''),
        [channel,via]=useState('here'),[proof,explain]=useState(''),[preview,view]=useState(''),[tab,show]=useState('进展');
  const [grade,setGrade]=useState(''),[route,setRoute]=useState(''),[lang,setLang]=useState('zh'),[answer,setAnswer]=useState(''),[pace,setPace]=useState(''),[issue,setIssue]=useState('none'),[next,setNext]=useState('');
+ const entry=React.useRef<HTMLDetailsElement>(null),field=React.useRef<HTMLTextAreaElement>(null);
+ const [picked,setPicked]=useState('');
  const url='/sessions/'+sid+'/desk',can=['admin','reviewer'].includes(role);
  const messages=events.filter(e=>e.owner===sid&&e.kind==='message');
  const original=(id:string)=>messages.find(m=>m.id===id)?.data;
@@ -34,7 +84,7 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
  const action=(action:string,target:string,version=0,result='')=>void run(async()=>{
   set(await api(url,'POST',{action,target,version,result,request_id:crypto.randomUUID(),revision:d.revision,
    channel,evidence:action==='record'?note:proof}));
-  write('');explain('');view('');
+  write('');explain('');view('');setPicked('');
  });
  function upload(file:File){
   void run(async()=>{
@@ -46,6 +96,8 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
   });
  }
  if(!d)return <section className="desk">读取咨询进展…</section>;
+ const review=invitationReview(d,events,sid,role,revision);
+ const stale=!!picked&&(review?.taskId!==picked||review?.messageId!==source);
  const pending=d.tasks.filter((t:any)=>!['done','cancelled'].includes(t.status));
  const open=d.questions.filter((q:any)=>['open','partial'].includes(q.status));
  const latest=d.activity.find((a:any)=>a.kind==='contact_invitation');
@@ -104,18 +156,25 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
       {['contact','other','unreadable'].map(r=><button key={r} onClick={()=>{choose(f.message_id);action('review_image',f.id,f.revision,r)}}>{title(r)}</button>)}</>}</div>)}
     {can&&<>
      <h4>人工核实</h4>
-     <label>来源消息<select value={source} onChange={e=>choose(e.target.value)}><option value="">选择一条原话</option>
+     <label>来源消息<select value={source} onChange={e=>{choose(e.target.value);if(picked){write('');setPicked('')}}}><option value="">选择一条原话</option>
       {messages.map((m,i)=><option value={m.id} key={m.id}>{i+1} · {m.data.role==='user'?'客户':'顾问'} · {m.data.guest_image?'图片':new Date(m.created_at).toLocaleTimeString()}</option>)}</select></label>
      <label>核实依据<input placeholder="勿填联系方式" value={proof} onChange={e=>explain(e.target.value)}/></label>
      {['valid','invalid','added','pending'].map(r=><button key={r} disabled={original(source)?.role!=='user'||!proof.trim()} onClick={()=>action('verify_contact',source,d.verified.version||0,r)}>{title(r)}</button>)}
      <h4>交付待办</h4>
      {d.tasks.map((t:any)=><div className="deskRow" key={t.id}><p>{title(t.status)} · {title(t.channel)} · {t.excerpt}</p>
+      {review&&review.taskId===t.id&&<InvitationExcerpt key={review.messageId} review={review}
+       occupied={!!(note.trim()||proof.trim())} pick={text=>{
+        choose(review.messageId);write(text);via('undecided');setPicked(t.id);
+        if(entry.current)entry.current.open=true;
+        field.current?.focus();
+       }}/>}
       {pending.includes(t)&&['claim','checking','done','cancelled'].map(a=><button key={a} disabled={['done','cancelled'].includes(a)&&!proof.trim()} onClick={()=>action(a,t.id,t.revision)}>{a==='claim'?'认领':title(a)}</button>)}</div>)}
      <small>完成和撤销需要填写上方核实依据。演练结果不会发送到外部。</small>
-     <details><summary>补记客户请求或已承诺事项</summary>
-      <textarea value={note} onChange={e=>write(e.target.value)} placeholder="从上方选中的消息中摘录原句"/>
+     <details ref={entry}><summary>补记客户请求或已承诺事项</summary>
+      {picked&&<small>{stale?'关联已变化，请清空原句后重新核对。':'已选留资前的邀联原句。确认交付内容和渠道后再补记。'}</small>}
+      <textarea ref={field} value={note} onChange={e=>{write(e.target.value);if(!e.target.value.trim())setPicked('')}} placeholder="从上方选中的消息中摘录原句"/>
       <select value={channel} onChange={e=>via(e.target.value)}>{['here','external','undecided'].map(c=><option key={c} value={c}>{title(c)}</option>)}</select>
-      <button disabled={!note.trim()||!source} onClick={()=>action('record',source)}>补记待办</button></details>
+      <button disabled={stale||!source||!note.trim()||!!picked&&([...note].length>240||!review?.content.includes(note.trim()))} onClick={()=>action('record',source)}>补记待办</button></details>
     </>}
    </fieldset>}
   </div>

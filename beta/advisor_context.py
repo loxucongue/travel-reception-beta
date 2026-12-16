@@ -829,16 +829,27 @@ def guest_focus(data, config, mode):
             for q in questions[:3]]
         progress['concern_scope']='Compare the topic label against the quoted words. Labels are interpretations. A detail about a companion alone is not a concern. Answered means I replied, not guest agreement.'
     if data.get('unfinished_help'):
+        # One utterance may promise more than one thing. A staff action
+        # acknowledges a particular task, never every promise in that message.
+        previous = frame.get('advisor_side', {}).get('last_reply_id')
+        tasks = sorted(data['unfinished_help'],
+                       key=lambda t: not (previous and t.get('source_id') == previous))
         progress['outstanding_promises']=[
             {'status':t.get('status','pending'),**{k:t[k] for k in ('task_id','purpose','topic','source_id') if k in t}}
-            for t in data['unfinished_help'][:3]]
-        progress['checks_started']=[t['source_id'] for t in data['unfinished_help']
-                                    if t.get('status')=='checking' and t.get('source_id')]
+            for t in tasks[:3]]
+        progress['checks_started_task_ids']=[t['task_id'] for t in tasks
+                                            if t.get('status')=='checking' and t.get('task_id')]
+        if previous and 'exchange' in progress:
+            latest = [t for t in tasks if t.get('source_id') == previous and t.get('task_id')]
+            if latest:
+                progress['exchange']['previous_reply_work'] = [
+                    {'work_id': t['task_id'], 'receipt': t.get('status','pending'),
+                     'checking_evidenced': t.get('status') == 'checking'} for t in latest]
         progress['promise_scope']=(
-            'Only checks_started has a work receipt. Empty = no check evidenced in progress. '
-            'pending = note only. needs_review = changed request. claimed = assigned only. '
-            'Use present kind=work_status with work_id from the matching unfinished_help task_id. '
-            'Do not infer the stage of a different request.')
+            'pending = note only, needs_review = request changed, claimed = assigned only. '
+            'Only a matching task ID with checking has evidence of work in progress. '
+            'For a status question use present kind=work_status with that task ID. '
+            'No message or task here proves external contact or a colleague response.')
     if data.get('closed_help'):
         progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
@@ -992,6 +1003,29 @@ def scheduled_product_scope(data, prepared):
     return scope
 
 
+def _previous_candidates(result):
+    """Rejoin the two parts of one discovery page without reviving sales text."""
+    page = list(result.get('matches', []))
+    # The index is created in search order. Its positions refer to the original
+    # page, so putting back one entry restores the offset for the next.
+    for item in result.get('route_index', {}).get('entries', []):
+        page.insert(item.get('position', len(page)), {
+            'entity': {**item, 'kind': 'route'}, 'destination_ids': item.get('destination_ids')})
+    pointers = {}
+    for match in page:
+        entity = match.get('entity') or {}
+        key = entity.get('id')
+        if not key or key in pointers:
+            continue
+        pointer = {'id': key, 'kind': entity.get('kind')}
+        if entity.get('kind') != 'knowledge' and entity.get('names'):
+            pointer['names'] = entity['names']
+        if match.get('destination_ids'):
+            pointer['destination_ids'] = match['destination_ids']
+        pointers[key] = pointer
+    return list(pointers.values())
+
+
 def prepare_advisor_context(snapshot, mode, context):
     """Pure hook also used by isolated controlled experiments."""
     data = deepcopy(context)
@@ -1084,18 +1118,7 @@ def prepare_advisor_context(snapshot, mode, context):
             if not old.get('source_call_id') or old.get('requested_now'):
                 continue
             tool = old.get('tool')
-            if tool=='search_catalog' and old.get('result',{}).get('matches'):
-                pointers = []
-                for match in old['result']['matches']:
-                    entity = match.get('entity') or {}
-                    if not entity.get('id'):
-                        continue
-                    pointer = {'id':entity['id'],'kind':entity.get('kind')}
-                    if entity.get('kind')!='knowledge' and entity.get('names'):
-                        pointer['names'] = entity['names']
-                    if match.get('destination_ids'):
-                        pointer['destination_ids'] = match['destination_ids']
-                    pointers.append(pointer)
+            if tool=='search_catalog' and (pointers := _previous_candidates(old.get('result', {}))):
                 old['result'] = {'previous_candidates':pointers,
                                  'scope':'Previous lookup only. Inspect the relevant ID to use it.'}
             elif tool in ('read_catalog','quote','compare_options'):

@@ -321,6 +321,11 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
             continue
         entry={'tool':p['name'],'arguments':p['arguments'],'result':p['result'],'source_call_id':row.id}
         if p['name']=='present':entry=presentation_source(entry)
+        if p['name']=='search_catalog' and mode is not None and session and session.payload.get('trip_id'):
+            from beta.search_evidence import discovery_view
+            trip=db.get(Record,session.payload['trip_id'])
+            if trip and trip.kind=='trip':
+                entry['result']=discovery_view(p['result'],p['arguments'],trip.payload,snapshot,mode)
         entry=reference_configured_rules(entry,configured_rules)
         if p['name']=='load_skill':
             # system_context reloads the authorized frozen method; saved text

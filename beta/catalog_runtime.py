@@ -627,6 +627,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 finish_turn(db,job,session,config['policy'],job.result.get('message_id'))
                                 db.commit()
                                 return
+                            # The current DB view includes customer corrections committed
+                            # earlier in the same tool batch. No speculative search writes.
+                            search_trip=(db.get(Record,session.payload['trip_id']).payload
+                                         if call['name']=='search_catalog' else {})
                             prior_display = None
                             fare_option = None
                             service = {}
@@ -681,6 +685,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 'when':'Only if another question needs a separate answer. This card keeps the turn open for it. Otherwise use the complete reply.',
                                 'covered_by_card':['prices','applicable windows','party conditions'],
                                 'next':'Let the card give the complete dates and figures. Answer only the remaining question separately.'}
+                        if call['name']=='search_catalog' and i in parsed:
+                            from beta.search_evidence import discovery_view
+                            model_result=discovery_view(model_result,parsed[i],search_trip,prompt_snapshot,mode)
                         if call['name']=='calculate_dates':
                             from beta.advisor_context import calendar_options
                             options=calendar_options(model_result,service,runtime_context['conversation_focus'],

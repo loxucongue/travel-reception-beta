@@ -47,15 +47,15 @@ def test_questions_do_not_promote_assumptions_or_create_tasks():
     p=guest_focus(context,{'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]},'here')
     assert p['concerns_to_review']==[dict(topic='cost',source_id='ev',quote='guest wording',status='partial',remaining='确认儿童费用')]
     assert p['outstanding_promises']==[dict(source_id='m',status='pending')]
-    assert p['checks_started']==[]
+    assert p['checks_started_task_ids']==[]
     assert p['contact']['blocked']=='external_contact_invitation_disabled'
 
 
 def test_only_verified_work_belongs_to_checks_in_progress():
-    data={'trip':{},'unfinished_help':[dict(source_id=s,status=s)
+    data={'trip':{},'unfinished_help':[dict(source_id='shared',task_id='task_'+s,status=s)
               for s in ('claimed','pending','needs_review','checking')]}
     p=guest_focus(data,{'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]},'here')
-    assert p['checks_started']==['checking']
+    assert p['checks_started_task_ids']==['task_checking']
 
 
 def test_current_date_meaning_outlives_a_stale_topic_name():
@@ -91,3 +91,29 @@ def test_concern_quote_suffices_only_when_known_and_backed_by_this_guest(env):
         trip=db.get(Record,owner.payload['trip_id']).payload
         assert trip['concerns']['stay']['value']==args['quote']
         assert trip['pending_questions'][0]['source_id']==guest.id
+
+
+def test_one_sentence_two_promises_only_one_is_being_checked():
+    from types import SimpleNamespace
+
+    cfg = {'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]}
+    history = [SimpleNamespace(id='reply',payload={'role':'assistant','content':'我可以問問車次和住宿。'}),
+               SimpleNamespace(id='now',payload={'role':'user','content':'您好！很高興認識你'})]
+    tasks = [dict(source_id='other', task_id=str(i), status='pending') for i in range(4)]
+    tasks += [dict(source_id='reply',task_id='train',status='pending'),
+              dict(source_id='reply',task_id='hotel',status='checking')]
+    data = dict(trip={}, unfinished_help=tasks, conversation_focus=conversation_focus(history))
+    p = guest_focus(data, cfg, 'here')
+    assert p['exchange']['previous_reply_position'] == 1
+    assert p['exchange']['previous_reply_work'] == [
+        dict(work_id='train',receipt='pending',checking_evidenced=False),
+        dict(work_id='hotel',receipt='checking',checking_evidenced=True)]
+    assert [r['task_id'] for r in p['outstanding_promises']][:2] == ['train','hotel']
+    assert p['checks_started_task_ids'] == ['hotel']
+    tasks[-1]['status'] = 'needs_review'
+    p = guest_focus(data, cfg, 'here')
+    assert p['checks_started_task_ids'] == []
+    assert not any(r['checking_evidenced'] for r in p['exchange']['previous_reply_work'])
+    history.insert(1,SimpleNamespace(id='later',payload={'role':'assistant','content':'等您消息'}))
+    data['conversation_focus'] = conversation_focus(history)
+    assert 'previous_reply_work' not in guest_focus(data,cfg,'here')['exchange']
