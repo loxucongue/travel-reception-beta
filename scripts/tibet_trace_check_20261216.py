@@ -102,7 +102,7 @@ class Recorded:
             yield {'type':'text','text':self.row['output']}
 
 
-async def replay(path,tape,snapshot, *, recorder=Recorded):
+async def replay(path,tape,snapshot, *, recorder=Recorded, after_replay=None):
     original=events(path,tape['case'])
     engine=create_engine('sqlite:///:memory:')
     Base.metadata.create_all(engine)
@@ -159,6 +159,8 @@ async def replay(path,tape,snapshot, *, recorder=Recorded):
                                 ids[old[k]]=new[k]
                     result['rows'].append(dict(turn=turn,changes=changes,requests=recorded.inputs,
                                                 tools=len(row['tool_evidence'])))
+        if after_replay is not None:
+            result['continuation'] = await after_replay(sessions, sid, result['rows'])
     finally:
         engine.dispose()
     return result

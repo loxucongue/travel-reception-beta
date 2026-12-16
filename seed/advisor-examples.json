@@ -29,7 +29,8 @@
         "source_id": "advisor-examples-20261216",
         "pointer": "用戶認可的顧問改寫，參考 #870/31777 的轉交動機，排除歷史重複邀請"
       }
-    ]
+    ],
+    "service_line": "我可以把圖片跟行程放在一起，您之後看就不用一直往上翻了～"
   },
   {
     "mode": "sales",
@@ -45,7 +46,8 @@
         "source_id": "advisor-examples-20261216",
         "pointer": "#870/31777 及用戶示範，對照 #1468/47097–47101。只取服務動機"
       }
-    ]
+    ],
+    "service_line": "剛剛的圖片跟行程比較多，我可以幫您整理在一起，您就不用一張張轉給朋友了～"
   },
   {
     "mode": "sales",
@@ -61,7 +63,8 @@
         "source_id": "advisor-examples-20261216",
         "pointer": "#1979/64837、64891、64899，不沿用舊優惠"
       }
-    ]
+    ],
+    "service_line": "我可以把人數不同時每人要花多少放在一起，你們討論就方便多了～"
   },
   {
     "mode": "sales",
@@ -125,7 +128,8 @@
         "source_id": "advisor-examples-20261216",
         "pointer": "#870/31777，英文改寫，不移植地區條件"
       }
-    ]
+    ],
+    "service_line": "I can put the photos and itinerary together so you only have one thing to forward."
   },
   {
     "mode": "au_chinese",
@@ -141,7 +145,8 @@
         "source_id": "advisor-examples-20261216",
         "pointer": "#870/31777，简体改写，适用该模式的渠道与时间限制"
       }
-    ]
+    ],
+    "service_line": "我可以把图片和行程放在一起，您转给家里人就方便多了～"
   },
   {
     "mode": "platform",

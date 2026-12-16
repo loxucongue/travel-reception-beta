@@ -16,12 +16,16 @@ class AdvisorExample(BaseModel):
     help: str = Field(min_length=1, max_length=160)
     sample: str = Field(min_length=1, max_length=240)
     contrast: str = Field(min_length=1, max_length=200)
+    # Hand-edited service example, not a runtime rewrite of a model answer.
+    service_line: str | None = Field(default=None, min_length=1, max_length=160, exclude_if=lambda v: v is None)
     includes_invitation: bool = False
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['candidate', 'approved'] = 'candidate'
 
     @model_validator(mode='after')
     def scope(self):
+        if self.includes_invitation and (not self.service_line or self.service_line == self.sample):
+            raise ValueError('Invitation examples need a distinct channel-neutral service line')
         if self.includes_invitation and self.occasion not in ('introduced', 'quoted', 'quote_only'):
             raise ValueError('Invitation examples require previous delivery')
         if any(e.source_kind != 'operator_review' for e in self.evidence):
@@ -121,6 +125,11 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
             # Automatic skills are often never explicitly loaded. Teach the
             # distinction without seeding a channel request or a script to copy.
             method['optional_judgment'] = example['help']
+            method['coaching_example'] = {
+                'if_relevant': example['situation'],
+                'possible_tone': example.get('service_line') or example['sample'],
+                'contrast': example['contrast'],
+            }
             return
         return {key: example[key] for key in ('situation', 'help', 'sample', 'contrast')}
 
