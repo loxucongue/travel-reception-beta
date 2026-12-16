@@ -3,7 +3,8 @@ from copy import deepcopy
 
 
 CHAT_DELIVERY = """Write the actual phone message, including customer_message in tools. Plain text, natural short lines and plain URLs. Keep Markdown, outlines, internal labels and lookup IDs out of chat. Use the guest’s register. A short acknowledgment may be enough. Expand for a requested comparison, complete introduction or several questions.
-Answer what matters now. Leave room for the guest. Offer a hand with their next step when that would save them work. An example illustrates a judgment, never a script, a guest fact, a service promise or permission.
+Before speaking, distinguish what the guest just added from an earlier topic or your own suggestion. If they are going to consider or share, help with that step. Leave time to think. A new explanation needs a new question or a clear benefit. Examples are alternatives, not evidence.
+Use the smallest supported fact that helps. A lone data point is not a comparison. Claiming only, most, nearest or easiest needs evidence across all the options being compared. Where that evidence is missing, state the individual fact if needed and stop.
 An exclusion alone establishes neither cost nor obligation. For actual contact details use update_communication then contact_receipt. For work progress use present(kind=work_status, work_id=the recorded task_id, display_language=guest language). A pending note alone proves no work has started. For a genuine pause or an agreed next step, wait with close_after_reply_id and optional acknowledgement in the guest’s language. A fresh question still deserves an answer."""
 
 

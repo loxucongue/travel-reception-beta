@@ -423,6 +423,8 @@ def separate_date_estimates(data):
             'scope':'Check the original guest event for a translation or context. An old place may no longer apply. '
                     'A return bound by itself establishes neither where to arrive nor when to leave. '
                     'For planning, give the local itinerary end separately and clarify any needed connection.'}
+        if value.get('meaning')=='return' or value.get('relation')=='not_after':
+            claim['value']={**value,'place':''}
 
 
 def introduction_choice(name, arguments, result, context, tools, inspected=()):
@@ -463,10 +465,14 @@ def days_from_consultation(dates):
         value=claim.get('value')
         if claim.get('state') not in ('known','inferred') or not isinstance(value,dict):
             continue
-        event=next((e['source_id'] for e in reversed(claim.get('evidence',[]))
-                    if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')),None)
-        if not event:
+        source=next((e for e in reversed(claim.get('evidence',[]))
+                     if e.get('source_kind')=='customer_event' and e.get('source_id') and e.get('quote')),None)
+        if not source:
             continue
+        event=source['source_id']
+        place=value.get('place')
+        if place and place not in source['quote']:
+            place=None
         for option in value.get('alternatives',[]):
             parts=[option.get(key) for key in ('year','month','day')]
             if any(type(p) is not int for p in parts):
@@ -476,7 +482,7 @@ def days_from_consultation(dates):
             except ValueError:
                 continue
             facts.append(dict(event_id=event,state=claim['state'],meaning=value.get('meaning'),
-                relation=value.get('relation'),place=value.get('place'),date=target.isoformat(),
+                relation=value.get('relation'),place=place,date=target.isoformat(),
                 written_date=f'{target.year}年{target.month}月{target.day}日',
                 days_from_today=(target-today).days))
     if not facts:
@@ -501,10 +507,12 @@ def party_scope(trip):
     composition = parts.get('composition', {}).get('value') or {}
     if not isinstance(composition, dict):
         return None
+    count = parts.get('party_size', {}).get('value')
     return {'guest_claims': parts,
+            **({'bounds':count, 'final_count':None} if isinstance(count, dict) else {}),
             'unknown': [key for key in ('adults', 'children') if composition.get(key) is None]
                        + ([] if 'travel_party' in parts else ['relationship']),
-            'scope': 'Use the guest count as people. A room request establishes neither their ages, family ties nor an assigned room.'}
+            'scope': 'A range or minimum is not a final count. Party size alone establishes neither ages, family ties, room occupancy nor a mandatory supplement.'}
 
 
 def service_evidence(name, arguments, result, trip, focus):
@@ -814,10 +822,14 @@ def public_service_limits(products):
         if not limits:
             continue
         item = {'product_id':product['id'], 'fact_ids':[f['id'] for f in limits]}
-        if (all(isinstance(f['value'], str) and not f.get('qualifying_fact_ids')
+        values = [f['value'] for f in limits]
+        simple = all(isinstance(v, str) or (isinstance(v, dict) and v and all(
+            isinstance(text, str) for text in v.values())) for v in values)
+        if (simple and all(not f.get('qualifying_fact_ids')
                 and not f.get('qualifying_facts') and not f.get('valid_from') and not f.get('valid_until')
-                for f in limits) and sum(len(f['value']) for f in limits) <= 420):
-            item['conditions'] = [f['value'] for f in limits]
+                for f in limits) and sum(len(v) if isinstance(v, str) else len(json.dumps(v,ensure_ascii=False))
+                                         for v in values) <= 420):
+            item['conditions'] = values
         else:
             item['see_full_conditions'] = 'Read these facts and their qualifiers in current_product_evidence.'
         result.append(item)
@@ -981,16 +993,36 @@ def prepare_advisor_context(snapshot, mode, context):
                 'change the prior offer or establish a selection.')
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
-    if (prepared['products'] and retrieved.get('release_digest')==snapshot['digest']
-            and data.get('conversation_focus',{}).get('progress',{}).get('trigger')=='guest_message'):
-        # Old search hits are discovery pointers, not facts about the current
-        # route. Keep every ID available for a fresh read, including other routes.
-        for old in retrieved.get('sources',[]):
-            if old.get('tool')=='search_catalog' and old.get('source_call_id') and old.get('result',{}).get('matches'):
-                old['result'] = {'previous_candidates':[
-                    {k:match['entity'][k] for k in ('id','kind','names') if k in match['entity']}
-                    for match in old['result']['matches'] if match.get('entity')],
-                    'scope':'Previous lookup only. Inspect the relevant ID to use it.'}
+    trigger = data.get('conversation_focus', {}).get('progress', {}).get('trigger')
+    if (retrieved.get('release_digest')==snapshot['digest'] and trigger
+            and (prepared['products'] or trigger=='scheduled_review'
+                 or data.get('trip',{}).get('destination',{}).get('state')=='known')):
+        # Older discovery results only nominate records for inspection. Cached
+        # answers may belong to a different service, region or party. Fresh
+        # tool responses are already in this turn's messages.
+        for old in retrieved.get('sources', []):
+            if not old.get('source_call_id') or old.get('requested_now'):
+                continue
+            tool = old.get('tool')
+            if tool=='search_catalog' and old.get('result',{}).get('matches'):
+                pointers = []
+                for match in old['result']['matches']:
+                    entity = match.get('entity') or {}
+                    if not entity.get('id'):
+                        continue
+                    pointer = {'id':entity['id'],'kind':entity.get('kind')}
+                    if entity.get('kind')!='knowledge' and entity.get('names'):
+                        pointer['names'] = entity['names']
+                    if match.get('destination_ids'):
+                        pointer['destination_ids'] = match['destination_ids']
+                    pointers.append(pointer)
+                old['result'] = {'previous_candidates':pointers,
+                                 'scope':'Previous lookup only. Inspect the relevant ID to use it.'}
+            elif tool in ('read_catalog','quote','compare_options'):
+                old.pop('result',None)
+                if tool=='quote':
+                    old['arguments']={k:v for k,v in old.get('arguments',{}).items() if k=='product_id'}
+                old['scope']='Earlier lookup only. Read current terms for this product and party if needed.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':
         party = data.get('trip', {}).get('party_size') or {}
         for product in prepared['products']:
@@ -1018,6 +1050,8 @@ def prepare_advisor_context(snapshot, mode, context):
             for entry in evidence.get('sources', []):
                 if entry.get('tool') == 'search_catalog' and 'result' in entry:
                     entry['result'] = followup_search_view(entry['result'], entry.get('arguments', {}), scope)
+    from beta.advisor_dialogue import focus_consultation
+    focus_consultation(data)
     return data
 
 

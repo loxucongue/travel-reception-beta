@@ -45,6 +45,50 @@ class AdvisorExample(BaseModel):
         return self
 
 
+def focus_consultation(data):
+    """Carry current guest evidence into the decision, without assigning intent.
+
+    Operates only on the transient model view. The full ledger and exact
+    earlier replies remain available. Never make group size a service request.
+    """
+    focus = data.get('conversation_focus', {})
+    guest = focus.get('current_guest')
+    if not isinstance(guest, dict):
+        return
+    trip = data.get('trip', {})
+    words = []
+    for field in ('interests', 'concerns'):
+        for claim in (trip.get(field) or {}).values():
+            # A model interpretation or a superseded preference cannot
+            # establish what the guest currently wants to discuss.
+            if claim.get('state') != 'known':
+                continue
+            source = next((e for e in reversed(claim.get('evidence', []))
+                           if e.get('source_kind') == 'customer_event'
+                           and e.get('source_id') and e.get('quote')
+                           and len(e['quote']) <= 240), None)
+            if source:
+                words.append((claim.get('updated_event_revision') or 0, field,
+                              source['source_id'], source['quote']))
+    if words:
+        unique = dict.fromkeys((field, event, quote) for _, field, event, quote
+                               in sorted(words, reverse=True))
+        guest['guest_priorities'] = [
+            dict(field=field, event_id=event, words=quote)
+            for field, event, quote in list(unique)[:4]]
+    if 'unfinished_help' in data:
+        # Offered help in a message and an accepted task are not equivalent.
+        guest['work_started_receipts'] = [
+            t['task_id'] for t in data['unfinished_help']
+            if t.get('status') == 'checking' and t.get('task_id')]
+    review = guest.get('review_evidence')
+    if review is not None and focus.get('progress', {}).get('trigger') == 'scheduled_review':
+        review['room_allocation'] = 'Companions and headcount establish no room request or interest in a supplement.'
+        review['scope'] = ('Return to the guest’s own words. Distinguish their interests from topics introduced '
+                           'only by the advisor. Consider one new idea in the same direction or wait. '
+                           'Silence gives no new consent, reply or progress on an earlier offer.')
+
+
 def current_package(snapshot, mode, data):
     """A finished, still-applicable single package. Never infer a guest choice."""
     release = data.get('active_release_id')
@@ -220,13 +264,21 @@ def service_visuals(snapshot, mode, data, receipts):
 
 
 def focus_continuation(data, product_id):
-    """Use the completed introduction as context only for the next opening read.
+    """Keep earlier delivery compact until another product decision is needed.
 
     The model still sees the whole exchange, scoped boundaries, services to
     re-read and actual receipts. A new lookup, comparison, date, price, plan,
     timer or incomplete delivery keeps the full view. Never touch the ledger.
     """
-    if (not product_id or any(action['tool'] != 'load_skill' for action in data.get('current_turn_actions', []))
+    def same_discussion(action):
+        # Recording who is travelling does not require replaying a complete
+        # catalogue. A new route, date, party-size or actual lookup still does.
+        return (action['tool'] == 'load_skill' or
+                (action['tool'] == 'update_trip' and
+                 action.get('arguments', {}).get('field') in
+                 {'travel_party', 'decision_participants', 'interests'}))
+
+    if (not product_id or any(not same_discussion(a) for a in data.get('current_turn_actions', []))
             or data.get('method_entity_ids')
             or data.get('advisor_collaboration') or data.get('human_control')
             or data.get('reference_plans') or data.get('timing_scope') or data.get('unfinished_help')):

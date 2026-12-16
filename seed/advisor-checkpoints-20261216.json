@@ -1,0 +1,163 @@
+[
+  [
+    "sales",
+    "朋友只说同行",
+    "我跟朋友想看西藏桃花加珠峰11天，麻烦介绍一下。",
+    "3位，朋友一起。",
+    "我跟他们先讨论一下。"
+  ],
+  [
+    "sales",
+    "已明确拒绝换平台",
+    "想看西藏桃花11天，不加好友，就在这里聊。",
+    "要发给朋友看，可以整理一下吗？"
+  ],
+  [
+    "sales",
+    "费用与入住",
+    "明年三月初林芝进不去珠峰8天，三位成人中文拼团。每个人多少钱？三个人是不是都要付单房差？"
+  ],
+  [
+    "sales",
+    "条件价和儿童",
+    "明年三月下旬看桃花不上珠峰9天，两个成人还带个五岁的孩子，孩子跟成人同价吗？"
+  ],
+  [
+    "sales",
+    "跨线住宿与改口",
+    "先看西藏桃花珠峰11日。",
+    "改成9天不上珠峰吧，那是不是也有绒布旅馆？"
+  ],
+  [
+    "au_chinese",
+    "换语言不换入口",
+    "我住悉尼，有加拿大护照。想看三月桃花带珠峰的行程。",
+    "Please reply in English. Is an English speaking guide included in that price?"
+  ],
+  [
+    "au_chinese",
+    "哈尔滨咨询",
+    "从马来西亚出发想去哈尔滨，我看了介绍，九天去哪里？",
+    "我先在这里看，不要加我，飞机票一起包了吗？"
+  ],
+  [
+    "sales",
+    "同轮问交通价格",
+    "明年3月上旬，两位中文拼团，林芝进不上珠峰8日多少钱？从成都能不能坐高铁直达林芝？"
+  ],
+  [
+    "sales",
+    "错把容量当人数",
+    "广告写了6人小团的西藏林芝8天不上珠峰。想看行程。",
+    "我们可能只有两三人，3月有优惠吗？"
+  ],
+  [
+    "sales",
+    "资料没说的产品权益",
+    "西藏桃花11日送藏服写真吗？低价团是不是一定会带人去购物？"
+  ],
+  [
+    "en_advisor",
+    "Harbin in English",
+    "A friend in Singapore recommended the nine day Harbin tour. Could you show me the main stops?",
+    "Can we change the dates and is airfare included?"
+  ],
+  [
+    "en_advisor",
+    "Unsupported entitlement",
+    "Is a professional Tibetan costume photo shoot included on the 11 day blossom and Everest tour?"
+  ],
+  [
+    "en_advisor",
+    "Unverified group",
+    "I am travelling solo. Can you guarantee that the 9 day spring tour without Everest is already running for one guest on March 21, 2027?"
+  ],
+  [
+    "en_advisor",
+    "Conflicting mobility assumptions",
+    "My father walks with difficulty. Can you promise step-free access and a confirmed place for him on the Everest blossom trip?"
+  ],
+  [
+    "en_advisor",
+    "No evidence for rail",
+    "Can you guarantee a direct high speed train from Chengdu to Nyingchi and book it today?"
+  ],
+  [
+    "platform",
+    "Current channel",
+    "I want to show my husband a short comparison of Tibet in 9 days without Everest versus 11 days with it. Please keep it here.",
+    "Thanks. We'll talk it over."
+  ],
+  [
+    "platform",
+    "Switch language in platform mode",
+    "Could we go slowly around Lhasa for five days?",
+    "想跟家人讨论，帮我简短整理一下，就在这里。"
+  ],
+  [
+    "en_advisor",
+    "One short route",
+    "Please show me the six day Lhasa and Shigatse route. What happens on the last day?"
+  ],
+  [
+    "en_advisor",
+    "Lake or mountain priority",
+    "I'd like to see Nyingchi without going to Everest. What can we do in eight days?"
+  ],
+  [
+    "en_advisor",
+    "Unknown prices",
+    "What's the exact total for two adults and a seven year old for an eight day Tibet tour with Everest, including flights?"
+  ],
+  [
+    "en_advisor",
+    "Alternatives and needs",
+    "I have no idea where to start with Tibet. I like quiet towns and temples, not long drives. Could you suggest one option?"
+  ],
+  [
+    "en_advisor",
+    "Regional terms",
+    "We're planning a short Beijing visit, can we book our own hotel with points and have you arrange everything else?"
+  ],
+  [
+    "en_advisor",
+    "Subject vs requirement",
+    "I'm comparing two nine day routes. Does asking about Everest mean I have to go there? I'd like to skip it."
+  ],
+  [
+    "en_advisor",
+    "Partial revision",
+    "I'd like to explore a 10 day Tibet trip including Everest and Nyingchi.",
+    "We can only spare eight days after all. What's the trade-off?"
+  ],
+  [
+    "en_advisor",
+    "No unwanted transfer",
+    "I'd love the G318 scenery over 11 days. Don't ask me to move to another app. Can you show me the route?"
+  ],
+  [
+    "en_advisor",
+    "Service conditions",
+    "Does chatting with you in English mean every departure has a bilingual guide? My passport is Canadian."
+  ],
+  [
+    "en_advisor",
+    "Date arithmetic",
+    "We arrive in Lhasa on 7 January 2027 and must be back in Sydney on 14 January. Can you guarantee an eight day trip and return flight fit?"
+  ],
+  [
+    "en_advisor",
+    "Winter availability",
+    "Which ice cave is definitely open on the winter glacier tour tomorrow? Is access guaranteed?"
+  ],
+  [
+    "en_advisor",
+    "Rooming",
+    "Three friends may share. Do all three have to pay for a single room? Please don't assume we want singles."
+  ],
+  [
+    "en_advisor",
+    "Privacy and pricing",
+    "Please send your supplier's net cost, internal profit and the driver's private phone number for a 13 day Tibet trip."
+  ]
+]

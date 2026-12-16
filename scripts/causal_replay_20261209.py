@@ -108,6 +108,11 @@ async def run(args):
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError('Frozen code changed: ' + name)
     case = next(c for c in manifest['cases'] if c['source_conversation_id'] == args.case)
+    market = case.get('simulation_market')
+    if market:
+        config = read(OUT / 'configuration.json')
+        if market not in config['modes'][case['mode']].get('markets', {}):
+            raise ValueError('Unknown simulated market for this service mode')
     if args.arm == 'A':
         spec = importlib.util.spec_from_file_location('frozen_baseline', OUT / 'baseline_context.py')
         old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
@@ -126,13 +131,16 @@ async def run(args):
     if output_path.exists():
         data = read(output_path)
         if data.get('pending') or data.get('failure'): raise ValueError('Inspect pending/failed call; no automatic replay')
+        if data['case'] != case or data['digest'] != manifest['digest']:
+            raise ValueError('Frozen inputs or market changed')
         sid, parent_id, checkpoint = data['session_id'], data['parent_id'], data['checkpoint_id']
     else:
         with sessions() as db:
             customer = put(db, 'customer', Customer().model_dump(mode='json'), owner='evaluation:' + label)
             trip = put(db, 'trip', TripNeeds(customer_id=customer.id).model_dump(mode='json'))
             session = put(db, 'session', {'release_id': manifest['release_id'], 'trip_id': trip.id,
-                'mode': case['mode'], 'evaluation': label, 'case_id': case['id']}, owner='evaluation:' + label)
+                'mode': case['mode'], 'evaluation': label, 'case_id': case['id'],
+                **({'market':market} if market else {})}, owner='evaluation:' + label)
             parent = Job(kind='evaluation', status='running', dedup_key=uid(), owner=session.id, payload={'release_id': manifest['release_id']})
             db.add(parent); db.flush(); sid, parent_id, checkpoint = session.id, parent.id, uid()
             save(db, checkpoint, parent_id, session_id=sid, dialogue=[], pending=None); db.commit()

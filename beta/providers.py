@@ -1,6 +1,7 @@
 """Provider-native SSE normalized into text/tool/usage events; no model secrets in DB."""
 import json
 import math
+from contextlib import AsyncExitStack, asynccontextmanager
 import os
 
 import httpx
@@ -63,6 +64,22 @@ def release_provider(factory, snapshot):
         raise ModelUnavailable('Model settings were not frozen; compile a new version before paid execution')
     verify_profile(provider, profile, snapshot.get('model_spec'))
     return provider
+
+
+@asynccontextmanager
+async def _open_model_stream(client, url, headers, body):
+    """Only retry connection establishment. Never replay an accepted POST or stream."""
+    async with AsyncExitStack() as stack:
+        for attempt in range(3):
+            try:
+                response = await stack.enter_async_context(
+                    client.stream("POST", url, headers=headers, json=body))
+                break
+            except (httpx.ConnectTimeout, httpx.ConnectError):
+                if attempt == 2:
+                    raise
+        # Keep consumption outside the retry block, even before the first token.
+        yield response
 
 
 class Provider:
@@ -134,7 +151,7 @@ class Provider:
         response_metadata = set()
         reasoning = '' # Ephemeral provider continuation; never an audit/log field.
         async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
-            async with client.stream("POST", c["base_url"].rstrip("/") + path, headers=headers, json=body) as response:
+            async with _open_model_stream(client, c["base_url"].rstrip("/") + path, headers, body) as response:
                 if response.status_code >= 400:
                     # Do not include credentials/request bodies in error logs.
                     raise ModelUnavailable(f"Model HTTP {response.status_code}")
