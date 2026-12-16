@@ -121,14 +121,22 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                 raise ValueError('This tool has no product scope; use a global or service-mode permission')
     examples = set()
     for example in cfg.get('advisor_examples', []):
-        key = (example['mode'], example['occasion'])
-        if key in examples or example['mode'] not in cfg['modes']:
+        mode = cfg['modes'].get(example['mode'])
+        market = example.get('market', '')
+        if not mode or market and market not in mode.get('markets', {}):
             raise ValueError('Duplicate or unknown example scope')
+        ids = example.get('product_ids', [])
+        if set(ids) - {e.id for e in graph.entities if e.kind == 'route' and e.status == 'approved'}:
+            raise ValueError('Unknown or unavailable example product')
+        for product_id in ids or [None]:
+            key = (example['mode'], example['occasion'], market, product_id)
+            if key in examples:
+                raise ValueError('Duplicate or unknown example scope')
+            examples.add(key)
         if example['includes_invitation'] and not cfg['modes'][example['mode']]['proactive_contact']:
             raise ValueError('Invitation example requires a contact-enabled mode')
         if not trial and example['status'] != 'approved':
             raise ValueError('Unreviewed advisor example cannot be published')
-        examples.add(key)
     replacements=set()
     for name, method in cfg['scoped_methods'].items():
         if set(method['service_modes']) - cfg['modes'].keys():

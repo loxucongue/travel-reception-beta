@@ -54,13 +54,68 @@ def plan_need_changes(plan, trip):
     return changes
 
 
+def article_scope(snapshot, trip, args):
+    """A title or FAQ belongs to its declared destination, not every trip.
+
+    Only canonical known IDs qualify. A named comparison supplies its own
+    scope. A guest correction supersedes an older saved route.
+    """
+    entities = {e['id']: e for e in snapshot['catalog']['entities'] if e.get('status') == 'approved'}
+    explicit = set(args.get('destination_ids', ()))
+    for key in args.get('ids', ()):
+        entry = entities.get(key, {})
+        if entry.get('kind') == 'destination':
+            explicit.add(key)
+        elif entry.get('kind') == 'route':
+            explicit.update(entry.get('destination_ids', ()))
+    if explicit:
+        return explicit
+    place = trip.get('destination', {})
+    route = trip.get('selected_route', {})
+    destination = place.get('value')
+    selected = route.get('value')
+    if (route.get('state') == 'known' and isinstance(selected, str)
+            and entities.get(selected, {}).get('kind') == 'route'
+            and route.get('updated_event_revision', 0) >= place.get('updated_event_revision', 0)
+            and entities[selected].get('destination_ids')):
+        return set(entities[selected]['destination_ids'])
+    if (place.get('state') == 'known' and isinstance(destination, str)
+            and entities.get(destination, {}).get('kind') == 'destination'):
+        return {destination}
+    return set()
+
+
+def scoped_catalog_read(snapshot, mode, trip, name, args, prepared, hint=None):
+    if name == 'search_catalog' and args['kinds'] and 'knowledge' not in args['kinds']:
+        return prepared if prepared is not None else read_call(snapshot, name, args, mode=mode)
+    scope = article_scope(snapshot, trip, args) or ({hint} if hint else set())
+    if scope and name == 'search_catalog':
+        # Re-rank before limiting. A speculative unscoped search can lose
+        # all relevant rows to unrelated FAQs, even in excluded_examples.
+        service = CatalogService(snapshot['catalog'], mode=mode)
+        result = service.search(**args, knowledge_scope=scope)
+        result['query_scope']['article_destinations'] = sorted(scope)
+        result['query_scope']['article_scope_note'] = (
+            'Unscoped searches include company-wide and matching regional articles. '
+            'For a new destination, specify destination_ids. Article titles are not product terms.')
+        return {**result, 'source_as_of': service.today.isoformat()}
+    if scope and name in ('read_catalog', 'compare_options'):
+        if any(e['id'] in args['ids'] and e['kind'] == 'knowledge' and e.get('destination_ids')
+               and not scope.intersection(e['destination_ids']) for e in snapshot['catalog']['entities']
+               if e.get('status') == 'approved'):
+            return {'status':'not_applicable', 'reason':'knowledge_destination_mismatch',
+                    'destination_ids':sorted(scope),
+                    'next':'Use a matching article or include its destination or route ID in a separate read for a different trip. Never transfer regional conditions.'}
+    return prepared if prepared is not None else read_call(snapshot, name, args, mode=mode)
+
+
 class CatalogExecutor:
     def __init__(self, db, session, snapshot, expected_revision, origin_job_id=None):
         self.db, self.session, self.snapshot = db, session, snapshot
         self.expected_revision = expected_revision
         self.origin_job_id = origin_job_id
 
-    def execute(self, name, arguments, call_id, prepared_read=None):
+    def execute(self, name, arguments, call_id, prepared_read=None, *, article_hint=None):
         db, session = self.db, self.session
         db.refresh(session, with_for_update=True)
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
@@ -118,6 +173,10 @@ class CatalogExecutor:
                                    party_bounds=party_context.get('party_bounds')),
                         'party_context':party_context,
                         'effective_query':CONTRACTS['quote'][0].model_validate(effective).model_dump(mode='json')}
+        elif name in ('search_catalog', 'read_catalog', 'compare_options'):
+            trip = db.get(Record, session.payload['trip_id']) if session.payload.get('trip_id') else None
+            result = scoped_catalog_read(self.snapshot, session.payload['mode'], trip.payload if trip else {},
+                                         name, args, prepared_read, article_hint)
         elif name in PURE_READS:
             result = prepared_read if prepared_read is not None else read_call(self.snapshot, name, args, mode=session.payload['mode'])
         else:

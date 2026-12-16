@@ -5,10 +5,27 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
+class MarketStyle(BaseModel):
+    """Explicit rehearsal entry point, independent of guest language or passport."""
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    name: str = Field(min_length=1, max_length=80)
+    guidance: str = Field(min_length=1, max_length=1600)
+    source: str = Field(min_length=1, max_length=240)
+
+
 class Mode(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str
     goal: str
+    markets: dict[str, MarketStyle] = Field(default_factory=dict, exclude_if=lambda x: not x)
+
+    @field_validator('markets')
+    @classmethod
+    def check_keys(cls, values):
+        if any(not k.strip() or k != k.strip() for k in values):
+            raise ValueError('Market ids must be nonempty and unambiguous')
+        return values
+
     core_skills: list[str] = Field(default_factory=list, description='Shared configured methods active for this service mode. Product-specific methods remain selected by the agent on demand.')
     value_followup_minutes: int | None = Field(None, ge=1, le=1440, exclude_if=lambda value: value is None,
         description='Delay for after-response help in this mode. Does not change quote invitations or scheduled introductions.')

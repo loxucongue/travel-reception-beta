@@ -1,0 +1,11 @@
+{
+  "source": "开发复核。#1594 第三轮把住宿次日当成到访日期，#1979 第三轮漏答同时提出的交通问题，#1468 第四轮漏掉保存资料的首次邀联机会，#1658 沉默后脱离兴趣讲房差。四类按产品依据、交付动作和服务时机分别处理。",
+  "product": "au-cn-p11",
+  "itinerary": "D8 加乌拉山口、绒布寺、珠峰大本营",
+  "next_day": "D9 嘉措拉山口、萨迦寺",
+  "link": "第8天遊絨布寺、珠峰大本營，同晚住絨布。第9天是嘉措拉山口、薩迦寺，返回日喀則。",
+  "access": "同行人走路不便，先講有依據的實際難點和能調整的部分，接著了解最擔心的一段。團體人數達標只回答湊團問題。個人承接未核實，先說還要確認哪件事，別先答可以報名或替他判斷適不適合。行程看當天到訪記錄，不能從前一晚住哪裡推算。",
+  "pricing": "Choose the delivery that covers the whole turn. A fare and a separate question, such as a connection to the starting city, both need an answer now. If reply_fields cannot cover it, use present(kind=quote, ids=[product], quote_source_id=quote_record_id) for an intermediate price card, then present(kind=consultation) for the other question, including when the answer is not available. A final kind=reply ends the turn. Use it for price alone or when all parts fit. Answer what a different party size actually changes. Minimize repeated details.",
+  "follow": "Pick up the last unresolved travel interest. A slow holiday calls for a new place to linger or a quiet photo, not incidental costs. A price detail is useful when the guest is considering price. If you have already offered to organize the same material, let them answer. Wait if no new help. Follow the guest's language and permission. A timer is not new intent or proof of an external action.",
+  "contact": "剛講完行程，客人補了人數也說先參考，不妨順著想保存資料的需要，看前面有沒有已邀過。若只是剛說能整理，還沒問過聯絡方式且客人沒拒絕，可以接著輕問一次怎麼傳比較方便。已表示要自己再聯絡，或已邀過，就簡短答應。"
+}

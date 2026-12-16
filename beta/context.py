@@ -51,6 +51,25 @@ def latest_discussion(db, session_id):
             'ids': row.payload['discussed_route_ids']}
 
 
+def visible_product_receipts(db, session):
+    """Committed presentation IDs only, independent of the recent-history window."""
+    release = session.payload['release_id']
+    columns = [Record.payload[key] for key in ('kind', 'product_id', 'items', 'cards')]
+    query = select(*columns).where(Record.owner==session.id, Record.kind=='presentation',
+                                   Record.payload['release_id'].as_string()==release)
+    products = {}
+    for kind, pid, items, cards in db.execute(query):
+        if kind=='quote' and pid:
+            products.setdefault(pid, {})['quoted'] = True
+        if kind=='introduction' and pid:
+            products.setdefault(pid, {}).setdefault('images', set()).update(
+                i['material_id'] for i in items or [] if i.get('material_id'))
+        for card in cards or []:
+            if card.get('id') and card.get('material_ids'):
+                products.setdefault(card['id'], {}).setdefault('images', set()).update(card['material_ids'])
+    return {'release_id':release, 'products':products}
+
+
 def introduction_context(db, session_id):
     """Keep actual introduction execution independent of other display traffic.
 

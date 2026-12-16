@@ -1,0 +1,32 @@
+[
+  {
+    "product": "au-cn-a10",
+    "included": "au-cn-a10-clean-included",
+    "outline": "au-cn-a10-f4",
+    "copy": "au-cn-a10-opening-4",
+    "travel_day": "D9 扎什伦布寺、拉日铁路",
+    "fragment": "回程拉日鐵路票",
+    "return_leg": "搭火車回拉薩",
+    "qualified": "第9天由日喀則返回拉薩的拉日鐵路票"
+  },
+  {
+    "product": "au-cn-b8",
+    "included": "au-cn-b8-clean-included",
+    "outline": "au-cn-b8-f4",
+    "copy": "au-cn-b8-opening-4",
+    "travel_day": "D7 扎什伦布寺、拉日铁路",
+    "fragment": "回程拉日鐵路票",
+    "return_leg": "搭拉日鐵路回拉薩",
+    "qualified": "第7天由日喀則返回拉薩的拉日鐵路票"
+  },
+  {
+    "product": "au-cn-l8",
+    "included": "au-cn-l8-clean-included",
+    "outline": "au-cn-l8-f4",
+    "copy": "au-cn-l8-opening-4",
+    "travel_day": "D7 扎什伦布寺、拉日铁路",
+    "fragment": "拉日鐵路票",
+    "return_leg": "從日喀則搭火車回拉薩",
+    "qualified": "第7天由日喀則返回拉薩的拉日鐵路票"
+  }
+]

@@ -11,7 +11,13 @@ class AdvisorExample(BaseModel):
     """Reviewed examples are scoped to one mode. Provenance stays off the wire."""
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     mode: str = Field(min_length=1)
-    occasion: Literal['exploring', 'introduced', 'quoted', 'quote_only', 'pricing', 'local', 'scheduled']
+    occasion: Literal['exploring', 'introduced', 'quoted', 'quote_only', 'pricing', 'local', 'scheduled', 'pending']
+    market: str = Field('', exclude_if=lambda x: not x)
+    product_ids: list[str] = Field(default_factory=list, exclude_if=lambda x: not x)
+    # Optional, structured hints from this round only. These fields select
+    # teaching material, never a reply or an action on the guest's behalf.
+    after_fields: list[str] = Field(default_factory=list, exclude_if=lambda x: not x)
+    after_dimensions: list[str] = Field(default_factory=list, exclude_if=lambda x: not x)
     situation: str = Field(min_length=1, max_length=160)
     help: str = Field(min_length=1, max_length=160)
     sample: str = Field(min_length=1, max_length=240)
@@ -24,6 +30,12 @@ class AdvisorExample(BaseModel):
 
     @model_validator(mode='after')
     def scope(self):
+        from beta.domain import TripNeeds
+        if set(self.after_fields) - TripNeeds.model_fields.keys() or any(
+                not name for name in self.after_dimensions):
+            raise ValueError('Invalid example evidence selector')
+        if self.after_dimensions and not self.product_ids:
+            raise ValueError('Product dimensions require a product scope')
         if self.includes_invitation and (not self.service_line or self.service_line == self.sample):
             raise ValueError('Invitation examples need a distinct channel-neutral service line')
         if self.includes_invitation and self.occasion not in ('introduced', 'quoted', 'quote_only'):
@@ -80,6 +92,8 @@ def dialogue_occasion(data, product_id):
     guest = focus.get('current_guest', {})
     if 'first_invitation' not in guest.get('contact', {}) or data.get('invitation_history', {}).get('has_older'):
         return 'local'
+    if data.get('unfinished_help'):
+        return 'pending'
     if product_id:
         shown = guest['delivery']['shown_by_product'][product_id]
         return 'quoted' if shown.get('quote_seen') else 'introduced'
@@ -99,19 +113,39 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
     occasion = dialogue_occasion(data, product_id)
     # Only a successful, current request for the matching skill can expose a
     # demonstration. Prior receipt counts never establish intent or consent.
+    view = data.get('current_product_evidence', {})
+    products = view.get('products', [])
+    route_ids = [p['id'] for p in products]
+    if permission_denied(snapshot, 'load_skill', route_ids, mode):
+        return
+    single = None
+    if len(products) == 1 and not view.get('omitted') and products[0]['kind'] == 'route':
+        item = products[0]
+        if (set(item.get('relationships', [])) - {'recorded_recommendation', 'previous_price_lookup_only_not_selected'}
+                and 'read_catalog' in snapshot['config']['tools']
+                and not permission_denied(snapshot, 'read_catalog', route_ids, mode)):
+            single = item['id']
+    fields = {a['arguments'].get('field') for a in data.get('current_turn_actions', [])
+              if a['tool']=='update_trip' and a.get('arguments', {}).get('state') in ('known','undecided')}
+    reads = data.pop('_example_reads', {}).get(single, ())
+    eligible = []
     for example in snapshot['config'].get('advisor_examples', []):
         if (example['mode'] != mode or example['occasion'] != occasion
-                or example['status'] != 'approved' and not snapshot['trial_only']):
+                or example['status'] != 'approved' and not snapshot['trial_only']
+                or example.get('market') and example['market'] != data.get('market')
+                or example.get('product_ids') and single not in example['product_ids']):
             continue
+        eligible.append(example)
+    # A single scoped example replaces the general one. The compiler rejects
+    # overlapping ties, so the order of the source files cannot pick a winner.
+    for example in sorted(eligible, key=lambda x: (bool(x.get('product_ids')), bool(x.get('market'))),
+                          reverse=True):
         skill = ('contact' if example['includes_invitation'] else
                  {'scheduled': 'reengagement', 'pricing': 'pricing'}.get(occasion, 'consultation'))
         scoped = snapshot['config'].get('scoped_methods', {})
         method = next((m for m in methods if m['name'] == skill or
                        scoped.get(m['method_id'], {}).get('replaces_skill') == skill), None)
         if method is None:
-            return
-        route_ids = [p['id'] for p in data.get('current_product_evidence', {}).get('products', [])]
-        if permission_denied(snapshot, 'load_skill', route_ids, mode):
             return
         if example['includes_invitation'] and (
                 'present' not in snapshot['config']['tools']
@@ -120,8 +154,15 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
                 or data.get('unfinished_help') or data.get('recorded_contact_invitations')
                 or data.get('image_review_pending') or data.get('communication')
                 or data.get('contact_review')):
-            return
+            continue
         if not {skill, method['name'], method['method_id']} & requested:
+            # A prior itinerary or quote alone is too weak to make an example
+            # about a specific guest question relevant. Fall back to a broader
+            # contrast unless a current action supplies the relevant scope.
+            if ((example.get('after_fields') or example.get('after_dimensions'))
+                    and not fields.intersection(example.get('after_fields', ()))
+                    and not set(reads).intersection(example.get('after_dimensions', ()))):
+                continue
             # Automatic skills are often never explicitly loaded. Teach the
             # distinction without seeding a channel request or a script to copy.
             method['optional_judgment'] = example['help']
@@ -132,6 +173,50 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
             }
             return
         return {key: example[key] for key in ('situation', 'help', 'sample', 'contrast')}
+
+
+def service_visuals(snapshot, mode, data, receipts):
+    """Attach actual image evidence for a fare discussion, not a compulsory sales step."""
+    focus = data.get('conversation_focus', {})
+    view = data.get('current_product_evidence', {})
+    if (focus.get('progress', {}).get('trigger') != 'guest_message'
+            or data.get('human_control') or data.get('advisor_collaboration')
+            or not any(a['tool']=='quote' for a in data.get('current_turn_actions', []))
+            or not {'present', 'read_catalog'} <= set(snapshot['config']['tools'])
+            or view.get('omitted') or len(view.get('products', [])) != 1):
+        return
+    item, = view['products']
+    pid = item['id']
+    if (item['kind'] != 'route' or 'inspected_this_turn' not in item['relationships']
+            or any(permission_denied(snapshot, name, [pid], mode) for name in ('read_catalog','present'))):
+        return
+    packs = [p for p in snapshot['catalog'].get('introductions', [])
+             if p['product_id']==pid and p['status']=='approved'
+             and (not p.get('service_modes') or mode in p['service_modes'])]
+    if len(packs) != 1:
+        return
+    release = data.get('active_release_id')
+    if not release or receipts.get('release_id') != release:
+        return
+    delivered = receipts.get('products', {}).get(pid, {})
+    images = {m['id']:m for m in snapshot['catalog']['materials']
+              if m['status']=='approved' and m.get('usage_permission', {}).get('state')=='known'
+              and m['usage_permission'].get('value') is True}
+    seen = {images[mid]['sha256'] for mid in delivered.get('images', []) if mid in images}
+    visible = []
+    for slot in packs[0]['items']:
+        if slot.get('image_role') not in ('vehicle', 'stay') or slot.get('material_by_language'):
+            continue
+        mid = slot['reference_id']
+        if mid in images:
+            visible.append({'topic':slot['image_role'], 'material_id':mid,
+                            'caption':images[mid]['caption'], 'picture_shown':images[mid]['sha256'] in seen})
+    if visible:
+        focus['service_pictures'] = {
+            'product_id':pid, 'quoted_before':bool(delivered.get('quoted')), 'items':sorted(visible, key=lambda slot:slot['topic']!='vehicle'),
+            'scope': ('Actual displays for this product only. Check prior text as well. Pictures illustrate, '
+                      'not guaranteed services. If useful show only missing topics with present recommendation '
+                      'before giving this turn’s price. Price-only requests need no pictures.')}
 
 
 def focus_continuation(data, product_id):

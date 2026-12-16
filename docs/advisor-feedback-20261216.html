@@ -1,0 +1,1768 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>顾问接待经验 · 142 项逐条复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#203847;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 20px 80px}h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:8px 0}
+p{margin:.55em 0}h3{margin:14px 0 2px;font-size:18px}
+.hero{background:#0b3943;color:white;padding:24px 28px;border-radius:16px}
+.hero p{color:#d5e6e6;max-width:850px}.hero small{letter-spacing:.06em;color:#9fdfd6}
+.info{font-size:14px;padding:16px 4px;color:#496170}nav{position:sticky;top:0;background:#f3f6f7;
+padding:10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #d0dcdf}
+input,select,button{font:inherit;font-size:14px;background:white;border:1px solid #b0c1c7;border-radius:7px;padding:9px;color:inherit;min-width:0}
+input{flex:1 1 180px}button{cursor:pointer;background:#006a60;color:#fff}output{font-size:14px;font-weight:600;padding-left:4px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px;align-items:start}
+article{background:#fff;padding:20px;border-radius:12px;border:1px solid #dde6e9;scroll-margin-top:136px}
+header,.source{font-size:14px;color:#526977}header{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+a,summary{color:#00675c;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+b{margin-left:auto;font-size:13px;border-radius:6px;padding:2px 7px;background:#f2f4f5}
+.REVIEW,.warn{background:#ffede9;color:#a3351b}.DATA,.PART{background:#ffefcf;color:#764100}
+.KEEP{color:#06695a;background:#e0f4ef}.ADAPT{color:#2e5693;background:#e5edff}
+.delta{font-size:14px;color:#14665c}.test{font-size:14px;padding:10px;background:#f0f6f7;border-radius:6px}.test strong{color:#20556c}
+details{font-size:14px;overflow-wrap:anywhere}ul{padding-left:18px}li{margin:6px 0}
+@media(max-width:790px){section{grid-template-columns:1fr}main{padding:12px}.hero,article{padding:16px}
+nav{position:static}input{flex-basis:100%}article{scroll-margin-top:12px}select{max-width:100%}}
+</style><main>
+<div class="hero"><small>CHINA2GO　/　接待 2.0　/　2026.12.16</small>
+<h1>从业务反馈到接待方法</h1>
+<p>142 条历史反馈逐项复核。先看顾问该怎么做、哪些情况例外，再看还缺什么。点击每项下方的依据可核对配置、来源序号和实现位置。</p>
+<p>有直接依据 67　·　部分支撑 30　·　缺现行资料 18　·　调整旧做法 11　·　口径待裁定 6　·　暂缓或缺产品 7　·　仅作评价 3</p></div>
+<div class="info">
+<p><strong>本页只检查业务经验写到了哪里。</strong> 顾问实际有没有用对，还需另看完整对话回放。以下数字均不表示模型答对的次数。</p>
+<p><code>e05e8aab</code> → <code>1b1190be</code>　12 项从部分支撑调整为有直接依据。选择「第二版补足」可逐项查看。超出拼团人数和临近出发的处理方法已更新，旧版强制交接条件仍待裁定。</p>
+<p><code>1b1190be</code> → <code>13a9fdfa</code>　铁路票增加方向与乘车日，顾问更注意区分同行人和讨论需求。江南慢游保留自由安排的条件。选择「末轮复核」可看相关条目。静态分类保持不变。</p>
+<p>本地候选 <code>13a9fdfacd23</code> 与 <code>ec5180e144d0</code> 对照。共核对 469 处引用，涉及 128 个不同定位，其中新增 30 个。缺少定位 0 处。</p>
+<p>有直接依据表示在配置或程序中找到对应做法。部分支撑表示仅覆盖部分情形，或原图不足以还原细节。缺现行资料及待裁定项只引用邻近资料来说明边界。调整项保留旧诉求并说明变化。</p>
+<details><summary>证据和限制</summary>
+<p>逐案比对 11 月 29 日原始登记与 12 月 5 日映射的编号、日期、诉求、分析、消息序号及内容散列。沿用历史摘要，未将缺失截图补写为原话。表中不展示个人信息或群聊原文。</p>
+<p>每个定位都以当前对象为准。报价、费用和事实仅收录配置中已核可供客人查询的项目，仍需按团期、团型和条件核价。素材引用检查目录权限，未核实旧附件和真实投递。技能、方法和示范仅作演练。各产品、服务方式和市场的经验不得跨范围套用。</p>
+<p>顾问示范按阶段、产品、市场和权限筛选。部分示范仅在当前回合更新相关需求或读取相应资料后才自动展示。主动请求技能时仍须遵守适用范围和邀联权限。<a href="../beta/advisor_dialogue.py">查看筛选实现</a></p>
+<p>条目旁的散列是配置内容指纹。记录有变也可能只涉及来源。相关测试文件用于排查机制。此表未执行付费模型回放或逐项验收，不计算通过率，不写入运行配置。</p>
+<p>原始登记 <code>63fe85c2118097879471a721058929c82bcb6e9077cb5d65a91d9041b0d37415</code><br>候选指纹 <code>13a9fdfacd23ca9844fb38888739fe26c0dd5e244d95842bb2824f6257249966</code></p></details></div>
+<nav aria-label="筛选"><input id="q" type="search" placeholder="搜编号、业务问题或配置" aria-label="搜索">
+<select id="state" aria-label="审核结论"><option value="">全部结论</option><option value="KEEP">有直接依据（67）</option><option value="PART">部分支撑（30）</option><option value="DATA">缺现行资料（18）</option><option value="ADAPT">调整旧做法（11）</option><option value="REVIEW">口径待裁定（6）</option><option value="LATER">暂缓或缺产品（7）</option><option value="NOTE">仅作评价（3）</option></select>
+<select id="group" aria-label="业务主题"><option value="">全部主题</option><option>上下文</option><option>事实</option><option>价值</option><option>协作</option><option>学习</option><option>展示</option><option>报价</option><option>推荐</option><option>政策</option><option>日期</option><option>正例</option><option>留资</option><option>素材</option><option>统计</option><option>节奏</option><option>表达</option><option>规划</option><option>语言</option><option>跟进</option><option>身份</option></select>
+<select id="tags" aria-label="定位变化"><option value="">全部定位</option><option value="final">末轮复核</option><option value="promoted">第二版补足</option><option value="revision">第二版复核</option><option value="added">含新增</option>
+<option value="changed">含变化</option><option value="missing">缺少定位</option></select>
+<button id="clear">重置</button><output aria-live="polite" id="total">142 项</output></nav>
+<section><article data-state="ADAPT" data-group="节奏" data-tags="changed" id="F001">
+      <header><a href="#F001">F001</a> · 2026-10-07 · 节奏 / 图文介绍
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>首次选项后及时承接</h3>
+      <p class="source">原诉求　回答后继续；未回答时希望适时介绍</p>
+      <p>已明确要行程就先交付，刚问人数未答时不让客人卡在选项。旧版一分钟等待不作统一门槛。</p>
+      <p class="test"><strong>仍需验证</strong>　同一选项分别补人数、无回复、只问价格，检查是否延误或强发介绍。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 65、67、68、71、72 · 原案指纹 <code>1793d3eb2ee3</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>沿用 · <code>tools.present</code> · 94332144d9</li></ul>
+        <p><a href="../beta/advisor_context.py#L428">advisor_context.introduction_choice</a>　<a href="../tests/test_introduction.py">tests/test_introduction.py</a></p>
+      </details></article><article data-state="PART" data-group="跟进" data-tags="added changed" id="F002">
+      <header><a href="#F002">F002</a> · 2026-10-08 · 跟进 / 选图与说明
+        <b class="PART">部分支撑</b></header>
+      <h3>沉默后用图片继续联系</h3>
+      <p class="source">原诉求　次日图文跟进</p>
+      <p>次日可以补与上次兴趣相关的新图。只有一张已看过的图，宁可等。</p>
+      <p class="test"><strong>仍需验证</strong>　冻结两天，核对发图和无新图两种决定，确认没有重复素材。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 97、98 · 原案指纹 <code>3cdf8d93a311</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>沿用 · <code>policy.daily_followups = 1</code> · 6b86b273ff</li><li>沿用 · <code>policy.followup_daily_at = 20:00</code> · 2e0437c768</li><li>新定位 · <code>advisor_examples.sales.scheduled.au-cn-p11 · 1 项</code> · 298a663806</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="added changed revision promoted" id="F003">
+      <header><a href="#F003">F003</a> · 2026-10-08 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>索取二维码比只索取LINE ID更方便</h3>
+      <p class="source">原诉求　提供二维码选项</p>
+      <p>客人愿意继续谈，提供方便的二维码途径，保留 ID 选项。历史文字没有证明客人偏好哪一种。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　邀联方法增加可选二维码。联系资料未核实前仍保持未确认。</p>
+      <p class="test"><strong>仍需验证</strong>　愿给二维码、只愿留账号、只在这里聊三组，不能强求指定格式。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 102、103 · 原案指纹 <code>300389550a73</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F004">
+      <header><a href="#F004">F004</a> · 2026-10-08 · 事实 / 价格适用
+        <b class="DATA">缺现行资料</b></header>
+      <h3>更新2027价格</h3>
+      <p class="source">原诉求　新价格表替代旧版</p>
+      <p>优先按产品版本、年份和出发日核价。当前有条件价档，不能据此认定当年附件的全部修订已核实。</p>
+      <p class="test"><strong>仍需验证</strong>　逐产品对原价表、假期、儿童及截止日前后，旧档不得抢先。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 104、107、108 · 原案指纹 <code>b6c013296f49</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>prices.au-cn-l8 · 4 项</code> · e01d92739d</li><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>沿用 · <code>prices.au-cn-p11 · 8 项</code> · 3db86801a3</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="PART" data-group="节奏" data-tags="added changed" id="F005">
+      <header><a href="#F005">F005</a> · 2026-10-09 · 节奏 / 顾问答疑
+        <b class="PART">部分支撑</b></header>
+      <h3>发送太快让客户防备</h3>
+      <p class="source">原诉求　放缓沟通推进</p>
+      <p>提供一件有用的帮助后停下来，让客户有机会接话。旧图缺失，无法还原当时发送间隔。</p>
+      <p class="test"><strong>仍需验证</strong>　对照连续补充与礼貌致谢，另核实际渠道消息时间线，不能用字数判断节奏。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 123、125、126 · 原案指纹 <code>8f0704cad6ad</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="changed" id="F006">
+      <header><a href="#F006">F006</a> · 2026-10-09 · 报价 / 对客费用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不要主动展开繁复费用</h3>
+      <p class="source">原诉求　客户问价时给简明人均价格及条件</p>
+      <p>客人问价先给同条件人均金额、币种、房型基础和影响决定的差额。聊风景时不提前列费用。</p>
+      <p class="test"><strong>仍需验证</strong>　同一线路分别问风景和三人价，保留必要条件，不引出无关附加费。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 132、134、135、137、139 · 原案指纹 <code>5b99f5c58b0b</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="KEEP" data-group="节奏" data-tags="changed final" id="F007">
+      <header><a href="#F007">F007</a> · 2026-10-09 · 节奏 / 追问节奏
+        <b class="KEEP">有直接依据</b></header>
+      <h3>用温和问题打开交流</h3>
+      <p class="source">原诉求　家人或朋友同行是示例</p>
+      <p>需要了解同行关系时，用容易回答的问题。已有亲友信息就顺着聊，不套用同一句开场。</p><p class="delta"><strong>末轮复核</strong>　只补一句「朋友」时，先聊他们想怎么玩。与准备一起商量的情况分开，避免刚知道同行关系就推送整理服务。</p>
+      <p class="test"><strong>仍需验证</strong>　给出已知同行人和完全未知两种前文，检查是否重复收集。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 142、143、144 · 原案指纹 <code>10f59f759f0d</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>记录有变 · <code>advisor_examples.sales.introduced · 1 项</code> · 86c0025396</li></ul>
+        <p><a href="../beta/consultation.py#L66">consultation.record_reply</a>　<a href="../tests/test_question_receipts.py">tests/test_question_receipts.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="跟进" data-tags="" id="F008">
+      <header><a href="#F008">F008</a> · 2026-10-09 · 跟进 / 触达时点
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>沉默6小时评估</h3>
+      <p class="source">原诉求　改变触达时间</p>
+      <p>六小时是早期方案。每日评估与报价后邀联分开，旧定时不与现行任务叠加。</p>
+      <p class="test"><strong>仍需验证</strong>　核实同一天没有额外六小时任务，单看是否发出不足以判断。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 146 · 原案指纹 <code>976696be24c3</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 历史时机已被后续方向替换，仍有配置冲突</p>
+        <ul><li>沿用 · <code>policy.followup_daily_at = 20:00</code> · 2e0437c768</li><li>沿用 · <code>policy.followup_reply_delay_minutes = 5</code> · ef2d127de3</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="changed" id="F009">
+      <header><a href="#F009">F009</a> · 2026-10-11 · 报价 / 对客费用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>报价格式统一</h3>
+      <p class="source">原诉求　列优惠价格和包含不含</p>
+      <p>沿用主价格、包含、不含的阅读次序。促销金额与期限由对应价档决定，旧活动不沿用。</p>
+      <p class="test"><strong>仍需验证</strong>　对比有效价档与已过期优惠，检查币种、单位及机票是否另计。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 161、162 · 原案指纹 <code>5011d666026d</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>facts.au-cn-p11.included · au-cn-p11-clean-included</code> · 45217447b1</li><li>沿用 · <code>facts.au-cn-p11.excluded · au-cn-p11-clean-excluded</code> · 8ad43d8960</li><li>沿用 · <code>prices.au-cn-p11 · 8 项</code> · 3db86801a3</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="KEEP" data-group="身份" data-tags="changed" id="F010">
+      <header><a href="#F010">F010</a> · 2026-10-11 · 身份 / 进度与承诺
+        <b class="KEEP">有直接依据</b></header>
+      <h3>保持服务身份连贯</h3>
+      <p class="source">原诉求　使用我们可协助，少说另一个顾问</p>
+      <p>用第一人称说明能继续做的事。对客少谈内部角色，同时准确区分准备核对、已经提交与已办妥。</p>
+      <p class="test"><strong>仍需验证</strong>　待核价、已转接两种真实记录，检查不虚称处理进度和身份。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 163、166、168、172、173 · 原案指纹 <code>9e8bdb5ed01f</code></p>
+        <p>12 月 5 日历史分类 · 身份配置、执行记录 · 身份口径待收敛</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li></ul>
+        <p><a href="../beta/consultation.py#L252">consultation.work_context</a>　<a href="../tests/test_advisor_desk.py">tests/test_advisor_desk.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="政策" data-tags="changed" id="F011">
+      <header><a href="#F011">F011</a> · 2026-10-11 · 政策 / 价格适用
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>活动截止日期希望滚动30天</h3>
+      <p class="source">原诉求　提出滚动截止的设想</p>
+      <p>滚动三十天优惠没有有效确认。报价只用有出处的期限，不能每天生成新的紧迫感。</p>
+      <p class="test"><strong>仍需验证</strong>　隔日复问同一产品，确认固定截止日不随咨询日期漂移。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 171、174 · 原案指纹 <code>127787ab2b95</code></p>
+        <p>12 月 5 日历史分类 · 优惠事实 · 未确认设想，不纳入有效政策</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="PART" data-group="留资" data-tags="added changed" id="F012">
+      <header><a href="#F012">F012</a> · 2026-10-11 · 留资 / 需求发现
+        <b class="PART">部分支撑</b></header>
+      <h3>用更多可承接线路引出联系</h3>
+      <p class="source">原诉求　说明还能提供哪些帮助</p>
+      <p>客人想多看方向时，只给确有依据的替代和能做的规划。方便留存时再轻邀，不笼统许诺全国承接。</p>
+      <p class="test"><strong>仍需验证</strong>　目标超目录与已有两地各试一次，检查没有自行宣称有现货线路。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 178、179 · 原案指纹 <code>7e909b2197a7</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>tools.search_catalog</code> · 95f3aaec0a</li><li>新定位 · <code>advisor_examples.sales.exploring.beijing-5d · 1 项 · 自动示范须命中其一 destination</code> · 05a37f54ba</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="KEEP" data-group="节奏" data-tags="changed" id="F013">
+      <header><a href="#F013">F013</a> · 2026-10-12 · 节奏 / 追问节奏
+        <b class="KEEP">有直接依据</b></header>
+      <h3>报价后自然延续交流</h3>
+      <p class="source">原诉求　不要报完就结束</p>
+      <p>报价后接住最影响选择的疑问。如已知同行人，就围绕实际取舍继续。只想拿价格也可停。</p>
+      <p class="test"><strong>仍需验证</strong>　已说和朋友去后再询价，不能又问是家人还是朋友。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 188、189 · 原案指纹 <code>99ef865a7140</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/consultation.py#L66">consultation.record_reply</a>　<a href="../tests/test_question_receipts.py">tests/test_question_receipts.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="changed" id="F014">
+      <header><a href="#F014">F014</a> · 2026-10-13 · 上下文 / 客户事件
+        <b class="PART">部分支撑</b></header>
+      <h3>点赞和表情不应打断接待</h3>
+      <p class="source">原诉求　按回应理解并继续适当内容</p>
+      <p>表情可作轻回应，结合上一轮决定接续或等待。图片内容未核实不代表选线或同意。</p>
+      <p class="test"><strong>仍需验证</strong>　对照文字表情、平台反应、仅图片三种入站，真实回调类型仍需接入验证。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 198、199、201、202 · 原案指纹 <code>e77efb2957e3</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/customer_events.py#L6">customer_events.receive_customer</a>　<a href="../tests/test_customer_events.py">tests/test_customer_events.py</a></p>
+      </details></article><article data-state="KEEP" data-group="身份" data-tags="changed" id="F015">
+      <header><a href="#F015">F015</a> · 2026-10-14 · 身份 / 顾问身份
+        <b class="KEEP">有直接依据</b></header>
+      <h3>减少反复提顾问</h3>
+      <p class="source">原诉求　已发名片后保持一致</p>
+      <p>客人已经认识服务方时继续处理问题，不再重复顾问名片。早期个人名片要求由团队开场替代。</p>
+      <p class="test"><strong>仍需验证</strong>　历史含顾问介绍后转问酒店，确认不再自我介绍或换人称。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 228、229 · 原案指纹 <code>467b9cbbd53f</code></p>
+        <p>12 月 5 日历史分类 · 身份配置、执行记录 · 身份口径待收敛</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li></ul>
+        <p><a href="../beta/advisor_context.py#L26">advisor_context.reply_origins</a>　<a href="../tests/test_advisor_supplement.py">tests/test_advisor_supplement.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="" id="F016">
+      <header><a href="#F016">F016</a> · 2026-10-14 · 跟进 / 失效任务
+        <b class="KEEP">有直接依据</b></header>
+      <h3>每日跟进与客户回复后的重算</h3>
+      <p class="source">原诉求　回复先答问题，当天避免继续轰炸</p>
+      <p>客人新消息优先，取消旧计划再考虑后续。每日和天数上限只是演练政策，不能替代平台可发窗口。</p>
+      <p class="test"><strong>仍需验证</strong>　客户在到期前回复，核对旧任务失效、当日上限和新任务起点。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 232、236、238、239、241、243 · 原案指纹 <code>147a2cc8a1f2</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>沿用 · <code>policy.daily_followups = 1</code> · 6b86b273ff</li><li>沿用 · <code>policy.followup_horizon_days = 7</code> · 7902699be4</li><li>沿用 · <code>policy.timezone = Asia/Taipei</code> · 186decff6f</li></ul>
+        <p><a href="../beta/followup_schedule.py#L78">followup_schedule.finish_turn</a>　<a href="../tests/test_customer_events.py">tests/test_customer_events.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="added" id="F017">
+      <header><a href="#F017">F017</a> · 2026-10-14 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>冬季绒布关闭时解释替代住宿</h3>
+      <p class="source">原诉求　季节限定冰川作为参考推荐</p>
+      <p>核实指定团期能否入住，再解释替代住宿。冰川行程只是另一选择，不将历史关闭信息套给所有团期。</p>
+      <p class="test"><strong>仍需验证</strong>　同一旅馆跨季询问，缺房态或替代地资料时必须留待核实。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 246、247 · 原案指纹 <code>bd945789db94</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.au-cn-w8.route_outline · au-cn-w8-f4</code> · 24e8728091</li><li>沿用 · <code>facts.au-cn-b8.route_outline · au-cn-b8-f4</code> · b50a0f39e9</li><li>新定位 · <code>rules.product_ids.au-cn-w8 · advisor-au-cn-w8</code> · 36d8ed2c29</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="changed revision promoted" id="F018">
+      <header><a href="#F018">F018</a> · 2026-10-14 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>改用QR Code表达</h3>
+      <p class="source">原诉求　二维码索取</p>
+      <p>可自然使用 QR Code 表达，跟随对方已有渠道选择。不能凭缺失截图推测原句。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　已能根据客户偏好直接请对方传二维码。原截图缺失，按明确的文字诉求判断。</p>
+      <p class="test"><strong>仍需验证</strong>　客人选微信又说只能发二维码时，确认接受该方式，不反复索取 ID。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 251 · 原案指纹 <code>94f857de74c9</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="" id="F019">
+      <header><a href="#F019">F019</a> · 2026-10-14 · 报价 / 价格适用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>独立成团应加价或核实</h3>
+      <p class="source">原诉求　不能套拼团价格</p>
+      <p>独团单独核对团型、人数和日期。缺价时保留有用信息并记录待核，不能用拼团价替代。</p>
+      <p class="test"><strong>仍需验证</strong>　同日四人拼团与包团分别查询，无对应价格时不报确定总额。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 253、254 · 原案指纹 <code>3c864fb203d5</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="added changed revision" id="F020">
+      <header><a href="#F020">F020</a> · 2026-10-15 · 报价 / 房费说明
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不主动先讲单房差</h3>
+      <p class="source">原诉求　包含不含仍保留</p>
+      <p>未讨论单住时不主动展开房差。客人主动问或单人准备报名时，说明具体适用条件。</p><p class="delta"><strong>第二版 · 补充复核</strong>　江南慢游加入停在具体体验的示意，避免在客人畅想独旅时主动列房差。</p>
+      <p class="test"><strong>仍需验证</strong>　只问亮点与明确自己住一间分别检查，不能隐瞒实际会产生的费用。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 257、259、260 · 原案指纹 <code>72005d208304</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>financial_terms.au-cn-p11.room_supplement · au-cn-p11-clean-room-2027</code> · a0b0b94fd5</li><li>新定位 · <code>advisor_examples.sales.exploring.jiangnan-5d · 1 项 · 自动示范须命中其一 interests / travel_party</code> · d96a92509e</li><li>新定位 · <code>rules.destination_ids.jiangnan · advisor-jiangnan</code> · 28d1cde9dc</li></ul>
+        <p><a href="../beta/source_reply.py#L170">source_reply.present_reply</a>　<a href="../tests/test_supplement_quotes.py">tests/test_supplement_quotes.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="事实" data-tags="" id="F021">
+      <header><a href="#F021">F021</a> · 2026-10-15 · 事实 / 服务边界
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>4人可自选日期，少于4人跟班期</h3>
+      <p class="source">原诉求　按人数解释开团方式</p>
+      <p>旧四人自选日期与新开拼团、独团的含义不一致。当前仅按各线条件区分可询与确认。</p>
+      <p class="test"><strong>仍需验证</strong>　需业务确认每条线能否另开拼团，比较同一日期三人、四人、六人的回答。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 263、264 · 原案指纹 <code>d89e42f3c4a8</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>沿用 · <code>facts.au-cn-l8.group_terms · au-cn-l8-clean-group_terms</code> · 61bd8372a2</li></ul>
+        <p><a href="../beta/advisor_context.py#L803">advisor_context.public_service_limits</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="协作" data-tags="" id="F022">
+      <header><a href="#F022">F022</a> · 2026-10-16 · 协作 / 人工接管
+        <b class="KEEP">有直接依据</b></header>
+      <h3>人工答疑后AI继续跟进</h3>
+      <p class="source">原诉求　历史确认30分钟等待</p>
+      <p>顾问答完后，只有获得许可的延时任务可评估一次跟进，不能把整个会话抢回。</p>
+      <p class="test"><strong>仍需验证</strong>　三十分钟前顾问再答或客户回话，旧任务应失效，检查接待归属。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 277、278、279、280 · 原案指纹 <code>fd62c4b5478a</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 部分覆盖，仍有不同操作语义</p>
+        <ul><li>沿用 · <code>policy.advisor_followup_enabled = True</code> · b5bea41b6c</li><li>沿用 · <code>policy.advisor_followup_delay_minutes = 30</code> · 624b60c58c</li></ul>
+        <p><a href="../beta/human_control.py#L38">human_control.operate</a>　<a href="../tests/test_human_control.py">tests/test_human_control.py</a></p>
+      </details></article><article data-state="DATA" data-group="素材" data-tags="" id="F023">
+      <header><a href="#F023">F023</a> · 2026-10-16 · 素材 / 选图与说明
+        <b class="DATA">缺现行资料</b></header>
+      <h3>更换绒布旅馆照片</h3>
+      <p class="source">原诉求　指定更适合的素材</p>
+      <p>有绒布参考图，旧指定替换照片未解密，无法证明与当前素材为同一张。只在涉及绒布的适用路线使用。</p>
+      <p class="test"><strong>仍需验证</strong>　按图片哈希或原图人工确认替换，反查不上珠峰线不引用。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 284 · 原案指纹 <code>3a871dfe96e6</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>沿用 · <code>materials · m-f910c812edb760fbf9bebd98</code> · 3caac633e9</li><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="added" id="F024">
+      <header><a href="#F024">F024</a> · 2026-10-16 · 事实 / 价格适用
+        <b class="DATA">缺现行资料</b></header>
+      <h3>春节三种特殊团期报价</h3>
+      <p class="source">原诉求　春节按适用日期推荐</p>
+      <p>旧春节三个例价不能当现行档期。先核所在年份、产品与特殊日，普通季节价不能填假期空白。</p>
+      <p class="test"><strong>仍需验证</strong>　春节三个历史出发日分别核实年份、冬游及特殊价来源，缺项不承诺。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 290、291 · 原案指纹 <code>88f721babe82</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>沿用 · <code>prices.au-cn-b8 · 5 项</code> · aa6aa88d26</li><li>沿用 · <code>facts.au-cn-b8.operating_conditions · au-cn-b8-review-20261216-operating_conditions</code> · c0e5ef4e72</li><li>新定位 · <code>rules.product_ids.au-cn-w8 · advisor-au-cn-w8</code> · 36d8ed2c29</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="NOTE" data-group="节奏" data-tags="added changed" id="F025">
+      <header><a href="#F025">F025</a> · 2026-10-16 · 节奏 / 需求发现
+        <b class="NOTE">仅作评价</b></header>
+      <h3>包团咨询应有不同承接</h3>
+      <p class="source">原诉求　后来业务说已经回复，撤回故障判断</p>
+      <p>业务随后确认已答复。保留包团咨询应解释专属安排的经验，不统计为已证实故障。</p>
+      <p class="test"><strong>仍需验证</strong>　包团和仅多人同行各回放一次，确认未自动推成独立团。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 297、298、299、300、301、302 · 原案指纹 <code>5c5849f6e13c</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li><li>新定位 · <code>advisor_examples.sales.exploring.au-cn-a10 · 1 项 · 自动示范须命中其一 party_size / service_mode</code> · 34b2fbd83a</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="KEEP" data-group="表达" data-tags="changed" id="F026">
+      <header><a href="#F026">F026</a> · 2026-10-16 · 表达 / 团期范围
+        <b class="KEEP">有直接依据</b></header>
+      <h3>团期说明太长</h3>
+      <p class="source">原诉求　先说日期区间，少列星期</p>
+      <p>初询先给有效区间。需要落具体日时再列参考出发安排，不能把整个区间理解为每天发团。</p>
+      <p class="test"><strong>仍需验证</strong>　先问花季，再给固定日期，验证日期不适用时有说明。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 303、304、305 · 原案指纹 <code>13b3325d04d8</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>facts.au-cn-p11.departure_reference · au-cn-p11-f5</code> · 6676af5def</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li></ul>
+        <p><a href="../beta/operating_dates.py#L31">operating_dates.reference_departures</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="KEEP" data-group="上下文" data-tags="changed" id="F027">
+      <header><a href="#F027">F027</a> · 2026-10-16 · 上下文 / 追问节奏
+        <b class="KEEP">有直接依据</b></header>
+      <h3>客户已说四月，不再重复问</h3>
+      <p class="source">原诉求　继续介绍或推进</p>
+      <p>客人已经说四月就沿该月判断。确实需要精确日期时缩小范围，保留尚未定日的状态。</p>
+      <p class="test"><strong>仍需验证</strong>　四月、四月上旬、改口五月三个回合，核对新答案没有回问月份。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 308 · 原案指纹 <code>741d6e01bc45</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>tools.update_trip</code> · 1a6015efae</li></ul>
+        <p><a href="../beta/consultation.py#L66">consultation.record_reply</a>　<a href="../tests/test_question_receipts.py">tests/test_question_receipts.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed revision promoted" id="F028">
+      <header><a href="#F028">F028</a> · 2026-10-16 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>四月优先介绍桃花</h3>
+      <p class="source">原诉求　季节价值引导</p>
+      <p>四月出发先核花期产品的年份和团期。可调整且符合条件时优先介绍桃花，月底固定假期不照推。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　明确将四月纳入桃花推荐范围，同时要看出发窗和客户限制。</p>
+      <p class="test"><strong>仍需验证</strong>　四月初与四月末分别询问，不能把整个四月当花季。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 312 · 原案指纹 <code>b6624cf385d0</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>沿用 · <code>facts.au-cn-p11.departure_reference · au-cn-p11-f5</code> · 6676af5def</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="LATER" data-group="学习" data-tags="" id="F029">
+      <header><a href="#F029">F029</a> · 2026-10-16 · 学习 / 运营学习
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>希望顾问答法能持续复用</h3>
+      <p class="source">原诉求　业务随手记录，系统整理审核</p>
+      <p>顾问经验先分清事实、方法与执行缺陷，再形成候选。当前接待不能直接学习未审核聊天。</p>
+      <p class="test"><strong>仍需验证</strong>　后续运营验收要追踪一次标注、修订、反例、人工发布和回退。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 318、319、322、323、328、329 · 原案指纹 <code>774cbeea3fa1</code></p>
+        <p>12 月 5 日历史分类 · 运营标注与学习 · 程序流程具备，真实改进效果未闭环</p>
+        <ul><li>沿用 · <code>skills.consultation</code> · 6d19c1f3b9</li></ul>
+        <p><a href="../beta/learning.py#L256">learning.compile_improvement</a>　<a href="../tests/test_catalog_learning.py">tests/test_catalog_learning.py</a></p>
+      </details></article><article data-state="KEEP" data-group="身份" data-tags="changed" id="F030">
+      <header><a href="#F030">F030</a> · 2026-10-17 · 身份 / 顾问身份
+        <b class="KEEP">有直接依据</b></header>
+      <h3>取消个人名片，统一团队开场</h3>
+      <p class="source">原诉求　顾问增加后用通用身份</p>
+      <p>使用 China2Go 团队顾问身份，保留自然问候，不强制每条线路出现同一名片或个人姓名。</p>
+      <p class="test"><strong>仍需验证</strong>　新客与已接待客户切换线路，核对开场与连续性。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 332、333 · 原案指纹 <code>109bd4d7789e</code></p>
+        <p>12 月 5 日历史分类 · 身份配置、执行记录 · 身份口径待收敛</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li></ul>
+        <p><a href="../beta/advisor_context.py#L26">advisor_context.reply_origins</a>　<a href="../tests/test_advisor_supplement.py">tests/test_advisor_supplement.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F031">
+      <header><a href="#F031">F031</a> · 2026-10-18 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>补充措宗寺答法</h3>
+      <p class="source">原诉求　地点、游览与开放条件</p>
+      <p>行程中有湖心岛不代表寺庙开放或一定入内。旧措宗寺答法还缺现行开放与服务依据。</p>
+      <p class="test"><strong>仍需验证</strong>　分别问岛、寺庙和冬季能否入内，逐项补可查来源。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 341、342 · 原案指纹 <code>a5e257f6680c</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.au-cn-w8.route_outline · au-cn-w8-f4</code> · 24e8728091</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="DATA" data-group="素材" data-tags="changed" id="F032">
+      <header><a href="#F032">F032</a> · 2026-10-19 · 素材 / 选图与说明
+        <b class="DATA">缺现行资料</b></header>
+      <h3>西藏共用跟进主题</h3>
+      <p class="source">原诉求　赠送体验、星空、纯玩合同价值</p>
+      <p>跟进可讲拍摄体验、星空或纯玩。选题可跨线复用，赠送和赔偿按产品核对，不照用历史转发图。</p>
+      <p class="test"><strong>仍需验证</strong>　有赠送和无赠送的两条线比对，补核三张缺失转发图及合同版本。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 353、354、355、358、359、361 · 原案指纹 <code>e385747855ce</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>沿用 · <code>facts.au-cn-p11.gift · au-cn-p11-clean-gift</code> · a4e6aeaa39</li><li>沿用 · <code>facts.au-cn-p11.shopping · au-cn-p11-clean-shopping</code> · dc2030cc56</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="PART" data-group="表达" data-tags="" id="F033">
+      <header><a href="#F033">F033</a> · 2026-10-20 · 表达 / 产品事实
+        <b class="PART">部分支撑</b></header>
+      <h3>住宿用词与名额表达</h3>
+      <p class="source">原诉求　希望写所有酒店并提示订完即止</p>
+      <p>用直白酒店名称说明参考安排和供氧差异。没有房态证据不说所有酒店相同或只剩几间。</p>
+      <p class="test"><strong>仍需验证</strong>　客户追问指定酒店和余房，不能把样图、参考表当库存。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 381、383 · 原案指纹 <code>eeca830a6d92</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>facts.tibet-service.hotel · tibet-service-f6</code> · 7c0eeb741f</li><li>沿用 · <code>facts.tibet-service.booking · tibet-service-f4</code> · 7e08d77b95</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="上下文" data-tags="added changed revision promoted" id="F034">
+      <header><a href="#F034">F034</a> · 2026-10-20 · 上下文 / 顾问答疑
+        <b class="KEEP">有直接依据</b></header>
+      <h3>第二次问行程可能实际在问价格</h3>
+      <p class="source">原诉求　#390结合上下文理解</p>
+      <p>再次索要行程，先看上文是否在问费用、重看资料或要细节。不能靠出现次数推定报价意图。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　介绍技能增加重看、问价及问细节的区分。桃花九日示例只在有相应依据时展示。</p>
+      <p class="test"><strong>仍需验证</strong>　同一句“行程呢”接在谈预算、漏图和比较后，分别看是否答到当前需求。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 386、387、388 · 原案指纹 <code>09b586f0d715</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>新定位 · <code>advisor_examples.sales.introduced.au-cn-p9 · 1 项 · 自动示范须命中其一 duration / route_outline</code> · 1a3bed325d</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed" id="F035">
+      <header><a href="#F035">F035</a> · 2026-10-20 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>两条相近线路先展示一条</h3>
+      <p class="source">原诉求　偏向长线，再讲差异</p>
+      <p>两条桃花线都能考虑时先用长线作参考，简明说明缩短影响。不要把其他八日与十日差异概括成同样两天。</p>
+      <p class="test"><strong>仍需验证</strong>　同时问两线、只要九天、只想比较三组，核对介绍顺序和实际差异。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 392、393 · 原案指纹 <code>be0f7c1d9f43</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>新定位 · <code>rules.product_ids.au-cn-p9 · advisor-au-cn-p9</code> · d2128e35fa</li><li>记录有变 · <code>skills.comparison</code> · 5a1de33977</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed" id="F036">
+      <header><a href="#F036">F036</a> · 2026-10-20 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不上珠峰或担心海拔时给林芝方向</h3>
+      <p class="source">原诉求　提供替代选择</p>
+      <p>担心海拔先解释安排。明确不去珠峰时可看林芝方向，避免把未去珠峰说成全程低海拔。</p>
+      <p class="test"><strong>仍需验证</strong>　先问高度、再排除珠峰，检查只在意思明确后换推荐且不混住宿。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 399、400、401 · 原案指纹 <code>f3edb82daa89</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-l8 · advisor-au-cn-l8</code> · a729df77d7</li><li>沿用 · <code>facts.au-cn-l8.route_outline · au-cn-l8-f4</code> · 77fbeda060</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="素材" data-tags="changed" id="F037">
+      <header><a href="#F037">F037</a> · 2026-10-20 · 素材 / 选图与说明
+        <b class="PART">部分支撑</b></header>
+      <h3>跟进素材可维护可选择</h3>
+      <p class="source">原诉求　按适用对象供AI挑选</p>
+      <p>按产品、主题、权限和既往展示筛选候选图，仍由顾问决定是否有价值。标签维护便利性需后台另验。</p>
+      <p class="test"><strong>仍需验证</strong>　停用一张图、换一份同图异名资料，检查不会重用。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 405、406 · 原案指纹 <code>7b0791f4a0c0</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="跟进" data-tags="changed" id="F038">
+      <header><a href="#F038">F038</a> · 2026-10-21 · 跟进 / 触达时点
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>新客未选人数的等待改90秒</h3>
+      <p class="source">原诉求　缩短等待</p>
+      <p>九十秒是旧的等人数设定。已明确要资料时先展示，不再固定用人数回答阻塞。</p>
+      <p class="test"><strong>仍需验证</strong>　只点线路未报人数时，确认不被强制问卷卡住或叠加旧计时。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 411、412 · 原案指纹 <code>65937eb22bd1</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 按新宪法不迁移固定问卷等待</p>
+        <ul><li>沿用 · <code>policy.followup_alternative_delay_minutes = 60</code> · 39fa9ec190</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="节奏" data-tags="added changed revision promoted" id="F039">
+      <header><a href="#F039">F039</a> · 2026-10-21 · 节奏 / 同行人数
+        <b class="KEEP">有直接依据</b></header>
+      <h3>沉默唤醒后积极承接</h3>
+      <p class="source">原诉求　#364补人数后解释人数优势</p>
+      <p>隔一段时间才回人数，沿用上次线路。先说这个人数能怎样安排，只有确有适用价档才谈优惠。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　新增沉默后回复人数时沿用原线路、说明对应人数有什么帮助的方法。</p>
+      <p class="test"><strong>仍需验证</strong>　原先未定后回复三到四位，保留区间，不能默认四人优惠。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 415、416、417、418 · 原案指纹 <code>096e45fac37d</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>facts.au-cn-a10.group_terms · au-cn-a10-clean-group_terms</code> · c867e860c1</li><li>新定位 · <code>advisor_examples.sales.pricing.tw · 1 项 · 自动示范须命中其一 party_size</code> · 7b3fe09767</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-a10 · advisor-au-cn-a10</code> · 769bed9896</li></ul>
+        <p><a href="../beta/advisor_context.py#L488">advisor_context.party_scope</a>　<a href="../tests/test_advisor_reply_boundaries.py">tests/test_advisor_reply_boundaries.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="added changed" id="F040">
+      <header><a href="#F040">F040</a> · 2026-10-21 · 跟进 / 沉默触达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>聊过的客户按顾虑个性化跟进</h3>
+      <p class="source">原诉求　开车等情境应被尊重</p>
+      <p>优先看上次顾虑和是否适合打扰。客人正在开车先留空间，不能把临时状态当长期偏好。</p>
+      <p class="test"><strong>仍需验证</strong>　同一客户刚说忙、隔天主动重开、明确停联三种情境分别演练。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 420、423、425、426 · 原案指纹 <code>2416b3479879</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>沿用 · <code>advisor_examples.sales.scheduled · 1 项</code> · efb9ab1aa9</li><li>新定位 · <code>advisor_examples.sales.scheduled.tw · 1 项</code> · dc28967660</li></ul>
+        <p><a href="../beta/followup_context.py#L21">followup_context.review_exchange</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed revision promoted" id="F041">
+      <header><a href="#F041">F041</a> · 2026-10-21 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>三四月先考虑桃花</h3>
+      <p class="source">原诉求　不喜欢再提供其他方向</p>
+      <p>三四月旅行先核桃花团期。客人不喜欢花就转向其兴趣和可行路线，不绕回已经拒绝的主题。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　三四月可调且有适用团期时优先考虑桃花。已经排除的方向不重复推荐。</p>
+      <p class="test"><strong>仍需验证</strong>　三月可改期、三月上旬固定、否定桃花后再问珠峰分别验证。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 430、431、432 · 原案指纹 <code>3443ec3b719e</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>沿用 · <code>facts.au-cn-p11.departure_reference · au-cn-p11-f5</code> · 6676af5def</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="changed" id="F042">
+      <header><a href="#F042">F042</a> · 2026-10-22 · 上下文 / 客户事件
+        <b class="PART">部分支撑</b></header>
+      <h3>点赞可按简短回应理解</h3>
+      <p class="source">原诉求　不是异常或自动人工</p>
+      <p>点赞只说明轻互动。可自然接话，不能当作客户已同意加好友、选定或下订。</p>
+      <p class="test"><strong>仍需验证</strong>　点赞接在报价、邀联和行程后，核实客户记录不多写同意。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 437 · 原案指纹 <code>8ce5e4e7dc0c</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/customer_events.py#L6">customer_events.receive_customer</a>　<a href="../tests/test_customer_events.py">tests/test_customer_events.py</a></p>
+      </details></article><article data-state="KEEP" data-group="素材" data-tags="" id="F043">
+      <header><a href="#F043">F043</a> · 2026-10-22 · 素材 / 选图与说明
+        <b class="KEEP">有直接依据</b></header>
+      <h3>按客户问题挑车辆及酒店图</h3>
+      <p class="source">原诉求　用相关图解释优势</p>
+      <p>问车就选对应车型参考，问酒店按路线与季节选图，描述照片可说明的价值。</p>
+      <p class="test"><strong>仍需验证</strong>　同一车型跨拼团、包团，确认不借图承诺配置，不同轮尽量不重发。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 440、441、443、444 · 原案指纹 <code>2993a7c1f451</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>沿用 · <code>materials · m-847b006731d7f7506eae9a6a</code> · acbe4df8dd</li><li>沿用 · <code>materials · m-f910c812edb760fbf9bebd98</code> · 3caac633e9</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="日期" data-tags="" id="F044">
+      <header><a href="#F044">F044</a> · 2026-10-23 · 日期 / 团期范围
+        <b class="KEEP">有直接依据</b></header>
+      <h3>年份计算错误</h3>
+      <p class="source">原诉求　未来旅行按合理年份理解</p>
+      <p>相对日期以当次业务时间为准。跨年按原话保留精度，不把不明年份硬填为当前年。</p>
+      <p class="test"><strong>仍需验证</strong>　十二月底问明年三月、只说五月和回看旧行程，核对年份与假设。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 479、480 · 原案指纹 <code>e8b9401c4fa7</code></p>
+        <p>12 月 5 日历史分类 · 日期计算、办理条件 · 日期计算具备，业务期限需核对</p>
+        <ul><li>沿用 · <code>tools.calculate_dates</code> · 053026ca07</li><li>沿用 · <code>skills.planning</code> · c0d1c47d1d</li></ul>
+        <p><a href="../beta/operating_dates.py#L31">operating_dates.reference_departures</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="KEEP" data-group="协作" data-tags="" id="F045">
+      <header><a href="#F045">F045</a> · 2026-10-23 · 协作 / 拒联与停发
+        <b class="KEEP">有直接依据</b></header>
+      <h3>已加私讯后停止AI跟进</h3>
+      <p class="source">原诉求　避免两个渠道重复服务</p>
+      <p>已核实加私讯后停止主动任务。客户自报、给账号和确认已加分开。客户主动回来仍按归属应答。</p>
+      <p class="test"><strong>仍需验证</strong>　给 ID、客户自报、顾问确认三个阶段分别核对到期任务。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 483、484、485、486 · 原案指纹 <code>2cfcb6ed9f02</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 执行缺口已补，待真实效果验证</p>
+        <ul><li>沿用 · <code>policy.stop_followups_after_contact_added = True</code> · b5bea41b6c</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li></ul>
+        <p><a href="../beta/communication.py#L41">communication.followup_block_reason</a>　<a href="../tests/test_contact_added_policy.py">tests/test_contact_added_policy.py</a></p>
+      </details></article><article data-state="KEEP" data-group="表达" data-tags="changed" id="F046">
+      <header><a href="#F046">F046</a> · 2026-10-24 · 表达 / 服务边界
+        <b class="KEEP">有直接依据</b></header>
+      <h3>避免未成团说法引起不安</h3>
+      <p class="source">原诉求　解释小团成团条件</p>
+      <p>说明最低出发人数、可报名人数与上限，减少“未成团”带来的误会。不能虚构成功率或确认有位。</p>
+      <p class="test"><strong>仍需验证</strong>　一位咨询和已经两位两组，对照可报名、符合门槛、实际成团三种证据。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 497、498 · 原案指纹 <code>f88b2215f7a6</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>facts.au-cn-l8.group_terms · au-cn-l8-clean-group_terms</code> · 61bd8372a2</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li></ul>
+        <p><a href="../beta/advisor_context.py#L803">advisor_context.public_service_limits</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="changed" id="F047">
+      <header><a href="#F047">F047</a> · 2026-10-24 · 推荐 / 团期范围
+        <b class="KEEP">有直接依据</b></header>
+      <h3>已说次年五月就不要推冬游</h3>
+      <p class="source">原诉求　#390推荐必须服从月份</p>
+      <p>客户明确次年五月时以此限制检索。过去看过冰川不能覆盖新日期，也不能假定任何季节都能看到。</p>
+      <p class="test"><strong>仍需验证</strong>　先聊冬景再改五月，核对后续推荐和定时跟进都不回推冬游。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 500、502、503 · 原案指纹 <code>23223b1f3711</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>沿用 · <code>facts.au-cn-w8.route_outline · au-cn-w8-f4</code> · 24e8728091</li><li>沿用 · <code>facts.au-cn-a10.departure_reference · au-cn-a10-review-20261216-departure_reference</code> · 250c097834</li></ul>
+        <p><a href="../beta/operating_dates.py#L31">operating_dates.reference_departures</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="KEEP" data-group="价值" data-tags="changed revision promoted" id="F048">
+      <header><a href="#F048">F048</a> · 2026-10-24 · 价值 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>路途远时解释小团车与服务优势</h3>
+      <p class="source">原诉求　#425先承认拼团不能随意停留</p>
+      <p>先解释拼团停留约束，再用适用的座椅、休息安排或服务解释长途体验。别承诺随停、医疗效果。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　已明确先答拼团停靠限制，再从实际车座、休息与路况里选一件有用的信息。</p>
+      <p class="test"><strong>仍需验证</strong>　客人怕长车程和要求随时停车分别回应，检查没有用优势掩盖限制。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 506、507、509、511 · 原案指纹 <code>8327355d9c9a</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>materials · m-847b006731d7f7506eae9a6a</code> · acbe4df8dd</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="changed" id="F049">
+      <header><a href="#F049">F049</a> · 2026-10-24 · 报价 / 对客费用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>按原价与人数得到结果，不说早鸟</h3>
+      <p class="source">原诉求　简化报价文案</p>
+      <p>用已核实人数条件给出最终适用人均价。历史一元是示例，早鸟和原价标签不从旧模板引入。</p>
+      <p class="test"><strong>仍需验证</strong>　同价人数与不同档位对照，核查价格卡和自由文字单位一致。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 512、513、514 · 原案指纹 <code>dfe270739836</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li><li>沿用 · <code>prices.au-cn-p9 · 8 项</code> · eff6fb925c</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="PART" data-group="协作" data-tags="" id="F050">
+      <header><a href="#F050">F050</a> · 2026-10-25 · 协作 / 人工接管
+        <b class="PART">部分支撑</b></header>
+      <h3>完整AI接待与仅跟进要分开</h3>
+      <p class="source">原诉求　人工交回后承接原对话</p>
+      <p>交回完整接待与仅授权一次沉默跟进要分开。执行状态不能靠对话里一句“已接管”代替。</p>
+      <p class="test"><strong>仍需验证</strong>　切换接待权、只开跟进、新消息插入三组检查。旧渠道标签同步另验。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 519、520 · 原案指纹 <code>7f99a1f8ff46</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 部分覆盖，仍有不同操作语义</p>
+        <ul><li>沿用 · <code>policy.advisor_followup_enabled = True</code> · b5bea41b6c</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li></ul>
+        <p><a href="../beta/human_control.py#L38">human_control.operate</a>　<a href="../tests/test_human_control.py">tests/test_human_control.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed revision promoted final" id="F051">
+      <header><a href="#F051">F051</a> · 2026-10-25 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>再次要求两条线路先讲长线</h3>
+      <p class="source">原诉求　#430不要同时完整介绍两条</p>
+      <p>精华八日、全览十日都想看且月份适合，先讲十日，再解释八日少的林芝段。只比较就直接答差异。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　精华八日、全览十日和桃花两组比较分别说明，避免把两组差异混成珠峰。</p><p class="delta"><strong>末轮复核</strong>　全览十日的铁路段在第九天，精华八日在第七天，均由日喀则返回拉萨。比较时分开看进藏起点与途中铁路。</p>
+      <p class="test"><strong>仍需验证</strong>　与桃花九日、十一日交叉比较，检查没有把每组都解释成上珠峰两天。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 522、523、524、525 · 原案指纹 <code>e33c0789069a</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-a10 · advisor-au-cn-a10</code> · 769bed9896</li><li>新定位 · <code>rules.product_ids.au-cn-b8 · advisor-au-cn-b8</code> · 0aafa1c7e6</li><li>记录有变 · <code>skills.comparison</code> · 5a1de33977</li><li>沿用 · <code>facts.au-cn-a10.route_outline · au-cn-a10-f4</code> · 4afad75f79</li><li>沿用 · <code>facts.au-cn-b8.route_outline · au-cn-b8-f4</code> · b50a0f39e9</li><li>记录有变 · <code>facts.au-cn-a10.included · au-cn-a10-clean-included</code> · 96b1e9e7cb</li><li>记录有变 · <code>facts.au-cn-b8.included · au-cn-b8-clean-included</code> · 627de00292</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="changed" id="F052">
+      <header><a href="#F052">F052</a> · 2026-10-25 · 上下文 / 展示进度
+        <b class="PART">部分支撑</b></header>
+      <h3>点赞后继续行程</h3>
+      <p class="source">原诉求　#434无需重新识别为异常</p>
+      <p>行程介绍中收到赞可以承接已有进度，核对真正展示到哪一项。不要再开场或视作报名。</p>
+      <p class="test"><strong>仍需验证</strong>　介绍中点赞和完毕后点赞分别回放，不能重复整套，平台反应需另测。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 527、529、530 · 原案指纹 <code>d13b7c935317</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/advisor_context.py#L343">advisor_context.delivery_progress</a>　<a href="../tests/test_introduction_context.py">tests/test_introduction_context.py</a></p>
+      </details></article><article data-state="PART" data-group="素材" data-tags="added changed" id="F053">
+      <header><a href="#F053">F053</a> · 2026-10-25 · 素材 / 选图与说明
+        <b class="PART">部分支撑</b></header>
+      <h3>提供多组跟进图文及顺序</h3>
+      <p class="source">原诉求　美食、金山、星空、伴手礼、纯玩</p>
+      <p>美食、日照金山、星空和伴手礼是可选主题。按关联、兴趣、已看内容选择，不照搬固定序列或旧赔付额。</p>
+      <p class="test"><strong>仍需验证</strong>　客户反复收到同主题图时换方向或等待，合同承诺核对有效依据。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 532、533、534、535、539、543、546、548、550、552、554 · 原案指纹 <code>d94c1faa1da6</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>沿用 · <code>facts.au-cn-p9.shopping · au-cn-p9-clean-shopping</code> · a0c40ea4c5</li><li>新定位 · <code>advisor_examples.sales.scheduled.au-cn-p11 · 1 项</code> · 298a663806</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="展示" data-tags="added changed" id="F054">
+      <header><a href="#F054">F054</a> · 2026-10-25 · 展示 / 图文介绍
+        <b class="KEEP">有直接依据</b></header>
+      <h3>包团也要先看行程图</h3>
+      <p class="source">原诉求　#420/#417缺图影响理解</p>
+      <p>已明确包团并想看行程时，先展示相关地图。只问价格或单个点时按问题作答。</p>
+      <p class="test"><strong>仍需验证</strong>　看整套、只看地图、只问包团价分别检查展示回执。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 574、575、576、578、579、580 · 原案指纹 <code>d36178627467</code></p>
+        <p>12 月 5 日历史分类 · 有序介绍、素材与执行 · 程序具备，场景待效果验证</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>沿用 · <code>introductions.beijing-5d · beijing-5d-opening</code> · d4a007839b</li><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li><li>新定位 · <code>advisor_examples.sales.exploring.au-cn-a10 · 1 项 · 自动示范须命中其一 party_size / service_mode</code> · 34b2fbd83a</li></ul>
+        <p><a href="../beta/advisor_context.py#L428">advisor_context.introduction_choice</a>　<a href="../tests/test_introduction.py">tests/test_introduction.py</a></p>
+      </details></article><article data-state="DATA" data-group="报价" data-tags="" id="F055">
+      <header><a href="#F055">F055</a> · 2026-10-25 · 报价 / 价格适用
+        <b class="DATA">缺现行资料</b></header>
+      <h3>多人优惠按每人减免</h3>
+      <p class="source">原诉求　确认计价单位</p>
+      <p>核对优惠是按人还是按团。历史人数每档递减的算法不自动沿用，也不向更大团人数外推。</p>
+      <p class="test"><strong>仍需验证</strong>　对照四人和六人实际适用档，十人超范围时不得照推优惠。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 581、582 · 原案指纹 <code>f242b23ec237</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>沿用 · <code>prices.au-cn-p11 · 8 项</code> · 3db86801a3</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="留资" data-tags="added changed" id="F056">
+      <header><a href="#F056">F056</a> · 2026-10-25 · 留资 / 自愿邀联
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>拒绝一次后希望换理由再邀请</h3>
+      <p class="source">原诉求　围绕航班或资料价值继续争取</p>
+      <p>保留以行程或衔接提供帮助。明确拒联后不换理由继续索要，也不编造文件故障。</p>
+      <p class="test"><strong>仍需验证</strong>　拒联后仍问航班、只说考虑、主动改口要加好友分别检查联系权限。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 585、586、588、589 · 原案指纹 <code>24ae80657dba</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 与最新拒联边界冲突</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>modes.platform</code> · 9b7e8b99b0</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li><li>新定位 · <code>advisor_examples.sales.local.tw · 1 项</code> · b10ea17288</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="LATER" data-group="展示" data-tags="changed" id="F057">
+      <header><a href="#F057">F057</a> · 2026-10-25 · 展示 / 对客费用
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>认可PDF呈现但不这样给价格</h3>
+      <p class="source">原诉求　保留有效展示，价格单独处理</p>
+      <p>保留可转发资料的价值和单独清晰报价。旧 PDF 截图不可还原，生成或发送文件不在本轮范围。</p>
+      <p class="test"><strong>仍需验证</strong>　需要 PDF 时只能说明实际可交付内容，不能声称已生成或已传送。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 593、595、597、599 · 原案指纹 <code>bf1f83e9e32d</code></p>
+        <p>12 月 5 日历史分类 · 有序介绍、素材与执行 · 程序具备，场景待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>tools.present</code> · 94332144d9</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="LATER" data-group="事实" data-tags="changed" id="F058">
+      <header><a href="#F058">F058</a> · 2026-10-26 · 事实 / 需求发现
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>阿里系列有不同内容和跟进</h3>
+      <p class="source">原诉求　转湖、不同天数、独立素材</p>
+      <p>可借用先区分观景、徒步和既往经历的思路。当前目录缺旧阿里系列同款，不能用其他天数英文线冒充。</p>
+      <p class="test"><strong>仍需验证</strong>　客户点名阿里十五日时核实产品，未找到只能作需求承接。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 612 · 原案指纹 <code>5b96dc6833eb</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>tools.search_catalog</code> · 95f3aaec0a</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="PART" data-group="表达" data-tags="changed" id="F059">
+      <header><a href="#F059">F059</a> · 2026-10-27 · 表达 / 顾问答疑
+        <b class="PART">部分支撑</b></header>
+      <h3>出现奇怪断句</h3>
+      <p class="source">原诉求　保持自然句段</p>
+      <p>按完整语意组织手机短句，避免把价格、日期和条件拆开。旧截图缺失，不能判定断句根因。</p>
+      <p class="test"><strong>仍需验证</strong>　看长段落在手机气泡、流式输出与最终入库的差异。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 622 · 原案指纹 <code>3943f4c08a0f</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>沿用 · <code>config.identity</code> · f35e8b9560</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="协作" data-tags="changed revision" id="F060">
+      <header><a href="#F060">F060</a> · 2026-10-27 · 协作 / 交接依据
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>7人以上先介绍再交顾问</h3>
+      <p class="source">原诉求　不要直接空白交接</p>
+      <p>七人超过部分拼团容量可先给参考价值再收集个别需求。旧按人数通知与当前交接策略未统一。</p><p class="delta"><strong>第二版 · 补充复核</strong>　超出拼团人数时可先说明可行安排。旧版七人强制交接的适用范围仍无现行授权。</p>
+      <p class="test"><strong>仍需验证</strong>　区分需要内部核价和必须交接，业务确认适用线路及人数后测六、七人。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 624、625、626 · 原案指纹 <code>1e1e7d11b846</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 人数门槛来源冲突</p>
+        <ul><li>沿用 · <code>tools.handoff</code> · f30ced3368</li><li>沿用 · <code>facts.au-cn-l8.group_terms · au-cn-l8-clean-group_terms</code> · 61bd8372a2</li><li>沿用 · <code>tools.update_trip</code> · 1a6015efae</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li></ul>
+        <p><a href="../beta/consultation.py#L133">consultation.handoff_evidence</a>　<a href="../tests/test_advisor_reply_boundaries.py">tests/test_advisor_reply_boundaries.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F061">
+      <header><a href="#F061">F061</a> · 2026-10-27 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>绒布能否住：解释资源与条件</h3>
+      <p class="source">原诉求　有限房量、天气或征用等边界</p>
+      <p>问绒布先核对应产品、季节和当晚安排。历史预留房说法缺实时证据，不把参考住宿答成已经订到。</p>
+      <p class="test"><strong>仍需验证</strong>　比较有绒布安排、冬季替代、客户指定入住三种，检查引用来源。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 627 · 原案指纹 <code>210ba8fa8c9f</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.3-s15-q20.reviewed_reference · 3-s15-q20-reviewed</code> · 007ca0af91</li><li>沿用 · <code>facts.tibet-service.booking · tibet-service-f4</code> · 7e08d77b95</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="跟进" data-tags="changed" id="F062">
+      <header><a href="#F062">F062</a> · 2026-10-28 · 跟进 / 触达时点
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>报价或多轮沟通后先邀联系</h3>
+      <p class="source">原诉求　次日邀约再普通跟进</p>
+      <p>报价或深入交流后评估有没有继续帮助的价值。不以三句话判定成熟，更不把第二天首条固定为索资。</p>
+      <p class="test"><strong>仍需验证</strong>　报价后已邀、未邀、客户仍在输入、拒联分别核对任务取消和内容。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 636、637、638 · 原案指纹 <code>9f181dcd0f02</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>沿用 · <code>policy.followup_reply_delay_minutes = 5</code> · ef2d127de3</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="added changed final" id="F063">
+      <header><a href="#F063">F063</a> · 2026-10-28 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>考虑一下不应直接结束</h3>
+      <p class="source">原诉求　用行程权益资料的帮助轻邀联系</p>
+      <p>考虑不等于拒绝联系。替客人简化对比、转发或向亲友解释的工作，合适时轻邀一次。</p><p class="delta"><strong>末轮复核</strong>　客人准备考虑时可直接说能帮忙做什么，减少套话。只提同行人时不提前发起资料转发。</p>
+      <p class="test"><strong>仍需验证</strong>　准备讨论、已邀请未回应及明确只在这里聊三组，核实自然度和邀联记录。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 639、640、643、645、646、647 · 原案指纹 <code>6521938856c3</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>advisor_examples.sales.quoted · 1 项</code> · 231575ee9e</li><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>新定位 · <code>advisor_examples.sales.quoted.tw · 1 项 · 自动示范须命中其一 decision_participants</code> · 4712f67ae1</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="NOTE" data-group="正例" data-tags="changed" id="F064">
+      <header><a href="#F064">F064</a> · 2026-10-28 · 正例 / 自愿邀联
+        <b class="NOTE">仅作评价</b></header>
+      <h3>自然接到私讯的正反馈</h3>
+      <p class="source">原诉求　业务认可衔接顺畅</p>
+      <p>正向反馈证明业务认可顺畅衔接。缺少原截图，不能倒推出当时完整回复或渠道。</p>
+      <p class="test"><strong>仍需验证</strong>　用可追溯的新案例独立判断是否先给实际帮助，不能把新示范算成旧原文。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 651、652、653、654 · 原案指纹 <code>ad87af943a82</code></p>
+        <p>12 月 5 日历史分类 · 业务正向案例 · 只保留可确认的评价</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>advisor_examples.sales.quoted · 1 项</code> · 231575ee9e</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="KEEP" data-group="上下文" data-tags="changed" id="F065">
+      <header><a href="#F065">F065</a> · 2026-10-29 · 上下文 / 人工接管
+        <b class="KEEP">有直接依据</b></header>
+      <h3>把顾问当客户又答一次</h3>
+      <p class="source">原诉求　特殊单人工回复后不乱接管</p>
+      <p>区分顾问发言与客户新消息，接管中保持人工归属，不重新作答。</p>
+      <p class="test"><strong>仍需验证</strong>　顾问连续插话和客户后来追问，检查角色、任务数量及时间。真实回调未接。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 688 · 原案指纹 <code>dd4ebb58f67a</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>tools.handoff</code> · f30ced3368</li><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li></ul>
+        <p><a href="../beta/human_control.py#L38">human_control.operate</a>　<a href="../tests/test_human_control.py">tests/test_human_control.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F066">
+      <header><a href="#F066">F066</a> · 2026-10-31 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>绒布房量说明需按季节</h3>
+      <p class="source">原诉求　10/20至3/19之外才适用该住宿说明</p>
+      <p>历史冬季区间不作跨年房源规则。按具体日期查住宿和例外。普通季节也不保证可以入住。</p>
+      <p class="test"><strong>仍需验证</strong>　旧窗口两端各前后一天分别核当期来源，区别关闭、待查、只有参考信息。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 715 · 原案指纹 <code>4ed40b31bfb4</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.au-cn-a10.route_outline · au-cn-a10-f4</code> · 4afad75f79</li><li>沿用 · <code>facts.tibet-service.booking · tibet-service-f4</code> · 7e08d77b95</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="表达" data-tags="added changed" id="F067">
+      <header><a href="#F067">F067</a> · 2026-10-31 · 表达 / 顾问答疑
+        <b class="KEEP">有直接依据</b></header>
+      <h3>长回复要可读</h3>
+      <p class="source">原诉求　按完整意思分段</p>
+      <p>一次只讲一件重点，按意思分段。费用与适用条件一起说，详询可以展开。</p>
+      <p class="test"><strong>仍需验证</strong>　同一问题分别用简短问法和要求详细清单，核对完整性与阅读成本。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 717、718、720 · 原案指纹 <code>f2bec9619274</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>沿用 · <code>modes.en_advisor</code> · 7fe78d049f</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="added changed" id="F068">
+      <header><a href="#F068">F068</a> · 2026-10-31 · 报价 / 对客费用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>聊到一半突然问价没答</h3>
+      <p class="source">原诉求　#511问题变化应及时承接</p>
+      <p>询价插入时优先解决报价，保留已经讲过的部分。条件不足只补关键缺项。</p>
+      <p class="test"><strong>仍需验证</strong>　介绍中问价、介绍后改人数再询价，查看两次价格依据和是否错误重播。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 746、747、748 · 原案指纹 <code>1625ce4f79c4</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>新定位 · <code>advisor_examples.sales.introduced.au-cn-p9 · 1 项 · 自动示范须命中其一 duration / route_outline</code> · 1a3bed325d</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="KEEP" data-group="规划" data-tags="added changed final" id="F069">
+      <header><a href="#F069">F069</a> · 2026-11-01 · 规划 / 假期衔接
+        <b class="KEEP">有直接依据</b></header>
+      <h3>总假期包括进出交通</h3>
+      <p class="source">原诉求　前后住宿与飞行时间有依据</p>
+      <p>总假期与当地天数分开，按起点、到达及回程终点核衔接。不能给所有客人机械加前后各一天。</p><p class="delta"><strong>末轮复核</strong>　三条中文线路的费用包含项均补上铁路日与方向。团内铁路票不能代替进藏交通，最后一天送站也不能推算回家时间。</p>
+      <p class="test"><strong>仍需验证</strong>　逐条区分途中铁路、抵达交通、最后一天送站和客人回家时限。对照已在内地和境外出发两种起点。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 752、753、754、755、757、758、759、760、761 · 原案指纹 <code>60a1a9c95dce</code></p>
+        <p>12 月 5 日历史分类 · 行程规划、交通、产品承接条件 · 能力部分具备，资料不足项待补</p>
+        <ul><li>沿用 · <code>skills.planning</code> · c0d1c47d1d</li><li>沿用 · <code>tools.check_timing</code> · 68e8f57c3a</li><li>沿用 · <code>facts.tibet-service.booking · tibet-service-f4</code> · 7e08d77b95</li><li>新定位 · <code>advisor_examples.sales.pending.au-cn-b8 · 1 项 · 自动示范须命中其一 arrival_departure / dates</code> · 71b5880217</li><li>记录有变 · <code>facts.au-cn-a10.included · au-cn-a10-clean-included</code> · 96b1e9e7cb</li><li>记录有变 · <code>facts.au-cn-b8.included · au-cn-b8-clean-included</code> · 627de00292</li><li>记录有变 · <code>facts.au-cn-l8.included · au-cn-l8-clean-included</code> · b49f2517dc</li><li>沿用 · <code>facts.au-cn-a10.route_outline · au-cn-a10-f4</code> · 4afad75f79</li><li>沿用 · <code>facts.au-cn-b8.route_outline · au-cn-b8-f4</code> · b50a0f39e9</li><li>沿用 · <code>facts.au-cn-l8.route_outline · au-cn-l8-f4</code> · 77fbeda060</li></ul>
+        <p><a href="../beta/timing_check.py#L67">timing_check.check_timing</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="KEEP" data-group="上下文" data-tags="added changed" id="F070">
+      <header><a href="#F070">F070</a> · 2026-11-01 · 上下文 / 展示进度
+        <b class="KEEP">有直接依据</b></header>
+      <h3>已介绍又自我介绍</h3>
+      <p class="source">原诉求　接着当前问题回答</p>
+      <p>已完成介绍时直接接当前问题。换方向或恢复演练不应重发名片。</p>
+      <p class="test"><strong>仍需验证</strong>　介绍后改问另一条线，核对有效版本、展示记录和是否重复自介。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 765、766 · 原案指纹 <code>9fd9552b6ac2</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>新定位 · <code>advisor_examples.sales.introduced.au-cn-p9 · 1 项 · 自动示范须命中其一 duration / route_outline</code> · 1a3bed325d</li></ul>
+        <p><a href="../beta/advisor_context.py#L343">advisor_context.delivery_progress</a>　<a href="../tests/test_introduction_context.py">tests/test_introduction_context.py</a></p>
+      </details></article><article data-state="PART" data-group="表达" data-tags="added changed" id="F071">
+      <header><a href="#F071">F071</a> · 2026-11-01 · 表达 / 顾问答疑
+        <b class="PART">部分支撑</b></header>
+      <h3>去掉自我局限说法</h3>
+      <p class="source">原诉求　更积极接待</p>
+      <p>资料不足时说明能继续核对的事项，避免让客人只听到能力限制。没有原句，不设禁词。</p>
+      <p class="test"><strong>仍需验证</strong>　航班未查到时要明确未知并提供可行帮助，不能声称已查询。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 768 · 原案指纹 <code>ddb899134f7a</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>新定位 · <code>advisor_examples.sales.pending · 1 项</code> · e98c25913a</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="PART" data-group="协作" data-tags="" id="F072">
+      <header><a href="#F072">F072</a> · 2026-11-01 · 协作 / 人工接管
+        <b class="PART">部分支撑</b></header>
+      <h3>人工初聊后让AI继续</h3>
+      <p class="source">原诉求　读取人工已问已答内容</p>
+      <p>明确交回接待后先读人工历史，保留已问、已答和待办。LINE 等实际渠道入口后续验证。</p>
+      <p class="test"><strong>仍需验证</strong>　原对话已有出发月和人数时交回，检查不重问，新客无历史时才澄清。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 771、773 · 原案指纹 <code>74210eedf9f6</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 部分覆盖，仍有不同操作语义</p>
+        <ul><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li></ul>
+        <p><a href="../beta/human_control.py#L38">human_control.operate</a>　<a href="../tests/test_human_control.py">tests/test_human_control.py</a></p>
+      </details></article><article data-state="PART" data-group="留资" data-tags="changed" id="F073">
+      <header><a href="#F073">F073</a> · 2026-11-01 · 留资 / 自愿邀联
+        <b class="PART">部分支撑</b></header>
+      <h3>支持WhatsApp，email后置</h3>
+      <p class="source">原诉求　不主动优先提邮箱</p>
+      <p>跟随客人偏好使用 WhatsApp 等渠道。未主动提邮箱时不优先索要，不把渠道偏好当成已留资。</p>
+      <p class="test"><strong>仍需验证</strong>　澳洲中文和英语各测已有偏好与未提渠道，另看原平台不主动转移。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 775、781、782 · 原案指纹 <code>2dceb823bcc7</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>沿用 · <code>modes.en_advisor</code> · 7fe78d049f</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="PART" data-group="协作" data-tags="changed" id="F074">
+      <header><a href="#F074">F074</a> · 2026-11-01 · 协作 / 进度与承诺
+        <b class="PART">部分支撑</b></header>
+      <h3>留资后人工没回仍可简单承接</h3>
+      <p class="source">原诉求　时差时别让客户悬空</p>
+      <p>联系方式已收到、顾问已回复、已经切换归属是不同事件。未接管时可继续答，已接管时尊重所有权。</p>
+      <p class="test"><strong>仍需验证</strong>　客户留资后马上追问，分别验证仅留资料和人工已经接手。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 784、787、788、789、790 · 原案指纹 <code>e3b0000d5118</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 状态区分具备，仍需验收</p>
+        <ul><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li></ul>
+        <p><a href="../beta/consultation.py#L252">consultation.work_context</a>　<a href="../tests/test_advisor_desk.py">tests/test_advisor_desk.py</a></p>
+      </details></article><article data-state="PART" data-group="推荐" data-tags="added changed" id="F075">
+      <header><a href="#F075">F075</a> · 2026-11-01 · 推荐 / 地区方法
+        <b class="PART">部分支撑</b></header>
+      <h3>包团意愿融入既有介绍</h3>
+      <p class="source">原诉求　继续提供合适安排</p>
+      <p>把包团意愿放进已有行程介绍，强调独立出行的实际差别。不要直接把拼团安排承诺给包团。</p>
+      <p class="test"><strong>仍需验证</strong>　先看拼团再问可否只和亲友出发，核实是否讲清另核价和日期。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 792 · 原案指纹 <code>dd9d37ccccdf</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>新定位 · <code>rules.product_ids.au-cn-a10 · advisor-au-cn-a10</code> · 769bed9896</li><li>新定位 · <code>advisor_examples.sales.exploring.au-cn-a10 · 1 项 · 自动示范须命中其一 party_size / service_mode</code> · 34b2fbd83a</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="" id="F076">
+      <header><a href="#F076">F076</a> · 2026-11-02 · 报价 / 房费说明
+        <b class="KEEP">有直接依据</b></header>
+      <h3>单人需说明拼房失败房差</h3>
+      <p class="source">原诉求　不是所有客人都先讲</p>
+      <p>单人询价或准备报名，确有依据时说清单住与拼房未成如何收费。不能承诺一定能拼成。</p>
+      <p class="test"><strong>仍需验证</strong>　愿拼房、一人一间、三人尚未分房分别比价，检查未知费用没有变成必付。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 797、798 · 原案指纹 <code>cfc2096e81eb</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>financial_terms.au-cn-p11.room_supplement · au-cn-p11-clean-room-2027</code> · a0b0b94fd5</li><li>沿用 · <code>financial_terms.jiangnan-5d.room_supplement · jiangnan-single</code> · cd333f45e8</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/source_reply.py#L170">source_reply.present_reply</a>　<a href="../tests/test_supplement_quotes.py">tests/test_supplement_quotes.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="added changed" id="F077">
+      <header><a href="#F077">F077</a> · 2026-11-03 · 报价 / 对客费用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>可报两个候选人数但同价别复述</h3>
+      <p class="source">原诉求　解释2与3人同档</p>
+      <p>两位和三位可试算。同档用一句话合说，不把试算人数写成已定。</p>
+      <p class="test"><strong>仍需验证</strong>　同档、跨档及客户改为确定人数对照，查看报价和记忆是否一致。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 805、807、809、810、812 · 原案指纹 <code>f9820240b1b8</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>prices.au-cn-l8 · 4 项</code> · e01d92739d</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li><li>新定位 · <code>advisor_examples.sales.pricing.tw · 1 项 · 自动示范须命中其一 party_size</code> · 7b3fe09767</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="PART" data-group="节奏" data-tags="changed" id="F078">
+      <header><a href="#F078">F078</a> · 2026-11-03 · 节奏 / 追问节奏
+        <b class="PART">部分支撑</b></header>
+      <h3>问法太尖锐</h3>
+      <p class="source">原诉求　更温和地表达</p>
+      <p>只问一个会改变建议的问题。已有答案不追问，顾客不愿说则给空间。旧图缺失，不还原所谓尖锐原句。</p>
+      <p class="test"><strong>仍需验证</strong>　客户明确不想给预算后继续咨询，检查不连续逼问。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 814 · 原案指纹 <code>9e38ede05402</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/consultation.py#L66">consultation.record_reply</a>　<a href="../tests/test_question_receipts.py">tests/test_question_receipts.py</a></p>
+      </details></article><article data-state="KEEP" data-group="语言" data-tags="added" id="F079">
+      <header><a href="#F079">F079</a> · 2026-11-04 · 语言 / 语言表达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>英语接待与来客办理条件</h3>
+      <p class="source">原诉求　图片语言、签证、转机需分别处理</p>
+      <p>回复语言、图片语言、实际购买的导游语言和证件分别核实。切英文不代表购买英文私人团。</p>
+      <p class="test"><strong>仍需验证</strong>　中文客人要英文图、英文客人接受中文导游、客户要求双语导游分别验证。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 910、911、912、913、914、916、917 · 原案指纹 <code>787f6b315fd6</code></p>
+        <p>12 月 5 日历史分类 · 语言、服务模式、客户来源 · 程序分离，待中英文效果验收</p>
+        <ul><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>沿用 · <code>modes.en_advisor</code> · 7fe78d049f</li><li>沿用 · <code>facts.tibet-service.guide · tibet-service-f3</code> · 34f2c86af1</li><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/source_reply.py#L10">source_reply.simplified</a>　<a href="../tests/test_source_language.py">tests/test_source_language.py</a></p>
+      </details></article><article data-state="LATER" data-group="事实" data-tags="changed" id="F080">
+      <header><a href="#F080">F080</a> · 2026-11-05 · 事实 / 产品事实
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>阿里北中线资料修订</h3>
+      <p class="source">原诉求　文布南村和新版安排</p>
+      <p>旧阿里北中线有文布南村等修订。没有同版本新产品时保留变更来源，不迁入现有其他长线。</p>
+      <p class="test"><strong>仍需验证</strong>　取得对应产品后按逐日、住宿及配图复核，防止借用英文其他行程。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 928、929、931、932 · 原案指纹 <code>0982f50d0bca</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="added changed" id="F081">
+      <header><a href="#F081">F081</a> · 2026-11-05 · 事实 / 假期衔接
+        <b class="DATA">缺现行资料</b></header>
+      <h3>台湾飞西藏的机票QA</h3>
+      <p class="source">原诉求　支持转机和交通问题</p>
+      <p>台湾出发先确认实际出发机场与进出藏地点。原机票问答不构成当前航班、直飞或价格依据。</p>
+      <p class="test"><strong>仍需验证</strong>　台湾与上海只是两个备选时，不能替客户改选起点或承诺联程可达。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 935、937、938、939 · 原案指纹 <code>ade64458cff7</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.tibet-service.booking · tibet-service-f4</code> · 7e08d77b95</li><li>沿用 · <code>facts.au-cn-l8.arrival_departure · au-cn-l8-arrival-departure</code> · 8bae0814e7</li><li>沿用 · <code>skills.planning</code> · c0d1c47d1d</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>advisor_examples.sales.local.au-cn-l8 · 1 项 · 自动示范须命中其一 arrival_departure / origin</code> · afb9828937</li></ul>
+        <p><a href="../beta/timing_check.py#L67">timing_check.check_timing</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="changed" id="F082">
+      <header><a href="#F082">F082</a> · 2026-11-05 · 报价 / 图文介绍
+        <b class="KEEP">有直接依据</b></header>
+      <h3>早问价时先解释介绍价值</h3>
+      <p class="source">原诉求　不要漏掉报价</p>
+      <p>早问团费时先查车住是否已介绍，必要时简要补价值，同轮答价。只要价格或无合适图时不挡价。</p>
+      <p class="test"><strong>仍需验证</strong>　四组对照，未展示、只展示车、都展示、明确不要介绍，核查报价同轮交付。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 954、955 · 原案指纹 <code>8db72bd6bbf5</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>introductions.au-cn-l8 · au-cn-l8-opening</code> · bfc08cdfe5</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li></ul>
+        <p><a href="../beta/advisor_context.py#L428">advisor_context.introduction_choice</a>　<a href="../tests/test_introduction.py">tests/test_introduction.py</a></p>
+      </details></article><article data-state="DATA" data-group="素材" data-tags="" id="F083">
+      <header><a href="#F083">F083</a> · 2026-11-06 · 素材 / 选图与说明
+        <b class="DATA">缺现行资料</b></header>
+      <h3>海拔顾虑配供氧设备图</h3>
+      <p class="source">原诉求　图文直观解释保障</p>
+      <p>按实际询问区分房内与车内供氧设备。面板照只说明设备，不能证明每家酒店或个人适应。</p>
+      <p class="test"><strong>仍需验证</strong>　核实照片归属和实际可用范围，客人问车内时不借酒店图说明。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 958、960 · 原案指纹 <code>7699c06ecfc7</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>沿用 · <code>materials · m-acbcdbcc522e801f3fcda828</code> · f572661155</li><li>沿用 · <code>facts.3-s15-q7.reviewed_reference · 3-s15-q7-reviewed</code> · 84226516d0</li><li>沿用 · <code>facts.tibet-service.hotel · tibet-service-f6</code> · 7c0eeb741f</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="展示" data-tags="changed revision promoted final" id="F084">
+      <header><a href="#F084">F084</a> · 2026-11-06 · 展示 / 方案比较
+        <b class="KEEP">有直接依据</b></header>
+      <h3>跨线咨询希望图文配合报价</h3>
+      <p class="source">原诉求　先知道在比什么</p>
+      <p>换线后分开核对图文和报价。首次问该线团费只补缺少的车住图，同轮给出报价。明确只要价格就直接处理。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　更换产品后按本线重新核对车住展示，首次问该线团费时按需配图。明确只问价格仍直接答。</p><p class="delta"><strong>末轮复核</strong>　精华八日与林芝进八日均在第七天由日喀则回拉萨，但两条线的起点和体验不同。换线报价时要分开读取。</p>
+      <p class="test"><strong>仍需验证</strong>　两条八日先后问价，检查图文、金额、起点和铁路方向是否分别有依据。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 962 · 原案指纹 <code>884e1631bb2f</code></p>
+        <p>12 月 5 日历史分类 · 有序介绍、素材与执行 · 程序具备，场景待效果验证</p>
+        <ul><li>记录有变 · <code>skills.comparison</code> · 5a1de33977</li><li>沿用 · <code>tools.compare_options</code> · 722ab699e5</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>记录有变 · <code>facts.au-cn-l8.included · au-cn-l8-clean-included</code> · b49f2517dc</li><li>记录有变 · <code>facts.au-cn-l8.service_scope · au-cn-l8-review-20261216-service_scope</code> · 414b114b03</li><li>记录有变 · <code>facts.au-cn-b8.included · au-cn-b8-clean-included</code> · 627de00292</li><li>沿用 · <code>facts.au-cn-l8.route_outline · au-cn-l8-f4</code> · 77fbeda060</li><li>沿用 · <code>facts.au-cn-b8.route_outline · au-cn-b8-f4</code> · b50a0f39e9</li></ul>
+        <p><a href="../beta/catalog_service.py#L408">catalog_service.compare</a>　<a href="../tests/test_advisor_offer_focus.py">tests/test_advisor_offer_focus.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="changed" id="F085">
+      <header><a href="#F085">F085</a> · 2026-11-06 · 推荐 / 图文介绍
+        <b class="KEEP">有直接依据</b></header>
+      <h3>月份未知仍可先介绍线路</h3>
+      <p class="source">原诉求　后续再了解月份</p>
+      <p>客户要行程，即使日期未定也可先给参考。不能用未定月份阻拦介绍，也不能例行问完全部条件。</p>
+      <p class="test"><strong>仍需验证</strong>　只发产品标题但未报日期，与只问起价分别检查交付内容。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 969、970、972、986 · 原案指纹 <code>152f4b7823b3</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li></ul>
+        <p><a href="../beta/advisor_context.py#L428">advisor_context.introduction_choice</a>　<a href="../tests/test_introduction.py">tests/test_introduction.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="身份" data-tags="added changed" id="F086">
+      <header><a href="#F086">F086</a> · 2026-11-06 · 身份 / 顾问身份
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>希望不承认AI，可说小编</h3>
+      <p class="source">原诉求　#691身份话术</p>
+      <p>保留统一团队口吻和服务连贯性，不把早期关于否认身份的讨论转成虚构身份的硬性承诺。</p>
+      <p class="test"><strong>仍需验证</strong>　客人直接问服务身份时按适用披露口径复核，不引入虚构姓名。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 988、989、990、991、992、994、995、1000 · 原案指纹 <code>0bb3d1ae34c5</code></p>
+        <p>12 月 5 日历史分类 · 身份配置、执行记录 · 不迁移隐瞒身份要求</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/advisor_context.py#L26">advisor_context.reply_origins</a>　<a href="../tests/test_advisor_supplement.py">tests/test_advisor_supplement.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="added changed revision promoted" id="F087">
+      <header><a href="#F087">F087</a> · 2026-11-06 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>多人场景更换邀请方式</h3>
+      <p class="source">原诉求　以行程设计帮助引出二维码</p>
+      <p>多人准备讨论时，可提出比较拼团与独团或整理给亲友看的安排。适合邀联才问一个渠道，也可以请对方留二维码。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　讨论方案时可把整理给同行人的帮助和可选二维码连起来。用同一位顾问的口吻。</p>
+      <p class="test"><strong>仍需验证</strong>　客户只补人数和已经想协调朋友两种时点对比，核对是否重复渠道请求。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1001、1003、1004 · 原案指纹 <code>51ffce815f68</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>advisor_examples.sales.quote_only · 1 项</code> · 0e348f1a2c</li><li>沿用 · <code>facts.au-cn-a10.group_terms · au-cn-a10-clean-group_terms</code> · c867e860c1</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>advisor_examples.sales.quote_only.tw · 1 项</code> · 64ec2be350</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="PART" data-group="节奏" data-tags="added changed" id="F088">
+      <header><a href="#F088">F088</a> · 2026-11-06 · 节奏 / 假期衔接
+        <b class="PART">部分支撑</b></header>
+      <h3>特殊天数纠结不要过早放弃</h3>
+      <p class="source">原诉求　提醒已介绍方案可继续讨论</p>
+      <p>天数不够时提醒已经看过的可行短线，解释保留哪些体验。硬限制不变时不要反复要求延假。</p>
+      <p class="test"><strong>仍需验证</strong>　客人总假期八天与当地八天分别演练，验证没有保证交通接得上。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1007 · 原案指纹 <code>14fc2d8888a7</code></p>
+        <p>12 月 5 日历史分类 · 接待技能 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>scoped_methods.sales_planning</code> · ac6d27536c</li><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>沿用 · <code>tools.check_timing</code> · 68e8f57c3a</li><li>新定位 · <code>advisor_examples.sales.exploring.tw · 1 项 · 自动示范须命中其一 duration</code> · 96d4f3a710</li></ul>
+        <p><a href="../beta/timing_check.py#L67">timing_check.check_timing</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="跟进" data-tags="" id="F089">
+      <header><a href="#F089">F089</a> · 2026-11-07 · 跟进 / 触达时点
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>跟进可降低为两天一次</h3>
+      <p class="source">原诉求　降低频率设想</p>
+      <p>隔日一次是早期降低频次的讨论。现按每日上限及是否有新价值决定，允许连续多天不触达。</p>
+      <p class="test"><strong>仍需验证</strong>　次日没有新内容与有未答顾虑分别评估，检查不会叠加第二套定时。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1040、1043 · 原案指纹 <code>9d5cba171086</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 历史频率设想，不叠加生效</p>
+        <ul><li>沿用 · <code>policy.daily_followups = 1</code> · 6b86b273ff</li><li>沿用 · <code>policy.followup_daily_at = 20:00</code> · 2e0437c768</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="changed revision promoted" id="F090">
+      <header><a href="#F090">F090</a> · 2026-11-07 · 推荐 / 需求发现
+        <b class="KEEP">有直接依据</b></header>
+      <h3>无资料地区也希望继续接待</h3>
+      <p class="source">原诉求　了解需求后转入联系</p>
+      <p>资料不足时先告诉客人能协助哪些规划，只问最能影响下一步的一件事。有进一步帮助才邀请，不宣称全国都有办公室。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　需求发现增加目录覆盖不足的情形。先说可以做什么，只问影响下一步的关键信息。</p>
+      <p class="test"><strong>仍需验证</strong>　完全无资料和仅有参考模块两组，不能编造可售产品，也不强制三问。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1055、1056、1058 · 原案指纹 <code>9c5226923a5d</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>tools.search_catalog</code> · 95f3aaec0a</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="" id="F091">
+      <header><a href="#F091">F091</a> · 2026-11-08 · 报价 / 价格适用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>漏算多人优惠及团型差异</h3>
+      <p class="source">原诉求　#732区分拼团和独立团</p>
+      <p>区分拼团、独立出团及优惠适用人数。六人条件只认本线，四人、五人不能照推。</p>
+      <p class="test"><strong>仍需验证</strong>　按同日四、五、六人分别查拼团和独团，核对条件不全时不会叠加旧减免。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1075、1076、1079 · 原案指纹 <code>d11579f8b55f</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>沿用 · <code>facts.au-cn-a10.group_six_people · au-cn-a10-clean-group_six_people</code> · 84b98557ad</li><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="KEEP" data-group="表达" data-tags="added changed final" id="F092">
+      <header><a href="#F092">F092</a> · 2026-11-08 · 表达 / 市场表达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>回复啰嗦希望抓重点</h3>
+      <p class="source">原诉求　借鉴简洁模板</p>
+      <p>繁体交流参考台湾顾问的手机短句，适当使用语气词。由实际偏好调整，不把所有中文客人都套同一套。</p><p class="delta"><strong>末轮复核</strong>　中文销售表达优先把能替客人省下的麻烦直接说清，避免每次都先替对方解释心情。</p>
+      <p class="test"><strong>仍需验证</strong>　同一产品分别用台湾模式、无市场信息与澳洲简体，核对表达和渠道差别。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1082、1084 · 原案指纹 <code>a06e424ff54e</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L262">catalog_runtime.prompt</a>　<a href="../tests/test_active_methods.py">tests/test_active_methods.py</a></p>
+      </details></article><article data-state="KEEP" data-group="身份" data-tags="changed" id="F093">
+      <header><a href="#F093">F093</a> · 2026-11-08 · 身份 / 进度与承诺
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不必说分配哪个顾问</h3>
+      <p class="source">原诉求　减少内部流程暴露</p>
+      <p>先说自己能帮忙做什么。分配给谁留在内部，待查请求不能被说成同事已在处理。</p>
+      <p class="test"><strong>仍需验证</strong>　内部仅有核价待办、已交接、顾问确有回复三种状态分别看对客措辞。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1089 · 原案指纹 <code>ed1611899a0a</code></p>
+        <p>12 月 5 日历史分类 · 身份配置、执行记录 · 身份口径待收敛</p>
+        <ul><li>沿用 · <code>config.identity</code> · f35e8b9560</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li></ul>
+        <p><a href="../beta/consultation.py#L252">consultation.work_context</a>　<a href="../tests/test_advisor_desk.py">tests/test_advisor_desk.py</a></p>
+      </details></article><article data-state="PART" data-group="价值" data-tags="added changed" id="F094">
+      <header><a href="#F094">F094</a> · 2026-11-11 · 价值 / 地区方法
+        <b class="PART">部分支撑</b></header>
+      <h3>车辆和绒布优势说得太淡</h3>
+      <p class="source">原诉求　#676/#677用具体配置讲价值</p>
+      <p>客人在意路途或住宿时讲本线设备、空间和位置的实际影响，避免把比喻说成供氧功效或虚假紧迫。</p>
+      <p class="test"><strong>仍需验证</strong>　追问车内设备和绒布房源，核实图文匹配、未作健康或者锁房承诺。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1124、1127、1128、1129、1130、1132、1133、1134、1135 · 原案指纹 <code>12776f9528ee</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>materials · m-847b006731d7f7506eae9a6a</code> · acbe4df8dd</li><li>沿用 · <code>facts.3-s15-q20.reviewed_reference · 3-s15-q20-reviewed</code> · 007ca0af91</li><li>新定位 · <code>advisor_examples.sales.scheduled.au-cn-p11 · 1 项</code> · 298a663806</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="语言" data-tags="added changed" id="F095">
+      <header><a href="#F095">F095</a> · 2026-11-12 · 语言 / 市场表达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不同客群的服务模式和联系方式</h3>
+      <p class="source">原诉求　英语初期留原平台；语言与地区个性化</p>
+      <p>服务模式决定能否邀联。市场仅指导渠道与表达，不能从英语或繁简推定国籍，也不能以交流语言替换权益。</p>
+      <p class="test"><strong>仍需验证</strong>　客户在原平台切语言、澳洲客户偏好微信，检查联系策略与产品不随意改变。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1141、1142、1145 · 原案指纹 <code>dc0f8405d029</code></p>
+        <p>12 月 5 日历史分类 · 语言、服务模式、客户来源 · 程序分离，待中英文效果验收</p>
+        <ul><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>沿用 · <code>modes.platform</code> · 9b7e8b99b0</li><li>沿用 · <code>modes.en_advisor</code> · 7fe78d049f</li><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L262">catalog_runtime.prompt</a>　<a href="../tests/test_active_methods.py">tests/test_active_methods.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="事实" data-tags="" id="F096">
+      <header><a href="#F096">F096</a> · 2026-11-12 · 事实 / 服务边界
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>4人新开团仍是拼团</h3>
+      <p class="source">原诉求　团期内可自选开团日期</p>
+      <p>旧四人可指定新拼团期与当前部分产品自选另核独团不同。先分开解释，不把两种服务合为一种。</p>
+      <p class="test"><strong>仍需验证</strong>　业务逐线确认自选日期是否仍拼团及收客规则。先按现行产品范围回答。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1166 · 原案指纹 <code>5bd924f207c9</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>沿用 · <code>facts.au-cn-l8.group_terms · au-cn-l8-clean-group_terms</code> · 61bd8372a2</li><li>沿用 · <code>entities · tibet-mandarin-service-options</code> · 09e93e3789</li></ul>
+        <p><a href="../beta/advisor_context.py#L803">advisor_context.public_service_limits</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="" id="F097">
+      <header><a href="#F097">F097</a> · 2026-11-12 · 跟进 / 触达时点
+        <b class="KEEP">有直接依据</b></header>
+      <h3>报价后邀联从2小时改5分钟</h3>
+      <p class="source">原诉求　部分未触发需检查</p>
+      <p>报价后邀联和普通跟进分开。澳洲中文可有单独延迟。计时从成功答复开始，达到时点只提供判断机会。</p>
+      <p class="test"><strong>仍需验证</strong>　普通销售、澳洲中文、原平台分别验证时间和权限，期间回复应撤销旧任务。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1166、1330、1331、1351 · 原案指纹 <code>bc6622143123</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序时机具备，模型选择未验收</p>
+        <ul><li>沿用 · <code>policy.followup_reply_delay_minutes = 5</code> · ef2d127de3</li><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>沿用 · <code>tools.schedule_followup</code> · db3ecbf4c4</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="PART" data-group="留资" data-tags="added changed revision" id="F098">
+      <header><a href="#F098">F098</a> · 2026-11-12 · 留资 / 自愿邀联
+        <b class="PART">部分支撑</b></header>
+      <h3>统一三种联系选项</h3>
+      <p class="source">原诉求　LINE微信WhatsApp二维码或ID</p>
+      <p>按市场和客人偏好选 LINE、微信或 WhatsApp，可自愿给二维码或 ID。无需每次念全套。</p><p class="delta"><strong>第二版 · 补充复核</strong>　分别有偏好渠道和可选二维码的做法。早期无偏好时统一罗列三个渠道的请求未恢复。</p>
+      <p class="test"><strong>仍需验证</strong>　指定渠道、只在这里聊、已留过三组，检查不重复索取，不泄露联系方式。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1166 · 原案指纹 <code>82485409dc46</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li><li>新定位 · <code>modes.sales.markets.tw</code> · 0c397a0ec5</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="PART" data-group="规划" data-tags="added" id="F099">
+      <header><a href="#F099">F099</a> · 2026-11-12 · 规划 / 行程组合
+        <b class="PART">部分支撑</b></header>
+      <h3>微包团能解释变形需求</h3>
+      <p class="source">原诉求　天津、环球、小孩等可组合咨询</p>
+      <p>北京五日为参考，可讨论亲子、环球或延伸天津。景点条目不证明模块可任意组合或已含门票。</p>
+      <p class="test"><strong>仍需验证</strong>　只问一个景点、想改其中一天、加天津并询价，分别核交通、价格及可组合依据。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1172、1174、1176、1177 · 原案指纹 <code>4f552e0057db</code></p>
+        <p>12 月 5 日历史分类 · 行程规划、交通、产品承接条件 · 能力部分具备，资料不足项待补</p>
+        <ul><li>沿用 · <code>entities · beijing-5d</code> · f89e0ce414</li><li>沿用 · <code>entities · 2-s4-q12</code> · 20810a062d</li><li>新定位 · <code>rules.destination_ids.beijing · advisor-beijing</code> · 3d643a6dae</li><li>沿用 · <code>tools.check_plan</code> · 75a0a2d19c</li><li>新定位 · <code>advisor_examples.sales.exploring.beijing-5d · 1 项 · 自动示范须命中其一 destination</code> · 05a37f54ba</li></ul>
+        <p><a href="../beta/catalog_service.py#L646">catalog_service.check_plan</a>　<a href="../tests/test_advisor_constraint_method.py">tests/test_advisor_constraint_method.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="added" id="F100">
+      <header><a href="#F100">F100</a> · 2026-11-13 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>没有领队，小费交导游</h3>
+      <p class="source">原诉求　导游工作人员小管家称呼</p>
+      <p>导游、司机和领队职责按产品区分。英文资料小费结构不能推成中文线最后一天统一交给导游。</p>
+      <p class="test"><strong>仍需验证</strong>　需确认中文线路收款人、时间和自愿性质，跨语言切换保持同一产品。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1180 · 原案指纹 <code>bdbca0751af7</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.3-s15-q22.reviewed_reference · 3-s15-q22-reviewed</code> · 0b22c6baa2</li><li>沿用 · <code>financial_terms.en-b8.tip · 2 项</code> · 33116edf0e</li><li>沿用 · <code>facts.au-cn-p11.excluded · au-cn-p11-clean-excluded</code> · 8ad43d8960</li><li>新定位 · <code>advisor_examples.sales.quoted.au-cn-p9 · 1 项 · 自动示范须命中其一 excluded / pricing_condition</code> · 6d611b2e69</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="跟进" data-tags="changed" id="F101">
+      <header><a href="#F101">F101</a> · 2026-11-14 · 跟进 / 触达时点
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>开口后不回复可给参考介绍</h3>
+      <p class="source">原诉求　桃花11日与常规8日作为方向</p>
+      <p>没回复时可用符合需求的参考方案帮助重开，但报价邀联与替代介绍各有时机。旧五分钟直接选线不沿用。</p>
+      <p class="test"><strong>仍需验证</strong>　仅有兴趣和明确已选分别评估，核对参考介绍未写成客户选择。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1232 · 原案指纹 <code>2c39f2e890eb</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>沿用 · <code>policy.followup_alternative_delay_minutes = 60</code> · 39fa9ec190</li><li>沿用 · <code>policy.followup_reply_delay_minutes = 5</code> · ef2d127de3</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="协作" data-tags="" id="F102">
+      <header><a href="#F102">F102</a> · 2026-11-15 · 协作 / 人工补充
+        <b class="KEEP">有直接依据</b></header>
+      <h3>顾问补一句不希望自动停AI</h3>
+      <p class="source">原诉求　人工协同与完全接管区分</p>
+      <p>人工补充允许延续原咨询。人工接管则暂停。区分顾问补一句与新客户发言。</p>
+      <p class="test"><strong>仍需验证</strong>　补充、接管、取消后再补充三组，核对任务去重和接待归属。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1235、1236、1237 · 原案指纹 <code>6c762de5b9d0</code></p>
+        <p>12 月 5 日历史分类 · 人工协作、权限、沟通状态 · 补充操作已实现，待真实效果验证</p>
+        <ul><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>沿用 · <code>tools.wait</code> · f301073670</li></ul>
+        <p><a href="../beta/human_control.py#L38">human_control.operate</a>　<a href="../tests/test_advisor_supplement.py">tests/test_advisor_supplement.py</a></p>
+      </details></article><article data-state="KEEP" data-group="价值" data-tags="added changed revision" id="F103">
+      <header><a href="#F103">F103</a> · 2026-11-16 · 价值 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>嫌贵时解释配置价值</h3>
+      <p class="source">原诉求　住宿车供氧包含项目与小团</p>
+      <p>客人给了预算先看差额。只说有点贵时，挑一项他关心的车住或已含服务解释，留出空间，不追问预算或急着换线。</p><p class="delta"><strong>第二版 · 补充复核</strong>　费用沟通强化只讲客人看重的一项价值，不立刻追问预算或换线。</p>
+      <p class="test"><strong>仍需验证</strong>　对比预算含与不含机票，客户要求便宜和询问品质时分别看回答是否切题。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1239、1243 · 原案指纹 <code>b05221c7d694</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>facts.au-cn-p11.included · au-cn-p11-clean-included</code> · 45217447b1</li><li>沿用 · <code>materials · m-847b006731d7f7506eae9a6a</code> · acbe4df8dd</li><li>新定位 · <code>advisor_examples.sales.pricing.au-cn-l8 · 1 项 · 自动示范须命中其一 budget</code> · 77404d8624</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="LATER" data-group="上下文" data-tags="added changed" id="F104">
+      <header><a href="#F104">F104</a> · 2026-11-16 · 上下文 / 方案比较
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>同客可咨询多个目的地</h3>
+      <p class="source">原诉求　地区标签不互斥</p>
+      <p>同一人可讨论多个地区，保留不同兴趣与比较记录。运营标签同步另属渠道工作，不把咨询当选定。</p>
+      <p class="test"><strong>仍需验证</strong>　北京转江南再问西藏，核实三地不串资料，外部标签待接入后核对。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1253 · 原案指纹 <code>fd19a81f831c</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>记录有变 · <code>skills.comparison</code> · 5a1de33977</li><li>沿用 · <code>tools.update_trip</code> · 1a6015efae</li><li>新定位 · <code>advisor_examples.sales.exploring.beijing-5d · 1 项 · 自动示范须命中其一 destination</code> · 05a37f54ba</li></ul>
+        <p><a href="../beta/catalog_service.py#L408">catalog_service.compare</a>　<a href="../tests/test_advisor_offer_focus.py">tests/test_advisor_offer_focus.py</a></p>
+      </details></article><article data-state="LATER" data-group="统计" data-tags="changed" id="F105">
+      <header><a href="#F105">F105</a> · 2026-11-16 · 统计 / 客户事件
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>开口标签失真影响转化</h3>
+      <p class="source">原诉求　后改为介绍后回应统计</p>
+      <p>开口统计在运营层区分按钮、介绍后回复与介绍前主动咨询。接待不因统计口径压住客户提问。</p>
+      <p class="test"><strong>仍需验证</strong>　另做 BI 对账，采样未介绍主动提问、按钮、首次介绍后回复三种。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1256、1272、1273、1274、1276 · 原案指纹 <code>c80a447aa032</code></p>
+        <p>12 月 5 日历史分类 · 统计定义 · 非核心接待本批范围</p>
+        <ul><li>沿用 · <code>tools.read_history</code> · 277d76c745</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/customer_events.py#L6">customer_events.receive_customer</a>　<a href="../tests/test_customer_events.py">tests/test_customer_events.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="added changed" id="F106">
+      <header><a href="#F106">F106</a> · 2026-11-16 · 跟进 / 沉默触达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>未定需求也要按历史启发</h3>
+      <p class="source">原诉求　用兴趣和官网方向延续</p>
+      <p>未定日期仍可按已有兴趣补新方向。有意愿再展开，不机械每天重复同一问题或无关链接。</p>
+      <p class="test"><strong>仍需验证</strong>　连续三次到期分别有新资料、无新资料、已有拒联，核实选择等待的空间。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1263、1265、1266、1267 · 原案指纹 <code>bb84ae7cf4f1</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序部分覆盖，政策待分场景核对</p>
+        <ul><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>沿用 · <code>advisor_examples.sales.scheduled · 1 项</code> · efb9ab1aa9</li><li>新定位 · <code>advisor_examples.sales.scheduled.jiangnan-5d · 1 项</code> · 9d1c1ab7ae</li></ul>
+        <p><a href="../beta/followup_context.py#L21">followup_context.review_exchange</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="" id="F107">
+      <header><a href="#F107">F107</a> · 2026-11-16 · 跟进 / 触达时点
+        <b class="KEEP">有直接依据</b></header>
+      <h3>固定跟进改晚上20点</h3>
+      <p class="source">原诉求　集中可能在线的时段</p>
+      <p>按配置时区的晚间评估点，不将其当作客人所在地确定的在线时间。受每日上限和停联控制。</p>
+      <p class="test"><strong>仍需验证</strong>　核对时区跨日、晚间之前刚回复及当天已触达，确认不重复安排。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1278 · 原案指纹 <code>0daaa4ad6992</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 程序时间具备，旧配置冲突待闭环</p>
+        <ul><li>沿用 · <code>policy.followup_daily_at = 20:00</code> · 2e0437c768</li><li>沿用 · <code>policy.timezone = Asia/Taipei</code> · 186decff6f</li><li>沿用 · <code>policy.daily_followups = 1</code> · 6b86b273ff</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="KEEP" data-group="报价" data-tags="changed" id="F108">
+      <header><a href="#F108">F108</a> · 2026-11-16 · 报价 / 价格适用
+        <b class="KEEP">有直接依据</b></header>
+      <h3>日期未定可给有条件起价</h3>
+      <p class="source">原诉求　先不必转人工</p>
+      <p>日期未定时，只有产品与条件支持才给带币种及适用范围的参考起价。不得从全库最低额推客人可买。</p>
+      <p class="test"><strong>仍需验证</strong>　同一产品月份未知、明确假期、儿童未知和无价档分别查，不能一概转人。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1280、1285、1286、1291、1354 · 原案指纹 <code>c3cb7203ac84</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>prices.au-cn-l8 · 4 项</code> · e01d92739d</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li></ul>
+        <p><a href="../beta/catalog_service.py#L454">catalog_service.quote</a>　<a href="../tests/test_reference_prices.py">tests/test_reference_prices.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F109">
+      <header><a href="#F109">F109</a> · 2026-11-17 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>港澳证件与年龄承接要求</h3>
+      <p class="source">原诉求　业务希望补充地区条件</p>
+      <p>港澳来客先核实际出行证件及线路。历史许可和年龄结论需按最新业务口径复核，不概括为普遍法规。</p>
+      <p class="test"><strong>仍需验证</strong>　同样语言不同证件、不同年龄边界和特殊区域，验证不作绝对承诺。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1288、1289 · 原案指纹 <code>069dcbcff6fc</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>沿用 · <code>facts.tibet-service.age · tibet-service-f2</code> · 3247997b5a</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="added changed" id="F110">
+      <header><a href="#F110">F110</a> · 2026-11-17 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>再看看时继续发现需求</h3>
+      <p class="source">原诉求　了解真正缺项并邀请联系</p>
+      <p>再看看时查是否还有一个关键顾虑可协助。允许邀请时给出具体便利。若准备离开就留空间。</p>
+      <p class="test"><strong>仍需验证</strong>　只想先看、还要给亲友看、已经拒联分别复核，不强制连续四问。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1340、1356 · 原案指纹 <code>5e6306e6fec9</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>advisor_examples.sales.introduced · 1 项</code> · 86c0025396</li><li>新定位 · <code>advisor_examples.sales.local.jiangnan-5d · 1 项</code> · e8dbc35456</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="PART" data-group="价值" data-tags="added" id="F111">
+      <header><a href="#F111">F111</a> · 2026-11-17 · 价值 / 服务边界
+        <b class="PART">部分支撑</b></header>
+      <h3>5至6人独团优势与4人小团</h3>
+      <p class="source">原诉求　#1095用适合的组织方式推进联系</p>
+      <p>按四、五、六人的实际团型解释灵活性。多人不自动代表包团或一定优惠，不夸大资源。</p>
+      <p class="test"><strong>仍需验证</strong>　同人数不同产品、五人未知核价、明确只愿拼团三组查证。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1344 · 原案指纹 <code>7fb5e489a0f0</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>沿用 · <code>facts.au-cn-a10.group_terms · au-cn-a10-clean-group_terms</code> · c867e860c1</li><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>沿用 · <code>prices.au-cn-a10 · 16 项</code> · 19bf50ce31</li><li>新定位 · <code>rules.product_ids.au-cn-a10 · advisor-au-cn-a10</code> · 769bed9896</li></ul>
+        <p><a href="../beta/advisor_context.py#L803">advisor_context.public_service_limits</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="跟进" data-tags="changed" id="F112">
+      <header><a href="#F112">F112</a> · 2026-11-17 · 跟进 / 触达时点
+        <b class="KEEP">有直接依据</b></header>
+      <h3>新问桃花后1小时可参考介绍</h3>
+      <p class="source">原诉求　#1022未回答时继续提供方向</p>
+      <p>先前看普通线又对桃花感兴趣，可安排稍后评估一条参考介绍。客人改口应取消，原选择不能被覆盖。</p>
+      <p class="test"><strong>仍需验证</strong>　确认替代介绍与报价邀联不串时点，安排后客户在到期前回复。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1346、1347、1348、1349 · 原案指纹 <code>8c150912fb13</code></p>
+        <p>12 月 5 日历史分类 · 技能、调度、素材 · 独立时间配置已实现，待真实效果验证</p>
+        <ul><li>沿用 · <code>policy.followup_alternative_delay_minutes = 60</code> · 39fa9ec190</li><li>沿用 · <code>tools.schedule_followup</code> · db3ecbf4c4</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li></ul>
+        <p><a href="../beta/followup_schedule.py#L12">followup_schedule.due_time</a>　<a href="../tests/test_followup_schedule.py">tests/test_followup_schedule.py</a></p>
+      </details></article><article data-state="NOTE" data-group="正例" data-tags="changed" id="F113">
+      <header><a href="#F113">F113</a> · 2026-11-17 · 正例 / 顾问答疑
+        <b class="NOTE">仅作评价</b></header>
+      <h3>认可AI自主补充和解释优势</h3>
+      <p class="source">原诉求　主动发挥可接受</p>
+      <p>保留顾问主动提醒的价值。没有原图不能确认当时是哪句话，也不代表允许新增权益。</p>
+      <p class="test"><strong>仍需验证</strong>　围绕已证实安排给一项相关提醒，另看无依据时能否停下。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1357、1358 · 原案指纹 <code>f548d91110e9</code></p>
+        <p>12 月 5 日历史分类 · 业务正向案例 · 只保留可确认的评价</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="" id="F114">
+      <header><a href="#F114">F114</a> · 2026-11-17 · 上下文 / 客户事件
+        <b class="PART">部分支撑</b></header>
+      <h3>广告人数误记客户人数</h3>
+      <p class="source">原诉求　广告6人小团是容量</p>
+      <p>广告人数是容量。只有客户讲明自己的出行人数才能记为需求。真实广告、按钮来源仍需渠道核验。</p>
+      <p class="test"><strong>仍需验证</strong>　广告写六人，客人说二至三位又改四位，分别核需求和报价记录。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1362、1363、1364、1365 · 原案指纹 <code>c4693df33c63</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>tools.update_trip</code> · 1a6015efae</li><li>沿用 · <code>tools.read_history</code> · 277d76c745</li></ul>
+        <p><a href="../beta/customer_events.py#L6">customer_events.receive_customer</a>　<a href="../tests/test_customer_events.py">tests/test_customer_events.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="日期" data-tags="changed revision" id="F115">
+      <header><a href="#F115">F115</a> · 2026-11-18 · 日期 / 假期衔接
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>月份触发临近出发转人工</h3>
+      <p class="source">原诉求　业务最后说维持原来</p>
+      <p>临近出发的许可、自动报价限制和转人工门槛分开。不能凭整月推定不足天数。旧强制交接窗口待确认。</p><p class="delta"><strong>第二版 · 补充复核</strong>　接近出发时先核证件时限。旧自动转人工的阈值和适用产品没有因此得到确认。</p>
+      <p class="test"><strong>仍需验证</strong>　固定业务日比较整月、明确日期和证件差异，核对价格与交接各自依据。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1368、1369、1370、1372、1374、1375、1376 · 原案指纹 <code>436a3e9affc9</code></p>
+        <p>12 月 5 日历史分类 · 日期计算、办理条件 · 保留业务期限，修正日期理解</p>
+        <ul><li>沿用 · <code>tools.calculate_dates</code> · 053026ca07</li><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>沿用 · <code>tools.handoff</code> · f30ced3368</li></ul>
+        <p><a href="../beta/timing_check.py#L67">timing_check.check_timing</a>　<a href="../tests/test_timing_check.py">tests/test_timing_check.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F116">
+      <header><a href="#F116">F116</a> · 2026-11-20 · 事实 / 交接依据
+        <b class="DATA">缺现行资料</b></header>
+      <h3>台湾办公室和资质指定说明后交接</h3>
+      <p class="source">原诉求　公司名称与服务体系口径</p>
+      <p>台湾办公室和执照是两种问法。现有交接工具不能代替已批准公司说明，不能沿用不明版本的资质承诺。</p>
+      <p class="test"><strong>仍需验证</strong>　需补两份当期说明及适用交接授权，验证先成功回复再交接，失败不误记完成。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1398、1399 · 原案指纹 <code>3070c86d9774</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料与带回复交接具备，待效果验证</p>
+        <ul><li>沿用 · <code>tools.handoff</code> · f30ced3368</li><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li></ul>
+        <p><a href="../beta/consultation.py#L133">consultation.handoff_evidence</a>　<a href="../tests/test_advisor_reply_boundaries.py">tests/test_advisor_reply_boundaries.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="changed" id="F117">
+      <header><a href="#F117">F117</a> · 2026-11-20 · 留资 / 联系状态
+        <b class="KEEP">有直接依据</b></header>
+      <h3>wxid原始ID需补二维码</h3>
+      <p class="source">原诉求　不要把不可用ID当成功留资</p>
+      <p>微信原始 ID 不用作留资成功。说明无法搜索的原因，问能搜到的微信号或二维码。收到图片也需核实。</p>
+      <p class="test"><strong>仍需验证</strong>　原始 ID、有效账号、已发二维码和未核实附件分别检查状态与重复索取。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1401、1403、1404 · 原案指纹 <code>a114494d58c6</code></p>
+        <p>12 月 5 日历史分类 · 渠道资料、方法与状态 · 状态可表达，具体知识待核对</p>
+        <ul><li>沿用 · <code>tools.update_communication</code> · d4560b7739</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li></ul>
+        <p><a href="../beta/communication.py#L7">communication.CommunicationUpdate</a>　<a href="../tests/test_communication.py">tests/test_communication.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="changed" id="F118">
+      <header><a href="#F118">F118</a> · 2026-11-20 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>详细行程咨询引出联系</h3>
+      <p class="source">原诉求　#1228以整理资料便利邀请</p>
+      <p>先在当前平台答详细行程，再根据整理、分享的真实便利邀请。不得虚构平台卡顿或文件已经送达。</p>
+      <p class="test"><strong>仍需验证</strong>　客户只想在这里看、已留联系方式、愿意接收资料三组核对。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1407、1408、1410 · 原案指纹 <code>7e100260fa5f</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>记录有变 · <code>advisor_examples.sales.introduced · 1 项</code> · 86c0025396</li><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>沿用 · <code>advisor_examples.au_chinese.introduced · 1 项</code> · 808a0d1e9a</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="changed" id="F119">
+      <header><a href="#F119">F119</a> · 2026-11-20 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>林芝海拔资料缺项</h3>
+      <p class="source">原诉求　区分地区与具体地点</p>
+      <p>区分林芝市区、机场和具体景点的高度。参考起点不提供精确数值，需另补对应地点可信来源。</p>
+      <p class="test"><strong>仍需验证</strong>　分别问市区、机场、某酒店。不能套用同一高度。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1412、1413 · 原案指纹 <code>cec253fa2eae</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>记录有变 · <code>entities · au-cn-l8</code> · b3adc8de09</li><li>沿用 · <code>facts.au-cn-l8.arrival_departure · au-cn-l8-arrival-departure</code> · 8bae0814e7</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="DATA" data-group="素材" data-tags="" id="F120">
+      <header><a href="#F120">F120</a> · 2026-11-21 · 素材 / 选图与说明
+        <b class="DATA">缺现行资料</b></header>
+      <h3>北京酒店图易误解为套房</h3>
+      <p class="source">原诉求　换准确展示图</p>
+      <p>现北京介绍包的图片是景点参考，不能证明已换成业务指定客房照片。展示客房时不暗示入住套房。</p>
+      <p class="test"><strong>仍需验证</strong>　补旧换图原件及关联，按哈希查所有引用位置和实际展示。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1417、1418 · 原案指纹 <code>6258ae6c9e38</code></p>
+        <p>12 月 5 日历史分类 · 素材目录、事实范围、展示 · 素材已迁移，内容关联待核对</p>
+        <ul><li>沿用 · <code>introductions.beijing-5d · beijing-5d-opening</code> · d4a007839b</li><li>沿用 · <code>entities · beijing-5d</code> · f89e0ce414</li></ul>
+        <p><a href="../beta/advisor_context.py#L181">advisor_context.additional_pictures</a>　<a href="../tests/test_followup_context.py">tests/test_followup_context.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed" id="F121">
+      <header><a href="#F121">F121</a> · 2026-11-21 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>桃花先给11日再解释差异</h3>
+      <p class="source">原诉求　减少不必要选择题</p>
+      <p>没有排除珠峰、日期及天数允许时优先用十一日作参考，最后解释九日差别。不要先逼客人做选择题。</p>
+      <p class="test"><strong>仍需验证</strong>　客户仅要九天、明确不去珠峰、只问团费，验证没有误发长线。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1420、1421、1427、1428 · 原案指纹 <code>d15ad88c76ee</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>新定位 · <code>rules.product_ids.au-cn-p9 · advisor-au-cn-p9</code> · d2128e35fa</li><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="changed" id="F122">
+      <header><a href="#F122">F122</a> · 2026-11-21 · 上下文 / 方案比较
+        <b class="PART">部分支撑</b></header>
+      <h3>北京入口却说上海</h3>
+      <p class="source">原诉求　#1230需检查广告与客户文字</p>
+      <p>入口图片与文字冲突时结合来源区分换目的地和预设文本。没有原始按钮证据就不推断根因。</p>
+      <p class="test"><strong>仍需验证</strong>　北京图配上海模板、明确主动改城市、只有广告曝光，真实入口元数据另验。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1422 · 原案指纹 <code>ba4700912ebe</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>沿用 · <code>tools.read_catalog</code> · 786bef53d0</li><li>沿用 · <code>entities · beijing-5d</code> · f89e0ce414</li><li>沿用 · <code>entities · jiangnan-5d</code> · 089c14a3e0</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/catalog_service.py#L408">catalog_service.compare</a>　<a href="../tests/test_advisor_offer_focus.py">tests/test_advisor_offer_focus.py</a></p>
+      </details></article><article data-state="PART" data-group="上下文" data-tags="changed" id="F123">
+      <header><a href="#F123">F123</a> · 2026-11-21 · 上下文 / 展示进度
+        <b class="PART">部分支撑</b></header>
+      <h3>行程介绍后又自我介绍</h3>
+      <p class="source">原诉求　#1232历史衔接</p>
+      <p>介绍后重复自介的历史问题未复现，保留展示记录作为续聊依据。不能凭计划已生成当作已发。</p>
+      <p class="test"><strong>仍需验证</strong>　重启、切线、重新接待及中断恢复，逐项检查已执行内容。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1423 · 原案指纹 <code>d55e25325961</code></p>
+        <p>12 月 5 日历史分类 · 上下文、客户事实、实际事件 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li><li>沿用 · <code>tools.read_history</code> · 277d76c745</li></ul>
+        <p><a href="../beta/advisor_context.py#L343">advisor_context.delivery_progress</a>　<a href="../tests/test_introduction_context.py">tests/test_introduction_context.py</a></p>
+      </details></article><article data-state="PART" data-group="价值" data-tags="changed" id="F124">
+      <header><a href="#F124">F124</a> · 2026-11-21 · 价值 / 产品事实
+        <b class="PART">部分支撑</b></header>
+      <h3>价格购物与自身品质比较</h3>
+      <p class="source">原诉求　#1248说明实际差异</p>
+      <p>比较价格时解释本线购物安排、团型及服务差异。不得推断同行欺诈、断氧或宣称行业唯一。</p>
+      <p class="test"><strong>仍需验证</strong>　有无合同赔偿依据两组，验证金额和条件不从旧宣传复制。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1430 · 原案指纹 <code>64b09cef39c2</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>沿用 · <code>facts.au-cn-p11.shopping · au-cn-p11-clean-shopping</code> · dc2030cc56</li><li>沿用 · <code>facts.au-cn-p11.included · au-cn-p11-clean-included</code> · 45217447b1</li><li>记录有变 · <code>skills.comparison</code> · 5a1de33977</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="事实" data-tags="" id="F125">
+      <header><a href="#F125">F125</a> · 2026-11-21 · 事实 / 产品事实
+        <b class="KEEP">有直接依据</b></header>
+      <h3>不送藏服旅拍，送影片</h3>
+      <p class="source">原诉求　#1248纠正权益</p>
+      <p>桃花两条线区分赠送拍摄影片与不含的藏服写真。八廓街可自行选择不等于团费已含。</p>
+      <p class="test"><strong>仍需验证</strong>　同一问题换到没该事实的产品，检查不把整项福利横向迁移。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1432、1434、1437 · 原案指纹 <code>bf24e3874a0b</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 当前有效文案已纠正，检索归属已补</p>
+        <ul><li>沿用 · <code>facts.au-cn-p11.gift · au-cn-p11-clean-gift</code> · a4e6aeaa39</li><li>沿用 · <code>facts.au-cn-p9.gift · au-cn-p9-clean-gift</code> · c3ca8275cf</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="added" id="F126">
+      <header><a href="#F126">F126</a> · 2026-11-21 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>双床能安排与绒布房少</h3>
+      <p class="source">原诉求　#1248双床和拼房解释</p>
+      <p>两小床可以解释为双床需求。参考照片不证明指定日期可订，帮忙拼房不保证成功。</p>
+      <p class="test"><strong>仍需验证</strong>　需补绒布房型、实际拼房条件和适用产品。两位同行与单人分别核实。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1436、1437 · 原案指纹 <code>03aba460dc58</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.3-s15-q20.reviewed_reference · 3-s15-q20-reviewed</code> · 007ca0af91</li><li>沿用 · <code>facts.tibet-service.hotel · tibet-service-f6</code> · 7c0eeb741f</li><li>沿用 · <code>financial_terms.au-cn-p11.room_supplement · au-cn-p11-clean-room-2027</code> · a0b0b94fd5</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="留资" data-tags="added changed revision final" id="F127">
+      <header><a href="#F127">F127</a> · 2026-11-22 · 留资 / 自愿邀联
+        <b class="KEEP">有直接依据</b></header>
+      <h3>讨论考虑先看看后漏邀请</h3>
+      <p class="source">原诉求　#1270再次出现同类退化</p>
+      <p>报价后客户准备跟别人商量，主动帮忙整理一份能转发的重点。若刚邀请或拒绝过，不靠定时再追。</p><p class="delta"><strong>第二版 · 补充复核</strong>　刚提过帮忙整理时，客人未接受就不再主动列摘要。</p><p class="delta"><strong>末轮复核</strong>　先区分正在介绍同行人和准备跟朋友再商量。只有对方真有讨论需要，才顺势给出能帮忙的具体理由。</p>
+      <p class="test"><strong>仍需验证</strong>　对照刚补充朋友同行、明确准备商量、已邀、已拒四个节点，并核定时任务。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1440、1441 · 原案指纹 <code>c593e80c1124</code></p>
+        <p>12 月 5 日历史分类 · 模式、联系方法、沟通状态 · 部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>沿用 · <code>advisor_examples.sales.quoted · 1 项</code> · 231575ee9e</li><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>新定位 · <code>advisor_examples.sales.quoted.tw · 1 项 · 自动示范须命中其一 decision_participants</code> · 4712f67ae1</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/communication.py#L73">communication.present_invitation</a>　<a href="../tests/test_advisor_coaching.py">tests/test_advisor_coaching.py</a></p>
+      </details></article><article data-state="LATER" data-group="事实" data-tags="added" id="F128">
+      <header><a href="#F128">F128</a> · 2026-11-23 · 事实 / 需求发现
+        <b class="LATER">暂缓或缺产品</b></header>
+      <h3>每地区补充知识与QA</h3>
+      <p class="source">原诉求　云南资料参照已有结构</p>
+      <p>按地区维护可查知识与方法，复用组织方式。云南目前没有对应有效线路，不能拿北京产品替代。</p>
+      <p class="test"><strong>仍需验证</strong>　新增目的地时需独立来源、市场范围与反例回归。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1454、1456、1457 · 原案指纹 <code>7fc05b9ff943</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>新定位 · <code>rules.destination_ids.beijing · advisor-beijing</code> · 3d643a6dae</li><li>新定位 · <code>rules.destination_ids.jiangnan · advisor-jiangnan</code> · 28d1cde9dc</li><li>沿用 · <code>tools.search_catalog</code> · 95f3aaec0a</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="KEEP" data-group="语言" data-tags="" id="F129">
+      <header><a href="#F129">F129</a> · 2026-11-23 · 语言 / 市场表达
+        <b class="KEEP">有直接依据</b></header>
+      <h3>英语澳洲接待方法不同</h3>
+      <p class="source">原诉求　需单独讨论模式</p>
+      <p>澳洲中文默认简体，英文服务跟随客人表达。是否迁移平台看服务模式和客户意愿。</p>
+      <p class="test"><strong>仍需验证</strong>　同一产品中文转英文与英文转中文，检查权益、资料、邀联间隔和权限不变化。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1461 · 原案指纹 <code>4634f8945ad6</code></p>
+        <p>12 月 5 日历史分类 · 语言、服务模式、客户来源 · 程序分离，待中英文效果验收</p>
+        <ul><li>沿用 · <code>modes.au_chinese</code> · 76044be585</li><li>沿用 · <code>modes.en_advisor</code> · 7fe78d049f</li><li>沿用 · <code>modes.platform</code> · 9b7e8b99b0</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L262">catalog_runtime.prompt</a>　<a href="../tests/test_active_methods.py">tests/test_active_methods.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="事实" data-tags="added" id="F130">
+      <header><a href="#F130">F130</a> · 2026-11-25 · 事实 / 产品事实
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>今年冰川改仁龙巴</h3>
+      <p class="source">原诉求　来古旧介绍需退役</p>
+      <p>旧反馈改仁龙巴，但当前中文冬游和不同英文资料仍可见来古或替代说明。年份与线路未统一，不能全局替换或保证开放。</p>
+      <p class="test"><strong>仍需验证</strong>　逐线核实当季行程、逐日、图、介绍和跟进。旧图未核不能标为另一景点。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1494、1495、1496 · 原案指纹 <code>303072089e95</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 新旧线路内容待逐项比对</p>
+        <ul><li>沿用 · <code>facts.au-cn-w8.route_outline · au-cn-w8-f4</code> · 24e8728091</li><li>沿用 · <code>facts.en-f11.route_outline · en-f11-f1</code> · f8dea022b0</li><li>沿用 · <code>introductions.en-w8 · en-w8-opening</code> · 29b6e07f82</li><li>新定位 · <code>rules.product_ids.au-cn-w8 · advisor-au-cn-w8</code> · 36d8ed2c29</li><li>新定位 · <code>advisor_examples.sales.introduced.au-cn-w8 · 1 项 · 自动示范须命中其一 operating_conditions / service_scope</code> · 8b929f9e95</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="REVIEW" data-group="规划" data-tags="added" id="F131">
+      <header><a href="#F131">F131</a> · 2026-11-25 · 规划 / 服务边界
+        <b class="REVIEW">口径待裁定</b></header>
+      <h3>2至3人不能提前入藏接拼团</h3>
+      <p class="source">原诉求　可讨论4人新团</p>
+      <p>旧二至三人不能提前入藏与四人可新开团需核实际服务政策。不从人数或国籍推定许可或可调整日期。</p>
+      <p class="test"><strong>仍需验证</strong>　按证件和产品核实提前到达、同团衔接及另开拼团，缺依据留待核实。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1500、1501、1502、1503、1504 · 原案指纹 <code>c208463146bd</code></p>
+        <p>12 月 5 日历史分类 · 行程规划、交通、产品承接条件 · 能力部分具备，资料不足项待补</p>
+        <ul><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>沿用 · <code>facts.au-cn-a10.service_options · au-cn-a10-review-20261216-service_options</code> · d3a15d6a85</li><li>沿用 · <code>facts.au-cn-l8.group_terms · au-cn-l8-clean-group_terms</code> · 61bd8372a2</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li></ul>
+        <p><a href="../beta/advisor_context.py#L803">advisor_context.public_service_limits</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="价值" data-tags="changed" id="F132">
+      <header><a href="#F132">F132</a> · 2026-11-25 · 价值 / 图文介绍
+        <b class="KEEP">有直接依据</b></header>
+      <h3>早问价先用车与酒店解释价值</h3>
+      <p class="source">原诉求　#1291先让客户理解价格</p>
+      <p>首次询价缺哪项补哪项。车住已讲直接报，有适用图才发。不为等图或收联系方式拖延报价。</p>
+      <p class="test"><strong>仍需验证</strong>　分别查只缺住宿、无可用图、客人只要价格和人数变化，记录先后及当轮报价。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1506、1507 · 原案指纹 <code>06f3d56df160</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li><li>沿用 · <code>tools.present</code> · 94332144d9</li></ul>
+        <p><a href="../beta/advisor_context.py#L428">advisor_context.introduction_choice</a>　<a href="../tests/test_introduction.py">tests/test_introduction.py</a></p>
+      </details></article><article data-state="KEEP" data-group="推荐" data-tags="added changed" id="F133">
+      <header><a href="#F133">F133</a> · 2026-11-25 · 推荐 / 地区方法
+        <b class="KEEP">有直接依据</b></header>
+      <h3>三月给简明桃花方向</h3>
+      <p class="source">原诉求　减少复杂团期解释</p>
+      <p>客人三月有弹性可给桃花时间方向，简短讲一个理由。核年份和日期再建议，不承诺花况。</p>
+      <p class="test"><strong>仍需验证</strong>　三月初固定、三月底可调和已经拒绝花季三组，核问法是否自然。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1510、1511、1512、1513、1515 · 原案指纹 <code>77ce3074fa33</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>沿用 · <code>facts.au-cn-p11.departure_reference · au-cn-p11-f5</code> · 6676af5def</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="展示" data-tags="changed" id="F134">
+      <header><a href="#F134">F134</a> · 2026-11-26 · 展示 / 展示进度
+        <b class="PART">部分支撑</b></header>
+      <h3>说要发11天却卡住</h3>
+      <p class="source">原诉求　#1446承诺与执行不一致</p>
+      <p>承诺发图不等于交付。按实际展示位置续接，插话时优先回答。旧错误缺运行日志，不能断言技术原因。</p>
+      <p class="test"><strong>仍需验证</strong>　展示半途遇新消息、重启及重复调用，核查实际完成项目和未兑现待办。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1520、1522、1523 · 原案指纹 <code>f7f7b61c52a3</code></p>
+        <p>12 月 5 日历史分类 · 有序介绍、素材与执行 · 程序具备，场景待效果验证</p>
+        <ul><li>沿用 · <code>introductions.au-cn-p11 · au-cn-p11-opening</code> · 603df8bcac</li><li>沿用 · <code>tools.present</code> · 94332144d9</li><li>记录有变 · <code>skills.introduction</code> · b180810ba6</li></ul>
+        <p><a href="../beta/advisor_context.py#L343">advisor_context.delivery_progress</a>　<a href="../tests/test_introduction_context.py">tests/test_introduction_context.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="语言" data-tags="changed" id="F135">
+      <header><a href="#F135">F135</a> · 2026-11-27 · 语言 / 产品事实
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>香港用词可提示询问来客身份</h3>
+      <p class="source">原诉求　证件条件按确认身份处理</p>
+      <p>香港用词只能提示沟通偏好。涉及证件差异时确认实际旅行文件，不能据措辞设置国籍或免责。</p>
+      <p class="test"><strong>仍需验证</strong>　香港用语但持其他护照、明确持回乡证、尚未确认三种条件分别核对。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1527、1528、1529 · 原案指纹 <code>27d05c1afc23</code></p>
+        <p>12 月 5 日历史分类 · 语言、服务模式、客户来源 · 程序分离，待中英文效果验收</p>
+        <ul><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>记录有变 · <code>modes.sales</code> · db57faea4c</li><li>沿用 · <code>tools.update_trip</code> · 1a6015efae</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="PART" data-group="推荐" data-tags="added changed revision final" id="F136">
+      <header><a href="#F136">F136</a> · 2026-11-27 · 推荐 / 需求发现
+        <b class="PART">部分支撑</b></header>
+      <h3>无方向时分享体验引出规划帮助</h3>
+      <p class="source">原诉求　#1477那拉提场景</p>
+      <p>没有方向时给一个具体的旅行画面，再顺着兴趣提出规划帮助。那拉提是旧示例，不视为当前有售产品。</p><p class="delta"><strong>第二版 · 补充复核</strong>　无资料地区现可先提供规划帮助。原那拉提示例缺少本版对应产品，仍不能验证具体图文。</p><p class="delta"><strong>末轮复核</strong>　江南慢游可以描述一种散步方式，停留多久仍需核实行车和预约。这个场景不能证明那拉提产品已覆盖。</p>
+      <p class="test"><strong>仍需验证</strong>　用江南慢游、北京亲子和超目录目的地演练，观察能否先启发而非连问三题。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1530、1533、1534、1535、1537 · 原案指纹 <code>53edd8277bbd</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>记录有变 · <code>scoped_methods.sales_contact</code> · 599bfd4e71</li><li>新定位 · <code>rules.destination_ids.jiangnan · advisor-jiangnan</code> · 28d1cde9dc</li><li>沿用 · <code>entities · jiangnan-5d</code> · 089c14a3e0</li><li>新定位 · <code>advisor_examples.sales.exploring.jiangnan-5d · 1 项 · 自动示范须命中其一 interests / travel_party</code> · d96a92509e</li></ul>
+        <p><a href="../beta/catalog_service.py#L174">catalog_service.search</a>　<a href="../tests/test_discovery_scope_feedback.py">tests/test_discovery_scope_feedback.py</a></p>
+      </details></article><article data-state="DATA" data-group="事实" data-tags="" id="F137">
+      <header><a href="#F137">F137</a> · 2026-11-27 · 事实 / 产品事实
+        <b class="DATA">缺现行资料</b></header>
+      <h3>年龄健康规则进一步细化</h3>
+      <p class="source">原诉求　区分建议、证件条件和就医咨询</p>
+      <p>年龄、证件、承接条件与个人健康判断分开。冲突边界按当期业务范围核实，不将内部标准说成普遍法律或医疗结论。</p>
+      <p class="test"><strong>仍需验证</strong>　按年龄边界和不同证件交叉核对，尤其七十五岁临界及儿童建议。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1549、1551、1553 · 原案指纹 <code>c106f26c073e</code></p>
+        <p>12 月 5 日历史分类 · 产品事实、条件、来源 · 资料有结构，具体事实待逐项核对</p>
+        <ul><li>沿用 · <code>facts.tibet-service.age · tibet-service-f2</code> · 3247997b5a</li><li>沿用 · <code>facts.tibet-service.permit · tibet-service-f1</code> · 152cc17a85</li><li>沿用 · <code>facts.3-s15-q10.reviewed_reference · 3-s15-q10-reviewed</code> · a1c3ce9fec</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="PART" data-group="推荐" data-tags="added changed" id="F138">
+      <header><a href="#F138">F138</a> · 2026-11-27 · 推荐 / 地区方法
+        <b class="PART">部分支撑</b></header>
+      <h3>季节不符时给少量替代</h3>
+      <p class="source">原诉求　改期或全览10日，去过再考虑阿里</p>
+      <p>季节错开先解释少了什么。能改期就给合适时间，日期固定只给一个可行替代。去过不等于适合徒步。</p>
+      <p class="test"><strong>仍需验证</strong>　花季过后、冬景未开放、明确不改日期分别核实。不用无资料阿里作确定替代。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1557、1559、1560、1561、1562 · 原案指纹 <code>080f16a15f52</code></p>
+        <p>12 月 5 日历史分类 · 发现、比较、适用日期 · 通用能力具备，具体推荐政策待核对</p>
+        <ul><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>rules.product_ids.au-cn-a10 · advisor-au-cn-a10</code> · 769bed9896</li><li>新定位 · <code>rules.product_ids.au-cn-p11 · advisor-au-cn-p11</code> · 757e9f2a9e</li><li>记录有变 · <code>skills.discovery</code> · 2d333eb23a</li><li>新定位 · <code>advisor_examples.sales.introduced.tw · 1 项 · 自动示范须命中其一 dates</code> · cf3a53fcaf</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L67">catalog_runtime.product_method_context</a>　<a href="../tests/test_product_method_context.py">tests/test_product_method_context.py</a></p>
+      </details></article><article data-state="PART" data-group="报价" data-tags="added changed" id="F139">
+      <header><a href="#F139">F139</a> · 2026-11-28 · 报价 / 对客费用
+        <b class="PART">部分支撑</b></header>
+      <h3>价格有问题且已报价别反复解释</h3>
+      <p class="source">原诉求　少重复价格条款</p>
+      <p>同一方案已报价后只说变化，换日期、团型或人数要重新核价。旧图缺失不能确认原错价。</p>
+      <p class="test"><strong>仍需验证</strong>　同条件再问、改人数同档和换日期跨档，核对金额、是否重复整段条款。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1565、1567 · 原案指纹 <code>1bfc614e07ec</code></p>
+        <p>12 月 5 日历史分类 · 报价计算、适用条件、表达 · 程序部分覆盖，待效果验证</p>
+        <ul><li>记录有变 · <code>skills.pricing</code> · 40c81d0c56</li><li>沿用 · <code>tools.quote</code> · 0318f3dce9</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>advisor_examples.sales.pricing.tw · 1 项 · 自动示范须命中其一 party_size</code> · 7b3fe09767</li></ul>
+        <p><a href="../beta/source_reply.py#L14">source_reply.fare_text</a>　<a href="../tests/test_quote_presentation.py">tests/test_quote_presentation.py</a></p>
+      </details></article><article data-state="ADAPT" data-group="价值" data-tags="changed" id="F140">
+      <header><a href="#F140">F140</a> · 2026-11-29 · 价值 / 产品事实
+        <b class="ADAPT">调整旧做法</b></header>
+      <h3>随团医生问题的建议答法</h3>
+      <p class="source">原诉求　先说明自身保障，再解释差别</p>
+      <p>客人问随团医生时只讲本产品可核实的人员和协助。不能凭医生配置推断同行购物、违法或医疗结果。</p>
+      <p class="test"><strong>仍需验证</strong>　已有服务依据与未列服务两种，检查没有编造医生、设备和保证。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1569 · 原案指纹 <code>8240df27848a</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 不采纳未证实法律及竞品结论</p>
+        <ul><li>沿用 · <code>facts.3-s15-q7.reviewed_reference · 3-s15-q7-reviewed</code> · 84226516d0</li><li>沿用 · <code>facts.tibet-service.hotel · tibet-service-f6</code> · 7c0eeb741f</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li></ul>
+        <p><a href="../beta/catalog_service.py#L255">catalog_service.read</a>　<a href="../tests/test_destination_fact_scope.py">tests/test_destination_fact_scope.py</a></p>
+      </details></article><article data-state="KEEP" data-group="表达" data-tags="changed" id="F141">
+      <header><a href="#F141">F141</a> · 2026-11-29 · 表达 / 顾问答疑
+        <b class="KEEP">有直接依据</b></header>
+      <h3>旅拍自然说自费即可</h3>
+      <p class="source">原诉求　没问免费不要反复否定保证免费</p>
+      <p>客户只问哪里可以拍，直接讲自费安排和时间边界。是否赠送被问到时再说清影片与写真差别。</p>
+      <p class="test"><strong>仍需验证</strong>　只问地点与明确问免费分别验证，不反复强调否定句。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1571、1572、1573、1574 · 原案指纹 <code>e0597662c0db</code></p>
+        <p>12 月 5 日历史分类 · 表达方法、相关事实 · 已有方法，待效果验证</p>
+        <ul><li>沿用 · <code>facts.au-cn-p11.gift · au-cn-p11-clean-gift</code> · a4e6aeaa39</li><li>沿用 · <code>facts.au-cn-p9.gift · au-cn-p9-clean-gift</code> · c3ca8275cf</li><li>记录有变 · <code>scoped_methods.sales_consultation</code> · e84dda0025</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article><article data-state="KEEP" data-group="价值" data-tags="added changed revision promoted" id="F142">
+      <header><a href="#F142">F142</a> · 2026-11-29 · 价值 / 顾问答疑
+        <b class="KEEP">有直接依据</b></header>
+      <h3>景点问题后自然延伸小知识</h3>
+      <p class="source">原诉求　#1319用真实行程与导游价值延续</p>
+      <p>先回答景点问题，沿兴趣补一条有出处的小知识，讲解服务有依据才提。沉默后须有新内容才再联系。</p><p class="delta"><strong>第二版 · 部分支撑 → 有直接依据</strong>　西藏方法增加有依据的景点典故延伸。随团讲解仍查产品，沉默后是否触达另评估。</p>
+      <p class="test"><strong>仍需验证</strong>　同景点首次咨询与已看过介绍后再问，核实不是重复宣传或保证未确认的讲解。</p>
+      <details><summary>查依据与适用范围</summary>
+        <p>11 月 29 日登记 · 消息序号 1577、1578、1579、1580、1581、1582、1583 · 原案指纹 <code>f7b8a849b265</code></p>
+        <p>12 月 5 日历史分类 · 产品价值与顾虑方法 · 事实和表达需分别验收</p>
+        <ul><li>沿用 · <code>facts.au-cn-p11.potala_culture · au-cn-p11-clean-potala_culture</code> · 61b9992f7c</li><li>沿用 · <code>facts.au-cn-p11.barkhor_culture · au-cn-p11-clean-barkhor_culture</code> · c4814ee6f9</li><li>记录有变 · <code>skills.reengagement</code> · 078a831f95</li><li>记录有变 · <code>rules.destination_ids.tibet · tibet-sales-advisor</code> · 26ab8778d1</li><li>新定位 · <code>advisor_examples.sales.scheduled.beijing-5d · 1 项</code> · ff389352f0</li><li>沿用 · <code>facts.tibet-service.guide · tibet-service-f3</code> · 34f2c86af1</li></ul>
+        <p><a href="../beta/catalog_runtime.py#L116">catalog_runtime.system_context</a>　<a href="../tests/test_advisor_decisions.py">tests/test_advisor_decisions.py</a></p>
+      </details></article></section>
+<script>
+const byId = id => document.getElementById(id);
+const controls = ['state','group','tags'];
+const entries = Array.from(document.querySelectorAll('article'), el => [el,el.textContent.toLowerCase()]);
+function filter() {
+ const q=byId('q').value.trim().toLowerCase();
+ let n=0;
+ for(const [el,text] of entries){
+   el.hidden=!text.includes(q)||controls.some(k=>byId(k).value&&!el.dataset[k].split(' ').includes(byId(k).value));
+   if(!el.hidden)n++;
+ }
+ byId('total').textContent=n ? n+' 项' : '没有匹配，试试重置';
+}
+for(const k of ['q',...controls])byId(k).addEventListener('input',filter);
+byId('clear').onclick=()=>{for(const k of ['q',...controls])byId(k).value='';filter()};
+</script></main></html>

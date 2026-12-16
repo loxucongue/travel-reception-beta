@@ -171,7 +171,7 @@ class CatalogService:
         return [{'id': e['id'], 'names': e['names']} for e in self.entities.values()
                 if e['kind'] == 'route' and entity_id in e['experience_ids']]
 
-    def search(self, query, kinds, destination_ids, constraints, preferences, limit=6):
+    def search(self, query, kinds, destination_ids, constraints, preferences, limit=6, *, knowledge_scope=None):
         if not 1 <= limit <= 12: raise ValueError('limit must be 1..12')
         if set(kinds) - {'destination', 'experience', 'module', 'route', 'knowledge'}: raise ValueError('Unknown catalogue kind')
         query_terms = terms(query)
@@ -182,6 +182,9 @@ class CatalogService:
         for entity in self.entities.values():
             catalogue_counts[entity['kind']]=catalogue_counts.get(entity['kind'],0)+1
         for entity in self.entities.values():
+            if (knowledge_scope and entity['kind'] == 'knowledge' and entity['destination_ids']
+                    and not knowledge_scope.intersection(entity['destination_ids'])):
+                continue
             facts = grouped_facts(entity)
             headings = json.dumps([entity['names'], entity['aliases'], entity['themes']], ensure_ascii=False).casefold()
             summary = entity['summary'].casefold()
