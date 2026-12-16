@@ -224,8 +224,30 @@ def _view_size(product):
     return len(json.dumps(compact_evidence(product), ensure_ascii=False))
 
 
+def _quoted_comparison(context, references):
+    """Identify one displayed quotation being discussed during a what-if lookup.
+
+    A reference query has its own live tool response. It should not use up the
+    context allocation for the guest's prior offer. Never resolve a choice here.
+    """
+    if not any(a.get('tool') == 'quote' and a.get('arguments', {}).get('query_scope') == 'reference'
+               for a in context.get('current_turn_actions', [])):
+        return None
+    previous = [key for key, links in references.items() if 'discussed_in_text_not_selected' in links]
+    if len(previous) != 1:
+        return None
+    sent = previous[0]
+    if any('recorded_selection' in links for key, links in references.items() if key != sent):
+        return None
+    if not any('inspected_this_turn' in links for key, links in references.items() if key != sent):
+        return None
+    shown = delivery_progress(context).get('shown_by_product', {})
+    return sent if shown.get(sent, {}).get('quote_seen') else None
+
+
 def advisor_context(snapshot, mode, context, *, max_chars=18000):
     references = product_references(snapshot, context)
+    prior_offer = _quoted_comparison(context, references)
     products, omitted, inspected = [], [], []
     remaining = max_chars
     for id, relationships in references.items():
@@ -239,11 +261,20 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             continue
         item = result['items'][0]
         minimal = _boundary_only(item, relationships, reload)
+        if prior_offer and not minimal and item['kind'] == 'route':
+            # Even when a route has no service-scope note, keep a public
+            # identity and reload path. A blank fact list is not a denial.
+            minimal = {key: item[key] for key in ('id', 'kind', 'names', 'source_version')}
+            minimal.update(relationships=relationships, reload=reload, facts=[],
+                           not_loaded=['facts', 'itinerary', 'materials', 'financial_terms'])
         inspected.append((id, relationships, reload, item, minimal, _view_size(minimal) if minimal else 0))
 
     # A comparison should not let one verbose itinerary displace the other
     # product's complete, short scope. Preserve ranking if even those do not fit.
     reserved = sum(entry[-1] for entry in inspected)
+    if prior_offer and reserved <= remaining:
+        # Preserve the readable set and every alternate's minimum evidence.
+        inspected.sort(key=lambda row: row[0] != prior_offer)
     for id, relationships, reload, item, minimal, floor in inspected:
         fits = reserved <= remaining
         reserved -= floor
@@ -903,6 +934,20 @@ def prepare_advisor_context(snapshot, mode, context):
             'scope': 'For a follow-up price or service question, use the variant in this message. '
                      'A similarly named product can be compared separately with its own terms. '
                      'If several routes are possible, clarify the variant. Discussion is not selection.'}
+        routes = {p['id']: p for p in prepared['products'] if p['kind'] == 'route'}
+        offer = _quoted_comparison(context, {k: v['relationships'] for k, v in routes.items()})
+        if offer:
+            # Bind each route by ID and public name. Nothing from the lookup
+            # changes the customer record or confirms an alternative.
+            prior = data['conversation_focus']['previous_route_discussion']
+            prior['displayed_quote_product'] = {'id': offer, 'names': routes[offer]['names']}
+            prior['separately_inspected'] = [
+                {'id': k, 'names': p['names']} for k, p in routes.items()
+                if k != offer and 'inspected_this_turn' in p['relationships']]
+            prior['scope'] = (
+                'The guest saw a quote for the displayed product. Each other itinerary, stay, fare and inclusion '
+                'belongs to its own ID. Name alternatives separately when useful. A reference lookup does not '
+                'change the prior offer or establish a selection.')
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
     if (prepared['products'] and retrieved.get('release_digest')==snapshot['digest']
