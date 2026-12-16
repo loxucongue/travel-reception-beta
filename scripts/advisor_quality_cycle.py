@@ -255,7 +255,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('action',choices=['allocate','freeze','verify','run','close'])
     cli.add_argument('ids',nargs='*',type=int)
-    cli.add_argument('--batch',choices=['a','b','c'],default='a')
+    cli.add_argument('--batch',choices=['a','b','c','d','e'],default='a')
     cli.add_argument('--repeat',type=int,choices=[1,2,3],default=1)
     cli.add_argument('--no-tail',action='store_true')
     args=cli.parse_args()

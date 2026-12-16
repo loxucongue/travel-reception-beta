@@ -35,7 +35,7 @@ def apply(config):
         method['evidence'] = [proof(SOURCE, source)] + [
             e for e in method['evidence'] if e['source_id'] != SOURCE.name]
 
-    for occasion in ('introduced', 'quoted'):
+    for occasion in ('introduced', 'quoted', 'pending'):
         example, = [e for e in config['advisor_examples'] if e['mode']=='sales'
                     and e['occasion']==occasion and not e.get('market') and not e.get('product_ids')]
         key = occasion + '_service'

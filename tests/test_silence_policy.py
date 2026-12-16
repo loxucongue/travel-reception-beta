@@ -67,6 +67,32 @@ def test_policy_respects_boundaries_and_does_not_recur(tmp_path,reason):
         assert not list(db.scalars(select(Job).where(Job.kind=='followup',Job.id!=jid)))
 
 
+@pytest.mark.parametrize('action', ['acknowledgement', 'wait'])
+def test_closing_is_not_a_new_sales_opportunity_or_permanent_opt_out(tmp_path,action):
+    args=completed(tmp_path)
+    sessions,jid,sid,rid=args
+    with sessions() as db:
+        db.get(Job,jid).result={'action':action}
+        db.commit()
+    finish(sessions,jid,sid,rid if action=='acknowledgement' else None)
+    with sessions() as db:
+        assert not db.scalar(select(Job).where(Job.kind=='followup'))
+        session=db.get(Record,sid)
+        session.revision+=1
+        source=put(db,'message',dict(role='user',content='I have another question.'),owner=sid)
+        response=put(db,'message',dict(role='assistant',content='Here is a new itinerary.'),owner=sid)
+        origin=Job(kind='reception',dedup_key='next',owner=sid,status='completed',
+                   payload=dict(revision=session.revision,message_id=source.id),
+                   result={'action':'consultation'})
+        db.add(origin)
+        db.commit()
+        next_id,reply_id=origin.id,response.id
+    finish(sessions,next_id,sid,reply_id)
+    with sessions() as db:
+        task,=db.scalars(select(Job).where(Job.kind=='followup')).all()
+        assert task.payload['response_id']==reply_id
+
+
 def test_new_customer_revision_cancels_due_evaluation(tmp_path):
     args=completed(tmp_path);finish(*args);sessions,_,sid,_=args
     with sessions() as db:

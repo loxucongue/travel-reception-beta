@@ -55,6 +55,8 @@ def review_exchange(db, session, history, questions):
 REVIEW_INSTRUCTION = (
     'Timer only, no new guest speech or consent. Compare the guest’s own words with replies '
     'and displays already given (1-based history positions; a reply does not prove resolution). '
+    'If the latest invitation is still unanswered, let them consider it unless you have a new, time-sensitive reason. '
+    'A different image of a subject just explained does not itself give a new reason. '
     'What one new detail would help their decision now? A route difference can clarify a trade-off '
     'without deciding personal suitability. A fresh image needs a relevant reason; explain it '
     'naturally, not via internal labels. If the guest needs space or only repetition, speculation '

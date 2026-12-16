@@ -251,7 +251,13 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             ('contact_status','provided'):'Use present(kind=contact_receipt,display_language=zh or en) if no other question remains. Contact review is internal. No work or outbound contact has begun.',
         }.get((field,value))
         if cue:
-            return {**deepcopy(result),'service_now':cue}
+            response = {**deepcopy(result),'service_now':cue}
+            if presentation_enabled and field == 'channel_preference' and value == 'alternate_channel':
+                response['if_promising_later_delivery'] = {
+                    'tool':'present', 'kind':'consultation',
+                    'commitment':{'channel':'external','excerpt':'Copy the promise verbatim from customer_message.'},
+                    'scope':'Only for a real promise, never an optional offer. Channel choice alone is not consent.'}
+            return response
     if name=='search_catalog':
         return deepcopy(followup_search_view(result,arguments,followup_scope))
     if name == 'read_catalog' and result.get('status') == 'success':

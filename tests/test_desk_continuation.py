@@ -131,7 +131,10 @@ def test_terminal_transfer_requires_current_source_and_applicable_rule(store):
 def test_end_only_this_turn_after_previous_reply_then_reopen(store,response):
     sid,jid=setup(store)
     with store() as db:
-        s,_,guest,call=start(db,sid)
+        from beta.catalog_release import compile_catalog_release
+        s,snap,guest,call=start(db,sid)
+        cfg={**snap['config'],'policy':{**snap['config']['policy'],'silence_evaluation_enabled':True}}
+        db.get(Record,s.payload['release_id']).payload=compile_catalog_release(cfg,snap['catalog'],trial=True)
         previous=put(db,'message',dict(role='assistant',content='You’re welcome'),owner=sid)
         msg=guest('Thanks!')
         db.get(Job,jid).payload=dict(revision=s.revision,message_id=msg['source_id'])
@@ -146,6 +149,7 @@ def test_end_only_this_turn_after_previous_reply_then_reopen(store,response):
     with store() as db:
         result=db.get(Job,jid).result
         assert result['action']==('acknowledgement' if response else 'wait')
+        assert db.scalar(select(Job).where(Job.kind=='followup',Job.owner==sid)) is None
         if response:
             message=db.get(Record,result['message_id']).payload
             assert message['content']==response['text']

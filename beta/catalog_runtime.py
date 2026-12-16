@@ -165,9 +165,15 @@ def system_context(snapshot, mode, context):
     activated_names=set()
     method_actions=list(context.get('current_turn_actions',[]))
     if sources.get('release_digest')==snapshot['digest']:
+        # A successful load in the same decision survives any number of later
+        # tool rounds. Historical reads do not activate a new decision's skill.
+        # Core skills and current action activations were resolved separately.
+        frame = data.get('conversation_focus',{}).get('progress',{})
+        new_decision = bool(frame.get('inbound_event') or event!='guest_message')
         selected.extend(e['arguments'] for e in sources.get('sources',[])
                         if e.get('tool')=='load_skill' and e.get('result',{}).get('status')=='success'
-                        and (e.get('requested_now') or automatic(e['arguments']['name'])))
+                        and (e.get('requested_now') or
+                             (not new_decision and automatic(e['arguments']['name']))))
     for name,skill in snapshot['config']['skills'].items():
         if not automatic(name):
             continue
@@ -204,7 +210,13 @@ def system_context(snapshot, mode, context):
     example = practice_example(snapshot, mode, {**data, '_example_reads':reads}, methods, product_id, explicit)
     if example:
         data['example_only_not_this_guest'] = example
-    if focus_continuation(data, product_id):
+    from beta.advisor_dialogue import next_exchange
+    focused=focus_continuation(data, product_id)
+    next_exchange(data, product_id, focused)
+    if product_id:
+        from beta.advisor_dialogue import decision_options
+        decision_options(data, methods)
+    if focused:
         methods = [m for m in methods if m['name'] != 'introduction'
                    or m['name'] in explicit or m['method_id'] in explicit]
     return methods,data
@@ -394,6 +406,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
             db.commit()
         trip=db.get(Record,session.payload['trip_id'])
         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
+        # Unchanged for all tool batches within this turn. Never use a proposed
+        # assistant date or today's earlier tool mutation as the prior plan.
+        dates_before=deepcopy(trip.payload.get('dates', {}))
         runtime_context.update(introduction_context(db,session.id))
         runtime_context.update(invitation_context(db,session.id))
         if not can_wait:
@@ -621,6 +636,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 trip_row=db.get(Record,session.payload['trip_id'])
                                 service=service_evidence(call['name'],parsed[i],result,trip_row.payload,
                                                          runtime_context['conversation_focus'])
+                                if service and 'calendar_distances' in service:
+                                    from beta.advisor_context import changed_dates
+                                    changes=changed_dates(dates_before,trip_row.payload.get('dates', {}))
+                                    if changes:
+                                        service['calendar_changes']=changes
                             if call['name'] in ('read_catalog','quote') and i in parsed:
                                 from beta.advisor_context import introduction_choice
                                 choice=introduction_choice(call['name'],parsed[i],result,runtime_context,
@@ -658,8 +678,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         if call['name']=='quote' and model_result.get('presentation_arguments') and not prior_display:
                             service['mixed_question_option']={
                                 'price_card':{**model_result['presentation_arguments'],'kind':'quote'},
-                                'when':'Only if another question needs a separate answer. This card keeps the turn open for it. Otherwise use the complete reply.'}
-                        if call['name']=='calculate_dates' and service:
+                                'when':'Only if another question needs a separate answer. This card keeps the turn open for it. Otherwise use the complete reply.',
+                                'covered_by_card':['prices','applicable windows','party conditions'],
+                                'next':'Let the card give the complete dates and figures. Answer only the remaining question separately.'}
+                        if call['name']=='calculate_dates':
                             from beta.advisor_context import calendar_options
                             options=calendar_options(model_result,service,runtime_context['conversation_focus'],
                                 'present' in config['tools'] and not advisor_followup and not supplement)

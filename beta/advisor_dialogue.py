@@ -81,8 +81,44 @@ def focus_consultation(data):
         guest['work_started_receipts'] = [
             t['task_id'] for t in data['unfinished_help']
             if t.get('status') == 'checking' and t.get('task_id')]
+        if not guest['work_started_receipts'] and data['unfinished_help']:
+            guest['work_availability']={
+                'started':False,'supplier_response':None,
+                'scope':'Only local notes and promises. A pending price cannot be described as being checked. '
+                        'For status use the task receipt. If conditions changed, the old request needs review.'}
+    # Tie the last display to this exchange, not just the route catalogue.
+    # A new travel-party claim doesn't say the guest wants to share the file.
+    progress = focus.get('progress', {})
+    contact = guest.get('contact', {})
+    shown = guest.get('delivery', {}).get('shown_by_product', {})
+    ledger = data.get('recorded_contact_invitations') or []
+    event = progress.get('inbound_event')
+    if progress.get('trigger') == 'guest_message' and event and shown:
+        claims = [row['field'] for row in guest.get('guest_sources', [])
+                  if row.get('state')=='known' and row.get('guest_evidence', {}).get('event_id')==event]
+        guest['conversation_receipt'] = {
+            'current_event':event, 'facts_added_or_revised':claims,
+            'already_introduced':[pid for pid, delivery in shown.items() if delivery.get('full_intro_seen')],
+            'unfinished_displays':[pid for pid, delivery in shown.items()
+                                   if delivery.get('latest_intro') and not delivery['latest_intro'].get('complete')],
+            'already_quoted':[pid for pid, delivery in shown.items() if delivery.get('quote_seen')],
+            'no_price_notices':[pid for pid, delivery in shown.items() if delivery.get('unpriced_notice_seen')],
+            'previous_question_topics':guest.get('exchange', {}).get('previous_question_topics', []),
+            'earlier_invitation':bool(ledger or data.get('invitation_history',{}).get('has_older')),
+            'first_invitation_available':'first_invitation' in contact and not ledger
+                                        and not data.get('invitation_history',{}).get('has_older'),
+            'scope':'Past actions only. Use the latest customer message for new needs, never infer them from the receipt.'}
+        receipt = guest['conversation_receipt']
+        # Keep the two sides of the exchange separate. Match only recorded
+        # subjects, never infer from a substring that the guest has no question.
+        receipt['answered_topics'] = sorted(set(claims).intersection(receipt['previous_question_topics']))
+        receipt['other_recorded_topics'] = sorted(set(claims).difference(receipt['answered_topics']))
     review = guest.get('review_evidence')
     if review is not None and focus.get('progress', {}).get('trigger') == 'scheduled_review':
+        if ledger:
+            review['recent_invitation'] = {
+                'revision':ledger[0].get('source_revision'),
+                'scope':'An offer is already open. A repeat of its explanation or another way to ask is not new help.'}
         review['room_allocation'] = 'Companions and headcount establish no room request or interest in a supplement.'
         review['scope'] = ('Return to the guest’s own words. Distinguish their interests from topics introduced '
                            'only by the advisor. Consider one new idea in the same direction or wait. '
@@ -210,6 +246,16 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
             # Automatic skills are often never explicitly loaded. Teach the
             # distinction without seeding a channel request or a script to copy.
             method['optional_judgment'] = example['help']
+            if occasion == 'scheduled':
+                # Never pass the guest in the example off as the current one.
+                # Schedule eligibility and having received a route do not
+                # evidence an interest in a specific attraction.
+                guest = data.get('conversation_focus', {}).get('current_guest', {})
+                method['example_scope'] = {
+                    'evidenced_interest_or_concern_events':list(dict.fromkeys(
+                        row['event_id'] for row in guest.get('guest_priorities', []))),
+                    'scope':'The scenario below belongs to someone else. Use an interest only from actual '
+                            'guest words. Without one, a new visual can stand alone, or wait.'}
             method['coaching_example'] = {
                 'if_relevant': example['situation'],
                 'possible_tone': example.get('service_line') or example['sample'],
@@ -217,6 +263,83 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
             }
             return
         return {key: example[key] for key in ('situation', 'help', 'sample', 'contrast')}
+
+
+def next_exchange(data, product_id, focused):
+    """Summarise the exchange *after* committing this turn's guest corrections.
+
+    Use completed service and actual replies, not inferred intent. A fact about
+    companions or dates is not an instruction to advertise another product. No
+    tool is executed or preselected by this context projection.
+    """
+    focus = data.get('conversation_focus', {})
+    guest = focus.get('current_guest', {})
+    receipt = guest.get('conversation_receipt', {})
+    if (not product_id or product_id not in receipt.get('already_introduced', ())
+            or data.get('human_control') or data.get('advisor_collaboration')):
+        return
+    if product_id in receipt.get('unfinished_displays', ()):
+        return
+    # One record for the last exchange. Put the client and what has already
+    # been done next to each other at the decision, without repeating the pitch.
+    event = receipt['current_event']
+    if not any(e.get('event_id') == event for e in focus.get('customer_statements_newest_first', [])):
+        return
+    response = {
+        'guest_event':event, 'product_id':product_id,
+        'introduction':'complete', 'price_card_shown':product_id in receipt['already_quoted'],
+        'answered_my_question':receipt.get('answered_topics', []),
+        'new_details':receipt.get('other_recorded_topics', []),
+        'first_offer_available':receipt['first_invitation_available'],
+        'scope':'The guest has the introduction. If their message just answers you, thank them and let them look. '
+                'For a new question, answer the question. For a decision with companions, consider saving them work. '
+                'Do not create a new question or describe the trip again to fill a pause.'}
+    if 'work_started_receipts' in guest:
+        response['started_tasks'] = guest['work_started_receipts']
+    focus['next_exchange'] = response
+    # Having dates or a plan on record keeps the evidence expanded, but it
+    # must not erase our progress when the guest comes back to discuss it.
+    if not focused:
+        return
+    # Product limits are also stored as full scoped facts. Keep the one complete
+    # version in view. Do not repeat long itineraries at the end of a chat turn.
+    products = data['current_product_evidence']['products']
+    facts = {f['id']: f.get('value') for f in products[0].get('facts', [])}
+    for row in focus.get('product_limits_for_reply', []):
+        keys = row.get('fact_ids', [])
+        if (keys and row.get('product_id') == product_id and row.get('conditions')
+                and all(k in facts for k in keys)
+                and row['conditions'] == [facts[k] for k in keys]):
+            del row['conditions']
+            row['see_full_conditions'] = 'Use the indicated scoped facts for any service claim.'
+
+
+def decision_options(data, methods):
+    """Surface a useful optional action next to the verified combined delivery.
+
+    Only a contact method with an eligible, automatically loaded example
+    supplies the style. This is neither permission nor a classification.
+    Cross-product, open work, consent changes and inactive methods never
+    borrow an invitation. Only the model can decide to actually invite.
+    """
+    focus=data.get('conversation_focus', {})
+    exchange=focus.get('next_exchange') or {}
+    if (not exchange.get('first_offer_available') or not exchange.get('price_card_shown')
+            or focus.get('progress',{}).get('trigger')!='guest_message'
+            or data.get('unfinished_help') or data.get('contact_review')
+            or data.get('image_review_pending') or data.get('communication')
+            or data.get('method_entity_ids') or data.get('reference_plans')
+            or data.get('current_turn_actions')):
+        return
+    example=next((m.get('coaching_example') for m in methods if m['name']=='contact'),None)
+    if example:
+        exchange['if_the_guest_is_taking_the_material_to_others']={
+            'already_shown':['introduction','price_card'],
+            'available_action':{'tool':'present','kind':'contact_invitation'},
+            'why':example['possible_tone'],
+            'choice':'For actual discussion, save them a forwarding chore and ask once about connecting '
+                     'in the same message, in their preferred language. No repeat briefing needed. '
+                     'For a new question, a mere companion mention or a wish to stay here, answer here.'}
 
 
 def service_visuals(snapshot, mode, data, receipts):
@@ -272,16 +395,16 @@ def focus_continuation(data, product_id):
     """
     def same_discussion(action):
         # Recording who is travelling does not require replaying a complete
-        # catalogue. A new route, date, party-size or actual lookup still does.
+        # catalogue. Current price and date actions still reopen the full view.
         return (action['tool'] == 'load_skill' or
                 (action['tool'] == 'update_trip' and
                  action.get('arguments', {}).get('field') in
-                 {'travel_party', 'decision_participants', 'interests'}))
+                 {'party_size', 'travel_party', 'decision_participants', 'interests'}))
 
     if (not product_id or any(not same_discussion(a) for a in data.get('current_turn_actions', []))
             or data.get('method_entity_ids')
             or data.get('advisor_collaboration') or data.get('human_control')
-            or data.get('reference_plans') or data.get('timing_scope') or data.get('unfinished_help')):
+            or data.get('reference_plans') or data.get('timing_scope')):
         return False
     focus = data.get('conversation_focus', {})
     if focus.get('progress', {}).get('trigger') != 'guest_message':

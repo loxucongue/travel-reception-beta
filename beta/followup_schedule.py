@@ -102,7 +102,10 @@ def finish_turn(db, origin, session, policy, response_id=None):
             'due_at':when.isoformat(),'response_id':response_id,'window':window,'rehearsal_only':True}}
     # Optional timing policy, not an intent classifier or a demand to send.
     # A proactive/operator turn must not recursively schedule itself.
+    # An inbound wait may include a closing acknowledgement. It ends this
+    # exchange, without revoking consent or cancelling an explicit appointment.
     if (policy.get('silence_evaluation_enabled') and response_id and
+            (origin.result or {}).get('action') not in ('wait', 'acknowledgement') and
             origin.kind in ('reception','evaluation_turn') and origin.status=='completed' and
             not origin.payload.get('silence_evaluation_checked') and
             origin.payload.get('trigger') not in ('advisor_supplement','advisor_followup') and

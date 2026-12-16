@@ -358,7 +358,13 @@ def delivery_progress(data):
             row['full_intro_seen'] = True
     for item in data.get('recent_quote_displays', []):
         if item.get('release_id') == release and item.get('product_id') and item.get('presentation_id'):
-            progress.setdefault(item['product_id'], {})['quote_seen'] = True
+            record=progress.setdefault(item['product_id'], {})
+            # Cards with a missing tariff explain a gap. No paid figure was
+            # shown. Preserve previously displayed prices separately.
+            if item.get('has_price') is False or item.get('quote_kind')=='unpriced':
+                record['unpriced_notice_seen'] = True
+            else:
+                record['quote_seen'] = True
     if not progress:
         return {}
     return {'shown_by_product':dict(list(progress.items())[:33]),
@@ -491,6 +497,41 @@ def days_from_consultation(dates):
             'scope':'Elapsed calendar days. Compare a lead time only to its matching event. If even the latest possible date falls short, flag urgent verification. No approval or refusal can be inferred.'}
 
 
+def changed_dates(before, current):
+    """Signed shift of comparable calendar anchors, not travel feasibility.
+
+    Topic labels alone are not a match. Do not compare two travel legs,
+    different event kinds, windows or a day inferred by the assistant.
+    """
+    changes=[]
+    for key, prior in before.items():
+        now=current.get(key)
+        if not now or prior==now:
+            continue
+        arms=[prior,now]
+        values=[claim.get('value') or {} for claim in arms]
+        if not all(claim.get('state')=='known' and isinstance(value,dict)
+                   and len(value.get('alternatives',[]))==1 for claim,value in zip(arms,values)):
+            continue
+        if (not values[0].get('meaning') or values[0]['meaning']=='unspecified'
+                or any(values[0].get(k)!=values[1].get(k) for k in ('meaning','place','relation'))):
+            continue
+        records=days_from_consultation({'before':prior,'current':now}).get('by_event',[])
+        if len(records)!=2 or records[0]['event_id']==records[1]['event_id']:
+            continue
+        old, new=records
+        shift=new['days_from_today']-old['days_from_today']
+        if not shift:
+            continue
+        changes.append({
+            'meaning':new['meaning'],'relation':new['relation'],
+            'earlier_statement':old,'current_statement':new,
+            'shift_days':shift,'calendar_lead_change':'less time' if shift < 0 else 'more time',
+            'scope':'Stated calendar anchors only. A change to a train date does not move the flight. '
+                    'Check the original guest event for other legs before assuming any connection.'})
+    return changes
+
+
 def party_scope(trip):
     """Attach only current, sourced components. A request for rooms is not a guest breakdown."""
     parts = {}
@@ -542,6 +583,26 @@ def service_evidence(name, arguments, result, trip, focus):
                                    'scope':'Local note only. State what needs checking, not activity. No update or future contact is due from this note.'}
         elif arguments.get('field') in ('party_size','dates','travel_party','duration'):
             evidence['change_scope']='This saved one detail. Read the rest of the same guest message before deciding what helps. A group size is not a confirmed departure or room assignment.'
+        field=arguments.get('field')
+        if field in ('party_size','travel_party','decision_participants','budget'):
+            if (progress.get('trigger')=='guest_message' and progress.get('inbound_event')
+                    and arguments.get('source_id')==progress['inbound_event']):
+                previous=progress.get('advisor_side',{}).get('recent_replies') or [{}]
+                previous_subjects=previous[0].get('questions',[])
+                evidence['exchange']={
+                    'current_message':arguments['source_id'],
+                    'answered_topic':field if field in previous_subjects else None,
+                    'asked_by_me_before':list(asked),
+                    'next':'If that is all they said, a simple personal response is enough. '
+                           'For a question in the same message, focus on that instead.'}
+            evidence['confirmed_by_this_write']={
+                'recorded_field':field,'message':arguments.get('source_id'),
+                'scope':{
+                    'party_size':'Count only. Hotel brand, room sharing, actual departure and booking are separate facts.',
+                    'travel_party':'Who travels. No new request to forward anything is implied.',
+                    'decision_participants':'Who decides. Look for a practical way to make sharing easier. If they need time, leave space.',
+                    'budget':'Amount only. Whether it includes fares is a separate question. Compare the known subtotal first.'
+                }[field]}
     if progress.get('trigger')=='scheduled_review' and name in ('read_catalog','present','quote'):
         evidence['review_scope']='The timer found no new service result. Start with a useful new detail itself, with its conditions. No progress preamble. Wait if there is nothing new.'
     if name=='check_timing' and result.get('journey'):
@@ -618,7 +679,15 @@ def calendar_options(view, service, focus, enabled):
             or not view.get('calendar_record_id') or view.get('status')!='success'):
         return {}
     if view.get('operation')=='transit_estimate':
-        return {}
+        # Never suggest the local-service action with an outbound record. An
+        # end date, return ticket and slack cannot be derived from this tool.
+        return {'outbound_only':{
+            'presentation':{'kind':'reply','calendar_source_id':view['calendar_record_id']},
+            'confirmed_return':None,'spare_days':None,
+            'endpoint_unverified':bool(service.get('open_connection')),
+            'scope':'If asked for the estimated outward arrival, this action renders just that estimate. '
+                    'For conflicting dates, name the conflict instead. Where a return deadline matters, '
+                    'identify the place they must reach before comparing with the end of local touring.'}}
     missing_start=bool(service.get('presentation_gap'))
     open_return=bool(service.get('open_connection'))
     if not (missing_start or open_return or view.get('operation')=='local_itinerary'):
@@ -640,6 +709,17 @@ def calendar_options(view, service, focus, enabled):
         if open_return and 'return_endpoint' not in asked:
             data['ask_endpoint_instead']={**view['presentation_arguments'],'asked_for':['return_endpoint']}
         return data
+    if missing_start and open_return and view.get('operation')=='local_itinerary':
+        # A real existing action: no invented day one or inferred spare days
+        # reach the chat. Do not add a second question the customer skipped.
+        action = dict(data['explain_missing_connections'])
+        if 'return_endpoint' not in asked:
+            action['asked_for']=['return_endpoint']
+        data['connection_check'] = {
+            'local_start_confirmed':False, 'return_endpoint_confirmed':False,
+            'fits':None, 'spare_days':None, 'presentation':action,
+            'scope':'Both ends remain open. For feasibility, choose this reply with display_language. '
+                    'If travel dates conflict, address that conflict alone while the itinerary remains conditional.'}
     if open_return and 'return_endpoint' not in asked:
         data['clarification']={'asked_for':['return_endpoint'],
             'examples':['您說最晚回，是指那天離開當地，還是要在那天前到家呢？',

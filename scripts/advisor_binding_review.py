@@ -1,6 +1,6 @@
 """Offline reachability review for the 142 historical advisor feedback items.
 
-Run from the project root with python -m scripts.advisor_binding_review --batch a or --batch b.
+Run from the project root with python -m scripts.advisor_binding_review --batch {a,b,c,d,e}.
 Prints counts and feedback IDs only. No model, network, database or production writes.
 The optional --examples check reuses the existing local test fixtures and needs pytest.
 """
@@ -226,11 +226,12 @@ def review(snapshot, examples=False):
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--examples', action='store_true')
-    parser.add_argument('--batch', choices=('a', 'b'), default='a')
+    parser.add_argument('--batch', choices=('a', 'b', 'c', 'd', 'e'), default='a')
     args = parser.parse_args()
     source = BATCH_ROOT / args.batch / 'candidate.json'
     current = read(source)
     results = review(current, args.examples)
-    if args.batch == 'b':
-        results['binding_delta'] = binding_delta(read(BATCH_ROOT / 'a/candidate.json'), current)
+    previous = {'b': 'a', 'c': 'b', 'd':'c', 'e':'d'}.get(args.batch)
+    if previous:
+        results['binding_delta'] = binding_delta(read(BATCH_ROOT / previous / 'candidate.json'), current)
     print(json.dumps(results, ensure_ascii=False, indent=2))
