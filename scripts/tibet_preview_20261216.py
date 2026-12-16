@@ -30,7 +30,7 @@ VIEWS = (
 )
 
 
-def collect(snapshot):
+def collect(snapshot, *, all_routes=False):
     """Use the same catalogue renderer as present(introduction) for every view."""
     if snapshot.get('trial_only') is not True or not re.fullmatch('[a-f0-9]{64}', snapshot['digest']):
         raise ValueError('Expected a compiled rehearsal candidate')
@@ -38,10 +38,10 @@ def collect(snapshot):
     materials = {m['id']: m for m in graph['materials']}
     services = {m: CatalogService(graph, mode=m) for m in dict.fromkeys(v[0] for v in VIEWS)}
     routes = [e for e in graph['entities'] if e['kind'] == 'route' and e['status'] == 'approved'
-              and e['destination_ids'] == ['tibet']]
+              and (all_routes or e['destination_ids'] == ['tibet'])]
     if len({r['id'] for r in routes}) != len(routes) or not routes:
-        raise ValueError('Missing or duplicate Tibet routes')
-    routes.sort(key=lambda e: (not e['id'].startswith('au-cn-'), e['id'] != 'au-cn-p11',
+        raise ValueError('Missing or duplicate routes')
+    routes.sort(key=lambda e: (e['destination_ids'] != ['tibet'], not e['id'].startswith('au-cn-'), e['id'] != 'au-cn-p11',
                                e['id'] != 'au-cn-p9'))
     assets = {}
     choices = []
@@ -68,21 +68,27 @@ def collect(snapshot):
                         or material['blob_path'] != 'data/blobs/' + material['sha256']):
                     raise ValueError(f'{rid}: invalid material binding {key}')
                 digest = embed(key, assets, materials, ROOT / 'data/blobs')
-                messages.append({'image': digest, 'role': item['image_role']})
+                messages.append({'image': digest, 'role': item.get('image_role')})
             versions.append(messages)
         choices.append({'id': rid, 'name': route['names']['zh'], 'views': versions,
-                        'family': '中文线路' if rid.startswith('au-cn-') else '英文线路'})
+                        'family': ('其他目的地' if route['destination_ids'] != ['tibet'] else
+                                   '中文线路' if rid.startswith('au-cn-') else '英文线路')})
     data = {'routes': choices, 'views': [v[2] for v in VIEWS], 'digest': snapshot['digest'][:12]}
     return data, assets
 
 
 def build(candidate=CANDIDATE):
-    data, assets = collect(load(Path(candidate)))
+    return write_preview(load(Path(candidate)), OUTPUT)
+
+
+def write_preview(snapshot, target, *, all_routes=False):
+    data, assets = collect(snapshot, all_routes=all_routes)
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     # One non-executing element per verified image. Keep large data URIs out of
     # the navigation JSON and only mount the selected route's pictures.
-    start, end = PAGE.split('<!--IMAGES-->')
-    with OUTPUT.open('w', encoding='utf8', newline='\n') as report:
+    page = PAGE.replace('西藏线路', '全部线路') if all_routes else PAGE
+    start, end = page.split('<!--IMAGES-->')
+    with target.open('w', encoding='utf8', newline='\n') as report:
         report.write(start.replace('/*ROUTES*/', payload))
         for digest, uri in assets.items():
             report.write(f'<script type="text/plain" id="img-{digest}">{uri}</script>\n')
@@ -90,8 +96,8 @@ def build(candidate=CANDIDATE):
     totals = Counter('images' if 'image' in m else 'texts'
                      for r in data['routes'] for view in r['views'] for m in view)
     print(json.dumps(dict(candidate=data['digest'], routes=len(data['routes']), views=len(VIEWS),
-                          unique_images=len(assets), bytes=OUTPUT.stat().st_size, **totals)))
-    return OUTPUT
+                          unique_images=len(assets), bytes=target.stat().st_size, **totals)))
+    return target
 
 
 PAGE = r"""<!doctype html>
