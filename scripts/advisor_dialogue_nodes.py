@@ -31,6 +31,14 @@ REVIEWED = {
     '1658-B-2': '55ad87a5240a22d531cffa3f6d4a85ed8731fe7ab9697d2e37a3d6fab6009b0b',
     '1979-B-2': '3fbf2cb3a023a8fb35e75b0e5fd7dad2f45c1726f465613bf44f087f899590af',
 }
+# Explicitly pinned later development tapes. Never take a path or a digest
+# from a command-line caller as proof of privacy review.
+PAIRS = Path(__file__).resolve().parents[1] / 'private/advisor-coaching-20261216/flash/pairs/D'
+PAIRS_DIGEST = 'ec5180e144d0395166f8f42e78946c3687e3d15deb856282b2a4f8543ef9bf39'
+REVIEWED_PAIRS = {
+    PAIRS / '1979-B-1.json': 'fdca6e7ad2a690e70ade287e8c0f760ec3d3ec65741ec836b431f8933727193b',
+    PAIRS / '870-B-1.json': '0e19aaf60c92dcb58fb5aeada8e71f85afa6a3ff1b9589afb1298e44e0ac00fa',
+}
 BRANCHES = {
     'invited': ('assistant', '我可以把行程跟圖片整理在一起，方便加您的 LINE 嗎？'),
     'declined': ('user', '不用加我，直接在這裡聊就好。'),
@@ -38,14 +46,14 @@ BRANCHES = {
 
 
 def _baseline(path, turn, snapshot, variant):
-    if path not in {p.resolve() for p in paths()}:
+    if path not in REVIEWED_PAIRS and path not in {p.resolve() for p in paths()}:
         raise ValueError('Only reviewed development tapes are eligible')
     source = path.read_bytes()
-    if sha256(source).hexdigest() != REVIEWED.get(path.stem):
+    if sha256(source).hexdigest() != REVIEWED_PAIRS.get(path, REVIEWED.get(path.stem)):
         raise ValueError('Archived tape changed')
     tape = json.loads(source)
     case = tape['case']
-    if (tape['digest'] != PIN or case['held_out'] is not False or case['privacy_review'] != 'reviewed'
+    if (tape['digest'] != (PAIRS_DIGEST if path in REVIEWED_PAIRS else PIN) or case['held_out'] is not False or case['privacy_review'] != 'reviewed'
             or tape['customer_tape_complete'] is not True or snapshot['trial_only'] is not True
             or tape['model_spec'] != snapshot['model_spec'] or snapshot['model_spec']['model'] != 'deepseek-flash'
             or digest({k:v for k,v in snapshot.items() if k != 'digest'}) != snapshot['digest']):
@@ -131,7 +139,7 @@ async def run_node(path, turn, snapshot, provider_factory, *, variant='original'
                 invitations = row['invitation_history']['recorded_contact_invitations']
                 row.update(source_turn=turn, business_time=at, variant=variant, synthetic_branch=branch,
                            source_conversation_id=prefix['case']['source_conversation_id'],
-                           source_sha256=REVIEWED[path.stem],
+                           source_sha256=REVIEWED_PAIRS.get(path, REVIEWED.get(path.stem)),
                            new_invitations=sum(i.get('job_id')==jid for i in invitations))
                 return row
 

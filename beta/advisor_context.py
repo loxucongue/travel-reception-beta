@@ -225,18 +225,27 @@ def _view_size(product):
 
 
 def _quoted_comparison(context, references):
-    """Identify one displayed quotation being discussed during a what-if lookup.
+    """Bind a prior visible quote to its route during a multi-product read.
 
-    A reference query has its own live tool response. It should not use up the
-    context allocation for the guest's prior offer. Never resolve a choice here.
+    query_scope controls the party counts for arithmetic, not which product
+    the guest means. Both normal and what-if reads can inspect alternatives.
     """
-    if not any(a.get('tool') == 'quote' and a.get('arguments', {}).get('query_scope') == 'reference'
+    if not any(a.get('tool') in ('quote', 'read_catalog', 'compare_options')
                for a in context.get('current_turn_actions', [])):
         return None
     previous = [key for key, links in references.items() if 'discussed_in_text_not_selected' in links]
-    if len(previous) != 1:
+    if len(previous) == 1:
+        sent = previous[0]
+    elif not previous and not context.get('last_text_discussion'):
+        # A price card may have no accompanying route mention. Its receipt
+        # qualifies only when it belongs to the current comparison itself.
+        display = context.get('last_single_product_display', {})
+        sent = display.get('product_id')
+        if (display.get('kind') != 'quote' or display.get('release_id') != context.get('active_release_id')
+                or 'inspected_this_turn' not in references.get(sent, [])):
+            return None
+    else:
         return None
-    sent = previous[0]
     if any('recorded_selection' in links for key, links in references.items() if key != sent):
         return None
     if not any('inspected_this_turn' in links for key, links in references.items() if key != sent):
@@ -250,7 +259,13 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
     prior_offer = _quoted_comparison(context, references)
     products, omitted, inspected = [], [], []
     remaining = max_chars
-    for id, relationships in references.items():
+    ordered = list(references)
+    if prior_offer and len(ordered) > 3:
+        # Reserve one of the existing three slots for the displayed route.
+        # Other IDs remain available via the ordinary reload path.
+        ordered.sort(key=lambda key: key != prior_offer)
+    for id in ordered:
+        relationships = references[id]
         reload = {'tool': 'read_catalog', 'arguments': {'ids': [id], 'detail_level': 'complete'}}
         if len(inspected) >= 3:
             omitted.append({'id': id, 'relationships': relationships, 'reason': 'context_capacity', 'reload': reload})
@@ -307,6 +322,11 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             product = _conditions_view(product)
         if _view_size(product) > capacity:
             product = _conditions_view(product,essentials=True)
+        if id == prior_offer and 'available_dimensions' in product and _view_size(product) > capacity:
+            # The reloadable field directory is cheaper to omit than the
+            # quoted route's schedule, group terms and overnight evidence.
+            product.pop('available_dimensions')
+            product['not_loaded'].append('available_dimensions')
         if _view_size(product) > capacity:
             product = minimal or _service_view(product)
         size = _view_size(product)
@@ -631,7 +651,7 @@ def guest_focus(data, config, mode):
     trip=data.get('trip',{})
     evidence=[]
     claims=[(key,trip.get(key) or {}) for key in
-            ('party_size','travel_party','current_priority','duration','decision_participants','accessibility','budget')]
+            ('party_size','travel_party','current_priority','duration','decision_participants','accessibility','budget','origin')]
     # A correction may create a different event instead of replacing an
     # existing one. Preserve both meanings, newest first before truncation.
     dates=sorted(trip.get('dates',{}).items(),
@@ -644,6 +664,12 @@ def guest_focus(data, config, mode):
         if not quotes:
             continue
         row={'field':key,'state':claim['state'],'guest_evidence':quotes[-1]}
+        if key == 'origin':
+            row['scope'] = ('Check what the guest actually chose. An alternative departure can be compared '
+                            'without changing their starting city or assuming their return destination.')
+        if key == 'budget':
+            row['scope'] = ('The amount and what it covers are separate. Compare known costs directly. '
+                            'Only count flights or other extras inside the guest’s limit if they said so.')
         if claim['state']=='known' and key=='party_size':
             row['whole_party_or_range']=claim.get('value')
             if isinstance(claim.get('value'),dict):
@@ -675,10 +701,10 @@ def guest_focus(data, config, mode):
     reason=invitation_block_reason({'mode':mode,'communication':data.get('communication',{}),
         'verified_contact':data.get('contact_review',{}),'unreviewed_images':data.get('image_review_pending',False)},config)
     # Prefer the current turn, then preserve the existing date/party evidence.
-    # Decisions, accessibility and budget cannot displace a prior correction.
+    # Keep older secondary facts behind dates and party evidence.
     newest = next(iter(data.get('conversation_focus',{}).get('customer_statements_newest_first',[])), {})
     evidence.sort(key=lambda e:(e['guest_evidence']['event_id']!=newest.get('event_id'),
-                                e['field'] in ('decision_participants','accessibility','budget')))
+                                e['field'] in ('decision_participants','accessibility','budget','origin')))
     progress={'guest_sources':evidence[:11],
               'scope':'Keep the entire range. A product year or departure is not a guest date. Companions do not establish occupancy. Check more recent speech and superseding claims.'}
     frame = data.get('conversation_focus', {}).get('progress', {})
@@ -694,7 +720,9 @@ def guest_focus(data, config, mode):
             'previous_reply_position':advisor.get('last_reply_position'),
             'previous_question_topics':advisor.get('recent_replies',[{}])[0].get('questions',[]),
             'claims_from_this_event':fields,
-            'scope':'Read the full reply including any new question or decision. Who travels, who decides and what help they want are separate. A saved detail can cover only part of this message.'}
+            'scope': ('Read the full reply. Who travels, who decides and what help they want are separate. '
+                      'A comparison question about another departure, date or party size leaves the trip open. '
+                      'Answer it as an option. Only replace a trip fact when the guest changes it.')}
     if any(row.get('event')=='return' or row.get('open_deadline') for row in evidence):
         progress['connection_evidence']=connection_evidence()
     party = party_scope(trip)
@@ -934,19 +962,22 @@ def prepare_advisor_context(snapshot, mode, context):
             'scope': 'For a follow-up price or service question, use the variant in this message. '
                      'A similarly named product can be compared separately with its own terms. '
                      'If several routes are possible, clarify the variant. Discussion is not selection.'}
+    if data.get('conversation_focus') and len(prepared['products']) > 1:
         routes = {p['id']: p for p in prepared['products'] if p['kind'] == 'route'}
-        offer = _quoted_comparison(context, {k: v['relationships'] for k, v in routes.items()})
-        if offer:
+        offer = _quoted_comparison(context, product_references(snapshot, context))
+        if offer in routes and any(k != offer and 'inspected_this_turn' in v['relationships']
+                                   for k, v in routes.items()):
             # Bind each route by ID and public name. Nothing from the lookup
             # changes the customer record or confirms an alternative.
-            prior = data['conversation_focus']['previous_route_discussion']
+            prior = data['conversation_focus'].setdefault(
+                'previous_route_discussion', {'ids': [offer], 'source': 'quote_display'})
             prior['displayed_quote_product'] = {'id': offer, 'names': routes[offer]['names']}
             prior['separately_inspected'] = [
                 {'id': k, 'names': p['names']} for k, p in routes.items()
                 if k != offer and 'inspected_this_turn' in p['relationships']]
             prior['scope'] = (
                 'The guest saw a quote for the displayed product. Each other itinerary, stay, fare and inclusion '
-                'belongs to its own ID. Name alternatives separately when useful. A reference lookup does not '
+                'belongs to its own ID. Name alternatives separately when useful. A lookup alone does not '
                 'change the prior offer or establish a selection.')
     if prepared['products'] or prepared['omitted']:
         data['current_product_evidence'] = prepared
