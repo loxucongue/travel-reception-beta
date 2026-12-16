@@ -6,7 +6,11 @@ from beta.catalog_actions import CONTRACTS, schemas
 from beta.config import Mode, Policy, digest
 from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
+from beta.advisor_dialogue import AdvisorExample
 from typing import Literal
+
+
+EXECUTION_CONTRACT = 'advisor-dialogue-v19'
 
 
 class ScopedMethod(BaseModel):
@@ -73,6 +77,7 @@ class ReceptionConfiguration(BaseModel):
     modes: dict[str,Mode]
     skills: dict[str,SkillDefinition] = Field(default_factory=dict)
     scoped_methods: dict[str,ScopedMethod] = Field(default_factory=dict)
+    advisor_examples: list[AdvisorExample] = Field(default_factory=list, exclude_if=lambda v: not v)
     direct_text_approvals: list[DirectTextApproval] = Field(default_factory=list,exclude_if=lambda v:not v)
     skill_requirements: dict[str,list[str]] = Field(default_factory=dict)
     tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
@@ -114,6 +119,16 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         if rule.kind=='permission' and (rule.scope.product_ids or rule.scope.destination_ids or rule.scope.supplier_ids):
             if rule.key.removeprefix('tool:') not in {'read_catalog','compare_options','quote','present','revise_plan','check_plan','load_skill'}:
                 raise ValueError('This tool has no product scope; use a global or service-mode permission')
+    examples = set()
+    for example in cfg.get('advisor_examples', []):
+        key = (example['mode'], example['occasion'])
+        if key in examples or example['mode'] not in cfg['modes']:
+            raise ValueError('Duplicate or unknown example scope')
+        if example['includes_invitation'] and not cfg['modes'][example['mode']]['proactive_contact']:
+            raise ValueError('Invitation example requires a contact-enabled mode')
+        if not trial and example['status'] != 'approved':
+            raise ValueError('Unreviewed advisor example cannot be published')
+        examples.add(key)
     replacements=set()
     for name, method in cfg['scoped_methods'].items():
         if set(method['service_modes']) - cfg['modes'].keys():
@@ -132,6 +147,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     if 'load_skill' not in cfg['tools']:
         cfg['scoped_methods'] = {}
         cfg['skills'] = {}
+        cfg.pop('advisor_examples', None)
     cfg['skills']={k:v for k,v in cfg['skills'].items() if set(cfg['skill_requirements'].get(k,[]))<=set(cfg['tools'])}
     cfg['scoped_methods']={k:v for k,v in cfg['scoped_methods'].items()
         if not v['replaces_skill'] or v['replaces_skill'] in cfg['skills']}
@@ -158,7 +174,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        (m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
-    body={'schema_version':2,'execution_contract':'advisor-continuity-v18','config':cfg,'catalog':graph.model_dump(mode='json'),
+    body={'schema_version':2,'execution_contract':EXECUTION_CONTRACT,'config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':schemas(cfg['tools']),
           'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
@@ -168,7 +184,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 def release_tool_contracts(snapshot):
     """Never silently run a release against a different public tool contract."""
     frozen = snapshot.get('tool_contracts')
-    if snapshot.get('execution_contract') != 'advisor-continuity-v18':
+    if snapshot.get('execution_contract') != EXECUTION_CONTRACT:
         raise ValueError('Execution contract changed; compile and evaluate a new release')
     if frozen is None or frozen != schemas(snapshot['config']['tools']):
         raise ValueError('Tool contracts changed or were not captured; compile and evaluate a new release')

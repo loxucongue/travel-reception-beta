@@ -1,0 +1,162 @@
+[
+  {
+    "mode": "sales",
+    "occasion": "exploring",
+    "situation": "客人聊想怎麼玩，還沒挑路線",
+    "help": "客人聊想怎麼玩時，順著他的興趣描繪一個畫面。問的是具體安排，就直接答。",
+    "sample": "一個人慢慢逛也很舒服耶～您比較想逛老街，還是找個湖邊坐坐？",
+    "contrast": "若客人已點選要看某條線，直接給那條。只說獨旅，先別把話題變成房差。",
+    "includes_invitation": false,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#1658/57603，取慢遊的畫面，另寫示範"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "introduced",
+    "situation": "已看過幾段圖文，想留著參考，還沒邀過",
+    "help": "只提到同行人就接著聊。想留著參考時，可以替他省下翻找的麻煩。",
+    "sample": "剛剛的圖比較多，我可以把圖片跟行程放在一起，您之後看就不用一直往上翻了～方便加一下您的 LINE 嗎？",
+    "contrast": "只想要一張圖就直接在這裡給。說有需要會自己加，讓他慢慢看。知道人數還不能推斷誰跟誰一起去。",
+    "includes_invitation": true,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "用戶認可的顧問改寫，參考 #870/31777 的轉交動機，排除歷史重複邀請"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "quoted",
+    "situation": "看過行程和團費後，準備跟朋友商量",
+    "help": "朋友同行和準備商量是兩回事。要討論時，可以幫忙把資料放在一起。已說會自己聯絡就留點空間。",
+    "sample": "可以呀～您先跟朋友討論看看😊 剛剛的圖片跟行程比較多，我可以幫您整理在一起，這樣您就不用一張張轉給朋友了～方便加一下您的 LINE 嗎？",
+    "contrast": "只報同行關係或換人數不代表要轉傳。真的有多段圖文才提這點。若說「有需要我自己加」，回「好呀～您慢慢看」就夠了。",
+    "includes_invitation": true,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#870/31777 及用戶示範，對照 #1468/47097–47101。只取服務動機"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "quote_only",
+    "situation": "客人嫌貴，正打算找人同行",
+    "help": "客人想找人分攤時，先看同一條線不同人數的實際費用能不能比。問的是別的事就接著答。",
+    "sample": "您先問問朋友呀～我可以把不同人數每位要花多少列在一起，大家比較好商量。方便加一下您的 LINE 嗎？",
+    "contrast": "若只問多少錢，先核對這一條的價。不從曾討論的另一條移植優惠，缺價時不答應提供現成的價差表。",
+    "includes_invitation": true,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#1979/64837、64891、64899，不沿用舊優惠"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "pricing",
+    "situation": "客人在比較多找幾個人同行划不划算",
+    "help": "比較人數時，用同條件價格說明到底能不能省。一般詢價先給對方用得上的數字與條件。",
+    "sample": "如果大家比較在意預算，我也可以把團費跟需要另外準備的費用分開列給您看。",
+    "contrast": "能用同條件價格直接回答時先答。缺少價格就說明哪一項待核，不把可能改團型說成折扣。",
+    "includes_invitation": false,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#1979/64837、64891，限核對方法"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "local",
+    "situation": "對方說有需要會自己聯繫",
+    "help": "客人說會自己聯繫時，讓他慢慢看。有新問題就照常答。",
+    "sample": "好呀～您慢慢看😊",
+    "contrast": "只想留在這裡諮詢，就直接在這裡幫他。已約好下一步或已道別，可以不再多說。",
+    "includes_invitation": false,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#1468/47097–47101，去掉後續追問"
+      }
+    ]
+  },
+  {
+    "mode": "sales",
+    "occasion": "scheduled",
+    "situation": "聊過走路不方便，正好有沒講過且查過的步行資料",
+    "help": "若有未解的顧慮，想想有沒有還沒說過的具體幫助。沒有新價值就等。",
+    "sample": "如果您想，我也可以把要走路的幾段單獨列給您看～",
+    "contrast": "只知道景點或只有示意圖，不能推斷步行距離。有未完成承諾時按實際進度處理，沒有可交付的新內容就等。",
+    "includes_invitation": false,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#1594/51031、51043–45 作反例，示範為開發改寫"
+      }
+    ]
+  },
+  {
+    "mode": "en_advisor",
+    "occasion": "introduced",
+    "situation": "They want to discuss the trip with someone else.",
+    "help": "Travelling together is different from needing to share. If they want to discuss, can you save them work?",
+    "sample": "I can put the itinerary and photos together so you only have one thing to forward. Would WhatsApp work for you?",
+    "contrast": "If they just want a picture, show it here. A mention of a travel companion by itself calls for no invitation.",
+    "includes_invitation": true,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#870/31777，英文改寫，不移植地區條件"
+      }
+    ]
+  },
+  {
+    "mode": "au_chinese",
+    "occasion": "introduced",
+    "situation": "图片已发过，客人需要和家人一起看。",
+    "help": "提到同行人就接着聊。需要一起商量时，想想能不能替客人省掉翻找资料的麻烦。",
+    "sample": "我可以把这些图片和行程放在一起，您发给家里人就方便多了。用 WhatsApp 给您可以吗？",
+    "contrast": "如果只是在补充同行关系，接着聊就好。刚报过价按本模式等待时间执行。",
+    "includes_invitation": true,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#870/31777，简体改写，适用该模式的渠道与时间限制"
+      }
+    ]
+  },
+  {
+    "mode": "platform",
+    "occasion": "local",
+    "situation": "They want to share plans without leaving this conversation.",
+    "help": "If they need time, leave room. For new questions, offer help right here.",
+    "sample": "I can put the main points in one message here so you can forward it to your family.",
+    "contrast": "If they are just letting you know they need time, leave it there.",
+    "includes_invitation": false,
+    "evidence": [
+      {
+        "source_kind": "operator_review",
+        "source_id": "advisor-examples-20261216",
+        "pointer": "#870/31777，原平台改寫，沒有站外邀請"
+      }
+    ]
+  }
+]

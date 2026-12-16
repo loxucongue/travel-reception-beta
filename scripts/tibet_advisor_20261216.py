@@ -109,8 +109,25 @@ def build():
     return current
 
 
-if __name__=='__main__':
+def freeze_candidate(target, candidate):
+    """Never truncate a prior rehearsal, even if the pinned digest is unchanged."""
+    payload = json.dumps(candidate, ensure_ascii=False)
+    target.parent.mkdir(exist_ok=True, parents=True)
+    try:
+        stream = target.open('x', encoding='utf8')
+    except FileExistsError:
+        if json.loads(target.read_text('utf8')) != candidate:
+            raise ValueError('Keep the frozen candidate intact. Use a separate candidate folder.')
+        return
+    with stream:
+        stream.write(payload)
+
+
+def main():
     snap=build()
-    OUT.mkdir(exist_ok=True,parents=True)
-    (OUT/'candidate.json').write_text(json.dumps(snap,ensure_ascii=False),encoding='utf8')
+    freeze_candidate(OUT/'candidate.json', snap)
     print(snap['digest'],len(snap['catalog']['prices']))
+
+
+if __name__=='__main__':
+    main()

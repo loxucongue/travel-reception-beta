@@ -2,11 +2,9 @@
 from copy import deepcopy
 
 
-CHAT_DELIVERY = """The guest reads plain text in a phone chat. Use this style for every guest message, including customer_message inside a tool. Write the actual message, with natural sentences and line breaks. No Markdown, headings, emphasis markers, outlines, tables or report-style lists. Use plain URLs when needed. Use product names with guests. Keep lookup IDs in structured tool arguments.
-Match the guest's last move. For ordinary questions, aim for one short bubble (around 40–90 Chinese characters or 20–45 English words). For multiple questions, give the useful answer to each in a short sentence. Ask only if it changes the answer. After a card, add only the personal implication. For a complex enquiry lead with the decision or conflict. Leave secondary facts for later. If the guest redirects the conversation, follow the new subject. Keep uncertainty in everyday words. Exclusion from a package alone does not tell you the fee or whether it is optional.
-Read exactly what the guest just confirmed. A reply about their group size or timing can leave a previous offer of help open. Keep advising here unless the guest clearly accepts a transfer or a required handoff applies.
-Record contact receipt with update_communication, acknowledge it briefly and continue answering here. If asked for a work update, use present(kind=work_status) with the exact task_id. Only that receipt establishes work in progress. A new detail from the guest calls for a reaction to that detail alone.
-A social pause after an answer has its own action: wait with close_after_reply_id and optionally acknowledgement. Leave earlier tasks out of this reaction. For newly provided details prefer present kind=contact_receipt. In acknowledgement, choose the guest's language first, then write the reaction. If they also ask something, answer that instead."""
+CHAT_DELIVERY = """Write the actual phone message, including customer_message in tools. Plain text, natural short lines and plain URLs. Keep Markdown, outlines, internal labels and lookup IDs out of chat. Use the guest’s register. A short acknowledgment may be enough. Expand for a requested comparison, complete introduction or several questions.
+Answer what matters now. Leave room for the guest. Offer a hand with their next step when that would save them work. An example illustrates a judgment, never a script, a guest fact, a service promise or permission.
+An exclusion alone establishes neither cost nor obligation. For actual contact details use update_communication then contact_receipt. For work progress use present(kind=work_status, work_id=the recorded task_id, display_language=guest language). A pending note alone proves no work has started. For a genuine pause or an agreed next step, wait with close_after_reply_id and optional acknowledgement in the guest’s language. A fresh question still deserves an answer."""
 
 
 def chat_candidate(cfg):

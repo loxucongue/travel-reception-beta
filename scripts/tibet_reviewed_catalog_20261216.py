@@ -1,15 +1,15 @@
 """Data corrections from the recorded review. Build locally without replay or activation."""
 from copy import deepcopy
 import hashlib
-import json
 
 from beta.catalog_release import compile_catalog_release
-from scripts.tibet_advisor_20261216 import ROOT, OUT, build, proof
+from scripts.tibet_advisor_20261216 import ROOT, OUT, build, proof, freeze_candidate
 from scripts.tibet_fare_review_20261216 import _fact
 from pathlib import Path
 
 # Same checked inputs, recompiled under the current execution protocol.
-PARENT = 'e8042579e66a0b74d35babbb666b5ba8fda98fc281b5ad73561ad56d5f14038a'
+# v19 and the revised Tibet method. Does not re-authorize a paid run.
+PARENT = '9d02372a1908465d7f494fd5a5dd05a8d0814c4ee4f61b1ff0f2fc98c6c72abf'
 JIANGNAN = 'a55c2f534eafe9ee549cf84efaa67ad6d0743d4ab6068576a39206c1ec89b734'
 
 
@@ -51,11 +51,7 @@ def reviewed(parent, document):
 
 def main():
     current=reviewed(build(),ROOT/'private/business-html-20261206/1.txt')
-    OUT.mkdir(parents=True,exist_ok=True)
-    target = OUT / 'reviewed-candidate.json'
-    if target.exists() and json.loads(target.read_text('utf8'))!=current:
-        raise ValueError('Keep the frozen data review intact. Use a separate candidate folder.')
-    target.write_text(json.dumps(current,ensure_ascii=False),encoding='utf8')
+    freeze_candidate(OUT/'reviewed-candidate.json', current)
     print(current['digest'])
 
 

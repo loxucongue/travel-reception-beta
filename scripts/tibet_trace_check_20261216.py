@@ -102,7 +102,7 @@ class Recorded:
             yield {'type':'text','text':self.row['output']}
 
 
-async def replay(path,tape,snapshot):
+async def replay(path,tape,snapshot, *, recorder=Recorded):
     original=events(path,tape['case'])
     engine=create_engine('sqlite:///:memory:')
     Base.metadata.create_all(engine)
@@ -137,7 +137,7 @@ async def replay(path,tape,snapshot):
                     db.add(Job(id=jid,kind='reception' if turn else 'followup',owner=sid,status='running',
                                payload=meta,dedup_key=jid))
                     db.commit()
-                recorded=Recorded(row,ids)
+                recorded=recorder(row,ids)
                 await reception(sessions,jid,provider_factory=lambda profile:recorded)
                 with sessions() as db:
                     job=db.get(Job,jid)

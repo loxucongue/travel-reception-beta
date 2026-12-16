@@ -690,7 +690,7 @@ def guest_focus(data, config, mode):
         progress['promise_scope']=(
             'Only checks_started has a work receipt. Empty = no check evidenced in progress. '
             'pending = note only. needs_review = changed request. claimed = assigned only. '
-            'Use present kind=work_status with the matching unfinished_help task_id for a progress question. '
+            'Use present kind=work_status with work_id from the matching unfinished_help task_id. '
             'Do not infer the stage of a different request.')
     if data.get('closed_help'):
         progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
@@ -794,8 +794,15 @@ def service_continuity(focus, products, snapshot, mode, data):
                 continue
             if any(r.get('complete') is True and r.get('product_id')==rid and r.get('release_id')==active
                    and r.get('package_id')==package['id'] and r.get('package_version')==package['version']
+                   and r.get('execution_state') == 'recorded_for_rehearsal'
+                   and r.get('next_item_index') == r.get('total_items') == len(package['items'])
                    for r in introductions):
                 sent.update(i['reference_id'] for i in package['items'] if i['kind']=='fact')
+                # Counts describe a completed sequence, never an existing PDF or an external send.
+                summary.setdefault('completed_packages', []).append({
+                    'package_id': package['id'],
+                    'pictures': sum(i['kind'] == 'material' for i in package['items']),
+                    'text_parts': sum(i['kind'] == 'fact' for i in package['items'])})
         for topic in data.get('recent_visible_topics', []):
             if topic.get('product')==rid:
                 sent.update(topic.get('media',[]))
@@ -805,7 +812,7 @@ def service_continuity(focus, products, snapshot, mode, data):
     guest['consultation_progress']={'receipts':summaries,
         'use':('If they need help deciding, give one verifiable detail based on their own words. Look at additional_pictures. Avoid inferring benefits from a schedule or repeating earlier questions. Otherwise wait.'
                if trigger=='scheduled_review' else
-               'Compare with the last exchange. Build on what was shown; a receipt does not establish customer preference.')}
+               'These are materials already shown here, not a guest choice. If the guest is deciding with others, consider what they would otherwise have to sort out themselves.')}
     guest['consultation_progress']['price_scope'] = (
         'Only cards are counted. Check earlier chat for figures already discussed. Recheck their applicability before quoting.')
 
@@ -873,6 +880,14 @@ def prepare_advisor_context(snapshot, mode, context):
         receipt['content_location'] = 'Original assistant message in conversation history; use read_history when outside the visible window.'
     if data.get('conversation_focus'):
         data['conversation_focus']['current_guest']=guest_focus(data,snapshot['config'],mode)
+        # A model-authored gloss often contains advice the guest never gave.
+        # Keep the source and the operational topic without repeating that gloss
+        # as known customer speech. Persistent notes and work records are intact.
+        for claim in data.get('trip', {}).get('concerns', {}).values():
+            if (isinstance(claim, dict) and isinstance(claim.get('value'), dict)
+                    and any(e.get('source_kind') == 'customer_event' and e.get('quote')
+                            for e in claim.get('evidence', []))):
+                claim['value'].pop('concern', None)
     discussion = data.pop('last_text_discussion', {})
     prepared = advisor_context(snapshot, mode, context)
     if data.get('conversation_focus'):

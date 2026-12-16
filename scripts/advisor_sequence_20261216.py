@@ -75,8 +75,14 @@ def approve_fee_text(config, graph):
         raise ValueError('Standalone fee text unavailable')
 
 
+# The offline transformation can be regression-tested against v19. The paid
+# manifest below remains pinned to its original, closed allocation.
+RECOMPILED_SOURCE = 'ebb002a3b533ce64c561306864954696b6a547178d95c6ec340e2266269d55af'
+
+
 def revise(snapshot):
-    if (snapshot['digest'] != DIGEST or digest({k:v for k,v in snapshot.items() if k!='digest'}) != DIGEST
+    if (snapshot['digest'] != RECOMPILED_SOURCE or
+            digest({k:v for k,v in snapshot.items() if k!='digest'}) != RECOMPILED_SOURCE
             or not snapshot['trial_only']):
         raise ValueError('Changed source release')
     config, graph = deepcopy(snapshot['config']), deepcopy(snapshot['catalog'])
