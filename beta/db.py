@@ -1,9 +1,9 @@
 import os
 from functools import lru_cache
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
-from sqlalchemy import JSON, DateTime, Integer, String, Text, UniqueConstraint, create_engine, inspect, text
+from sqlalchemy import JSON, DateTime, Integer, String, Text, UniqueConstraint, create_engine, func, inspect, select, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -60,6 +60,17 @@ def _factory(url):
 
 def put(db, kind, payload, owner="", id=None):
     item = Record(kind=kind, payload=payload, owner=owner, **({"id": id} if id else {}))
+    if kind == 'message' and owner:
+        # Conversation writes are serialized by the session lock. An equal
+        # timestamp would otherwise sort simultaneous messages by random UUID.
+        previous = db.scalar(select(func.max(Record.created_at)).where(
+            Record.owner == owner, Record.kind == 'message'))
+        stamp = now()
+        if previous is not None:
+            if previous.tzinfo is None:  # SQLite stores UTC without its offset.
+                previous = previous.replace(tzinfo=timezone.utc)
+            stamp = max(stamp, previous + timedelta(microseconds=1))
+        item.created_at = stamp  # Leave the original occurred_at in the event untouched.
     db.add(item)
     db.flush()
     return item
