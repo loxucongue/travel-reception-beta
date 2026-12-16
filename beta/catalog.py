@@ -336,7 +336,7 @@ class IntroductionItem(Document):
     id: str
     kind: Literal['fact', 'material']
     reference_id: str
-    image_role: Literal['overview','scene'] | None = Field(None, exclude_if=lambda v: v is None)
+    image_role: Literal['overview','scene','stay','vehicle'] | None = Field(None, exclude_if=lambda v: v is None)
     # Alternate assets occupy the same slot, including on a language change.
     material_by_language: dict[Literal['en','zh'], str] = Field(default_factory=dict, exclude_if=lambda v: not v)
 

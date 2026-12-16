@@ -1,0 +1,927 @@
+{
+  "review_date": "2026-12-16",
+  "scope": "offline_review_only",
+  "git_hash_basis": "unmodified Git blob bytes",
+  "legacy_commit": "f346949bca16a6127e62a70b8defc5807b47b149",
+  "beta_commit": "140e3cf797db810fd95ff89db120084416735469",
+  "legacy_files": {
+    "M": [
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/peach-11d-2027/SKILL.md",
+        "sha256": "1de3f715d63f68f8841605bcf9810927db2e240ff3710aa977f524e5d0cb7b89",
+        "lines": 49
+      },
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/peach-9d-2027/SKILL.md",
+        "sha256": "1bf6d714f1395c7877fd23330b82bee57e42be3f53cb7c4546a7e380c83d7318",
+        "lines": 49
+      },
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/tibet-essence-8d/SKILL.md",
+        "sha256": "d48766edbb06df4c6bd66218ad4982c49297a43efb805943521c0a21eef4c66c",
+        "lines": 46
+      },
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/tibet-linzhi-8d/SKILL.md",
+        "sha256": "a47e7478a03643dfab5e280f8d5c0edf8be56ede1dfdcc9371819a277329d8e1",
+        "lines": 54
+      },
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/tibet-overview-10d/SKILL.md",
+        "sha256": "12e546f34fe5b7c19d4512803462b845e36ceb0fa502f4577f8a61b957db929e",
+        "lines": 46
+      },
+      {
+        "path": "releases/march-recommendation-20261126/payload/backend/app/reception_v3/skills/tibet-winter-8d/SKILL.md",
+        "sha256": "5f4f370df8b56060d70026051b31ad24f44627ed15e3f0c3328078ef8a3b06b8",
+        "lines": 38
+      }
+    ],
+    "V": [
+      {
+        "path": "releases/tibet-entry-value-20261125/payload/backend/app/reception_v3/skills/tibet-ali-15d/SKILL.md",
+        "sha256": "8cc9db65783759d3d7690a148f6bab8af2a8932a03951171c2c00404965f2fc6",
+        "lines": 68
+      }
+    ],
+    "C": [
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/skills/tibet-reception/SKILL.md",
+        "sha256": "86d9363a6729759f34e5405d67f1ac7431faabe090d22cd0b5914f8614775903",
+        "lines": 448
+      },
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/prompt.py",
+        "sha256": "24e103ec5ac28c0863ba9f1fc4834e8a7afe6c2e99c87c80b3aaf33acba672a5",
+        "lines": 144
+      },
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/runtime.py",
+        "sha256": "4db28833e1be14c6ad0797e353be0ecccc3d17fc4a0913635ac1e536bebfef3a",
+        "lines": 846
+      },
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/interaction_followup.py",
+        "sha256": "3b8100e6c233da049c92891a09ba1bbbf991387a21f967b50c081191e4bc272d",
+        "lines": 102
+      },
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/contact_details.py",
+        "sha256": "c0c48bef29210c5d740193adbe2798fb0293ede7be36b90e5ef3ede68094a336",
+        "lines": 95
+      },
+      {
+        "path": "releases/consultation-20261206/payload/backend/app/reception_v3/skills.py",
+        "sha256": "3774988d69d1f05ce2e4a502e71f031e5a087f95f460c92d664e552715c8f3af",
+        "lines": 247
+      }
+    ],
+    "H": [
+      {
+        "path": "releases/harbin-tw-20261213/payload/backend/app/reception_v3/service.py",
+        "sha256": "3d3124ae5c4eaa0dfdf0d80e20be84681d5c5c349bbbea3513581264c3ede80c",
+        "lines": 1424
+      }
+    ],
+    "Q": [
+      {
+        "path": "releases/quote-labels-20261129/payload/backend/app/reception_v3/party_quotes.py",
+        "sha256": "11d19b6a2f6630c79ee2d828d8953a35319dbce1e183bd7067b2b546b8c223f0",
+        "lines": 305
+      }
+    ]
+  },
+  "legacy_records": [
+    {
+      "path": "releases/contact-close-1215/README.md",
+      "sha256": "210ae8b37c04a4369f6f4618a58e47be515981335df549e3e7bcdc2631cb1fdf",
+      "lines": 9
+    },
+    {
+      "path": "releases/consultation-20261206/README.md",
+      "sha256": "b7d3307cea0a1f7408e5cb6d3d652fceb877eb6282219476c2a75b21c8d9d771",
+      "lines": 40
+    },
+    {
+      "path": "releases/quote-labels-20261129/RESULTS.txt",
+      "sha256": "fd324bb5cb060d7b8080f400f377f7da622dfe1f2a4779e3bacff6ef0dbb148e",
+      "lines": 55
+    },
+    {
+      "path": "releases/march-recommendation-20261126/DEPLOYMENT.txt",
+      "sha256": "4c07f08b441978496e7108e73a0f7203ebb19d87bcc1914caf7e4b8c13479fc4",
+      "lines": 50
+    },
+    {
+      "path": "releases/tibet-entry-value-20261125/REPORT.txt",
+      "sha256": "0c14fc69c120cf58fd50a7333057f3bc0db63d9f8384488106b3817545e37f06",
+      "lines": 28
+    }
+  ],
+  "beta_files": [
+    {
+      "path": "docs/desk-continuation-20261215.md",
+      "sha256": "05a8ce2296ba501b0b4892d33dd76d57884bb5ce2623487543860830df855f7b",
+      "lines": 45
+    },
+    {
+      "path": "docs/sales-acceptance-20261215.md",
+      "sha256": "1b95ba8e6079b30cf4c0fac8116fedd1e8fb99ed4a6d3c5e739e6d7f06778527",
+      "lines": 156
+    },
+    {
+      "path": "scripts/prepare_inherited_products_20261211.py",
+      "sha256": "32d718194209514f4bc293093b29aba22fe2de21eb278f4b8c7c916fd1ea4497",
+      "lines": 81
+    },
+    {
+      "path": "beta/advisor_practice.py",
+      "sha256": "553be200ca56a9c5421b9e24f7744c1c137c4044422e49aac0ef95ec0db9a216",
+      "lines": 126
+    },
+    {
+      "path": "beta/advisor_context.py",
+      "sha256": "ade656866dbb9f916768ec99eb670ad5fb9f125fe0f19f5e25e2955641210b34",
+      "lines": 927
+    },
+    {
+      "path": "beta/catalog_actions.py",
+      "sha256": "c7ddd3a0f018c5ffe8c432402314607634f0d8c853c8ccfd4fbd5579d66e02f1",
+      "lines": 516
+    },
+    {
+      "path": "beta/catalog_execution.py",
+      "sha256": "f760410fd4679bcf7ec3447ac6abe44be44835443b7a07794f03e88b425fe42f",
+      "lines": 469
+    },
+    {
+      "path": "beta/catalog_runtime.py",
+      "sha256": "0fe3302ee90b4f1066f340e19f5c8b4e2c8f2b68c793c0b83b771f1a22d34cc6",
+      "lines": 556
+    },
+    {
+      "path": "beta/catalog_service.py",
+      "sha256": "a44588959733d4426dc88ea1a64bbbd5b82757681bc411e67c5ea8c5f15341ff",
+      "lines": 737
+    },
+    {
+      "path": "beta/communication.py",
+      "sha256": "c34c867218958f85e3a1390b812514710bcbe5bd1500006750b4b063d7159520",
+      "lines": 116
+    },
+    {
+      "path": "beta/conditional_quotes.py",
+      "sha256": "0f100a85799da5ffe352800d8a0c7237a7fe133f4edaad90d521b885a041c9b7",
+      "lines": 78
+    },
+    {
+      "path": "beta/consultation.py",
+      "sha256": "7f31be7f79b9b15045ead3edbff3abe74b0663e0667f2e59b73fc8420c9f0b3f",
+      "lines": 294
+    },
+    {
+      "path": "beta/followups.py",
+      "sha256": "f60fd55451360b288de564889da62b1de2bc2a4756d6cb6f3296b06e315926fa",
+      "lines": 71
+    },
+    {
+      "path": "beta/followup_schedule.py",
+      "sha256": "a996d7c71b9ca160f996c8980c10e9ca2379c70bd0c72c736320ca0745bc61d7",
+      "lines": 128
+    },
+    {
+      "path": "beta/presentation_context.py",
+      "sha256": "41baf8e75a8ef65d9d543642ea922f10d8d16a61f2fc18f4895870417e7414dc",
+      "lines": 407
+    },
+    {
+      "path": "beta/pricing.py",
+      "sha256": "4eb9fbe26aae146e3597fee03da4d56f80a35dfcf636a17599e96e4a81c742c0",
+      "lines": 61
+    },
+    {
+      "path": "beta/quote_presentation.py",
+      "sha256": "ec4c181b0eafaa479d966c315241b099ad82c6436f4982410b3632e527bd83f7",
+      "lines": 105
+    },
+    {
+      "path": "beta/supplement_quotes.py",
+      "sha256": "8a8ca93175a83b382f613ca9e6c794c5c56ccdf85140449c8fa3c33a9fb6cbcc",
+      "lines": 71
+    },
+    {
+      "path": "beta/timing_check.py",
+      "sha256": "a00406217d5949acf71897b284cacf28353906369b731ff608637649424d8e7a",
+      "lines": 102
+    }
+  ],
+  "beta_candidate": {
+    "origin": "sales-acceptance-20261215/repair",
+    "trial_only": true,
+    "digest": "657c8fb598e7f6826c65f25816a0b642cccf73a1f82a7b2d354a40b29256fe1d",
+    "file_sha256": "6bc5ad52521e4df2ddd2c41863bd87173cdd4443bb7dcbe9c8c19db0615aaf21",
+    "modes": {
+      "sales": {
+        "core_skills": [
+          "consultation",
+          "contact",
+          "reengagement",
+          "introduction"
+        ],
+        "proactive_contact": true,
+        "value_followup_minutes": 15
+      },
+      "platform": {
+        "core_skills": [
+          "consultation",
+          "reengagement",
+          "introduction"
+        ],
+        "proactive_contact": false,
+        "value_followup_minutes": null
+      },
+      "au_chinese": {
+        "core_skills": [
+          "consultation",
+          "contact",
+          "reengagement",
+          "introduction"
+        ],
+        "proactive_contact": true,
+        "value_followup_minutes": null
+      },
+      "en_advisor": {
+        "core_skills": [
+          "consultation",
+          "contact",
+          "reengagement",
+          "introduction"
+        ],
+        "proactive_contact": true,
+        "value_followup_minutes": null
+      }
+    },
+    "scoped_methods": [
+      "sales_consultation",
+      "sales_contact",
+      "sales_planning"
+    ],
+    "method_rules": {
+      "overnight_scope": [
+        "en-t5",
+        "en-t6",
+        "en-a8",
+        "en-c9",
+        "en-d9",
+        "en-e10",
+        "en-f11",
+        "en-g13"
+      ],
+      "winter-service": [
+        "winter-harbin-9"
+      ]
+    },
+    "followup": {
+      "daily_followups": 1,
+      "stop_followups_after_contact_added": true,
+      "followup_horizon_days": 7,
+      "followup_reply_delay_minutes": 5,
+      "followup_alternative_delay_minutes": 60,
+      "followup_daily_at": "20:00",
+      "advisor_followup_enabled": true,
+      "advisor_followup_delay_minutes": 30
+    },
+    "routes": {
+      "en-t5": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-t5-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-t6": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-t6-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-a8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-a8-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-b8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-b8-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-c9": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-c9-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-d9": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-d9-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-e10": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-e10-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-f11": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-f11-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-g13": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-g13-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-a10": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-a10-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-b8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-b8-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-l8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-l8-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-p11": {
+        "price_kinds": {
+          "retail": 8
+        },
+        "price_bands": [
+          [
+            "shared",
+            1,
+            1,
+            "unknown"
+          ],
+          [
+            "shared",
+            2,
+            2,
+            "unknown"
+          ],
+          [
+            "shared",
+            3,
+            3,
+            "unknown"
+          ],
+          [
+            "shared",
+            4,
+            4,
+            "unknown"
+          ],
+          [
+            "private",
+            4,
+            4,
+            "unknown"
+          ],
+          [
+            "shared",
+            5,
+            5,
+            "unknown"
+          ],
+          [
+            "shared",
+            6,
+            6,
+            "unknown"
+          ],
+          [
+            "private",
+            6,
+            6,
+            "unknown"
+          ]
+        ],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-p11-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-p9": {
+        "price_kinds": {
+          "retail": 8
+        },
+        "price_bands": [
+          [
+            "shared",
+            1,
+            1,
+            "unknown"
+          ],
+          [
+            "shared",
+            2,
+            2,
+            "unknown"
+          ],
+          [
+            "shared",
+            3,
+            3,
+            "unknown"
+          ],
+          [
+            "shared",
+            4,
+            4,
+            "unknown"
+          ],
+          [
+            "private",
+            4,
+            4,
+            "unknown"
+          ],
+          [
+            "shared",
+            5,
+            5,
+            "unknown"
+          ],
+          [
+            "shared",
+            6,
+            6,
+            "unknown"
+          ],
+          [
+            "private",
+            6,
+            6,
+            "unknown"
+          ]
+        ],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-p9-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "au-cn-w8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "au-cn-w8-opening",
+            "modes": [
+              "sales",
+              "au_chinese"
+            ],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-p11": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-p11-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-p9": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-p9-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "en-w8": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "en-w8-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "jiangnan-5d": {
+        "price_kinds": {
+          "reference": 3
+        },
+        "price_bands": [
+          [
+            "private",
+            2,
+            3,
+            "separate_quote"
+          ],
+          [
+            "private",
+            4,
+            5,
+            "separate_quote"
+          ],
+          [
+            "private",
+            6,
+            7,
+            "separate_quote"
+          ]
+        ],
+        "introduction_status": {
+          "retired": 1,
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "jiangnan-5d-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "beijing-5d": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "beijing-5d-opening",
+            "modes": [],
+            "order": [
+              "overview",
+              "fact",
+              "scene",
+              "fact",
+              "scene",
+              "fact",
+              "fact"
+            ]
+          }
+        ]
+      },
+      "winter-harbin-9": {
+        "price_kinds": {},
+        "price_bands": [],
+        "introduction_status": {
+          "approved": 1
+        },
+        "active_packages": [
+          {
+            "id": "winter-harbin-9-intro",
+            "modes": [],
+            "order": [
+              "fact",
+              "overview",
+              "scene",
+              "fact",
+              "scene"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

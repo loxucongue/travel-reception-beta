@@ -63,13 +63,13 @@ def _conditions_view(product, *, essentials=False):
     """Keep whole topics, including conflicting records and their dependencies."""
     facts = product.get('facts', [])
     keys = {'service', 'reference_scope', 'product_scope', 'arrival_departure',
-            'departure_reference', 'departure_schedule', 'included', 'excluded',
+            'departure_reference', 'departure_schedule', 'operating_conditions', 'included', 'excluded',
             'group_terms', 'room', 'accommodation', 'pricing_condition',
             'price_scope', 'price_status', 'price_availability', 'service_options',
             'age', 'service_scope', 'scope', 'itinerary_precision', 'traveler_eligibility',
             'planning_scope', 'source_service_scope', 'accommodation_spec'}
     if essentials:
-        keys={'reference_scope','product_scope','departure_schedule','departure_reference',
+        keys={'reference_scope','product_scope','departure_schedule','departure_reference','operating_conditions',
               'arrival_departure','group_terms','service_scope','service','scope','traveler_eligibility'}
     pending = {f['id'] for f in facts if f['key'] in keys}
     keep = set()
@@ -121,7 +121,8 @@ def _service_view(product):
     return view
 
 
-def advisor_context(snapshot, mode, context, *, max_chars=18000):
+def product_references(snapshot, context):
+    """Rank same-release objects once for current facts and regional methods."""
     trip = context.get('trip', {})
     references = {}
 
@@ -174,6 +175,42 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
                 if len(routes.intersection(references)) >= 2:
                     break
 
+    return references
+
+
+def additional_pictures(snapshot, item, context, mode):
+    """Suggest only scoped, non-package photos on a completed single-product visit."""
+    rid = item['id']
+    release = context.get('active_release_id')
+    if not release or not any(
+            r.get('product_id') == rid and r.get('complete') is True and r.get('release_id') == release
+            for r in context.get('recorded_introductions', [])):
+        return
+    omit = {mid for t in context.get('recent_visible_topics', []) for mid in t.get('media', [])}
+    for p in snapshot.get('catalog', {}).get('introductions', []):
+        if (p['product_id'] == rid and p['status']=='approved' and
+                (not p.get('service_modes') or mode in p['service_modes'])):
+            for slot in p['items']:
+                if slot['kind']=='material':
+                    omit.add(slot['reference_id'])
+                    omit.update(slot.get('material_by_language', {}).values())
+    # The public read already checked usage permission. Exclude duplicates by hash too.
+    blobs = {m['id']:m['sha256'] for m in snapshot.get('catalog',{}).get('materials', [])}
+    seen = {blobs[mid] for mid in omit if mid in blobs}
+    options = []
+    for pic in item.get('material_references', []):
+        mid=pic['id']
+        if mid in blobs and blobs[mid] not in seen and pic.get('caption'):
+            options.append({'id':mid,'caption':pic['caption'][:120]})
+            seen.add(blobs[mid])
+            if len(options)==3:
+                break
+    if options:
+        return {'options':options, 'scope':'Outside the introduction and recent receipts. Check prior exchanges for relevance. A caption is a reference only, not proof of location, season or inclusion. If useful present one recommendation with material_ids and reasons. Otherwise wait.'}
+
+
+def advisor_context(snapshot, mode, context, *, max_chars=18000):
+    references = product_references(snapshot, context)
     products, omitted = [], []
     remaining = max_chars
     for id, relationships in references.items():
@@ -199,6 +236,18 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         product['reload'] = reload
         _product_view(product,'present' in snapshot.get('config',{}).get('tools',()))
         charge_options(product,snapshot,mode,product['id'])
+        # A passive reminder is not a fee enquiry. Preserve scoped coverage
+        # and the route to the full record, not an unsolicited amount or memo.
+        if (context.get('conversation_focus',{}).get('progress',{}).get('trigger')=='scheduled_review'
+                and len(references)==1 and 'present' in snapshot.get('config',{}).get('tools',())
+                and 'read_catalog' in snapshot['config']['tools'] and not context.get('human_control')
+                and not context.get('advisor_collaboration')):
+            options = additional_pictures(snapshot, item, context, mode)
+            if options:
+                product['additional_pictures'] = options
+        if product.pop('financial_terms', None):
+            product['not_loaded'].append('financial_terms')
+            product['charge_lookup']={'ids':[id], 'dimensions':['financial_terms']}
         size = len(json.dumps(compact_evidence(product), ensure_ascii=False))
         if size > remaining or 'previous_price_lookup_only_not_selected' in relationships:
             product = _conditions_view(product)
@@ -589,9 +638,9 @@ def guest_focus(data, config, mode):
         progress['delivery'] = delivery
     if questions:
         progress['concerns_to_review']=[
-            {k:q[k] for k in ('topic','source_id','status','product_id','remaining') if q.get(k)}
+            {k:q[k] for k in ('topic','source_id','quote','status','product_id','remaining') if q.get(k)}
             for q in questions[:3]]
-        progress['concern_scope']='Check original guest words. Answered means I replied, not guest agreement. Address an outstanding gap with one applicable detail or explain what remains open.'
+        progress['concern_scope']='Compare the topic label against the quoted words. Labels are interpretations. A detail about a companion alone is not a concern. Answered means I replied, not guest agreement.'
     if data.get('unfinished_help'):
         progress['outstanding_promises']=[
             {'status':t.get('status','pending'),**{k:t[k] for k in ('task_id','purpose','topic','source_id') if k in t}}
@@ -650,6 +699,55 @@ def guest_focus(data, config, mode):
     elif 'present' in config['tools']:
         progress['contact']={'first_invitation':'Use the conversation to distinguish a decision from a pause. After answering, if sharing a comparison or cost summary helps their decision, offer it with one optional invitation. A skipped question is not a reason to invite. Check for prior offers, refusal and preference to stay here.'}
     return progress
+
+
+def service_continuity(focus, products, snapshot, mode, data):
+    """Summarize what could be offered next without classifying an utterance.
+
+    Use only committed, same-release receipts. Omit uninspected routes and
+    previously suggested alternatives; a display never proves agreement.
+    """
+    guest = focus['current_guest']
+    records = guest.get('delivery', {}).get('shown_by_product', {})
+    routes = [p for p in products if p['kind']=='route' and p['id'] in records
+              and set(p.get('relationships',[])) - {'recorded_recommendation','previous_price_lookup_only_not_selected'}]
+    if not routes:
+        return
+    trigger = focus.get('progress', {}).get('trigger')
+    active = data.get('active_release_id')
+    introductions = data.get('recorded_introductions', [])
+    summaries = []
+    for route in routes:
+        rid = route['id']
+        receipt = records[rid]
+        summary = {'product_id': rid, 'intro_seen': bool(receipt.get('full_intro_seen')),
+                   'price_seen': bool(receipt.get('quote_seen'))}
+        # Do not mistake planned or interrupted steps for completed displays.
+        sent = set()
+        for package in snapshot['catalog'].get('introductions', []):
+            if (package['product_id']!=rid or package['status']!='approved' or
+                    package.get('service_modes') and mode not in package['service_modes']):
+                continue
+            if any(r.get('complete') is True and r.get('product_id')==rid and r.get('release_id')==active
+                   and r.get('package_id')==package['id'] and r.get('package_version')==package['version']
+                   for r in introductions):
+                sent.update(i['reference_id'] for i in package['items'] if i['kind']=='fact')
+        for topic in data.get('recent_visible_topics', []):
+            if topic.get('product')==rid:
+                sent.update(topic.get('media',[]))
+        if sent:
+            summary['previously_presented_refs'] = sorted(sent)
+        summaries.append(summary)
+    guest['consultation_progress']={'receipts':summaries,
+        'use':('If they need help deciding, give one verifiable detail based on their own words. Look at additional_pictures. Avoid inferring benefits from a schedule or repeating earlier questions. Otherwise wait.'
+               if trigger=='scheduled_review' else
+               'Compare with the last exchange. Build on what was shown; a receipt does not establish customer preference.')}
+    if (trigger=='guest_message' and 'first_invitation' in guest.get('contact',{})
+            and any(r['intro_seen'] or r['price_seen'] for r in summaries)):
+        guest['contact']['first_invitation']=(
+            'A travel companion alone is not a decision pause. When discussing a decision together, give a takeaway and offer one way '
+            'to send it before asking for more details. Distinguish an actual pause, prior invitation or refusal. '
+            'The contact method governs. A receipt alone is not a reason to invite.')
 
 
 def scheduled_product_scope(data, prepared):
@@ -718,6 +816,7 @@ def prepare_advisor_context(snapshot, mode, context):
     prepared = advisor_context(snapshot, mode, context)
     if data.get('conversation_focus'):
         consultation_options(data['conversation_focus'], prepared['products'], snapshot['config']['tools'])
+        service_continuity(data['conversation_focus'], prepared['products'], snapshot, mode, data)
     discussed = [p['id'] for p in prepared['products'] if 'discussed_in_text_not_selected' in p['relationships']]
     if discussed and data.get('conversation_focus'):
         data['conversation_focus']['previous_route_discussion'] = {

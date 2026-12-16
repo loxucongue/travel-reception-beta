@@ -27,9 +27,12 @@ def conditional_quotes(service, product_id, departure, party_size, children,
         if not lower <= count <= upper: continue
         probes.add((count, children if children is not None else 0, price.group_type))
     offers = {}; references = {}; gaps = set(); gap_details = {}; prerequisites = {}; base = {}; inapplicable = []
+    terms = {}
     for count, child_count, group in sorted(probes):
         result = service.quote(product_id, departure, count, child_count, group, departure_window,
                                verified_acknowledgements=acknowledgements)
+        # A later, unpriced probe must not erase an earlier valid linked term.
+        terms.update({t['id']: t for t in result.get('financial_terms', [])})
         base = result
         gaps.update(result.get('missing', []))
         for detail in result.get('missing_details',[]):
@@ -59,7 +62,17 @@ def conditional_quotes(service, product_id, departure, party_size, children,
                                   'children_scope': 'Explicit conditional pricing scenario, not a recorded customer fact'},
                     unresolved_customer_inputs=missing_inputs)
                 target[price.id] = view
+    if terms:
+        base = {**base, 'financial_terms': list(terms.values())}
     if not probes:
+        # The operating calendar is product-scoped, unlike adult price tiers.
+        # An unusual party or an unpriced group can still ask about a closure.
+        if departure:
+            from beta.operating_dates import check_operating_date
+            operating = [f for f in service.entities[product_id]['facts'] if f['key']=='operating_conditions']
+            if operating:
+                base = {'operating_conditions': operating,
+                        'departure_check': check_operating_date(operating, departure)}
         gaps.add('applicable_recorded_price_band')
         gap_details['applicable_recorded_price_band']={
             'field':'applicable_recorded_price_band','origin':'catalogue_data',
@@ -73,6 +86,6 @@ def conditional_quotes(service, product_id, departure, party_size, children,
             'missing': missing,
             'missing_details':[gap_details[key] for key in missing if key in gap_details],
             'customer_prerequisites': list(prerequisites.values()), 'inapplicable': inapplicable,
-            **{key: base[key] for key in ('operating_conditions', 'fare_coverage', 'financial_terms') if key in base},
+            **{key: base[key] for key in ('operating_conditions', 'departure_check', 'fare_coverage', 'financial_terms') if key in base},
             'booking': False, 'requires_confirmation': True, 'customer_total_computed': False,
             'interpretation': 'These unit prices describe the stated fare bands. A party count alone does not establish its adult/child composition or service type, so no group total is calculated. Explain a relevant unit price with its conditions; once the guest supplies the missing inputs, quote can calculate the applicable fare. Unknown child fares need specialist confirmation. Availability remains unknown.'}

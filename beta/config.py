@@ -12,6 +12,8 @@ class Mode(BaseModel):
     core_skills: list[str] = Field(default_factory=list, description='Shared configured methods active for this service mode. Product-specific methods remain selected by the agent on demand.')
     value_followup_minutes: int | None = Field(None, ge=1, le=1440, exclude_if=lambda value: value is None,
         description='Delay for after-response help in this mode. Does not change quote invitations or scheduled introductions.')
+    contact_followup_minutes: int | None = Field(None, ge=1, le=1440, exclude_if=lambda value: value is None,
+        description='Delay for an optional after-response invitation review in this mode. No automatic sending.')
     chinese_script: Literal['Hans','Hant'] | None = Field(None, exclude_if=lambda value: value is None,
         description='Chinese template script only. Does not select a language, nationality, or contact policy.')
     proactive_contact: bool = Field(False, description='Allows proactive invitations to share external contact details; does not prohibit all useful on-platform follow-up.')

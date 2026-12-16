@@ -1,20 +1,23 @@
 import React from 'react';
-import {ConditionalFare} from './ConditionalFare';
+import {ConditionalFare, DepartureDates} from './ConditionalFare';
 
 export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'en'}){
  const t=(zh:string,en:string)=>language==='en'?en:zh;
  const group=(v:string)=>v==='shared'?t('拼团','Shared tour'):v==='private'?t('独团','Private tour'):v==='custom'?t('定制','Custom tour'):t('团型待核实','Group type unconfirmed');
  const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v==='person_trip'?t('人／全程','person / trip'):v==='room'?t('间','room'):v;
  const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
+ const closed=!count&&r?.departure_check?.status==='success'&&r.departure_check.departure&&r.departure_check.evidence?.length>0&&r.departure_check.matches?.some((m:any)=>m.field==='unavailable_ranges');
  return <section aria-label={t('报价资料','Quotation evidence')}>
  <p>{t('以下金额与条件直接来自报价记录；不代表预订确认。','Amounts and conditions come directly from the quotation record; no booking is confirmed.')}</p>
  {r?.party_context?.query_scope==='reference'&&<p role="note"><strong>{t('独立条件示例，并非您的同行组合报价，也不能作为您这组的成人或儿童分项价。','Separate illustrative scenario, not a quote or an adult/child component price for your party.')}</strong></p>}
- {!count&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
+ {closed&&<p role="status"><strong>{r.departure_check.departure} · {t('这条线路当天不开团','This tour does not operate on this date')}</strong></p>}
+ {!count&&!closed&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
  {r?.offers?.map((o:any)=><section key={o.offer_id}>
  <h4>{o.reference_only?t('有条件团费参考','Conditional fare reference'):t('指定日期团费','Fare for the queried date')}</h4>
  <p>{group(o.group_type)}</p>
  <p><strong>{o.currency} {o.amount}</strong> / {unit(o.unit)} · {t('团费合计','Fare total')} {o.currency} {o.total}</p>
- <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children} · {o.departure||t('出发日未定','Departure undecided')}</p>
+ <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children}</p>
+ <DepartureDates offer={o} language={language}/>
  <p>{t('资料日期范围','Recorded validity')}: {o.valid_from} – {o.valid_until}</p>
  {!!o.eligibility?.weekday_names?.length&&<p>{t('参考出发日','Scheduled weekdays')}: {o.eligibility.weekday_names.join(', ')}</p>}
  {!!o.eligibility?.minimum_notice_days&&<p>{t('此价格提前天数','Notice days for this fare')}: {o.eligibility.minimum_notice_days}</p>}
@@ -24,8 +27,8 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  <h4>{t('参考价 · 适用条件尚未全部确认','Reference fare · applicability requires confirmation')}</h4>
  <p><strong>{o.currency} {o.amount}</strong> / {unit(o.unit)} · {t('按查询人数估算团费','Illustrative fare total for queried party')} {o.currency} {o.reference_total}</p>
  <p>{t('查询人数','Queried party')}: {o.party_size} · {t('儿童人数','Children')}: {o.children}</p>
- <p>{o.validity_state==='year_unconfirmed'?t('有效年份未注明','Validity year unconfirmed'):`${o.valid_from} – ${o.valid_until}`}{!!o.months?.length&&` · ${t('月份','Months')}: ${o.months.join(', ')}`}</p>
- {o.requested_departure&&<p>{t('查询日期；尚未确认适用','Requested date; applicability not confirmed')}: {o.requested_departure}</p>}
+ <p>{o.validity_state==='year_unconfirmed'?t('有效年份未注明','Validity year unconfirmed'):`${t('资料日期范围','Recorded validity')}: ${o.valid_from} – ${o.valid_until}`}{!!o.months?.length&&` · ${t('月份','Months')}: ${o.months.join(', ')}`}</p>
+ <DepartureDates offer={o} language={language}/>
  <p>{t('原始适用说明','Source terms (original wording)')}: {o.description}</p>
  <p>{t('不适用条件','Exclusions (original wording)')}: {o.excluded_conditions.join('；')}</p>
  <p>{t('待核实','Unconfirmed (original wording)')}: {o.unconfirmed_conditions.join('；')}</p>

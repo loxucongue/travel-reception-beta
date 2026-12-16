@@ -38,7 +38,9 @@ def test_large_product_keeps_scope_conditions_conflicts_and_reload(monkeypatch):
     before=deepcopy(product)
     ctx={'method_entity_ids':['p']}
     result=advisor_context({'digest':'d'},'sales',ctx)['products'][0]
-    assert result['financial_terms']==before['financial_terms'] and product==before
+    assert product==before and 'financial_terms' not in result
+    assert 'financial_terms' in result['not_loaded']
+    assert result['charge_lookup']==dict(ids=['p'],dimensions=['financial_terms'])
     assert [f['value'] for f in result['facts']]==['condition','yes','no']
     assert result['facts'][1]['qualifying_fact_ids']==['s']
     assert 'culture' in result['not_loaded'] and result['end_place']=='B'

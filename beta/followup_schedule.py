@@ -16,8 +16,9 @@ def due_time(args, policy, at, last_followup_at=None, *, mode=None):
         if value.tzinfo is None or value<=at:raise ValueError('Future time with timezone required')
         return value
     if timing=='after_response':
-        override=(mode or {}).get('value_followup_minutes')
-        if args['purpose']=='value_followup' and override is not None:
+        delay_key={'value_followup':'value_followup_minutes','contact_invitation':'contact_followup_minutes'}.get(args['purpose'])
+        override=(mode or {}).get(delay_key)
+        if override is not None:
             return at+timedelta(minutes=override)
         key='followup_alternative_delay_minutes' if args['purpose']=='alternative_introduction' else 'followup_reply_delay_minutes'
         return at+timedelta(minutes=policy.get(key,Policy.model_fields[key].default))

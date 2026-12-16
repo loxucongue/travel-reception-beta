@@ -45,7 +45,7 @@ def test_questions_do_not_promote_assumptions_or_create_tasks():
     context={'trip':{'pending_questions':[{'topic':'cost','source_id':'ev','remaining':'确认儿童费用',
              'status':'partial','quote':'guest wording','answer_id':'a'}]},'unfinished_help':[{'source_id':'m'}]}
     p=guest_focus(context,{'policy':{},'modes':{'here':{'proactive_contact':False}},'tools':[]},'here')
-    assert p['concerns_to_review']==[dict(topic='cost',source_id='ev',status='partial',remaining='确认儿童费用')]
+    assert p['concerns_to_review']==[dict(topic='cost',source_id='ev',quote='guest wording',status='partial',remaining='确认儿童费用')]
     assert p['outstanding_promises']==[dict(source_id='m',status='pending')]
     assert p['checks_started']==[]
     assert p['contact']['blocked']=='external_contact_invitation_disabled'

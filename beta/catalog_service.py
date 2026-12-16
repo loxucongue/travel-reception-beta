@@ -439,6 +439,16 @@ class CatalogService:
                 'offers', 'references', 'conditional_offers', 'conditional_references')):
             result={**result,'quote_kind':'unpriced',
                 'interpretation':'Specialist quotation needed for this arrangement. No confirmed total, adult/child component or room supplement is available. Earlier prices for different conditions do not apply. missing_details and customer_prerequisites describe the unresolved scope; availability is not confirmed.'}
+        # A linked supplement is not a standalone rate. Show it only if
+        # this query actually returned at least one linked fare.
+        if 'financial_terms' in result:
+            offer_ids = {o['offer_id'] for k in ('offers','conditional_offers') for o in result.get(k, [])}
+            result['financial_terms'] = [
+                t for t in result['financial_terms'] if not t.get('calculation')
+                or offer_ids.intersection(t['calculation']['offer_ids'])]
+        guide = [f for f in self.entities.get(product_id,{}).get('facts',[]) if f['key']=='fare_guide_language']
+        if len(guide)==1:
+            result['fare_guide_language'] = guide[0]
         if supplements:
             from beta.supplement_quotes import supplement_scenarios
             result={**result,'supplement_scenarios':supplement_scenarios(

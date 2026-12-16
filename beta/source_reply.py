@@ -17,6 +17,12 @@ def fare_text(quote, en, hans=False):
     rows = [row for key in ('offers','references','conditional_offers','conditional_references')
             for row in quote.get(key, [])]
     if not rows:
+        check=quote.get('departure_check') or {}
+        if (check.get('status')=='success' and check.get('evidence') and check.get('departure')
+                and any(match.get('field')=='unavailable_ranges' for match in check.get('matches',[]))):
+            day=check['departure']
+            return (f'This tour does not operate on {day}.' if en else
+                    f'这条线路 {day} 不开团。' if hans else f'這條行程 {day} 不開團。')
         if 'applicable_recorded_price_band' in quote.get('missing',[]):
             return ('I don’t have a matching fare for this trip. The price needs a separate check.' if en else
                     '这个行程目前没有能直接套用的团费，需要单独核价。' if hans else
@@ -28,20 +34,67 @@ def fare_text(quote, en, hans=False):
     if hans and not en:
         detail='各项费用和适用条件，帮您列在报价明细里了。'
         groups={'shared':('拼团','shared tour'), 'private':('包团','private tour')}
+    if (quote.get('party_context') or {}).get('query_scope') == 'reference':
+        return ('The card is a separate example. It does not price your party or any of its members.' if en else
+                '明细是另一种人数安排的试算，您这组的团费和个人费用还需单独核对。' if hans else
+                '明細是另一種人數安排的試算，您這組的團費和個人費用還需單獨核對。')
+    guide = quote.get('fare_guide_language') or {}
+    if guide.get('evidence') and guide.get('value')=='Mandarin':
+        note = ('Mandarin guide only. English or bilingual guiding needs a separate quote.' if en else
+                '限中文导游，英文或双语导游另核。' if hans else '限中文導遊，英文或雙語導遊另核。')
+        detail = note + (' ' if en else '') + detail
+    else:
+        note = ''
     lines = []
     for row in rows:
         conditions = row.get('applies_when') or {}
         group = row.get('group_type')
         lo, hi = row.get('party_min'), row.get('party_max')
+        dates = row.get('eligible_departure_dates')
+        exact = row.get('departure')
+        if (dates is not None or exact or (row.get('valid_from') and row.get('valid_until'))) and row.get('children') == 0 and row.get('party_size'):
+            # A confirmed query headcount is narrower than the tariff band.
+            lo = hi = row['party_size']
+            children = 0
+        else:
+            children = conditions.get('children')
+            # Narrow the adult-only example to the recorded bounds without
+            # asserting that children or actual party composition are known.
+            context = quote.get('party_context') or {}
+            count = (context.get('bound_counts') or {}).get('party_size')
+            bounds = quote.get('query_party_bounds') or context.get('party_bounds') or {}
+            if lo and hi:
+                lo, hi = max(lo, count or bounds.get('min') or lo), min(hi, count or bounds.get('max') or hi)
+                if lo > hi:
+                    return detail
         if (group not in groups or row.get('unit')!='person' or not lo or not hi or
-                conditions.get('children')!=0 or not row.get('currency') or not row.get('amount')):
+                children!=0 or not row.get('currency') or not row.get('amount')):
             return detail
+        prefix = ''
+        if dates is not None:
+            if not dates:
+                return detail
+            if len(dates)>12:
+                interval = f'{dates[0]} – {dates[-1]}'
+                prefix = (f'{len(dates)} matching dates within {interval}, departures unconfirmed' if en else
+                          f'{interval} 内有{len(dates)}个匹配日期，成团待确认' if hans else
+                          f'{interval} 內有{len(dates)}個符合日期，成團待確認') + ' · '
+            else:
+                prefix = (', ' if en else '、').join(dates)+' · '
+        elif exact:
+            prefix = str(exact)+' · '
+        elif row.get('valid_from') and row.get('valid_until'):
+            interval = f"{row['valid_from']} – {row['valid_until']}"
+            prefix = (f'Fare period {interval}, dates to check' if en else
+                      f'价格适用期 {interval}，团期待核' if hans else f'價格適用期 {interval}，團期待核') + ' · '
         size = str(lo) if lo==hi else f'{lo}–{hi}'
         price = f"{row['currency']} {row['amount']}"
-        lines.append(f"{size} adult{'s' if hi!=1 else ''}, {groups[group][1]} — {price} per person"
-                     if en else f'{size} 位成人{groups[group][0]}，每位 {price}')
+        lines.append(prefix + (f"{size} adult{'s' if hi!=1 else ''}, {groups[group][1]} — {price} per person"
+                     if en else f'{size} 位成人{groups[group][0]}，每位 {price}'))
     if len(lines)>3 or len(set(lines))!=len(lines):
         return detail
+    if note:
+        lines.insert(0,note)
     if hans and not en:
         return '适用团期的参考团费是\n' + '\n'.join(lines) + '，适用条件请看明细。'
     return (('For eligible departures, the indicative fare is\n' if en else '適用團期的參考團費是\n')

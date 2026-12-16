@@ -113,11 +113,11 @@ def fare_path(snapshot, mode, product_id):
            if p['product_id']==product_id and p['id'] in route.get('offer_ids',[])
            and p['status']=='approved' and p['audience']=='customer'}
     if 'retail' in kinds:
-        return 'Conditional tariff. Use quote for scope, amount and terms. Minimum group size is not confirmed availability.'
+        return 'Conditional tariff. For a requested fare use quote for scope, amount and terms. Minimum group size is not confirmed availability.'
     if 'reference' in kinds:
-        return 'Reference only. Check quote for an applicable example. A firm fare needs review.'
-    return ('No linked public tariff. More intake cannot unlock a figure. For a price request, offer a concrete '
-            'cost breakdown from the product and record a review if needed. Keep advising here.')
+        return 'Reference only. For a requested estimate use quote. A party detail by itself is not a price request.'
+    return ('No linked public tariff. If requested, check alternatives that fit the dates and priorities. Give a '
+            'relevant cost distinction once. Recording a need does not start a check.')
 
 
 def charge_options(view, snapshot, mode, product_id):

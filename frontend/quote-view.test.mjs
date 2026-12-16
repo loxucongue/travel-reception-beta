@@ -36,3 +36,63 @@ test('No coverage is implied for missing data',()=>{
   assert.match(render({fare_coverage:{}},'en'), /Coverage requires clarification/);
   assert.doesNotMatch(render({},'zh'),/产品费用范围/);
 });
+
+const offer={
+  offer_id:'spring', group_type:'shared', amount:'7980', party_size:2, children:0,
+  total:'15960', currency:'CNY', unit:'person', reference_only:true,
+  applies_when:{party_min:1, party_max:6, group_type:'shared', children:0},
+  valid_from:'2027-03-01', valid_until:'2027-03-10',
+};
+for(const lang of ['zh','en']){
+  const en=lang==='en';
+  const pending=en?'Departure undecided':'出发日未定';
+  const matches=en?'Matching departure dates for this fare':'查询范围内符合此价格的出发日';
+  const validity=en?'Recorded validity':'资料日期范围';
+  for(const key of ['offers','conditional_offers']){
+    test(`${lang} ${key}: each fare has its own matching days distinct from its validity`,()=>{
+      const first={...offer,eligible_departure_dates:['2027-03-04']};
+      const other={...offer,offer_id:'second',amount:'9480',total:'18960',
+        valid_from:'2027-03-11',valid_until:'2027-04-20',
+        eligible_departure_dates:['2027-03-11','2027-03-18','2027-03-25']};
+      const html=render({[key]:[first,other]},lang);
+      assert.ok(!html.includes(pending));
+      const [firstRow,secondRow]=html.split('CNY 9480');
+      assert.ok(firstRow.includes('CNY 7980')&&firstRow.includes('2027-03-04'));
+      assert.ok(!firstRow.includes('2027-03-18')&&!secondRow.includes('2027-03-04'));
+      assert.ok(secondRow.includes(other.eligible_departure_dates.join(en?', ':'、')));
+      for(const row of [firstRow,secondRow]){
+        assert.ok(row.includes(matches)&&row.includes(validity));
+        assert.ok(row.includes(en?'Departure and availability are unconfirmed':'实际成团和余位待确认'));
+      }
+    });
+    test(`${lang} ${key}: an exact queried date is shown and validity alone supplies no departure`,()=>{
+      const dated=render({[key]:[{...offer,departure:'2027-03-04',unresolved_customer_inputs:['departure_date']}]},lang);
+      assert.ok(dated.includes('2027-03-04')&&dated.includes(en?'Queried departure date':'查询出发日'));
+      assert.ok(!dated.includes(pending)&&!dated.includes(matches));
+      assert.ok(!dated.includes(en?'Some customer conditions remain undecided':'客户条件尚未确认：出发日期'));
+      const noDay=render({[key]:[offer]},lang);
+      assert.ok(noDay.includes(pending)&&noDay.includes(validity)&&!noDay.includes(matches));
+    });
+  }
+  test(`${lang}: applicability of reference prices for requested dates stays unconfirmed`,()=>{
+    const reference={...offer,requested_departure:'2027-03-03',reference_total:'15960',
+      excluded_conditions:[],unconfirmed_conditions:['hotel']};
+    for(const key of ['references','conditional_references']){
+      const html=render({[key]:[reference]},lang);
+      assert.ok(html.includes('2027-03-03'));
+      assert.ok(html.includes(en?'fare applicability unconfirmed':'是否适用此参考价待核实'));
+      assert.ok(!html.includes(pending)&&!html.includes(matches));
+    }
+  });
+}
+
+test('A sourced closure is distinct from an unmatched fare or holiday review',()=>{
+  const departure_check={status:'success',departure:'2027-03-23',evidence:[{source_id:'calendar'}],matches:[{field:'unavailable_ranges'}]};
+  for(const [lang,phrase] of [['zh','当天不开团'],['en','does not operate']]){
+    const html=render({departure_check},lang);
+    assert.ok(html.includes(phrase)&&html.includes(departure_check.departure));
+    for(const changed of [{status:'unknown'},{matches:[{field:'holiday_ranges'}]},{evidence:[]}]){
+      assert.ok(!render({departure_check:{...departure_check,...changed}},lang).includes(phrase));
+    }
+  }
+});
