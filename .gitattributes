@@ -1,3 +1,4 @@
 * text=auto eol=lf
 seed/legacy/** -text
+docs/flash-hardening-20261205/contact-feedback-source.json -text whitespace=cr-at-eol
 docs/flash-hardening-20261206/intro-business-source.json -text
