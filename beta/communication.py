@@ -126,9 +126,20 @@ def first_invitation_error(db, session, config, job_id, *, with_quote=False):
 
 
 def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=None,
-                       discussed_route_ids=()):
+                       discussed_route_ids=(),choice=None):
     """Commit one reply with the invitation and optional fact receipt together."""
     from beta.db import put
+    if snapshot['config'].get('delivery_choices'):
+        # No implicit invitation receipt, even if a consumer calls this boundary
+        # without going through present. The authored answer remains untouched.
+        from beta.advisor_delivery import contact_question
+        channel=snapshot['config']['delivery_choices']['channels'].get((choice or {}).get('option'))
+        if not (channel and session.payload['mode'] in channel['modes']
+                and channel['name']==choice.get('channel')
+                and (question:=contact_question(channel,choice.get('locale')))
+                and question==choice.get('question')):
+            return {'status':'not_applicable','reason':'contact_question_unverified'}
+        text += '\n'+question
     permission=invitation_permission(db,session,snapshot['config'],job_id)
     if permission:
         return {'status':'not_applicable','reason':permission['blocked'], **permission}
@@ -141,9 +152,11 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
     reply=put(db,'message',{'role':'assistant','content':text,'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config']['provider'],
         'completion_scope':'ordinary','action':'contact_invitation',
+        **({'contact_question':choice['question'],'asked_for':['channel']} if choice else {}),
         **({'discussed_route_ids':list(discussed_route_ids)} if discussed_route_ids else {}),
         **({'source_receipt':source_receipt} if source_receipt else {})},owner=session.id)
     receipt=put(db,'contact_invitation',{'message_id':reply.id,'job_id':job_id,
+        **({'request':choice} if choice else {}),
         'release_id':session.payload['release_id'],'source_revision':session.revision,
         'execution_state':'recorded_for_rehearsal','delivery_confirmed':False},owner=session.id)
     return {'status':'success','kind':'contact_invitation','message_id':reply.id,

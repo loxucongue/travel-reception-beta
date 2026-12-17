@@ -7,6 +7,7 @@ from beta.config import Mode, Policy, digest
 from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
 from beta.advisor_dialogue import AdvisorExample
+from beta.advisor_delivery import DeliveryChoices
 from typing import Literal
 
 
@@ -85,6 +86,7 @@ class ReceptionConfiguration(BaseModel):
     provider: str='unconfigured'
     connection_review: bool = Field(False,strict=True,exclude_if=lambda v:not v)
     consultation_closing: bool = Field(False,strict=True,exclude_if=lambda v:not v)
+    delivery_choices: DeliveryChoices | None = Field(None,exclude_if=lambda v:v is None)
 
     @model_validator(mode='after')
     def capabilities(self):
@@ -191,13 +193,20 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     body={'schema_version':2,'execution_contract':EXECUTION_CONTRACT,'config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':configured_contracts(cfg),
           'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
+    if cfg.get('delivery_choices'):
+        from beta.advisor_delivery import check_options
+        check_options(body)
     body=json.loads(json.dumps(body,ensure_ascii=False))
     return {**body,'digest':digest(body)}
 
 
 def configured_contracts(config):
-    return schemas(config['tools'], connection_review=bool(config.get('connection_review')),
-                   consultation_closing=bool(config.get('consultation_closing')))
+    contracts=schemas(config['tools'], connection_review=bool(config.get('connection_review')),
+                      consultation_closing=bool(config.get('consultation_closing')))
+    if config.get('delivery_choices'):
+        from beta.advisor_delivery import tool_choices
+        return tool_choices(contracts,config['delivery_choices'])
+    return contracts
 
 
 def release_tool_contracts(snapshot):

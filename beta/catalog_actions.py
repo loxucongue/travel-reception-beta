@@ -1,5 +1,5 @@
 """Generic tool contracts and pure read dispatch for the v2 Agent."""
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from beta.catalog_service import CatalogService
@@ -148,6 +148,7 @@ class LocalSpan(Arguments):
 
 
 class Present(AdvisorReply):
+    invitation_is_id: ClassVar[bool] = False
     local_span: LocalSpan | None = Field(None,description='For kind=reply, use the guest’s recorded local_service start (ISO date) and local_days to calculate and show the local finish and unverified connections in one step. No other sources or message required.')
     asked_for: list[Literal['dates','duration','party_size','composition','origin','budget',
                             'interests','lodging','transport','service_mode','channel',
@@ -196,7 +197,7 @@ class Present(AdvisorReply):
             return self
         if self.invitation and (not self.invitation.strip() or self.kind not in ('reply','consultation') or self.follow_up):
             raise ValueError('Use invitation only as the single optional closing of an answer')
-        if self.kind=='consultation' and self.invitation and self.invitation.strip() in self.customer_message:
+        if not self.invitation_is_id and self.kind=='consultation' and self.invitation and self.invitation.strip() in self.customer_message:
             raise ValueError('Provide the separate invitation once. Remove its duplicate from customer_message.')
         if self.kind in ('reply','quote') and (self.repeat_source_id or self.repeat_reason):
             if not (self.quote_source_id and self.repeat_source_id.strip() and self.repeat_reason.strip()):

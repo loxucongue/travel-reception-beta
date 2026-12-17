@@ -255,6 +255,10 @@ def manual_fare_option(result, config, payload, *, timed, invited):
     from beta.communication import invitation_block_reason
     if invitation_block_reason(payload,config):
         return None
+    if config.get('delivery_choices'):
+        return {'tool':'present','kind':'consultation',
+                'scope':'Offer to clarify a cost that matters. When a first channel request would help, '
+                        'select an invitation ID from contact_choices separately. No price or contact is confirmed.'}
     return {'tool':'present','kind':'contact_invitation',
             'scope':'For a personal quotation consider offering one shareable cost breakdown. A price question by itself does not select a channel. '
                     'Give one concrete, sourced cost detail now. Explain what changes the price in guest language. '
@@ -296,6 +300,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 item['calendar_limits'] = windows
             add_charge_coverage(item,presentation_enabled)
             charge_options(item,snapshot,mode,item.get("id"))
+            if presentation_enabled and snapshot and snapshot['config'].get('delivery_choices'):
+                from beta.advisor_delivery import service_options
+                choices=service_options(item,snapshot,mode)
+                if choices:
+                    item['direct_answers']=choices
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
                 item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
             if (presentation_enabled and item.get('id') and item.get('material_references')
@@ -317,6 +326,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 item['itinerary_scope']['overnights']={
                     'reference_days':[d['day'] for d in days if d.get('overnight',{}).get('state')=='known'],
                     'scope':'Use the overnight field with its qualifications. A documented arrangement is not a reservation. Names and visit locations alone establish neither overnight altitude ranking nor hotel changes.'}
+        if snapshot and snapshot['config'].get('delivery_choices'):
+            from beta.advisor_delivery import distinct_evidence
+            distinct_evidence(view)
         return view
     if name == 'calculate_dates' and result.get('status') == 'success':
         if result.get('operation')=='transit_estimate':

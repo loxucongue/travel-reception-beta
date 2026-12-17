@@ -1,0 +1,907 @@
+{
+  "channels": {
+    "line": {
+      "name": "LINE",
+      "modes": [
+        "sales"
+      ],
+      "question": {
+        "zh_hant": "方便加一下您的 {channel} 嗎？",
+        "zh_hans": "方便加一下您的 {channel} 吗？",
+        "en": "Would you like to share your {channel} ID?"
+      },
+      "display": {
+        "zh_hant": "LINE",
+        "zh_hans": "LINE",
+        "en": "LINE"
+      }
+    },
+    "wechat": {
+      "name": "WeChat",
+      "modes": [
+        "sales",
+        "au_chinese",
+        "en_advisor"
+      ],
+      "question": {
+        "zh_hant": "方便留一下您的{channel}嗎？",
+        "zh_hans": "方便留一下您的{channel}吗？",
+        "en": "Would you like to share your {channel} ID?"
+      },
+      "display": {
+        "zh_hant": "微信",
+        "zh_hans": "微信",
+        "en": "WeChat"
+      }
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "modes": [
+        "sales",
+        "au_chinese",
+        "en_advisor"
+      ],
+      "question": {
+        "zh_hant": "方便留一下您的 {channel} 嗎？",
+        "zh_hans": "方便留一下您的 {channel} 吗？",
+        "en": "Would you like to share your {channel} number?"
+      },
+      "display": {
+        "zh_hant": "WhatsApp",
+        "zh_hans": "WhatsApp",
+        "en": "WhatsApp"
+      }
+    },
+    "channel": {
+      "name": "WhatsApp or WeChat",
+      "modes": [
+        "sales",
+        "au_chinese",
+        "en_advisor"
+      ],
+      "question": {
+        "zh_hant": "用 {channel}傳給您比較方便呢？",
+        "zh_hans": "用 {channel}发给您方便些？",
+        "en": "Would {channel} be easier for you?"
+      },
+      "display": {
+        "zh_hant": "WhatsApp 還是微信",
+        "zh_hans": "WhatsApp 还是微信",
+        "en": "WhatsApp or WeChat"
+      }
+    }
+  },
+  "wording": {
+    "hotel": [
+      "有含飯店早餐，午、晚餐費用另計喔。",
+      "含酒店早餐，午餐和晚餐费用另计。",
+      "Hotel breakfast is included. Lunch and dinner are extra."
+    ],
+    "simple": [
+      "有含早餐，珠峰那段是簡易早餐。午、晚餐費用另計喔。",
+      "含早餐，珠峰那段是简易早餐。午餐和晚餐费用另计。",
+      "Breakfast is included, with a simple breakfast on the Everest leg. Lunch and dinner are extra."
+    ],
+    "plain": [
+      "有含早餐，午、晚餐另外付費喔。",
+      "含早餐，午餐和晚餐另外付费。",
+      "Breakfast is included. Lunch and dinner are extra."
+    ],
+    "winter": [
+      "有含早餐，午、晚餐自理。報名時再跟我說每位的飲食需求喔。",
+      "含早餐，午餐和晚餐自理。报名时请告诉我每位的饮食需求。",
+      "Breakfast is included. Lunch and dinner are at your own expense. Please let me know each traveller’s dietary needs when signing up."
+    ],
+    "waiting": [
+      "至於午晚餐怎麼安排、需不需要自己訂位，這部分我還要確認。",
+      "至于午晚餐怎么安排、需不需要自己订位，这部分我还要确认。",
+      "I’d need to check how lunch and dinner are arranged and whether you’ll need to book a table yourself."
+    ],
+    "unknown": [
+      "這個五日行程含哪些餐、由誰安排，都還要再確認喔。",
+      "这个五日行程含哪些餐、由谁安排，还需要再确认。",
+      "I’d need to confirm which meals are included in the five-day trip and who arranges them."
+    ],
+    "guide": [
+      "這種私人團的導遊可以推薦餐廳，訂位由誰處理還要再確認。",
+      "这种私人团的导游可以推荐餐厅，谁来订位还需要再确认。",
+      "The guide on this private tour can suggest restaurants. I’d still need to check who handles reservations."
+    ],
+    "a10": [
+      "2027 年這條線 3 月 11 日到 4 月 30 日不開放。1、2、12 月和假期的安排要另外確認喔。",
+      "2027 年这条线 3 月 11 日到 4 月 30 日不开放。1、2、12 月和节假日的安排需要另行确认。",
+      "For 2027, this tour is unavailable from 11 March to 30 April. January, February, December and holiday dates need a separate check."
+    ],
+    "b8": [
+      "2027 年這條線 4 月 21 日到 24 日不開放。1、2、12 月和假期的安排要另外確認喔。",
+      "2027 年这条线 4 月 21 日到 24 日不开放。1、2、12 月和节假日的安排需要另行确认。",
+      "In 2027 this tour is unavailable from 21 to 24 April. January, February, December and holiday dates need a separate check."
+    ],
+    "spring": [
+      "2027 年 3 月 20 日到 4 月 10 日，週五、六、日、一是參考出發日，實際成團和名額要再確認。",
+      "2027 年 3 月 20 日到 4 月 10 日，周五、六、日、一是参考出发日，实际成团和名额需要再确认。",
+      "The reference departures run Friday through Monday from 20 March to 10 April 2027. We still need to check whether the group will run and if places are available."
+    ]
+  },
+  "method": {
+    "sales_contact": "客人只補人數，先接住這個資訊。朋友同行不代表他正在討論。等他要商量，看已經給了什麼，做一件能幫上忙的事。像是把剛才分開的圖片和行程整理在一起，客人就省得一張張轉給朋友。已談過的顧慮，比再介紹一次產品重要。\n在這裡就能幫忙，用 consultation 的 customer_message。打算問聯絡方式時，在同一則訊息內用自己的話講清楚能省什麼事，invitation 選一個合適的 contact_choices 代號。系統會接上那個渠道的問句。不要在正文再問一次。只問要不要整理資料沒有邀聯。對方已留資料、拒絕、想留在這裡或剛問過，就在這裡幫他。要求停聯要先 update_communication 記 proactive_permission=declined。具體答應收到號碼後會傳什麼，放入 commitment 記下原句。",
+    "contact": "A concrete service can be offered in the chat without exchanging contact details. If this guest is now preparing to discuss or share material, offer one practical convenience and, when appropriate, invite them in the same message. Mentioning a companion alone does not make this a decision moment. Use consultation for your own words or reply for recorded facts. Select one invitation ID from contact_choices only when an actual channel question is wanted, never type that question twice. Respect earlier invitations, guest preferences, refusals and deferral. Use commitment to save an exact promise to send an item once they share their number.",
+    "records": "When different products answer different parts of a question, keep the whole answer with the guest’s product. For precise services use direct_answers for that product. Select costs and arrangements separately. Combine reply_fields with the quote in one reply if they answer the question. Include a seasonal restriction’s own year. A train number identifies a service, but a local start and pickup are separate facts. Use local_start_needed for an unconfirmed fit."
+  },
+  "basis_catalog": "eb0464d1b546282d1d49271aaaedf7e98443e84cf01d9e471411749f56e53296",
+  "bindings": [
+    {
+      "product_id": "au-cn-a10",
+      "basis": [
+        {
+          "public_digest": "fae816fdbc719363a5a0a1b57ed1743b10369241cefa6ed41026d31eafce03ea",
+          "fact_ids": [
+            "au-cn-a10-clean-excluded",
+            "au-cn-a10-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "7a4e2a08a7e3669c36831bd06a0f2fd8e9984292bf40b0a4947f33331cbbf2fd",
+          "fact_ids": [
+            "au-cn-a10-clean-excluded",
+            "au-cn-a10-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "simple",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "au-cn-a10",
+      "basis": [
+        {
+          "public_digest": "fae816fdbc719363a5a0a1b57ed1743b10369241cefa6ed41026d31eafce03ea",
+          "fact_ids": [
+            "au-cn-a10-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "7a4e2a08a7e3669c36831bd06a0f2fd8e9984292bf40b0a4947f33331cbbf2fd",
+          "fact_ids": [
+            "au-cn-a10-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "season": "a10"
+      }
+    },
+    {
+      "product_id": "au-cn-b8",
+      "basis": [
+        {
+          "public_digest": "ae3c0adbc06e84ce2460af8f507a88fb57d70af86c0b15558ff0b853e34d8447",
+          "fact_ids": [
+            "au-cn-b8-clean-excluded",
+            "au-cn-b8-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "4e253fffc14a922bbd2973467f600325963e1fe1c17613d56a932906363798ce",
+          "fact_ids": [
+            "au-cn-b8-clean-excluded",
+            "au-cn-b8-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "simple",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "au-cn-b8",
+      "basis": [
+        {
+          "public_digest": "ae3c0adbc06e84ce2460af8f507a88fb57d70af86c0b15558ff0b853e34d8447",
+          "fact_ids": [
+            "au-cn-b8-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "4e253fffc14a922bbd2973467f600325963e1fe1c17613d56a932906363798ce",
+          "fact_ids": [
+            "au-cn-b8-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "season": "b8"
+      }
+    },
+    {
+      "product_id": "au-cn-l8",
+      "basis": [
+        {
+          "public_digest": "6b4728552cc9970e3e9f25e9a19ce74c789aed03b50cbfde2d18753b37fd7b2f",
+          "fact_ids": [
+            "au-cn-l8-clean-excluded",
+            "au-cn-l8-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "ea5dc16578730001da0f3d82bfbe133fe44651fc94a323eb6a175fbc3e723533",
+          "fact_ids": [
+            "au-cn-l8-clean-excluded",
+            "au-cn-l8-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "au-cn-l8",
+      "basis": [
+        {
+          "public_digest": "6b4728552cc9970e3e9f25e9a19ce74c789aed03b50cbfde2d18753b37fd7b2f",
+          "fact_ids": [
+            "au-cn-l8-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "ea5dc16578730001da0f3d82bfbe133fe44651fc94a323eb6a175fbc3e723533",
+          "fact_ids": [
+            "au-cn-l8-review-20261216-departure_reference"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "season": "a10"
+      }
+    },
+    {
+      "product_id": "au-cn-p11",
+      "basis": [
+        {
+          "public_digest": "d91eeac502e409c4a160409062b24a664102d884e3b239678a87d40faa97bacc",
+          "fact_ids": [
+            "au-cn-p11-clean-excluded",
+            "au-cn-p11-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "f9d4acd78cdc66e8dd04bc920abf5c14646cda04346239270e014386e61e5311",
+          "fact_ids": [
+            "au-cn-p11-clean-excluded",
+            "au-cn-p11-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "au-cn-p11",
+      "basis": [
+        {
+          "public_digest": "d91eeac502e409c4a160409062b24a664102d884e3b239678a87d40faa97bacc",
+          "fact_ids": [
+            "au-cn-p11-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "f9d4acd78cdc66e8dd04bc920abf5c14646cda04346239270e014386e61e5311",
+          "fact_ids": [
+            "au-cn-p11-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "season": "spring"
+      }
+    },
+    {
+      "product_id": "au-cn-p9",
+      "basis": [
+        {
+          "public_digest": "ccde38894b6ccb13f26db481da746a4f3475118ea3ef61d8e0a41c4888f13ddc",
+          "fact_ids": [
+            "au-cn-p9-clean-excluded",
+            "au-cn-p9-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "0a01e7b6a72cd720727b406dd85aee83732af2ff2382c4ee36f63fb0eb40f84d",
+          "fact_ids": [
+            "au-cn-p9-clean-excluded",
+            "au-cn-p9-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "au-cn-p9",
+      "basis": [
+        {
+          "public_digest": "ccde38894b6ccb13f26db481da746a4f3475118ea3ef61d8e0a41c4888f13ddc",
+          "fact_ids": [
+            "au-cn-p9-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "0a01e7b6a72cd720727b406dd85aee83732af2ff2382c4ee36f63fb0eb40f84d",
+          "fact_ids": [
+            "au-cn-p9-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "season": "spring"
+      }
+    },
+    {
+      "product_id": "au-cn-w8",
+      "basis": [
+        {
+          "public_digest": "e75a3dfa1c2e73ae65627177ebda0ded0d1ab2297f321bb6d965e476634c0d0f",
+          "fact_ids": [
+            "au-cn-w8-clean-excluded",
+            "au-cn-w8-clean-included"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "49a97c7b46a4abb0f3210db701d3f11fc9296e2c37b05fee2ff96ef2614fbd3c",
+          "fact_ids": [
+            "au-cn-w8-clean-excluded",
+            "au-cn-w8-clean-included"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "beijing-5d",
+      "basis": [
+        {
+          "public_digest": "66fcf246af284139a9f611c0e84c4a801d9fdadb221598f8dcc79cf70dd46bd1",
+          "fact_ids": [
+            "beijing-5d-f1",
+            "beijing-5d-offer-scope"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "6f283045bd9202a930a1214748fa2062a7526110fb39421942c74709eeba9584",
+          "fact_ids": [
+            "beijing-5d-f1",
+            "beijing-5d-offer-scope"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "unknown"
+      }
+    },
+    {
+      "product_id": "en-a8",
+      "basis": [
+        {
+          "public_digest": "4110492ee2feb969ad5bdecb0d689cf97301d5bde42e27b6bd7de59b06f840ca",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "626fa5f2893a2fa2e3ea4ca727ca3f10d1dcaf6fdbfaac9573e94bd56359da3a",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-b8",
+      "basis": [
+        {
+          "public_digest": "8892cf049784788da5c9400a3663d5224bc1823bfc0e021dc3b13c09385c05ce",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "1f6480c7a35e3ca97fed0461e4774656c49ce38dd5d3c7016c0486224283c9d2",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-c9",
+      "basis": [
+        {
+          "public_digest": "5aaf1a049edf756366b71d5c7abec4fc435e98ef4b919d9c0cd601da17cf8879",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "5f30e6b41eb98f01f0c9a5f39fab1dde2387625475fb27f1d8098062e02d077a",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-d9",
+      "basis": [
+        {
+          "public_digest": "d4a0051621b7c4764aaede3e6dfd078f957e214e1e8aa7ec16d891f4bb493c36",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "fecf7e238eab0d1f04660c865e0f810ccd7f8b23b412016bc9aa436a1ff8ed67",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-e10",
+      "basis": [
+        {
+          "public_digest": "471e46001a09b0d0e164f5a4224a4f1ec10983bb11107594e77f8fccda0d3f6e",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "fc5f3a3a15a580384cf577c1f5d2eb1badcab53a07760a73f6afaaa245538c78",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-f11",
+      "basis": [
+        {
+          "public_digest": "a11c2a848baaea223062657e3c9a20651b8248a5fde77c6ae70ebb59ffc4d187",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "0db2190ef7dfd156ee2271b1db307f580ed499046d320571e633796e535af4bc",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-g13",
+      "basis": [
+        {
+          "public_digest": "af038d086c2a157f3052800240fa6ea54bc55123884fb1bb85a0b931eb41d8e9",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "78613710692302dbe1301674b58b8db52d5f4123a8192827f8c8f1bb5bbf0478",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-p11",
+      "basis": [
+        {
+          "public_digest": "41fa9282f79f0c1f850c19ebdfe13401ff18c3a4dd11b526de15cf9dc0d6fc70",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "1f00d6e5051041ba7b0db308d5b56cf788cc03c706ca03ad410d5fdfd249ab8f",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-p9",
+      "basis": [
+        {
+          "public_digest": "10c7354780191732ace0f720d43b74ff1094b71005ebad594d20bf771cd45d35",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "6e0f6c16c37854f2b028ee84ff44415c9155e9d6680c6a818cb6c481d51127f6",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-t5",
+      "basis": [
+        {
+          "public_digest": "1fc4a067167acd8a2ad6971b0b80ba4497ebf9fb2812852ef70c753104bfd524",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "feafc58acb811535d87c3b22db0662946dd5db4cf592febe6219ed251b5c265f",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-t6",
+      "basis": [
+        {
+          "public_digest": "db00107049fa39dafd525a437aec49a1550e4966c4d36ffd71f4bfff859b2f82",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "1767fd76befecbf67499cb719c20626e371c6a4bff4c55d9cec6c0c570765ee7",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "en-w8",
+      "basis": [
+        {
+          "public_digest": "7b50a437a93a8a206fccf5811f66503d22433779472cc2d5b8fe4c0166cdaa4c",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "404b9880b5d05bfbe2d532129864c39e0156d7e922c6cfac8079f22898842cf8",
+          "fact_ids": [
+            "tibet-service-f5"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "hotel",
+        "arrangements": "guide"
+      }
+    },
+    {
+      "product_id": "jiangnan-5d",
+      "basis": [
+        {
+          "public_digest": "a09bc08c46a858dd86de5d3e067676260530c5898c8b7c652ec170986b55f391",
+          "fact_ids": [
+            "jiangnan-5d-f1",
+            "jiangnan-5d-f2"
+          ],
+          "modes": [
+            "au_chinese"
+          ]
+        },
+        {
+          "public_digest": "d4eb71e10779f2dad5f17e4d6bc5f0e7ffbf06133a837a953e1627f3e5c41665",
+          "fact_ids": [
+            "jiangnan-5d-f1",
+            "jiangnan-5d-f2"
+          ],
+          "modes": [
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "plain",
+        "arrangements": "waiting"
+      }
+    },
+    {
+      "product_id": "winter-harbin-9",
+      "basis": [
+        {
+          "public_digest": "13fe389fbd7dc32340038bf9d6570ec1ba30a395b8a85fedcecad92567b189c3",
+          "fact_ids": [
+            "winter-harbin-9-f6"
+          ],
+          "modes": [
+            "au_chinese",
+            "en_advisor",
+            "platform",
+            "sales"
+          ]
+        }
+      ],
+      "answers": {
+        "meals": "winter",
+        "arrangements": "waiting"
+      }
+    }
+  ],
+  "dimensions": {
+    "meals": [
+      "food",
+      "included",
+      "excluded",
+      "meals"
+    ],
+    "arrangements": [
+      "food",
+      "meal_arrangement",
+      "booking"
+    ],
+    "season": [
+      "departure_reference",
+      "operating_conditions"
+    ]
+  }
+}

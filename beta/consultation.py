@@ -76,6 +76,9 @@ def record_reply(db, session, args, receipt_id):
         body=receipt.payload.get('content','')
         clause=(args.get('follow_up') or args.get('invitation') if args.get('kind')=='reply'
                 else args.get('customer_message'))
+        if args.get('invitation') and receipt.payload.get('contact_question'):
+            clause=receipt.payload['contact_question']
+            asked=list(dict.fromkeys([*asked,'channel']))
         generated=receipt.payload.get('source_receipt',{}).get('calendar_question')
         if (generated and asked==[generated]) or (clause and clause.strip() and clause in body):
             receipt.payload={**receipt.payload,'asked_for':asked}
@@ -92,6 +95,8 @@ def record_reply(db, session, args, receipt_id):
             put(db,'question_event',{'before':q,'after':after,'release_id':session.payload['release_id']},owner=session.id)
     if commitment:
         add_task(db,session,receipt,commitment,topic or '')
+        for extra in args.get('other_commitments',[]):
+            add_task(db,session,receipt,extra)
 
 
 def add_task(db, session, source, commitment, topic='', actor=''):

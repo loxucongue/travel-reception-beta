@@ -132,7 +132,11 @@ class CatalogExecutor:
             return previous.payload['result']
         if name not in self.snapshot['config']['tools']:
             return {'status':'not_applicable','reason':'capability_disabled'}
-        args = CONTRACTS[name][0].model_validate(arguments).model_dump()
+        contract = CONTRACTS[name][0]
+        if name=='present' and self.snapshot['config'].get('delivery_choices'):
+            from beta.advisor_delivery import DeliveryPresent
+            contract=DeliveryPresent
+        args = contract.model_validate(arguments).model_dump()
         if name=='update_trip' and arguments.get('party_composition') is not None:
             # Preserve omitted-vs-null for a partial customer correction.
             from beta.party_composition import PartyComposition
@@ -183,11 +187,11 @@ class CatalogExecutor:
             from beta.consultation import question_error,record_reply
             result=None
             if name in ('present','handoff'):
-                if limited and args.get('commitment'):
+                if limited and (args.get('commitment') or args.get('other_commitments')):
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
                 result=question_error(db,session,args.get('answer_to'),ids)
             if result is None:
-                payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment','asked_for')}
+                payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment','other_commitments','asked_for')}
                 if name=='present' and (args.get('calendar_source_id') or args.get('local_span')):
                     payload['calendar_questions']=args.get('asked_for',[])
                 result = self._write(name, payload)
@@ -335,6 +339,13 @@ class CatalogExecutor:
                 result['desk_request']=desk_request(db,session,source,'','',contact=True)
             return result
         if name == 'present':
+            if self.snapshot['config'].get('delivery_choices'):
+                from beta.advisor_delivery import contact_action
+                error=contact_action(self.snapshot['config'],session.payload['mode'],args)
+                if error:
+                    return error
+                if args.get('chinese_script') is None:
+                    args.pop('chinese_script',None)
             work_id=args.pop('work_id')
             if args['kind']=='contact_receipt':
                 from beta.consultation import rows
@@ -389,9 +400,11 @@ class CatalogExecutor:
                     error=first_invitation_error(db,session,self.snapshot['config'],self.origin_job_id)
                     if error:
                         return error
-                    text=args['customer_message']+'\n'+args['invitation']
+                    text=args['customer_message']
+                    if not args.get('contact_choice'):
+                        text+='\n'+args['invitation']
                     return present_invitation(db,session,self.snapshot,text,self.origin_job_id,
-                                              discussed_route_ids=ids)
+                                              discussed_route_ids=ids,choice=args.get('contact_choice'))
                 reply=put(db,'message',{'role':'assistant','content':args['customer_message'],'job_id':self.origin_job_id,
                     'release_id':session.payload['release_id'],'model':self.snapshot['config']['provider'],
                     'completion_scope':'ordinary','action':'consultation',

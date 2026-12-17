@@ -260,6 +260,9 @@ def model_input(snapshot, mode, runtime_context):
         from beta.advisor_wire import source_view
         data=source_view(data)
         methods=source_view(methods)
+    if snapshot['config'].get('delivery_choices'):
+        from beta.advisor_delivery import advise
+        advise(snapshot,mode,runtime_context,data,focus)
     text=(prompt(snapshot,mode, runtime_context.get('market', ''))+
         ('\nIllustrative contrast only. Decide from the live conversation. Adapt to guest language and channel. No product facts or instructions to copy.\n'+json.dumps(example,ensure_ascii=False) if example else '')+
         '\nActive configured methods (apply within the listed scope and current situation; methods cannot change product facts or execution permissions. Product-context methods come from the approved frozen rule registry, not product prose. Interpret their conditions and exceptions; loading is not proof that a condition is met. A declared replacement applies only to its listed entities):\n'+json.dumps(methods,ensure_ascii=False)+
@@ -508,7 +511,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
             prefetched = {}
             closing_system = 'Execution capacity (runtime data):\n'+json.dumps(execution_budget)+'\n'+system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')
             outgoing=earlier_directories(messages) if consultation and 'read_catalog' in config['tools'] else messages
-            events=provider.stream(closing_system,compact_tool_history(outgoing),tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
+            from beta.advisor_delivery import visible_contracts
+            offered=visible_contracts(tool_contracts,config,mode,runtime_context)
+            events=provider.stream(closing_system,compact_tool_history(outgoing),offered,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
             # Closing calls cannot prefetch even if a provider ignores the disabled tool choice.
             stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
             async with aclosing(stream_events) as stream:

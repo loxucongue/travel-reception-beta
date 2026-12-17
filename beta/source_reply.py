@@ -206,6 +206,16 @@ def present_reply(db, session, snapshot, service, args, job_id):
     terms = service.entities[product].get('financial_terms',[])
     coverage=approved_coverage(snapshot['config'],mode,service.entities[product],args['display_language'])
     for key in args['reply_fields']:
+        if key.startswith('answer.') or key=='local_start_needed':
+            from beta.advisor_delivery import answer_field
+            trip=db.get(Record,session.payload['trip_id'])
+            resolved=answer_field(snapshot['config'],mode,args,key,service.entities[product],trip.payload)
+            if not resolved:
+                return {'status':'insufficient_data','reason':'answer_scope_unavailable','field':key,
+                        'correction':'Nothing displayed. Check the exact product, mode, source and trip facts.'}
+            text,fields[key]=resolved
+            lines.append(text)
+            continue
         if key=='stay_pattern':
             itinerary=service.itinerary(product)
             sequence=itinerary['overnight_sequence']
@@ -428,8 +438,9 @@ def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
         lines.append(args['follow_up'])
     if args.get('invitation'):
         from beta.communication import present_invitation
-        lines.append(args['invitation'])
-        result=present_invitation(db,session,snapshot,'\n'.join(lines),job_id,source_receipt=receipt)
+        if not args.get('contact_choice'):
+            lines.append(args['invitation'])
+        result=present_invitation(db,session,snapshot,'\n'.join(lines),job_id,source_receipt=receipt,choice=args.get('contact_choice'))
         return {**result, 'kind':'reply', **receipt}
     reply = put(db,'message',{'role':'assistant','content':'\n'.join(lines),'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config'].get('provider'),
