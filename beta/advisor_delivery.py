@@ -56,6 +56,7 @@ class ServiceLine(BaseModel):
 
 
 class DeliveryChoices(BaseModel):
+    combined_answers: bool = Field(False, exclude_if=lambda enabled: not enabled)
     model_config = ConfigDict(extra='forbid')
     channels: dict[str,Channel] = Field(min_length=1)
     answers: dict[str,ServiceLine] = Field(min_length=1)
@@ -73,6 +74,7 @@ CORE_FIELDS=frozenset(Present.model_json_schema()['properties']['reply_fields'][
 
 class DeliveryPresent(Present):
     invitation_is_id=True
+    related_advice: str = ''
     other_commitments: list[Commitment] = Field(default_factory=list, max_length=4)
     # The dynamic allow-list is compiled into the frozen tool schema. A guessed
     # ID must also pass the in-transaction product, language and source checks.
@@ -81,6 +83,8 @@ class DeliveryPresent(Present):
 
     @model_validator(mode='after')
     def language_for_fields(self):
+        if self.related_advice and (self.kind != 'reply' or not self.related_advice.strip()):
+            raise ValueError('Related advice belongs only to a verified reply')
         if self.chinese_script and self.display_language!='zh':
             raise ValueError('Chinese script requires a Chinese reply')
         if self.other_commitments:
@@ -146,6 +150,12 @@ def tool_choices(contracts, options):
     """Constrain the public contract to the available action vocabulary."""
     spec=next(item['function'] for item in contracts if item['function']['name']=='present')
     props=spec['parameters']['properties']
+    if options.get('combined_answers'):
+        props['related_advice'] = {
+            'type':'string', 'minLength':1,
+            'description':'For kind=reply only. When the guest also needs guidance, answer the other part here. '
+                          'This paragraph precedes the verified answer in ONE message. Leave amounts, date math '
+                          'and service terms to their source fields. No promises or contact requests here.'}
     props['kind']['enum'].remove('contact_invitation')
     props['other_commitments']={'type':'array','items':{'$ref':'#/$defs/Commitment'},'maxItems':4,
         'description':'If making more than one firm promise in a consultation, save the first exact clause '
@@ -204,16 +214,19 @@ def visible_contracts(contracts, config, mode, runtime):
                 props['invitation']['enum']=sorted(choices)
             else:
                 props.pop('invitation',None)
-            # Never ask the provider to fill free text alongside generated
-            # records. Both schemas resolve to the same transactional executor.
+            # Separate standalone advice from verified fields. Both schemas
+            # resolve to the same transactional executor.
             speech = deepcopy(spec)
             fn = speech['function']
             fn['name'] = 'consult_guest'
+            mixed = ('For a mixed enquiry with a gap_reply use present with related_advice. '
+                     if config['delivery_choices'].get('combined_answers') else
+                     'For a mixed enquiry without a listed fare, cover the other subjects '
+                     'and mention the missing price in your own reply. ')
             fn['description'] = (
                 'Write personal advice or a service offer. Use customer_message. For contact, '
                 'write only your offer here. An optional invitation ID adds the entire contact '
-                'question for you, once. For a mixed enquiry without a listed fare, cover the '
-                'other subjects and mention the missing price in your own reply. '
+                'question for you, once. ' + mixed +
                 'A future promise also needs commitment. For dates, prices and direct_answers '
                 'instead use present to deliver the verified wording itself.')
             schema = fn['parameters']
@@ -235,9 +248,32 @@ def visible_contracts(contracts, config, mode, runtime):
                 'and the program writes the final answer. Copy the offered presentation parameters. '
                 'A calendar_source_id needs only display_language and any offered asked_for. '
                 'For work_status use the work_id. For contact_receipt use only kind and display_language. '
-                'Use consult_guest separately for free advice, never retype the generated answer.')
+                'Use consult_guest for a standalone personal answer.')
+            if config['delivery_choices'].get('combined_answers'):
+                spec['function']['description'] += (
+                    ' A reply completes this turn. For multiple needs, use related_advice with verified fields '
+                    'in one final call. Finish any other tools first.')
         active.append(spec)
     return active
+
+
+def defer_early_replies(calls, parsed, prepared):
+    """Never let a terminal reply discard the rest of its tool batch.
+
+    Run the outstanding reads and state changes first. No partial delivery,
+    stale quote or synthetic follow-up. Explicit stops and transfers retain
+    their normal executor checks. The model can use the new tool results.
+    """
+    final = [i for i, call in enumerate(calls) if call['name']=='present'
+             and isinstance(parsed.get(i), dict) and parsed[i].get('kind') in
+             ('reply', 'consultation', 'work_status', 'contact_receipt', 'contact_invitation')]
+    if not final or final[0] == len(calls)-1:
+        return
+    for i in final:
+        parsed.pop(i)
+        prepared[i] = {'status':'not_applicable', 'reason':'reply_before_end_of_batch',
+                       'correction':'This reply was not displayed. Inspect the other results and finish with '
+                                    'a single reply. Use related_advice for the other part of a sourced answer.'}
 
 
 def execution_call(name, arguments, offered):
@@ -333,6 +369,18 @@ def advise(snapshot,mode,runtime,data,focus):
     cfg=snapshot['config']
     place=focus if focus is not None else data
     contact=place.get('current_guest',{}).get('contact',{})
+    if cfg['delivery_choices'].get('combined_answers') and focus:
+        progress = focus.get('progress', {})
+        if progress.get('trigger') == 'guest_message':
+            previous = progress.get('advisor_side', {}).get('recent_replies', [])
+            place['turn_task'] = {
+                'guest_event': progress.get('inbound_event'),
+                'last_questions_only': previous[0].get('questions', []) if previous else [],
+                'open_connections': data.get('timing_scope', {}).get('connection_review', {}).get('pairs', []),
+                'decision': 'Read the current message against my actual previous turn. A short answer may '
+                            'correct me or change subject. Decide what still needs answering now. '
+                            'In a recap use only current compatible facts. If the guest is pausing, '
+                            'an offer is not an order to produce a summary.'}
     permission=runtime.get('_invitation_permission') or contact.get('blocked')
     available=contact_choices(cfg,mode,data,permission)
     if available:

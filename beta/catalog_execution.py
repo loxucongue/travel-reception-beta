@@ -145,6 +145,11 @@ class CatalogExecutor:
             if source:
                 validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
         args = contract.model_validate(validation).model_dump()
+        if name == 'present' and 'related_advice' in args:
+            if not args['related_advice']:
+                args.pop('related_advice')
+            elif not self.snapshot['config']['delivery_choices'].get('combined_answers'):
+                raise ValueError('Related advice is not enabled in this release')
         if name=='update_trip' and arguments.get('party_composition') is not None:
             # Preserve omitted-vs-null for a partial customer correction.
             from beta.party_composition import PartyComposition

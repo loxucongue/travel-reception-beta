@@ -576,6 +576,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         parsed[index] = raw
                     except (ValueError,TypeError):
                         prepared[index]=invalid_json()
+                if (config.get('delivery_choices') or {}).get('combined_answers'):
+                    from beta.advisor_delivery import defer_early_replies
+                    defer_early_replies(calls, parsed, prepared)
                 # Only consecutive independent read runs may overlap. A preceding write is a barrier.
                 index=0
                 while index<len(calls):

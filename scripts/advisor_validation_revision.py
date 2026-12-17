@@ -96,6 +96,7 @@ def service_config(parent):
     """Reuse the verified H4 delivery contracts with a single set of methods."""
     from scripts.advisor_trial_delivery import amend
     cfg = amend(parent)
+    cfg['delivery_choices']['combined_answers'] = True
     patch = read(DECISIONS)
     cfg['name'] = '顧問演練 · 以客人當前決定為主'
     cfg['identity'] = patch['identity']

@@ -448,6 +448,11 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):
+    if args.get('related_advice'):
+        # This is model speech. Only the existing structured fields are evidence.
+        # Assemble once, after the final source, permission and duplicate checks.
+        lines.insert(0, args['related_advice'] + '\n')
+        receipt['has_advisor_preface'] = True
     receipt['extra_question_appended']=bool(args['follow_up'].strip() or receipt.get('calendar_question'))
     if args['follow_up'].strip():
         lines.append(args['follow_up'])

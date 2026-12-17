@@ -420,6 +420,10 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 view['gap_scope']=('This closes the conversation turn. Only use it if it answers the entire enquiry. '
                     'For a broader request, consult_guest can address the itinerary and other questions '
                     'together, mentioning that a price still needs checking. A note does not start work.')
+            if ((snapshot or {}).get('config', {}).get('delivery_choices') or {}).get('combined_answers'):
+                view['gap_scope'] = ('For a missing fare and other needs, use gap_reply with related_advice '
+                                     'for the rest of the answer. The fare line explains the gap. '
+                                     'A note alone does not start work.')
         if result.get('quote_kind')=='unpriced' and not result.get('supplement_scenarios'):
             view['room_cost_status']={'payable':None,'verify':'Actual room allocation and applicable terms, even for odd-sized parties.'}
         view['fare_options'] = [
