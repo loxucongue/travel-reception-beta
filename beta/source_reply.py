@@ -171,9 +171,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
     if args.get('invitation'):
         # Check before creating a card. A denied invitation must leave the
         # unmodified quote available to answer the question alone.
-        from beta.communication import invitation_block_reason
+        from beta.communication import invitation_permission
         from sqlalchemy import select
-        reason=invitation_block_reason(session.payload,snapshot['config'])
+        reason=invitation_permission(db, session, snapshot['config'], job_id,
+                                     with_quote=bool(args.get('quote_source_id'))).get('blocked')
         if not reason and db.scalar(select(Record.id).where(
                 Record.kind=='contact_invitation',Record.owner==session.id).limit(1)):
             reason='first_invitation_already_recorded'

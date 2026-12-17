@@ -5,7 +5,7 @@ from sqlalchemy import select
 from beta.db import Job, Record, uid
 from beta.config import Policy
 from beta.business_clock import business_now
-from beta.communication import followup_block_reason
+from beta.communication import followup_block_reason, quote_contact_at
 from beta.followups import followup_window
 
 
@@ -32,6 +32,14 @@ def due_time(args, policy, at, last_followup_at=None, *, mode=None):
     return value
 
 
+def respect_quote_time(when, purpose, session, config):
+    if purpose == 'contact_invitation':
+        earliest = quote_contact_at(session.payload, config)
+        if earliest:
+            return max(when, earliest)
+    return when
+
+
 def cancel(db, task, reason):
     task.status='cancelled';task.result={**(task.result or {}),'sent':False,'reason':reason}
     from beta.human_control import retire_grant
@@ -56,6 +64,7 @@ def arrange(db, session, snapshot, args, origin_job_id=None):
             return {'status':'not_applicable','reason':'invalid_origin_turn'}
     when=due_time(args,policy,business_now(),session.payload.get('last_followup_at'),
                   mode=config.get('modes',{}).get(session.payload.get('mode')))
+    when=respect_quote_time(when,args['purpose'],session,config)
     window=followup_window(db,session,policy,when)
     if not window['allowed']:return {'status':'not_applicable','reason':window['reason'],'window':window}
     active=select(Job).where(Job.kind=='followup',Job.owner==session.id,
@@ -92,6 +101,7 @@ def finish_turn(db, origin, session, policy, response_id=None):
         mode=snapshot['config']['modes'][session.payload['mode']]
         try:when=due_time(task.payload['schedule'],policy,business_now(),session.payload.get('last_followup_at'),mode=mode)
         except ValueError:cancel(db,task,'explicit_time_elapsed_before_completion');continue
+        when=respect_quote_time(when,task.payload['purpose'],session,snapshot['config'])
         window=followup_window(db,session,policy,when)
         if not window['allowed']:cancel(db,task,window['reason']);continue
         task.status='evaluation_pending' if session.payload.get('evaluation') else 'scheduled'

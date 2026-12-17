@@ -102,4 +102,13 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
                       previous_presentation_id=identical.id)
     row = put(db,'presentation',{**result,'release_id':session.payload['release_id'],
         'source_revision':session.revision},owner=session.id)
+    # A lookup, an unresolved fare or an idempotent read does not restart
+    # a contact clock. Persist the business instant, not the DB audit clock.
+    if (snapshot['config']['modes'][session.payload['mode']].get('contact_followup_minutes')
+            and any(payload['result'].get(key) for key in
+                    ('offers','references','conditional_offers','conditional_references'))):
+        from beta.business_clock import business_now
+        session.payload = {**session.payload, 'latest_priced_display':{
+            'at': business_now().isoformat(), 'release_id':session.payload['release_id'],
+            'presentation_id':row.id}}
     return {**result,'presentation_id':row.id}

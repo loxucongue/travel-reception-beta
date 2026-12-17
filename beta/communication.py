@@ -70,12 +70,53 @@ def invitation_block_reason(payload, config):
     return followup_block_reason(payload,'contact_invitation',config['policy'])
 
 
+def quote_contact_at(payload, config):
+    """First eligible time tied to an actual, priced rehearsal display."""
+    from datetime import datetime, timedelta
+    delay = config['modes'][payload['mode']].get('contact_followup_minutes')
+    card = payload.get('latest_priced_display')
+    if delay and card and card['release_id'] == payload['release_id']:
+        return datetime.fromisoformat(card['at']) + timedelta(minutes=delay)
+
+
+def invitation_permission(db, session, config, job_id, *, with_quote=False):
+    """Apply the same policy to the tool, combined replies and the decision context."""
+    from beta.business_clock import business_now
+    from beta.db import Job
+    data = session.payload
+    reason = invitation_block_reason(data, config)
+    if reason:
+        return {'blocked':reason}
+    if not config['modes'][data['mode']].get('contact_followup_minutes'):
+        return {}
+    earliest = quote_contact_at(data, config)
+    if not with_quote and (not earliest or business_now() >= earliest):
+        return {}
+    # Only permission sourced from this inbound message can turn this into a
+    # requested channel exchange. A timer cannot borrow a previous request.
+    job = db.get(Job, job_id) if job_id else None
+    if (job and job.owner == session.id and job.kind in ('reception','evaluation_turn')
+            and job.payload.get('revision') == session.revision
+            and not job.payload.get('trigger') and job.payload.get('message_id')):
+        for field, value in [('channel_preference','alternate_channel'),('external_consent','allowed')]:
+            claim = data.get('communication', {}).get(field, {})
+            if (claim.get('value') == value and claim.get('state') == 'known'
+                    and claim.get('updated_event_revision') == session.revision
+                    and any(e.get('source_id') == job.payload['message_id']
+                            and e.get('source_kind') == 'customer_event' for e in claim.get('evidence', []))):
+                return {}
+    return {'blocked':'quote_contact_delay',
+            **({'eligible_after':earliest.isoformat()} if earliest and not with_quote else {}),
+            'service':'Keep helping here or wait. Only a current guest request for another channel '
+                      'can be handled now. Record that request with update_communication first.'}
+
+
 def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=None):
     """Commit one reply with the invitation and optional fact receipt together."""
     from beta.db import put
-    reason=invitation_block_reason(session.payload,snapshot['config'])
-    if reason:
-        return {'status':'not_applicable','reason':reason}
+    permission=invitation_permission(db,session,snapshot['config'],job_id)
+    if permission:
+        return {'status':'not_applicable','reason':permission['blocked'], **permission}
     from beta.db import Record
     from sqlalchemy import select
     if db.scalar(select(Record.id).where(

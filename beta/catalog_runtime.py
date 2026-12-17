@@ -21,7 +21,7 @@ from beta.advisor_context import product_references, prepare_advisor_context, co
 from beta.chat_quality import CHAT_DELIVERY
 from beta.advisor_dialogue import current_package, practice_example, focus_continuation, service_visuals
 from beta.context import visible_product_receipts
-from beta.communication import invitation_context
+from beta.communication import invitation_context, invitation_permission
 from beta.consultation import focus_questions, work_context, record_reply
 
 
@@ -411,6 +411,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         dates_before=deepcopy(trip.payload.get('dates', {}))
         runtime_context.update(introduction_context(db,session.id))
         runtime_context.update(invitation_context(db,session.id))
+        runtime_context['_invitation_permission']=invitation_permission(db,session,config,job_id)
         if not can_wait:
             runtime_context['_display_receipts'] = visible_product_receipts(db, session)
         focus_questions(runtime_context['trip'],session.id)
@@ -656,7 +657,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             if call['name']=='quote' and result.get('quote_kind')=='unpriced':
                                 from beta.presentation_context import manual_fare_option
                                 fare_option=manual_fare_option(result,config,session.payload,
-                                    timed=can_wait or advisor_followup,
+                                    timed=can_wait or advisor_followup or bool(invitation_permission(db,session,config,job_id)),
                                     invited=bool(runtime_context.get('recorded_contact_invitations')))
                             if call['name']=='quote' and result.get('quote_record_id'):
                                 from beta.quote_presentation import matching_quote
@@ -703,6 +704,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         job,session=current(db,job_id)
                         trip=db.get(Record,session.payload['trip_id'])
                         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication',{})))
+                        runtime_context['_invitation_permission']=invitation_permission(db,session,config,job_id)
                         runtime_context['reference_plans']=[r.payload for r in db.scalars(select(Record).where(
                             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
                         focus_questions(runtime_context['trip'],session.id)

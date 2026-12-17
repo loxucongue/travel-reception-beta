@@ -875,12 +875,15 @@ def guest_focus(data, config, mode):
                         'An earlier departure, a later return requirement and a hypothetical arrival '
                         'are separate statements, not a verified itinerary or free days. '
                         'Consider one new route detail unrelated to available time, or wait.'}
+    permission = data.pop('_invitation_permission', {})
     if reason:
         progress['contact']={'blocked':reason}
         if reason=='customer_declined_proactive_contact':
             progress['contact']['service']='Acknowledge a stop request briefly and end there. Answer fresh inbound questions here without restarting outreach.'
         elif reason=='customer_prefers_current_platform':
             progress['contact']['service']='Provide the requested help in this chat, including estimates and checks.'
+    elif permission.get('blocked'):
+        progress['contact']=permission
     elif any((data.get('communication',{}).get(key) or {}).get('state')=='known'
              and data['communication'][key].get('value')==choice
              for key,choice in [('channel_preference','alternate_channel'),('external_consent','allowed')]):
