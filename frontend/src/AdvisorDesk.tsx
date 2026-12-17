@@ -16,7 +16,7 @@ const label:Record<string,string>={
 const title=(v:string)=>label[v]||v;
 const path='/__reception_beta/api';
 
-// Adjacency is evidence for review only. A contact invitation is not a promise.
+// The guest may choose a channel before an ordinary reply. Neither type of message proves a promise.
 export function invitationReview(d:any,events:any[],sid:string,role:string,revision:number){
  if(!sid||!['admin','reviewer'].includes(role)||!d?.rehearsal_only||!d.release_id||d.revision!==revision)return;
  const claim=d.communication?.contact_status;
@@ -30,11 +30,15 @@ export function invitationReview(d:any,events:any[],sid:string,role:string,revis
  const i=messages.findIndex(m=>m.id===task.source_id);
  const guest=messages[i],invite=messages[i-1];
  if(!invite?.id||guest?.data?.role!=='user'||guest.data.guest_image||invite.data?.role!=='assistant'
-   ||invite.data.action!=='contact_invitation'||invite.data.release_id!==d.release_id
+   ||!['contact_invitation','consultation'].includes(invite.data.action)||invite.data.release_id!==d.release_id
    ||typeof invite.data.content!=='string'||!invite.data.content.trim()
    ||!(Date.parse(invite.created_at)<Date.parse(guest.created_at))
    ||messages.filter(m=>m.id===guest.id||m.id===invite.id).length!==2)return;
- const receipts=d.activity.filter((a:any)=>a.kind==='contact_invitation'&&a.message_id===invite.id);
+ // An ordinary consultation has a message activity, never an invitation receipt.
+ const receipts=d.activity.filter((a:any)=>a.kind===invite.data.action&&
+  (a.kind==='consultation'?a.id===invite.id:a.message_id===invite.id));
+ if(invite.data.action==='consultation'&&(invite.data.completion_scope!=='ordinary'||
+    d.activity.some((a:any)=>a.kind==='contact_invitation'&&a.message_id===invite.id)))return;
  if(receipts.length!==1||receipts[0].release_id!==d.release_id)return;
  const recorded=d.tasks.filter((t:any)=>!t.purpose&&t.source_id===invite.id&&t.rehearsal_only
    &&t.release_id===d.release_id&&t.excerpt&&invite.data.content.includes(t.excerpt))
@@ -50,8 +54,8 @@ function InvitationExcerpt({review,occupied,pick}:{review:Review;occupied:boolea
  const recorded=(text:string)=>review.recorded.some((r:{excerpt:string})=>r.excerpt===text);
  const duplicate=recorded(selection);
  return <details className="deskInvitation">
-  <summary>回看留资前的邀联 · {review.recorded.length?'已有事项':'待判断'}</summary>
-  <textarea ref={original} readOnly rows={5} aria-label="留资前一条邀联原文" value={review.content}
+  <summary>核对留资前的顾问回复 · {review.recorded.length?'已有事项':'待判断'}</summary>
+  <textarea ref={original} readOnly rows={5} aria-label="留资前一条顾问回复原文" value={review.content}
    onSelect={e=>select(excerpt(e.currentTarget))}/>
   {review.recorded.map(({excerpt,status}:{excerpt:string;status:string})=><p key={excerpt}>{title(status)} · {excerpt}</p>)}
   <small>{occupied?'请先处理已有草稿。':duplicate?'这段原句已记录。':[...selection].length>240?'请选取 240 字以内的原句。':
@@ -105,7 +109,7 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
   <header><strong>咨询进展</strong><small>{d.human?'人工接管':'自动接待'} · 演练</small></header>
   <div className="deskTabs">{['进展','交接预览','核实与待办'].map(t=><button key={t} aria-pressed={t===tab} onClick={()=>show(t)}>{t}</button>)}</div>
   <div className="deskScroll">
-   <section className="deskSummary"><b>{pending.length} 项待兑现 · {open.length} 个待答</b>
+   <section className="deskSummary"><b>{pending.length} 项待办 · {open.length} 个待答</b>
     <p>{pending.length?'先核对已约定的交付内容。':open.length?'先回应尚未解释清楚的问题。':'结合最新原话判断是否还需补充。'}</p>
     <small>{latest?'已提出联系邀请':'暂无邀请回执'} · {d.verified.status?'资料核实 · '+title(d.verified.status):'暂无人工核实'}</small>
    </section>
@@ -171,7 +175,7 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
       {pending.includes(t)&&['claim','checking','done','cancelled'].map(a=><button key={a} disabled={['done','cancelled'].includes(a)&&!proof.trim()} onClick={()=>action(a,t.id,t.revision)}>{a==='claim'?'认领':title(a)}</button>)}</div>)}
      <small>完成和撤销需要填写上方核实依据。演练结果不会发送到外部。</small>
      <details ref={entry}><summary>补记客户请求或已承诺事项</summary>
-      {picked&&<small>{stale?'关联已变化，请清空原句后重新核对。':'已选留资前的邀联原句。确认交付内容和渠道后再补记。'}</small>}
+      {picked&&<small>{stale?'关联已变化，请清空原句后重新核对。':'已选留资前的顾问原句。确认交付内容和渠道后再补记。'}</small>}
       <textarea ref={field} value={note} onChange={e=>{write(e.target.value);if(!e.target.value.trim())setPicked('')}} placeholder="从上方选中的消息中摘录原句"/>
       <select value={channel} onChange={e=>via(e.target.value)}>{['here','external','undecided'].map(c=><option key={c} value={c}>{title(c)}</option>)}</select>
       <button disabled={stale||!source||!note.trim()||!!picked&&([...note].length>240||!review?.content.includes(note.trim()))} onClick={()=>action('record',source)}>补记待办</button></details>

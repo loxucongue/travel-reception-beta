@@ -61,3 +61,25 @@ test('Skip stale or ambiguous review, unapproved source, foreign session or mism
   assert.equal(run(f.d,f.events),undefined,String(edit));
  }
 });
+
+test('Guest chooses a channel before contact. Review an adjacent offer without inventing an invitation',()=>{
+ const {d,events}=fixture();
+ const reply=events[0].data;
+ Object.assign(reply,{action:'consultation',completion_scope:'ordinary',content:'我收到就加您，把五天的行程資料傳過去。'});
+ d.activity=[{kind:'consultation',id:'before',release_id:d.release_id}];
+ assert.deepEqual(run(d,events),{taskId:'review',messageId:'before',content:reply.content,recorded:[]});
+ assert.equal(run(d,events,'annotator'),undefined);
+ assert.equal(d.tasks.length,1);
+ for (const change of [
+  (d,e)=>e[0].data.completion_scope='budget_limited',
+  (d,e)=>e[0].data.release_id='elsewhere',
+  (d,e)=>e.splice(2,0,{...e[2],id:'intervening'}),
+  d=>d.activity[0].release_id='elsewhere',
+  d=>d.activity[0].id='elsewhere',
+  d=>d.activity.push({...d.activity[0]}),
+  d=>d.activity.push({kind:'contact_invitation',message_id:'before',release_id:d.release_id}),
+ ]){
+  const [copy,history]=structuredClone([d,events]);change(copy,history);
+  assert.equal(run(copy,history),undefined,String(change));
+ }
+});
