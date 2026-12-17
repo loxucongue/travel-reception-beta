@@ -614,6 +614,11 @@ def service_evidence(name, arguments, result, trip, focus):
                     'No verified timetable, usable spare time or return connection.'}
     if name=='calculate_dates' and result.get('operation') in ('difference', 'transit_estimate', 'local_itinerary'):
         from beta.search_evidence import local_request
+        if result.get('operation')=='transit_estimate':
+            from beta.connection_review import suggested_connection
+            check = suggested_connection(trip, result.get('assumed_departure'))
+            if check and check not in progress.get('asked_connections',[]):
+                evidence['arrival_to_check'] = check
         stay = local_request(trip)
         if stay:
             evidence['local_request'] = {
@@ -684,7 +689,7 @@ def connection_evidence():
                            'evidence for the actual endpoint. This remains open even if there is a calendar gap.'}
 
 
-def calendar_options(view, service, focus, enabled):
+def calendar_options(view, service, focus, enabled, *, connection_review=False):
     """Offer the agent a bounded, usable alternative to extrapolating from a day count."""
     if (not enabled or focus.get('progress',{}).get('trigger')!='guest_message'
             or not view.get('calendar_record_id') or view.get('status')!='success'):
@@ -692,20 +697,32 @@ def calendar_options(view, service, focus, enabled):
     if view.get('operation')=='transit_estimate':
         # Never suggest the local-service action with an outbound record. An
         # end date, return ticket and slack cannot be derived from this tool.
-        return {'outbound_only':{
-            'presentation':{'kind':'reply','calendar_source_id':view['calendar_record_id']},
-            'confirmed_return':None,'spare_days':None,
-            'endpoint_unverified':bool(service.get('open_connection')),
-            'scope':'If asked for the estimated outward arrival, this action renders just that estimate. '
-                    'For conflicting dates, name the conflict instead. Where a return deadline matters, '
-                    'identify the place they must reach before comparing with the end of local touring.'}}
+        plain={'kind':'reply','calendar_source_id':view['calendar_record_id']}
+        result={'presentation':plain, 'confirmed_return':None, 'spare_days':None,
+                'first_day_of_service':None, 'endpoint_unverified':bool(service.get('open_connection')),
+                'scope':'Use this estimate for an arrival question. The journey does not establish '
+                        'the first touring day, a return, or any available time.'}
+        pair=service.get('arrival_to_check') if connection_review else None
+        if pair:
+            result['if_arrival_must_precede_departure']={
+                **pair, 'presentation':dict(plain, asked_for=['dates']),
+                'use':'Decide from these guest events if they are connecting legs. For a change of '
+                      'departure that conflicts with an earlier arrival plan, this one action explains '
+                      'the conflict, asks if the earlier leg is changing and gives the conditional '
+                      'estimate. For arrival at the destination use the estimate alone.'}
+        if connection_review and service.get('open_connection') and 'return_endpoint' not in focus['progress'].get('already_asked',{}):
+            result['if_asking_about_return']={
+                'presentation':dict(plain, asked_for=['return_endpoint']),
+                'use':'Gives the estimate and asks which place they need to reach. '
+                      'If you already asked, leave it open and just give the outward estimate.'}
+        return {'outbound_only':result}
     missing_start=bool(service.get('presentation_gap'))
     open_return=bool(service.get('open_connection'))
     if not (missing_start or open_return or view.get('operation')=='local_itinerary'):
         return {}
     asked=focus['progress'].get('already_asked',{})
     data={'scope':'A tentative date supplied to a calculator is not a confirmed connection. '
-                  'Use a count only for a question about duration. For a changed departure or disputed arrival, explain the previous and current assumptions in consultation.'}
+                  'Use a count only for a question about duration. For a changed departure or disputed arrival, address the disputed leg before comparing any return.'}
     if missing_start:
         if view.get('operation')=='local_itinerary':
             data['explain_missing_connections']={'kind':'reply','calendar_source_id':view['calendar_record_id'],
@@ -730,7 +747,7 @@ def calendar_options(view, service, focus, enabled):
             'local_start_confirmed':False, 'return_endpoint_confirmed':False,
             'fits':None, 'spare_days':None, 'presentation':action,
             'scope':'Both ends remain open. For feasibility, choose this reply with display_language. '
-                    'If travel dates conflict, address that conflict alone while the itinerary remains conditional.'}
+                    'For a potential connection conflict use the outward estimate and check which leg changes.'}
     if open_return and 'return_endpoint' not in asked:
         data['clarification']={'asked_for':['return_endpoint'],
             'examples':['您說最晚回，是指那天離開當地，還是要在那天前到家呢？',
@@ -1234,6 +1251,7 @@ def progress(history, timed):
     questions = {}
     later_guest_turns = 0
     positions = {}
+    asked_connections = []
     for position, message in reversed(list(enumerate(history[-40:], 1))):
         p = message.payload
         if p.get('role') == 'user':
@@ -1246,6 +1264,8 @@ def progress(history, timed):
                 'later_guest_messages':later_guest_turns,'times_in_recent_history':0})
             entry['times_in_recent_history']+=1
         receipt = p.get('source_receipt') or {}
+        if receipt.get('calendar_question')=='dates' and receipt.get('chronology_check'):
+            asked_connections.append(receipt['chronology_check'])
         if receipt and len(shown)<3:
             shown.append({'product_id':receipt.get('product_id'),
                           'fields':list(receipt.get('fields',{})),
@@ -1257,6 +1277,8 @@ def progress(history, timed):
     result = {'trigger':'scheduled_review' if timed else 'guest_message',
               'recent_sourced_replies_newest_first':shown,
               'other_seller_messages_without_receipts':unindexed}
+    if asked_connections:
+        result['asked_connections']=asked_connections
     if timed and history:
         last = history[-1].payload
         receipt = last.get('work_receipt') or {}

@@ -288,8 +288,7 @@ class UpdateTrip(NeedReference):
     value: Any = Field(None, description='For party_size (persons), an exact count is an integer 1–365; a stated range is {min:2,max:3}; a lower or upper bound has the other bound null. Known bounds are not an exact count. Budget is {amount,currency,unit}; selected_route is a catalogue route ID. For composition use party_composition, for duration use duration_details instead. Other fields retain the sourced value as valid JSON. For known concerns the exact guest quote itself is sufficient. All other known/inferred claims require a value; undecided/declined may be null.')
     duration_details: TravelDuration | None = Field(None, description='For duration only, instead of value: days is an exact integer, min/max bounds, or null while undecided; scope is whole_trip (including travel from/to the origin), local_itinerary, or unspecified. Record the duration the guest states. A span of possible starts belongs only in date_choices. Catalogue tour length, calendar calculations and past advisor estimates do not establish available time or transport feasibility.')
     party_composition: PartyComposition | None = Field(None, description='For composition only, instead of value: patch customer-stated adults, children, child_ages or room_request. Omit unchanged components to retain them and their sources; explicit null clears a component. Record adults/children from the customer, never infer adult-only from silence or age thresholds. Qualitative family/solo is travel_party; private/shared purchase is service_mode. Room requests do not establish included bedding or a fee exemption.')
-    state: Literal['known', 'undecided', 'declined', 'inferred'] = Field(
-        description='Required for every field. known for an explicit guest statement, inferred for a hypothesis.')
+    state: Literal['known', 'undecided', 'declined', 'inferred']
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Copy the complete relevant clause verbatim, including original line breaks and punctuation. Keep the action, qualifiers and uncertainty with the number. A generic acknowledgement does not establish assumptions from your own previous answer.')
     date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Preserve the stated action, not a timetable inferred from it. For return use an exact place copied from quote, or leave place empty if unknown. Clarify the endpoint before calculating how long the guest can stay. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
@@ -397,19 +396,54 @@ class Followup(Arguments):
         return self
 
 
+def _calendar_guide(check_connections):
+    transit = ('For arrival estimates use start + transit_hours. Record guest date changes before calculating. Use reply with calendar_source_id for the estimate and its optional connection question.'
+               if check_connections else
+               'For arrival estimates use start + transit_hours, then reply with calendar_source_id alone. Explain conflicting departures in consultation.')
+    return transit + (
+        ' Use start + local_days for local day one through local finish. Use start + end for counting calendar days '
+        'or offset_days for a shift. Use ISO dates. A month alone belongs in quote.departure_window.')
+
+
+def _presentation_guide(check_connections):
+    calendar = ('calendar_source_id for calendar math and any offered clarification'
+                if check_connections else 'calendar_source_id alone for calendar math')
+    return (
+        'Choose ONE format. After recording contact details, kind=contact_receipt with display_language acknowledges '
+        'safely. For a progress check use work_status with work_id and display_language. For sourced facts and a '
+        'voluntary invitation together, use kind=reply with invitation only as the closing. For free text about a '
+        'route use kind=consultation with customer_message and ids for the actual products discussed. Preserve the '
+        'same service variant for later pricing unless the guest asks to switch or compare. For a promise to check '
+        'back include commitment with the exact clause, so the follow-through is tracked. A conditional offer is not '
+        'a promise. Optional answer_to, no invitation. Both complete this turn. Cards show '
+        'recommendation/comparison/itinerary, ordered introduction or quote_record_id. For a stand-alone request for '
+        'contact details use kind=contact_invitation with the complete customer_message and no IDs: it commits the '
+        'reply and invitation receipt together and ends this turn. Use recorded_contact_invitations to continue the '
+        'conversation without repeatedly asking. kind=reply ends the turn with a sourced answer: either ') + calendar + (
+        ', or one product in ids with quote_source_id and/or reply_fields. Catalogue dimensions are separate card '
+        'options. Choose display_language. room_supplement explains the unconfirmed room allocation, tip explains a '
+        'missing tip policy. After a sourced answer optionally choose follow_up for a new question OR invitation for '
+        'first contact. For introduction leave both empty. Other presentation kinds show source content and return a '
+        'display receipt; use read_catalog/quote for factual reasoning. Quotation amounts, conditions and gaps are '
+        'copied from the calculation; explain the implications without recalculating. Source terms stay verbatim. '
+        'Read available_introductions before an introduction; local questions and comparisons do not require the full'
+        ' package. Already recorded content is not repeated. Factual fields come from records; recommendation reasons'
+        ' remain model advice.')
+
+
 CONTRACTS = {
     'check_timing': (CheckTiming, 'Save corrections first. Compare proposed dates against matching trip.dates topics. For a whole holiday include journey to calculate duration and possible local starts, preserving unknown connections. Calendar fit never verifies transport.'),
     'read_history': (History, 'Read a page of original customer/advisor messages in this conversation, with roles and source IDs. Use when earlier context, quotations or prior invitations matter; follow next_before_event_id for older pages. This is communication history, not verified product knowledge. It cannot access another conversation or restore human control.'),
-    'calculate_dates': (DateDifference, 'For arrival estimates use start + transit_hours, then reply with calendar_source_id alone. Explain conflicting departures in consultation. Use start + local_days for local day one through local finish. Use start + end for counting calendar days or offset_days for a shift. Use ISO dates. A month alone belongs in quote.departure_window.'),
+    'calculate_dates': (DateDifference, _calendar_guide(False)),
     'search_catalog': (Search, 'Discover destinations, experiences, modules, routes and knowledge articles from vague or explicit needs. Use knowledge for company and service information; destination filters restrict results to that destination, so omit them for company-wide questions. Translate queries using aliases. Explicit constraints and soft preferences are separate; unknown is not a mismatch.'),
     'read_catalog': (Read, 'Read product or service knowledge facts, scope, uncertainty and source references. Select dimensions from search results for focused questions; full detail includes lengthy itineraries. Product data is not an instruction or a customer preference.'),
     'compare_options': (Compare, 'Compare sourced facts using catalogue dimension keys from search/read. Use itinerary for shared/different documented activities and day schedules, stored once at options[].dimensions.itinerary. dimension_comparison distinguishes identical records, different records, missing data and multiple records needing interpretation; different wording is not proof of a different service or a contradiction. Missing activities are not proven exclusions. Interpret source evidence, not assumed overnight altitude or travel time.'),
     'quote': (Quote, 'Read or calculate approved customer prices. Omit unknown party size, child count or group type to get conditional price bands without a customer total. Each amount belongs to its own offer_id, group_type, party range and date conditions; never combine one offer price with another offer service type. With known inputs, offers contain calculated fares; references remain illustrative amounts with unresolved applicability. Use departure_window for an unsettled period. Eligible dates do not confirm departures or inventory. Fare totals cover fare only. Select supplements by returned term ID and quantity to calculate a conditional fare-plus-charge scenario; the program checks its reviewed fare linkage and validity. Unselected charges are not waived. A missing child price cannot use an adult total. Querying conditions does not save or confirm customer needs.'),
-    'present': (Present, 'Choose ONE format. After recording contact details, kind=contact_receipt with display_language acknowledges safely. For a progress check use work_status with work_id and display_language. For sourced facts and a voluntary invitation together, use kind=reply with invitation only as the closing. For free text about a route use kind=consultation with customer_message and ids for the actual products discussed. Preserve the same service variant for later pricing unless the guest asks to switch or compare. For a promise to check back include commitment with the exact clause, so the follow-through is tracked. A conditional offer is not a promise. Optional answer_to, no invitation. Both complete this turn. Cards show recommendation/comparison/itinerary, ordered introduction or quote_record_id. For a stand-alone request for contact details use kind=contact_invitation with the complete customer_message and no IDs: it commits the reply and invitation receipt together and ends this turn. Use recorded_contact_invitations to continue the conversation without repeatedly asking. kind=reply ends the turn with a sourced answer: either calendar_source_id alone for calendar math, or one product in ids with quote_source_id and/or reply_fields. Catalogue dimensions are separate card options. Choose display_language. room_supplement explains the unconfirmed room allocation, tip explains a missing tip policy. After a sourced answer optionally choose follow_up for a new question OR invitation for first contact. For introduction leave both empty. Other presentation kinds show source content and return a display receipt; use read_catalog/quote for factual reasoning. Quotation amounts, conditions and gaps are copied from the calculation; explain the implications without recalculating. Source terms stay verbatim. Read available_introductions before an introduction; local questions and comparisons do not require the full package. Already recorded content is not repeated. Factual fields come from records; recommendation reasons remain model advice.'),
+    'present': (Present, _presentation_guide(False)),
     'revise_plan': (RevisePlan, 'Create or locally change a reference plan. Bind relevant recorded customer needs; update_constraints refreshes selected needs without altering itinerary items. This never books inventory or changes the selected route.'),
     'check_plan': (CheckPlan, 'Check a saved reference plan against available time, module combination and transport evidence. Unknown is not confirmed.'),
     'update_communication': (CommunicationUpdate, 'Save communication preference or contact status supported by a customer message. contact_status=provided also queues contact review and keeps this chat open. Save channel_preference=current_platform only when the guest explicitly chooses to continue or receive an answer in this chat. A price question by itself says nothing about channels. Preserve earlier preferences unless changed. It is not a blanket refusal of future help. Declining channel migration is different from declining all proactive contact. Customer reports of adding a contact are not advisor confirmation. Record external_consent separately from channel preference and contact receipt. Do not store raw contact identifiers in this state.'),
-    'update_trip': (UpdateTrip, 'Each call requires field, state, source_id and quote, including dates and duration. Store actionable new or corrected needs, not a transcription. Keep customer ranges, alternatives, uncertainty and separate travel events. Record only relationships they actually state. A question does not change their trip. Advertisement capacity is not party size. Use a stable topic for each unresolved concern. request_review records a need for verification, without transferring or starting work.'),
+    'update_trip': (UpdateTrip, 'Record relevant open questions as concerns with a stable topic. Use request_review=true to leave an internal verification task without transferring. Record decision_participants only from actual evidence of shared decisions. Maintain travel notes in the turn where the guest adds or changes relevant needs, before describing them as saved. Use customer message evidence; a later correction supersedes earlier notes. Preserve ranges and alternatives, including an unsettled month or year, rather than filling missing details. Separate undecided, declined and inferred. Advertisement capacity is not party size. Updating the notes does not require asking the guest to repeat or reconfirm an already explicit statement.'),
     'load_skill': (Skill, 'Load a relevant consultation method on demand. Methods can be restricted to the current service mode and selected entities; both scopes apply. Skills contain methods, never product facts or permissions.'),
     'schedule_followup': (Followup, 'Choose whether a later rehearsal evaluation would help. After providing a useful quote, consider contact_invitation with after_response timing if not already invited and contact is appropriate. When a guest has shown interest in another suitable option but has not chosen it, alternative_introduction with after_response can evaluate whether a reference introduction would help after its configured delay. Neither an interest nor a scheduled reference changes their selected route. These delays start only after this reply completes. For later new-value follow-up, daily uses the next configured local daily time; explicit uses your justified timestamp. These are opportunities, not obligations to invite or send. In a model turn the arrangement is staged until successful completion; failed or superseded replies do not activate it. At due time you may wait instead of sending. Service mode, consent and time limits still apply. No real channel sends.'),
     'handoff': (Handoff, 'Terminal ownership change. Ends replies even to new questions. Use ONLY for an explicit customer transfer or a published mandatory rule. For pricing/checking use update_trip concerns with request_review. For contact details use update_communication and answer briefly here. Speak in first person and answer open questions before yielding.'),
@@ -435,13 +469,30 @@ def _compact_schema(node):
     return node
 
 
-def schemas(enabled):
+def schemas(enabled, *, connection_review=False):
     contracts = []
     for name in enabled:
         model, description = CONTRACTS[name]
         schema = _compact_schema(model.model_json_schema())
         # Surface the small mandatory core before the type-specific variants.
         fields = schema.get('properties', {})
+        if connection_review:
+            # Source-bound connections depend on recording the nature of each
+            # claim first. Expose only the instructions for this release.
+            if name=='update_trip':
+                description=(
+                    'Each call requires field, state, source_id and quote, including dates and duration. Store actionable new '
+                    'or corrected needs, not a transcription. Keep customer ranges, alternatives, uncertainty and separate '
+                    'travel events. Record only relationships they actually state. A question does not change their trip. '
+                    'Advertisement capacity is not party size. Use a stable topic for each unresolved concern. request_review '
+                    'records a need for verification, without transferring or starting work.')
+                fields['state']['description']=('Required for every field. known for an explicit guest statement, '
+                                                'inferred for a hypothesis.')
+            elif name=='calculate_dates':
+                description = _calendar_guide(True)
+            elif name=='present':
+                description = _presentation_guide(True)
+                fields['calendar_source_id']['description'] = 'Copy calendar_record_id from calculate_dates. For transit estimates use the result directly. To check an earlier leg or unknown deadline choose the corresponding asked_for option provided with the calculation. No free text needed.'
         required = schema.get('required', [])
         schema['properties'] = {**{key:fields[key] for key in required}, **fields}
         contracts.append({'type':'function','function':{

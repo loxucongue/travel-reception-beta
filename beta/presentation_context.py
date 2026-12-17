@@ -325,7 +325,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 from beta.source_reply import calendar_text, simplified
                 view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
                 view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
-            view['response']='For an arrival question give this conditional estimate alone. If the departure itself conflicts, explain that conflict in consultation. The return journey has not been calculated.'
+            view['response']=('For an arrival question use the outward estimate. For any connecting legs '
+                              'check the guest’s dates and the available response_options first. '
+                              'The return journey has not been calculated.')
             return view
         if missing_local_start and result.get('operation')=='local_itinerary':
             # The original calculation stays on the trace. Exposing the agent's

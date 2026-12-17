@@ -707,7 +707,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         if call['name']=='calculate_dates':
                             from beta.advisor_context import calendar_options
                             options=calendar_options(model_result,service,runtime_context['conversation_focus'],
-                                'present' in config['tools'] and not advisor_followup and not supplement)
+                                'present' in config['tools'] and not advisor_followup and not supplement,
+                                connection_review=config.get('connection_review',False))
                             if options:
                                 service['response_options']=options
                         if service:

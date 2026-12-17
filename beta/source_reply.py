@@ -355,15 +355,45 @@ def local_start_sources(trip, start):
 LOCAL_START_GAP='No local dates displayed. Only the guest’s stated first day of local service, including their explicit what-if, supports local_service. An arrival may be at a transit city. Explain the outgoing estimate, conflict or missing connection instead of using that arrival as day one.'
 
 
+def return_question(en,hans):
+    if en:
+        return 'Where do you need to be by your return date?'
+    if hans:
+        return '您说的最晚回程，是指当天离开当地，还是当天要回到哪个城市呢？'
+    return '您說的最晚回程，是指當天離開當地，還是當天要回到哪個城市呢？'
+
+
 def render_calendar(db,session,snapshot,args,job_id,result,receipt):
     requirements=args.get('timing_requirements_only')
     if requirements and result.get('operation')!='local_itinerary':
         return {'status':'not_applicable','reason':'local_calculation_required'}
     if result.get('operation')=='transit_estimate':
         receipt['estimate_only']=True
-        if args.get('follow_up','').strip() or args.get('calendar_questions'):
+        questions=args.get('calendar_questions',[])
+        if (args.get('follow_up','').strip() or args.get('invitation') or
+                questions not in ([],['dates'],['return_endpoint'])):
             return {'status':'not_applicable','reason':'estimate_only',
-                    'correction':'Use just calendar_source_id and language for an estimate. For conflicting dates explain the conflict in consultation.'}
+                    'correction':'Use calendar_source_id and language. Optional offered asked_for only. No free text.'}
+        if questions and not snapshot['config'].get('connection_review'):
+            return {'status':'not_applicable','reason':'estimate_only',
+                    'correction':'Use the outward estimate alone. Connection questions are not enabled.'}
+        if questions:
+            from beta.connection_review import connection_preview, verified_connection
+            en=args['display_language']=='en'
+            hans=simplified(snapshot,session.payload['mode'])
+            estimate=calendar_text(result,en,hans)
+            if questions==['dates']:
+                start=result['assumed_departure']
+                pair=verified_connection(db,session,start)
+                if not pair:
+                    return {'status':'insufficient_data','reason':'earlier_arrival_not_sourced',
+                            'correction':'Use the estimate without a question. No unique earlier arrival conflict.'}
+                receipt['chronology_check']=pair
+                lines=[connection_preview(pair['previous_arrival']['date'],start,en,hans),estimate]
+            else:
+                lines=[estimate, return_question(en,hans)]
+            receipt['calendar_question']=questions[0]
+            return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     if result.get('operation')=='local_itinerary':
         trip=db.get(Record,session.payload['trip_id'])
         anchors=list(local_start_sources(trip.payload,result['start']))
@@ -392,10 +422,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
             receipt['clarification_topic']=questions[0]
         elif questions:
             receipt['calendar_question']='return_endpoint'
-            question=('Where do you need to be by your return date?' if en else
-                      '您说的最晚回程，是指当天离开当地，还是当天要回到哪个城市呢？' if hans else
-                      '您說的最晚回程，是指當天離開當地，還是當天要回到哪個城市呢？')
-            lines.append(question)
+            lines.append(return_question(en,hans))
         return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
 

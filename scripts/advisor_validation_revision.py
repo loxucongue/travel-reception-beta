@@ -20,6 +20,7 @@ OTHER = (90001,90002,90005,90006,90007,90008,90009,90010,90011,90012,90013,
 
 def revise(draft, patch, source=METHODS):
     config = deepcopy(draft)
+    config['connection_review'] = True
     config['name'] = '顾问演练 · 客户原话与服务边界 · 12 月 17 日'
     # Only the existing supported upper bound. The per-request charge cap,
     # single main model, action limits and channel permissions are unchanged.

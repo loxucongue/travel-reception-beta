@@ -83,9 +83,12 @@ class ReceptionConfiguration(BaseModel):
     tools: list[str] = Field(default_factory=lambda:sorted(CONTRACTS))
     policy: Policy = Field(default_factory=Policy)
     provider: str='unconfigured'
+    connection_review: bool = Field(False,strict=True,exclude_if=lambda v:not v)
 
     @model_validator(mode='after')
     def capabilities(self):
+        if self.connection_review and not {'calculate_dates','present'}.issubset(self.tools):
+            raise ValueError('Connection review requires dates and presentation')
         if not self.modes: raise ValueError('At least one service mode required')
         if any(set(m.core_skills)-self.skills.keys() for m in self.modes.values()):
             raise ValueError('Core methods must reference configured common skills')
@@ -183,10 +186,16 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
     body={'schema_version':2,'execution_contract':EXECUTION_CONTRACT,'config':cfg,'catalog':graph.model_dump(mode='json'),
-          'tool_contracts':schemas(cfg['tools']),
+          'tool_contracts':configured_contracts(cfg),
           'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
     body=json.loads(json.dumps(body,ensure_ascii=False))
     return {**body,'digest':digest(body)}
+
+
+def configured_contracts(config):
+    if config.get('connection_review'):
+        return schemas(config['tools'], connection_review=True)
+    return schemas(config['tools'])
 
 
 def release_tool_contracts(snapshot):
@@ -194,7 +203,7 @@ def release_tool_contracts(snapshot):
     frozen = snapshot.get('tool_contracts')
     if snapshot.get('execution_contract') != EXECUTION_CONTRACT:
         raise ValueError('Execution contract changed; compile and evaluate a new release')
-    if frozen is None or frozen != schemas(snapshot['config']['tools']):
+    if frozen is None or frozen != configured_contracts(snapshot['config']):
         raise ValueError('Tool contracts changed or were not captured; compile and evaluate a new release')
     # Adapters must not mutate the stored release while normalizing schemas.
     return json.loads(json.dumps(frozen))
