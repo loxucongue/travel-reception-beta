@@ -13,6 +13,31 @@ from beta.catalog import FinancialTerm
 _TERM_KINDS = get_args(FinancialTerm.model_fields['kind'].annotation)
 
 
+def displayed_fare_scope(quotation):
+    """Index displayed conditions, without another prose rendition of prices.
+
+    Coverage is a statement about the bill. A guest arranging a service themselves,
+    or the operator booking it, requires separate evidence. Never widen a date band.
+    """
+    bands = []
+    for key in ('offers','references','conditional_offers','conditional_references'):
+        for rate in quotation.get(key, ()):
+            segment = {k:rate[k] for k in ('group_type','party_min','party_max',
+                       'valid_from','valid_until','departure','unit','currency') if rate.get(k) is not None}
+            if segment and segment not in bands:
+                bands.append(segment)
+    covered = [k for k,group in quotation.get('fare_coverage', {}).items()
+               if k in ('included','excluded') and group.get('state') == 'documented'
+               and any(f.get('status') == 'approved' and f.get('audience') == 'customer'
+                       and isinstance(f.get('value'), str) for f in group.get('facts', ()))]
+    if bands or covered:
+        return {'on_card':covered,'separate_bands':bands,
+                'other_services_confirmed_by_price':[],
+                'scope':'Keep each displayed range intact. The card handles the figures. '
+                        'For a coverage question say what the price covers. Who arranges it, '
+                        'whether optional and who books it are separate questions.'}
+
+
 def add_charge_coverage(view, presentation_enabled=True):
     """Describe only the terms visible on this particular public result.
 
@@ -361,7 +386,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             for o in result.get(key, []) if o.get('offer_id')]
         view['fare_scope'] = {
             'base': 'Use the offer currency. No exchange rate was verified. Each option belongs to its own group type. A calculation does not confirm the guest has chosen it or that alternatives are unavailable. Keep reference and conditional amounts labelled with their party, service and eligibility.',
-            'coverage': 'Read included and excluded with their qualifications. An unlisted component is unknown.',
+            'coverage': 'Use the included/excluded terms for what is priced. An exclusion alone never establishes self-booking, self-arrangement or a mandatory charge.',
             'charges': 'Each financial term applies under its own conditions. Party size does not establish room allocation or willingness to pay. Only supplement_scenarios records conditional combined calculations; this is not a booking.'}
         if result.get('quote_kind')=='unpriced' and 'applicable_recorded_price_band' in result.get('missing',[]):
             evidence=manual_quote_evidence(snapshot,mode,arguments.get('product_id'))
@@ -401,8 +426,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             for item in result.get('items', [])
         ]
     elif result.get('kind') == 'quote':
-        receipt['meaning'] += (' The displayed card already gives the price breakdown, conditions and gaps from quote_source_id. '
-                               'Focus chat on the guest-specific difference or unanswered question. Restate a figure only if it helps answer the guest.')
+        scope = displayed_fare_scope(result.get('quotation') or {})
+        if scope and not result.get('already_presented'):
+            receipt['displayed_fare_scope'] = scope
+        receipt['meaning'] += (' Use the displayed card for dates, prices, conditions and gaps. '
+                               'Continue with only the guest-specific implication or unanswered question.')
     else:
         receipt['shown_cards'] = [
             {'id': card['id'], 'names': deepcopy(card['names']),

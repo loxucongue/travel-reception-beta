@@ -463,6 +463,13 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'tool_enabled_rounds_remaining_including_this':max(0,config['policy']['max_rounds']-round_index),
                 'extra_tool_free_closing_available':closing_enabled and not closing,
                 'scope':'This turn only. Remaining capacity is a limit, not a requirement to use tools.'}
+            remaining = max(0, int(config['policy']['timeout_seconds'] - (time.monotonic()-started)))
+            if round_index and remaining < config['policy']['timeout_seconds'] / 2 and not closing:
+                execution_budget['remaining_seconds'] = remaining
+                execution_budget['priority'] = (
+                    'Prioritise the actual reply now. Use confirmed results and preserve outstanding questions. '
+                    'Avoid another exploratory lookup or transcribing incidental details. '
+                    'Keep necessary permissions, pricing and work receipts.')
             answer=''; calls=[]; continuation={}; round_first_text=None
             prefetched = {}
             closing_system = 'Execution capacity (runtime data):\n'+json.dumps(execution_budget)+'\n'+system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')

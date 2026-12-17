@@ -49,6 +49,10 @@ def experiment(stage):
         require(runtime() == F_CODE and snap == old.compile_candidate(), 'F runtime or snapshot drift')
         return snap, select(rows, BASELINE), []
     from scripts import advisor_validation_revision as revision
+    profiles = read(WORK/'baseline/f2/profiles.json')
+    funds.check_profile(profiles['flash_quality'])
+    profiles['flash_quality']['cumulative_task_ceiling_cny'] = CAPS[stage]
+    os.environ['MODEL_PROFILES'] = json.dumps(profiles)
     return revision.prepare(stage, snap, rows)
 
 

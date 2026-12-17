@@ -1,0 +1,74 @@
+"""Compile isolated customer-advisor revisions from the verified F source."""
+from copy import deepcopy
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from beta.catalog_release import compile_catalog_release
+from scripts.advisor_quality_cycle import read, require, ROOT
+from scripts.tibet_advisor_20261216 import proof
+
+METHODS = ROOT/'seed/advisor-consult-20261217.json'
+FIXTURES = ROOT/'seed/advisor-checkpoints-20261217.json'
+# Day meanings, desk status, conditional prices and refusals have both
+# affirmative and contrary circumstances. Never replace real tapes with these.
+PAIRS = (91001,91002,91003,91004,91005,91006,91007,90003,90004,90027,91017)
+SALES = (91008,91009,91010,91011,91012,91013,91014,91015,91016)
+OTHER = (90001,90002,90005,90006,90007,90008,90009,90010,90011,90012,90013,
+         90014,90015,90016,90017,90018,90019,90020,90021,90022,90023,90024,
+         90025,90026,90028,90029,90030)
+
+
+def revise(draft, patch, source=METHODS):
+    config = deepcopy(draft)
+    config['name'] = '顾问演练 · 客户原话与服务边界 · 12 月 17 日'
+    # Only the existing supported upper bound. The per-request charge cap,
+    # single main model, action limits and channel permissions are unchanged.
+    config['policy']['timeout_seconds'] = 180
+    for key in ('sales_consultation','sales_planning','sales_contact'):
+        method = config['scoped_methods'][key]
+        ptr = key
+        if key == 'sales_contact':
+            ptr = 'sales_contact_opening'
+            marker = 'For a message with a voluntary invitation'
+            old = method['instructions']
+            require(old.count(marker) == 1, 'Check invitation receipt contract')
+            method['instructions'] = patch[ptr] + '\n' + old[old.index(marker):]
+        else:
+            method['instructions'] = patch[ptr]
+        method['evidence'] = [proof(source,ptr),*method['evidence']]
+    config['skills']['pricing']['instructions'] = patch['pricing']
+    sample, = [x for x in config['advisor_examples'] if x['mode']=='sales' and x['occasion']=='quoted'
+               and not x.get('market') and not x.get('product_ids')]
+    for field, ptr in [('service_line','quoted_service'),('help','quoted_help'),('contrast','quoted_contrast')]:
+        sample[field] = patch[ptr]
+        sample['evidence'].append(proof(source,ptr))
+    return config
+
+
+def fixtures():
+    start = datetime(2026,12,17,2,tzinfo=timezone.utc)
+    rows = []
+    for number,(mode,goal,*text) in enumerate(read(FIXTURES), 91001):
+        rows.append(dict(id=f'synthetic-{number}',source_conversation_id=number,
+            review_focus=goal, group='synthetic', origin='designed', mode=mode,
+            turns=text, timeline=[], held_out=False, privacy_review='synthetic',
+            turn_times=[(start+timedelta(minutes=k)).isoformat() for k in range(len(text))]))
+    return rows
+
+
+def prepare(stage, snap, rows):
+    from scripts.advisor_validation import select, BASELINE, HISTORY
+    if stage=='facts':
+        ids=BASELINE+PAIRS
+    elif stage=='sales':
+        ids=HISTORY+SALES+OTHER+PAIRS
+    elif stage=='full':
+        ids=HISTORY+PAIRS+SALES
+    else:
+        raise ValueError('Undeclared development phase')
+    cfg = revise(snap['config'], read(METHODS))
+    compiled = compile_catalog_release(cfg, snap['catalog'], trial=True)
+    require(compiled['catalog']==snap['catalog'] and compiled['model_spec']==snap['model_spec']
+            and all(compiled['config'][k]==snap['config'][k] for k in ('tools','modes','direct_text_approvals')),
+            'Reconcile source facts or tool grants')
+    return compiled, select(rows+fixtures(),ids), [Path(__file__),METHODS,FIXTURES]

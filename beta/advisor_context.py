@@ -612,6 +612,17 @@ def service_evidence(name, arguments, result, trip, focus):
             'transport_verified':False,
             'scope':'Only a calendar calculation. Give any shortfall or missing condition first. '
                     'No verified timetable, usable spare time or return connection.'}
+    if name=='calculate_dates' and result.get('operation') in ('difference', 'transit_estimate', 'local_itinerary'):
+        from beta.search_evidence import local_request
+        stay = local_request(trip)
+        if stay:
+            evidence['local_request'] = {
+                **stay, 'calculation': result['operation'],
+                'calendar_inclusive_only':result.get('inclusive_calendar_days'),
+                'service_start_confirmed_by_calculation':False,
+                'available_route_days_confirmed_by_calculation':None,
+                'scope':'Use the guest words for their requested stay. A travel date can answer '
+                        'when they arrive without changing this stay. Check a proposed longer trip separately.'}
     if name=='calculate_dates' and result.get('operation')=='local_itinerary':
         from beta.source_reply import local_start_sources, LOCAL_START_GAP
         anchors=list(local_start_sources(trip,result['start']))
@@ -818,7 +829,13 @@ def guest_focus(data, config, mode):
         progress['party_scope'] = party
     timing=days_from_consultation(trip.get('dates',{}))
     if timing:
+        from beta.search_evidence import local_request
         progress['calendar_distances']=timing
+        local = local_request(trip)
+        if local:
+            progress['local_stay'] = {**local,
+                'scope':'Local stay requested separately from transit. Use the guest’s current words '
+                        'to distinguish a question about arrival from an actual change of plan.'}
     questions=trip.get('pending_questions',[])
     delivery = delivery_progress(data)
     if delivery:

@@ -291,6 +291,7 @@ def next_exchange(data, product_id, focused):
         'answered_my_question':receipt.get('answered_topics', []),
         'new_details':receipt.get('other_recorded_topics', []),
         'first_offer_available':receipt['first_invitation_available'],
+        'recipient':'The person writing here. They can share with their party. A companion is not a contact lead.',
         'scope':'The guest has the introduction. If their message just answers you, thank them and let them look. '
                 'For a new question, answer the question. For a decision with companions, consider saving them work. '
                 'Do not create a new question or describe the trip again to fill a pause.'}
@@ -337,9 +338,9 @@ def decision_options(data, methods):
             'already_shown':['introduction','price_card'],
             'available_action':{'tool':'present','kind':'contact_invitation'},
             'why':example['possible_tone'],
-            'choice':'For actual discussion, save them a forwarding chore and ask once about connecting '
-                     'in the same message, in their preferred language. No repeat briefing needed. '
-                     'For a new question, a mere companion mention or a wish to stay here, answer here.'}
+            'choice':'If they need to discuss it, make forwarding easier for this guest. '
+                     'Offer the material to them here or ask once for their own preferred channel. '
+                     'For a question, a companion detail or a preference to stay here, help here.'}
 
 
 def service_visuals(snapshot, mode, data, receipts):
