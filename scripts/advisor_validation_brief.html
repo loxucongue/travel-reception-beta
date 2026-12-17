@@ -36,17 +36,44 @@ footer{font-size:13px;color:#586e75;margin:22px 0 38px}footer p{margin-top:5px}
 @media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr}.lead .cta{flex-direction:row;justify-content:flex-start;flex-wrap:wrap}.cta a{gap:10px}.wrap{padding:0 19px}header span{display:none}}
 @media(max-width:630px){.wrap{padding:0 14px}header .wrap{min-height:54px}header strong{font-size:17px}nav{gap:14px;font-size:13px}
 h1{text-wrap:balance}h2{font-size:19px}.lead{padding:19px 18px;gap:16px;margin:16px 0 11px;border-radius:15px}.lead p{font-size:14px}.cta a{font-size:13px;padding:10px 12px}.grid{grid-template-columns:1fr;gap:10px}.stats{grid-template-columns:1fr 1fr}.stats .card{padding:12px}.stats b{font-size:23px}.card{padding:15px}.bar{flex-wrap:wrap;gap:3px;margin-top:23px}.v h3{font-size:16px}.pill{padding:3px 6px}.case p{line-height:1.65}td,th{padding:9px 10px}td:first-child{min-width:95px}.hint,small{font-size:12px}}
+
+#jump_h4[hidden]{display:none}#controls .ctrlbox{padding:20px 24px}
+#controls .filters{margin:14px 0}
+#control_chat{padding:18px;border-radius:13px;background:#edf4f2}
+#control_chat .who{color:#486562;font-size:13px}
+#control_chat .bubble{line-height:1.65;white-space:pre-line;font-size:15px;border-radius:14px;margin:7px 0 15px;padding:11px 15px}
+#control_chat .guest{background:white;border-top-left-radius:2px;width:fit-content;max-width:100%}
+#control_chat .actual{background:#d5f3df;border-top-right-radius:2px}
+#control_chat .verify{background:#fff8e8;border:1px dashed #d5bd82;border-top-right-radius:2px}
+#control_chat h3{font-size:16px;margin:2px 0}
+#control_chat p{font-size:14px;margin-bottom:4px}
+#control_chat .contrast{gap:20px}
+#control_chat .bar{margin:5px 0 12px;flex-wrap:wrap;gap:5px}
+#control_chat .who:nth-child(3){text-align:right}
+#control_link{font-size:14px;font-weight:600}
+#controls .checks{display:block;margin-top:12px;color:#617275}
+@media(max-width:720px){#control_chat .contrast{grid-template-columns:1fr}#control_chat{padding:13px}
+#controls .ctrlbox{padding:13px}#controls .filters{gap:6px}#controls button{padding:8px 10px;font-size:13px}
+#controls .bar{flex-wrap:wrap}}
 </style></head>
 <body>
 <header><div class="wrap"><strong>China2Go<span>顾问接待复核</span></strong><nav><a href="#cases">对话</a><a href="#compare">1.0 对照</a><a href="#routes">线路</a><a href="#cost">费用</a></nav></div></header>
 <main class="wrap">
 <section class="lead"><div><small>2026 年 12 月 17 日　 /　西藏咨询　/　隔离演练</small>
-<h1 id="title"></h1><p id="summary"></p></div><div class="cta"><a id="chat">打开聊天回放<span>→</span></a><a href="线路图文预览.html">查看线路资料<span>→</span></a></div></section>
+<h1 id="title"></h1><p id="summary"></p></div><div class="cta"><a id="chat">打开聊天回放<span>→</span></a><a id="jump_h4" hidden href="#controls">看修复核验<span>↓</span></a><a href="线路图文预览.html">查看线路资料<span>→</span></a></div></section>
 <div class="grid stats" id="stats"></div>
 <section id="cases"><div class="bar"><h2>先看四位客人</h2><span class="hint">点开卡片可定位原话、图文与逐轮点评</span></div>
 <div id="real" class="grid"></div><p id="notice" class="hint" style="margin:12px 0"></p>
 <details class="card" id="test"><summary id="ctitle"></summary><div id="synthetic" class="grid"></div></details>
 </section>
+<section hidden id="controls">
+<div class="bar"><h2>修复后，工具能做什么</h2><span class="pill warn">开发者指定动作 · 不计入实答成绩</span></div>
+<div class="card ctrlbox">
+<p>选用新工具，能把服务说明限制在当前线路。两条旧回复如果照原样自由表达，仍能进入聊天。下面只验证工具执行，尚未验证 Flash 能否主动做出合适的选择。</p>
+<div class="filters" id="control_tabs" role="group" aria-label="选择问题"></div>
+<div id="control_chat" aria-live="polite"></div>
+<small id="control_meta" class="checks"></small>
+</div></section>
 <section id="compare"><div class="bar"><h2>这次和 1.0 相比怎么样</h2><span class="hint">同一位客人在同一项只记一次</span></div>
 <div class="card" id="comp"><div class="scroll" id="matrix"></div>
 <p class="hint" style="margin-top:10px">每项至少有 3 位可比客户，且 ≥80% 相当或更好，才算小样本接近。旧价及历史承诺须另行核对。#1674 原回复推定由人工发出，仅用于理解问题。</p></div></section>
@@ -85,6 +112,35 @@ const money=n=>n.toFixed(2);
 const link=t=>d.conversations+'#'+t.id+'/'+t.jump+'/'+encodeURIComponent(t.version);
 $('title').textContent=d.scope;$('summary').textContent=d.summary;
 $('chat').href=link(d.trials.find(t=>t.real));
+if(d.offline){
+ const a=d.offline;
+ $('controls').hidden=false;$('jump_h4').hidden=false;
+ const pages=a.pages,choices=pages.map((item,i)=>{
+  const b=add($('control_tabs'),'button',item.label);
+  b.onclick=()=>showControl(i);
+  return b;
+ });
+ function showControl(i){
+  choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+  const card=$('control_chat');card.replaceChildren();
+  const g=pages[i],t=d.trials.find(t=>t.id===g.id);
+  const head=add(card,'div','','bar');
+  add(head,'h3',(t.real?'历史客户 ':'设计反例 ')+'#'+g.id+' · 第 '+g.turn+' 轮');
+  const follow=add(head,'a','查看这轮完整对话 →');follow.id='control_link';
+  follow.href=link({...t,jump:g.turn});
+  add(card,'div',g.guest,'bubble guest');
+  const grid=add(card,'div','','grid contrast');
+  const l=add(grid,'div'),r=add(grid,'div');
+  add(l,'div',t.version+' · Flash 实答'+(g.excerpt?'节选':''),'who');
+  add(l,'div',g.original,'bubble actual');
+  add(l,'p',g.issue);
+  add(r,'div','H4 · '+g.kind,'who');
+  add(r,'div',g.proof,'bubble verify');
+  add(r,'p',g.note);
+ }
+ showControl(0);
+ $('control_meta').textContent='H4 '+a.release.slice(0,12)+' · '+a.products+' 条线路 · 三种文字版本共核对 '+a.fields+' 个字段组合，另做 '+a.negatives+' 次跨产品反查。人工组合只展示这一问题，完整接待请打开原会话。';
+}
 for(const [name,num,hint] of [
  ['历史会话复核',h.usable+' / '+h.observed,'可接受 / 已完整跑完'],
  ['关键错误',h.critical+' 段','仅统计本版历史会话'],

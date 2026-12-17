@@ -188,9 +188,12 @@ def summarize(stages,review):
     return data
 
 
-def build():
+def build(*, include_checks=False):
     manual=read(WORK/'comparison.json')
     data=summarize(['baseline','facts','repair'],manual)
+    if include_checks:
+        from scripts.advisor_offline_summary import overlay
+        data['offline']=overlay(data['digest'])
     template=Path(__file__).with_suffix('.html').read_text('utf8')
     require(template.count('__BRIEF_DATA__')==1, 'Invalid index')
     summary=ROOT_OUT/'业务复核入口-20261217.html'
@@ -199,6 +202,7 @@ def build():
                        encoding='utf8')
     manifest=ROOT_OUT/'报告校验.json'
     manifest.write_text(json.dumps(dict(candidate=data['digest'],runtime=data['runtime'],
+        offline=({k:v for k,v in data['offline'].items() if k!='pages'} if include_checks else None),
         report_hashes={p.name:hashed(p) for p in [summary,REPORT,ROOT_OUT/'线路图文预览.html',
                                                 ROOT_OUT/'线路核验明细.json']}),
         ensure_ascii=False,indent=2),encoding='utf8')
@@ -206,4 +210,7 @@ def build():
 
 
 if __name__=='__main__':
-    build()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--with-checked-tools',action='store_true')
+    build(include_checks=parser.parse_args().with_checked_tools)
