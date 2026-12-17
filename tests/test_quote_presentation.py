@@ -325,3 +325,20 @@ def test_expired_quote_card_reload_uses_quote_not_product_details(quoted):
         data=source_context(db,'session',quoted[1])
         assert not data['sources']
         assert all(e['reload']['tool']=='quote' for e in data['omitted_reload_if_needed'])
+
+
+def test_receipt_supplies_omitted_id_without_changing_price_grants(quoted):
+    quoted[1]['config']['delivery_choices']={'channels':{},'answers':{}}
+    query(quoted)
+    args=dict(kind='reply',quote_source_id='price',display_language='zh',chinese_script='Hant')
+    result=execute(quoted,'present',args,'reply')
+    assert result['turn_complete'] and result['presentation_id']
+    assert execute(quoted,'present',args,'reply')==result
+    assert execute(quoted,'present',args,'again')['already_presented']
+    assert 'ids' not in args
+    with quoted[0]() as db:
+        rec=db.get(Record,'price')
+        rec.owner='unrelated'
+        db.commit()
+    with pytest.raises(ValueError):
+        execute(quoted,'present',args,'unowned')

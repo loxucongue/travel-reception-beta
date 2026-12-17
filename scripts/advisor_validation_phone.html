@@ -45,7 +45,8 @@ const current={id:chats[0].id,version:0,filter:0,turn:1,tab:''}
 const gradeClass=g=>['不可接受','影响接待','中断'].includes(g)?'red':'green'
 const chat=()=>chats.find(c=>c.id===current.id), version=()=>chat().options[current.version]
 const real=chats.filter(c=>c.real).length
-$('counts').textContent=real+' 段历史输入 · '+newest+' 已测 '+chats.filter(c=>c.options[0].current).length+' 组'
+const recent=chats.filter(c=>c.options[0].current)
+$('counts').textContent=newest+' 实测历史 '+recent.filter(c=>c.real).length+'/'+real+' 段 · 另测反例 '+recent.filter(c=>!c.real).length+' 组'
 function el(parent,tag,cls='',txt=''){
  const e=document.createElement(tag)
  if(cls)e.className=cls
@@ -154,6 +155,7 @@ function showNotes(){
   el(box,'p','','模型 '+t.calls+' 次 · 首个有效结果 '+sec(t.effective)+' · 全轮 '+sec(t.elapsed))
   if(t.tools.length)el(box,'p','','使用的工具　'+t.tools.join(' / '))
   if(t.cases.length)el(box,'p','','教学示例　'+t.cases.join('、'))
+  if(t.offers?.length)el(box,'p','','模型看到的分享示范（不是实际回复）　'+t.offers.join('、'))
   if(t.methods.length)el(box,'p','','有效方法　'+t.methods.join(' / '))
   if(t.facts.length)el(box,'p','','费用依据　'+t.facts.join('。'))
  }

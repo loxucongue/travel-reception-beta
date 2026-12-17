@@ -18,6 +18,21 @@ CAPS = {'baseline': 8, 'facts': 12, 'repair': 10, 'sales': 8, 'full': 12}
 REVISION = TASK + '-reallocation'
 LIMIT = 50
 PROTECTED = 45
+# Replaces both unopened phases. The old grant and settled charges remain immutable.
+INTEGRATED = 'integrated'
+POOL = 24.87
+STAGES = {**CAPS, INTEGRATED: POOL}
+
+
+def pooled_terms():
+    settlements = {key:read(WORK/key/'settlement.json')['cost_and_reservations_cny']
+                   for key in ('baseline','facts','repair')}
+    require(sum(settlements.values()) + POOL <= LIMIT, 'Pool crosses grant')
+    return dict(id=TASK+'-combined',authorization=AUTH.name,settled=settlements,
+                protected_cny=PROTECTED,additional_cny=0,combined_cny=POOL,
+                scope='Original problems, sales scenarios and same-version history only',
+                supersedes=['sales','full'])
+
 
 
 def equal(a, b):
@@ -118,14 +133,28 @@ def verify_grant(db, b, stage, *, active, registering=False):
             and equal(b['limit_cny'], auth['previous_limit_cny'] + LIMIT)
             and b['approved'] and b['limit_cny'] >= b['reserved_cny'] + PROTECTED,
             'Invalid grant or protected funds')
-    require(stage in CAPS and (not registering or (stage=='repair' and not active)) and
+    require(stage in STAGES and (not registering or (stage=='repair' and not active)) and
             sum(ORIGINAL_CAPS.values())==LIMIT and CAPS['repair']==10, 'Check phase limits')
-    if stage in ('repair','sales','full') and not registering:
+    if stage in ('repair','sales','full',INTEGRATED) and not registering:
         record = db.get(Record,REVISION)
         require(record and record.owner==TASK and record.kind=='phase_amendment'
                 and record.payload==read(WORK/'reallocation.json')==transfer_terms(),'Check approved reallocation')
     start = auth['spent_at_start']
-    for phase, cap in CAPS.items():
+    phases = CAPS
+    if stage==INTEGRATED:
+        require(not any((WORK/k).exists() for k in ('sales','full')), 'Separate stage already used')
+        terms=pooled_terms()
+        record=db.get(Record,terms['id'])
+        if active:
+            require(record and record.owner==TASK and record.kind=='phase_amendment'
+                    and record.payload==terms==read(WORK/'combined.json'), 'Unexpected pool')
+        else:
+            require(not record and not (WORK/'combined.json').exists(), 'Pool already opened')
+        phases={**{k:CAPS[k] for k in terms['settled']},INTEGRATED:POOL}
+    elif stage in ('sales','full'):
+        require(not (WORK/INTEGRATED).exists() and not (WORK/'combined.json').exists(),
+                'Separate phases superseded')
+    for phase, cap in phases.items():
         if phase == stage and not active:
             break
         folder = WORK / phase
@@ -161,7 +190,7 @@ def audit(stage):
 
 
 def allocate(stage):
-    cap = CAPS[stage]
+    cap = STAGES[stage]
     path = WORK / stage
     old.previous.private_key()
     old.previous.check_balance(cap)
@@ -182,6 +211,12 @@ def allocate(stage):
             b = dict(b, limit_cny=b['limit_cny'] + LIMIT, authorizations=[*b['authorizations'], auth])
         else:
             auth = verify_grant(db, b, stage, active=False)
+        if stage==INTEGRATED:
+            terms=pooled_terms()
+            require(equal(start := b['reserved_cny'], auth['spent_at_start'] + sum(terms['settled'].values()))
+                    and start + cap + PROTECTED <= b['limit_cny'], 'Protected pool')
+            put(db,'phase_amendment',terms,id=terms['id'],owner=TASK)
+            write(WORK/'combined.json', terms)
         path.mkdir(exist_ok=False)
         hold = put(db, 'cost', dict(model=TASK, status='reserved', reserved_cny=cap, phase=stage))
         info = dict(master_reservation_id=hold.id, master_start_cny=b['reserved_cny'], amount_cny=cap,

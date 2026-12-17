@@ -187,12 +187,12 @@ class Present(AdvisorReply):
     @model_validator(mode='after')
     def quote_fields(self):
         if self.kind=='contact_receipt':
-            if self.model_fields_set-{'kind','display_language'}:
+            if self.model_fields_set-{'kind','display_language','chinese_script'}:
                 raise ValueError('Use contact_receipt only with display_language')
             return self
         if self.work_id or self.kind=='work_status':
             if (self.kind!='work_status' or not self.work_id.strip() or
-                    self.model_fields_set-{'kind','work_id','display_language'}):
+                    self.model_fields_set-{'kind','work_id','display_language','chinese_script'}):
                 raise ValueError('Use work_status with only work_id and display_language')
             return self
         if self.invitation and (not self.invitation.strip() or self.kind not in ('reply','consultation') or self.follow_up):
@@ -215,6 +215,11 @@ class Present(AdvisorReply):
                 raise ValueError('Calendar reply uses only calendar_source_id, display_language and optional follow_up')
             return self
         if self.kind == 'reply':
+            # A trip-day clarification has a guest source, not a catalogue owner.
+            if self.reply_fields == ['local_start_needed'] and not self.ids:
+                if self.model_fields_set - {'kind','ids','reply_fields','display_language','chinese_script'}:
+                    raise ValueError('A trip-only clarification takes no fare, invitation or product fields')
+                return self
             if (self.customer_message or self.dimensions or len(self.ids)!=1 or not (self.reply_fields or self.quote_source_id) or
                     len(set(self.reply_fields))!=len(self.reply_fields) or
                     self.reasons or self.material_ids or

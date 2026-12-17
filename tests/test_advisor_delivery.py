@@ -305,3 +305,174 @@ def test_same_turn_decline_withdraws_the_option_in_the_next_model_request(env):
     assert offers==[(True,True),(False,False)]
     with factory() as db:
         assert not invitation_context(db,'s')['recorded_contact_invitations']
+
+
+def test_advisor_is_free_to_discuss_after_a_contact_receipt():
+    from beta.advisor_delivery import exchange_record
+    methods = [dict(name='consultation',optional_judgment='Help on this platform',
+                    coaching_example=dict(if_relevant='Wants a pause',possible_tone='Just wait',contrast='Answer new questions'))]
+    focus = {'next_exchange':{'guest_event':'q','first_offer_available':False,
+                              'optional_example_only':methods[0]['coaching_example']}}
+    exchange_record(focus,methods)
+    assert 'Just wait' not in str([methods,focus])
+    assert methods[0]['conditional_practice']['otherwise']=='Answer new questions'
+    assert focus['next_exchange']['first_offer_available'] is False
+
+
+def test_exact_product_and_mode_bind_quote_answers():
+    from beta.advisor_delivery import quote_answers
+    snap=snapshot()
+    assert not quote_answers(snap,'sales','missing')
+    assert not quote_answers(snap,'platform','r')
+    a=quote_answers(snap,'sales','r')
+    assert a['present']=={'kind':'reply','ids':['r']}
+    assert list(a['reply_fields'])==['answer.offer']
+    snap['config']['delivery_choices']['answers']['offer']['public_digest']='b'*64
+    assert not quote_answers(snap,'sales','r')
+
+
+def test_missing_local_start_does_not_require_guessing_a_product(env):
+    factory,_=env
+    call=dict(kind='reply',reply_fields=['local_start_needed'],display_language='zh',chinese_script='Hans')
+    with pytest.raises(ValueError):
+        DeliveryPresent(**call,invitation='line')
+    with factory() as db:
+        e=agent(db,snapshot())
+        rec=db.get(Record,'t')
+        assert e.execute('present',call,'before')['status']=='insufficient_data'
+        rec.payload={**rec.payload,'duration':{'state':'known','value':{'scope':'local_itinerary','days':5},
+            'evidence':[{'source_kind':'customer_event','source_id':'u','quote':'5 days'}]}}
+        db.flush()
+        assert e.execute('present',call,'now')['status']=='success'
+        msg,=messages(db)
+        assert '5' in msg.payload['content'] and 'product_id' not in msg.payload['source_receipt']
+        rec.payload={**rec.payload,'dates':{'arrival':{'state':'known','value':{'meaning':'local_service'}}}}
+        db.flush()
+        assert e.execute('present',call,'corrected')['status']=='insufficient_data'
+
+
+def test_observe_actual_loaded_practice_without_counting_rehearsed_text_as_guest_output():
+    from scripts.advisor_coaching_coverage import checked_input
+    sample = {'mode':'sales','situation':'guest considering','occasion':'quoted',
+              'includes_invitation':True, 'help':'offer to share', 'contrast':'allow a pause'}
+    snap={'config':{'delivery_choices':{'channels':{}},'advisor_examples':[sample]}}
+    practice={'only_if':sample['situation'],'opportunity':sample['help'],'otherwise':sample['contrast']}
+    method={'name':'contact','method_id':'contact','conditional_practice':practice}
+    def request():
+        return {'model':'deepseek-flash','messages':[{'role':'system','content':
+            'role\nActive configured methods\n'+json.dumps([method])+'\nRuntime context (data,'}]}
+    assert checked_input(request(),snap)['conditional_only']
+    practice['only_if']='guess from the itinerary'
+    with pytest.raises(ValueError,match='Unverified'):
+        checked_input(request(),snap)
+
+
+def test_provider_has_distinct_speech_and_delivery_fields_and_no_new_permission():
+    from beta.advisor_delivery import visible_contracts, execution_call
+    snap=snapshot()
+    tools=release_tool_contracts(snap)
+    original=deepcopy(tools)
+    def active(context):
+        return visible_contracts(tools,snap['config'],'sales',context)
+    def props(specs,name):
+        return next(t['function']['parameters']['properties'] for t in specs if t['function']['name']==name)
+    opened=active({})
+    assert 'customer_message' not in props(opened,'present')
+    assert 'quote_source_id' not in props(opened,'consult_guest')
+    assert 'calendar_source_id' not in props(opened,'consult_guest')
+    a={'customer_message':'Shall I send a copy?', 'invitation':'line'}
+    assert execution_call('consult_guest',a,opened)==('present',{'kind':'consultation',**a})
+    blocked=active({'recorded_contact_invitations':[{'message_id':'a'}]})
+    for invalid in [a,{'customer_message':'test','kind':'quote'}]:
+        with pytest.raises(ValueError):
+            execution_call('consult_guest',invalid,blocked)
+    assert tools==original
+    assert not visible_contracts([],snap['config'],'sales',{})
+
+
+def test_consult_guest_uses_the_regular_contact_receipt(env):
+    import asyncio
+    from beta.catalog_runtime import reception
+    factory,_=env
+    snap=snapshot()
+    with factory() as db:
+        db.get(Record,'r').payload=snap
+        db.commit()
+    class Advisor:
+        def __init__(self,_): pass
+        async def stream(self,system,messages,tools,*a,**kwargs):
+            assert 'consult_guest' in {t['function']['name'] for t in tools}
+            yield {'type':'tool','id':'one','name':'consult_guest','arguments':json.dumps(
+                {'customer_message':'I can put the pictures together.', 'invitation':'line',
+                 'display_language':'en'})}
+    asyncio.run(reception(factory,'j',Advisor))
+    with factory() as db:
+        reply,=messages(db)
+        assert reply.payload['content']=='I can put the pictures together.\nEnglish LINE?'
+        assert reply.payload['asked_for']==['channel']
+
+
+def test_selection_of_skill_does_not_supply_evidence_or_duplicate_the_method():
+    from test_advisor_dialogue import requested
+    cfg,graph=setup()
+    sample=next(x for x in cfg['advisor_examples'] if x['occasion']=='quoted')
+    sample['after_fields']=['party_size']
+    snap=compile_catalog_release(cfg,graph,trial=True)
+    ctx=requested(snap,situation())
+    ctx['retrieved_evidence']['sources'][0]['arguments']['entity_ids']=['r']
+    body=system_text(snap,'sales',ctx)
+    active=json.loads(body.split('\nRuntime context (data,')[0].splitlines()[-1])
+    assert len([m for m in active if m['name']=='contact'])==1
+    assert sample['situation'] not in body
+    ctx['current_turn_actions'].append(dict(tool='update_trip',arguments={'field':'party_size','state':'known'}))
+    assert sample['situation'] in system_text(snap,'sales',ctx)
+
+
+def test_transit_check_reuses_only_the_prior_outward_premise():
+    from beta.advisor_delivery import advise
+    from beta.source_reply import simplified
+    snap=snapshot()
+    prior=dict(assumed_departure='2027-02-05',assumed_hours=35,message_id='m')
+    focus={'transport_and_stay':{'last_outbound_display':prior}}
+    advise(snap,'sales',{}, {},focus)
+    offer=focus['transport_and_stay']['if_checking_that_arrival']
+    assert offer['calculate_dates']==dict(start='2027-02-05',transit_hours=35)
+    assert simplified(snap,'sales',{'chinese_script':'Hans'})
+    assert not simplified(snap,'sales',{'chinese_script':'Hant'})
+
+
+def test_chinese_script_does_not_leak_into_catalog_introduction(env):
+    factory,_=env
+    with factory() as db:
+        e=agent(db,snapshot())
+        call=dict(kind='introduction',ids=['r'],display_language='zh',chinese_script='Hant')
+        result=e.execute('present',call,'intro')
+        assert result['status']=='success',result
+
+
+def test_unpriced_child_gap_keeps_the_affected_person_in_the_answer():
+    from beta.source_reply import fare_text
+    gap={'missing':['child_price']}
+    assert 'child' in fare_text(gap,True)
+    assert '孩子' in fare_text(gap,False,True)
+    assert '孩子' in fare_text(gap,False,False)
+    assert '孩子' not in fare_text({'missing':['applicable_retail_price']},False)
+
+
+def test_completed_material_and_pending_work_are_independent():
+    snap=snapshot()
+    ctx=situation()
+    ctx['unfinished_help']=[dict(task_id='pending',status='pending',source_id='guest')]
+    assert 'share_help_if_relevant' in system_text(snap,'sales',ctx)
+    for key,value in [('recorded_contact_invitations',[{'source_revision':2}]),
+                      ('recent_quote_displays',[]),('recorded_introductions',[]),
+                      ('_invitation_permission',{'blocked':True})]:
+        assert 'share_help_if_relevant' not in system_text(snap,'sales',{**ctx,key:value})
+    assert 'share_help_if_relevant' not in system_text(snap,'platform',ctx)
+
+
+def test_receipt_script_is_not_a_business_parameter():
+    for kind,args in [('contact_receipt',{}),('work_status',{'work_id':'q'})]:
+        DeliveryPresent(kind=kind,display_language='zh',chinese_script='Hant',**args)
+        with pytest.raises(ValueError):
+            DeliveryPresent(kind=kind,display_language='zh',chinese_script='Hant',ids=['r'],**args)

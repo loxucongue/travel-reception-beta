@@ -7,7 +7,9 @@ from beta.quote_presentation import present_quote
 from beta.scoped_rules import permission_denied
 
 
-def simplified(snapshot, mode):
+def simplified(snapshot, mode, args=None):
+    if (args or {}).get('chinese_script') in ('Hans','Hant'):
+        return args['chinese_script']=='Hans'
     return (snapshot or {}).get('config',{}).get('modes',{}).get(mode,{}).get('chinese_script')=='Hans'
 
 
@@ -23,6 +25,10 @@ def fare_text(quote, en, hans=False):
             day=check['departure']
             return (f'This tour does not operate on {day}.' if en else
                     f'这条线路 {day} 不开团。' if hans else f'這條行程 {day} 不開團。')
+        if 'child_price' in quote.get('missing',[]):
+            return ('I still need to check the child fare. I can’t assume the adult fare applies.' if en else
+                    '孩子的费用还需要单独确认，不能直接按成人价算。' if hans else
+                    '孩子的費用還要另外確認，不能直接按成人價算喔。')
         if 'applicable_recorded_price_band' in quote.get('missing',[]):
             return ('I don’t have a matching fare for this trip. The price needs a separate check.' if en else
                     '这个行程目前没有能直接套用的团费，需要单独核价。' if hans else
@@ -189,15 +195,27 @@ def present_reply(db, session, snapshot, service, args, job_id):
         return render_calendar(db,session,snapshot,args,job_id,result,receipt)
     if args['calendar_source_id']:
         return calendar_reply(db,session,snapshot,args,job_id)
-    product, = args['ids']
     mode = session.payload['mode']
+    if not args['ids'] and args['reply_fields']==['local_start_needed']:
+        from beta.advisor_delivery import dated_connection, edition
+        trip = db.get(Record, session.payload['trip_id'])
+        locale = edition(snapshot['config'], mode, args)
+        line = dated_connection(trip.payload, locale)
+        if not line:
+            return {'status':'insufficient_data','reason':'answer_scope_unavailable',
+                    'correction':'Recheck the guest duration and start. Nothing displayed.'}
+        text, source = line
+        receipt = {**calendar_binding(db, session), 'fields':{'local_start_needed':source},
+                   'display_language':args['display_language'],'release_digest':snapshot['digest']}
+        return commit_reply(db,session,snapshot,args,job_id,[text],receipt)
+    product, = args['ids']
     if product not in service.entities:
         return {'status':'not_applicable','reason':'product_not_available'}
     if args['reply_fields'] and ('read_catalog' not in snapshot['config']['tools'] or
             permission_denied(snapshot,'read_catalog',[product],mode)):
         return {'status':'not_applicable','reason':'tool_permission_denied'}
     en = args['display_language']=='en'
-    hans = not en and simplified(snapshot,mode)
+    hans = not en and simplified(snapshot,mode,args)
     labels = {'start_place':('當地行程起點','Local tour starts in'), 'end_place':('當地行程終點','Local tour ends in'),
               'duration_days':('行程天數','Duration')}
     if hans:
@@ -308,13 +326,10 @@ def calendar_text(result,en,hans=False):
     start,end,n=result['start'],result['end'],result['inclusive_calendar_days']
     if result.get('operation')=='local_itinerary':
         if en:
-            return (f'If day one is {start}, the {n}-day local itinerary ends on {end}. '
-                    'We still need the arrival time, return destination and connections to check the full trip.')
+            return f'If day one is {start}, the {n}-day local itinerary ends on {end}.'
         if hans:
-            return (f'如果 {start} 算当地行程的第一天，{n} 天就走到 {end}。'
-                    '能不能按时往返，还要核对抵达时间、回程目的地和班次。')
-        return (f'如果 {start} 算當地行程的第一天，{n} 天就走到 {end}。'
-                '能不能按時往返，還要核對抵達時間、回程目的地和班次喔。')
+            return f'如果 {start} 算当地行程的第一天，{n} 天就走到 {end}。'
+        return f'如果 {start} 算當地行程的第一天，{n} 天就走到 {end}。'
     if en:
         return (f'Counting {start} through {end} inclusively gives {n} calendar day' +
                 ('s' if n!=1 else '') + '. We still need to check connections and time on the ground.')
@@ -385,7 +400,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
         if questions:
             from beta.connection_review import connection_preview, verified_connection
             en=args['display_language']=='en'
-            hans=simplified(snapshot,session.payload['mode'])
+            hans=simplified(snapshot,session.payload['mode'],args)
             estimate=calendar_text(result,en,hans)
             if questions==['dates']:
                 start=result['assumed_departure']
@@ -414,7 +429,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
             return {'status':'not_applicable','reason':'local_calendar_scope',
                     'correction':'Nothing displayed. Use the calendar reply alone or ask one relevant question in follow_up with its single asked_for topic.'}
         en=args['display_language']=='en'
-        hans=simplified(snapshot,session.payload['mode'])
+        hans=simplified(snapshot,session.payload['mode'],args)
         if requirements:
             receipt['timing_requirements_only']=True
             text=('The local itinerary starts at the destination. To check whether the trip fits, we still need the arrival time and the return connections.'
@@ -429,7 +444,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
             receipt['calendar_question']='return_endpoint'
             lines.append(return_question(en,hans))
         return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
-    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode']))],receipt)
+    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode'],args))],receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):

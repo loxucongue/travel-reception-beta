@@ -136,7 +136,15 @@ class CatalogExecutor:
         if name=='present' and self.snapshot['config'].get('delivery_choices'):
             from beta.advisor_delivery import DeliveryPresent
             contract=DeliveryPresent
-        args = contract.model_validate(arguments).model_dump()
+        validation=arguments
+        if (name=='present' and self.snapshot['config'].get('delivery_choices')
+                and isinstance(arguments,dict) and arguments.get('kind')=='reply'
+                and arguments.get('ids',[])==[] and arguments.get('quote_source_id')):
+            from beta.quote_presentation import owned_calculation
+            source=owned_calculation(db,session,self.snapshot,arguments['quote_source_id'])
+            if source:
+                validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
+        args = contract.model_validate(validation).model_dump()
         if name=='update_trip' and arguments.get('party_composition') is not None:
             # Preserve omitted-vs-null for a partial customer correction.
             from beta.party_composition import PartyComposition
@@ -344,7 +352,7 @@ class CatalogExecutor:
                 error=contact_action(self.snapshot['config'],session.payload['mode'],args)
                 if error:
                     return error
-                if args.get('chinese_script') is None:
+                if args.get('chinese_script') is None or args['kind'] not in ('reply','contact_receipt','work_status'):
                     args.pop('chinese_script',None)
             work_id=args.pop('work_id')
             if args['kind']=='contact_receipt':
@@ -356,7 +364,7 @@ class CatalogExecutor:
                         or claim.evidence[-1].source_id!=latest.id):
                     return dict(status='not_applicable',reason='no_new_contact_receipt')
                 content=('Thanks, I’ve got it 😊' if args['display_language']=='en' else
-                         '收到，记下啦😊' if simplified(self.snapshot,session.payload['mode']) else '收到，記下來囉😊')
+                         '收到，记下啦😊' if simplified(self.snapshot,session.payload['mode'],args) else '收到，記下來囉😊')
                 message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
                     release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
                     completion_scope='ordinary',action='contact_receipt',contact_source_id=latest.id),owner=session.id)
@@ -365,7 +373,7 @@ class CatalogExecutor:
                 from beta.consultation import render_work_status
                 from beta.source_reply import simplified
                 rendered=render_work_status(db,session,work_id,args['display_language'],
-                                            hans=simplified(self.snapshot,session.payload['mode']))
+                                            hans=simplified(self.snapshot,session.payload['mode'],args))
                 if not rendered:
                     return {'status':'not_applicable','reason':'no_open_task_in_current_release'}
                 content,receipt=rendered

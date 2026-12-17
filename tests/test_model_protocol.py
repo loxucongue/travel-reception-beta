@@ -249,3 +249,34 @@ def test_closing_retains_schemas_but_disables_execution(configured, monkeypatch)
     body = json.loads(requests[0].content)
     assert body['tools'] == tools and body['tool_choice'] == 'none'
     assert body['messages'][-1]['tool_call_id'] == 'previous'
+
+
+def test_protocol_envelope_split_across_frames_is_neither_message_nor_action(configured,monkeypatch):
+    from sqlalchemy import select
+    requests=install(monkeypatch,'openai',[
+        {'choices':[{'delta':{'content':'<｜'}}]},
+        {'choices':[{'delta':{'content':'｜DSML｜｜ calls>'}}]},
+        {'choices':[{'delta':{'tool_calls':[{'index':0,'id':'bad','function':{'name':'present','arguments':'{}'}}]}}]},
+        {'choices':[],'usage':{'prompt_tokens':20,'completion_tokens':100}},'[DONE]'])
+    events=[]
+    provider=Provider('test')
+    provider.cfg['prices_cny_million']={'input':2,'output':8}
+    async def run():
+        async for e in provider.stream('role',[],[],100,10):
+            events.append(e)
+    with pytest.raises(ModelUnavailable,match='envelope'):
+        asyncio.run(run())
+    assert len(requests)==1 and not any(e['type'] in {'tool','text','continuation'} for e in events)
+    with configured() as db:
+        cost=db.scalar(select(Record).where(Record.kind=='cost'))
+        assert cost.payload['status']=='settled_upper_bound'
+
+
+def test_ordinary_angle_brackets_remain_lossless(configured,monkeypatch):
+    install(monkeypatch,'openai',[
+        {'choices':[{'delta':{'content':part}}]} for part in ('2 <',' 3','<','ok>','<')
+    ]+['[DONE]'])
+    async def run():
+        return ''.join([e['text'] async for e in Provider('test').stream('role',[],[],100,10)
+                        if e['type']=='text'])
+    assert asyncio.run(run())=='2 < 3<ok><'

@@ -13,7 +13,7 @@ from scripts import causal_replay_20261209 as replay
 from scripts.advisor_quality_cycle import ROOT, MASTER, read, write, require, hashed, digest
 from scripts.advisor_replay_matrix import code_fingerprint
 from scripts import advisor_validation_ledger as funds
-from scripts.advisor_validation_ledger import AUTH, WORK, CAPS, TASK, url
+from scripts.advisor_validation_ledger import AUTH, WORK, STAGES as CAPS, TASK, url
 
 BASELINE = (1674, 870, 1813, 1908)
 HISTORY = BASELINE + (1535, 1276, 1468, 1658, 1979, 1594)
@@ -53,7 +53,7 @@ def experiment(stage):
     funds.check_profile(profiles['flash_quality'])
     profiles['flash_quality']['cumulative_task_ceiling_cny'] = CAPS[stage]
     os.environ['MODEL_PROFILES'] = json.dumps(profiles)
-    return revision.prepare(stage, snap, rows)
+    return revision.prepare('sales' if stage==funds.INTEGRATED else stage, snap, rows)
 
 
 def release(stage):
@@ -69,7 +69,12 @@ def authorize_stage(stage):
     if stage=='repair':
         from scripts.advisor_response_check import check_clearance
         check_clearance()
-    if stage != 'baseline':
+    if stage == funds.INTEGRATED:
+        decision = read(WORK/'repair/decision.json')
+        require(decision['expand'] is False and decision['unresolved_critical']
+                and decision['review_sha256']==hashed(WORK/'repair/reviews.json'),
+                'Reconcile previous failed review first')
+    elif stage != 'baseline':
         from scripts.advisor_validation_review import require_pass
         require_pass(stage)
     funds.allocate(stage)
@@ -80,6 +85,8 @@ def freeze(stage, folder):
     snap, cases, extras = release(stage)
     require(not folder.exists(), 'Never overwrite an attempt')
     files = [Path(f).resolve() for f in (__file__, old.__file__, funds.__file__, F_SNAP, *extras)]
+    if stage == funds.INTEGRATED:
+        files.append(WORK/'combined.json')
     old.freeze_rehearsal(folder.parent, folder.name, cases, snap, CAPS[stage], AUTH, TASK, files)
     write(folder/'candidate.json', snap)
     for name, fingerprint in read(folder/'manifest.json')['files'].items():
@@ -125,6 +132,17 @@ async def run(stage, folder, ids, repeat):
     funds.audit(stage)
     cases = {c['source_conversation_id']: c for c in verify(stage, folder)}
     validate_requests(folder, cases, ids, repeat)
+    if stage==funds.INTEGRATED:
+        from scripts.advisor_validation_revision import PAIRS, SALES
+        from scripts.advisor_validation_review import reviews_for,stage_gate
+        if not set(ids)<=set(BASELINE+PAIRS):
+            reviewed = reviews_for(stage)
+            required = BASELINE+PAIRS
+            if set(ids).intersection(HISTORY[len(BASELINE):]):
+                required += SALES
+            approved=stage_gate(stage,reviewed,required)
+            require(all(row['path'].parent==folder/'D' for row in approved.values()), 'Different trial')
+
     if stage=='repair':
         from scripts.advisor_response_check import check_clearance
         check_clearance()

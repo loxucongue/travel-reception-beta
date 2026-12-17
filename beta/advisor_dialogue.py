@@ -208,18 +208,45 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
     fields = {a['arguments'].get('field') for a in data.get('current_turn_actions', [])
               if a['tool']=='update_trip' and a.get('arguments', {}).get('state') in ('known','undecided')}
     reads = data.pop('_example_reads', {}).get(single, ())
-    eligible = []
-    for example in snapshot['config'].get('advisor_examples', []):
-        if (example['mode'] != mode or example['occasion'] != occasion
-                or example['status'] != 'approved' and not snapshot['trial_only']
-                or example.get('market') and example['market'] != data.get('market')
-                or example.get('product_ids') and single not in example['product_ids']):
-            continue
-        eligible.append(example)
-    # A single scoped example replaces the general one. The compiler rejects
-    # overlapping ties, so the order of the source files cannot pick a winner.
-    for example in sorted(eligible, key=lambda x: (bool(x.get('product_ids')), bool(x.get('market'))),
-                          reverse=True):
+    def choices(stage):
+        eligible=[]
+        for example in snapshot['config'].get('advisor_examples', []):
+            if (example['mode'] != mode or example['occasion'] != stage
+                    or example['status'] != 'approved' and not snapshot['trial_only']
+                    or example.get('market') and example['market'] != data.get('market')
+                    or example.get('product_ids') and single not in example['product_ids']):
+                continue
+            if ((example.get('after_fields') or example.get('after_dimensions'))
+                    and not fields.intersection(example.get('after_fields', ()))
+                    and not set(reads).intersection(example.get('after_dimensions', ()))):
+                continue
+            eligible.append(example)
+        return sorted(eligible, key=lambda x: (bool(x.get('product_ids')), bool(x.get('market'))),
+                      reverse=True)
+
+    # A pending verification and delivered material can coexist. Keep work
+    # status as the primary lesson. A verified offer illustrates what the
+    # advisor could do with already delivered material, not a new action.
+    guest=data.get('conversation_focus',{}).get('current_guest',{})
+    receipt=guest.get('delivery',{}).get('shown_by_product',{}).get(product_id,{})
+    if (snapshot['config'].get('delivery_choices') and occasion in ('pending','quoted')
+            and product_id and single==product_id and receipt.get('full_intro_seen')
+            and receipt.get('quote_seen') and 'first_invitation' in guest.get('contact',{})
+            and not any(data.get(k) for k in ('communication','image_review_pending','contact_review',
+                'recorded_contact_invitations','_invitation_permission'))
+            and 'present' in snapshot['config']['tools']
+            and any(m['name']=='contact' for m in methods)
+            and snapshot['config']['modes'][mode]['proactive_contact']
+            and not permission_denied(snapshot,'present',[single],mode)):
+        offer=next(iter(choices('quoted')),None)
+        if offer and offer['includes_invitation'] and offer.get('service_line'):
+            guest['share_help_if_relevant']={
+                'only_if':offer['situation'],'example_offer':offer['service_line'],
+                'judgment':offer['help'],'otherwise':offer['contrast'],
+                'scope':'A possible convenience for discussion. No new fact, consent or work status. '
+                        'If relevant, offer the help and consider one invitation in the same message. '
+                        'Let them decide before writing a handout.'}
+    for example in choices(occasion):
         skill = ('contact' if example['includes_invitation'] else
                  {'scheduled': 'reengagement', 'pricing': 'pricing'}.get(occasion, 'consultation'))
         scoped = snapshot['config'].get('scoped_methods', {})
@@ -236,13 +263,6 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
                 or data.get('contact_review')):
             continue
         if not {skill, method['name'], method['method_id']} & requested:
-            # A prior itinerary or quote alone is too weak to make an example
-            # about a specific guest question relevant. Fall back to a broader
-            # contrast unless a current action supplies the relevant scope.
-            if ((example.get('after_fields') or example.get('after_dimensions'))
-                    and not fields.intersection(example.get('after_fields', ()))
-                    and not set(reads).intersection(example.get('after_dimensions', ()))):
-                continue
             # Automatic skills are often never explicitly loaded. Teach the
             # distinction without seeding a channel request or a script to copy.
             method['optional_judgment'] = example['help']

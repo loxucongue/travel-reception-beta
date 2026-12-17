@@ -81,9 +81,8 @@ class DeliveryPresent(Present):
 
     @model_validator(mode='after')
     def language_for_fields(self):
-        if self.chinese_script and (self.display_language!='zh' or not (
-                self.invitation or any(key.startswith('answer.') or key=='local_start_needed' for key in self.reply_fields))):
-            raise ValueError('Choose Chinese script only for a Chinese contact request or approved answer')
+        if self.chinese_script and self.display_language!='zh':
+            raise ValueError('Chinese script requires a Chinese reply')
         if self.other_commitments:
             if self.kind!='consultation' or not self.commitment:
                 raise ValueError('Use additional commitments for a consultation with a first promise')
@@ -172,6 +171,7 @@ def tool_choices(contracts, options):
     spec['description']=(
         'Choose what to deliver. Introduction or quote displays a card. For price with relevant service terms, '
         'reply can combine the quote_source_id and chosen reply_fields for one product in ids. '
+        'Use reply_fields=[local_start_needed] without IDs to explain a missing tour start. '
         'For a free answer choose consultation, customer_message and applicable ids. Add a commitment for a '
         'promise to deliver, including a concrete promise on receipt of contact. '
         'Choose invitation only for an actual contact request. Both reply and consultation finish this turn. '
@@ -204,8 +204,51 @@ def visible_contracts(contracts, config, mode, runtime):
                 props['invitation']['enum']=sorted(choices)
             else:
                 props.pop('invitation',None)
+            # Never ask the provider to fill free text alongside generated
+            # records. Both schemas resolve to the same transactional executor.
+            speech = deepcopy(spec)
+            fn = speech['function']
+            fn['name'] = 'consult_guest'
+            fn['description'] = (
+                'Write personal advice or a service offer. Use customer_message. For contact, '
+                'write only your offer here. An optional invitation ID adds the entire contact '
+                'question for you, once. For a mixed enquiry without a listed fare, cover the '
+                'other subjects and mention the missing price in your own reply. '
+                'A future promise also needs commitment. For dates, prices and direct_answers '
+                'instead use present to deliver the verified wording itself.')
+            schema = fn['parameters']
+            allowed = {'ids','display_language','customer_message','chinese_script','asked_for',
+                       'commitment','other_commitments','invitation','answer_to','remaining'}
+            schema['properties'] = {k:v for k,v in schema['properties'].items() if k in allowed}
+            schema['required'] = ['customer_message']
+            schema['properties']['ids']['description'] = 'Only the route IDs actually discussed, if any.'
+            active.append(speech)
+            props['kind']['enum'].remove('consultation')
+            for key in ('customer_message','commitment','other_commitments'):
+                props.pop(key)
+            props['follow_up']['description'] = (
+                'One optional question on a product reply. For transit estimates omit this field. '
+                'Use only asked_for from the offered calendar presentation.')
+            spec['function']['description'] = (
+                'Show verified material. Introduction: only kind, ids and display_language. '
+                'After that you may continue the conversation. Reply: choose fields or a calculation '
+                'and the program writes the final answer. Copy the offered presentation parameters. '
+                'A calendar_source_id needs only display_language and any offered asked_for. '
+                'For work_status use the work_id. For contact_receipt use only kind and display_language. '
+                'Use consult_guest separately for free advice, never retype the generated answer.')
         active.append(spec)
     return active
+
+
+def execution_call(name, arguments, offered):
+    """Decode the wire operation only. Never strip or reinterpret generated text."""
+    if name != 'consult_guest':
+        return name, arguments
+    fn = next((o['function'] for o in offered if o['function']['name']==name), None)
+    if (not fn or not isinstance(arguments,dict)
+            or not set(arguments) <= fn['parameters']['properties'].keys()):
+        raise ValueError('Use consult_guest only for the available counselling fields')
+    return 'present', {'kind':'consultation',**arguments}
 
 
 def contact_action(config, mode, args):
@@ -254,7 +297,9 @@ def service_options(item, snapshot, mode):
     if not by_product:
         return {}
     return {'product_id':pid,'reply_fields':by_product,
-            'use':'For this product only. Select one or more of these fields for present(kind=reply). '
+            'present':{'kind':'reply','ids':[pid]},
+            'use':'For this product only. Pick reply_fields from this list. Combine all relevant fields '
+                  'in a single present reply, including quote_source_id if a price was requested. '
                   'Choose the guest language. Who pays and who arranges a service are different questions.'}
 
 
@@ -292,20 +337,21 @@ def advise(snapshot,mode,runtime,data,focus):
     available=contact_choices(cfg,mode,data,permission)
     if available:
         place['contact_choices']=available
-    exchange=place.get('next_exchange',{})
-    moment=exchange.get('if_the_guest_is_taking_the_material_to_others')
-    if moment:
-        if available:
-            moment['available_action']={'tool':'present','kind':'consultation',
-                                        'invitation':'choose one contact_choices ID if helpful'}
-        else:
-            moment.pop('available_action',None)
     stay=place.get('transport_and_stay',{})
     if stay and not stay.get('guest_local_start_sources'):
         stay['if_asked_to_confirm_fit']={
             'available_reply_field':'local_start_needed',
+            'present':{'kind':'reply','reply_fields':['local_start_needed']},
+            'basis':'Guest-stated local duration only. No product or calendar ID required.',
             'scope':'A tour length and a train number do not show when the first tour day begins. '
                     'Offer to check the connection without assuming a countable day or a buffer.'}
+    prior = stay.get('last_outbound_display')
+    if prior and prior.get('assumed_departure') and prior.get('assumed_hours'):
+        stay['if_checking_that_arrival'] = {
+            'calculate_dates': {'start':prior['assumed_departure'], 'transit_hours':prior['assumed_hours']},
+            'scope':'Same outward journey assumptions only. To resolve a possible arrival date '
+                    'use the transit window, even when the guest mentions several dates. '
+                    'For a new departure or duration use the corrected inputs.'}
     for item in data.get('current_product_evidence',{}).get('products',[]):
         options=service_options(item,snapshot,mode)
         if options:
@@ -330,3 +376,53 @@ def distinct_evidence(view):
             'by_product':{pid:{'specific_to_this_view':sorted(item['returned'] & different),
                                'unconfirmed_here':sorted(different - item['returned'])}
                           for pid,item in index.items()}}
+
+
+def quote_answers(snapshot, mode, pid):
+    """Resolve public replies in the *same* catalogue view as the price.
+    A quote itself cannot attest to inclusions or supplier commitments.
+    """
+    from beta.catalog_service import CatalogService
+    from beta.scoped_rules import permission_denied
+    cfg = snapshot['config']
+    if not cfg.get('delivery_choices') or not pid or mode not in cfg['modes']:
+        return {}
+    if any(t not in cfg['tools'] or permission_denied(snapshot,t,[pid],mode)
+           for t in ('read_catalog','present')):
+        return {}
+    product = CatalogService(snapshot['catalog'], mode=mode).entities.get(pid)
+    if not product or product.get('kind') != 'route':
+        return {}
+    options = service_options(product, snapshot, mode)
+    fields = options.get('reply_fields', {})
+    for key in list(fields):
+        if not valid_for_product(cfg['delivery_choices']['answers'][key[7:]], product):
+            del fields[key]
+    return options if fields else {}
+
+
+def exchange_record(focus, methods):
+    """Keep public events and approved methods separate on the provider wire.
+
+    Contact availability is NOT a guest intent. A generic suggested sentence
+    selected only by delivery stage can prime a premature offer or closing.
+    Keep scoped examples for explicit reads and topic-specific coaching.
+    """
+    exchange = focus.get('next_exchange', {})
+    for key in ('if_the_guest_is_taking_the_material_to_others','optional_example_only'):
+        exchange.pop(key, None)
+    if exchange:
+        exchange['scope'] = ('Facts about earlier deliveries. Only the guest can tell you their next step. '
+                             'An answer to one of your questions can also contain a new request.')
+    for method in methods:
+        if method['name'] not in ('contact', 'consultation'):
+            continue
+        hint = method.get('coaching_example')
+        if not hint:
+            continue
+        # Keep both sides of the contrast in the method. No suggestion of
+        # what this guest said or a sample sentence for them to receive.
+        method['conditional_practice'] = {
+            'only_if': hint['if_relevant'], 'opportunity': method.pop('optional_judgment'),
+            'otherwise': hint['contrast']}
+        del method['coaching_example']

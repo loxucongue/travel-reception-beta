@@ -136,3 +136,15 @@ def test_repair_refuses_missing_amendment_even_if_total_fits(tmp_path,monkeypatc
     db=SimpleNamespace(get=lambda *args:None)
     with pytest.raises(ValueError,match='approved reallocation'):
         funds.verify_grant(db,b,'repair',active=False)
+
+
+def test_combined_cap_counts_closed_phases_without_reclaiming_unknown_usage(monkeypatch,tmp_path):
+    monkeypatch.setattr(funds,'WORK',tmp_path)
+    for phase,amount in [('baseline',5.35433944),('facts',10.29971416),('repair',9.46708608)]:
+        (tmp_path/phase).mkdir()
+        funds.write(tmp_path/phase/'settlement.json',{'cost_and_reservations_cny':amount})
+    terms=funds.pooled_terms()
+    assert terms['combined_cny']==24.87 and terms['additional_cny']==0 and terms['protected_cny']==45
+    funds.write(tmp_path/'repair/settlement.json',{'cost_and_reservations_cny':9.99})
+    with pytest.raises(ValueError,match='crosses grant'):
+        funds.pooled_terms()

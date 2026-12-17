@@ -74,7 +74,10 @@ def test_example_is_relevant_to_a_current_query_or_recorded_update_only():
     assert 'queried-test' not in system_text(snap,'sales',ctx)
     ctx['current_turn_actions'][0]['arguments']['state']='known'
     assert 'queried-test' in system_text(snap,'sales',ctx)
-    assert 'queried-test' in system_text(snap,'sales',requested(snap,situation()))
+    explicit=requested(snap,situation())
+    assert 'queried-test' not in system_text(snap,'sales',explicit)
+    explicit['current_turn_actions']+=ctx['current_turn_actions']
+    assert 'queried-test' in system_text(snap,'sales',explicit)
     assert 'queried-test' not in system_text(snap,'sales',{**ctx,'recorded_contact_invitations':[{'source_revision':1}]})
 
 

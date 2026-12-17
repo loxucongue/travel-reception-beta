@@ -21,7 +21,7 @@ NAMES = {1674:'火车进藏 · 日期更正',1813:'西藏全览 · 包团费用'
          1908:'误点与停止联系',1535:'桃花九日 · 不上珠峰',1276:'北京 · 指定酒店',
          1468:'冬游 · 暂不加好友',1658:'江南独旅 · 想放松',1979:'顾虑价格 · 想多找朋友',
          1594:'走路不便 · 行程强度'}
-PHASE = dict(baseline='改造前',facts='事实复测',repair='原问题复核',sales='服务复测',full='完整回归')
+PHASE = dict(integrated='顾问实答',baseline='改造前',facts='事实复测',repair='原问题复核',sales='服务复测',full='完整回归')
 ROOT_OUT=WORK/'report'
 REPORT=ROOT_OUT/'顾问实答对照-20261217.html'
 
@@ -156,6 +156,7 @@ def branch(record, phase, images):
                     facts=supporting_facts(raw),basis=checked_basis(raw,known),
                     methods=list(dict.fromkeys(m for proof in proofs for m in proof['methods'])),
                     cases=list(dict.fromkeys(mask(p['illustration']) for p in proofs if p['illustration'])),
+                    offers=list(dict.fromkeys(mask(p['service_offer']) for p in proofs if p.get('service_offer'))),
                     elapsed=perf.get('total_seconds'),effective=perf.get('first_effective_seconds'),
                     calls=len(proofs))
     missed = detail['interrupted']
@@ -188,7 +189,8 @@ def collect(stages):
     trials = {}
     images = {}
     source.cache_clear()
-    require(tuple(stages) in [tuple(CAPS)[:i] for i in range(1,len(CAPS)+1)],
+    combined = tuple(stages)==('baseline','facts','repair','integrated')
+    require(combined or tuple(stages) in [tuple(CAPS)[:i] for i in range(1,len(CAPS)+1)],
             'Only reviewed development phases in chronological order')
     last=None
     for stage in stages:
@@ -198,6 +200,15 @@ def collect(stages):
             case = read(record['path'])['case']
             require(case==trials.setdefault(cid,dict(case=case,items=[]))['case'],'Input mismatch')
             trials[cid]['items'].append(branch(record,PHASE[stage],images))
+    if combined and last:
+        # Include the historical comparison group even if the expansion
+        # gate is closed. Historical material is not a current reply.
+        frozen=read(record['path'].parent/'manifest.json')
+        for case in frozen['cases']:
+            cid=case['source_conversation_id']
+            if cid in HISTORY:
+                require(trials.setdefault(cid,dict(case=case,items=[]))['case']==case,
+                        'Different historical inputs')
     chats=[]
     for cid in [*HISTORY,*sorted(i for i in trials if i not in HISTORY)]:
         if cid not in trials:
@@ -217,6 +228,10 @@ def collect(stages):
         for o in c['options']:
             o['current']=bool(o.get('digest') and last[0].startswith(o['digest'])
                               and last[1].startswith(o['runtime']))
+    if combined:
+        # Never put an older success at the top when this customer has no
+        # autonomous result on the current candidate.
+        chats.sort(key=lambda c: not c['options'][0]['current'])
     newest = next(o['label'] for c in chats for o in c['options'] if o['current'])
     return dict(chats=chats,photos=images,newest=newest)
 
@@ -244,5 +259,7 @@ if __name__=='__main__':
     data=collect(sys.argv[1:])
     output=render(data)
     ROOT_OUT.mkdir(exist_ok=True)
+    if 'integrated' in sys.argv:
+        REPORT=ROOT_OUT/('顾问自主实答-'+data['newest'].split(' ')[0]+'.html')
     REPORT.write_text(output,encoding='utf8')
     print(len(data['chats']),len(data['photos']),REPORT.stat().st_size,hashed(REPORT))

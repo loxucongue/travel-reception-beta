@@ -379,6 +379,12 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             view['automatic_text_preview'] = {lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
             view['presentation_arguments'] = {'kind':'reply', 'ids':[arguments['product_id']],
                                               'quote_source_id':result['quote_record_id']}
+        if (presentation_enabled and snapshot and snapshot['config'].get('delivery_choices')
+                and result.get('quote_record_id')):
+            from beta.advisor_delivery import quote_answers
+            options = quote_answers(snapshot, mode, arguments.get('product_id'))
+            if options:
+                view['direct_answers'] = options
         if prior_display and 'presentation_arguments' in view:
             view['same_calculation_already_shown'] = prior_display
             source=prior_display.get('latest_guest_event')
@@ -399,6 +405,10 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             view['gap_reply']={'kind':'reply','ids':[arguments['product_id']],'quote_source_id':result['quote_record_id']}
             view['gap_preview']={lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
             view['gap_scope']='Display gap_reply with optional approved reply_fields. Leave follow_up and asked_for empty. A desk note records the need only.'
+            if (snapshot or {}).get('config',{}).get('delivery_choices'):
+                view['gap_scope']=('This closes the conversation turn. Only use it if it answers the entire enquiry. '
+                    'For a broader request, consult_guest can address the itinerary and other questions '
+                    'together, mentioning that a price still needs checking. A note does not start work.')
         if result.get('quote_kind')=='unpriced' and not result.get('supplement_scenarios'):
             view['room_cost_status']={'payable':None,'verify':'Actual room allocation and applicable terms, even for odd-sized parties.'}
         view['fare_options'] = [

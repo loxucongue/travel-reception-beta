@@ -32,13 +32,20 @@ def teaching(snapshot, context, example):
     assert check['occasion'] == example['occasion'] and check['illustration'] == example['situation']
     wire = auto['messages'][0]['content']
     assert check['system_sha256'] == sha256(wire.encode()).hexdigest()
-    active, = [m for m in json.loads(method_line(auto)) if m.get('coaching_example')]
-    assert active['name'] == skill and active['optional_judgment'] == example['help']
-    assert active['coaching_example'] == {
-        'if_relevant': example['situation'],
-        'possible_tone': example.get('service_line') or example['sample'],
-        'contrast': example['contrast'],
-    }
+    if snapshot['config'].get('delivery_choices') and skill in ('contact','consultation'):
+        active, = [m for m in json.loads(method_line(auto)) if m.get('conditional_practice')]
+        assert check['conditional_only'] and active['name'] == skill
+        assert active['conditional_practice'] == {
+            'only_if': example['situation'], 'opportunity': example['help'], 'otherwise': example['contrast']}
+        assert not any(k in active for k in ('optional_judgment','coaching_example'))
+    else:
+        active, = [m for m in json.loads(method_line(auto)) if m.get('coaching_example')]
+        assert active['name'] == skill and active['optional_judgment'] == example['help']
+        assert active['coaching_example'] == {
+            'if_relevant': example['situation'],
+            'possible_tone': example.get('service_line') or example['sample'],
+            'contrast': example['contrast'],
+        }
     if example['includes_invitation']:
         assert example['service_line'] and example['sample'] not in wire
 

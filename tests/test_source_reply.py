@@ -117,7 +117,9 @@ def test_local_span_is_a_single_conditional_message_and_needs_calendar_permissio
     assert execute(context,'present',args,'direct')==first
     with context[0]() as db:
         msg=db.get(Record,first['message_id']).payload
-        assert '2027-01-11' in msg['content'] and 'return destination' in msg['content']
+        # The service clock ends on day five. This receipt can attest only
+        # to a conditional local span, with no decision about return travel.
+        assert msg['content']=='If day one is 2027-01-07, the 5-day local itinerary ends on 2027-01-11.'
         assert msg['source_receipt']['local_span']==first['local_span']
 
 

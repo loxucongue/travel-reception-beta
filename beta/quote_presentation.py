@@ -46,19 +46,24 @@ def repeat_requested(db, session, previous, args, job_id):
                 and previous.payload['source_revision']<session.revision)
 
 
+def owned_calculation(db,session,snapshot,source_id):
+    # Identity only. Availability, grants, revision, business date, changed
+    # input and duplicate checks remain mandatory at presentation time.
+    source=db.get(Record,source_id) if isinstance(source_id,str) and source_id else None
+    if (source and source.kind=='tool' and source.owner==session.id
+            and source.payload.get('name')=='quote' and source.payload.get('quote_binding')
+            and source.payload.get('release_digest')==snapshot['digest']):
+        return source
+
+
 def present_quote(db, session, snapshot, service, args, job_id=None):
-    source = db.get(Record, args['quote_source_id'])
+    source = owned_calculation(db,session,snapshot,args['quote_source_id'])
     invalid = {'status':'not_applicable','reason':'quote_source_not_available',
                'correction':'Call quote for the intended product in this conversation, then use its quote_record_id.'}
-    if (not source or source.kind != 'tool' or source.owner != session.id or
-            source.payload.get('name') != 'quote' or not source.payload.get('quote_binding')):
+    if not source:
         return invalid
     payload = source.payload
-    if payload.get('release_digest') != snapshot['digest']:
-        return invalid
     product_id = payload['arguments']['product_id']
-    # The owned, release-bound calculation determines the single product.
-    # An optional caller-supplied ID is an assertion, never an override.
     if product_id not in service.entities or (args['ids'] and args['ids'] != [product_id]):
         return invalid
     from beta.scoped_rules import permission_denied

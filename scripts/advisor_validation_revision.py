@@ -89,6 +89,30 @@ def fixtures():
     return rows
 
 
+DECISIONS = ROOT/'seed/advisor-service-decisions.json'
+
+
+def service_config(parent):
+    """Reuse the verified H4 delivery contracts with a single set of methods."""
+    from scripts.advisor_trial_delivery import amend
+    cfg = amend(parent)
+    patch = read(DECISIONS)
+    cfg['name'] = '顧問演練 · 以客人當前決定為主'
+    cfg['identity'] = patch['identity']
+    for key, marker in [('sales_contact','Record actual channel choice'),
+                        ('sales_consultation',None),('sales_planning','幾號到、要玩幾天')]:
+        method = cfg['scoped_methods'][key]
+        original = method['instructions']
+        if marker:
+            require(original.count(marker) == 1, 'Changed operational method contract')
+        method['instructions'] = patch[key]+('\n'+original[original.index(marker):] if marker else '')
+        method['evidence'].insert(0, proof(DECISIONS,key))
+    pricing = cfg['skills']['pricing']
+    pricing['instructions'] = patch['pricing']+'\n'+pricing['instructions'].split('\n',1)[1]
+    cfg['skills']['reengagement']['instructions'] = patch['reengagement']
+    return cfg
+
+
 def prepare(stage, snap, rows):
     from scripts.advisor_validation import select, BASELINE, HISTORY
     if stage in ('facts','repair'):
@@ -128,6 +152,11 @@ def prepare(stage, snap, rows):
                 text=edits[key]+'\n'+old[old.index(marker):]
             method['instructions']=text
             method['evidence'].insert(0,proof(EXCHANGE,key))
+    if stage in ('sales','full'):
+        from scripts import advisor_trial_delivery as delivery
+        parent = compile_catalog_release(cfg, snap['catalog'], trial=True)
+        cfg = service_config(parent)
+        extra.extend([Path(delivery.__file__),delivery.SOURCE,DECISIONS])
     if stage=='repair':
         extra.append(Path(__file__).with_name('advisor_response_check.py'))
     compiled = compile_catalog_release(cfg, snap['catalog'], trial=True)

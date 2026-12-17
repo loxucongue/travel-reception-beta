@@ -102,6 +102,8 @@ class Provider:
         usages = []
         completed = False
         output_truncated = False
+        protocol_fault = False
+        pending_text = ''
         key = os.environ[c["key_env"]]
         anthropic = c.get("protocol") == "anthropic"
         if anthropic:
@@ -204,7 +206,7 @@ class Provider:
                             output_truncated=True
                             calls.clear()
                             reasoning=''
-                        if output_truncated:
+                        if output_truncated or protocol_fault:
                             # The final usage-only frame may follow the length
                             # marker. Drain this same bounded HTTP stream for
                             # accounting, but never emit truncated tool calls or
@@ -214,7 +216,20 @@ class Provider:
                             delta = choice.get("delta", {})
                             reasoning += delta.get('reasoning_content') or ''
                             if delta.get("content"):
-                                yield {"type": "text", "text": delta["content"]}
+                                # A serialized tool envelope in text is a malformed
+                                # frame, never a message or an executable call.
+                                chunk = pending_text + delta["content"]
+                                if '<｜｜DSML｜｜' in chunk or '</｜｜DSML｜｜' in chunk:
+                                    protocol_fault=True
+                                    calls.clear()
+                                    pending_text=''
+                                    break
+                                tail=chunk[chunk.rfind('<'):] if '<' in chunk else ''
+                                pending_text=tail if ('<｜｜DSML｜｜'.startswith(tail)
+                                                       or '</｜｜DSML｜｜'.startswith(tail)) else ''
+                                visible=chunk[:len(chunk)-len(pending_text)]
+                                if visible:
+                                    yield {"type":"text","text":visible}
                             for t in delta.get("tool_calls", []):
                                 acc = calls.setdefault(t["index"], {"id": "", "name": "", "arguments": ""})
                                 acc["id"] += t.get("id", "")
@@ -225,6 +240,10 @@ class Provider:
         settle(reservation, usages, c)
         if output_truncated:
             raise ModelUnavailable("模型输出被截断，本轮未完成")
+        if protocol_fault:
+            raise ModelUnavailable("Invalid tool envelope in message stream")
+        if pending_text:
+            yield {"type":"text","text":pending_text}
         if reasoning and calls:yield {'type':'continuation','data':{'reasoning_content':reasoning}}
         for call in calls.values():
             yield {"type": "tool", **call}

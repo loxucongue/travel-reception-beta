@@ -18,6 +18,26 @@ def checked_input(body, candidate, mode='sales'):
     text = body['messages'][0]['content'].split('\nRuntime context (data,', 1)[0]
     methods = json.loads(text.splitlines()[-1])
     autos = [m for m in methods if 'coaching_example' in m or 'optional_judgment' in m]
+    conditions = [m for m in methods if 'conditional_practice' in m]
+    if conditions:
+        if (len(conditions) != 1 or autos or evidence['explicit']
+                or not candidate['config'].get('delivery_choices')):
+            raise ValueError('Unexpected conditional example')
+        method, = conditions
+        cue = method['conditional_practice']
+        choices = [ex for ex in candidate['config']['advisor_examples']
+                   if ex['mode'] == mode and cue == {
+                       'only_if':ex['situation'], 'opportunity':ex['help'], 'otherwise':ex['contrast']}]
+        if len(choices) != 1:
+            raise ValueError('Unverified service guidance')
+        source, = choices
+        skill = 'contact' if source['includes_invitation'] else 'consultation'
+        actual = candidate['config'].get('scoped_methods',{}).get(method['method_id'])
+        if (method['name']!=skill or (actual and (actual['replaces_skill']!=skill
+                or mode not in actual['service_modes'])) or (not actual and method['method_id']!=skill)):
+            raise ValueError('Incorrect skill for service guidance')
+        return dict(evidence, automatic=[skill], illustration=source['situation'],
+                    occasion=source['occasion'], conditional_only=True)
     if len(autos) != len(evidence['automatic']):
         raise ValueError('Incomplete teaching block')
     if not evidence['illustration']:
@@ -62,6 +82,29 @@ def check_nodes(folder, candidate, prefix):
     return requests
 
 
+def verified_offer(focus, candidate, mode):
+    """Check a second, conditional service illustration independently of the primary skill."""
+    guest=focus.get('current_guest', {})
+    cue=guest.get('share_help_if_relevant')
+    if not cue:
+        return
+    cfg=candidate['config']
+    pid=focus.get('next_exchange',{}).get('product_id')
+    receipt=guest.get('delivery',{}).get('shown_by_product',{}).get(pid,{})
+    if (focus['progress']['trigger']!='guest_message' or not receipt.get('full_intro_seen')
+            or not receipt.get('quote_seen') or 'first_invitation' not in guest.get('contact',{})
+            or not cfg['modes'][mode]['proactive_contact'] or not focus.get('contact_choices')):
+        raise ValueError('Service illustration without permission or material')
+    hits=[e for e in cfg['advisor_examples'] if e['mode']==mode and e['occasion']=='quoted'
+          and e['includes_invitation'] and (not e.get('product_ids') or pid in e['product_ids'])
+          and (e['status']=='approved' or candidate['trial_only'])
+          and (e['situation'],e.get('service_line'),e['help'],e['contrast'])==
+              (cue['only_if'],cue['example_offer'],cue['judgment'],cue['otherwise'])]
+    if len(hits)!=1:
+        raise ValueError('Unverified offer example')
+    return cue['example_offer']
+
+
 def by_turn(tape, candidate, wires):
     if (tape['digest'] != candidate['digest'] or tape.get('pending') or tape.get('failure')
             or tape['model_spec'] != candidate['model_spec']):
@@ -98,6 +141,9 @@ def by_turn(tape, candidate, wires):
             if (focus['progress']['trigger'] != trigger
                     or trigger == 'guest_message' and record['turn'] != guest):
                 raise ValueError('Provider request belongs to another turn')
+            line=verified_offer(focus,candidate,tape['case']['mode'])
+            if line:
+                audited['service_offer']=line
             result[key].append(audited)
     if i != len(wires) or guest != len(tape['case']['turns']):
         raise ValueError('Unassigned provider request or unplayed guest turn')
