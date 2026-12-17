@@ -66,6 +66,9 @@ def release(stage):
 
 def authorize_stage(stage):
     release(stage)
+    if stage=='repair':
+        from scripts.advisor_response_check import check_clearance
+        check_clearance()
     if stage != 'baseline':
         from scripts.advisor_validation_review import require_pass
         require_pass(stage)
@@ -122,6 +125,9 @@ async def run(stage, folder, ids, repeat):
     funds.audit(stage)
     cases = {c['source_conversation_id']: c for c in verify(stage, folder)}
     validate_requests(folder, cases, ids, repeat)
+    if stage=='repair':
+        from scripts.advisor_response_check import check_clearance
+        check_clearance()
     old.previous.private_key()
     replay.OUT, replay.URL = folder/'D', url(stage)
     replay.configure()

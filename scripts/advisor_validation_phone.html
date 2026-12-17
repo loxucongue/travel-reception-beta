@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>顾问实答对照 · China2Go</title>
+<style>
+:root{--ink:#1e3634;--cold:#556d6c;--border:#dfe6e3;--accent:#006856;--soft:#e7f3ed;--warning:#a13925;--warm:#fff0e7;--card:#fff;--bg:#edf1ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif}button,input,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0;text-align:inherit}button:hover{color:var(--accent)}:focus-visible{outline:3px solid #ee9b47;outline-offset:-3px}
+h1,h2,h3,p,figure{margin:0}button:disabled{opacity:.5;cursor:default}.flex,header,.nav,.tools,.bar{display:flex;align-items:center;gap:10px}.between,header,.bar{justify-content:space-between}.logo{font-weight:750;font-size:19px;letter-spacing:-.5px;color:var(--accent);font-family:Georgia,serif}.logo svg{border-radius:11px;background:var(--accent);display:block}.muted,small{color:var(--cold);font-size:12px}.bar{padding:15px 20px}.pill{border-radius:6px;background:var(--bg);font-size:12px;font-weight:600;padding:4px 9px;white-space:nowrap}.green{background:var(--soft);color:var(--accent)}.red{background:var(--warm);color:var(--warning)}.review{display:grid;grid-template-columns:minmax(232px,1fr) minmax(425px,2fr) minmax(260px,1.22fr);max-width:1500px;height:100vh;height:100dvh;padding:16px;gap:14px;margin:auto}.pane{min-height:0;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}.scroll{min-height:0;overflow:auto;scrollbar-width:thin}.side{padding:20px 14px 14px}.side h1{font-size:22px;margin:26px 5px 2px}.side p{margin:0 5px 15px}.side input{padding:10px 12px;width:100%;border-radius:10px;border:1px solid var(--border);margin-bottom:12px;cursor:text}.filters{display:flex;gap:2px;margin-bottom:10px}.filters button{padding:6px 9px;color:var(--cold);border-radius:8px;font-size:13px}.filters button[aria-pressed=true]{font-weight:600;color:var(--accent);background:var(--soft)}#list{flex:1}
+.entry{display:block;width:100%;text-align:left;padding:13px 12px;border-radius:10px;position:relative}.entry[aria-current=true]{background:var(--soft)}.entry b{font-size:14px;display:block;line-height:1.5;overflow-wrap:anywhere;margin:6px 0}.entry .snippet{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.side footer{padding:14px 7px 0;border-top:1px solid var(--border)}#chat header{padding:18px 20px 10px;align-items:flex-start}h2{font-size:19px;line-height:1.4;margin-bottom:3px}#versions{display:flex;gap:6px;overflow:auto;padding:3px 18px 12px;scrollbar-width:thin;flex-shrink:0}#versions button{flex-shrink:0;white-space:nowrap;background:#f1f5f3;padding:7px 13px;border-radius:8px;font-size:13px}#versions button[aria-pressed=true],.solid{background:var(--accent);color:white}.solid:hover{color:white;opacity:.93}
+#flow{flex:1;background:#eff3f0;background-image:linear-gradient(#ecf2ef,#f1f4f3);padding:5px 18px 24px;overflow-anchor:none}.stamp{color:#607471;font-size:12px;margin:21px 0 12px;text-align:center;line-height:1.8}.stamp button{font-size:inherit;padding:0 5px;border-radius:6px}.stamp button:hover,.picked .stamp button{background:#d8e8e2;color:var(--accent)}
+.row{display:flex;align-items:flex-start;gap:9px;margin:10px 0}.row.mine{flex-direction:row-reverse}.avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:12px;flex-shrink:0;color:#46655e;background:#d5e0db}.mine .avatar{color:white;background:var(--accent)}.person .avatar{background:#8a592c}
+.bubble{padding:10px 14px;font-size:15px;line-height:1.72;overflow-wrap:anywhere;white-space:pre-wrap;max-width:83%;background:#fff;border-radius:3px 14px 14px;box-shadow:0 1px 2px #103a3210}.mine .bubble{background:#d2f1e2;border-radius:14px 3px 14px 14px}.person .bubble{background:#fff1d8}.bubble.picture{max-width:min(81%,318px);padding:4px;cursor:zoom-in}.picture img{width:100%;height:auto;max-height:310px;object-fit:contain;display:block;border-radius:10px;background:#fff}
+.mine .bubble.fare{background:white;border:1px solid #dbe3e0;padding:15px;font-size:13px}.fare p{padding:6px 0;white-space:pre-wrap;line-height:1.6}.fare p+p{border-top:1px solid var(--border)}.fare strong{display:block;color:var(--accent)}.event{text-align:center;font-size:12px;line-height:1.6;color:#637875;margin:12px 2px}.event span{background:#fff;padding:5px 10px;border-radius:14px;display:inline-block}
+#chat .bar{border-top:1px solid var(--border);padding:10px 15px}.bar button,#openList,#openReview,#closeReview{padding:7px 12px;border-radius:8px;white-space:nowrap;font-size:13px}.bar select{padding:6px;border-radius:7px;background:white;border:1px solid var(--border);min-width:0;max-width:42%}.report{padding-bottom:0}.report .bar{padding-bottom:8px}.report h2{font-size:17px}.report p{margin:7px 0;overflow-wrap:anywhere}.box{background:#f1f6f3;padding:14px 16px;border-radius:12px;margin:0 0 15px;line-height:1.75}.box.urgent{background:#fff2e9}.box p{margin:6px 0 0}#notes{padding:4px 18px 22px}.report h3{font-size:14px;margin:15px 0 5px}.line{display:block;border-bottom:1px solid var(--border);width:100%;text-align:left;padding:12px 5px}.line.active{color:var(--accent);background:#eff7f3;border-radius:8px}.line strong{color:var(--accent);font-size:12px}.trace{overflow-wrap:anywhere;line-height:1.7;margin-top:15px;padding:13px 4px;color:var(--cold);font-size:12px}.trace summary{cursor:pointer;color:var(--accent);font-size:13px}.trace div{background:#f6f8f7;padding:10px;border-radius:10px;margin-top:10px}.trace button{color:var(--accent);font-weight:600}.trace p{margin:3px 0}.thin{font-size:12px;line-height:1.7;color:var(--cold)}dialog{background:transparent;border:none;overflow:auto;max-width:100vw;max-height:98dvh;padding:12px}dialog img{max-width:96vw;max-height:86dvh;display:block;border-radius:10px}dialog::backdrop{background:#10211fe0}dialog button{padding:8px 15px;background:white;border-radius:8px;margin:8px 0}dialog img.big{max-height:none;max-width:none}
+.mobile,.tablet{display:none}
+@media(max-width:1040px){.review{grid-template-columns:260px minmax(0,1fr);padding:10px;gap:9px}.tablet{display:inline-block}.report{display:none}.report.active{display:flex;position:fixed;inset:12px 12px 12px auto;z-index:5;width:min(410px,94vw);box-shadow:0 0 0 200vw #07241f66}.report.active .bar{flex-shrink:0}}
+@media(max-width:710px){.review{display:block;padding:0}.pane{border:0;border-radius:0;height:100%}.mobile{display:inline-block}.side{display:none}.side.active{display:flex;position:fixed;inset:0;z-index:4}.pane.report.active{height:auto;border-radius:14px}#chat header{padding:14px 10px 9px;gap:4px}h2{font-size:16px}#versions{padding:0 12px 11px}.bubble{font-size:15px;max-width:85%}.avatar{height:26px;width:26px}#flow{padding-inline:10px}.row{gap:7px}.bar{gap:4px}#chat .bar{padding:9px}#chat .bar button{padding:8px}#openList,#openReview{padding:6px 8px}.bar select{font-size:13px}.side input{font-size:16px}}
+</style></head>
+<body>
+<main class="review">
+<aside id="catalog" class="pane side">
+<div class="flex between"><div class="flex logo"><svg width="35" height="35" viewBox="0 0 35 35" aria-hidden="true"><path d="M4 25L14 10l5 8 4-5 8 12H4zM10 17l5 2 2-4" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>China2Go</div><button class="mobile pill" id="hideList">回到对话</button></div>
+<h1>顾问实答对照</h1><p class="muted" id="counts"></p>
+<input type="search" id="search" aria-label="搜索对话" placeholder="搜索客户编号或对话">
+<div id="filters" class="filters"></div><div class="scroll" id="list"></div>
+<footer class="muted">12 月 17 日 · 本地隔离演练<br>历史输入已脱敏，未发送给客户。<br>默认显示每组最新一次尝试。</footer>
+</aside>
+<section class="pane" id="chat">
+<header><button class="mobile pill" id="openList">‹ 列表</button><div><h2 id="topic"></h2><p id="meta" class="muted"></p></div><button class="tablet pill green" id="openReview">看点评</button></header>
+<nav id="versions" aria-label="选择对照版本"></nav><div id="flow" class="scroll"></div>
+<div class="bar"><button id="back" class="green">‹ 上一轮</button><select id="turn" aria-label="定位到客户发言"></select><button id="next" class="solid">下一轮 ›</button></div>
+</section>
+<aside class="pane report" id="panel">
+<div class="bar"><h2>接待复核</h2><span class="pill" id="grade"></span><button class="tablet pill" id="closeReview">收起</button></div><div id="notes" class="scroll"></div></aside>
+</main>
+<dialog id="photo"><div class="flex between"><button id="zoom">原图 / 适应屏幕</button><button id="dismiss">关闭</button></div><img alt="路线原图" id="bigImage"></dialog>
+<script type="application/json" id="dataset">__LOCAL_DATA__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const {chats,photos,newest}=JSON.parse($('dataset').textContent)
+const current={id:chats[0].id,version:0,filter:0,turn:1,tab:''}
+const gradeClass=g=>['不可接受','影响接待','中断'].includes(g)?'red':'green'
+const chat=()=>chats.find(c=>c.id===current.id), version=()=>chat().options[current.version]
+const real=chats.filter(c=>c.real).length
+$('counts').textContent=real+' 段历史输入 · '+newest+' 已测 '+chats.filter(c=>c.options[0].current).length+' 组'
+function el(parent,tag,cls='',txt=''){
+ const e=document.createElement(tag)
+ if(cls)e.className=cls
+ e.textContent=txt
+ parent.appendChild(e)
+ return e
+}
+function action(parent,cls,label,fn){
+ const b=el(parent,'button',cls,label)
+ b.type='button'
+ b.addEventListener('click',fn)
+ return b
+}
+function showFilter(){
+ $('filters').replaceChildren()
+ ;['全部','历史客户','设计','需复核'].forEach((v,i)=>{
+  const b=action($('filters'),'',v,()=>{current.filter=i;showFilter();list()})
+  b.setAttribute('aria-pressed',i===current.filter)
+ })
+}
+function list(){
+ const n=$('list'), q=$('search').value.trim().toLowerCase()
+ n.replaceChildren()
+ for(const row of chats){
+  const latest=row.options[0]
+  if(![true,row.real,!row.real,gradeClass(latest.grade)==='red'][current.filter])continue
+  if(q&&![row.id,row.title,...row.options.map(o=>o.turns.map(t=>[t.guest,...t.items.map(i=>i.text||i.card)].join(' ')).join(' '))].join(' ').toLowerCase().includes(q))continue
+  const b=action(n,'entry','',()=>select(row.id,0,1))
+  b.id='c'+row.id
+  b.setAttribute('aria-current',row.id===current.id)
+  const line=el(b,'div','flex between')
+  el(line,'span','muted',(row.real?'#'+row.id:'设计 '+row.id)+' · '+(latest.current?'':'仅至 ')+latest.label)
+  el(line,'span','pill '+gradeClass(latest.grade),latest.grade)
+  el(b,'b','',row.title)
+  el(b,'span','muted snippet',latest.summary)
+ }
+ if(!n.children.length)el(n,'p','muted','未找到相符的记录')
+}
+function openImg(k){
+ $('bigImage').classList.remove('big')
+ $('bigImage').src=photos[k]
+ $('photo').showModal()
+}
+
+function msg(host,who,it){
+ const row=el(host,'div','row '+(who==='guest'?'':'mine ')+(who==='advisor'?'person':''))
+ el(row,'div','avatar',({guest:'客',advisor:'人',agent:'AI',bot:'顾'})[who])
+ if(it.image){
+  const b=action(row,'bubble picture','',()=>openImg(it.image))
+  const photo=el(b,'img')
+  photo.alt='查看已展示的线路图片'
+  photo.src=photos[it.image]
+ }else if(it.card){
+  const body=el(row,'div','bubble fare')
+  el(body,'strong','','报价卡 · 记录摘录')
+  for(const x of it.card.split('\n'))el(body,'p','',x)
+ }else el(row,'div','bubble',it.text??'原附件 '+it.missing+' 份 · 此处没有原文件')
+}
+const turnName=t=>t.startsWith('s')?'跟进 '+t.slice(1):'第 '+t+' 轮'
+function sec(v){return typeof v==='number'?v.toFixed(1)+' 秒':'未记录'}
+function showNotes(){
+ const n=$('notes'), v=version(), historic=v.kind==='history'
+ n.replaceChildren()
+ $('grade').className='pill '+gradeClass(v.grade)
+ $('grade').textContent=v.grade||v.phase
+ const box=el(n,'div','box '+(gradeClass(v.grade)==='red'?'urgent':''))
+ el(box,'b','',historic?'1.0 真实消息':v.phase+' '+v.label+' · '+v.status)
+ if(!chat().options[0].current)el(box,'p','thin',newest+' 尚未复测这段对话，以下为早期版本结果。')
+ el(box,'p','',v.summary)
+ if(historic){
+  el(n,'p','thin','旧版的历史消息与新版的模拟回复分别展示。不同版本只能按相同客人输入对照。客人后来的话是历史记录，不能视为对新答案的实际反馈。')
+  el(n,'p','thin','“人”表示推定为人工的发言。“AI”表示有系统记录的旧版回答。撤回、未知来源和内部消息未列为旧版表现。')
+  return
+ }
+ el(n,'p','thin',v.tail+'。逐条点评由开发侧复核，未作业务验收。')
+ el(n,'h3','','点击点评查看当轮')
+ let count=0
+ for(const t of v.turns){
+  if(!t.note&&!(t.tags||[]).length&&!t.status)continue
+  count++
+  const b=action(n,'line','',()=>jump(t.number))
+  b.dataset.for=t.number
+  el(b,'strong','',turnName(t.number)+'  ↗')
+  el(b,'p','',t.note||(t.tags||[]).join(' · ')||t.status)
+  const items=[...(t.basis||[]),...(t.facts||[])]
+  if(items.length){
+   const ref=el(n,'details','trace')
+   el(ref,'summary','','对照依据 · '+turnName(t.number))
+   el(ref,'p','thin','截至本轮曾查阅的产品资料与本轮计算结果。查到不代表说对，也不表示已交付。')
+   for(const item of items)el(ref,'p','',item)
+  }
+ }
+ if(!count)el(n,'p','thin','本次只有整段评价。')
+ const trace=el(n,'details','trace')
+ el(trace,'summary','','工具、教学案例与耗时')
+ el(trace,'p','','教学内容表示已经送入请求，顾问是否在答案中用好需结合对话判断。报价依据是工具资料，与顾客看见的报价卡分开。')
+ for(const t of v.turns){
+  const box=el(trace,'div')
+  action(box,'',turnName(t.number)+'  ↗',()=>jump(t.number))
+  if(!t.calls){el(box,'p','','无完整调用核对，或本轮未请求模型。');continue}
+  el(box,'p','','模型 '+t.calls+' 次 · 首个有效结果 '+sec(t.effective)+' · 全轮 '+sec(t.elapsed))
+  if(t.tools.length)el(box,'p','','使用的工具　'+t.tools.join(' / '))
+  if(t.cases.length)el(box,'p','','教学示例　'+t.cases.join('、'))
+  if(t.methods.length)el(box,'p','','有效方法　'+t.methods.join(' / '))
+  if(t.facts.length)el(box,'p','','费用依据　'+t.facts.join('。'))
+ }
+ el(n,'p','thin','Flash · 程序 '+v.runtime+' · 资料与配置 '+v.digest+' · 记录 '+v.trace)
+ el(n,'p','thin','未联系客户。报价卡按演练回执摘录，工具资料可展开核对。')
+}
+function locate(num){
+ const node=$('t'+num)
+ if(!node)return
+ current.turn=Number(node.dataset.guest)||1
+ $('turn').value=''+current.turn
+ const v=version()
+ if(v.label&&current.turn>0){
+  const marker='#'+current.id+'/'+current.turn+'/'+v.label
+  if(location.hash!==encodeURI(marker)){
+   try{history.replaceState(null,'',marker)}catch(e){/* Local file viewers may forbid updating the URL. */}
+  }
+ }
+ $('back').disabled=current.turn<=1
+ $('next').disabled=current.turn>=Number($('turn').lastElementChild?.value||0)
+ document.querySelectorAll('.picked').forEach(e=>e.classList.remove('picked'))
+ document.querySelectorAll('.line').forEach(e=>e.classList.toggle('active',e.dataset.for===num))
+ node.classList.add('picked')
+}
+function jump(n){
+ const id=String(n), node=$('t'+id)
+ if(!node)return
+ $('panel').classList.remove('active')
+ locate(id)
+ $('flow').scrollTop+=$(node.id).getBoundingClientRect().top-$('flow').getBoundingClientRect().top-4
+}
+
+function select(id,kv,n){
+ current.id=id
+ current.version=kv
+ const c=chat(), v=version(), container=$('flow')
+ $('catalog').classList.remove('active');$('panel').classList.remove('active')
+ list()
+ $('topic').textContent=c.title
+ $('meta').textContent=(c.real?'#'+c.id:'设计场景 '+c.id)+' · '+c.mode+' · '+c.count+' 轮'+(c.options[0].current?'':' · '+newest+' 未复测')
+ $('versions').replaceChildren()
+ c.options.forEach((o,i)=>{
+  const b=action($('versions'),'',(i===0?(o.current?'本轮 ':'仅至 '):'')+o.label,()=>select(id,i,current.turn))
+  b.setAttribute('aria-pressed',kv===i)
+ })
+ const strip=$('versions'), b=strip.querySelector('[aria-pressed=true]')
+ strip.scrollLeft+=b.getBoundingClientRect().left-strip.getBoundingClientRect().left-16
+ $('turn').replaceChildren()
+ container.replaceChildren()
+ const original=v.kind==='history'
+ let guest=0
+ for(const t of v.turns){
+  const section=el(container,'section')
+  const key=original?t.anchor?String(t.anchor):'':t.number
+  const timer=key&&key.startsWith('s')
+  if(key){
+   section.id='t'+key
+   if(!timer){
+    guest=Number(key)
+    el($('turn'),'option','','第 '+key+' / '+c.count+' 轮').value=key
+   }
+   section.dataset.guest=guest
+  }
+  const mark=el(section,'div','stamp')
+  if(key){
+   const caption=turnName(key)+' · '+t.at
+   action(mark,'',caption,()=>jump(key))
+  }else mark.textContent=t.at+' · '+({guest:'客户',agent:'1.0 AI',advisor:'推定人工'})[t.who]
+  if(t.guest)msg(section,'guest',{text:t.guest})
+  for(const it of t.items)msg(section,original?t.who:'bot',it)
+  if(t.event||t.status||t.tags?.length){
+   const meta=el(section,'div','event')
+   el(meta,'span','',[t.event,t.status,...t.tags||[]].filter(Boolean).join(' · '))
+  }
+ }
+ if(!original)el(container,'div','event',v.status+' · '+v.tail)
+ showNotes()
+ $('notes').scrollTop=0
+ jump(Math.min(n,guest))
+}
+$('search').oninput=list
+$('openReview').onclick=()=>$('panel').classList.add('active')
+$('closeReview').onclick=()=>$('panel').classList.remove('active')
+$('openList').onclick=()=>$('catalog').classList.add('active')
+$('hideList').onclick=()=>$('catalog').classList.remove('active')
+$('turn').onchange=e=>jump(e.target.value)
+$('next').onclick=()=>jump(current.turn+1)
+$('back').onclick=()=>jump(current.turn-1)
+$('zoom').onclick=()=>$('bigImage').classList.toggle('big')
+$('dismiss').onclick=()=>$('photo').close()
+$('flow').addEventListener('scroll',()=>{
+ const box=$('flow')
+ const top=box.getBoundingClientRect().top+12
+ let currentNode
+ for(const n of box.querySelectorAll('section[id]')){
+  if(n.getBoundingClientRect().top>top)break
+  currentNode=n
+ }
+ if(currentNode&&box.scrollHeight-box.scrollTop-box.clientHeight>2)locate(currentNode.id.slice(1))
+},{passive:true})
+const [who,turn,revision]=location.hash.slice(1).split('/').map(x=>{try{return decodeURIComponent(x)}catch(e){return ''}})
+const start=chats.find(c=>c.id===Number(who))||chat()
+const first=Math.max(0,start.options.findIndex(v=>v.label===revision))
+showFilter();select(start.id,first,Number(turn)>0?Number(turn):1)
+</script></body></html>

@@ -25,7 +25,7 @@ def test_cross_phase_holds_rejected_before_spending(monkeypatch, tmp_path):
     monkeypatch.setattr(funds, 'WORK', tmp_path)
     monkeypatch.setattr(funds, 'AUTH', tmp_path/'grant.json')
     auth = dict(id=funds.TASK, additional_cny=50, task_cap_cny=50,
-                phases=funds.CAPS, previous_limit_cny=102, spent_at_start=50)
+                phases=funds.ORIGINAL_CAPS, previous_limit_cny=102, spent_at_start=50)
     funds.write(funds.AUTH, auth)
     b = dict(authorizations=[auth], reserved_cny=58, limit_cny=152, approved=True)
     info = dict(phase='baseline', amount_cny=8, authorization='grant.json', master_start_cny=50,
@@ -89,7 +89,7 @@ def test_sibling_completion_never_retargets_provider_ledger(tmp_path, monkeypatc
     monkeypatch.setattr(funds.old, 'sessions', lambda: pytest.fail('Environment-mutating factory'))
     stage = funds.WORK/'baseline'
     stage.mkdir(parents=True)
-    auth = dict(id=funds.TASK, additional_cny=50, task_cap_cny=50, phases=funds.CAPS,
+    auth = dict(id=funds.TASK, additional_cny=50, task_cap_cny=50, phases=funds.ORIGINAL_CAPS,
                 previous_limit_cny=102, spent_at_start=50)
     funds.write(funds.AUTH, auth)
     info = dict(phase='baseline', amount_cny=8, authorization='grant.json', master_start_cny=50,
@@ -116,3 +116,23 @@ def test_sibling_completion_never_retargets_provider_ledger(tmp_path, monkeypatc
         assert funds.budget(db).payload['reserved_cny'] == 58
     main.dispose()
     child.dispose()
+
+
+def test_transfer_only_uses_later_phase_caps():
+    before=funds.ORIGINAL_CAPS
+    after=funds.CAPS
+    assert sum(before.values())==sum(after.values())==50
+    assert [after[p] for p in ['baseline','facts']]==[before[p] for p in ['baseline','facts']]==[8,12]
+    assert after['repair']==10 and after['sales']+after['full']==20
+    assert funds.transfer_terms()['additional_cny']==0 and funds.PROTECTED==45
+
+
+def test_repair_refuses_missing_amendment_even_if_total_fits(tmp_path,monkeypatch):
+    monkeypatch.setattr(funds,'AUTH',tmp_path/'auth.json')
+    auth=dict(id=funds.TASK,phases=funds.ORIGINAL_CAPS,previous_limit_cny=110,spent_at_start=10,
+              task_cap_cny=50,additional_cny=50)
+    funds.write(funds.AUTH,auth)
+    b=dict(authorizations=[auth],reserved_cny=10,approved=True,limit_cny=160)
+    db=SimpleNamespace(get=lambda *args:None)
+    with pytest.raises(ValueError,match='approved reallocation'):
+        funds.verify_grant(db,b,'repair',active=False)

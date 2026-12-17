@@ -74,7 +74,14 @@ def require_pass(stage):
         return
     # An explicit decision binds the last trial and reviewers' complete notes.
     decision = read(WORK/previous/'decision.json')
-    expected = PAIRS+BASELINE if previous == 'facts' else SALES
+    if stage=='repair':
+        require(previous=='facts' and decision.get('expand') is False
+                and decision.get('unresolved_critical') is True
+                and decision.get('review_sha256')==hashed(WORK/previous/'reviews.json')
+                and decision['runtime']==rows[-1]['runtime'] and decision['version']==rows[-1]['version'],
+                'Check earlier failed decision before limited repair')
+        return
+    expected = PAIRS+BASELINE if previous in ('facts','repair') else SALES
     require(decision.get('expand') is True and decision['review_sha256'] == hashed(WORK/previous/'reviews.json')
             and decision['runtime'] == rows[-1]['runtime'] and decision['version'] == rows[-1]['version']
             and decision.get('reasons') and not decision.get('unresolved_critical'),

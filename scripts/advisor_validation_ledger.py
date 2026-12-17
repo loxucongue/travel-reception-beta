@@ -13,7 +13,9 @@ from scripts.advisor_quality_cycle import MASTER, read, write, require, budget
 TASK = 'advisor-validation-20261217'
 WORK = MASTER.parent / TASK
 AUTH = WORK.with_suffix('.json')
-CAPS = {'baseline': 8, 'facts': 12, 'sales': 12, 'full': 18}
+ORIGINAL_CAPS = {'baseline': 8, 'facts': 12, 'sales': 12, 'full': 18}
+CAPS = {'baseline': 8, 'facts': 12, 'repair': 10, 'sales': 8, 'full': 12}
+REVISION = TASK + '-reallocation'
 LIMIT = 50
 PROTECTED = 45
 
@@ -86,13 +88,42 @@ def check_previous(db, b):
             and not WORK.exists() and not AUTH.exists(), 'Reconcile preceding grant')
 
 
-def verify_grant(db, b, stage, *, active):
+def transfer_terms():
+    return dict(id=REVISION, authorization=AUTH.name, original=ORIGINAL_CAPS, effective=CAPS,
+                additional_cny=0, scope='Same four cases and previously specified counters only, after offline tests',
+                protected_cny=PROTECTED)
+
+
+def register_transfer():
+    # This is an amendment to phase ceilings, not an increase in the master budget.
+    handle = WORK/'reallocation.json'
+    with factory('sqlite:///' + MASTER.as_posix())[1]() as db:
+        db.execute(text('BEGIN IMMEDIATE'))
+        require(not handle.exists() and db.get(Record,REVISION) is None and
+                not any((WORK/k).exists() for k in ('repair','sales','full')), 'Phase already started')
+        b = budget(db).payload
+        verify_grant(db,b,'repair',active=False,registering=True)
+        require(all(read(WORK/key/'settlement.json')['status']=='settled_allocation'
+                    for key in ('baseline','facts')), 'Phases not settled')
+        terms=transfer_terms()
+        put(db,'phase_amendment',terms,id=REVISION,owner=TASK)
+        write(handle,terms)
+        db.commit()
+
+
+def verify_grant(db, b, stage, *, active, registering=False):
     auth = read(AUTH)
-    require(auth == b['authorizations'][-1] and auth['id'] == TASK and auth['phases'] == CAPS
+    require(auth == b['authorizations'][-1] and auth['id'] == TASK and auth['phases'] == ORIGINAL_CAPS
             and auth['task_cap_cny'] == auth['additional_cny'] == LIMIT == sum(CAPS.values())
             and equal(b['limit_cny'], auth['previous_limit_cny'] + LIMIT)
             and b['approved'] and b['limit_cny'] >= b['reserved_cny'] + PROTECTED,
             'Invalid grant or protected funds')
+    require(stage in CAPS and (not registering or (stage=='repair' and not active)) and
+            sum(ORIGINAL_CAPS.values())==LIMIT and CAPS['repair']==10, 'Check phase limits')
+    if stage in ('repair','sales','full') and not registering:
+        record = db.get(Record,REVISION)
+        require(record and record.owner==TASK and record.kind=='phase_amendment'
+                and record.payload==read(WORK/'reallocation.json')==transfer_terms(),'Check approved reallocation')
     start = auth['spent_at_start']
     for phase, cap in CAPS.items():
         if phase == stage and not active:
@@ -142,7 +173,7 @@ def allocate(stage):
                 and not path.exists(), 'No allocation')
         if stage == 'baseline':
             check_previous(db, b)
-            auth = dict(id=TASK, task_cap_cny=LIMIT, additional_cny=LIMIT, phases=CAPS,
+            auth = dict(id=TASK, task_cap_cny=LIMIT, additional_cny=LIMIT, phases=ORIGINAL_CAPS,
                         previous_limit_cny=b['limit_cny'], spent_at_start=b['reserved_cny'],
                         authorized_at=datetime.now(timezone.utc).isoformat(),
                         scope='Flash development rehearsals only. Independent 45 CNY protected.')
