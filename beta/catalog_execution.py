@@ -358,7 +358,8 @@ class CatalogExecutor:
                             work_receipt=receipt,delivery_confirmed=False)
             if args['kind']!='reply':
                 args.pop('follow_up',None)
-                args.pop('invitation',None)
+                if args['kind']!='consultation':
+                    args.pop('invitation',None)
                 args.pop('calendar_source_id',None)
                 args.pop('timing_requirements_only',None)
                 args.pop('local_span',None)
@@ -373,6 +374,17 @@ class CatalogExecutor:
                             or any(service.entities.get(i,{}).get('kind')!='route' for i in ids)):
                         return {'status':'not_applicable','reason':'unavailable_discussion_route',
                                 'correction':'Reference only visible routes in this reply, or omit ids for general help.'}
+                if args.get('invitation'):
+                    if not self.snapshot['config'].get('consultation_closing'):
+                        return {'status':'not_applicable','reason':'consultation_closing_unavailable',
+                                'correction':'Nothing displayed. Retry the answer without invitation.'}
+                    from beta.communication import first_invitation_error, present_invitation
+                    error=first_invitation_error(db,session,self.snapshot['config'],self.origin_job_id)
+                    if error:
+                        return error
+                    text=args['customer_message']+'\n'+args['invitation']
+                    return present_invitation(db,session,self.snapshot,text,self.origin_job_id,
+                                              discussed_route_ids=ids)
                 reply=put(db,'message',{'role':'assistant','content':args['customer_message'],'job_id':self.origin_job_id,
                     'release_id':session.payload['release_id'],'model':self.snapshot['config']['provider'],
                     'completion_scope':'ordinary','action':'consultation',

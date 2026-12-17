@@ -111,7 +111,22 @@ def invitation_permission(db, session, config, job_id, *, with_quote=False):
                       'can be handled now. Record that request with update_communication first.'}
 
 
-def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=None):
+def first_invitation_error(db, session, config, job_id, *, with_quote=False):
+    """A voluntary first request is exclusive across all presentation formats."""
+    from beta.db import Record
+    from sqlalchemy import select
+    reason=invitation_permission(db,session,config,job_id,with_quote=with_quote).get('blocked')
+    if not reason and db.scalar(select(Record.id).where(
+            Record.kind=='contact_invitation',Record.owner==session.id).limit(1)):
+        reason='first_invitation_already_recorded'
+    if reason:
+        return {'status':'not_applicable','reason':reason,
+                'correction':'Nothing displayed. Retry the answer without invitation.'}
+    return None
+
+
+def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=None,
+                       discussed_route_ids=()):
     """Commit one reply with the invitation and optional fact receipt together."""
     from beta.db import put
     permission=invitation_permission(db,session,snapshot['config'],job_id)
@@ -126,6 +141,7 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
     reply=put(db,'message',{'role':'assistant','content':text,'job_id':job_id,
         'release_id':session.payload['release_id'],'model':snapshot['config']['provider'],
         'completion_scope':'ordinary','action':'contact_invitation',
+        **({'discussed_route_ids':list(discussed_route_ids)} if discussed_route_ids else {}),
         **({'source_receipt':source_receipt} if source_receipt else {})},owner=session.id)
     receipt=put(db,'contact_invitation',{'message_id':reply.id,'job_id':job_id,
         'release_id':session.payload['release_id'],'source_revision':session.revision,

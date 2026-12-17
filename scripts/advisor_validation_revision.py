@@ -8,6 +8,7 @@ from scripts.advisor_quality_cycle import read, require, ROOT
 from scripts.tibet_advisor_20261216 import proof
 
 METHODS = ROOT/'seed/advisor-consult-20261217.json'
+REPAIR = ROOT/'seed/advisor-repair-20261217.json'
 FIXTURES = ROOT/'seed/advisor-checkpoints-20261217.json'
 # Day meanings, desk status, conditional prices and refusals have both
 # affirmative and contrary circumstances. Never replace real tapes with these.
@@ -47,6 +48,34 @@ def revise(draft, patch, source=METHODS):
     return config
 
 
+def repair_config(draft, source=REPAIR):
+    # Replace the existing advice in place, retaining the validated data
+    # recording and date-tool instructions, without changing any route rule.
+    config = deepcopy(draft)
+    patch = read(source)
+    config['consultation_closing'] = True
+    config['name'] = '顧問演練 · 一次問清與溝通紀錄 · 12 月 17 日'
+    for key in ('sales_consultation','sales_planning','sales_contact'):
+        method = config['scoped_methods'][key]
+        old = method['instructions']
+        marker = {'sales_planning':'日期更正用 update_trip',
+                  'sales_contact':'Record actual channel choice'}.get(key)
+        if marker:
+            require(old.count(marker)==1,'Reconcile the existing method')
+        method['instructions'] = patch[key]+('\n'+old[old.index(marker):] if marker else '')
+        method['evidence'] = [proof(source,key),*method['evidence']]
+    config['skills']['reengagement']['instructions'] = patch['reengagement']
+    for key, edits in patch['examples'].items():
+        row, = [x for x in config['advisor_examples']
+                if x['mode']=='sales' and x['occasion']==key and not x.get('market')
+                and not x.get('product_ids')]
+        require(edits.keys() <= {'help','contrast','sample','service_line','situation'},
+                'Scope change in method edit')
+        row.update(edits)
+        row['evidence'].append(proof(source,'examples.'+key))
+    return config
+
+
 def fixtures():
     start = datetime(2026,12,17,2,tzinfo=timezone.utc)
     rows = []
@@ -60,7 +89,7 @@ def fixtures():
 
 def prepare(stage, snap, rows):
     from scripts.advisor_validation import select, BASELINE, HISTORY
-    if stage=='facts':
+    if stage in ('facts','repair'):
         ids=BASELINE+PAIRS
     elif stage=='sales':
         ids=HISTORY+SALES+OTHER+PAIRS
@@ -69,8 +98,14 @@ def prepare(stage, snap, rows):
     else:
         raise ValueError('Undeclared development phase')
     cfg = revise(snap['config'], read(METHODS))
+    extra = [Path(__file__),METHODS,FIXTURES]
+    if stage in ('repair','sales','full'):
+        cfg = repair_config(cfg)
+        extra.append(REPAIR)
+    if stage=='repair':
+        extra.append(Path(__file__).with_name('advisor_response_check.py'))
     compiled = compile_catalog_release(cfg, snap['catalog'], trial=True)
     require(compiled['catalog']==snap['catalog'] and compiled['model_spec']==snap['model_spec']
             and all(compiled['config'][k]==snap['config'][k] for k in ('tools','modes','direct_text_approvals')),
             'Reconcile source facts or tool grants')
-    return compiled, select(rows+fixtures(),ids), [Path(__file__),METHODS,FIXTURES]
+    return compiled, select(rows+fixtures(),ids), extra

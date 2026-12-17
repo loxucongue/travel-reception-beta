@@ -42,7 +42,7 @@ def latest_discussion(db, session_id):
     # even a comparison, supersedes it. No product choice is inferred.
     row = db.scalar(select(Record).where(Record.owner == session_id,
         (Record.kind == 'presentation') | ((Record.kind == 'message') &
-        (Record.payload['action'].as_string() == 'consultation') &
+        (Record.payload['action'].as_string().in_(['consultation', 'contact_invitation'])) &
         (Record.payload['discussed_route_ids'].as_string().is_not(None))))
         .order_by(Record.created_at.desc(), Record.id.desc()).limit(1))
     if not row or row.kind != 'message' or row.payload.get('role') != 'assistant':

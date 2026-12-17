@@ -194,8 +194,10 @@ class Present(AdvisorReply):
                     self.model_fields_set-{'kind','work_id','display_language'}):
                 raise ValueError('Use work_status with only work_id and display_language')
             return self
-        if self.invitation and (not self.invitation.strip() or self.kind!='reply' or self.follow_up):
-            raise ValueError('Use invitation only as the single optional closing of a sourced reply')
+        if self.invitation and (not self.invitation.strip() or self.kind not in ('reply','consultation') or self.follow_up):
+            raise ValueError('Use invitation only as the single optional closing of an answer')
+        if self.kind=='consultation' and self.invitation and self.invitation.strip() in self.customer_message:
+            raise ValueError('Provide the separate invitation once. Remove its duplicate from customer_message.')
         if self.kind in ('reply','quote') and (self.repeat_source_id or self.repeat_reason):
             if not (self.quote_source_id and self.repeat_source_id.strip() and self.repeat_reason.strip()):
                 raise ValueError('Repeating a price needs its quote source, customer event and reason')
@@ -405,7 +407,9 @@ def _calendar_guide(check_connections):
         'or offset_days for a shift. Use ISO dates. A month alone belongs in quote.departure_window.')
 
 
-def _presentation_guide(check_connections):
+def _presentation_guide(check_connections, consultation_closing=False):
+    closing = ('put an optional first contact request in invitation, separate from customer_message.'
+               if consultation_closing else 'no invitation.')
     calendar = ('calendar_source_id for calendar math and any offered clarification'
                 if check_connections else 'calendar_source_id alone for calendar math')
     return (
@@ -415,7 +419,7 @@ def _presentation_guide(check_connections):
         'route use kind=consultation with customer_message and ids for the actual products discussed. Preserve the '
         'same service variant for later pricing unless the guest asks to switch or compare. For a promise to check '
         'back include commitment with the exact clause, so the follow-through is tracked. A conditional offer is not '
-        'a promise. Optional answer_to, no invitation. Both complete this turn. Cards show '
+        f'a promise. Optional answer_to, {closing} Both complete this turn. Cards show '
         'recommendation/comparison/itinerary, ordered introduction or quote_record_id. For a stand-alone request for '
         'contact details use kind=contact_invitation with the complete customer_message and no IDs: it commits the '
         'reply and invitation receipt together and ends this turn. Use recorded_contact_invitations to continue the '
@@ -469,7 +473,7 @@ def _compact_schema(node):
     return node
 
 
-def schemas(enabled, *, connection_review=False):
+def schemas(enabled, *, connection_review=False, consultation_closing=False):
     contracts = []
     for name in enabled:
         model, description = CONTRACTS[name]
@@ -493,6 +497,14 @@ def schemas(enabled, *, connection_review=False):
             elif name=='present':
                 description = _presentation_guide(True)
                 fields['calendar_source_id']['description'] = 'Copy calendar_record_id from calculate_dates. For transit estimates use the result directly. To check an earlier leg or unknown deadline choose the corresponding asked_for option provided with the calculation. No free text needed.'
+        if name=='present' and consultation_closing:
+            description = _presentation_guide(connection_review, True)
+            fields['invitation']['description']=(
+                'For consultation or reply, put a first request for off-platform contact ONLY here. Appended once '
+                'after the answer and recorded together. Omit for help here, a previous request or refusal.')
+            fields['customer_message']['description']=(
+                'For consultation: the answer, excluding any request for contact (use invitation). '
+                'For standalone contact_invitation: the whole message. Omit for sourced reply.')
         required = schema.get('required', [])
         schema['properties'] = {**{key:fields[key] for key in required}, **fields}
         contracts.append({'type':'function','function':{

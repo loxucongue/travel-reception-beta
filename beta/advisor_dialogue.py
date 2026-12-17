@@ -265,7 +265,7 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
         return {key: example[key] for key in ('situation', 'help', 'sample', 'contrast')}
 
 
-def next_exchange(data, product_id, focused):
+def next_exchange(data, product_id, focused, *, trim_repeated_limits=False):
     """Summarise the exchange *after* committing this turn's guest corrections.
 
     Use completed service and actual replies, not inferred intent. A fact about
@@ -300,7 +300,7 @@ def next_exchange(data, product_id, focused):
     focus['next_exchange'] = response
     # Having dates or a plan on record keeps the evidence expanded, but it
     # must not erase our progress when the guest comes back to discuss it.
-    if not focused:
+    if not (focused or trim_repeated_limits):
         return
     # Product limits are also stored as full scoped facts. Keep the one complete
     # version in view. Do not repeat long itineraries at the end of a chat turn.

@@ -212,10 +212,15 @@ def system_context(snapshot, mode, context):
         data['example_only_not_this_guest'] = example
     from beta.advisor_dialogue import next_exchange
     focused=focus_continuation(data, product_id)
-    next_exchange(data, product_id, focused)
+    closing = bool(snapshot['config'].get('consultation_closing'))
+    next_exchange(data, product_id, focused, trim_repeated_limits=closing)
     if product_id:
         from beta.advisor_dialogue import decision_options
         decision_options(data, methods)
+    if closing:
+        from beta.consultation_delivery import exchange_evidence, finished_intro
+        exchange_evidence(data, methods)
+        focused = focused or finished_intro(data, product_id)
     if focused:
         methods = [m for m in methods if m['name'] != 'introduction'
                    or m['name'] in explicit or m['method_id'] in explicit]
@@ -419,6 +424,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
         dates_before=deepcopy(trip.payload.get('dates', {}))
         runtime_context.update(introduction_context(db,session.id))
         runtime_context.update(invitation_context(db,session.id))
+        if config.get('consultation_closing') and not runtime_context.get('recorded_contact_invitations'):
+            from beta.consultation_delivery import prior_closings
+            runtime_context['_prior_closings']=prior_closings(history)
         runtime_context['_invitation_permission']=invitation_permission(db,session,config,job_id)
         if not can_wait:
             runtime_context['_display_receipts'] = visible_product_receipts(db, session)

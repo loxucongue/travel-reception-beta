@@ -84,9 +84,12 @@ class ReceptionConfiguration(BaseModel):
     policy: Policy = Field(default_factory=Policy)
     provider: str='unconfigured'
     connection_review: bool = Field(False,strict=True,exclude_if=lambda v:not v)
+    consultation_closing: bool = Field(False,strict=True,exclude_if=lambda v:not v)
 
     @model_validator(mode='after')
     def capabilities(self):
+        if self.consultation_closing and 'present' not in self.tools:
+            raise ValueError('Consultation closing requires presentation')
         if self.connection_review and not {'calculate_dates','present'}.issubset(self.tools):
             raise ValueError('Connection review requires dates and presentation')
         if not self.modes: raise ValueError('At least one service mode required')
@@ -193,9 +196,8 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 
 
 def configured_contracts(config):
-    if config.get('connection_review'):
-        return schemas(config['tools'], connection_review=True)
-    return schemas(config['tools'])
+    return schemas(config['tools'], connection_review=bool(config.get('connection_review')),
+                   consultation_closing=bool(config.get('consultation_closing')))
 
 
 def release_tool_contracts(snapshot):

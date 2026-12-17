@@ -685,8 +685,9 @@ def service_evidence(name, arguments, result, trip, focus):
 def connection_evidence():
     return {'verified_by_calendar':False,
             'unresolved_by_dates':['actual arrival at tour start','return connection','usable spare days'],
-            'answer_scope':'Give the conditional local end date. A connection needs separate transport '
-                           'evidence for the actual endpoint. This remains open even if there is a calendar gap.'}
+            'answer_scope':'A local finish needs a sourced local start and its own calculation. '
+                           'A connection needs separate transport evidence for the actual endpoint. '
+                           'This remains open even if there is a calendar gap.'}
 
 
 def calendar_options(view, service, focus, enabled, *, connection_review=False):
