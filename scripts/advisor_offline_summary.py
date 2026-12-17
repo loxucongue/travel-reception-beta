@@ -54,11 +54,14 @@ def assemble(version,code):
                           original=mask(excerpt or row['output']),excerpt=bool(excerpt),
                           issue=issue,proof=mask(result),kind=kind,note=note))
 
+    from scripts.advisor_offer_sequence import evidence_path, validate
+    sequence=evidence_path(here)
     sale=tool['sales']['offer']
+    validate(read(sequence),version,code,sale)
     page(870,5,'朋友还在考虑',
          '第 2 轮只是问要不要整理图片，系统就记成已邀请联系方式。到第 5 轮客人真要讨论时，顾问只说慢慢聊。',
          sale['display'],
-         '只整理资料不会消耗首次邀请机会。图中由开发者选取已认可的示例和 LINE 动作，重复请求被拒绝。能否自己把握时机仍待观察。',
+         '连续重放 5 轮和中间 1 次跟进。到这里，模型可以看到已报过价、方便转发的示范和 LINE 选项。开发者指定等待，记录 0 次邀请。改为示例中的邀请，记录 1 次。Flash 自己会怎么选仍待验证。',
          kind='人工选择示例和渠道 · 未调用模型')
     meal=tool['products']['meal']
     page(91006,1,'餐费和订餐',
@@ -92,7 +95,7 @@ def assemble(version,code):
          '同一轮剩余调用已不再提供邀联选项。\n即使再次请求，执行器也会拒绝。',
          '原实答随后没有主动打扰。这里检查原话对应的停联状态，不代表所有说法都一定会被理解。',
          kind='执行检查 · 没有向客人发送消息')
-    return {'release':version,'runtime':code,'pages':pages,'checks':{'tool':hashed(p),'wire':hashed(q)},
+    return {'release':version,'runtime':code,'pages':pages,'checks':{'tool':hashed(p),'wire':hashed(q),'sequence':hashed(sequence)},
             'products':len(tool['coverage']['products']),'fields':tool['coverage']['localized_fields'],
             'negatives':tool['coverage']['negative_bindings']}
 
