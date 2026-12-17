@@ -162,10 +162,10 @@ class CatalogService:
         self.catalog = Catalog.model_validate(catalog)
         self.today = today or business_date()
         self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today, mode)}
-        from beta.scoped_rules import resolve_rules
-        raw=[r.model_dump(mode='json') for r in self.catalog.rules]
+        from beta.scoped_rules import rule_selector
+        select_rules=rule_selector([r.model_dump(mode='json') for r in self.catalog.rules])
         for entity in self.entities.values():
-            entity['applicable_rules']=resolve_rules(raw,entity,mode)
+            entity['applicable_rules']=select_rules(entity,mode)
 
     def related_routes(self, entity_id):
         return [{'id': e['id'], 'names': e['names']} for e in self.entities.values()

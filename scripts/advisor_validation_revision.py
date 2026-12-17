@@ -10,6 +10,7 @@ from scripts.tibet_advisor_20261216 import proof
 METHODS = ROOT/'seed/advisor-consult-20261217.json'
 REPAIR = ROOT/'seed/advisor-repair-20261217.json'
 RECHECK = ROOT/'seed/advisor-recheck-20261217.json'
+EXCHANGE = ROOT/'seed/advisor-exchange-20261217.json'
 FIXTURES = ROOT/'seed/advisor-checkpoints-20261217.json'
 # Day meanings, desk status, conditional prices and refusals have both
 # affirmative and contrary circumstances. Never replace real tapes with these.
@@ -102,7 +103,7 @@ def prepare(stage, snap, rows):
     extra = [Path(__file__),METHODS,FIXTURES]
     if stage in ('repair','sales','full'):
         cfg = repair_config(cfg)
-        extra.extend((REPAIR, RECHECK))
+        extra.extend((REPAIR, RECHECK, EXCHANGE))
         cfg['name']='顧問演練 · 接續當前問題 · 12 月 17 日'
         # Replace the coaching text. Do not repeat the previous version or
         # edit the release facts, permissions or the update_trip contract.
@@ -112,6 +113,21 @@ def prepare(stage, snap, rows):
             require(method['instructions'].startswith(before), 'Review earlier method edit')
             method['instructions']=text+method['instructions'][len(before):]
             method['evidence'].insert(0, proof(RECHECK,name))
+        cfg['name']='顧問演練 · 接續問題與資料依據 · 12 月 17 日'
+        edits=read(EXCHANGE)
+        for name in ('sales_consultation','sales_contact','sales_planning'):
+            method=cfg['scoped_methods'][name]
+            old=method['instructions']
+            if name=='sales_consultation':
+                key=name
+                text=edits[key]
+            else:
+                key=name+'_opening'
+                marker='Record actual channel choice' if name=='sales_contact' else '幾號到、要玩幾天'
+                require(old.count(marker)==1,'Reconcile previous task evidence before changing this method')
+                text=edits[key]+'\n'+old[old.index(marker):]
+            method['instructions']=text
+            method['evidence'].insert(0,proof(EXCHANGE,key))
     if stage=='repair':
         extra.append(Path(__file__).with_name('advisor_response_check.py'))
     compiled = compile_catalog_release(cfg, snap['catalog'], trial=True)

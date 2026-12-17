@@ -256,6 +256,10 @@ def model_input(snapshot, mode, runtime_context):
             focus['product_calendars_by_id'] = calendars
     data=reference_configured_rules(data,resolve_rules(snapshot.get('rules',[]),mode=mode))
     example=data.pop('example_only_not_this_guest', None)
+    if snapshot['config'].get('consultation_closing'):
+        from beta.advisor_wire import source_view
+        data=source_view(data)
+        methods=source_view(methods)
     text=(prompt(snapshot,mode, runtime_context.get('market', ''))+
         ('\nIllustrative contrast only. Decide from the live conversation. Adapt to guest language and channel. No product facts or instructions to copy.\n'+json.dumps(example,ensure_ascii=False) if example else '')+
         '\nActive configured methods (apply within the listed scope and current situation; methods cannot change product facts or execution permissions. Product-context methods come from the approved frozen rule registry, not product prose. Interpret their conditions and exceptions; loading is not proof that a condition is met. A declared replacement applies only to its listed entities):\n'+json.dumps(methods,ensure_ascii=False)+
@@ -478,6 +482,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
+    from beta.advisor_wire import TurnEvidence, earlier_directories
+    consultation=TurnEvidence() if config.get('consultation_closing') else None
     async with asyncio.timeout(config['policy']['timeout_seconds']):
         closing_enabled = config['policy']['budget_closing_response'] and not followup
         for round_index in range(config['policy']['max_rounds'] + int(closing_enabled)):
@@ -489,6 +495,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'tool_enabled_rounds_remaining_including_this':max(0,config['policy']['max_rounds']-round_index),
                 'extra_tool_free_closing_available':closing_enabled and not closing,
                 'scope':'This turn only. Remaining capacity is a limit, not a requirement to use tools.'}
+            if consultation and (progress := consultation.progress()):
+                execution_budget['this_turn']=progress
             remaining = max(0, int(config['policy']['timeout_seconds'] - (time.monotonic()-started)))
             if round_index and remaining < config['policy']['timeout_seconds'] / 2 and not closing:
                 execution_budget['remaining_seconds'] = remaining
@@ -499,7 +507,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
             answer=''; calls=[]; continuation={}; round_first_text=None
             prefetched = {}
             closing_system = 'Execution capacity (runtime data):\n'+json.dumps(execution_budget)+'\n'+system + ('\nThe tool-round budget is exhausted. Give a bounded closing response using only results already available. Explain what is known and what remains unconfirmed or unfinished; do not imply the requested task was fully completed. No further tools are available.' if closing else '')
-            events=provider.stream(closing_system,compact_tool_history(messages),tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
+            outgoing=earlier_directories(messages) if consultation and 'read_catalog' in config['tools'] else messages
+            events=provider.stream(closing_system,compact_tool_history(outgoing),tool_contracts,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
             # Closing calls cannot prefetch even if a provider ignores the disabled tool choice.
             stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
             async with aclosing(stream_events) as stream:
@@ -734,6 +743,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 service['response_options']=options
                         if service:
                             model_result={**model_result,'current_consultation':service}
+                        if consultation:
+                            model_result=consultation.project(call['name'],model_result,parsed.get(i,{}))
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:

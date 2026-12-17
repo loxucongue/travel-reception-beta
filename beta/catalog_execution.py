@@ -215,7 +215,14 @@ class CatalogExecutor:
 
     def _write(self, name, args):
         db, session = self.db, self.session
-        service = CatalogService(self.snapshot['catalog'],mode=session.payload['mode'])
+        # Most receipts, waits and sourced field corrections have no
+        # product dependency. No service is cached across writes.
+        from functools import cache
+
+        @cache
+        def service():
+            return CatalogService(self.snapshot['catalog'],mode=session.payload['mode'])
+
         if name == 'update_trip':
             trip = db.scalar(select(Record).where(Record.id == session.payload['trip_id'], Record.kind == 'trip').with_for_update())
             if not trip: raise ValueError('Missing trip')
@@ -248,7 +255,7 @@ class CatalogExecutor:
                         raise ValueError('Known counts require an integer or explicit min/max bounds')
                 if args['field'] == 'budget' and (not isinstance(value,dict) or set(value) != {'amount','currency','unit'}):
                     raise ValueError('Budget needs amount, currency and unit')
-                if args['field'] == 'selected_route' and (value not in service.entities or service.entities[value]['kind'] != 'route'):
+                if args['field'] == 'selected_route' and (value not in service().entities or service().entities[value]['kind'] != 'route'):
                     raise ValueError('Selected route must be a published route')
             old = trip.payload.get(args['field'], {})
             if grouped: old = old.get(args['topic'], {})
@@ -268,7 +275,7 @@ class CatalogExecutor:
             updated = {**trip.payload,args['field']:({**trip.payload.get(args['field'],{}),args['topic']:claim} if grouped else claim)}
             if args['field']=='concerns':
                 from beta.consultation import question_change
-                if args['concern_product'] and service.entities.get(args['concern_product'],{}).get('kind')!='route':
+                if args['concern_product'] and service().entities.get(args['concern_product'],{}).get('kind')!='route':
                     raise ValueError('Unknown product for this concern')
                 if args['state']=='known':
                     question_change(db,session,updated,args,source)
@@ -371,7 +378,7 @@ class CatalogExecutor:
                     mode=session.payload['mode']
                     if ('read_catalog' not in self.snapshot['config']['tools']
                             or permission_denied(self.snapshot,'read_catalog',ids,mode)
-                            or any(service.entities.get(i,{}).get('kind')!='route' for i in ids)):
+                            or any(service().entities.get(i,{}).get('kind')!='route' for i in ids)):
                         return {'status':'not_applicable','reason':'unavailable_discussion_route',
                                 'correction':'Reference only visible routes in this reply, or omit ids for general help.'}
                 if args.get('invitation'):
@@ -395,11 +402,11 @@ class CatalogExecutor:
                 return present_invitation(db,session,self.snapshot,args['customer_message'],self.origin_job_id)
             if args['kind']=='reply':
                 from beta.source_reply import present_reply
-                return present_reply(db,session,self.snapshot,service,args,self.origin_job_id)
+                return present_reply(db,session,self.snapshot,service(),args,self.origin_job_id)
             args.pop('customer_message','')
             if args['kind']=='quote':
                 from beta.quote_presentation import present_quote
-                return present_quote(db,session,self.snapshot,service,args,self.origin_job_id)
+                return present_quote(db,session,self.snapshot,service(),args,self.origin_job_id)
             args.pop('quote_source_id','')
             if args['kind']!='introduction':
                 args.pop('display_language')
@@ -409,7 +416,7 @@ class CatalogExecutor:
                 source=db.get(Record,repeat_source)
                 if args['kind']!='introduction' or not repeat_reason.strip() or not source or source.kind!='message' or source.owner!=session.id or source.payload.get('role')!='user':
                     raise ValueError('Repeat requires a customer message in this conversation and a reason')
-            result = {**service.present(**args),'source_as_of':service.today.isoformat()}
+            result = {**service().present(**args),'source_as_of':service().today.isoformat()}
             if result['status']!='success':return result
             if self.origin_job_id and result.get('cards'):
                 from beta.consultation import prior_display
@@ -444,7 +451,7 @@ class CatalogExecutor:
             if args['plan_id'] and not plan: raise ValueError('Unknown plan')
             if name == 'check_plan':
                 if not plan: return {'status':'insufficient_data','missing':['plan']}
-                result=service.check_plan(plan.payload,args['holiday_days'])
+                result=service().check_plan(plan.payload,args['holiday_days'])
                 changes=plan_need_changes(plan.payload,trip)
                 return {**result,'customer_conditions':changes,
                         'needs_reassessment':any(c['status']!='unchanged' for c in changes),
@@ -454,7 +461,7 @@ class CatalogExecutor:
             if version != args['expected_version']: raise ValueError('Plan version changed')
             if (args['operation'] == 'create') != (plan is None): raise ValueError('Create requires a new plan; edits require an existing plan')
             for id in args['module_ids']:
-                if id not in service.entities or service.entities[id]['kind'] != 'module': raise ValueError('Unknown approved module')
+                if id not in service().entities or service().entities[id]['kind'] != 'module': raise ValueError('Unknown approved module')
             items = list(plan.payload['items']) if plan else []
             replacement = [PlanItem(module_id=id).model_dump() for id in args['module_ids']]
             position = args['position']
