@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>西藏接待 · 业务复核 | China2Go</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f38;background:#f5f7f7;font:15px/1.65 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif;word-break:break-word}
+a{color:#096b5e;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.15vw,33px);line-height:1.45;margin:7px 0 10px;letter-spacing:.01em}
+h2{font-size:21px}h3{font-size:17px}small,.hint{font-size:13px;color:#526a73}small{display:block}strong,b{font-weight:650}
+.wrap{max-width:1180px;padding:0 32px;margin:auto}header{background:#fff;border-bottom:1px solid #dfe7e8}
+header .wrap,.bar,.v{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header .wrap{min-height:65px}header strong{font-size:19px;color:#0b6358;white-space:nowrap}nav{display:flex;gap:23px;font-size:14px}
+header span{color:#526a73;font-size:13px;padding-left:16px;border-left:1px solid #ced9de;margin-left:16px;font-weight:400}
+.lead{background:#0b433f;color:#fff;border-radius:20px;padding:29px 33px;display:grid;grid-template-columns:1fr 250px;gap:26px;margin:28px 0 15px}
+.lead p{color:#dcefeb;max-width:675px}.lead small{color:#abdcd1}.lead .cta{display:flex;gap:10px;align-items:stretch;justify-content:center;flex-direction:column}.cta a{border-radius:10px;border:1px solid #86b1ad;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;font-weight:600}
+.cta a:first-child{color:#074741;background:#e0f8db;border-color:#e0f8db}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:white;color:#16363e;border:1px solid #dce6e7;border-radius:15px;padding:19px 22px;min-width:0}
+.stats b{font-size:28px;line-height:1.5;display:block;font-variant-numeric:tabular-nums}
+.stats .card{padding:15px 21px}.bar{margin:28px 0 12px}
+.pill{background:#e9f3f2;color:#246863;border-radius:7px;font-size:12px;padding:4px 9px;white-space:nowrap}
+.bad{color:#9e3926;background:#fff0ec}.warn{color:#995417;background:#fff3d9}
+.case{display:flex;flex-direction:column;gap:10px}.case p{flex:1;color:#334e54;font-size:14px}.case .jump{color:#057462;font-weight:600;font-size:14px}
+a.case:hover{border-color:#129580;text-decoration:none}.case .v{gap:10px;flex-wrap:wrap}.line+.line{border-top:1px solid #e2e9eb;margin-top:15px;padding-top:15px}
+.case .id{font-family:monospace;font-size:14px;color:#638187;margin-right:9px}
+details>summary{cursor:pointer;color:#155f58;font-weight:600}
+details[open]>summary{margin-bottom:12px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{color:#40565e;background:#f4f7f7;white-space:nowrap;font-weight:500}
+td,th{padding:10px 13px}td{border-bottom:1px solid #e1eaea}
+td:first-child{min-width:160px}td:not(:first-child){white-space:nowrap}
+#compare details{margin-top:17px}#compare ul{margin:6px 0 0;padding-left:20px}#compare li{font-size:14px;margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+button{color:#21595c;background:#f1f5f5;border:1px solid transparent;cursor:pointer;font-family:inherit;font-size:14px;border-radius:8px;padding:8px 14px}
+[aria-pressed=true]{background:#096b5e;color:white}#routes td:first-child{min-width:215px}#routes tr[hidden]{display:none}
+footer{font-size:13px;color:#586e75;margin:22px 0 38px}footer p{margin-top:5px}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr}.lead .cta{flex-direction:row;justify-content:flex-start;flex-wrap:wrap}.cta a{gap:10px}.wrap{padding:0 19px}header span{display:none}}
+@media(max-width:630px){.wrap{padding:0 14px}header .wrap{min-height:54px}header strong{font-size:17px}nav{gap:14px;font-size:13px}
+h1{text-wrap:balance}h2{font-size:19px}.lead{padding:19px 18px;gap:16px;margin:16px 0 11px;border-radius:15px}.lead p{font-size:14px}.cta a{font-size:13px;padding:10px 12px}.grid{grid-template-columns:1fr;gap:10px}.stats{grid-template-columns:1fr 1fr}.stats .card{padding:12px}.stats b{font-size:23px}.card{padding:15px}.bar{flex-wrap:wrap;gap:3px;margin-top:23px}.v h3{font-size:16px}.pill{padding:3px 6px}.case p{line-height:1.65}td,th{padding:9px 10px}td:first-child{min-width:95px}.hint,small{font-size:12px}}
+</style></head>
+<body>
+<header><div class="wrap"><strong>China2Go<span>顾问接待复核</span></strong><nav><a href="#cases">对话</a><a href="#compare">1.0 对照</a><a href="#routes">线路</a><a href="#cost">费用</a></nav></div></header>
+<main class="wrap">
+<section class="lead"><div><small>2026 年 12 月 17 日　 /　西藏咨询　/　隔离演练</small>
+<h1 id="title"></h1><p id="summary"></p></div><div class="cta"><a id="chat">打开聊天回放<span>→</span></a><a href="线路图文预览.html">查看线路资料<span>→</span></a></div></section>
+<div class="grid stats" id="stats"></div>
+<section id="cases"><div class="bar"><h2>先看四位客人</h2><span class="hint">点开卡片可定位原话、图文与逐轮点评</span></div>
+<div id="real" class="grid"></div><p id="notice" class="hint" style="margin:12px 0"></p>
+<details class="card" id="test"><summary id="ctitle"></summary><div id="synthetic" class="grid"></div></details>
+</section>
+<section id="compare"><div class="bar"><h2>这次和 1.0 相比怎么样</h2><span class="hint">同一位客人在同一项只记一次</span></div>
+<div class="card" id="comp"><div class="scroll" id="matrix"></div>
+<p class="hint" style="margin-top:10px">每项至少有 3 位可比客户，且 ≥80% 相当或更好，才算小样本接近。旧价及历史承诺须另行核对。#1674 原回复推定由人工发出，仅用于理解问题。</p></div></section>
+<section id="routes"><div class="bar"><h2>线路能展示什么、能否报价</h2><span class="hint">点击线路名查看详细图文</span></div>
+<div class="card"><div class="filters" id="filters"></div><div class="scroll" id="lines"></div>
+<p class="hint" style="margin-top:12px" id="materials"></p></div></section>
+<section id="cost"><div class="bar"><h2>测试用量与本地运行</h2><span class="hint">DeepSeek Flash · H3 实答 · 仅开发复核</span></div>
+<div class="grid"><div class="card"><div class="scroll" id="ledger"></div><p class="hint" style="margin-top:12px" id="reserved"></p></div>
+<div class="card"><h3>顾问产生结果要多久</h3><div id="performance"></div></div></div></section>
+<footer><p id="hash"></p><p>范围限本地脱敏演练。未切换默认版本，未向客户发送消息。自动化检查和开发侧逐段复核均不代表业务签收或真实转化率。</p></footer>
+</main>
+<script>
+'use strict';
+const d=__BRIEF_DATA__;
+const $=id=>document.getElementById(id);
+const add=(parent,tag,text='',cls='')=>{
+ const n=document.createElement(tag); n.className=cls;n.textContent=text;parent.append(n);return n
+};
+function table(id,columns,rows){
+ const table=add($(id),'table'), header=add(add(table,'thead'),'tr');
+ for(const c of columns)add(header,'th',c);
+ const body=add(table,'tbody');
+ for(const cells of rows){
+  const tr=add(body,'tr');
+  for(const cell of cells){
+   const td=add(tr,'td');
+   if(typeof cell==='object')add(td,'a',cell.text).href=cell.href;
+   else td.textContent=cell;
+  }
+ }
+ return body;
+}
+const h=d.history, f=d.counters, sim=d.simulation;
+const cost=k=>d.ledger.reduce((s,p)=>s+p[k],0);
+const money=n=>n.toFixed(2);
+const link=t=>d.conversations+'#'+t.id+'/'+t.jump+'/'+encodeURIComponent(t.version);
+$('title').textContent=d.scope;$('summary').textContent=d.summary;
+$('chat').href=link(d.trials.find(t=>t.real));
+for(const [name,num,hint] of [
+ ['历史会话复核',h.usable+' / '+h.observed,'可接受 / 已完整跑完'],
+ ['关键错误',h.critical+' 段','仅统计本版历史会话'],
+ ['原问题反例',f.observed+' / 11','合格 '+f.usable+' 组，待测 '+(11-f.observed)+' 组'],
+ ['实际占用','¥ '+money(cost('used')),'含用量暂未返回的预留']
+]){
+ const x=add($('stats'),'div','','card');
+ add(x,'small',name);add(x,'b',num);add(x,'small',hint)
+}
+for(const t of d.trials){
+ const c=add($(t.real?'real':'synthetic'),'a','','card case');c.href=link(t);
+ const line=add(c,'div','','v'),title=add(line,'h3');
+ add(title,'span','#'+t.id,'id');title.append(t.title);
+ add(line,'span',t.grade,'pill'+(t.important?' bad':t.grade==='影响接待'||!t.actual?' warn':''));
+ add(c,'p',t.summary);
+ const end=add(c,'div','','v');
+ add(end,'small',t.turns+' 轮 · '+t.calls+' 次模型请求 · '+t.timers+' 次定时评估');
+ add(end,'span',t.actual?'看第 '+t.jump+' 轮 →':'查看中断 →','jump')
+}
+$('notice').textContent='历史客户原话按原顺序重放，后面的话可能接的是当年的答复。各版共保留 '+d.prior.attempts+' 次尝试，其中 '+d.prior.interruptions+' 次中断。这里展示本版，点击进入可切换旧版。';
+$('test').open=!!f.critical;
+$('ctitle').textContent='同一问题换个条件，是否还处理得当？  '+f.observed+' / 11 组完整复测';
+table('matrix',['维度','可比人数','更好','相当','较差','不可比','结论'],d.matches.map(m=>[m.name,m.comparable,...['更好','相当','较差','不可比'].map(k=>m.counts[k]||0),m.conclusion]));
+for(const [i,m] of d.matches.entries()){
+ const row=add($('comp'),'details');
+ add(row,'summary',m.name+' · 逐客依据');
+ const ul=add(row,'ul');
+ for(const t of d.trials.filter(x=>x.real&&x.actual)){
+  const [label,reason]=d.comparisons[String(t.id)][i];
+  const li=add(ul,'li');
+  add(li,'a','#'+t.id+'　'+label).href=link(t);
+  li.append('　'+reason)
+ }
+}
+const rows=table('lines',['线路与资料','介绍内容','当前价格依据','本版完整介绍实答'],d.products.map(p=>[
+ {text:p.title,href:'线路图文预览.html#'+p.id},p.pictures+' 张图 · '+p.texts+' 段文字',
+ p.retail?p.retail+' 组有条件价格':p.reference?p.reference+' 组参考价':'另行核价',
+ p.shown.length?p.shown.map(n=>'#'+n).join('、'):'尚无完整展示记录']));
+for(const [txt,filter] of [['全部',()=>true],['有条件价',x=>x.retail],['参考价',x=>x.reference],
+ ['另行核价',x=>!x.retail&&!x.reference],['有展示实答',x=>x.shown.length]]){
+ const b=add($('filters'),'button',txt+'　'+d.products.filter(filter).length);
+ b.setAttribute('aria-pressed',txt==='全部');
+ b.onclick=()=>{
+  for(const n of b.parentNode.children)n.setAttribute('aria-pressed',n===b);
+  for(const [i,tr] of [...rows.children].entries())tr.hidden=!filter(d.products[i])
+ }
+}
+$('materials').textContent='已校验 '+d.material.checked+' 份素材和 '+d.price_negative+' 种不适用价格组合。表中“完整介绍”需要本版模型实际执行并提交全套图文。只查过资料、给过建议、程序预览通过均不计。';
+table('ledger',['开发阶段','分项上限','已知费用','含预留占用'],d.ledger.map(p=>[p.stage,money(p.cap),money(p.known),money(p.used)]).concat([['合计（元）',money(cost('cap')),money(cost('known')),money(cost('used'))]]));
+$('reserved').textContent='仍有 '+cost('unknown')+' 次用量不明，计入 '+money(cost('used')-cost('known'))+' 元预留。开发总额 50 元，其中 10 元从后两批改拨。其他开发阶段尚未启动。独立验收 '+d.protected+' 元未动。';
+const qs=v=>v.n?[v.p50,v.p95].map(x=>x.toFixed(1)).join(' / ')+' 秒（'+v.n+' 轮）':'未记录';
+const perf=$('performance');
+add(perf,'p','真实 Flash · '+h.input_turns+' 轮对话，含定时评估共 '+h.calls+' 次模型请求、'+h.tools+' 次工具调用。');
+add(perf,'small','中位数 / P95，首个有效结果 '+qs(h.first)+'，完整处理 '+qs(h.complete)+'。首个结果仅计有展示的轮次，完整处理也含选择等待的轮次。');
+add(perf,'p','本地双会话模拟 · '+sim.minutes+' 分钟，完成 '+sim.completed+' 次接待，未结束 '+sim.unresolved+' 项，未来计划 '+sim.scheduled+' 项。').style.marginTop='12px';
+add(perf,'small','本地模拟模型与 SQLite，进程内存峰值 '+sim.peak_mib+' MiB。独立于上方 Flash 统计，不代表测试服务器性能。');
+$('hash').textContent='候选 '+d.digest.slice(0,12)+'　运行代码 '+d.runtime.slice(0,12)+'　专项检查 '+d.proofs+' 项　反馈映射 '+d.methods.feedback+' 项　案例加载 '+d.methods.examples_checked+' 项';
+</script></body></html>

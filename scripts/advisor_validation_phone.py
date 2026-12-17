@@ -68,7 +68,7 @@ def milestones(row):
     events = []
     if any(r.get('message_id') and r.get('job_id') and r['job_id']==row.get('job_id')
            for r in (row.get('invitation_history') or {}).get('recorded_contact_invitations', [])):
-        events.append('邀请已展示')
+        events.append('系统记为邀联')
     for op in row.get('tool_evidence', []):
         r = op.get('result') or {}
         if r.get('status')!='success':
@@ -222,6 +222,17 @@ def collect(stages):
 
 
 def render(data):
+    # Reserve space before embedded images decode. Otherwise opening a late
+    # turn can slide the reader back to an earlier message.
+    if data.get('photos'):
+        from base64 import b64decode
+        from io import BytesIO
+        from PIL import Image
+        sizes={}
+        for key, url in data['photos'].items():
+            with Image.open(BytesIO(b64decode(url.split(',',1)[1],validate=True))) as im:
+                sizes[key]=im.size
+        data=dict(data,photo_sizes=sizes)
     payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     page=Path(__file__).with_suffix('.html').read_text('utf8')
     require(page.count('__LOCAL_DATA__')==1, 'Bad template marker')
