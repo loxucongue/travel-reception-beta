@@ -10,10 +10,10 @@ from scripts.advisor_validation import WORK, release, runtime, BASELINE
 from scripts.advisor_validation_revision import PAIRS
 
 FILES = ['test_'+s+'.py' for s in (
-    'consultation_delivery','connection_review','communication','communication_contract',
+    'advisor_reply_scope','source_reply','consultation_delivery','connection_review','communication','communication_contract',
     'advisor_dialogue','advisor_execution_receipts','quote_presentation','calendar_arithmetic',
     'operating_dates','advisor_validation_phone','advisor_validation_ledger')]
-PROOF = WORK/'repair-clearance.json'
+PROOF = WORK/'repair-recheck-clearance.json'
 
 
 def fingerprint():
@@ -52,6 +52,16 @@ def validate():
     from scripts import advisor_validation_routes as routes
     from scripts.advisor_binding_review import review
     original = fingerprint()
+    if not PROOF.exists():
+        from scripts.advisor_validation_review import reviews_for
+        prior = read(WORK/'repair-clearance.json')['candidate']
+        initial = reviews_for('repair')
+        require({r['cid'] for r in initial} == {1674,870} and len(initial)==2
+                and all(r['observed'] and r['version']==prior['digest']
+                        and r['runtime']==prior['runtime'] for r in initial)
+                and prior['inputs']==original['inputs']
+                and prior['digest']!=original['digest'] and prior['runtime']!=original['runtime'],
+                'Retain the first two complete reviews and the exact input set before rechecking')
     out=WORK/('clearance-'+original['digest'][:12]+'-'+original['runtime'][:12])
     out.mkdir(exist_ok=True)
     junit=out/'targeted.xml'

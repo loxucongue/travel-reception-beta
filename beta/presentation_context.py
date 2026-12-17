@@ -332,10 +332,13 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         if missing_local_start and result.get('operation')=='local_itinerary':
             # The original calculation stays on the trace. Exposing the agent's
             # own speculative dates as tool evidence creates a false source.
-            return {**{key:result[key] for key in ('operation','calendar_record_id','status') if key in result},
+            return {**{key:result[key] for key in ('operation','calendar_record_id') if key in result},
+                    'status':'insufficient_data','arithmetic_status':'success',
                     'itinerary_status':'missing_arrival_evidence',
-                    'requested_local_days':arguments.get('local_days'),
-                    'scope_of_result':'Math only. There is no supported arrival for day one, so the finish, connections and usable time are unknown. Give the missing check or record the guest’s actual estimate first.'}
+                    'model_proposal_only':{'local_days':arguments.get('local_days')},
+                    'scope_of_result':'The calculator cannot confirm this proposal. No sourced touring start. '
+                                      'For an arrival question, use only the outbound estimate. '
+                                      'Day of month, local duration and return connection are separate.'}
         view=deepcopy(result)
         if presentation_enabled and result.get('calendar_record_id'):
             from beta.source_reply import calendar_text, simplified
@@ -401,9 +404,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             if evidence:
                 view['cost_items_to_explain']=evidence
             view['meaning_for_guest']=(
-                'A personal quote still needs checking. Repeating questions about dates, group size or guide language cannot create a missing rate. Use the sourced gap reply. A desk note is private and establishes no work in progress. '
-                'Help the guest compare one included item and one possible extra if supported. '
-                'Only state what the record covers. No fee or service has been confirmed by this query.')
+                'A personal quote still needs checking. Repeating questions about dates, group size or guide language cannot create a missing rate. '
+                'For a price question alone choose gap_reply when offered. If already covered, answer just the new part. '
+                'For a comparison use only sourced cost items. A desk note establishes no work in progress.')
             if fare_option and presentation_enabled and not prior_display:
                 view['optional_next_step']=fare_option
         return view

@@ -634,6 +634,8 @@ def service_evidence(name, arguments, result, trip, focus):
         evidence['local_start_sources']=anchors
         if not anchors:
             evidence['presentation_gap']=LOCAL_START_GAP
+            if 'local_request' in evidence:
+                evidence['local_request'].pop('calendar_inclusive_only',None)
     if name in ('quote','calculate_dates','check_timing') or (name=='update_trip' and arguments.get('field')=='dates'):
         timing=days_from_consultation(trip.get('dates',{}))
         if timing:
@@ -693,7 +695,11 @@ def connection_evidence():
 def calendar_options(view, service, focus, enabled, *, connection_review=False):
     """Offer the agent a bounded, usable alternative to extrapolating from a day count."""
     if (not enabled or focus.get('progress',{}).get('trigger')!='guest_message'
-            or not view.get('calendar_record_id') or view.get('status')!='success'):
+            or not view.get('calendar_record_id')):
+        return {}
+    if view.get('status')!='success' and not (
+            view.get('status')=='insufficient_data' and view.get('arithmetic_status')=='success'
+            and view.get('operation')=='local_itinerary' and service.get('presentation_gap')):
         return {}
     if view.get('operation')=='transit_estimate':
         # Never suggest the local-service action with an outbound record. An

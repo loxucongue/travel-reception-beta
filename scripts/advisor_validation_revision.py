@@ -9,6 +9,7 @@ from scripts.tibet_advisor_20261216 import proof
 
 METHODS = ROOT/'seed/advisor-consult-20261217.json'
 REPAIR = ROOT/'seed/advisor-repair-20261217.json'
+RECHECK = ROOT/'seed/advisor-recheck-20261217.json'
 FIXTURES = ROOT/'seed/advisor-checkpoints-20261217.json'
 # Day meanings, desk status, conditional prices and refusals have both
 # affirmative and contrary circumstances. Never replace real tapes with these.
@@ -101,7 +102,16 @@ def prepare(stage, snap, rows):
     extra = [Path(__file__),METHODS,FIXTURES]
     if stage in ('repair','sales','full'):
         cfg = repair_config(cfg)
-        extra.append(REPAIR)
+        extra.extend((REPAIR, RECHECK))
+        cfg['name']='顧問演練 · 接續當前問題 · 12 月 17 日'
+        # Replace the coaching text. Do not repeat the previous version or
+        # edit the release facts, permissions or the update_trip contract.
+        for name, text in read(RECHECK).items():
+            method=cfg['scoped_methods'][name]
+            before=read(REPAIR)[name]
+            require(method['instructions'].startswith(before), 'Review earlier method edit')
+            method['instructions']=text+method['instructions'][len(before):]
+            method['evidence'].insert(0, proof(RECHECK,name))
     if stage=='repair':
         extra.append(Path(__file__).with_name('advisor_response_check.py'))
     compiled = compile_catalog_release(cfg, snap['catalog'], trial=True)

@@ -190,7 +190,8 @@ def test_missing_arrival_has_action_without_hypothetical_dates(context):
     span=dict(start='2027-01-07',local_days=5)
     raw=execute(context,'calculate_dates',span,'math')
     view=model_tool_result('calculate_dates',span,raw,missing_local_start=True)
-    assert view['itinerary_status']=='missing_arrival_evidence' and view['requested_local_days']==5
+    assert view['itinerary_status']=='missing_arrival_evidence' and view['status']=='insufficient_data'
+    assert view['model_proposal_only']=={'local_days':5} and 'requested_local_days' not in view
     assert '2027-01-' not in str(view) and 'presentation_arguments' not in view
     assert raw['end']=='2027-01-11' and 'presentation_arguments' in model_tool_result('calculate_dates',span,raw)
     action=calendar_options(view,{'presentation_gap':'missing'},dict(progress=dict(trigger='guest_message')),True)

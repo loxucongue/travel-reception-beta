@@ -26,6 +26,7 @@ def prior_closings(history):
 def exchange_evidence(data, methods):
     """Keep a short, sourced recap rather than another product presentation."""
     previous = data.pop('_prior_closings', [])
+    displayed = data.pop('_previous_outbound_display', None)
     focus = data.get('conversation_focus', {})
     guest = focus.get('current_guest', {})
     progress = focus.get('progress', {})
@@ -64,6 +65,10 @@ def exchange_evidence(data, methods):
                      'A train number gives neither. Arrival is not a day of touring. '
                      'Without a guest-confirmed local start, leave the finish open. '
                      'Calendar space alone cannot verify either connection.')}
+        if displayed:
+            focus['transport_and_stay']['last_outbound_display'] = displayed
+    elif displayed:
+        focus['previous_outbound_display'] = displayed
     if not exchange:
         return
     # Use the exact current message. It includes both answered and newly
@@ -80,6 +85,17 @@ def exchange_evidence(data, methods):
         exchange['optional_example_only'] = hint
 
 
+def actual_checks(help_status):
+    # A price lookup, a note or a queued request cannot acknowledge
+    # *starting* a check. Show affirmative receipts, including empty scope.
+    return {'checking_now': [
+                {'task_id': t['task_id'], 'topic': t['topic']}
+                for t in help_status.get('unfinished_help', [])
+                if t.get('status') == 'checking' and t.get('task_id') and t.get('topic')],
+            'scope': 'Only these exact topics have a checking receipt. A missing fare says '
+                     'what needs a separate quote. It creates no request or work progress.'}
+
+
 def finished_intro(data, product_id):
     """Only omit the automatic how-to for a completed, still current display."""
     focus = data.get('conversation_focus', {})
@@ -87,3 +103,78 @@ def finished_intro(data, product_id):
                 and not data.get('reference_plans')
                 and not data.get('method_entity_ids')
                 and not data.get('current_turn_actions'))
+
+
+def last_displayed_estimate(db, session, snapshot, history):
+    """Link a short answer to the immediately preceding outward estimate.
+
+    Use only the assistant's committed, same-session receipt, never an
+    abandoned calculation. This is evidence of our question, not confirmation
+    of a journey. No re-use of the earlier tool-call ID for execution.
+    """
+    if (len(history) < 2 or history[-1].payload.get('role')!='user'
+            or 'calculate_dates' not in snapshot['config']['tools']):
+        return
+    previous=history[-2]
+    message=previous.payload
+    receipt=message.get('source_receipt') or {}
+    key=receipt.get('calendar_source_id')
+    if (message.get('role')!='assistant' or message.get('actor')=='advisor'
+            or previous.owner!=session.id or message.get('release_id')!=session.payload['release_id']
+            or receipt.get('release_digest')!=snapshot['digest']
+            or receipt.get('estimate_only') is not True or not key):
+        return
+    from beta.db import Record
+    source=db.get(Record,key)
+    if (not source or source.kind!='tool' or source.owner!=session.id
+            or source.payload.get('name')!='calculate_dates'
+            or source.payload.get('release_digest')!=snapshot['digest']
+            or not receipt.get('source_revision')
+            or source.payload.get('calendar_binding',{}).get('source_revision')!=receipt['source_revision']):
+        return
+    calc=source.payload.get('result',{})
+    keys=('assumed_departure','assumed_hours','earliest_local_date','latest_local_date')
+    if (calc.get('status')!='success' or calc.get('operation')!='transit_estimate'
+            or not all(calc.get(k) is not None for k in keys)):
+        return
+    return dict(message_id=previous.id, **{k:calc[k] for k in keys},
+                scope='What I just showed for the outward trip, under those assumptions only. '
+                      'Read the reply as a whole: is this about a date or a change in length? '
+                      'Recalculate for a new premise. No local stay or return was calculated.')
+
+
+def remove_incidental_routes(data):
+    """Do not nominate inspected-only alternatives on an active stay.
+
+    Keep the complete search archive, all real current reads, displayed,
+    selected, compared and discussed routes and non-route lookup references.
+    This is a view of old, already evicted reads, never a filter on search.
+    """
+    focus=data.get('conversation_focus', {})
+    discussed=data.pop('_discussed_route_ids', [])
+    if ('transport_and_stay' not in focus or data.get('reference_plans')
+            or focus.get('progress',{}).get('trigger')!='guest_message'):
+        return
+    view=data.get('current_product_evidence', {})
+    if view.get('omitted'):
+        return
+    keep={p['id'] for p in view.get('products', []) if p.get('kind')=='route'}
+    keep.update(discussed)
+    keep.update(focus.get('current_guest',{}).get('delivery',{}).get('shown_by_product',{}))
+    if not keep:
+        return
+    evidence=data.get('retrieved_evidence',{})
+    if not view.get('release_digest') or evidence.get('release_digest')!=view.get('release_digest'):
+        return
+    for entry in evidence.get('omitted_reload_if_needed',[]):
+        if entry.get('tool')!='read_catalog' or entry.get('requested_now') or not entry.get('source_call_id'):
+            continue
+        index=entry.get('previously_read_objects',[])
+        stale={item['id'] for item in index if item.get('kind')=='route' and item.get('id') not in keep}
+        if stale:
+            entry['previously_read_objects']=[item for item in index if item.get('id') not in stale]
+            args=entry.get('arguments',{})
+            if args.get('ids'):
+                entry['arguments']={**args,'ids':[k for k in args['ids'] if k not in stale]}
+            entry['other_lookup_only_routes']=len(stale)
+            entry['directory_incomplete']=True

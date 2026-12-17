@@ -246,6 +246,8 @@ def model_input(snapshot, mode, runtime_context):
     from beta.advisor_dialogue import past_lookup_index
     from beta.operating_dates import documented_windows
     past_lookup_index(data)
+    from beta.consultation_delivery import remove_incidental_routes
+    remove_incidental_routes(data)
     focus=data.pop('conversation_focus',None)
     if focus:
         calendars = {item['id']: periods for item in data.get('current_product_evidence', {}).get('products', [])
@@ -424,9 +426,17 @@ async def reception(sessions, job_id, provider_factory=Provider):
         dates_before=deepcopy(trip.payload.get('dates', {}))
         runtime_context.update(introduction_context(db,session.id))
         runtime_context.update(invitation_context(db,session.id))
-        if config.get('consultation_closing') and not runtime_context.get('recorded_contact_invitations'):
-            from beta.consultation_delivery import prior_closings
-            runtime_context['_prior_closings']=prior_closings(history)
+        if config.get('consultation_closing'):
+            from beta.consultation_delivery import prior_closings, last_displayed_estimate
+            if not runtime_context.get('recorded_contact_invitations'):
+                runtime_context['_prior_closings']=prior_closings(history)
+            runtime_context['_discussed_route_ids']=sorted({rid for m in history
+                if m.payload.get('role')=='assistant' and m.payload.get('release_id')==session.payload['release_id']
+                for rid in m.payload.get('discussed_route_ids',[])})
+            if not can_wait and not advisor_followup:
+                estimate=last_displayed_estimate(db,session,prompt_snapshot,history)
+                if estimate:
+                    runtime_context['_previous_outbound_display']=estimate
         runtime_context['_invitation_permission']=invitation_permission(db,session,config,job_id)
         if not can_wait:
             runtime_context['_display_receipts'] = visible_product_receipts(db, session)
@@ -679,6 +689,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                         inspected_packages.add(action['ids'][0])
                             if call['name']=='quote' and result.get('quote_kind')=='unpriced':
                                 from beta.presentation_context import manual_fare_option
+                                if config.get('consultation_closing'):
+                                    from beta.consultation_delivery import actual_checks
+                                    service['verification_receipts'] = actual_checks(work_context(db, session))
                                 fare_option=manual_fare_option(result,config,session.payload,
                                     timed=can_wait or advisor_followup or bool(invitation_permission(db,session,config,job_id)),
                                     invited=bool(runtime_context.get('recorded_contact_invitations')))
