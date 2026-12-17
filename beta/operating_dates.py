@@ -115,3 +115,48 @@ def check_operating_date(facts, departure):
         'departure':day.isoformat(),'matches':matches,'unknown':unknown,'checked':checked,
         'evidence':evidence,'price_confirmed':False,'inventory_confirmed':False,
         'interpretation':'Inclusive product-specific calendar checks, not general public holidays. Matches and unknown fields may coexist. No match means only that the checked restrictions did not match; it does not establish a normal price, sale, stock or booking. quote is required for price eligibility. All source records are retained; conflicting records need clarification.'}
+
+
+def documented_windows(facts):
+    """Render seasonal fragments in their documented calendar years only.
+
+    This is a view of permitted facts, not a check on a specific departure.
+    Preserve each fact, including its qualifiers, and never extend a calendar
+    across an undocumented New Year. Malformed records stay available for review.
+    """
+    rows = []
+    for f in facts:
+        if f.get('key') != 'operating_conditions' or not f.get('id'):
+            continue
+        term = f.get('value')
+        c = term.get('documented_conditions') if isinstance(term, dict) else None
+        years = c.get('years') if isinstance(c, dict) else None
+        if (not isinstance(years, list) or not 1 <= len(years) <= 10
+                or any(type(y) is not int or not 1 <= y <= 9999 for y in years)):
+            continue
+        item = dict(fact_id=f['id'], years_only=years)
+        try:
+            for key in ('unavailable_ranges', 'holiday_ranges'):
+                segments = c.get(key, [])
+                if not isinstance(segments, list):
+                    raise ValueError
+                intervals = []
+                for y in dict.fromkeys(years):
+                    for pair in segments:
+                        if not isinstance(pair,list) or len(pair)!=2:
+                            raise ValueError
+                        first, last = (date(y, *_month_day(val)) for val in pair)
+                        if first <= last:
+                            intervals.append([first.isoformat(),last.isoformat()])
+                        else:
+                            intervals.extend([[date(y,1,1).isoformat(),last.isoformat()],
+                                              [first.isoformat(),date(y,12,31).isoformat()]])
+                if intervals:
+                    item[key] = intervals
+        except (ValueError, TypeError):
+            continue
+        rows.append(item)
+    if rows:
+        return {'records':rows, 'other_years':'unknown', 'recurrence_verified':False,
+                'use':'Apply only within each original fact and all its conditions. '
+                      'These are dated calendar limits, not proof of departures, fares or inventory.'}

@@ -291,6 +291,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             project_age_bounds(item)
             if item.get('kind') != 'route':
                 continue
+            from beta.operating_dates import documented_windows
+            if windows := documented_windows(item.get('facts', [])):
+                item['calendar_limits'] = windows
             add_charge_coverage(item,presentation_enabled)
             charge_options(item,snapshot,mode,item.get("id"))
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
@@ -346,6 +349,9 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             'not_verified': ['transport timetable', 'arrival home', 'leave needed', 'connection feasibility']}}
     if name == 'quote' and ('financial_terms' in result or result.get('quote_kind')=='unpriced'):
         view = deepcopy(result)
+        from beta.operating_dates import documented_windows
+        if windows := documented_windows(result.get('operating_conditions') or []):
+            view['calendar_limits'] = windows
         # Missing price bands can short-circuit before fee evidence is loaded.
         if 'financial_terms' in result:
             add_charge_coverage(view,presentation_enabled)

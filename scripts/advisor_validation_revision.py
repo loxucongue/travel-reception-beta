@@ -36,7 +36,8 @@ def revise(draft, patch, source=METHODS):
         else:
             method['instructions'] = patch[ptr]
         method['evidence'] = [proof(source,ptr),*method['evidence']]
-    config['skills']['pricing']['instructions'] = patch['pricing']
+    for skill in ('pricing', 'reengagement'):
+        config['skills'][skill]['instructions'] = patch[skill]
     sample, = [x for x in config['advisor_examples'] if x['mode']=='sales' and x['occasion']=='quoted'
                and not x.get('market') and not x.get('product_ids')]
     for field, ptr in [('service_line','quoted_service'),('help','quoted_help'),('contrast','quoted_contrast')]:

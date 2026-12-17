@@ -866,7 +866,7 @@ def guest_focus(data, config, mode):
             'pending = note only, needs_review = request changed, claimed = assigned only. '
             'Only a matching task ID with checking has evidence of work in progress. '
             'For a status question use present kind=work_status with that task ID. '
-            'No message or task here proves external contact or a colleague response.')
+            'Keep any promise in first person and use the actual receipt for its status.')
     if data.get('closed_help'):
         progress['closed_scope']='Desk closure only. No public terms or confirmation of guest delivery follow from closure.'
     if data.get('conversation_focus', {}).get('progress', {}).get('trigger') == 'scheduled_review':

@@ -456,3 +456,35 @@ def focus_continuation(data, product_id):
                 old.pop('result', None)
                 old['scope'] = 'See recorded_introductions for the actual display.'
     return True
+
+
+def past_lookup_index(data):
+    """Drop obsolete query hypotheses from the wire, preserving ways back.
+
+    All selection and policy checks have already run. Source IDs, inspected
+    topics and gap indicators let the agent reopen the detailed record.
+    The full evidence with the original query stays in the execution log.
+    """
+    ev = data.get('retrieved_evidence') or {}
+    prior = ev.get('omitted_reload_if_needed') or []
+    if not prior:
+        return
+    projected = []
+    for row in prior:
+        tool = row.get('tool')
+        if (tool not in ('read_catalog', 'search_catalog', 'quote', 'compare_options')
+                or row.get('requested_now') or not row.get('source_call_id')):
+            projected.append(row)
+            continue
+        args = row.get('arguments') or {}
+        entry = {k:row[k] for k in ('tool','source_call_id','prior_catalogue_gap','directory_incomplete') if k in row}
+        entry['arguments'] = {k:args[k] for k in ('ids','product_id','destination_ids','kinds','dimensions') if k in args}
+        if row.get('previously_read_objects'):
+            entry['previously_read_objects'] = [
+                {k:item[k] for k in ('id','kind','names','available_dimensions','materials') if k in item}
+                for item in row['previously_read_objects']]
+        projected.append(entry)
+    ev['omitted_reload_if_needed'] = projected
+    ev['omitted_scope'] = ('Earlier lookups only. Reopen IDs with read_catalog or search again. '
+                           'For a price use quote with current guest conditions. A lookup cannot '
+                           'supply a guest need, current facts or evidence of delivery.')

@@ -107,3 +107,44 @@ def test_public_required_args_precede_optional_variants_without_defaults():
     schema = schemas(['update_trip'])[0]['function']['parameters']
     assert list(schema['properties'])[:4] == schema['required'] == ['field','state','source_id','quote']
     assert 'default' not in schema['properties']['state']
+
+
+def calendar(years):
+    return {'id':'dated-limits','key':'operating_conditions',
+            'value':{'documented_conditions':dict(years=years,
+                unavailable_ranges=[['03-11','04-30']], holiday_ranges=[['12-27','01-04']])}}
+
+
+def test_calendar_source_is_not_recurring_and_cross_year_does_not_authorize_january_of_next_year():
+    from beta.operating_dates import documented_windows
+    facts=[calendar([2027])]
+    old=deepcopy(facts)
+    periods=documented_windows(facts)
+    record,=periods['records']
+    assert facts == old and record['fact_id']==facts[0]['id']
+    assert record['unavailable_ranges']==[['2027-03-11','2027-04-30']]
+    assert record['holiday_ranges']==[['2027-01-01','2027-01-04'],['2027-12-27','2027-12-31']]
+    assert periods['recurrence_verified'] is False and periods['other_years']=='unknown'
+    assert documented_windows([calendar([]),calendar([True]),calendar(['2027'])]) is None
+    bad=calendar([2027])
+    bad['value']['documented_conditions']['holiday_ranges']=[['02-29','03-04']]
+    assert documented_windows([bad]) is None
+    quote = dict(status='success',financial_terms=[],operating_conditions=facts)
+    assert model_tool_result('quote',{},quote)['calendar_limits']==periods
+    assert 'calendar_limits' not in quote
+
+
+def test_historical_lookup_hypotheses_are_absent_from_reply_prompt_but_source_is_reopenable():
+    from beta.advisor_dialogue import past_lookup_index
+    old = {'tool':'quote','arguments':{'product_id':'p','party_size':6,'departure':'2028-10-08'},
+           'source_call_id':'earlier','prior_catalogue_gap':'no_applicable_rate_for_previous_query'}
+    new = dict(old, requested_now=True)
+    prior = {'tool':'read_catalog','arguments':{'ids':['p']},'source_call_id':'read',
+             'previously_read_objects':[{'id':'p','available_dimensions':['terms'],'reload':{'guess':'obsolete'}}]}
+    view = dict(retrieved_evidence=dict(omitted_reload_if_needed=[old, new, prior]))
+    past_lookup_index(view)
+    projected, raw, index = view['retrieved_evidence']['omitted_reload_if_needed']
+    assert projected['arguments']=={'product_id':'p'} and projected['prior_catalogue_gap']==old['prior_catalogue_gap']
+    assert projected['source_call_id']=='earlier'
+    assert raw==new and 'departure' in raw['arguments'] and 'departure' in old['arguments']
+    assert index['previously_read_objects']==[{'id':'p','available_dimensions':['terms']}]
