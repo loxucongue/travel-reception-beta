@@ -267,7 +267,18 @@ def manual_fare_option(result, config, payload, *, timed, invited):
                     'If any apply, keep helping here. No estimate, booking, contact or delivery has been made.'}
 
 
+def concern_evidence(claim):
+    """A topic is a pointer, not a guest-authored version of the model's note."""
+    # The arbitrary note may even contain calculations from an earlier plan.
+    # Keep it in the execution log. The planner receives the verified excerpt
+    # and the question status, regardless of the note's serialization.
+    return {k: claim[k] for k in ('state', 'evidence', 'updated_event_revision') if k in claim}
+
+
 def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None, missing_local_start=False):
+    if (name == 'update_trip' and result.get('status') == 'success'
+            and arguments.get('field') == 'concerns' and isinstance(result.get('claim'), dict)):
+        return {**result, 'claim': concern_evidence(result['claim'])}
     if name=='update_communication' and result.get('status')=='success':
         field=arguments.get('field')
         value=result.get('claim',{}).get('value')

@@ -58,6 +58,16 @@ def suggested_connection(trip, departure):
         return _public_pair(pair)
 
 
+def connection_questions(trip):
+    """Rebuild possible ordering problems even if a question was already sent.
+
+    Only the guest can resolve how two legs relate. A receipt that we asked
+    about them is useful for avoiding repetition, never proof of a change.
+    """
+    days = {e['day'] for e in _dated_events(trip) if e['meaning'] == 'departure'}
+    return [pair for day in sorted(days) if (pair := suggested_connection(trip, day))]
+
+
 def connection_preview(old, start, en, hans):
     if en:
         return (f'You mentioned arriving on {old}. If that comes before the {start} departure, '

@@ -197,6 +197,51 @@ def test_a_model_authored_explanation_does_not_become_the_guests_voice():
     assert 'GUESSED_OBJECTION' not in text and 'ORIGINAL' in text and 'who' in text and ctx==before
 
 
+@pytest.mark.parametrize("note", ['{"question":"OBSOLETE_CALCULATION"}',
+                                  {"question":"OBSOLETE_CALCULATION"}, "OBSOLETE_CALCULATION"])
+def test_question_log_is_not_a_second_source_of_trip_dates(note):
+    from beta.presentation_context import model_tool_result
+    ctx = situation()
+    claim = dict(state="known", value=note, evidence=[
+        dict(source_kind="customer_event", source_id="a", quote="GUEST_QUESTION")])
+    ctx["trip"]["concerns"] = {"visa":claim}
+    before = deepcopy(ctx)
+    view = model_tool_result("update_trip", {"field":"concerns"},
+                             {"status":"success", "claim":claim, "answer_to_if_addressed":"visa"})
+    assert view["answer_to_if_addressed"] == "visa" and "value" not in view["claim"]
+    for text in (system_text(sample(), "sales", ctx), json.dumps(view)):
+        assert "OBSOLETE_CALCULATION" not in text and "GUEST_QUESTION" in text
+    assert ctx == before
+
+
+def test_proposed_connection_survives_acknowledgement_until_dates_change():
+    from beta.advisor_context import prepare_advisor_context
+    snap = sample()
+    snap["config"]["connection_review"] = True
+    ctx = situation()
+
+    def event(day, meaning, revision):
+        return dict(state="known", updated_event_revision=revision,
+                    value=dict(meaning=meaning, relation="approximate",
+                               alternatives=[dict(year=2028, month=2, day=day)]),
+                    evidence=[dict(source_kind="customer_event", source_id=str(revision), quote=f"Feb {day}")])
+
+    ctx["trip"]["dates"] = {"arrival": event(9, "arrival", 2), "rail": event(7, "departure", 5)}
+
+    def projection():
+        return prepare_advisor_context(snap, "sales", ctx)["timing_scope"]
+
+    review = projection()["connection_review"]
+    pair, = review["pairs"]
+    assert pair["previous_arrival"]["date"] == "2028-02-09"
+    assert pair["possible_departure"]["date"] == "2028-02-07"
+    ctx["conversation_focus"]["progress"]["asked_connections"] = [pair]
+    assert projection()["connection_review"] == review
+    ctx["trip"]["dates"]["arrival"] = event(6, "arrival", 7)
+    assert "connection_review" not in projection()
+    assert "timing_scope" not in ctx
+
+
 def test_no_partial_qualification_or_replacement_when_missing_dependencies():
     view={'products':[{'id':'r','reload':{'tool':'read_catalog'},'facts':[
         {'id':'limit','key':'service_scope','qualifying_fact_ids':['bad']}]}]}

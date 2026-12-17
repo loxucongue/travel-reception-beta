@@ -1100,6 +1100,16 @@ def prepare_advisor_context(snapshot, mode, context):
             'events': dated,
             'claim_sources': timing_sources(data['trip']),
             'use': 'Use current event meaning and original words. Topic names are update keys which may predate corrections. No duration record means no saved trip length. A date window applies to one event. Check the same event with check_timing. Calendar math cannot verify transfers, onward departure or arrival home.'}
+        if snapshot.get('config', {}).get('connection_review'):
+            from beta.connection_review import connection_questions
+            pending = connection_questions(data['trip'])
+            if pending:
+                data['timing_scope']['connection_review'] = {
+                    'pairs': pending,
+                    'scope': 'If these are connecting legs in that order, they cannot both hold. '
+                             'A previous question does not resolve the order. Keep alternatives separate. '
+                             'For a recap, omit unsettled legs or explain the open point once. '
+                             'A source excerpt may include other, replaced dates. Only use it for the listed event.'}
     # An invitation receipt proves an action, not the factual claims in the
     # surrounding free-form reply. Keep that reply in conversation history and
     # read_history; do not duplicate it in the system-level state projection.
@@ -1109,14 +1119,10 @@ def prepare_advisor_context(snapshot, mode, context):
         receipt['content_location'] = 'Original assistant message in conversation history; use read_history when outside the visible window.'
     if data.get('conversation_focus'):
         data['conversation_focus']['current_guest']=guest_focus(data,snapshot['config'],mode)
-        # A model-authored gloss often contains advice the guest never gave.
-        # Keep the source and the operational topic without repeating that gloss
-        # as known customer speech. Persistent notes and work records are intact.
-        for claim in data.get('trip', {}).get('concerns', {}).values():
-            if (isinstance(claim, dict) and isinstance(claim.get('value'), dict)
-                    and any(e.get('source_kind') == 'customer_event' and e.get('quote')
-                            for e in claim.get('evidence', []))):
-                claim['value'].pop('concern', None)
+    if data.get('trip', {}).get('concerns'):
+        from beta.presentation_context import concern_evidence
+        trip = data['trip']
+        trip['concerns'] = {key: concern_evidence(claim) for key, claim in trip['concerns'].items()}
     discussion = data.pop('last_text_discussion', {})
     prepared = advisor_context(snapshot, mode, context)
     if data.get('conversation_focus'):
