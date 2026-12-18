@@ -162,8 +162,16 @@ class CatalogService:
         self.catalog = Catalog.model_validate(catalog)
         self.today = today or business_date()
         self.entities = {e['id']: e for e in customer_catalog(self.catalog, self.today, mode)}
-        from beta.scoped_rules import rule_selector
+        from beta.scoped_rules import rule_selector, denied_by_selector
         select_rules=rule_selector([r.model_dump(mode='json') for r in self.catalog.rules])
+        # Match supplier and destination on the original, before public projection.
+        # An approved route is not permission to read every linked day.
+        self._restricted_days = set()
+        if any(r.kind=='permission' and r.key=='tool:read_catalog' and r.value is False
+               for r in self.catalog.rules):
+            self._restricted_days = {
+                e.id for e in self.catalog.entities if e.kind=='module' and e.id in self.entities
+                and denied_by_selector(select_rules,'read_catalog',[e.model_dump(mode='json')],mode)}
         for entity in self.entities.values():
             entity['applicable_rules']=select_rules(entity,mode)
 
@@ -350,7 +358,7 @@ class CatalogService:
         original=next(e for e in self.catalog.entities if e.id==id)
         days=[]
         for day,module_id in enumerate(original.module_ids,1):
-            module=self.entities.get(module_id)
+            module=None if module_id in self._restricted_days else self.entities.get(module_id)
             facts=grouped_facts(module) if module else {}
             activities=[itinerary_fact_view(f) for f in facts.get('activities',[])]
             labels=[itinerary_fact_view(f) for f in facts.get('activity_labels',[])]
@@ -383,6 +391,8 @@ class CatalogService:
         identities={}
         for id,schedule in schedules.items():
             for day in schedule.get('days',[]):
+                if day['module_id'] in self._restricted_days:
+                    continue
                 linked=set(self.entities[id]['experience_ids']) | set(self.entities.get(day['module_id'],{}).get('experience_ids',[]))
                 aliases={}
                 for experience_id in sorted(linked):

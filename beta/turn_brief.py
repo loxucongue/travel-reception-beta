@@ -48,14 +48,23 @@ INTRO_FIELDS = frozenset(('ids', 'display_language', 'chinese_script', 'introduc
 PLAN_ACTIONS = frozenset(('revise_plan', 'check_plan', 'check_timing'))
 
 
+def _requested_skill(context, name):
+    reads = context.get('retrieved_evidence', {}).get('sources', [])
+    return any(e.get('tool') == 'load_skill' and e.get('requested_now')
+               and e.get('arguments', {}).get('name') == name
+               and e.get('result', {}).get('status') == 'success' for e in reads)
+
+
+def contact_on_request(config, context):
+    return (guided(config) and 'load_skill' in config['tools']
+            and 'contact' in config.get('skills', {}) and not _requested_skill(context, 'contact'))
+
+
 def _can_expand_plan(config, context):
     if ('load_skill' not in config['tools'] or 'planning' not in config['skills']
             or context.get('reference_plans') or context.get('human_control')):
         return True
-    reads = context.get('retrieved_evidence', {}).get('sources', [])
-    return any(e.get('tool') == 'load_skill' and e.get('requested_now')
-               and e.get('arguments', {}).get('name') == 'planning'
-               and e.get('result', {}).get('status') == 'success' for e in reads)
+    return _requested_skill(context, 'planning')
 
 
 def comparison_choice(result):
@@ -74,6 +83,10 @@ def tool_menu(contracts, config, context, *, comparison=None):
     expand = _can_expand_plan(config, context)
     names = {item['function']['name'] for item in contracts}
     hidden = sorted(names & PLAN_ACTIONS) if not expand and 'load_skill' in names else []
+    # Load the contact method deliberately, only if the existing permission
+    # projection actually offers an invitation. Nothing here authorizes it.
+    open_on_request = ('load_skill' in names and contact_on_request(config, context)
+                       and any('invitation' in t['function']['parameters']['properties'] for t in contracts))
     out = []
     for item in contracts:
         name = item['function']['name']
@@ -85,6 +98,11 @@ def tool_menu(contracts, config, context, *, comparison=None):
         props = schema['properties']
         if name == 'load_skill' and hidden:
             fn['description'] += ' Load planning to open these tools now: ' + ', '.join(hidden) + '.'
+        if name == 'load_skill' and open_on_request:
+            fn['description'] += (
+                ' When the guest has a concrete next step that another channel would simplify, '
+                'load contact to consider a voluntary exchange and see the available invitation IDs. '
+                'For a reply to your question alone, continue here.')
         if name == 'present' and 'introduction' in props['kind']['enum']:
             if not context.get('human_control') and 'display_language' in props:
                 intro = {k: v for k, v in props.items() if k in INTRO_FIELDS}
@@ -111,8 +129,16 @@ def tool_menu(contracts, config, context, *, comparison=None):
             topics = tag.get('items',{}).get('enum',[])
             if 'channel' in topics:
                 topics.remove('channel')
-                tag['description'] += (' A channel invitation supplies and records its own question. '
-                                       'Give only the helpful offer in your text when using it.')
+                if not open_on_request:
+                    tag['description'] += (' A channel invitation supplies and records its own question. '
+                                           'Give only the helpful offer in your text when using it.')
+            if open_on_request:
+                props.pop('invitation')
+                if name == 'consult_guest':
+                    fn['description'] = (
+                        'Answer or offer useful help here in this chat. Record any future promise in commitment. '
+                        'Use present for verified fields and prices. For a channel exchange first load contact.')
+                    props['customer_message']['description'] = 'A natural answer to the latest message in this chat.'
         if name == 'present' and comparison:
             # The executor cannot attach arbitrary sentences to headcount
             # comparisons. Offer the valid path on the very next call.
@@ -137,6 +163,11 @@ def decode_action(name, raw, offered):
             correction=('Use load_skill with name=planning and check the newly available tools.'
                         if name in PLAN_ACTIONS and any(t['function']['name']=='load_skill' for t in offered)
                         else 'No action taken. Select an available tool.'))
+    if (name in ('present','consult_guest') and isinstance(raw,dict) and raw.get('invitation')
+            and 'invitation' not in fn['parameters']['properties']):
+        return name, None, dict(status='not_applicable', reason='invitation_not_offered',
+            state_changed=False, displayed=False, retryable=True,
+            correction='Nothing shown. Continue in this chat. Only a permitted contact skill can open invitation options.')
     if name == 'show_introduction':
         schema = fn['parameters']
         if (not isinstance(raw,dict) or not set(raw) <= schema['properties'].keys()

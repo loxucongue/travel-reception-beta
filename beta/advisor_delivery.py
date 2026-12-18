@@ -474,7 +474,8 @@ def advise(snapshot,mode,runtime,data,focus):
     permission=runtime.get('_invitation_permission') or contact.get('blocked')
     available=contact_choices(cfg,mode,data,permission)
     if available:
-        place['contact_choices']=available
+        from beta.turn_brief import contact_on_request
+        place['contact_choices']=({'load_skill':'contact'} if contact_on_request(cfg,runtime) else available)
     if cfg.get('entry_points') and focus and focus.get('progress',{}).get('trigger')=='guest_message':
         from beta.reception_entry import service_brief
         service_brief(snapshot,mode,data,focus)

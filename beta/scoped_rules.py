@@ -30,9 +30,13 @@ def resolve_rules(raw, entity=None, mode=None, *, include_internal=False):
     return rule_selector(raw)(entity,mode,include_internal=include_internal)
 
 
+def denied_by_selector(select, name, entities, mode):
+    """Use the same global and object policy for direct and nested lookups."""
+    return any(r['kind']=='permission' and r['key']=='tool:'+name and r['value'] is False
+               for entity in (None, *entities) for r in select(entity,mode,include_internal=True))
+
+
 def permission_denied(snapshot, name, ids=(), mode=None):
     raw=snapshot.get('rules',[])
     entities={e['id']:e for e in snapshot['catalog']['entities']}
-    contexts=[None]+[entities[id] for id in ids if id in entities]
-    return any(r['kind']=='permission' and r['key']=='tool:'+name and r['value'] is False
-               for entity in contexts for r in resolve_rules(raw,entity,mode,include_internal=True))
+    return denied_by_selector(rule_selector(raw), name, [entities[id] for id in ids if id in entities], mode)

@@ -171,3 +171,54 @@ def test_verified_nights_remain_distinct_from_tour_days():
     assert ref['documented_night_count']==3
     assert ref['different_label_from_previous_night_on_days']==[2,3]
     assert [n[2] for n in product['overnight_sequence']['night_labels']]==['A','B','A']
+
+
+def test_contact_is_a_deliberate_current_turn_choice_without_expanding_permission(env):
+    sessions,_=env
+    snap=snapshot()
+    cfg=snap['config']
+    with sessions() as db:
+        db.get(Record,'r').payload=snap
+        db.commit()
+
+    def fields(tools):
+        return {t['function']['name']:t['function']['parameters']['properties']
+                for t in tools if t['function']['name'] in ('present','consult_guest')}
+
+    def choices(ctx):
+        contracted=visible_contracts(release_tool_contracts(snap),cfg,'sales',ctx)
+        return fields(turn_brief.tool_menu(contracted,cfg,ctx))
+
+    read=dict(tool='load_skill',requested_now=True,arguments={'name':'contact'},result={'status':'success'})
+    def context(source):
+        return {'retrieved_evidence':{'sources':[source],'release_digest':snap['digest']}}
+
+    for src in (dict(read,requested_now=False),dict(read,result={'status':'not_applicable'}),
+                dict(read,arguments={'name':'planning'})):
+        assert all('invitation' not in spec for spec in choices(context(src)).values())
+    invited={**context(read),'recorded_contact_invitations':[{'message_id':'previous'}]}
+    assert all('invitation' not in spec for spec in choices(invited).values())
+
+    calls=[]
+    class Advisor:
+        def __init__(self,_): pass
+        async def stream(self,system,messages,tools,*args,**kwargs):
+            calls.append(fields(tools))
+            if len(calls)==1:
+                yield dict(type='tool',name='consult_guest',id='premature',
+                           arguments=json.dumps(dict(invitation='line',display_language='en',
+                                                     customer_message='Not approved.')))
+                yield dict(type='tool',name='load_skill',id='intent',arguments='{"name":"contact"}')
+            else:
+                yield dict(type='tool',name='consult_guest',id='propose',
+                           arguments=json.dumps(dict(invitation='line',display_language='en',
+                                                     customer_message='I can send the itinerary.')))
+    asyncio.run(reception(sessions,'j',Advisor))
+    assert len(calls)==2
+    assert set(calls[0])==set(calls[1])=={'present','consult_guest'}
+    assert all('invitation' not in spec for spec in calls[0].values())
+    assert all(spec['invitation']['enum']==['line'] for spec in calls[1].values())
+    with sessions() as db:
+        assert any(t.payload['result'].get('reason')=='invitation_not_offered' for t in records(db,'tool'))
+        assert len(records(db,'contact_invitation'))==1
+        assert [m.payload['content'] for m in messages(db)]==['I can send the itinerary.\nEnglish LINE?']

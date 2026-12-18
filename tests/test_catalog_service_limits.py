@@ -94,3 +94,43 @@ def test_hidden_boundaries_stay_out_of_public_views(change):
     views=[svc.search('', ['route'], [], {}, {}),svc.read(['r'],['included']),
            svc.compare(['r','other'],['duration_days']),svc.quote('r',None,None,None,None)]
     assert 'HIDDEN' not in str(views)
+
+
+@pytest.mark.parametrize('scope', [{'product_ids':['d1']}, {'supplier_ids':['restricted']}])
+def test_market_read_scope_applies_before_aggregating_nights_and_activities(scope):
+    from beta.advisor_context import attach_itinerary_anchors
+    from beta.scoped_rules import permission_denied
+
+    def known(value):
+        return dict(value=value, state='known', evidence=SOURCE)
+
+    days=[Entity(id=key,kind='module',names={'en':key},source_version='1',evidence=SOURCE,
+                 supplier_id='restricted' if key=='d1' else 'other',status='approved')
+          for key in ('d1','d2','d3')]
+    first=days[0].model_copy(update={'facts':[fact('activities','restricted excursion'),
+                                               fact('activity_labels',['restricted stop'])]})
+    days[0]=Entity.model_validate({**first.model_dump(), 'overnight':known('restricted lodge')})
+    days[1]=Entity.model_validate({**days[1].model_dump(), 'overnight':known('open lodge')})
+    trips=[route(name,[],module_ids=['d1','d2','d3'],duration_days=known(3)) for name in ('a','b')]
+    rule=dict(id='deny',kind='permission',key='tool:read_catalog',value=False,
+              scope=dict(**scope,service_modes=['sales']),status='approved',audience='internal',
+              evidence=SOURCE)
+    graph=Catalog(entities=trips+days,rules=[rule])
+    snapshot={'catalog':graph.model_dump(mode='json'),'rules':[rule]}
+    assert permission_denied(snapshot,'read_catalog',['d1'],'sales')
+    assert not permission_denied(snapshot,'read_catalog',['a'],'sales')
+    service=CatalogService(graph,mode='sales')
+    itinerary=service.read(['a'])['items'][0]['itinerary']
+    assert [d['day'] for d in itinerary['days']]==[1,2,3]
+    assert itinerary['days'][0]['state']=='unknown'
+    assert itinerary['days'][1]['overnight']['value']=='open lodge'
+    assert itinerary['overnight_sequence']['unknown_overnight_after_days']==[1]
+    product={}
+    attach_itinerary_anchors(product,itinerary)
+    assert 'night_labels' not in product['overnight_sequence']
+    for view in (itinerary,service.compare(['a','b'],['itinerary']),
+                 service.read(['a'],dimensions=['route_outline']),product):
+        assert all(secret not in str(view) for secret in ('restricted lodge','restricted excursion','restricted stop'))
+    other=CatalogService(graph,mode='platform').itinerary('a')
+    assert other['days'][0]['overnight']['value']=='restricted lodge'
+    assert other['overnight_sequence']['status']=='success'

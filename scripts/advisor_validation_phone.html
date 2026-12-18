@@ -61,10 +61,12 @@ function action(parent,cls,label,fn){
  return b
 }
 function showFilter(){
+ const restore=$('filters').contains(document.activeElement)
  $('filters').replaceChildren()
  ;['全部','历史客户','设计','需复核'].forEach((v,i)=>{
   const b=action($('filters'),'',v,()=>{current.filter=i;showFilter();list()})
   b.setAttribute('aria-pressed',i===current.filter)
+  if(restore&&i===current.filter)b.focus({preventScroll:true})
  })
 }
 function list(){
@@ -183,16 +185,17 @@ function locate(num){
 function jump(n){
  const id=String(n), node=$('t'+id)
  if(!node)return
- $('panel').classList.remove('active')
+ if(overlay?.pane===$('panel'))closePane()
  locate(id)
  $('flow').scrollTop+=$(node.id).getBoundingClientRect().top-$('flow').getBoundingClientRect().top-4
 }
 
 function select(id,kv,n){
+ const restore=$('versions').contains(document.activeElement)||$('list').contains(document.activeElement)
  current.id=id
  current.version=kv
  const c=chat(), v=version(), container=$('flow')
- $('catalog').classList.remove('active');$('panel').classList.remove('active')
+ closePane()
  list()
  $('topic').textContent=c.title
  $('meta').textContent=(c.real?'#'+c.id:'设计场景 '+c.id)+' · '+c.mode+' · '+c.count+' 轮'+(c.options[0].current?'':' · '+newest+' 未复测')
@@ -207,6 +210,7 @@ function select(id,kv,n){
  })
  const strip=$('versions'), b=strip.querySelector('[aria-pressed=true]')
  strip.scrollLeft+=b.getBoundingClientRect().left-strip.getBoundingClientRect().left-16
+ if(restore)b.focus({preventScroll:true})
  $('turn').replaceChildren()
  container.replaceChildren()
  const original=v.kind==='history'
@@ -241,10 +245,49 @@ function select(id,kv,n){
  jump(Math.min(n,guest))
 }
 $('search').oninput=list
-$('openReview').onclick=()=>$('panel').classList.add('active')
-$('closeReview').onclick=()=>$('panel').classList.remove('active')
-$('openList').onclick=()=>$('catalog').classList.add('active')
-$('hideList').onclick=()=>$('catalog').classList.remove('active')
+let overlay=null
+function closePane(){
+ if(!overlay)return
+ const {pane,trigger}=overlay
+ overlay=null
+ pane.classList.remove('active')
+ pane.removeAttribute('role')
+ pane.removeAttribute('aria-modal')
+ for(const other of pane.parentElement.children)other.inert=false
+ trigger.setAttribute('aria-expanded','false')
+ trigger.focus({preventScroll:true})
+}
+function bindPane(pane,trigger,close,first){
+ pane.setAttribute('aria-label',pane.querySelector('h1,h2').textContent)
+ trigger.setAttribute('aria-controls',pane.id)
+ trigger.setAttribute('aria-haspopup','dialog')
+ trigger.setAttribute('aria-expanded','false')
+ trigger.onclick=()=>{
+  overlay={pane,trigger}
+  pane.classList.add('active')
+  pane.setAttribute('role','dialog')
+  pane.setAttribute('aria-modal','true')
+  trigger.setAttribute('aria-expanded','true')
+  for(const other of pane.parentElement.children)other.inert=other!==pane
+  first.focus({preventScroll:true})
+ }
+ close.onclick=closePane
+ pane.addEventListener('keydown',e=>{
+  if(overlay?.pane!==pane)return
+  if(e.key==='Escape'){e.preventDefault();closePane();return}
+  if(e.key!=='Tab')return
+  const controls=[...pane.querySelectorAll('button:enabled,input:enabled,summary')]
+   .filter(node=>node.getClientRects().length)
+  const start=controls[0], end=controls[controls.length-1]
+  if(document.activeElement===(e.shiftKey?start:end)){
+   e.preventDefault()
+   ;(e.shiftKey?end:start).focus()
+  }
+ })
+}
+bindPane($('catalog'),$('openList'),$('hideList'),$('search'))
+bindPane($('panel'),$('openReview'),$('closeReview'),$('closeReview'))
+$('photo').setAttribute('aria-label',$('bigImage').alt)
 $('turn').onchange=e=>jump(e.target.value)
 $('next').onclick=()=>jump(current.turn+1)
 $('back').onclick=()=>jump(current.turn-1)
@@ -269,10 +312,11 @@ function openBookmark(){
 showFilter();openBookmark()
 let flowWidth=$('flow').clientWidth
 window.addEventListener('resize',()=>{
+ if(overlay&&!overlay.trigger.getClientRects().length)closePane()
  const width=$('flow').clientWidth
  if(width===flowWidth)return
  flowWidth=width
- if(!$('panel').classList.contains('active'))jump(current.turn)
+ if(!overlay)jump(current.turn)
 })
 window.addEventListener('hashchange',openBookmark)
 </script></body></html>
