@@ -221,7 +221,7 @@ def system_context(snapshot, mode, context):
     if example:
         data['example_only_not_this_guest'] = example
     from beta.advisor_dialogue import next_exchange
-    focused=focus_continuation(data, product_id)
+    focused=focus_continuation(data, product_id, preserve_nights=turn_brief.guided(snapshot['config']))
     closing = bool(snapshot['config'].get('consultation_closing'))
     next_exchange(data, product_id, focused, trim_repeated_limits=closing)
     if product_id and not snapshot["config"].get("delivery_choices"):

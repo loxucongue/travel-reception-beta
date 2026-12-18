@@ -169,3 +169,11 @@ def test_wire_audit_detects_a_wrong_or_unverified_automatic_example(guided_snaps
     assert proof['occasion']=='quoted' and proof['automatic']==['contact']
     with pytest.raises(ValueError,match='Unverified guided example'):
         inspect(wire.replace('service without channel','different guidance'))
+
+
+def test_companions_plus_a_skill_read_do_not_manufacture_a_sharing_example(guided_snapshot):
+    ctx = situation('朋友')
+    ctx['trip']['travel_party'] = claim('朋友')
+    wire=system_text(guided_snapshot,'sales',requested(guided_snapshot,ctx))
+    assert 'contact_choices' in wire
+    assert 'example with channel' not in wire and 'service without channel' not in wire

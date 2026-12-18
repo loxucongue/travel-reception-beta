@@ -218,6 +218,12 @@ class CatalogExecutor:
                 if limited and (args.get('commitment') or args.get('other_commitments') or
                                 any(line.get('promise_here') for line in lines)):
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
+                if guided and name=='present' and args.get('invitation') and 'channel' in (args.get('asked_for') or []):
+                    return {'status':'not_applicable','reason':'duplicate_contact_question',
+                            'state_changed':False,'retryable':True,
+                            'correction':'Nothing shown. Choose one action. For an invitation, supply the offer only '
+                                         'and its invitation ID. It adds and records the contact question. '
+                                         'For an ordinary reply leave the invitation out.'}
                 questions=[line['ask_for'] for line in lines if line.get('ask_for')]
                 if questions and (len(questions)>1 or args.get('follow_up') or args.get('invitation')):
                     return {'status':'not_applicable','reason':'multiple_closing_questions',

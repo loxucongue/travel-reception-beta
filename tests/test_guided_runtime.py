@@ -135,3 +135,39 @@ def test_trip_contract_and_active_comparison_match_the_actual_executor():
     assert comparison.keys() <= shown.keys()
     assert 'reply_fields' in shown and 'commitment' in fields(options,'consult_guest')
     assert 'related_advice' in fields(turn_brief.tool_menu(methods,snap['config'],{}),'present')
+
+
+def test_guest_receives_one_contact_question_from_one_source(env):
+    from test_advisor_delivery import agent
+    sessions,_=env
+    snap=snapshot()
+    methods=visible_contracts(release_tool_contracts(snap),snap['config'],'sales',{})
+    menu=turn_brief.tool_menu(methods,snap['config'],{})
+    speech=next(m['function'] for m in menu if m['function']['name']=='consult_guest')
+    assert 'channel' not in speech['parameters']['properties']['asked_for']['items']['enum']
+    with sessions() as db:
+        execute=agent(db,snap).execute
+        action=dict(kind='consultation',invitation='line',display_language='en')
+        error=execute('present',dict(action,customer_message='Where can I reach you?',
+                                     asked_for=['channel']),'two')
+        assert error['reason']=='duplicate_contact_question'
+        assert not records(db,'contact_invitation') and not messages(db)
+        result=execute('present',dict(action,customer_message='I can send both itineraries.'),'one')
+        assert result['status']=='success'
+        assert len(records(db,'contact_invitation'))==1
+        assert messages(db)[0].payload['content']=='I can send both itineraries.\nEnglish LINE?'
+
+
+def test_verified_nights_remain_distinct_from_tour_days():
+    from beta.advisor_context import attach_itinerary_anchors
+    product={'id':'r','kind':'route'}
+    rows=[dict(day=n,module_id=f'd{n}',overnight={'value':label}) for n,label in
+          enumerate(['A','B','A',None],1)]
+    attach_itinerary_anchors(product,{'days':rows,'overnight_sequence':{'status':'success',
+                              'different_label_from_previous_night_on_days':[2,3]}})
+    wire,_=turn_brief.compose_brief('advisor',None,[],{'current_product_evidence':{'products':[product]}},{})
+    focus=json.loads(wire.splitlines()[-1])
+    ref=focus['reference_stays']['by_route']['r']
+    assert ref['documented_night_count']==3
+    assert ref['different_label_from_previous_night_on_days']==[2,3]
+    assert [n[2] for n in product['overnight_sequence']['night_labels']]==['A','B','A']

@@ -353,6 +353,12 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
         if _view_size(product) > capacity:
             if (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery'):
                 minimal = _commercial_boundary(item, minimal, capacity)
+                # The oversize product often contains a long sales summary.
+                # Never turn its duration into a substitute for the nightly record.
+                if minimal and product.get('overnight_sequence'):
+                    overnight = {**minimal, 'overnight_sequence':product['overnight_sequence']}
+                    if _view_size(overnight) <= capacity:
+                        minimal = overnight
             product = minimal or _service_view(product)
         size = _view_size(product)
         if size > capacity:

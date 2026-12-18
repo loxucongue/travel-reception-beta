@@ -323,6 +323,10 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
         explicit = bool({skill, method['name'], method['method_id']} & requested)
         if guided:
             if example['includes_invitation']:
+                # A method read is not evidence that companions are discussing
+                # a decision. The method and permission remain available.
+                if fields and fields <= {'travel_party','party_size','composition'}:
+                    continue
                 from beta.advisor_delivery import contact_choices
                 # This controls teaching material only. The invitation tool
                 # remains available without logging a decision or reading a skill.
@@ -497,7 +501,7 @@ def service_visuals(snapshot, mode, data, receipts):
                       'before giving this turn’s price. Price-only requests need no pictures.')}
 
 
-def focus_continuation(data, product_id):
+def focus_continuation(data, product_id, *, preserve_nights=False):
     """Keep earlier delivery compact until another product decision is needed.
 
     The model still sees the whole exchange, scoped boundaries, services to
@@ -545,6 +549,8 @@ def focus_continuation(data, product_id):
         'id', 'kind', 'names', 'supplier_id', 'destination_ids', 'source_version',
         'applicable_rules', 'available_dimensions', 'availability', 'relationships', 'reload')
         if k in product}
+    if preserve_nights and product.get('overnight_sequence'):
+        short['overnight_sequence']=product['overnight_sequence']
     short['facts'] = [f for f in facts if f['id'] in keep]
     short['not_loaded'] = sorted(set(product.get('not_loaded', [])) |
                                   {f['key'] for f in facts if f['id'] not in keep} |
