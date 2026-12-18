@@ -1,0 +1,48 @@
+{
+  "trial_only": true,
+  "business_approved": false,
+  "base_digest": "bd89f3de4dd0948b104672a7e361b289c05de75516469fc443c5c2ab1fd3f561",
+  "groups": [],
+  "materials": [
+    {
+      "id": "m-80cfcf4bb204c291129c11d4",
+      "sha256": "f05b80053c249eecf3a11c6ade62cff6239db2c517cbb1062cb89cb4bd28bac9",
+      "blob_sha256": "80cfcf4bb204c291129c11d403e62798216701ebbcfca22046b559618adc6f0d",
+      "caption": "山谷上方的星空與銀河",
+      "english_draft": "Starry sky and the Milky Way over a dark valley.",
+      "reason": "逐图目视复核。原图注描述行程主题，不能代替画面内容或证明住宿权益。"
+    },
+    {
+      "id": "m-f910c812edb760fbf9bebd98",
+      "sha256": "e40866fd0880d8680ee74fa10c1cb8aab86628c048085ebde6a8d30c1f1b0656",
+      "blob_sha256": "f910c812edb760fbf9bebd980eac907c464a9e3f3d274843ac9dc8023432afa1",
+      "caption": "陽光下的雪峰與前方兩位旅人",
+      "english_draft": "A snow-covered peak in golden light with two people in the foreground.",
+      "reason": "逐图目视复核。原图注描述行程主题，不能代替画面内容或证明住宿权益。"
+    },
+    {
+      "id": "m-14fa249602f0f8534847c19c",
+      "sha256": "8bc3577aba309b71a8dd2cbe396303260f111d8dfd2ee08d83f707772a2a99bd",
+      "blob_sha256": "14fa249602f0f8534847c19c9a6ae0c41a912309d3a65328d1eab0b318c05a4f",
+      "caption": "客房參考照，可見兩張床、床頭櫃和洗手台",
+      "english_draft": "Room interior with two beds, a bedside table and a washbasin.",
+      "reason": "逐图目视复核。原图注描述行程主题，不能代替画面内容或证明住宿权益。"
+    },
+    {
+      "id": "m-dbc1b4f4a8fe382305871ce8",
+      "sha256": "35294cd90bad24464c71e1d01ddef15aa362504b6168e8d9639e798cf9e3b2f3",
+      "blob_sha256": "dbc1b4f4a8fe382305871ce81efc6f1a9432d79efd35826cb3c7c1065d2fdc3a",
+      "caption": "室內座位區，窗外可見雪山",
+      "english_draft": "Indoor seating with a view of a snow-covered mountain.",
+      "reason": "逐图目视复核。原图注描述行程主题，不能代替画面内容或证明住宿权益。"
+    },
+    {
+      "id": "m-ff5b50b23c8f4b6c2e97b1c9",
+      "sha256": "7a532f4faf8f802478493cbdac2142bcf84a882c78e6b7945e3944b54900ca26",
+      "blob_sha256": "ff5b50b23c8f4b6c2e97b1c9f2501c96b64f6040c67ea519f2c71a1652ca5c62",
+      "caption": "深藍暮色中的雪山，右側可見窗框",
+      "english_draft": "A snow-covered mountain against a deep blue sky, with a window frame on the right.",
+      "reason": "逐图目视复核。原图注描述行程主题，不能代替画面内容或证明住宿权益。"
+    }
+  ]
+}

@@ -323,19 +323,17 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
         explicit = bool({skill, method['name'], method['method_id']} & requested)
         if guided:
             if example['includes_invitation']:
-                # A method read is not evidence that companions are discussing
-                # a decision. The method and permission remain available.
-                if fields and fields <= {'travel_party','party_size','composition'}:
+                # Requesting a skill is the advisor's action, never a guest signal.
+                # A full sample and a short cue need the same current evidence.
+                # This selects examples only. It does not decide whether to invite.
+                applicable_fields = example.get('after_fields') or ('decision_participants',)
+                if not fields.intersection(applicable_fields):
                     continue
                 from beta.advisor_delivery import contact_choices
-                # This controls teaching material only. The invitation tool
-                # remains available without logging a decision or reading a skill.
                 if (not single or 'first_invitation' not in guest.get('contact', {})
                         or not contact_choices(cfg, mode, data, data.get('_invitation_permission'))
                         or 'present' not in cfg['tools'] or permission_denied(snapshot,'present',route_ids,mode)
-                        or data.get('contact_review') or data.get('image_review_pending')
-                        or not (explicit or 'decision_participants' in fields
-                                or fields.intersection(example.get('after_fields', ())))):
+                        or data.get('contact_review') or data.get('image_review_pending')):
                     continue
             if explicit:
                 return {key: example[key] for key in ('situation','help','sample','contrast')}

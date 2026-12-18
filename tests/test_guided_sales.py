@@ -60,8 +60,15 @@ def test_discussion_offers_an_example_not_an_action(guided_snapshot):
     ctx['trip']['decision_participants'] = claim('回去商量')
     wire = system_text(snap, 'sales', ctx)
     assert 'service without channel' in wire and 'example with channel' not in wire
-    # The model may notice a useful service without recording a new trip field.
-    ctx = situation('We want to discuss this together')
+    assert 'example with channel' in system_text(snap, 'sales', requested(snap,ctx))
+    # Reading the method still reveals permitted actions. The demonstration
+    # additionally needs evidence, independently of the language used.
+    words = 'We want to discuss this together'
+    ctx = situation(words)
+    early = system_text(snap, 'sales', requested(snap,ctx))
+    assert 'example with channel' not in early and 'service without channel' not in early
+    assert '"contact_choices":{"line":"LINE"}' in early
+    ctx['trip']['decision_participants'] = claim(words)
     assert 'example with channel' in system_text(snap, 'sales', requested(snap,ctx))
     for retry in (requested(snap,ctx,current=False), requested(snap,ctx,status='not_applicable')):
         assert 'example with channel' not in system_text(snap,'sales',retry)
@@ -177,3 +184,13 @@ def test_companions_plus_a_skill_read_do_not_manufacture_a_sharing_example(guide
     wire=system_text(guided_snapshot,'sales',requested(guided_snapshot,ctx))
     assert 'contact_choices' in wire
     assert 'example with channel' not in wire and 'service without channel' not in wire
+
+
+def test_skill_loaded_before_any_claim_never_invents_a_sharing_scene(guided_snapshot):
+    ctx = situation('朋友')
+    for changed in ({}, {'travel_party':claim('朋友')}, {'travel_party':claim('朋友'),
+                    'decision_participants':claim('朋友', state='inferred')}):
+        ctx['trip'].update(changed)
+        wire = system_text(guided_snapshot,'sales',requested(guided_snapshot,ctx))
+        assert 'example with channel' not in wire and 'service without channel' not in wire
+        assert '"contact_choices":{"line":"LINE"}' in wire

@@ -13,7 +13,7 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
 
 
-def apply_claim_review(graph, review):
+def apply_claim_review(graph, review, *, source_id='beta-claim-review-20261205'):
     if not review.get('trial_only') or review.get('business_approved'):
         raise ValueError('Claim review is for isolated rehearsal only')
     candidate=graph.model_copy(deep=True)
@@ -21,7 +21,7 @@ def apply_claim_review(graph, review):
     entities={e.id:e for e in candidate.entities};decisions=[]
     review_hash=fingerprint(review)
     def evidence(pointer,value):
-        return Evidence(source_id='beta-claim-review-20261205',source_kind='operator_review',
+        return Evidence(source_id=source_id,source_kind='operator_review',
             sha256=review_hash,pointer=pointer,quote=value)
     for index,row in enumerate(review['groups']):
         entity=entities[row['product_id']];facts={f.id:f for f in entity.facts}
