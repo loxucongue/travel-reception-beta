@@ -513,6 +513,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
     usages=[]; model_calls=[]; call_count=0
     guided = turn_brief.guided(config)
     display_receipt = None
+    comparison = None
     from beta.advisor_wire import TurnEvidence, earlier_directories
     consultation=TurnEvidence() if config.get('consultation_closing') else None
     async with asyncio.timeout(config['policy']['timeout_seconds']):
@@ -542,7 +543,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
             from beta.advisor_delivery import visible_contracts
             offered=visible_contracts(tool_contracts,config,mode,runtime_context)
             if guided:
-                offered = turn_brief.tool_menu(offered,config,runtime_context)
+                offered = turn_brief.tool_menu(offered,config,runtime_context,comparison=comparison)
+                if comparison:
+                    execution_budget['comparison_to_present'] = comparison
                 if display_receipt:
                     execution_budget['last_introduction'] = display_receipt
                 # Stable prefix first. Put changing execution limits and the
@@ -817,6 +820,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         if service:
                             model_result={**model_result,'current_consultation':service}
                         if guided:
+                            if call['name']=='quote' and 'present' in config['tools']:
+                                comparison=turn_brief.comparison_choice(model_result)
+                            elif call['name'] in ('update_trip','present') and result.get('status')=='success':
+                                comparison=None
                             model_result=turn_brief.result_brief(call['name'],model_result)
                         if consultation:
                             model_result=consultation.project(call['name'],model_result,parsed.get(i,{}))

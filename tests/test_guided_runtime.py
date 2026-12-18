@@ -103,3 +103,35 @@ def test_successful_planning_read_opens_actions_only_in_the_current_turn(env):
                                                   result={'status':'success'},requested_now=False)]}}
     offered=visible_contracts(release_tool_contracts(snap),snap['config'],'sales',history)
     assert not {t['function']['name'] for t in turn_brief.tool_menu(offered,snap['config'],history)} & turn_brief.PLAN_ACTIONS
+
+
+def test_sales_conditions_survive_fallback_without_stealing_another_product_budget():
+    from beta.advisor_context import _commercial_boundary, _view_size
+    group = dict(id='group',key='group_terms',value='2 minimum',qualifying_facts=[
+        {'id':'details','key':'note','value':'Still a shared group'}])
+    service = dict(id='service',key='service',value='shared')
+    product={'kind':'route','facts':[group,service,dict(id='other',key='day',value='A walk')]}
+    minimum=dict(id='one',facts=[])
+    full=_commercial_boundary(product, minimum, 5000)
+    assert full['facts']==[group,service]
+    assert _commercial_boundary(product, minimum, _view_size(full)-1)==minimum
+    assert minimum['facts']==[]
+
+
+def test_trip_contract_and_active_comparison_match_the_actual_executor():
+    snap=snapshot()
+    methods=visible_contracts(release_tool_contracts(snap),snap['config'],'sales',{})
+    def fields(specs, name):
+        return next(item['function']['parameters']['properties'] for item in specs if item['function']['name']==name)
+    result={'party_comparison':{'status':'success'},'presentation_arguments':{
+        'kind':'reply','ids':['r'],'quote_source_id':'calc'}}
+    comparison=turn_brief.comparison_choice(result)
+    assert comparison==result['presentation_arguments']
+    assert turn_brief.comparison_choice({'party_comparison':None}) is None
+    options=turn_brief.tool_menu(methods,snap['config'],{},comparison=comparison)
+    assert fields(options,'update_trip')==fields(methods,'update_trip')
+    shown=fields(options,'present')
+    assert not {'related_advice','follow_up','commitment'} & shown.keys()
+    assert comparison.keys() <= shown.keys()
+    assert 'reply_fields' in shown and 'commitment' in fields(options,'consult_guest')
+    assert 'related_advice' in fields(turn_brief.tool_menu(methods,snap['config'],{}),'present')

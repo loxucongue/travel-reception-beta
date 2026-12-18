@@ -58,7 +58,14 @@ def _can_expand_plan(config, context):
                and e.get('result', {}).get('status') == 'success' for e in reads)
 
 
-def tool_menu(contracts, config, context):
+def comparison_choice(result):
+    args = result.get('presentation_arguments')
+    if ((result.get('party_comparison') or {}).get('status') in ('success','partial')
+            and args and args.get('quote_source_id') and args.get('ids')):
+        return {k:args[k] for k in ('kind','ids','quote_source_id')}
+
+
+def tool_menu(contracts, config, context, *, comparison=None):
     """A narrower introduction action and on-demand itinerary operations.
 
     The executor still receives the original frozen operation, never an
@@ -99,20 +106,17 @@ def tool_menu(contracts, config, context):
                 'approved reply_fields from direct_answers. Attach commitment to promised work in free advice. '
                 'A reply completes the turn. A calculation or lookup alone shows nothing. '
                 'Use work_status with work_id only after checking the actual task.')
-        if name == 'update_trip':
-            for key, hint in {
-                'source_id':'ID of the guest message containing the claim. May be an earlier event.',
-                'quote':'Exact whole guest clause with uncertainty, qualifiers, punctuation and line breaks.',
-                'topic':'Stable key for interests, dates or concerns. Use separate neutral keys per time constraint.',
-                'request_review':'Only for a known concern. Creates a pending check, not work started.',
-                'feedback':'Explicit guest response on the same concern, not the advisor’s interpretation.',
-                'duration_details':'For duration replace value with days (count, bounds or null) and evidenced scope.',
-                'party_composition':'For composition replace value with changed components only. Leave other counts intact.',
-                'date_choices':'For dates replace value with alternatives for ONE event. Preserve role, place and precision. '
-                               'Leave unspecified years, legs and locations open. A deadline is not a departure.'
-            }.items():
-                if key in props:
-                    props[key]['description'] = hint
+        if name == 'present' and comparison:
+            # The executor cannot attach arbitrary sentences to headcount
+            # comparisons. Offer the valid path on the very next call.
+            for key in ('related_advice','follow_up','commitment','other_commitments'):
+                props.pop(key,None)
+            fn['description'] = (
+                'Deliver a calculated comparison using comparison_to_present and the display language. '
+                'The program supplies amounts, conditions and differences. Use reply_fields only for '
+                'additional supported points. For a separate question show kind=quote first, then answer it.')
+        # Preserve conditional requirements and correction rules in the
+        # authoritative trip schema, including the meaning of topic and date.
         _trim_definitions(schema)
         out.append(model)
     return out
@@ -247,6 +251,22 @@ def compose_brief(prefix, example, methods, data, focus):
         focus['available_introductions']['scope'] = (
             'No completed introduction in this window. If appropriate use show_introduction with one route. '
             'A price enquiry or comparison alone does not select a product.')
+    facts = data.get('data',data).get('current_product_evidence',{}).get('products',[])
+    products = [p for p in facts if p.get('kind')=='route']
+    if products:
+        focus['group_conditions_by_route'] = {
+            p['id']:[f['id'] for f in p.get('facts',[]) if f['key']=='group_terms']
+            for p in products}
+        focus['scope_of_group_terms'] = (
+            'Use the indicated current terms or read the route if missing. '
+            'A shared group can include other travellers even when the minimum is met. '
+            'A threshold does not confirm departure, availability, exclusive service or a private fare.')
+    exchange = focus.get('current_guest',{}).get('exchange',{})
+    if exchange.get('current_topics_by_guest_event'):
+        exchange['companion_context'] = (
+            'Look back at the question the guest is answering. Travel companions alone tell you who '
+            'is coming. If they simply answered your question, build on that, without assuming they '
+            'need to share materials or move channels. Let their actual next step guide the offer.')
     # Administrative provenance stays in the original, immutable release.
     active = [{key:value for key,value in method.items() if key not in ('evidence','replaces')
                and value not in (None, [], {})} for method in methods]

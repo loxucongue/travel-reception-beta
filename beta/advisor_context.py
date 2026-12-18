@@ -222,6 +222,27 @@ def _boundary_only(item, relationships, reload):
             'not_loaded':['all_other_facts','itinerary','materials','financial_terms']}
 
 
+def _commercial_boundary(item, minimum, capacity):
+    """Prefer whole, applicable sale conditions before falling back to itinerary alone.
+
+    item is already the permission-filtered public read for exactly this route.
+    Never slice individual facts or detach the nested qualification records.
+    """
+    if not minimum or item.get('kind') != 'route':
+        return minimum
+    rows = item.get('facts', [])
+    visible = {f['id'] for f in minimum.get('facts', [])}
+    for keys in (('group_terms', 'service'), ('departure_reference', 'departure_schedule')):
+        block = [f for f in rows if f['key'] in keys and f['id'] not in visible]
+        if not block:
+            continue
+        proposed = {**minimum, 'facts': [*minimum.get('facts', []), *block]}
+        if _view_size(proposed) <= capacity:
+            minimum = proposed
+            visible.update(f['id'] for f in block)
+    return minimum
+
+
 def _view_size(product):
     return len(json.dumps(compact_evidence(product), ensure_ascii=False))
 
@@ -330,6 +351,8 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             product.pop('available_dimensions')
             product['not_loaded'].append('available_dimensions')
         if _view_size(product) > capacity:
+            if (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery'):
+                minimal = _commercial_boundary(item, minimal, capacity)
             product = minimal or _service_view(product)
         size = _view_size(product)
         if size > capacity:
