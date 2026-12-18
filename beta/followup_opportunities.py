@@ -159,8 +159,14 @@ def review_block(db, session, snapshot, job, guest_id):
         if data['quote_id']:
             if _quote_receipt(db, session, snapshot, pid) != data['quote_id']:
                 return 'priced_display_changed'
-        elif len(_question_sources(db, session, pid)) < snapshot['config']['policy'].get('followup_consultation_minimum', 3):
-            return 'consultation_evidence_changed'
+        else:
+            sources = _question_sources(db, session, pid)
+            if (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery'):
+                # Do not substitute new or corrected questions for the ones
+                # that qualified this appointment. The timer is not a new turn.
+                sources = set(sources).intersection(data['question_sources'])
+            if len(sources) < snapshot['config']['policy'].get('followup_consultation_minimum', 3):
+                return 'consultation_evidence_changed'
     elif data['stage'] == 'topic' and not remaining_topics(db, session, snapshot, pid):
         return 'no_fresh_topic'
 

@@ -277,8 +277,13 @@ def install(app, user, db_session):
         for r in db.scalars(select(Record).where(Record.kind.in_(['draft','release'])).order_by(Record.created_at.desc())):
             cfg=r.payload if r.kind=='draft' else r.payload.get('config',{})
             if cfg.get('catalog_id')==id:
-                result.append({'id':r.id,'kind':r.kind,'name':cfg.get('name'),'modes':{
-                    key:mode.get('name',key) for key,mode in cfg['modes'].items()}})
+                version={'id':r.id,'kind':r.kind,'name':cfg.get('name'),'modes':{
+                    key:mode.get('name',key) for key,mode in cfg['modes'].items()}}
+                if cfg.get('locale_resources'):
+                    version['languages']={k:p['name'] for k,p in cfg['locale_resources'].items()}
+                    version['markets']={k:{tag:m['name'] for tag,m in v.get('markets',{}).items()}
+                                        for k,v in cfg['modes'].items()}
+                result.append(version)
         return result
 
     @app.post('/api/console/catalogs/{id}/readiness/{version}')
@@ -313,6 +318,7 @@ def install(app, user, db_session):
                 for entry in db.scalars(entries):
                     value=entry.payload
                     if (value['digest']!=snapshot['digest'] or value['mode']!=body.mode or value['language']!=body.language
+                            or value.get('market','')!=body.market
                             or value['route_id'] not in indexed or (entry.owner,value['route_id']) in seen):
                         continue
                     row=indexed[value['route_id']]

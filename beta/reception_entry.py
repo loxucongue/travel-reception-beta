@@ -229,7 +229,10 @@ def service_brief(snapshot, mode, data, focus):
         brief['compare_if_useful']=('For a budget decision, quote.compare_party_sizes can check several adult '
             'examples together under one arrangement. Include the current party when known. '
             'Scenario anchors are not departures, offers or guest facts. Use only calculated differences.')
-    if any(r.get('intro')=='already shown' for r in options.values()):
+    # Guided delivery keeps the exchange itself and its applicable methods
+    # together. A prior display on its own is not evidence of a decision.
+    if (not (cfg.get('delivery_choices') or {}).get('guided_delivery')
+            and any(r.get('intro')=='already shown' for r in options.values())):
         brief['next_step']=('Build on what they saw. If they are deciding with someone else, offer one useful '
             'thing to make sharing or comparing easier. A companion mentioned in passing needs no such pitch.'
             if focus.get('contact_choices') else 'Continue here with their remaining question or allow a pause.')

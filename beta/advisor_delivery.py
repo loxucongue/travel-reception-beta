@@ -4,7 +4,7 @@ These options are deliberately limited to trial releases. They are offered by
 product and permission, never by matching guest or model text. Keep the
 original tool input, committed text and supporting facts independently.
 """
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -37,10 +37,14 @@ class Channel(BaseModel):
         return self
 
 
-def contact_question(item, locale):
+def contact_question(item, locale, config=None):
     template=item['question'].get(locale)
     if template:
         return template.replace('{channel}',item['display'][locale])
+    pack=(config or {}).get('locale_resources',{}).get(locale)
+    if pack and 'invite' in pack['messages']:
+        from beta.locale_rendering import message
+        return message(pack,'invite',channel=item['name'])
 
 
 class ServiceLine(BaseModel):
@@ -53,16 +57,30 @@ class ServiceLine(BaseModel):
     fact_ids: list[str] = Field(min_length=1)
     public_digest: str = Field(pattern='^[0-9a-f]{64}$')
     dimensions: list[str] = Field(min_length=1, max_length=12)
+    # Optional actions belong to the selected wording, never to an inferred intent.
+    ask_for: str = Field('', exclude_if=lambda v:not v)
+    promise_here: bool = Field(False, strict=True, exclude_if=lambda v:not v)
 
 
 class DeliveryChoices(BaseModel):
     combined_answers: bool = Field(False, exclude_if=lambda enabled: not enabled)
+    guided_delivery: bool = Field(False, strict=True, exclude_if=lambda enabled: not enabled)
     model_config = ConfigDict(extra='forbid')
     channels: dict[str,Channel] = Field(min_length=1)
     answers: dict[str,ServiceLine] = Field(min_length=1)
 
     @model_validator(mode='after')
     def identifiers(self):
+        if self.guided_delivery and not self.combined_answers:
+            raise ValueError('Guided delivery requires combined answers')
+        for line in self.answers.values():
+            if line.ask_for or line.promise_here:
+                if not self.guided_delivery or (line.ask_for and line.promise_here):
+                    raise ValueError('Choose one guided action for each service line')
+                if line.ask_for and (line.ask_for not in QUESTION_TOPICS or line.ask_for=='channel'):
+                    raise ValueError('Use a supported travel question or a separate contact invitation')
+                if line.promise_here and any(len(text)>240 for text in line.text.model_dump().values()):
+                    raise ValueError('The complete promise must fit in one commitment excerpt')
         for key in [*self.answers,*self.channels]:
             if not key.isascii() or not key.isidentifier() or len(key)>64:
                 raise ValueError('Expected short symbolic option IDs')
@@ -70,9 +88,11 @@ class DeliveryChoices(BaseModel):
 
 
 CORE_FIELDS=frozenset(Present.model_json_schema()['properties']['reply_fields']['items']['enum'])
+QUESTION_TOPICS=frozenset(Present.model_json_schema()['properties']['asked_for']['items']['enum'])
 
 
 class DeliveryPresent(Present):
+    guided: ClassVar[bool] = False
     invitation_is_id=True
     related_advice: str = ''
     other_commitments: list[Commitment] = Field(default_factory=list, max_length=4)
@@ -88,10 +108,11 @@ class DeliveryPresent(Present):
         if self.chinese_script and self.display_language!='zh':
             raise ValueError('Chinese script requires a Chinese reply')
         if self.other_commitments:
-            if self.kind!='consultation' or not self.commitment:
+            if (self.kind!='consultation' and not (self.guided and self.kind=='reply')) or not self.commitment:
                 raise ValueError('Use additional commitments for a consultation with a first promise')
             excerpts=[p.excerpt.strip() for p in [self.commitment,*self.other_commitments]]
-            if len(set(excerpts))!=len(excerpts) or not all(t and t in self.customer_message for t in excerpts):
+            if len(set(excerpts))!=len(excerpts) or not all(
+                    t and any(t in text for text in self.commitment_texts()) for t in excerpts):
                 raise ValueError('Separate promises must be distinct exact clauses of the actual message')
         existing=CORE_FIELDS
         for key in self.reply_fields:
@@ -100,9 +121,18 @@ class DeliveryPresent(Present):
         return self
 
 
+class GuidedPresent(DeliveryPresent):
+    guided=True
+
+    def commitment_texts(self):
+        if self.kind=='reply' and not self.calendar_source_id and not self.local_span:
+            return (self.related_advice, self.follow_up)
+        return super().commitment_texts()
+
+
 def edition(config, mode, args):
-    if args.get('display_language')=='en':
-        return 'en'
+    if args.get('display_language') and args['display_language']!='zh':
+        return args['display_language']
     script=args.get('chinese_script') or config['modes'][mode].get('chinese_script')
     return 'zh_hans' if script=='Hans' else 'zh_hant'
 
@@ -160,6 +190,21 @@ def tool_choices(contracts, options):
     props['other_commitments']={'type':'array','items':{'$ref':'#/$defs/Commitment'},'maxItems':4,
         'description':'If making more than one firm promise in a consultation, save the first exact clause '
                       'in commitment and the other distinct clauses here. An offer alone creates no work.'}
+    if options.get('guided_delivery'):
+        for item in contracts:
+            if item['function']['name']=='quote':
+                quote_fields=item['function']['parameters']['properties']
+                if 'compare_party_sizes' in quote_fields:
+                    quote_fields['compare_party_sizes']['description']+=(
+                        ' Use query_scope=current_trip even for alternative sizes. Only shared or private '
+                        'within the same tariff. Choose reference only for a separate non-comparison example.')
+        props['related_advice']['description']=(
+            'For a separate concern in a reply. Use commitment for promised work and asked_for for questions. '
+            'On a headcount comparison choose approved reply_fields instead of free prose.')
+        props['commitment']['description']=(
+            'Copy one exact future service clause in customer_message, related_advice or follow_up. '
+            'Offers, existing displays and checks already recorded by a reply field need no extra task.')
+        props['other_commitments']['description']='Additional distinct clauses in the same message, after commitment.'
     props['chinese_script']={'type':'string','enum':['Hans','Hant'],
                              'description':'Optional for approved answer or channel wording in Chinese. Match this guest.'}
     props['invitation']={'type':'string','enum':list(options['channels']),
@@ -201,15 +246,30 @@ def contact_choices(config, mode, data, permission):
 def visible_contracts(contracts, config, mode, runtime):
     # The release declares the complete vocabulary. A provider sees only
     # options actually available at the current step of this conversation.
-    if not config.get('delivery_choices'):
+    delivery=config.get('delivery_choices')
+    if not delivery and not config.get('locale_resources'):
         return contracts
     from copy import deepcopy
-    choices=contact_choices(config,mode,runtime,runtime.get('_invitation_permission'))
+    choices=contact_choices(config,mode,runtime,runtime.get('_invitation_permission')) if delivery else {}
     active=[]
     for spec in contracts:
         if spec['function']['name']=='present':
             spec=deepcopy(spec)
             props=spec['function']['parameters']['properties']
+            if config.get('locale_resources'):
+                from beta.locale_resources import available
+                languages=[tag for tag in props['display_language']['enum']
+                           if available(config,tag,mode,runtime.get('market',''))]
+                if languages:
+                    props['display_language']['enum']=languages
+                else:
+                    # A free-text consultation can still continue on this channel.
+                    props.pop('display_language')
+                    choices={}
+            if not delivery:
+                if 'display_language' in props:
+                    active.append(spec)
+                continue
             if choices:
                 props['invitation']['enum']=sorted(choices)
             else:
@@ -236,9 +296,14 @@ def visible_contracts(contracts, config, mode, runtime):
             schema['required'] = ['customer_message']
             schema['properties']['ids']['description'] = 'Only the route IDs actually discussed, if any.'
             active.append(speech)
+            if config.get('locale_resources') and 'display_language' not in props:
+                continue
             props['kind']['enum'].remove('consultation')
-            for key in ('customer_message','commitment','other_commitments'):
-                props.pop(key)
+            props.pop('customer_message')
+            guided=config['delivery_choices'].get('guided_delivery')
+            if not guided:
+                for key in ('commitment','other_commitments'):
+                    props.pop(key)
             props['follow_up']['description'] = (
                 'One optional question on a product reply. For transit estimates omit this field. '
                 'Use only asked_for from the offered calendar presentation.')
@@ -251,7 +316,12 @@ def visible_contracts(contracts, config, mode, runtime):
                 'Use consult_guest for a standalone personal answer.')
             if 'introduction_variant' in props:
                 spec['function']['description'] += ' An offered switch variant shows just the approved differences.'
-            if config['delivery_choices'].get('combined_answers'):
+            if guided:
+                spec['function']['description'] += (
+                    ' A reply ends this turn. Use direct_answers for service terms, questions or a promised check. '
+                    'With party_comparison use only the calculation and approved fields, without related_advice '
+                    'or follow_up. With other replies record promised work and tag actual questions.')
+            elif config['delivery_choices'].get('combined_answers'):
                 spec['function']['description'] += (
                     ' A reply completes this turn. For multiple needs, use related_advice with verified fields '
                     'in one final call. Finish any other tools first.')
@@ -303,7 +373,10 @@ def contact_action(config, mode, args):
                 'correction':'Nothing shown. Offer help in customer_message. Only an explicit request '
                              'for contact details uses one of this mode’s contact_choices IDs.'}
     lang=edition(config,mode,args)
-    args['invitation']=contact_question(item,lang)
+    args['invitation']=contact_question(item,lang,config)
+    if not args['invitation']:
+        from beta.locale_resources import MissingTranslation
+        raise MissingTranslation('invite')
     args['contact_choice']={'option':key,'channel':item['name'],'locale':lang,
                             'question':args['invitation']}
     return None
@@ -331,7 +404,9 @@ def service_options(item, snapshot, mode):
             continue
         by_product['answer.'+key]=dict(
             covers=line['dimensions'], fact_ids=line['fact_ids'],
-            meaning=line['text']['en'])
+            meaning=line['text']['en'],
+            **({'asks':line['ask_for']} if line.get('ask_for') else {}),
+            **({'creates':'pending promise here, only if selected'} if line.get('promise_here') else {}))
     if not by_product:
         return {}
     return {'product_id':pid,'reply_fields':by_product,
@@ -341,7 +416,7 @@ def service_options(item, snapshot, mode):
                   'Choose the guest language. Who pays and who arranges a service are different questions.'}
 
 
-def dated_connection(trip, locale):
+def dated_connection(trip, locale, config=None):
     from beta.search_evidence import local_request
     stay=local_request(trip)
     if not stay or not isinstance(stay['guest_stated_local_days'],int):
@@ -353,17 +428,30 @@ def dated_connection(trip, locale):
     content={'zh_hant':f'您想在當地玩 {days} 天，我先把路上的時間分開看。要確認排不排得下，還得看您幾點到、哪天開始走行程，還有回程的時間喔。',
              'zh_hans':f'您想在当地玩 {days} 天，我先把路上的时间分开看。要确认排不排得下，还得看您几点到、哪天开始走行程，还有回程的时间。',
              'en':f'You’d like {days} {"day" if days==1 else "days"} on the ground. Whether that fits depends on when you arrive, when the tour starts and when you need to leave.'}
+    if locale not in content:
+        from beta.locale_rendering import message
+        content[locale]=message(config['locale_resources'][locale],'local_start_needed',days=days)
     return content[locale],{'guest_event_id':stay['guest_event_id'],'days':days,'locale':locale}
 
 
 def answer_field(config,mode,args,field,product,trip):
     locale=edition(config,mode,args)
     if field=='local_start_needed' and product.get('kind')=='route':
-        return dated_connection(trip,locale)
+        return dated_connection(trip,locale,config)
     line=config['delivery_choices']['answers'].get(field.removeprefix('answer.'))
     if (not line or mode not in line['modes'] or not valid_for_product(line,product)):
         return
-    return line['text'][locale],{'public_digest':line['public_digest'],'fact_ids':line['fact_ids'],'locale':locale}
+    from beta.locale_resources import answer_text
+    text=answer_text(config,locale,field.removeprefix('answer.'),line)
+    receipt={'public_digest':line['public_digest'],'fact_ids':line['fact_ids'],'locale':locale}
+    if config['delivery_choices'].get('guided_delivery'):
+        if line.get('ask_for'):
+            receipt['question']={'topic':line['ask_for'],'excerpt':text}
+        if line.get('promise_here'):
+            if not text.strip() or len(text)>240:
+                return
+            receipt['promise']={'channel':'here','excerpt':text}
+    return text,receipt
 
 
 def advise(snapshot,mode,runtime,data,focus):
@@ -452,6 +540,23 @@ def quote_answers(snapshot, mode, pid):
         if not valid_for_product(cfg['delivery_choices']['answers'][key[7:]], product):
             del fields[key]
     return options if fields else {}
+
+
+def guide_quote(view, result, snapshot, mode, product_id):
+    """Describe a calculation, not a guest's intentions or a request for contact."""
+    if not (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery'):
+        return
+    if not result.get('party_comparison') or mode not in snapshot['config']['modes'] or not product_id:
+        return
+    comparison=result['party_comparison']
+    view['comparison_delivery']=(
+        'The comparison already shows each applicable rate and difference. Pick only relevant direct_answers '
+        'for other needs. An asks field tags the displayed question. A creates field records a pending check. '
+        'Omit free prefaces and follow_up. A quote alone gives no vehicle, hotel or inventory guarantees.')
+    if comparison.get('status') not in ('success','partial'):
+        view['comparison_delivery']=(
+            'No comparable headcount rows. Check the reason and retry with current_trip, one group_type '
+            'and the actual guest range if available. Never transfer a reference price to this party.')
 
 
 def exchange_record(focus, methods):

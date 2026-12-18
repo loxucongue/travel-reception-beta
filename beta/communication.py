@@ -143,10 +143,16 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
         # No implicit invitation receipt, even if a consumer calls this boundary
         # without going through present. The authored answer remains untouched.
         from beta.advisor_delivery import contact_question
+        from beta.locale_resources import available
         channel=snapshot['config']['delivery_choices']['channels'].get((choice or {}).get('option'))
+        locale=(choice or {}).get('locale')
+        language='zh' if locale in ('zh_hant','zh_hans') else locale
+        product=(source_receipt or {}).get('product_id')
         if not (channel and session.payload['mode'] in channel['modes']
                 and channel['name']==choice.get('channel')
-                and (question:=contact_question(channel,choice.get('locale')))
+                and available(snapshot['config'],language,session.payload['mode'],session.payload.get('market',''),
+                              [product] if product else discussed_route_ids)
+                and (question:=contact_question(channel,locale,snapshot['config']))
                 and question==choice.get('question')):
             return {'status':'not_applicable','reason':'contact_question_unverified'}
         text += '\n'+question

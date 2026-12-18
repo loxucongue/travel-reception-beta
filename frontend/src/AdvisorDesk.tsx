@@ -76,6 +76,8 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
        [channel,via]=useState('here'),[proof,explain]=useState(''),[preview,view]=useState(''),[tab,show]=useState('进展');
  const [grade,setGrade]=useState(''),[route,setRoute]=useState(''),[lang,setLang]=useState('zh'),[answer,setAnswer]=useState(''),[pace,setPace]=useState(''),[issue,setIssue]=useState('none'),[next,setNext]=useState('');
  const entry=React.useRef<HTMLDetailsElement>(null),field=React.useRef<HTMLTextAreaElement>(null);
+ const languages:Record<string,string>=d?.languages||{zh:'中文',en:'英文'};
+ const selectedLanguage=Object.hasOwn(languages,lang)?lang:Object.keys(languages)[0];
  const [picked,setPicked]=useState('');
  const url='/sessions/'+sid+'/desk',can=['admin','reviewer'].includes(role);
  const messages=events.filter(e=>e.owner===sid&&e.kind==='message');
@@ -138,14 +140,14 @@ export function AdvisorDesk({sid,role,events,api,changed,error,revision,routes}:
     <fieldset disabled={busy}>
      <label>评估线路<select value={route} onChange={e=>setRoute(e.target.value)}><option value="">请选择</option>
        {routes.map(r=><option key={r.id} value={r.id}>{r.names.zh||r.names.en||r.id}</option>)}</select></label>
-     <label>主要表达<select value={lang} onChange={e=>setLang(e.target.value)}><option value="zh">中文</option><option value="en">英文</option></select></label>
+     <label>主要表达<select value={selectedLanguage||''} onChange={e=>setLang(e.target.value)}>{Object.entries(languages).map(([k,name])=><option key={k} value={k}>{name}</option>)}</select></label>
      <label>问题答清楚了吗<select value={answer} onChange={e=>setAnswer(e.target.value)}><option value="">请选择</option><option value="yes">清楚</option><option value="partly">部分</option><option value="no">没有</option></select></label>
      <label>接待节奏<select value={pace} onChange={e=>setPace(e.target.value)}><option value="">请选择</option><option value="helpful">有帮助</option><option value="neutral">一般</option><option value="pressure">有催促感</option></select></label>
      <label>下一步你会怎么做<textarea value={next} maxLength={350} onChange={e=>setNext(e.target.value)} placeholder="可选，请勿填联系方式"/></label>
      <label>整段评价<select value={grade} onChange={e=>setGrade(e.target.value)}><option value="">请选择</option><option value="usable">可用</option><option value="polish">可用，可润色</option><option value="major">明显影响接待</option><option value="critical">不可接受</option></select></label>
      <label>主要问题<select value={issue} onChange={e=>setIssue(e.target.value)}><option value="none">无或待判断</option><option value="facts">资料</option><option value="retrieval">检索与展示</option><option value="memory">顾虑记忆</option><option value="method">沟通方法</option><option value="execution">执行</option></select></label>
-     <button disabled={!grade||!answer||!pace||!route||!messages.length} onClick={()=>void run(async()=>{
-       await api(url+'/review','POST',{revision:d.revision,last_message_id:messages.at(-1)?.id,route_id:route,language:lang,quality:grade,answered:answer,pace,next_step:next,issue});
+     <button disabled={!grade||!answer||!pace||!route||!messages.length||!selectedLanguage} onClick={()=>void run(async()=>{
+       await api(url+'/review','POST',{revision:d.revision,last_message_id:messages.at(-1)?.id,route_id:route,language:selectedLanguage,quality:grade,answered:answer,pace,next_step:next,issue});
        set(await api(url));setGrade('')
      })}>保存复核</button>
      <p>保存整段判断。针对某句改进请用消息旁的标注入口。</p>

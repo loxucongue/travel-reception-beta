@@ -5,6 +5,7 @@ from beta.db import Job, Record, put
 from beta.config import digest
 from beta.quote_presentation import present_quote
 from beta.scoped_rules import permission_denied
+from beta.locale_rendering import calendar, extra_pack, message, stay, term
 
 
 def simplified(snapshot, mode, args=None):
@@ -177,6 +178,18 @@ def repeated_scheduled_fields(db, session, job_id, receipt):
 
 
 def present_reply(db, session, snapshot, service, args, job_id):
+    if ((snapshot['config'].get('delivery_choices') or {}).get('guided_delivery')
+            and args.get('quote_source_id') and (args.get('related_advice') or args.get('follow_up'))):
+        # Refuse the whole request before creating any card. Both successful
+        # and incomplete comparisons must respect the same evidence boundary.
+        from beta.quote_presentation import owned_calculation
+        source=owned_calculation(db,session,snapshot,args['quote_source_id'])
+        if source and source.payload['arguments'].get('compare_party_sizes'):
+            return {'status':'not_applicable','reason':'comparison_needs_sourced_fields',
+                    'state_changed':False,'retryable':True,
+                    'correction':'Nothing shown. Use this quote_source_id with only relevant approved reply_fields. '
+                                 'Amounts and differences are already calculated. Select fields for questions or '
+                                 'later checks. For other concerns, show the quote card and then answer separately.'}
     if args.get('invitation'):
         # Check before creating a card. A denied invitation must leave the
         # unmodified quote available to answer the question alone.
@@ -203,7 +216,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
         from beta.advisor_delivery import dated_connection, edition
         trip = db.get(Record, session.payload['trip_id'])
         locale = edition(snapshot['config'], mode, args)
-        line = dated_connection(trip.payload, locale)
+        line = dated_connection(trip.payload, locale, snapshot['config'])
         if not line:
             return {'status':'insufficient_data','reason':'answer_scope_unavailable',
                     'correction':'Recheck the guest duration and start. Nothing displayed.'}
@@ -219,6 +232,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
         return {'status':'not_applicable','reason':'tool_permission_denied'}
     en = args['display_language']=='en'
     hans = not en and simplified(snapshot,mode,args)
+    pack = extra_pack(snapshot['config'],args['display_language'])
     labels = {'start_place':('當地行程起點','Local tour starts in'), 'end_place':('當地行程終點','Local tour ends in'),
               'duration_days':('行程天數','Duration')}
     if hans:
@@ -240,8 +254,8 @@ def present_reply(db, session, snapshot, service, args, job_id):
         if key=='stay_pattern':
             itinerary=service.itinerary(product)
             sequence=itinerary['overnight_sequence']
-            text=stay_text(sequence,en,hans)
-            if not text and service.entities[product]['kind']=='route' and sequence.get('reason')=='overnight_span_unconfirmed':
+            text=stay(pack,sequence) if pack else stay_text(sequence,en,hans)
+            if not pack and not text and service.entities[product]['kind']=='route' and sequence.get('reason')=='overnight_span_unconfirmed':
                 text=('I still need to check where you would stay each night before I can confirm '
                       'whether you can keep the same hotel.' if en else
                       '每晚住哪里还要核对，目前没法确定能否全程住同一家酒店。' if hans else
@@ -259,7 +273,8 @@ def present_reply(db, session, snapshot, service, args, job_id):
                         'correction':'Read the qualified facts first. Use the applicable source card or explain the evidence in the guest language.'}
             fact=coverage[key]
             fields[key]={'fact_id':fact['id'],'public_digest':digest(fact)}
-            lines.append(coverage_line(key,fact,args['display_language'],hans))
+            lines.append(message(pack,key,text=fact['value']) if pack else
+                         coverage_line(key,fact,args['display_language'],hans))
             continue
         if key in ('room_supplement','tip'):
             applicable = [t['id'] for t in terms if t['kind']==key]
@@ -267,7 +282,9 @@ def present_reply(db, session, snapshot, service, args, job_id):
                 return {'status':'not_applicable','reason':'specific_terms_available',
                         'correction':'Check the dated financial_terms for the guest before describing the tipping policy.'}
             fields[key]={'term_ids':applicable,'amount_due':None}
-            if hans:
+            if pack:
+                lines.append(message(pack,key))
+            elif hans:
                 lines.append('房差要看实际分房和适用条件，只看人数还不能确定是否要补。' if key=='room_supplement'
                              else '小费怎么算、是否必付、由谁收取，这几点还需要核实。')
             elif key=='room_supplement':
@@ -282,6 +299,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
             return {'status':'insufficient_data','reason':'missing_route_fact','field':key,
                     'correction':'Omit this field and explain what remains unconfirmed.'}
         fields[key] = claim['value']
+        if pack:
+            values={'days':claim['value']} if key=='duration_days' else {'place':term(pack,key,claim['value'])}
+            lines.append(message(pack,key,**values))
+            continue
         suffix = (' days' if en else ' 天') if key=='duration_days' else ''
         lines.append(f"{labels[key][int(en)]} {claim['value']}{suffix}")
     receipt = {'product_id':product,'fields':fields,'release_digest':snapshot['digest'],
@@ -302,7 +323,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
             return card
         if card.get('already_presented'):
             return {**card,'kind':'reply','turn_complete':False}
-        lines.insert(0,fare_text(card['quotation'],en,hans))
+        lines.insert(0,card['localized_text'] if pack else fare_text(card['quotation'],en,hans))
         receipt.update(quote_source_id=args['quote_source_id'],presentation_id=card['presentation_id'])
     return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
 
@@ -387,6 +408,7 @@ def return_question(en,hans):
 
 
 def render_calendar(db,session,snapshot,args,job_id,result,receipt):
+    pack=extra_pack(snapshot['config'],args['display_language'])
     requirements=args.get('timing_requirements_only')
     if requirements and result.get('operation')!='local_itinerary':
         return {'status':'not_applicable','reason':'local_calculation_required'}
@@ -404,7 +426,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
             from beta.connection_review import connection_preview, verified_connection
             en=args['display_language']=='en'
             hans=simplified(snapshot,session.payload['mode'],args)
-            estimate=calendar_text(result,en,hans)
+            estimate=calendar(pack,result) if pack else calendar_text(result,en,hans)
             if questions==['dates']:
                 start=result['assumed_departure']
                 pair=verified_connection(db,session,start)
@@ -412,9 +434,11 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
                     return {'status':'insufficient_data','reason':'earlier_arrival_not_sourced',
                             'correction':'Use the estimate without a question. No unique earlier arrival conflict.'}
                 receipt['chronology_check']=pair
-                lines=[connection_preview(pair['previous_arrival']['date'],start,en,hans),estimate]
+                previous=pair['previous_arrival']['date']
+                lines=[message(pack,'date_conflict',previous=previous,start=start) if pack else
+                       connection_preview(previous,start,en,hans),estimate]
             else:
-                lines=[estimate, return_question(en,hans)]
+                lines=[estimate, message(pack,'return_endpoint') if pack else return_question(en,hans)]
             receipt['calendar_question']=questions[0]
             return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     if result.get('operation')=='local_itinerary':
@@ -435,19 +459,21 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
         hans=simplified(snapshot,session.payload['mode'],args)
         if requirements:
             receipt['timing_requirements_only']=True
-            text=('The local itinerary starts at the destination. To check whether the trip fits, we still need the arrival time and the return connections.'
+            text=(message(pack,'timing_requirements') if pack else
+                  'The local itinerary starts at the destination. To check whether the trip fits, we still need the arrival time and the return connections.'
                   if en else '当地行程要从抵达后开始算。能不能排得下，还得对一下到达时间和回程交通。' if hans else
                   '當地行程要從抵達後開始算。能不能排得下，還得對一下抵達時間和回程交通喔。')
         else:
-            text=calendar_text(result,en,hans)
+            text=calendar(pack,result) if pack else calendar_text(result,en,hans)
         lines=[text]
         if clarification:
             receipt['clarification_topic']=questions[0]
         elif questions:
             receipt['calendar_question']='return_endpoint'
-            lines.append(return_question(en,hans))
+            lines.append(message(pack,'return_endpoint') if pack else return_question(en,hans))
         return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
-    return commit_reply(db,session,snapshot,args,job_id,[calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode'],args))],receipt)
+    text=calendar(pack,result) if pack else calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode'],args))
+    return commit_reply(db,session,snapshot,args,job_id,[text],receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):

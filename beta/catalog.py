@@ -3,8 +3,11 @@ from datetime import date
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import Field, StrictInt, model_validator
+from pydantic import Field, StrictInt, TypeAdapter, model_validator
 from beta.domain import Document, Evidence, Claim
+from beta.locale_resources import Language
+
+_language = TypeAdapter(Language)
 
 
 class Scope(Document):
@@ -46,7 +49,7 @@ class CatalogFact(Document):
         if self.key == 'introduction_copy':
             def valid(values):
                 return (isinstance(values,dict) and bool(values) and
-                        all(lang in ('zh','en') and isinstance(text,str) and text.strip()
+                        all(_language.validate_python(lang) and isinstance(text,str) and text.strip()
                             for lang,text in values.items()))
             if not isinstance(self.value,dict):
                 raise ValueError('Introduction needs localized text')
@@ -338,12 +341,16 @@ class IntroductionItem(Document):
     reference_id: str
     image_role: Literal['overview','scene','stay','vehicle'] | None = Field(None, exclude_if=lambda v: v is None)
     # Alternate assets occupy the same slot, including on a language change.
-    material_by_language: dict[Literal['en','zh'], str] = Field(default_factory=dict, exclude_if=lambda v: not v)
+    material_by_language: dict[Language, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
+    caption_by_language: dict[Language, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
 
     @model_validator(mode='after')
     def material_variants(self):
         if (self.material_by_language or self.image_role) and self.kind != 'material':
             raise ValueError('Only image items have language variants')
+        if (self.caption_by_language.keys()-self.material_by_language.keys()
+                or any(not c.strip() or len(c)>300 for c in self.caption_by_language.values())):
+            raise ValueError('Captions must belong to a declared image edition')
         return self
 
 

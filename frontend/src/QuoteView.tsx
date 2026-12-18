@@ -1,7 +1,10 @@
 import React from 'react';
 import {ConditionalFare, DepartureDates} from './ConditionalFare';
 
-export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'en'}){
+export function QuoteView({result:r,language='zh'}:{result:any,language?:string}){
+ if(language!=='zh'&&language!=='en')return r?.localized_text?
+  <section lang={language} dir="auto" style={{whiteSpace:'pre-line'}}>{r.localized_text}</section>:
+  <p role="status">缺少所选语言的报价文案，未展示。</p>;
  const t=(zh:string,en:string)=>language==='en'?en:zh;
  const group=(v:string)=>v==='shared'?t('拼团','Shared tour'):v==='private'?t('独团','Private tour'):v==='custom'?t('定制','Custom tour'):t('团型待核实','Group type unconfirmed');
  const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v==='person_trip'?t('人／全程','person / trip'):v==='room'?t('间','room'):v;

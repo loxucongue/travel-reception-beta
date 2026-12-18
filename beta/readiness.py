@@ -8,6 +8,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from beta.catalog_service import CatalogService
+from beta.locale_rendering import extra_pack, fare, message
+from beta.locale_resources import BUILTIN, Language, MissingTranslation, available
+from beta.reception_entry import entry_fields
 from beta.scoped_rules import permission_denied
 from beta.source_reply import approved_coverage, coverage_line, simplified
 
@@ -15,7 +18,8 @@ from beta.source_reply import approved_coverage, coverage_line, simplified
 class Probe(BaseModel):
     model_config = ConfigDict(extra='forbid')
     mode: str
-    language: Literal['zh', 'en']
+    language: Language
+    market: str = Field(default='', exclude_if=lambda x:not x)
     as_of: date
     inspect_linked_media: bool = False
     departure: date | None = None
@@ -100,8 +104,10 @@ def stay_coverage(svc, snapshot, mode, route):
 
 def inspect_catalog(snapshot, probe, blob_root):
     cfg, mode = snapshot['config'], probe.mode
-    if mode not in cfg['modes']:
-        raise ValueError('Unknown mode')
+    entry_fields(snapshot,mode,probe.market)
+    if probe.language not in (cfg.get('locale_resources') or BUILTIN):
+        raise ValueError('Unknown language')
+    pack=extra_pack(cfg,probe.language)
     svc = CatalogService(snapshot['catalog'], probe.as_of, mode)
     material_by_id = {m.id:m for m in svc.catalog.materials}
     checked = {}
@@ -131,13 +137,16 @@ def inspect_catalog(snapshot, probe, blob_root):
             continue
         packages = [x for x in svc.catalog.introductions if x.product_id == rid and x.status=='approved']
         eligible = [x for x in packages if not x.service_modes or mode in x.service_modes]
-        show = allowed('present')
+        edition_allowed = available(cfg,probe.language,mode,probe.market,[rid])
+        show = allowed('present') and edition_allowed
         intro = svc.introduce([rid],probe.language) if show else {}
         items = intro.get('items',[])
         shown = {i['material_id'] for i in items if i['kind']=='material'}
         missing = sorted(mid for mid in shown if not exists(mid))
-        reason = ('disabled' if not show else 'no_package' if not packages else 'scope' if not eligible
-                  else 'conflict' if len(eligible)>1 else 'unavailable_item' if intro['status']!='success'
+        reason = ('locale_scope' if not edition_allowed else 'disabled' if not show else 'no_package' if not packages
+                  else 'scope' if not eligible else 'conflict' if len(eligible)>1
+                  else 'translation_missing' if intro.get('reason')=='locale_resource_unavailable'
+                  else 'unavailable_item' if intro['status']!='success'
                   else 'missing_blob' if missing else 'available')
         readable = allowed('read_catalog')
         facts = route['facts'] if readable else []
@@ -167,10 +176,29 @@ def inspect_catalog(snapshot, probe, blob_root):
         gaps=set(quote.get('missing',[]))
         if not quote.get('offers') and not quote.get('references'):
             gaps.update(reason for entry in quote.get('inapplicable',[]) for reason in entry.get('reasons',[]))
+        locale_gaps = ['introduction.'+k for k in intro.get('missing_items',[])] if pack else []
+        fee_preview={}
+        for key,fact in coverage.items():
+            try:
+                fee_preview[key]=(message(pack,key,text=fact['value']) if pack else
+                                  coverage_line(key,fact,probe.language,simplified(snapshot,mode)))
+            except MissingTranslation as exc:
+                locale_gaps.append(exc.key)
+        preview=None
+        if quote and show:
+            try:
+                preview={'localized_text':fare(pack,quote)} if pack else quote_preview(quote)
+            except MissingTranslation as exc:
+                locale_gaps.append('quote.'+exc.key)
+        invites=sale['proactive_contact'] and show
+        if pack and invites and not pack['messages'].get('invite'):
+            locale_gaps.append('invite')
+            invites=False
+        if cfg.get('locale_resources'):
+            row.update(locale_allowed=edition_allowed,locale_gaps=locale_gaps)
         row.update(
             presentation_enabled=show,
-            fee_preview={k:coverage_line(k,f,probe.language,simplified(snapshot,mode)) for k,f in coverage.items()},
-            quote_preview=quote_preview(quote) if quote and show else None,
+            fee_preview=fee_preview, quote_preview=preview,
             quote_gaps=sorted(gaps),
             intro=reason, items=items, missing=missing, shown_images=len(shown),
             package_modes=[p.service_modes for p in packages],
@@ -180,12 +208,12 @@ def inspect_catalog(snapshot, probe, blob_root):
             public_facts=len(facts), topics=sorted(keys), themes=route.get('themes',[]) if readable else [],
             materials=len(route['material_ids']) if show else 0,
             other_materials=len(set(route['material_ids'])-shown) if show else 0,
-            coverage=sorted(coverage), fees={k:keys[k] for k in ('included','excluded')},
+            coverage=sorted(fee_preview), fees={k:keys[k] for k in ('included','excluded')},
             quote_enabled=allowed('quote'), fares=dict(fares),
             quote_status=quote.get('status'),quote_kind=quote.get('quote_kind'),
             offer_count=len(quote.get('offers',[])), reference_count=len(quote.get('references',[])),
             scheduled=allowed('schedule_followup'), silence=cfg['policy'].get('silence_evaluation_enabled',False),
-            invites=sale['proactive_contact'] and show, handoff=allowed('handoff'),
+            invites=invites, handoff=allowed('handoff'),
             read_enabled=allowed('read_catalog'), search_enabled=allowed('search_catalog'))
     return {'rows':rows,'digest':snapshot['digest'],'probe':probe.model_dump(mode='json'),
             'scope':'configuration_only','checked_blobs':len(checked),

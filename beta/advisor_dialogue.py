@@ -188,11 +188,53 @@ def dialogue_occasion(data, product_id):
     return None
 
 
+def sourced_progress(trip, guest_messages):
+    """Link current claims only to guest words still available in this exchange.
+
+    Keys are existing event IDs. These are the advisor's recorded subjects,
+    not new facts, inferred intent, or permission to initiate contact.
+    """
+    result = {}
+    for key in ('travel_party', 'party_size', 'decision_participants', 'current_priority',
+                'interests', 'concerns', 'budget', 'accessibility', 'duration', 'dates',
+                'origin', 'destination', 'selected_route', 'service_mode', 'composition'):
+        value = trip.get(key) or {}
+        claims = value.values() if key in ('dates', 'interests', 'concerns') else (value,)
+        for claim in claims:
+            if claim.get('state') != 'known':
+                continue
+            source = next((e for e in reversed(claim.get('evidence', []))
+                           if e.get('source_kind') == 'customer_event'), None)
+            if not source:
+                continue
+            event, quote = source.get('source_id'), source.get('quote') or ''
+            if event in guest_messages and quote.strip() and quote in guest_messages[event]:
+                result.setdefault(event, set()).add(key)
+    return {key: sorted(fields) for key, fields in result.items()}
+
+
+def _current_subjects(data, guest):
+    """Resolve one active guest contribution, including consecutive bubbles."""
+    focus = data.get('conversation_focus', {})
+    progress = focus.get('progress', {})
+    latest = progress.get('inbound_event')
+    texts = focus.get('customer_statements_newest_first', [])
+    if (progress.get('trigger') != 'guest_message' or not latest or not texts
+            or texts[0].get('event_id') != latest):
+        return {}
+    events = {latest, *progress.get('inbound_group', [])}
+    sources = sourced_progress(data.get('trip', {}), {
+        m['event_id']: m['content'] for m in texts if m.get('event_id') in events})
+    if sources:
+        guest.setdefault('exchange', {})['current_topics_by_guest_event'] = sources
+    return sources
+
+
 def practice_example(snapshot, mode, data, methods, product_id, requested):
     """At most one contrasting pair. It cannot activate a method or tool."""
     occasion = dialogue_occasion(data, product_id)
-    # Only a successful, current request for the matching skill can expose a
-    # demonstration. Prior receipt counts never establish intent or consent.
+    # Only a successful, current skill request can expose a full demonstration.
+    # Prior receipt counts never establish intent or consent.
     view = data.get('current_product_evidence', {})
     products = view.get('products', [])
     route_ids = [p['id'] for p in products]
@@ -207,6 +249,17 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
             single = item['id']
     fields = {a['arguments'].get('field') for a in data.get('current_turn_actions', [])
               if a['tool']=='update_trip' and a.get('arguments', {}).get('state') in ('known','undecided')}
+    focus = data.get('conversation_focus', {})
+    guest = focus.get('current_guest', {})
+    cfg = snapshot['config']
+    guided = (cfg.get('delivery_choices') or {}).get('guided_delivery', False)
+    if guided:
+        current = _current_subjects(data, guest)
+        fields = {field for topics in current.values() for field in topics}
+        # A prior introduction is context for the new question, not a sales
+        # cue. Keep the original delivery receipts, without a second pitch.
+        if 'consultation_progress' in guest and focus.get('progress', {}).get('trigger') == 'guest_message':
+            guest['consultation_progress'].pop('use', None)
     reads = data.pop('_example_reads', {}).get(single, ())
     def choices(stage):
         eligible=[]
@@ -227,9 +280,8 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
     # A pending verification and delivered material can coexist. Keep work
     # status as the primary lesson. A verified offer illustrates what the
     # advisor could do with already delivered material, not a new action.
-    guest=data.get('conversation_focus',{}).get('current_guest',{})
     receipt=guest.get('delivery',{}).get('shown_by_product',{}).get(product_id,{})
-    if (snapshot['config'].get('delivery_choices') and occasion in ('pending','quoted')
+    if (not guided and snapshot['config'].get('delivery_choices') and occasion in ('pending','quoted')
             and product_id and single==product_id and receipt.get('full_intro_seen')
             and receipt.get('quote_seen') and 'first_invitation' in guest.get('contact',{})
             and not any(data.get(k) for k in ('communication','image_review_pending','contact_review',
@@ -246,13 +298,51 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
                 'scope':'A possible convenience for discussion. No new fact, consent or work status. '
                         'If relevant, offer the help and consider one invitation in the same message. '
                         'Let them decide before writing a handout.'}
-    for example in choices(occasion):
+    candidates = choices(occasion)
+    scoped = cfg.get('scoped_methods', {})
+    contact_requested = any(name == 'contact' or scoped.get(name, {}).get('replaces_skill') == 'contact'
+                            for name in requested)
+    if guided and occasion == 'pending' and product_id and receipt.get('full_intro_seen'):
+        # Keep the pending task. They can still ask for an example of how to
+        # share already-delivered material, never a claim of completed work.
+        if contact_requested or 'decision_participants' in fields:
+            candidates = choices('quoted' if receipt.get('quote_seen') else 'introduced') + candidates
+    if guided and contact_requested:
+        # A successful on-demand read takes precedence over an incidental
+        # demonstration selected by a catalog read in the same turn.
+        candidates.sort(key=lambda e: not e['includes_invitation'])
+    for example in candidates:
         skill = ('contact' if example['includes_invitation'] else
                  {'scheduled': 'reengagement', 'pricing': 'pricing'}.get(occasion, 'consultation'))
-        scoped = snapshot['config'].get('scoped_methods', {})
         method = next((m for m in methods if m['name'] == skill or
                        scoped.get(m['method_id'], {}).get('replaces_skill') == skill), None)
+        if guided and method is None:
+            continue
         if method is None:
+            return
+        explicit = bool({skill, method['name'], method['method_id']} & requested)
+        if guided:
+            if example['includes_invitation']:
+                from beta.advisor_delivery import contact_choices
+                # This controls teaching material only. The invitation tool
+                # remains available without logging a decision or reading a skill.
+                if (not single or 'first_invitation' not in guest.get('contact', {})
+                        or not contact_choices(cfg, mode, data, data.get('_invitation_permission'))
+                        or 'present' not in cfg['tools'] or permission_denied(snapshot,'present',route_ids,mode)
+                        or data.get('contact_review') or data.get('image_review_pending')
+                        or not (explicit or 'decision_participants' in fields
+                                or fields.intersection(example.get('after_fields', ())))):
+                    continue
+            if explicit:
+                return {key: example[key] for key in ('situation','help','sample','contrast')}
+            # Avoid a fabricated scene for a timer, a pause or a new guest.
+            # The base methods are active regardless of these optional examples.
+            if not (example['includes_invitation'] or example.get('after_fields')
+                    or example.get('after_dimensions')):
+                continue
+            method['field_practice'] = {
+                'hypothetical_only': example['situation'], 'judgment': example['help'],
+                'contrast': example['contrast'], 'tone_if_relevant': example.get('service_line') or example['sample']}
             return
         if example['includes_invitation'] and (
                 'present' not in snapshot['config']['tools']
@@ -262,7 +352,7 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
                 or data.get('image_review_pending') or data.get('communication')
                 or data.get('contact_review') or data.get('_invitation_permission')):
             continue
-        if not {skill, method['name'], method['method_id']} & requested:
+        if not explicit:
             # Automatic skills are often never explicitly loaded. Teach the
             # distinction without seeding a channel request or a script to copy.
             method['optional_judgment'] = example['help']

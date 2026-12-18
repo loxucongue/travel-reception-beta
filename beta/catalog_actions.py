@@ -142,11 +142,15 @@ class AdvisorReply(Arguments):
     remaining: str = Field('',max_length=220,description='With answer_to, what remains to be checked for a partial answer. Never mark an issue resolved on behalf of a guest.')
     commitment: Commitment | None = Field(None,description='Record an actual promise of later service in customer_message. A remaining question alone creates no task.')
 
+    def commitment_texts(self):
+        return (self.customer_message,)
+
     @model_validator(mode='after')
     def visible_link(self):
         if self.remaining and not self.answer_to.strip():
             raise ValueError('A remaining gap needs a question topic')
-        if self.commitment and (not self.commitment.excerpt.strip() or self.commitment.excerpt not in self.customer_message):
+        if self.commitment and (not self.commitment.excerpt.strip() or
+                                not any(self.commitment.excerpt in text for text in self.commitment_texts())):
             raise ValueError('Commitments require an exact excerpt of the customer message')
         return self
 

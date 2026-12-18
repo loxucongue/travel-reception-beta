@@ -19,6 +19,29 @@ def checked_input(body, candidate, mode='sales'):
     methods = json.loads(text.splitlines()[-1])
     autos = [m for m in methods if 'coaching_example' in m or 'optional_judgment' in m]
     conditions = [m for m in methods if 'conditional_practice' in m]
+    practice = [m for m in methods if 'field_practice' in m]
+    if practice:
+        cfg = candidate['config']
+        if (len(practice) != 1 or conditions or autos or evidence['explicit']
+                or not (cfg.get('delivery_choices') or {}).get('guided_delivery')):
+            raise ValueError('Unexpected guided example')
+        method, = practice
+        cue = method['field_practice']
+        choices = [ex for ex in cfg['advisor_examples'] if ex['mode']==mode and cue == {
+            'hypothetical_only':ex['situation'], 'judgment':ex['help'], 'contrast':ex['contrast'],
+            'tone_if_relevant':ex.get('service_line') or ex['sample']}]
+        if len(choices)!=1:
+            raise ValueError('Unverified guided example')
+        ex, = choices
+        skill = 'contact' if ex['includes_invitation'] else {
+            'scheduled':'reengagement', 'pricing':'pricing'}.get(ex['occasion'],'consultation')
+        scoped = cfg.get('scoped_methods',{}).get(method['method_id'])
+        if method['name']!=skill or (scoped and (scoped['replaces_skill']!=skill or
+                scoped['service_modes'] and mode not in scoped['service_modes'])) or (
+                not scoped and method['method_id']!=skill):
+            raise ValueError('Wrong skill for guided example')
+        return dict(evidence,automatic=[skill],illustration=ex['situation'],
+                    occasion=ex['occasion'],conditional_only=True)
     if conditions:
         if (len(conditions) != 1 or autos or evidence['explicit']
                 or not candidate['config'].get('delivery_choices')):

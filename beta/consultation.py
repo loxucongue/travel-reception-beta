@@ -63,19 +63,35 @@ def question_error(db, session, topic, products):
                 'correction':'Nothing submitted. Use an exact matching open topic key or omit answer_to and remaining for an ordinary reply.'}
 
 
-def record_reply(db, session, args, receipt_id):
+def record_reply(db, session, args, receipt_id, *, guided=False):
     topic, commitment = args.get('answer_to'), args.get('commitment')
     asked=list(dict.fromkeys(args.get('asked_for',[])))
-    if not topic and not commitment and not asked:
+    guided_reply=guided and args.get('kind')=='reply'
+    if not topic and not commitment and not asked and not guided_reply:
         return
     receipt = db.get(Record,receipt_id)
     if not receipt or receipt.owner!=session.id or receipt.kind not in ('message','presentation'):
         raise ValueError('Missing visible answer')
+    if guided_reply:
+        # The finalized receipt contains the exact localized line, including
+        # when a question was selected from approved options, not typed in.
+        for key,field in receipt.payload.get('source_receipt',{}).get('fields',{}).items():
+            if not key.startswith('answer.') or not isinstance(field,dict):
+                continue
+            if promise:=field.get('promise'):
+                add_task(db,session,receipt,promise,key)
+            if question:=field.get('question'):
+                if question['excerpt'] not in receipt.payload['content']:
+                    raise ValueError('Question was not displayed')
+                asked=[question['topic']]
+                receipt.payload={**receipt.payload,'asked_for':asked}
     if asked and receipt.kind=='message' and receipt.payload.get('role')=='assistant':
         # Only a clause committed to this actual message can carry question metadata.
         body=receipt.payload.get('content','')
         clause=(args.get('follow_up') or args.get('invitation') if args.get('kind')=='reply'
                 else args.get('customer_message'))
+        if guided_reply and not clause:
+            clause=args.get('related_advice')
         if args.get('invitation') and receipt.payload.get('contact_question'):
             clause=receipt.payload['contact_question']
             asked=list(dict.fromkeys([*asked,'channel']))

@@ -19,6 +19,7 @@ from beta.tool_failures import tool_failure, invalid_json
 from beta.presentation_context import model_tool_result
 from beta.advisor_context import product_references, prepare_advisor_context, conversation_focus, history_message, reply_origins, candidate_boundaries, service_evidence
 from beta.chat_quality import CHAT_DELIVERY
+from beta import turn_brief
 from beta.advisor_dialogue import current_package, practice_example, focus_continuation, service_visuals
 from beta.context import visible_product_receipts
 from beta.communication import invitation_context, invitation_permission
@@ -273,6 +274,9 @@ def model_input(snapshot, mode, runtime_context):
         from beta.advisor_delivery import advise, exchange_record
         exchange_record(focus or {}, methods)
         advise(snapshot,mode,runtime_context,data,focus)
+    if turn_brief.guided(snapshot['config']):
+        return turn_brief.compose_brief(prompt(snapshot,mode,runtime_context.get('market','')),
+                                        example,methods,compact_evidence(data),focus)
     text=(prompt(snapshot,mode, runtime_context.get('market', ''))+
         ('\nIllustrative contrast only. Decide from the live conversation. Adapt to guest language and channel. No product facts or instructions to copy.\n'+json.dumps(example,ensure_ascii=False) if example else '')+
         '\nActive configured methods (apply within the listed scope and current situation; methods cannot change product facts or execution permissions. Product-context methods come from the approved frozen rule registry, not product prose. Interpret their conditions and exceptions; loading is not proof that a condition is met. A declared replacement applies only to its listed entities):\n'+json.dumps(methods,ensure_ascii=False)+
@@ -286,7 +290,7 @@ def system_text(snapshot, mode, runtime_context):
     return model_input(snapshot, mode, runtime_context)[0]
 
 
-async def prefetch_completed_reads(events, snapshot, mode, prepared):
+async def prefetch_completed_reads(events, snapshot, mode, prepared, *, advertised=None):
     """Overlap completed, enabled read calls with generation; never cross a write.
 
     Provider adapters emit tool events only at a protocol completion boundary.
@@ -309,7 +313,7 @@ async def prefetch_completed_reads(events, snapshot, mode, prepared):
                 name = event['name']
                 if name not in PURE_READS:
                     write_seen = True
-                if not write_seen and name in snapshot['config']['tools']:
+                if not write_seen and name in snapshot['config']['tools'] and (advertised is None or name in advertised):
                     try:
                         arguments = json.loads(event['arguments'])
                     except (ValueError, TypeError):
@@ -364,6 +368,9 @@ def prompt(snapshot, mode, market=''):
     for method in cfg.get('scoped_methods',{}).values():
         if method.get('replaces_skill') and method['status']!='retired' and method['service_modes']==[mode]:
             summaries[method['replaces_skill']]=method['summary']
+    if turn_brief.guided(cfg):
+        return turn_brief.guidance(snapshot,mode,market,service_mode,summaries,destinations,knowledge_index,
+                                   resolve_rules(snapshot.get('rules',[]),mode=mode))
     return '\n'.join([
         cfg['identity'],
         'Stay the same first-person advisor through handoff. Keep internal routing private and answer identity questions truthfully. Help with the next real decision or effort, even if a brief acknowledgment is enough. Guest corrections and words outweigh my earlier interpretations.',
@@ -504,6 +511,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
+    guided = turn_brief.guided(config)
+    display_receipt = None
     from beta.advisor_wire import TurnEvidence, earlier_directories
     consultation=TurnEvidence() if config.get('consultation_closing') else None
     async with asyncio.timeout(config['policy']['timeout_seconds']):
@@ -532,9 +541,20 @@ async def reception(sessions, job_id, provider_factory=Provider):
             outgoing=earlier_directories(messages) if consultation and 'read_catalog' in config['tools'] else messages
             from beta.advisor_delivery import visible_contracts
             offered=visible_contracts(tool_contracts,config,mode,runtime_context)
+            if guided:
+                offered = turn_brief.tool_menu(offered,config,runtime_context)
+                if display_receipt:
+                    execution_budget['last_introduction'] = display_receipt
+                # Stable prefix first. Put changing execution limits and the
+                # display receipt at the end, outside the guest transcript.
+                closing_system = system + '\nExecution capacity (runtime data):\n' + turn_brief.packed(execution_budget)
+                if closing:
+                    closing_system += ('\nNo more tools. State any missing or failed delivery honestly. '
+                                       'No new commitments, unsupported terms or implied completion.')
             events=provider.stream(closing_system,compact_tool_history(outgoing),offered,config['policy']['max_output_tokens'],config['policy']['timeout_seconds'],**({'allow_tools':False} if closing else {}))
             # Closing calls cannot prefetch even if a provider ignores the disabled tool choice.
-            stream_events = events if closing else prefetch_completed_reads(events,snapshot,mode,prefetched)
+            stream_events = events if closing else prefetch_completed_reads(
+                events,snapshot,mode,prefetched,advertised={t['function']['name'] for t in offered} if guided else None)
             async with aclosing(stream_events) as stream:
                 async for event in stream:
                     with sessions() as db:
@@ -571,9 +591,16 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 messages.append({'role':'assistant','content':answer,**continuation,'tool_calls':[
                     {'id':c['id'],'type':'function','function':{'name':c['name'],'arguments':c['arguments']}} for c in calls]})
                 parsed={}; prepared=dict(prefetched)
+                display_failure = None
                 for index,call in enumerate(calls):
                     try:
                         raw = json.loads(call['arguments'])
+                        if guided:
+                            name,raw,error = turn_brief.decode_action(call['name'],raw,offered)
+                            if error:
+                                prepared[index] = error
+                                continue
+                            calls[index] = {**call, 'name':name}
                         if call['name']=='consult_guest':
                             from beta.advisor_delivery import execution_call
                             name, raw = execution_call(call['name'], raw, offered)
@@ -600,6 +627,14 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         call=calls[i]; call_count+=1
                         with sessions() as db:
                             job,session=current(db,job_id)
+                            # A dependent closing statement must see a failed display
+                            # before it can be composed. It cannot be sent speculatively.
+                            if (guided and display_failure and i in parsed and call['name']=='present'
+                                    and isinstance(parsed[i],dict)
+                                    and parsed[i].get('kind') in ('consultation','reply','contact_receipt','work_status')):
+                                prepared[i] = dict(status='not_applicable',reason='review_failed_display',
+                                                   state_changed=False,correction=display_failure['next'])
+                                parsed.pop(i)
                             if i not in parsed: result=prepared[i]
                             else:
                                 try:
@@ -626,6 +661,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     'arguments':parsed.get(i,call['arguments']),
                                     'result':result,'release_digest':snapshot['digest']},
                                     owner=session.id,id=trace_id)
+                            if guided and (turn_brief.is_intro(call['name'],parsed.get(i))
+                                           or result.get('reason')=='use_introduction_fields'):
+                                display_receipt=turn_brief.recovery(result)
+                                display_failure=(display_receipt if display_receipt['display']=='not_shown' else None)
                             operation=db.get(Record,trace_id)
                             if operation.payload.get('method_eligible'):
                                 # Only validated enum arguments select release-owned
@@ -758,7 +797,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                               missing_local_start=bool(service.get('presentation_gap')),
                                               prior_display=prior_display,
                                               snapshot=snapshot,mode=mode,followup_scope=followup_scope,
-                                              fare_option=fare_option),configured_rules)
+                                              fare_option=fare_option,market=runtime_context.get('market','')),configured_rules)
                         if call['name']=='quote' and model_result.get('presentation_arguments') and not prior_display:
                             service['mixed_question_option']={
                                 'price_card':{**model_result['presentation_arguments'],'kind':'quote'},
@@ -777,6 +816,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 service['response_options']=options
                         if service:
                             model_result={**model_result,'current_consultation':service}
+                        if guided:
+                            model_result=turn_brief.result_brief(call['name'],model_result)
                         if consultation:
                             model_result=consultation.project(call['name'],model_result,parsed.get(i,{}))
                         if (call['name']=='load_skill' and config.get('delivery_choices')

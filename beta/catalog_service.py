@@ -745,6 +745,8 @@ class CatalogService:
                 'unavailable_ids': data['unavailable_ids']}
 
     def introduce(self, ids, display_language='zh'):
+        from beta.locale_resources import BUILTIN, language_gap
+        localized=display_language not in BUILTIN
         if len(ids)!=1:raise ValueError('Introduce one route at a time')
         product=self.entities.get(ids[0])
         if not product:return {'status':'insufficient_data','missing':['approved_product']}
@@ -757,6 +759,9 @@ class CatalogService:
                 fact=facts.get(item.reference_id)
                 if not fact:missing.append(item.id);continue
                 value=fact['value']
+                if localized and (fact['key']!='introduction_copy' or fact.get('qualifying_facts')):
+                    missing.append(item.id)
+                    continue
                 if fact['key']=='introduction_copy':
                     value=value.get(display_language)
                     if not value:
@@ -766,12 +771,18 @@ class CatalogService:
                               'value':value,'evidence':fact['evidence'],
                               **({'qualifying_facts':fact['qualifying_facts']} if fact.get('qualifying_facts') else {})})
             else:
-                mid=item.material_by_language.get(display_language,item.reference_id)
+                # A new language must explicitly select its asset. Neutral
+                # photography may reuse the primary ID; a map may need a translation.
+                mid=item.material_by_language.get(display_language,None if localized else item.reference_id)
                 if mid not in product['material_ids']:missing.append(item.id);continue
                 reference=next(r for r in product['material_references'] if r['id']==mid)
+                if localized:
+                    reference={**reference,'caption':item.caption_by_language.get(display_language,'')}
                 items.append({'id':item.id,'kind':'material','material_id':mid,
                               **({'image_role':item.image_role} if item.image_role else {}),
                               'reference':reference})
-        if missing:return {'status':'insufficient_data','missing_items':missing,'package_id':package.id}
+        if missing:
+            gap=language_gap(display_language,'introduction') if localized else {'status':'insufficient_data'}
+            return {**gap,'missing_items':missing,'package_id':package.id}
         return {'status':'success','kind':'introduction','package_id':package.id,'package_version':package.version,
                 'product_id':product['id'],'items':items,'display_language':display_language,'rehearsal_only':True}

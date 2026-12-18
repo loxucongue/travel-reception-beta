@@ -73,6 +73,10 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
     if any(tool not in snapshot['config']['tools'] or
            permission_denied(snapshot,tool,[product_id],session.payload['mode']) for tool in ('quote','present')):
         return {'status':'not_applicable','reason':'tool_permission_denied'}
+    from beta.locale_resources import available, language_gap, MissingTranslation
+    if not available(snapshot['config'],args['display_language'],session.payload['mode'],
+                     session.payload.get('market',''),[product_id]):
+        return language_gap(args['display_language'],'locale_scope')
     binding = payload['quote_binding']
     if (binding['source_revision'] != session.revision or
             binding['pricing_context'] != pricing_context(db, session) or
@@ -117,6 +121,12 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
     if identical:
         result.update(repeat_source_id=args['repeat_source_id'],repeat_reason=args['repeat_reason'],
                       previous_presentation_id=identical.id)
+    from beta.locale_rendering import extra_pack, fare
+    if pack:=extra_pack(snapshot['config'],args['display_language']):
+        try:
+            result['localized_text']=fare(pack,result['quotation'])
+        except MissingTranslation as exc:
+            return language_gap(args['display_language'],exc.key)
     row = put(db,'presentation',{**result,'release_id':session.payload['release_id'],
         'source_revision':session.revision},owner=session.id)
     # A lookup, an unresolved fare or an idempotent read does not restart

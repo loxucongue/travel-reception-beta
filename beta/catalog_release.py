@@ -9,11 +9,16 @@ from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
 from beta.advisor_dialogue import AdvisorExample
 from beta.advisor_delivery import DeliveryChoices
+from beta.locale_resources import Language, LanguagePack, check_locales, language_contracts
 from typing import Literal
 
 
 def execution_contract(config):
     """Version the enabled interface. Unchanged releases retain their exact contract."""
+    if config.get('locale_resources'):
+        return 'advisor-dialogue-v22-locales'
+    if (config.get('delivery_choices') or {}).get('guided_delivery'):
+        return 'advisor-dialogue-v21-guided'
     extended = (config.get('party_comparison') or config.get('short_intro_slots')
                 or config.get('entry_points') or config.get('followup_topics')
                 or config.get('policy',{}).get('followup_opportunities'))
@@ -71,7 +76,7 @@ class DirectTextApproval(BaseModel):
     model_config=ConfigDict(extra='forbid')
     mode: str
     product_id: str
-    language: Literal['zh','en']
+    language: Language
     fact_id: str
     public_digest: str = Field(pattern='^[0-9a-f]{64}$')
 
@@ -82,6 +87,7 @@ class ReceptionConfiguration(BaseModel):
     identity: str
     catalog_id: str
     modes: dict[str,Mode]
+    locale_resources: dict[Language, LanguagePack] = Field(default_factory=dict, exclude_if=lambda v:not v)
     entry_points: dict[str, EntryPoint] = Field(default_factory=dict, exclude_if=lambda v:not v)
     followup_topics: dict[str, list[Topic]] = Field(default_factory=dict, exclude_if=lambda v:not v)
     short_intro_slots: dict[str, list[StrictInt]] = Field(default_factory=dict, exclude_if=lambda v:not v)
@@ -209,6 +215,7 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
         from beta.advisor_delivery import check_options
         check_options(body)
     validate_services(body)
+    check_locales(body)
     body=json.loads(json.dumps(body,ensure_ascii=False))
     return {**body,'digest':digest(body)}
 
@@ -224,8 +231,8 @@ def configured_contracts(config):
             spec['parameters']['properties'].pop('compare_party_sizes',None)
     if config.get('delivery_choices'):
         from beta.advisor_delivery import tool_choices
-        return tool_choices(contracts,config['delivery_choices'])
-    return contracts
+        contracts=tool_choices(contracts,config['delivery_choices'])
+    return language_contracts(contracts, config) if config.get('locale_resources') else contracts
 
 
 def release_tool_contracts(snapshot):

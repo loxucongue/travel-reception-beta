@@ -133,9 +133,20 @@ class CatalogExecutor:
         if name not in self.snapshot['config']['tools']:
             return {'status':'not_applicable','reason':'capability_disabled'}
         contract = CONTRACTS[name][0]
+        delivery=self.snapshot['config'].get('delivery_choices') or {}
+        guided=bool(delivery.get('guided_delivery'))
         if name=='present' and self.snapshot['config'].get('delivery_choices'):
-            from beta.advisor_delivery import DeliveryPresent
-            contract=DeliveryPresent
+            from beta.advisor_delivery import DeliveryPresent, GuidedPresent
+            contract=GuidedPresent if guided else DeliveryPresent
+            if (guided and isinstance(arguments,dict) and arguments.get('kind')=='introduction'
+                    and (arguments.get('follow_up') or arguments.get('asked_for'))):
+                return {'status':'invalid_arguments','reason':'introduction_requires_separate_reply',
+                        'retryable':True,'state_changed':False,'displayed':False,
+                        'correction':'Nothing shown. Retry the introduction with its product and language only. '
+                                     'Read the display receipt first. Then use consult_guest for any question.'}
+        if name=='present' and self.snapshot['config'].get('locale_resources'):
+            from beta.locale_resources import localized_present
+            contract=localized_present(contract)
         validation=arguments
         if (name=='present' and self.snapshot['config'].get('delivery_choices')
                 and isinstance(arguments,dict) and arguments.get('kind')=='reply'
@@ -202,16 +213,30 @@ class CatalogExecutor:
             from beta.consultation import question_error,record_reply
             result=None
             if name in ('present','handoff'):
-                if limited and (args.get('commitment') or args.get('other_commitments')):
+                lines=[delivery['answers'].get(key[7:],{}) for key in args.get('reply_fields',[])
+                       if guided and key.startswith('answer.')]
+                if limited and (args.get('commitment') or args.get('other_commitments') or
+                                any(line.get('promise_here') for line in lines)):
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
+                questions=[line['ask_for'] for line in lines if line.get('ask_for')]
+                if questions and (len(questions)>1 or args.get('follow_up') or args.get('invitation')):
+                    return {'status':'not_applicable','reason':'multiple_closing_questions',
+                            'correction':'Nothing shown. Keep a single question or invitation.'}
+                if questions and args.get('asked_for') and args['asked_for']!=questions:
+                    return {'status':'not_applicable','reason':'question_tag_mismatch',
+                            'correction':'Nothing shown. The question field already records its topic. Omit asked_for.'}
                 result=question_error(db,session,args.get('answer_to'),ids)
             if result is None:
                 payload={k:v for k,v in args.items() if k not in ('answer_to','remaining','commitment','other_commitments','asked_for')}
                 if name=='present' and (args.get('calendar_source_id') or args.get('local_span')):
                     payload['calendar_questions']=args.get('asked_for',[])
-                result = self._write(name, payload)
+                from beta.locale_resources import MissingTranslation, language_gap
+                try:
+                    result = self._write(name, payload)
+                except MissingTranslation as exc:
+                    result = language_gap(args['display_language'], exc.key)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
-                record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'))
+                record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'),guided=guided)
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
                 (result.get('operation')=='transit_estimate' or
@@ -354,6 +379,19 @@ class CatalogExecutor:
                 result['desk_request']=desk_request(db,session,source,'','',contact=True)
             return result
         if name == 'present':
+            from beta.locale_resources import available, language_gap
+            from beta.locale_rendering import extra_pack, message as translated
+            pack=None
+            if self.snapshot['config'].get('locale_resources'):
+                lang=args['display_language']
+                rendered=args['kind'] in ('introduction','reply','quote','work_status','contact_receipt')
+                if lang or rendered or args.get('invitation'):
+                    if not available(self.snapshot['config'],lang,session.payload['mode'],
+                                     session.payload.get('market',''),args['ids']):
+                        return language_gap(lang,'locale_scope' if lang else 'display_language')
+                    pack=extra_pack(self.snapshot['config'],lang)
+                    if pack and args['kind'] in ('itinerary','comparison','recommendation'):
+                        return language_gap(lang,'original_catalogue_card')
             if self.snapshot['config'].get('delivery_choices'):
                 from beta.advisor_delivery import contact_action
                 error=contact_action(self.snapshot['config'],session.payload['mode'],args)
@@ -370,7 +408,8 @@ class CatalogExecutor:
                 if (not latest or latest.payload.get('role')!='user' or claim.value!='provided' or not claim.evidence
                         or claim.evidence[-1].source_id!=latest.id):
                     return dict(status='not_applicable',reason='no_new_contact_receipt')
-                content=('Thanks, I’ve got it 😊' if args['display_language']=='en' else
+                content=(translated(pack,'contact_receipt') if pack else
+                         'Thanks, I’ve got it 😊' if args['display_language']=='en' else
                          '收到，记下啦😊' if simplified(self.snapshot,session.payload['mode'],args) else '收到，記下來囉😊')
                 message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
                     release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
@@ -384,6 +423,8 @@ class CatalogExecutor:
                 if not rendered:
                     return {'status':'not_applicable','reason':'no_open_task_in_current_release'}
                 content,receipt=rendered
+                if pack:
+                    content=translated(pack,'work_'+receipt['stage'])
                 message=put(db,'message',dict(role='assistant',content=content,job_id=self.origin_job_id,
                     release_id=session.payload['release_id'],model=self.snapshot['config']['provider'],
                     completion_scope='ordinary',action='work_status',work_receipt=receipt,rendered_language=args['display_language']),owner=session.id)

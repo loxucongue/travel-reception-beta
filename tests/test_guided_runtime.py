@@ -1,0 +1,105 @@
+"""Run the actual conversation loop with controlled model requests."""
+import asyncio
+from copy import deepcopy
+import json
+
+from beta import turn_brief
+from beta.advisor_delivery import visible_contracts
+from beta.catalog_release import release_tool_contracts
+from beta.catalog_runtime import reception
+from beta.db import Record
+from test_advisor_execution_receipts import env
+from test_guided_delivery import snapshot, records
+from test_advisor_delivery import messages
+
+
+def test_schema_projection_keeps_permitted_fields_and_scopes_planning():
+    snap=snapshot()
+    cfg=deepcopy(snap['config'])
+    cfg['skills']['planning']={}
+    offered=visible_contracts(release_tool_contracts(snap),cfg,'sales',{})
+    original=deepcopy(offered)
+    def by_name(ctx):
+        return {t['function']['name']:t['function'] for t in turn_brief.tool_menu(offered,cfg,ctx)}
+    menu=by_name({})
+    assert set(menu).isdisjoint(turn_brief.PLAN_ACTIONS)
+    assert 'introduction' not in menu['present']['parameters']['properties']['kind']['enum']
+    assert 'customer_message' not in menu['show_introduction']['parameters']['properties']
+    assert 'show_introduction' not in by_name({'human_control':{'owner':'advisor'}})
+    read=dict(tool='load_skill',arguments={'name':'planning'},result={'status':'success'},requested_now=True)
+    opened=by_name({'retrieved_evidence':{'sources':[read]}})
+    all_actions={t['function']['name'] for t in offered}
+    assert turn_brief.PLAN_ACTIONS & all_actions and set(opened) == all_actions | {'show_introduction'}
+    assert offered==original
+    assert turn_brief.decode_action('show_introduction',{},[])[2]['reason']=='action_not_open'
+    assert turn_brief.decode_action('check_plan',{},turn_brief.tool_menu(offered,cfg,{}))[2]['reason']=='action_not_open'
+
+
+def test_real_loop_waits_for_introduction_receipt_on_failure(env):
+    sessions,_=env
+    snap=snapshot()
+    with sessions() as db:
+        db.get(Record,'r').payload=snap
+        db.commit()
+    rounds=[]
+    class Advisor:
+        def __init__(self,_): pass
+        async def stream(self,system,messages,tools,*args,**kwargs):
+            rounds.append((system,deepcopy(messages)))
+            assert 'show_introduction' in {spec['function']['name'] for spec in tools}
+            def call(name, **params):
+                return dict(type='tool',name=name,id=f'{name}-{len(rounds)}',arguments=json.dumps(params))
+            if len(rounds)==1:
+                yield call('show_introduction',ids=['r'],display_language='zh',follow_up='Not allowed')
+                yield call('consult_guest',customer_message='You have seen the photos.')
+            elif len(rounds)==2:
+                yield call('show_introduction',ids=['r'],display_language='zh')
+            else:
+                yield call('consult_guest',customer_message='哪一段想再了解一下？')
+
+    asyncio.run(reception(sessions,'j',Advisor))
+    with sessions() as db:
+        tools=records(db,'tool')
+        outcomes=[r.payload['result'] for r in tools]
+        assert {r.get('reason') for r in outcomes} >= {'use_introduction_fields','review_failed_display'}
+        assert len([r for r in outcomes if r.get('complete') and r.get('presentation_id')])==1
+        actual=[m.payload['content'] for m in messages(db)]
+        assert 'You have seen the photos.' not in actual
+        assert '哪一段想再了解一下？' in actual
+    assert len(rounds)==3
+    assert '"display":"not_shown"' in rounds[1][0]
+    assert '"display":"complete"' in rounds[2][0]
+    assert rounds[2][1][-2]['tool_calls'][0]['function']['name']=='show_introduction'
+
+
+def test_guided_view_only_edits_program_descriptions():
+    guest='present(kind=introduction)'
+    raw={'items':[{'coverage':'Index only. use '+guest,'facts':[{'value':guest}]}]}
+    projected=turn_brief.result_brief('read_catalog',raw)
+    assert projected['items'][0]['coverage'].endswith('show_introduction')
+    assert raw['items'][0]['coverage'].endswith(guest)
+    assert projected['items'][0]['facts'][0]['value']==guest
+
+
+def test_successful_planning_read_opens_actions_only_in_the_current_turn(env):
+    sessions,_=env
+    snap=snapshot()
+    with sessions() as db:
+        db.get(Record,'r').payload=snap
+        db.commit()
+    menus=[]
+    class Planner:
+        def __init__(self,_): pass
+        async def stream(self,system,messages,tools,*args,**kwargs):
+            menus.append({spec['function']['name'] for spec in tools})
+            if len(menus)==1:
+                yield dict(type='tool',name='load_skill',id='load',arguments='{"name":"planning"}')
+            else:
+                yield dict(type='text',text='Do your dates include the return journey?')
+    asyncio.run(reception(sessions,'j',Planner))
+    assert len(menus)==2 and menus[0].isdisjoint(turn_brief.PLAN_ACTIONS)
+    assert menus[1] - menus[0] == set(snap['config']['tools']) & turn_brief.PLAN_ACTIONS
+    history={'retrieved_evidence':{'sources':[dict(tool='load_skill',arguments={'name':'planning'},
+                                                  result={'status':'success'},requested_now=False)]}}
+    offered=visible_contracts(release_tool_contracts(snap),snap['config'],'sales',history)
+    assert not {t['function']['name'] for t in turn_brief.tool_menu(offered,snap['config'],history)} & turn_brief.PLAN_ACTIONS

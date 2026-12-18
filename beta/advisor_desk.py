@@ -12,6 +12,7 @@ from sqlalchemy import select
 
 from beta.consultation import CLOSED, add_task, rows
 from beta.db import Record, Job, put, uid
+from beta.locale_resources import Language, available
 
 MAX_IMAGE = 4 * 1024 * 1024
 
@@ -46,6 +47,12 @@ def owned(db,s,id,kind):
 
 def desk(db,s):
     trip=db.get(Record,s.payload['trip_id']).payload
+    release=db.get(Record,s.payload['release_id'])
+    languages={}
+    if release and release.payload.get('config',{}).get('locale_resources'):
+        cfg=release.payload['config']
+        languages['languages']={tag:pack['name'] for tag,pack in cfg['locale_resources'].items()
+                                if available(cfg,tag,s.payload['mode'],s.payload.get('market',''))}
     answers=[]
     for question in trip.get('pending_questions',[]):
         if question['session_id']!=s.id:
@@ -71,7 +78,7 @@ def desk(db,s):
                          **{k:r.payload[k] for k in ('product_id','release_id','message_id','complete','next_item_index') if k in r.payload}})
     latest_review=next(iter(rows(db,s.id,'advisor_review')),None)
     return {'review':({k:latest_review.payload[k] for k in ('quality','answered','pace','last_message_id','revision','route_id')} if latest_review else None),
-        'revision':s.revision,'mode':s.payload['mode'],'release_id':s.payload['release_id'],
+        **languages,'revision':s.revision,'mode':s.payload['mode'],'release_id':s.payload['release_id'],
         'handoff_card':s.payload.get('handoff_card'),'human':bool(s.payload.get('handoff')),
         'questions':answers,'notes':notes,'communication':signals,'verified':s.payload.get('verified_contact',{}),
         'followup':s.payload.get('followup'),'rehearsal_only':True,'activity':activity,
@@ -166,7 +173,7 @@ class RehearsalReview(BaseModel):
     revision: int=Field(ge=1)
     last_message_id: str
     route_id: str
-    language: Literal['zh','en']
+    language: Language
     quality: Literal['usable','polish','major','critical']
     answered: Literal['yes','partly','no']
     pace: Literal['helpful','neutral','pressure']
@@ -185,6 +192,10 @@ def register(app,user,db_session,own_session,require,record,current_contract):
         current_contract(release)
         if body.route_id not in {r['id'] for r in release.payload['catalog']['entities'] if r['kind']=='route'}:
             raise HTTPException(422,'请选择本版线路')
+        cfg=release.payload['config']
+        market=s.payload.get('market','') if cfg.get('locale_resources') else ''
+        if not available(cfg,body.language,s.payload['mode'],market,[body.route_id]):
+            raise HTTPException(422,'本版本、接待模式、市场与产品未配置此语言')
         if s.revision!=body.revision or db.scalar(select(Job.id).where(Job.owner==s.id,Job.kind.in_(['reception','followup']),
                 Job.status.in_(['queued','running'])).limit(1)):
             raise HTTPException(409,'会话已更新或仍在接待')
@@ -194,6 +205,7 @@ def register(app,user,db_session,own_session,require,record,current_contract):
                 r.payload.get('role')=='assistant' and r.payload.get('actor')!='advisor' for r in history)):
             raise HTTPException(409,'请在模型实际答复后刷新并复核')
         review=put(db,'advisor_review',{**body.model_dump(),'release_id':release.id,'mode':s.payload['mode'],
+              **({'market':market} if market else {}),
               'digest':release.payload['digest'],'evidence_ids':[r.id for r in history],
               'reviewer_id':actor.id,'role':actor.payload['role'],'rehearsal_only':True},owner=s.id)
         db.commit()

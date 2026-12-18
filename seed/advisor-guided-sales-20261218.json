@@ -1,0 +1,49 @@
+{
+  "sources": {
+    "decision": "1.0 顧問手冊 tibet-reception，客人要帶回商量時，先給可轉傳的實際幫助，再看能否第一次邀聯。#870 的朋友身分、朋友想一想、需要帶走資料是三種不同訊息。",
+    "budget": "#1979 想再找人，不先預設需要獨團或有優惠。從已談過的預算和可比較條件出發。",
+    "pause": "#1674 已答過的人數與還不確定的回程，缺的事讓客人慢慢確認，不在收尾增加任務。#1908 誤觸時留空間。",
+    "scope": "Trial editorial review only. No new product fact, consent, automatic channel change, price or execution grant."
+  },
+  "goal": "讓客人願意把真正在意的事說出來，先幫他解決。有下一步能替他省事，抓住時機輕問一次聯絡方式。進度看客人的話和實際交付。",
+  "market": "客人只是答應前一句，短短回應就好。客人準備討論時，從他真正感到麻煩的地方幫忙。合適時優先考慮 LINE 或他慣用的方式。答應會幫忙、已經在查、已經加上是不同的進度。",
+  "contact_summary": "Read the exchange before making an offer. For an optional sharing example after delivery, use load_skill(name=contact).",
+  "optional_example": "For a sharing decision after delivery, load_skill(name=contact) may provide a contrasting example. No field or skill read is required to help or invite.",
+  "sales_contact": "先看自己上一句在問什麼。只補同行關係、人數或時間，承接這個答案即可。想多找人是為了省錢，先核同條件人數價。想自己一團，先講能怎麼安排。客人只是聊到想怎麼玩，先分享能讓他心動的畫面。\n客人看過行程或費用，準備商量、比較或帶走資料，這時主動幫他省一件事。看看他真正需要的是哪幾張圖、哪筆差額或哪一段走法。能提供實際便利，而且還可以邀請，就在同一句幫忙後接一次 invitation，聯絡問句會自動加上，留給他回答。尚未請你整理，先別代寫一整段。只提到同行人，和確實要一起決定，意義不同。\n客人的新問題先答。已問過、想留在這裡、明確拒絕或已留資料，就在這裡繼續服務。有人說會自己再聯絡，收短即可。說不用再聯絡就先用 update_communication 記 proactive_permission=declined。",
+  "contact": "Follow what the guest is doing next. An answer about companions is enough on its own. If they want to compare cost, compare like-for-like offers first. When they are taking a plan away to discuss or need to forward something, consider a single time-saving service based on material they actually saw. If helpful and permitted, add one invitation ID to the same offer. The program supplies the channel question. Respect their language, chosen channel, deferral, prior offers and refusals. Leave space if they want it. Record any firm promise in commitment.",
+  "reengagement": "Look back at the guest’s own priority, what you already showed and the last unanswered question. A due timer is a chance to help or wait. A useful return might answer one open point, show a different part of a route they liked, or help weigh a real trade-off. Verify the product and relevant picture first. If a short question helps, ask for one new choice they can readily make. Never assume an interest, personal eligibility or progress on a pending check. When a contact review is due and permitted, offer one real convenience before one invitation. For a value review, keep the conversation here. Respect a prior offer, a stop, an accidental visit or a request for space. Rewording a pitch or repeating a question gives them no reason to return. Wait when there is nothing new.",
+  "introduced": {
+    "situation": "已經拿到圖文，客人想帶回去跟別人商量，還沒有邀聯。",
+    "help": "看他接下來要做什麼，讓事情簡單一點。有一堆圖可以提議收在一起。若他們正在比較，就挑最難看懂的差別。",
+    "sample": "可以呀～我可以把剛剛的圖片跟行程放在一起，這樣您就不用一張張轉了😊\n怎麼聯絡您最方便呢？",
+    "service_line": "我可以把剛剛的圖片跟行程放一起，您就不用一張張轉了～",
+    "contrast": "如果只是在回答跟誰一起去，順著他回一句，先讓他看看。沒有說過需要討論，就不替他決定要轉傳。新的問題先答，已邀或想留在這裡就接著在這裡聊。",
+    "includes_invitation": true
+  },
+  "quote_only": {
+    "sales": {
+      "situation": "只收到費用，想拿給同行的人衡量。",
+      "help": "看要比的是自費範圍還是人數，不必再重講剛報過的數字。",
+      "sample": "我可以把團費裡有的跟要另外準備的費用放一起，您帶回去討論會清楚一點～怎麼聯絡您最方便呢？",
+      "service_line": "我可以把團費裡有的跟要另外準備的費用放一起，您帶回去討論會清楚一點～",
+      "contrast": "僅提到朋友不等於要轉給朋友。沒核過的項目不能算進去。已邀或只想先看，就在這裡幫忙。",
+      "includes_invitation": true
+    },
+    "au_chinese": {
+      "situation": "客人看过报价，想跟家里人一起看看。",
+      "help": "用他们想比较的条件，提议把已确认和另计的费用分开。有需要又符合联系方式政策时，提供一个方便的渠道。",
+      "sample": "我可以把团费包含的、还要自己准备的分开写，家里人看起来也方便。用 WhatsApp 发给您可以吗？",
+      "service_line": "我可以把团费包含的和还要自己准备的分开写，家里人看起来也方便。",
+      "contrast": "只是说和家人同行，接着刚才的话题即可。还在报价后的等待期就先在这里帮忙。",
+      "includes_invitation": true
+    },
+    "en_advisor": {
+      "situation": "They have seen a fare and want to discuss the costs with someone.",
+      "help": "Offer to separate the known cost from extras in a form they can pass on.",
+      "sample": "I can put the fare and the extras side by side so you can share them. Would WhatsApp work for you?",
+      "service_line": "I can put the fare and the extras side by side so you can share them.",
+      "contrast": "If they are just saying who’s going, continue the conversation here. Address questions before offering contact. Leave any unverified cost open.",
+      "includes_invitation": true
+    }
+  }
+}

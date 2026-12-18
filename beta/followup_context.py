@@ -18,6 +18,31 @@ def displayed_media(db, session):
     return seen
 
 
+def _review_basis(trip, history, pid, questions, session_id):
+    """Reference the same guest events as interactive consultation, by history position."""
+    from beta.advisor_dialogue import sourced_progress
+    rows = {m.id: (position, m.payload.get('content', '')) for position, m in history
+            if m.payload.get('role') == 'user'}
+    claims = sourced_progress(trip, {key: text for key, (_, text) in rows.items()})
+    # A price enquiry that was answered or withdrawn must not be promoted
+    # to a fresh objection just because an old concern note still exists.
+    live = {q['source_id']: q['status'] for q in questions
+            if q.get('session_id') == session_id and q.get('product_id') in ('', pid)
+            and q.get('status') in ('open', 'partial') and q.get('source_id') in rows
+            and q.get('quote') and q['quote'] in rows[q['source_id']][1]}
+    signals = []
+    for key, (position, _) in reversed(rows.items()):
+        names = [name for name in claims.get(key, ()) if name in (
+            'interests', 'current_priority', 'decision_participants', 'budget', 'accessibility')]
+        if key in live:
+            names.append(live[key] + '_question')
+        if names:
+            signals.append({'guest_position': position, 'recorded_subjects': names})
+        if len(signals) == 4:
+            break
+    return signals
+
+
 def review_exchange(db, session, history, questions, *, job=None):
     """Link needs to actual messages without duplicating guest or advisor wording."""
     # Match the 1-based visible history in catalog_runtime. A presentation alone
@@ -52,6 +77,16 @@ def review_exchange(db, session, history, questions, *, job=None):
     if job and job.payload.get('opportunity'):
         data = job.payload['opportunity']
         review = {'stage': data['stage'], 'product_id': data['product_id']}
+        snapshot = db.get(Record, session.payload['release_id']).payload
+        guided = (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery')
+        if guided:
+            trip = db.get(Record, session.payload['trip_id'])
+            links = _review_basis(trip.payload, visible, data['product_id'], questions, session.id)
+            if links:
+                review['guest_references'] = links
+                review['scope'] = ('History positions only. Check the actual question, later changes, '
+                                   'earlier replies and the applicable product. A recorded subject does '
+                                   'not prove a current objection, desire to share or willingness to move.')
         if job.payload['purpose'] == 'contact_invitation':
             if data['quote_id']:
                 review['previously_displayed'] = 'A priced rehearsal card, possibly conditional. No current fare or booking is established.'
@@ -61,9 +96,8 @@ def review_exchange(db, session, history, questions, *, job=None):
                 'Would one concrete service make it easier for this guest to take their next step now? '
                 'Consider one natural invitation only if that helps. No request, new consent or urgency '
                 'is implied. Wait if there is no reason beyond collecting a contact.')
-        elif data['stage'] == 'topic':
+        elif data['stage'] == 'topic' or (guided and data['stage'] == 'short' and data['product_id']):
             from beta.followup_opportunities import remaining_topics
-            snapshot = db.get(Record, session.payload['release_id']).payload
             review['options'] = remaining_topics(db, session, snapshot, data['product_id'])[:3]
             review['decision'] = (
                 'These are methods, not product claims. Choose at most one useful new angle or wait. '

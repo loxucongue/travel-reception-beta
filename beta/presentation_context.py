@@ -149,7 +149,7 @@ def fare_path(snapshot, mode, product_id):
             'relevant cost distinction once. Recording a need does not start a check.')
 
 
-def charge_options(view, snapshot, mode, product_id):
+def charge_options(view, snapshot, mode, product_id, market=''):
     # Route dimensions already reflect this release, permission scope and market.
     # A narrow read may have omitted the actual package terms.
     if view.get('kind')=='route' and 'available_dimensions' in view:
@@ -189,9 +189,16 @@ def charge_options(view, snapshot, mode, product_id):
     product=CatalogService(snapshot['catalog'],mode=mode).entities.get(product_id)
     if not product:
         return
-    for lang in ('zh','en'):
+    from beta.locale_resources import BUILTIN, available
+    from beta.locale_rendering import extra_pack
+    for lang in cfg.get('locale_resources') or BUILTIN:
+        if not available(cfg,lang,mode,market,[product_id]):
+            continue
+        pack=extra_pack(cfg,lang)
         coverage=approved_coverage(cfg,mode,product,lang)
         for key,fact in coverage.items():
+            if pack and not {key,'tip'}<=pack['messages'].keys():
+                continue
             scope.setdefault('documented_options',[]).append({
                 'when_relevant':fact['value'],'fact_id':fact['id'],
                 'arguments':{'kind':'reply','ids':[product_id],'display_language':lang,
@@ -279,7 +286,33 @@ def concern_evidence(claim):
     return {k: claim[k] for k in ('state', 'evidence', 'updated_event_revision') if k in claim}
 
 
-def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, followup_scope=None, fare_option=None, missing_local_start=False):
+def localized_previews(view,key,snapshot,mode,market,result,product_id=None):
+    """Expose only applicable previews and avoid injecting every translation."""
+    from beta.locale_resources import BUILTIN, MissingTranslation, available
+    from beta.locale_rendering import calendar, extra_pack, fare
+    from beta.source_reply import calendar_text, fare_text, simplified
+    cfg=(snapshot or {}).get('config',{})
+    previews={}
+    for lang in cfg.get('locale_resources') or BUILTIN:
+        if not available(cfg,lang,mode,market,[product_id] if product_id else []):
+            continue
+        pack=extra_pack(cfg,lang)
+        if pack:
+            try:
+                text=(fare if product_id else calendar)(pack,result)
+                if len(previews)<2:
+                    previews[lang]=text
+                else:
+                    view.setdefault('other_display_languages',[]).append(lang)
+            except MissingTranslation as exc:
+                view.setdefault('missing_translation',{})[lang]=exc.key
+        else:
+            render=fare_text if product_id else calendar_text
+            previews[lang]=render(result,lang=='en',simplified(snapshot,mode))
+    view[key]=previews
+
+
+def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, market='', followup_scope=None, fare_option=None, missing_local_start=False):
     if (name == 'update_trip' and result.get('status') == 'success'
             and arguments.get('field') == 'concerns' and isinstance(result.get('claim'), dict)):
         return {**result, 'claim': concern_evidence(result['claim'])}
@@ -292,7 +325,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             ('channel_preference','current_platform'):'Keep the next step and any estimate in this chat.',
             ('channel_preference','alternate_channel'):'Respond to the channel choice alone. If an identifier is still needed and welcome, one short request is enough. If they are getting it, acknowledge and wait. Keep dates, quotes and desk work out of this exchange.',
             ('external_consent','allowed'):'Permission is not contact details. If the guest is taking the next step now, a simple acknowledgement is enough. Keep unresolved trip questions for later.',
-            ('contact_status','provided'):'Use present(kind=contact_receipt,display_language=zh or en) if no other question remains. Contact review is internal. No work or outbound contact has begun.',
+            ('contact_status','provided'):'Use present(kind=contact_receipt,display_language=guest language) if no other question remains. Contact review is internal. No work or outbound contact has begun.',
         }.get((field,value))
         if cue:
             response = {**deepcopy(result),'service_now':cue}
@@ -314,7 +347,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             if windows := documented_windows(item.get('facts', [])):
                 item['calendar_limits'] = windows
             add_charge_coverage(item,presentation_enabled)
-            charge_options(item,snapshot,mode,item.get("id"))
+            charge_options(item,snapshot,mode,item.get("id"),market)
             if presentation_enabled and snapshot and snapshot['config'].get('delivery_choices'):
                 from beta.advisor_delivery import service_options
                 choices=service_options(item,snapshot,mode)
@@ -349,9 +382,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         if result.get('operation')=='transit_estimate':
             view=deepcopy(result)
             if presentation_enabled and result.get('calendar_record_id'):
-                from beta.source_reply import calendar_text, simplified
                 view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
-                view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+                localized_previews(view,'automatic_text_preview',snapshot,mode,market,result)
             view['response']=('For an arrival question use the outward estimate. For any connecting legs '
                               'check the guest’s dates and the available response_options first. '
                               'The return journey has not been calculated.')
@@ -368,9 +400,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                                       'Day of month, local duration and return connection are separate.'}
         view=deepcopy(result)
         if presentation_enabled and result.get('calendar_record_id'):
-            from beta.source_reply import calendar_text, simplified
             view['presentation_arguments']={'kind':'reply','calendar_source_id':result['calendar_record_id']}
-            view['automatic_text_preview']={lang:calendar_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            localized_previews(view,'automatic_text_preview',snapshot,mode,market,result)
             if result.get('operation')=='local_itinerary':
                 view['reply_contract']='Use this preview only for a local end-date question. Explain corrections and travel assumptions in consultation. Add a question with follow_up and a single matching asked_for tag. Alternatively asked_for=["return_endpoint"] alone renders the endpoint question.'
         return {**view, 'scope_of_result': {
@@ -387,11 +418,10 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         # Missing price bands can short-circuit before fee evidence is loaded.
         if 'financial_terms' in result:
             add_charge_coverage(view,presentation_enabled)
-            charge_options(view,snapshot,mode,arguments.get("product_id"))
+            charge_options(view,snapshot,mode,arguments.get("product_id"),market)
         if presentation_enabled and result.get('quote_record_id') and arguments.get('product_id') and any(
                 result.get(k) for k in ('offers','references','conditional_offers','conditional_references')):
-            from beta.source_reply import fare_text, simplified
-            view['automatic_text_preview'] = {lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            localized_previews(view,'automatic_text_preview',snapshot,mode,market,result,arguments['product_id'])
             view['presentation_arguments'] = {'kind':'reply', 'ids':[arguments['product_id']],
                                               'quote_source_id':result['quote_record_id']}
         if (presentation_enabled and snapshot and snapshot['config'].get('delivery_choices')
@@ -400,6 +430,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             options = quote_answers(snapshot, mode, arguments.get('product_id'))
             if options:
                 view['direct_answers'] = options
+            from beta.advisor_delivery import guide_quote
+            guide_quote(view, result, snapshot, mode, arguments.get('product_id'))
         if prior_display and 'presentation_arguments' in view:
             view['same_calculation_already_shown'] = prior_display
             source=prior_display.get('latest_guest_event')
@@ -416,9 +448,8 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
             view['party_scope']={'final_count':None,'bounds':deepcopy(result['query_party_bounds']),
                                  'meaning':'Compare the range as requested. Neither endpoint confirms attendance or room occupancy.'}
         if result.get('quote_kind')=='unpriced' and result.get('quote_record_id') and arguments.get('product_id') and presentation_enabled and not prior_display:
-            from beta.source_reply import fare_text, simplified
             view['gap_reply']={'kind':'reply','ids':[arguments['product_id']],'quote_source_id':result['quote_record_id']}
-            view['gap_preview']={lang:fare_text(result,lang=='en',simplified(snapshot,mode)) for lang in ('zh','en')}
+            localized_previews(view,'gap_preview',snapshot,mode,market,result,arguments['product_id'])
             view['gap_scope']='Display gap_reply with optional approved reply_fields. Leave follow_up and asked_for empty. A desk note records the need only.'
             if (snapshot or {}).get('config',{}).get('delivery_choices'):
                 view['gap_scope']=('This closes the conversation turn. Only use it if it answers the entire enquiry. '
