@@ -306,9 +306,9 @@ def compose_brief(prefix, example, methods, data, focus):
             'by_route': {pid:{k:v[k] for k in ('status','documented_night_count',
                 'different_label_from_previous_night_on_days','unknown_overnight_after_days') if k in v}
                 for pid,v in nights.items()},
-            'interpretation':'Use night_labels for each named night. A tour day is not a booked night. '
-                             'Matching reference labels are not a brand-wide or room guarantee. '
-                             'Only discuss the part still useful to the guest.'}
+            'interpretation':'Use night_labels for each named night. For adjacent stops use previous_night '
+                             'and following_night of that exact stay. A changed label does not count luggage moves. '
+                             'For hotel changes offer the sourced stay_pattern. Keep the focus on the guest’s concern.'}
     exchange = focus.get('current_guest',{}).get('exchange',{})
     if exchange.get('current_topics_by_guest_event'):
         exchange['companion_context'] = (

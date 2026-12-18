@@ -97,6 +97,18 @@ def attach_itinerary_anchors(product, schedule):
             days=schedule['days'][group['first_night']-1:group['last_night']]
             group['reference_label']=days[0]['overnight']['value']
             group['source_modules']=[day['module_id'] for day in days]
+            # Compare only the two immediate neighbours of this exact span.
+            # An absent/unknown night must not be replaced by a more distant stop.
+            for key,night in (('previous_night',group['first_night']-1),
+                              ('following_night',group['last_night']+1)):
+                if not 1 <= night < len(schedule['days']):
+                    continue
+                row=schedule['days'][night-1]
+                stay=row['overnight']
+                label=stay.get('value')
+                if (row['day']==night and stay.get('state')=='known'
+                        and isinstance(label,str) and label.strip()):
+                    group[key]=dict(night=night,module_id=row['module_id'],reference_label=label)
     duration=product.get('duration_days') or {}
     schedules=[f for f in product.get('facts',[]) if f['key']=='departure_schedule']
     if duration.get('state')!='known' or len(schedules)!=1:

@@ -101,6 +101,8 @@ def test_anchored_reference_dates_and_nights_stay_with_the_right_source():
     assert product['overnight_sequence']['documented_night_count']==10
     assert product['overnight_sequence']['night_labels'][1]==[2,'d2','B']
     assert span['reference_label']=='C' and span['source_modules']==['d4','d5','d6']
+    assert span['previous_night']==dict(night=3,module_id='d3',reference_label='A')
+    assert span['following_night']==dict(night=7,module_id='d7',reference_label='D')
     dates=product['reference_start_to_local_end']
     assert dates['source']=='ref' and dates['dates']=={
         '2027-03-20':'2027-03-30','2027-03-27':'2027-04-06',
@@ -268,3 +270,19 @@ def test_guest_focus_preserves_whole_ranges_and_rebuilds_on_change():
     context['recorded_contact_invitations']=[{'message_id':'i'}]
     assert view()['contact']=={'invitation_on_record':True}
     assert 'current_guest' not in context['conversation_focus']
+
+def test_adjoining_nights_do_not_cross_unknowns_or_borrow_the_last_day():
+    from beta.advisor_context import attach_itinerary_anchors
+    from beta.catalog_service import overnight_sequence
+    labels=['A','A',None,'B','B','C','C',None]
+    days=[dict(day=i,module_id=f'd{i}',overnight=dict(state='known',value=name))
+          for i,name in enumerate(labels,1)]
+    days[2]['overnight']=dict(state='inferred',value='guess')
+    days[-1]['overnight']['state']='unknown'
+    product={}
+    attach_itinerary_anchors(product,dict(days=days,overnight_sequence=overnight_sequence(days,len(days))))
+    a,b,c=product['overnight_sequence']['consecutive_reference_stays']
+    assert not {'previous_night','following_night'}.intersection(a)
+    assert 'previous_night' not in b and 'following_night' not in c
+    assert b['following_night']['night']==6 and c['previous_night']['night']==5
+    assert 'guess' not in str(product)
