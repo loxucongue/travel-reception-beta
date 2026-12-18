@@ -44,7 +44,8 @@ def prepare_followup(sessions, job_id):
             job.status = 'cancelled'
             job.result = {'sent':False, 'reason':'conversation_superseded_or_handed_off'}
         else:
-            config = db.get(Record, session.payload['release_id']).payload['config']
+            snapshot = db.get(Record, session.payload['release_id']).payload
+            config = snapshot['config']
             policy = config['policy']
             local = business_now().astimezone(ZoneInfo(policy['timezone']))
             start, end = policy['quiet_start'], policy['quiet_end']
@@ -53,6 +54,9 @@ def prepare_followup(sessions, job_id):
             same_day = last and datetime.fromisoformat(last).astimezone(local.tzinfo).date() == local.date()
             blocked = followup_block_reason(session.payload, job.payload['purpose'],policy)
             window=followup_window(db,session,policy)
+            if job.payload.get('opportunity') and not blocked and window['allowed']:
+                from beta.followup_opportunities import review_block
+                blocked = review_block(db, session, snapshot, job, window['source_event_id'])
             if not window['allowed']:
                 job.status='cancelled';job.result={'sent':False,'reason':window['reason'],'window':window}
                 session.payload={**session.payload,'followup':{'status':'cancelled','reason':window['reason']}}
@@ -60,6 +64,10 @@ def prepare_followup(sessions, job_id):
                 job.status = 'cancelled'; job.result = {'sent':False, 'reason':blocked}
             elif same_day or not policy['daily_followups'] or (job.payload['purpose'] == 'contact_invitation' and not config['modes'][session.payload['mode']]['proactive_contact']):
                 job.status = 'cancelled'; job.result = {'sent':False, 'reason':'current_policy'}
+            elif job.payload.get('opportunity') and job.available_at and job.available_at.replace(tzinfo=timezone.utc) > business_now():
+                # Do not treat a prematurely claimed job as a due opportunity.
+                job.status = 'evaluation_pending' if session.payload.get('evaluation') else 'scheduled'
+                job.lease_until = None
             elif quiet:
                 job.status = 'evaluation_pending' if session.payload.get('evaluation') else 'scheduled'; job.available_at = (business_now() + timedelta(minutes=30)).astimezone(timezone.utc); job.lease_until = None
             else:

@@ -1,5 +1,5 @@
 """Generic tool contracts and pure read dispatch for the v2 Agent."""
-from typing import Any, ClassVar, Literal
+from typing import Annotated, Any, ClassVar, Literal
 from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from beta.catalog_service import CatalogService
@@ -101,6 +101,11 @@ class SupplementSelection(Arguments):
 
 
 class Quote(Arguments):
+    compare_party_sizes: list[Annotated[int, Field(strict=True, ge=1, le=99)]] = Field(
+        default_factory=list, max_length=6, exclude_if=lambda x: not x,
+        description='Optional 2–6 different adult headcounts for a per-person comparison, e.g. [2,4,6]. '
+                    'Use for friends joining or comparing costs, not to save counts. Same product, group type '
+                    'and fare period only. Include known party size and choose group_type. No child or room estimate.')
     product_id: str = Field(description='Before quoting, finish any current updates to party_size, composition, travel_party, dates, duration or selected_route. Changes to those needs invalidate a saved quote. Then use the catalogue product ID.')
     query_scope: Literal['current_trip','reference'] = Field('current_trip', description='current_trip binds known party/child counts from saved customer needs; save those needs first and omit redundant count parameters. reference queries a deliberately different example, clearly separate from this customer price; it cannot establish a component fare for their party.')
     departure: str = ''
@@ -116,6 +121,10 @@ class Quote(Arguments):
 
     @model_validator(mode='after')
     def one_date_query(self):
+        if len(self.compare_party_sizes) == 1 or len(set(self.compare_party_sizes)) != len(self.compare_party_sizes):
+            raise ValueError('Compare at least two distinct adult headcounts or omit compare_party_sizes')
+        # Asking for the same tiers in a different order is the same calculation.
+        self.compare_party_sizes.sort()
         if self.departure and self.departure_window:
             raise ValueError('Choose an exact departure or a query window, not both')
         if len({s.term_id for s in self.supplements}) != len(self.supplements):
@@ -171,6 +180,7 @@ class Present(AdvisorReply):
     display_language: Literal['zh', 'en'] = Field('zh', description='Rendered answer and quotation labels; choose the guest language. Source terms stay verbatim and must be explained accurately in the guest language.')
     repeat_source_id: str = Field('', description='For an introduction or identical quote explicitly requested again, identify the customer message requesting it. Leave empty for first presentation.')
     repeat_reason: str = Field('', description='Brief reason for repeating the display; the model interprets the customer request.')
+    introduction_variant: Literal['full','switch'] = Field('full', description='Use switch only for an available shorter introduction after a different product was introduced. Omit for ordinary delivery or to finish unseen items.')
     introduction_limit: int | None = Field(None, ge=1, le=50, description='Omit for the complete remaining ordered introduction. Set only when intentionally choosing a shorter part for this conversation. The result records exactly what was presented and whether anything remains.')
     dimensions: list[str] = Field(default_factory=list, max_length=12,
         description='Only for recommendation, comparison or itinerary cards. Catalogue dimensions to display directly from records, e.g. itinerary or included. Choose from available_dimensions. Empty shows only a compact recommendation card. Unknown requested dimensions remain explicit.')
@@ -186,6 +196,9 @@ class Present(AdvisorReply):
 
     @model_validator(mode='after')
     def quote_fields(self):
+        if self.introduction_variant=='switch' and (self.kind!='introduction' or self.introduction_limit
+                or self.repeat_source_id or self.repeat_reason):
+            raise ValueError('Switch is an introduction without limit or repeat parameters')
         if self.kind=='contact_receipt':
             if self.model_fields_set-{'kind','display_language','chinese_script'}:
                 raise ValueError('Use contact_receipt only with display_language')
@@ -584,11 +597,15 @@ def read_call(snapshot, name, arguments, today=None, mode=None, *, verified_ackn
         return {'status':'success','instructions':body['instructions'],'method_id':args['name']} if body else {'status':'insufficient_data','missing':['skill']}
     service = CatalogService(snapshot['catalog'], today=today, mode=mode)
     if name == 'quote':
+        if args.get('compare_party_sizes') and not snapshot['config'].get('party_comparison'):
+            return {'status':'not_applicable','reason':'party_comparison_disabled'}
         # User/model arguments never authorize a prerequisite. Only the
         # conversation executor can supply source-validated tokens.
         args.pop('acknowledgements')
-        args.pop('query_scope')
-        return {**service.quote(**args,verified_acknowledgements=verified_acknowledgements,party_bounds=party_bounds),'source_as_of':service.today.isoformat()}
+        from beta.sales_quote_options import quote_for_guest
+        quotation = quote_for_guest(service, args, verified_acknowledgements=verified_acknowledgements,
+                                    party_bounds=party_bounds)
+        return {**quotation, 'source_as_of': service.today.isoformat()}
     readers={'search_catalog':service.search,'read_catalog':service.read,
              'compare_options':service.compare,'quote':service.quote}
     if name not in readers:raise ValueError('Not a pure read capability')

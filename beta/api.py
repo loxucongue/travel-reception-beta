@@ -351,6 +351,7 @@ def create_app(url=None):
         mode: str
         trip_id: str|None=None
         market: str = ''
+        entry_id: str = ''
 
     @app.post("/api/sessions")
     def new_session(body: NewSession, actor=Depends(user), db=Depends(db_session)):
@@ -358,8 +359,11 @@ def create_app(url=None):
         current_contract(release)
         if body.mode not in release.payload["config"]["modes"]:
             raise HTTPException(422, "Unknown mode")
-        if body.market and body.market not in release.payload['config']['modes'][body.mode].get('markets', {}):
-            raise HTTPException(422, 'Unknown market for this mode')
+        from beta.reception_entry import entry_fields
+        try:
+            entry = entry_fields(release.payload, body.mode, body.market, body.entry_id)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
         from beta.domain import Customer,TripNeeds
         if body.trip_id:
             trip=record(db,body.trip_id,'trip')
@@ -369,7 +373,7 @@ def create_app(url=None):
             trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner=actor.id)
             customer.payload={**customer.payload,'trip_ids':[trip.id]}
         r = put(db, "session", {"release_id": release.id, "mode": body.mode, "needs": {},'trip_id':trip.id,
-            **({'market':body.market} if body.market else {})}, owner=actor.id)
+            **entry}, owner=actor.id)
         trip.payload={**trip.payload,'conversation_ids':[*trip.payload['conversation_ids'],r.id]}
         db.commit()
         return public(r)

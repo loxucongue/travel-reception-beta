@@ -135,6 +135,8 @@ def product_references(snapshot, context):
     # Fresh inspected alternatives must not be crowded out by older notes.
     for id in context.get('method_entity_ids', []):
         add(id, 'inspected_this_turn')
+    for id in context.get('entry_candidates', {}).get('ids', []):
+        add(id, 'entry_reference_only')
     discussion = context.get('last_text_discussion', {})
     if discussion.get('release_id') and discussion['release_id']==context.get('active_release_id'):
         for rid in discussion['ids']:
@@ -353,7 +355,7 @@ def delivery_progress(data):
         row = progress.setdefault(product, {})
         if 'latest_intro' not in row:
             row['latest_intro'] = {k:item[k] for k in
-                ('execution_state','next_item_index','total_items','complete') if k in item}
+                ('execution_state','next_item_index','total_items','complete','introduction_variant','shown_indices') if k in item}
         if item.get('complete') is True:
             row['full_intro_seen'] = True
     for item in data.get('recent_quote_displays', []):
@@ -1342,6 +1344,16 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
     current=progress(history,timed)
     if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
         current['inbound_event']=statements[0]['event_id']
+        # One decision can follow several consecutive bubbles. Retain only
+        # references to whole visible statements from this unanswered group.
+        pending=[]
+        for message in reversed(history):
+            if message.payload.get('role')!='user':
+                break
+            pending.append(message.id)
+        if len(pending)>1:
+            current['inbound_group']=[s['event_id'] for s in statements if s['event_id'] in pending]
+            current['first_group']=len(pending)==len(history)
         # Point back into the visible transcript. Never duplicate seller text
         # (including stale claims or invitations) in the model's system context.
         recent=history[-40:]

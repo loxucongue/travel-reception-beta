@@ -1,8 +1,9 @@
 """Compile one immutable catalogue/method/policy version for the upgraded runtime."""
 import json
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 from beta.catalog import Catalog, compile_rules
 from beta.catalog_actions import CONTRACTS, schemas
+from beta.reception_entry import EntryPoint, Topic, validate_services
 from beta.config import Mode, Policy, digest
 from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
@@ -11,7 +12,12 @@ from beta.advisor_delivery import DeliveryChoices
 from typing import Literal
 
 
-EXECUTION_CONTRACT = 'advisor-dialogue-v19'
+def execution_contract(config):
+    """Version the enabled interface. Unchanged releases retain their exact contract."""
+    extended = (config.get('party_comparison') or config.get('short_intro_slots')
+                or config.get('entry_points') or config.get('followup_topics')
+                or config.get('policy',{}).get('followup_opportunities'))
+    return 'advisor-dialogue-v20' if extended else 'advisor-dialogue-v19'
 
 
 class ScopedMethod(BaseModel):
@@ -76,6 +82,9 @@ class ReceptionConfiguration(BaseModel):
     identity: str
     catalog_id: str
     modes: dict[str,Mode]
+    entry_points: dict[str, EntryPoint] = Field(default_factory=dict, exclude_if=lambda v:not v)
+    followup_topics: dict[str, list[Topic]] = Field(default_factory=dict, exclude_if=lambda v:not v)
+    short_intro_slots: dict[str, list[StrictInt]] = Field(default_factory=dict, exclude_if=lambda v:not v)
     skills: dict[str,SkillDefinition] = Field(default_factory=dict)
     scoped_methods: dict[str,ScopedMethod] = Field(default_factory=dict)
     advisor_examples: list[AdvisorExample] = Field(default_factory=list, exclude_if=lambda v: not v)
@@ -85,11 +94,14 @@ class ReceptionConfiguration(BaseModel):
     policy: Policy = Field(default_factory=Policy)
     provider: str='unconfigured'
     connection_review: bool = Field(False,strict=True,exclude_if=lambda v:not v)
+    party_comparison: bool = Field(False,strict=True,exclude_if=lambda v:not v)
     consultation_closing: bool = Field(False,strict=True,exclude_if=lambda v:not v)
     delivery_choices: DeliveryChoices | None = Field(None,exclude_if=lambda v:v is None)
 
     @model_validator(mode='after')
     def capabilities(self):
+        if self.party_comparison and 'quote' not in self.tools:
+            raise ValueError('Comparing fares requires quote')
         if self.consultation_closing and 'present' not in self.tools:
             raise ValueError('Consultation closing requires presentation')
         if self.connection_review and not {'calculate_dates','present'}.issubset(self.tools):
@@ -190,12 +202,13 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
                        (m.usage_permission.state!='known' or m.usage_permission.value is not True))
         if pending:
             raise ValueError('Unreviewed catalogue cannot enter a published release: ' + ', '.join(pending))
-    body={'schema_version':2,'execution_contract':EXECUTION_CONTRACT,'config':cfg,'catalog':graph.model_dump(mode='json'),
+    body={'schema_version':2,'execution_contract':execution_contract(cfg),'config':cfg,'catalog':graph.model_dump(mode='json'),
           'tool_contracts':configured_contracts(cfg),
           'rules':compile_rules(graph.rules),'model_spec':model_spec,'trial_only':trial}
     if cfg.get('delivery_choices'):
         from beta.advisor_delivery import check_options
         check_options(body)
+    validate_services(body)
     body=json.loads(json.dumps(body,ensure_ascii=False))
     return {**body,'digest':digest(body)}
 
@@ -203,6 +216,12 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
 def configured_contracts(config):
     contracts=schemas(config['tools'], connection_review=bool(config.get('connection_review')),
                       consultation_closing=bool(config.get('consultation_closing')))
+    for item in contracts:
+        spec=item['function']
+        if spec['name']=='present' and not config.get('short_intro_slots'):
+            spec['parameters']['properties'].pop('introduction_variant',None)
+        if spec['name']=='quote' and not config.get('party_comparison'):
+            spec['parameters']['properties'].pop('compare_party_sizes',None)
     if config.get('delivery_choices'):
         from beta.advisor_delivery import tool_choices
         return tool_choices(contracts,config['delivery_choices'])
@@ -212,7 +231,7 @@ def configured_contracts(config):
 def release_tool_contracts(snapshot):
     """Never silently run a release against a different public tool contract."""
     frozen = snapshot.get('tool_contracts')
-    if snapshot.get('execution_contract') != EXECUTION_CONTRACT:
+    if snapshot.get('execution_contract') != execution_contract(snapshot['config']):
         raise ValueError('Execution contract changed; compile and evaluate a new release')
     if frozen is None or frozen != configured_contracts(snapshot['config']):
         raise ValueError('Tool contracts changed or were not captured; compile and evaluate a new release')

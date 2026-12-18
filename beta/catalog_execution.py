@@ -145,6 +145,8 @@ class CatalogExecutor:
             if source:
                 validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
         args = contract.model_validate(validation).model_dump()
+        if name=='present' and args.get('introduction_variant')=='full':
+            args.pop('introduction_variant')
         if name == 'present' and 'related_advice' in args:
             if not args['related_advice']:
                 args.pop('related_advice')
@@ -437,6 +439,7 @@ class CatalogExecutor:
             if args['kind']!='introduction':
                 args.pop('display_language')
             introduction_limit=args.pop('introduction_limit',None)
+            variant=args.pop('introduction_variant','full')
             repeat_source=args.pop('repeat_source_id','');repeat_reason=args.pop('repeat_reason','')
             if repeat_source or repeat_reason:
                 source=db.get(Record,repeat_source)
@@ -457,13 +460,11 @@ class CatalogExecutor:
                             and r.payload.get('package_version')==result['package_version']
                             and r.payload.get('repeat_source_id','')==repeat_source
                             and r.payload.get('release_id')==session.payload['release_id']]
-                offset=max((r.payload.get('next_item_index',len(r.payload.get('items',[]))) for r in matches),default=0)
-                total=len(result['items'])
-                if offset>=total:return {'status':'success','kind':'introduction','already_presented':True,
-                                         'complete':True,'items':[]}
-                end=total if introduction_limit is None else min(total,offset+introduction_limit)
-                result={**result,'items':result['items'][offset:end],'start_item_index':offset,
-                        'next_item_index':end,'total_items':total,'complete':end==total}
+                from beta.reception_entry import introduction_slice
+                result=introduction_slice(result,self.snapshot['config'],session.payload['release_id'],
+                                          previous,matches,variant,introduction_limit)
+                if result.get('already_presented') or result['status']!='success':
+                    return result
                 result={**result,'execution_state':'recorded_for_rehearsal',
                         'repeat_source_id':repeat_source,'repeat_reason':repeat_reason,
                         'delivery_confirmed':False}

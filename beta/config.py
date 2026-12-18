@@ -47,6 +47,8 @@ class Policy(BaseModel):
     daily_followups: int = Field(1, ge=0, le=1)
     silence_evaluation_enabled: bool = Field(False, exclude_if=lambda enabled: not enabled, description='Opt-in: after an ordinary completed inbound reply, schedule one value_followup evaluation if no task exists. The model may wait; this does not require an invitation or message. Existing time, consent and human-control boundaries apply.')
     stop_followups_after_contact_added: bool = Field(True, description='Stop proactive tasks after the customer reports adding an external contact. Providing an ID alone is different; ordinary inbound questions remain answerable unless human control applies.')
+    followup_opportunities: bool = Field(False, strict=True, exclude_if=lambda v:not v)
+    followup_consultation_minimum: int = Field(3, ge=1, le=40, exclude_if=lambda v:v==3)
     followup_horizon_days: int = Field(7, ge=1, le=365, description='Business limit from the last customer message, not a guarantee of channel availability. At the deadline proactive evaluation and output stop.')
     followup_reply_delay_minutes: int = Field(5, ge=1, le=1440, description='Delay after a successfully committed reply, when the model selects after_response timing. Does not automatically classify a reply as a quote or create a task.')
     followup_alternative_delay_minutes: int = Field(60, ge=1, le=1440, description='Delay after a completed reply when the agent selects alternative_introduction with after_response timing. Applies to reference introductions across products, not a destination keyword trigger.')

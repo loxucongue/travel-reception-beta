@@ -79,6 +79,13 @@ def quote_contact_at(payload, config):
         return datetime.fromisoformat(card['at']) + timedelta(minutes=delay)
 
 
+def invitation_recorded(db, session):
+    from beta.db import Record
+    from sqlalchemy import select
+    return db.scalar(select(Record.id).where(
+        Record.kind=='contact_invitation',Record.owner==session.id).limit(1)) is not None
+
+
 def invitation_permission(db, session, config, job_id, *, with_quote=False):
     """Apply the same policy to the tool, combined replies and the decision context."""
     from beta.business_clock import business_now
@@ -87,6 +94,13 @@ def invitation_permission(db, session, config, job_id, *, with_quote=False):
     reason = invitation_block_reason(data, config)
     if reason:
         return {'blocked':reason}
+    job = db.get(Job, job_id) if job_id else None
+    if job and job.owner == session.id and job.kind == 'followup' and job.payload.get('opportunity'):
+        if job.payload['opportunity']['stage'] == 'topic':
+            return {'blocked':'topic_review_only',
+                    'service':'Only offer useful new information on this platform or wait.'}
+        if invitation_recorded(db, session):
+            return {'blocked':'invitation_already_displayed'}
     if not config['modes'][data['mode']].get('contact_followup_minutes'):
         return {}
     earliest = quote_contact_at(data, config)
@@ -94,7 +108,6 @@ def invitation_permission(db, session, config, job_id, *, with_quote=False):
         return {}
     # Only permission sourced from this inbound message can turn this into a
     # requested channel exchange. A timer cannot borrow a previous request.
-    job = db.get(Job, job_id) if job_id else None
     if (job and job.owner == session.id and job.kind in ('reception','evaluation_turn')
             and job.payload.get('revision') == session.revision
             and not job.payload.get('trigger') and job.payload.get('message_id')):
@@ -113,11 +126,8 @@ def invitation_permission(db, session, config, job_id, *, with_quote=False):
 
 def first_invitation_error(db, session, config, job_id, *, with_quote=False):
     """A voluntary first request is exclusive across all presentation formats."""
-    from beta.db import Record
-    from sqlalchemy import select
     reason=invitation_permission(db,session,config,job_id,with_quote=with_quote).get('blocked')
-    if not reason and db.scalar(select(Record.id).where(
-            Record.kind=='contact_invitation',Record.owner==session.id).limit(1)):
+    if not reason and invitation_recorded(db, session):
         reason='first_invitation_already_recorded'
     if reason:
         return {'status':'not_applicable','reason':reason,

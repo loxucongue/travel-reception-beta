@@ -2,3 +2,11 @@
 .configform{display:grid;gap:14px;max-width:850px}.editor .configform textarea{height:95px;font:inherit}.editor .configform details textarea{height:420px;font:13px monospace}.configform fieldset{border:1px solid #d4dfe5;border-radius:8px;padding:16px}.check{display:flex;align-items:center;margin-top:10px}.knowledgeform form{display:grid;gap:12px;max-width:800px;margin:18px 0}.knowledgeform textarea{min-height:150px}
 .reference-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:8px}.reference-months label{display:flex;align-items:center;gap:6px}.reference-months input{width:auto;margin:0}
 .catalog-editor fieldset{min-width:0;max-width:100%}.catalog-editor legend{max-width:100%;overflow-wrap:anywhere}.catalog-editor label{min-width:0}.catalog-editor input,.catalog-editor select,.catalog-editor textarea{min-width:0;width:100%}
+
+.rehearsal-setup{flex-wrap:wrap;gap:12px}
+.rehearsal-setup>label{min-width:0;grid-template-columns:minmax(0,1fr);flex:1 1 140px}
+.rehearsal-setup>label:first-child,.rehearsal-setup>label:last-of-type{flex:2 1 215px}
+.rehearsal-setup select{width:100%;min-width:0;text-overflow:ellipsis}
+.rehearsal-setup>button{white-space:nowrap;flex:none}
+.rehearsal-setup>small{flex-basis:100%;color:#52687c}
+@media(max-width:600px){.rehearsal-setup>label,.rehearsal-setup>label:first-child,.rehearsal-setup>label:last-of-type,.rehearsal-setup>button{flex:1 1 100%}}

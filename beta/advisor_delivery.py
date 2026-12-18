@@ -243,12 +243,14 @@ def visible_contracts(contracts, config, mode, runtime):
                 'One optional question on a product reply. For transit estimates omit this field. '
                 'Use only asked_for from the offered calendar presentation.')
             spec['function']['description'] = (
-                'Show verified material. Introduction: only kind, ids and display_language. '
+                'Show verified material. Introduction normally needs kind, ids and display_language. '
                 'After that you may continue the conversation. Reply: choose fields or a calculation '
                 'and the program writes the final answer. Copy the offered presentation parameters. '
                 'A calendar_source_id needs only display_language and any offered asked_for. '
                 'For work_status use the work_id. For contact_receipt use only kind and display_language. '
                 'Use consult_guest for a standalone personal answer.')
+            if 'introduction_variant' in props:
+                spec['function']['description'] += ' An offered switch variant shows just the approved differences.'
             if config['delivery_choices'].get('combined_answers'):
                 spec['function']['description'] += (
                     ' A reply completes this turn. For multiple needs, use related_advice with verified fields '
@@ -385,6 +387,9 @@ def advise(snapshot,mode,runtime,data,focus):
     available=contact_choices(cfg,mode,data,permission)
     if available:
         place['contact_choices']=available
+    if cfg.get('entry_points') and focus and focus.get('progress',{}).get('trigger')=='guest_message':
+        from beta.reception_entry import service_brief
+        service_brief(snapshot,mode,data,focus)
     stay=place.get('transport_and_stay',{})
     if stay and not stay.get('guest_local_start_sources'):
         stay['if_asked_to_confirm_fit']={

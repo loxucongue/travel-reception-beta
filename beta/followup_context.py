@@ -18,7 +18,7 @@ def displayed_media(db, session):
     return seen
 
 
-def review_exchange(db, session, history, questions):
+def review_exchange(db, session, history, questions, *, job=None):
     """Link needs to actual messages without duplicating guest or advisor wording."""
     # Match the 1-based visible history in catalog_runtime. A presentation alone
     # has no text position and is covered by the independent display receipts.
@@ -49,6 +49,31 @@ def review_exchange(db, session, history, questions):
              and replies[q['answer_id']] > guest[q['source_id']]]
     if links:
         result['recorded_answer_links'] = links[:3]
+    if job and job.payload.get('opportunity'):
+        data = job.payload['opportunity']
+        review = {'stage': data['stage'], 'product_id': data['product_id']}
+        if job.payload['purpose'] == 'contact_invitation':
+            if data['quote_id']:
+                review['previously_displayed'] = 'A priced rehearsal card, possibly conditional. No current fare or booking is established.'
+            else:
+                review['consultation_positions'] = sorted(guest[i] for i in data['question_sources'] if i in guest)
+            review['decision'] = (
+                'Would one concrete service make it easier for this guest to take their next step now? '
+                'Consider one natural invitation only if that helps. No request, new consent or urgency '
+                'is implied. Wait if there is no reason beyond collecting a contact.')
+        elif data['stage'] == 'topic':
+            from beta.followup_opportunities import remaining_topics
+            snapshot = db.get(Record, session.payload['release_id']).payload
+            review['options'] = remaining_topics(db, session, snapshot, data['product_id'])[:3]
+            review['decision'] = (
+                'These are methods, not product claims. Choose at most one useful new angle or wait. '
+                'Use previously_shown_fact_ids only as background. A different photo by itself '
+                'may not add value. Check prior text as well. Verify details in read_catalog before '
+                'making a claim. If a relevant picture helps, present a recommendation with its '
+                'material_ids and explain why it matters. Stay on the current platform without '
+                'asking for contact. If they are still considering an invitation and nothing '
+                'new is important to them, wait.')
+        result['opportunity'] = review
     return result
 
 

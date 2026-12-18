@@ -99,7 +99,7 @@ def introduction_context(db, session_id):
         {'id':row.id, **{key:row.payload.get(key) for key in (
             'product_id','package_id','package_version','release_id',
             'execution_state','start_item_index','next_item_index','total_items',
-            'complete','repeat_source_id','repeat_reason')}} for row in rows[:30]],
+            'complete','repeat_source_id','repeat_reason','introduction_variant','shown_indices')}} for row in rows[:30]],
         'introduction_history':{'has_older':len(rows)>30,
             'visible_executions':min(len(rows),30),
             'scope':'Recent introduction executions only, newest first. Quote and recommendation cards do not evict this history. An omitted execution is not proof of no previous introduction. Partial execution is not completion. Release and package versions describe what was shown, not current product truth. The present tool checks full stored execution history for repeat prevention.'}}

@@ -12,7 +12,10 @@ def pricing_context(db, session):
     trip = db.get(Record, session.payload['trip_id'])
     if not trip or trip.kind != 'trip':
         raise ValueError('Missing trip')
-    return digest({key:trip.payload.get(key) for key in PRICE_NEEDS})
+    # The entry market selects a communication style, not a traveller's
+    # nationality or a tariff. Never replay a saved card in a changed context.
+    return digest({'trip': {key: trip.payload.get(key) for key in PRICE_NEEDS},
+                   'mode': session.payload['mode'], 'market': session.payload.get('market', '')})
 
 
 def matching_quote(db, session, product_id, quotation, language=None):
@@ -95,11 +98,20 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
                 'quote_source_id':identical.payload['quote_source_id'],'presentation_id':identical.id,
                 'reason':'same_quote_already_shown',
                 'correction':'Nothing was shown. For an explicit price request copy redisplay_only_if_price_requested_again from quote with its repeat_source_id and repeat_reason, plus other requested reply_fields. Otherwise address the new point without quote_source_id or wait.'}
+    query = deepcopy(payload['arguments'])
+    comparison = payload['result'].get('party_comparison')
+    if comparison:
+        # Future turns see the query index, not the whole price record. The
+        # hypothetical counts must stay separate from saved customer needs.
+        query['party_comparison_scope'] = {
+            'status': comparison['status'],
+            'priced_adult_examples': [row['adults'] for row in comparison.get('rows', [])],
+            'meaning': 'These counts are examples only. Use the guest-sourced trip for actual numbers.'}
     result = {'status':'success','kind':'quote','product_id':product_id,
         'names':deepcopy(service.entities[product_id]['names']),
         'quote_source_id':source.id,'source_as_of':payload['result']['source_as_of'],
         'display_language':args['display_language'],
-        'query':deepcopy(payload['arguments']), 'quotation':deepcopy(payload['result']),
+        'query':query, 'quotation':deepcopy(payload['result']),
         'execution_state':'recorded_for_rehearsal','delivery_confirmed':False,
         'scope':'The guest can see this source-based quotation card in rehearsal. Its conditions and gaps are unchanged. No separate component prices, booking or external delivery have been created.'}
     if identical:

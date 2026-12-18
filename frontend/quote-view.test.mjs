@@ -14,6 +14,28 @@ const compiled={exports:{}};
 new Function('require','module','exports',source)(createRequire(import.meta.url),compiled,compiled.exports);
 const render=(result,language)=>renderToStaticMarkup(React.createElement(compiled.exports.QuoteView,{result,language}));
 
+test('Compare only quoted, same-scope adult rates and preserve the customer quotation',()=>{
+  const result={
+    offers:[{offer_id:'base',group_type:'shared',amount:'10780',currency:'CNY',unit:'person',
+             total:'21560',party_size:2,children:0}],
+    fare_guide_language:{value:'Mandarin',evidence:[{}]},
+    party_comparison:{status:'partial',group_type:'shared',baseline_adults:2,currency:'CNY',
+      valid_from:'2027-03-20',valid_until:'2027-04-10',departure:'2027-04-02',
+      eligibility:{minimum_notice_days:45},unpriced_sizes:[6],rows:[
+        {adults:2,amount:'10780',difference_per_adult:'0'},
+        {adults:4,amount:'10580',difference_per_adult:'-200',evidence:[{quote:'private raw text'}]},
+      ]},
+  };
+  for(const [lang,guide,gap] of [['zh','中文导游','另核的人数'],['en','Mandarin guide','Party sizes to check separately']]){
+    const html=render(result,lang);
+    for(const text of [guide,gap,'2027-04-02','45','CNY 10580','-200','CNY 21560']) assert.ok(html.includes(text));
+    assert.doesNotMatch(html,/private raw text|42320/);
+    assert.doesNotMatch(render({...result,party_context:{query_scope:'reference'}},lang),/CNY 10580/);
+    assert.doesNotMatch(render({...result,party_comparison:{...result.party_comparison,
+      status:'insufficient_data'}},lang),/CNY 10580/);
+  }
+});
+
 test('Public fields only and conditional charges stay outside the base total',()=>{
   const row={status:'approved',audience:'customer',id:'meal',value:'早餐',qualifying_facts:[{value:'private note'}]};
   const input={

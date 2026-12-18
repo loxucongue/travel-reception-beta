@@ -195,7 +195,9 @@ async def _evaluate(sessions, job_id, provider_factory=Provider):
                 from beta.domain import Customer,TripNeeds
                 customer=put(db,'customer',Customer().model_dump(mode='json'),owner='evaluation:'+job_id)
                 trip=put(db,'trip',TripNeeds(customer_id=customer.id).model_dump(mode='json'),owner='evaluation:'+job_id)
-                s = put(db, "session", {"release_id": release_id, "mode": case["mode"], "needs": {}, "evaluation": job_id,'trip_id':trip.id,'case_id':case['id']}, owner="evaluation:" + job_id)
+                from beta.reception_entry import entry_fields
+                entry = entry_fields(snapshot,case['mode'],case.get('simulation_market',''),case.get('simulation_entry_id',''))
+                s = put(db, "session", {"release_id": release_id, "mode": case["mode"], **entry, "needs": {}, "evaluation": job_id,'trip_id':trip.id,'case_id':case['id']}, owner="evaluation:" + job_id)
                 customer.payload={**customer.payload,'trip_ids':[trip.id]}
                 trip.payload={**trip.payload,'conversation_ids':[s.id]}
                 sid = s.id

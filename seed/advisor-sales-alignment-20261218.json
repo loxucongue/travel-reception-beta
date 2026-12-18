@@ -1,0 +1,715 @@
+{
+  "source": {
+    "handbook_catalog": "36b4255fbc6bc06a7671cebc8ec782278ea37b493c0d7f9d9b14a712b97a8b45",
+    "methods": [
+      "tibet-reception/新客与整套介绍",
+      "tibet-reception/考虑时首次私讯邀请",
+      "tibet-reception/首次詢價",
+      "tibet-reception/多种人数比较",
+      "tibet-reception/沉默",
+      "service.taiwan_flights.flow",
+      "service.taiwan_flights.contact",
+      "service.taiwan_flights.airports",
+      "service.taiwan_flights.costs",
+      "service.age_requirements",
+      "peach-11d-2027",
+      "peach-9d-2027",
+      "tibet-linzhi-8d",
+      "tibet-essence-8d",
+      "tibet-overview-10d",
+      "tibet-winter-8d",
+      "beijing-micro-5d",
+      "harbin-tw-9d"
+    ],
+    "scope": "Method review for isolated rehearsal only. Factual statements use active 2.0 records. Previous fares, claims and image permissions do not transfer.",
+    "map_policy": "Preserve active simplified Chinese maps and their reviewed English translations only. The 10-day English asset is a scene owing to a day-order conflict. Harbin HB67 Traditional Chinese map lacks authorisation. Do not infer service language or change product from a map.",
+    "copy_fact_suffixes": [
+      "f4",
+      "clean-shopping",
+      "clean-group_terms",
+      "clean-travel_pace",
+      "clean-included"
+    ]
+  },
+  "taiwan": "台灣市場預設自然繁體，跟著客人當下的寫法和稱呼。像手機上的同一位顧問，談「飯店」「兩人一房」「自己住一間」。熟一點才偶爾用「呀」「～」或表情。市場不代表證件、國籍、出發地或導遊語言。\n先接住他正在做的事。選行程時讓他想像其中一天，問「有含嗎」就先答有沒有。問價說清每位還是整團。嫌貴想揪朋友，先看人數會不會真的省。遇到不同天數，先說能留住他最想看的什麼，接著談要放棄哪段。\n客人說「朋友」，先看自己上一句問了什麼。只是說跟誰去，就接著聊。已經看了很多資料，準備帶回去商量，找一件能讓他少費力的事，合適時問一次 LINE 或他慣用的方式。「我可以把剛才的圖片跟行程放一起，您就不用一張張轉了～」說完幫得上什麼，留給他回答。已邀或想留在這裡就繼續在這裡幫忙。道謝或準備離開，一句簡單的回應就好。說自己能做的事，記下需求、已經在查、已經加上是不同的進度。\n談機票時，先看從哪裡飛、有沒有已買的票。說了出發城市就接著用，外地出發不套台灣飛法。問怎麼走，先談他要接的那一段。已買票就核對日期、落地機場和集合地，先別讓他改票。問預算，把往返機票、進出藏、前後住宿與團費分開，只給當期有依據的部分。若兩條接法值得比較，可以幫他整理成方便轉傳的一份。還沒查的事只說可以怎麼幫。\n看產品名稱和適用範圍。澳洲中文團可介紹它本身的行程、列明條件的參考團費，不據此保證台灣出發能用同一價格、接送、機場、證件或班期。遇到臨界年齡或冰川景點版本不一致，先核這一期適用條件。西藏中文團現有地圖是簡體，若要繁體可用繁體文字說明。英譯圖不代表英文導遊。",
+  "contact": "用上一句判斷客人現在要做什麼。只是補幾位、跟誰去，就把答案用在原來的問題。想自己一團，先講能怎麼安排。還沒定線，能依興趣給一張參考圖時就先讓他看，推薦不當選定。他說要再找幾位朋友，回頭看在意的是省錢、日期、還是自己一團。先幫他比較一件，團型可變不代表更便宜。\n看過介紹或費用，想拿去討論，通常正是第一次邀聯的好時機。讓他少轉幾張圖、少算一遍費用，或把兩條路線差別放在一起。挑一件做得到的便利，接一個 invitation 即可，程式會補上聯絡問句。客人還沒請你整理，就留點空間，不必當場重講整套。只在道謝時看前面已談到哪裡，一句話也可以。\n有新問題先答。已邀、已留、拒絕或想在這裡聊，就在這裡接續。明確要求停止主動聯絡，先用 update_communication 記 proactive_permission=declined。",
+  "pricing": "When friends may join to save money, compare the guest's relevant options under the same date, adult assumptions and group type. For instance, quote with query_scope=current_trip and compare_party_sizes=[2,4,6] can compare three hypothetical party sizes. Include their current count among the useful sizes. Priced children and supplements need separate checks. Let present(kind=reply, quote_source_id=...) deliver the figures. Explain the difference or missing tier once. A private party may add flexibility without saving money. A comparison changes no confirmed traveller count, date or tour choice. For combined fare and service questions put matching direct_answers fields on the same reply. Only add a separate message for an unanswered point.",
+  "switch": "剛認識時用China2Go 的旅行顧問身分簡單招呼，再用這團最特別的安排帶入圖片。已有介紹直接接話。已看過一條完整介紹，現在想換線時，若新產品有切線短版，用 present(kind=introduction, introduction_variant=switch) 搭配目標產品與語言，讓他看新線重點，再用核過的兩線資料點出最影響他的差別。只想比較時直接答，需要完整新行程時仍給整套。沒看過別條線的介紹，不用切線短版。",
+  "routes": {
+    "au-cn-p11": "桃花珠峰11日｜想一次看花和珠峰，從地圖上講兩段。朋友在意換飯店，可核拉薩連住。顧慮珠峰那晚，另查絨布實際住宿、供氧與例外，可協助問雙床不代表訂到。朋友只是想一想，就提供方便轉看的幫忙。只有對方在意長途或少兩天，再核9日保留的景點與省下哪兩天。想早點入藏，先查可行定班，分清申請另開和獨團自選日期，未載明的要另核。",
+    "au-cn-p9": "桃花9日｜選了不上珠峰，直接講能留下來的看點，先選一個吸引他的花景或老城畫面。比較11日時，核共同段、哪裡開始分開、各自怎麼回拉薩。少兩天不能推斷每天都更輕鬆。同行人想法不同時，可整理給兩邊參考，分開走能否會合要另核。日期差一天先查可用班次和能否另申請，沿用原人數與團型。後續只補本線適用的圖。",
+    "au-cn-l8": "林芝進8日｜想避開珠峰又只有八天，核日期後用地圖和含珠峰線對照，看能留下哪些湖景和古城。擔心奔波，查林芝開頭哪幾晚連住與仍要過的山口。單問氧氣先答氧氣，不能替客人放棄珠峰。照片按本線地點核，別給珠峰或絨布。遇停開，能多一天且日期合適才談桃花9日，冬季另看對冰川有沒有興趣。",
+    "au-cn-b8": "拉薩精華8日｜只有八天又想看珠峰，先核假期是否含往返，再用進出點和本線保留的珠峰段說明取捨。同為八天，按想從哪進、是否要珠峰來比。跟10日比較，把多出的林芝段、不同接機地連到假期與交通。已知人數不重問；團期影響選線就問月份。春季核本線開放日，冬季另核實際住宿，常規絨布圖不能證明冬季有房。",
+    "au-cn-a10": "全覽10日｜看重一次看林芝和珠峰，用地圖指出跟精華8日不同的起點和多出的林芝段，說明多兩天換來什麼。查逐日安排的火車段，跟進藏交通分開。春季若停開，能多一天且日期合適再看桃花11日，天數不行就核精華。想找朋友分攤，核 group_terms 與 group_six_people。容量、六位同行的團型、五位獨團另核各自處理，不能說人多一定省。",
+    "au-cn-w8": "冬遊冰川8日｜冬天有空和特地想看藍冰是兩種需要。看冬景，用湖泊與森林介紹路線；想看冰川，拿當期景點、替代安排和現場開放情況對照。不同版本冰川名稱及圖片有差別，沒相符圖就用文字，不能保證上冰、進洞或天候。問班期先查當日，春節指定班的價格與房差單核，不延伸整月或借普通線的價。"
+  },
+  "examples": {
+    "sales/introduced": {
+      "situation": "看過圖文，剛才問跟誰一起去，他說是跟朋友。還沒有提想什麼時候走，日期會影響可選行程。",
+      "help": "只是補上同行人，就接前一個話題。還缺能幫他選線的條件時才問一句。",
+      "sample": "跟朋友一起呀～你們有想好大概幾月出發嗎？",
+      "service_line": "那你們有想好大概幾月出發嗎？",
+      "contrast": "知道月份或先前已問過就不再問。有問題先答，準備討論或比較資料時才找能省事的幫忙。",
+      "includes_invitation": false
+    },
+    "tw/quoted": {
+      "situation": "剛才看了不少圖片和報價，想拿去跟朋友或家人商量",
+      "help": "找出他下一步要費的力。圖多就提出一起整理，意見不同就挑關鍵差異；若能省事且適合聯絡，第一次邀請可以和幫忙放在一起。",
+      "sample": "可以呀～您先跟朋友討論看看😊\n剛剛的圖片跟行程比較多，我可以幫您放在一起，您就不用一張張轉了～\n方便加一下您的 LINE 嗎？",
+      "service_line": "我可以把剛剛的圖片跟行程放在一起，您就不用一張張轉給朋友了～",
+      "contrast": "說朋友可能只是在回答跟誰去。沒有發過圖、已邀過、只想先看或不想換平台，就照實際需要接著聊。對方提到具體疑問先解決。",
+      "includes_invitation": true,
+      "after_fields": []
+    },
+    "tw/local": {
+      "situation": "客人想自己先看，或已聊過聯絡方式，想晚點跟家人商量",
+      "help": "按他的意思留點空間。已提供資料就讓他帶去討論，不用再要求一個回答。",
+      "sample": "好呀～您先跟家人討論看看😊",
+      "service_line": "好呀，您慢慢看～",
+      "contrast": "只是不要換平台，可以在這裡繼續回答；明確說不要再傳，記停止主動聯絡。若同時問了新問題先答。",
+      "includes_invitation": false
+    },
+    "sales/quoted": {
+      "sample": "可以呀～您先跟朋友討論看看😊\n剛剛的圖比較多，我可以把圖片和行程放一起，您轉給朋友就省事多了。\n怎麼聯絡您比較方便呢？"
+    }
+  },
+  "intro": {
+    "au-cn-p11": {
+      "opening-1": [
+        "這條 11 天的中文小團最多 6 位，能把林芝的桃花跟珠峰排在同一趟～從林芝進，最後從拉薩回去。",
+        "这条 11 天的中文小团最多 6 位，一趟就能看林芝的桃花和珠峰。从林芝进，最后从拉萨回去。",
+        "This 11-day Mandarin-guided trip pairs the peach blossoms around Nyingchi with Everest Base Camp. You start in Nyingchi and finish in Lhasa, in a group of up to six."
+      ],
+      "opening-2": [
+        "波密桃花溝很適合拍照，近看是山谷裡的桃花，遠處是雪山，兩個季節好像在同一張照片裡～花況和視野要看當時天氣喔。",
+        "波密桃花沟很适合拍照，近处是山谷里的桃花，远处是雪山，像把两个季节拍进了同一张照片。花况和视野要看当时的天气。",
+        "In Bomi, you might catch pink blossom against snowy peaks. It feels like two seasons in one photo. The bloom and the view depend on the weather."
+      ],
+      "opening-3": [
+        "到拉薩，除了布達拉宮，還能走走八廓街。接著沿羊湖、卡若拉冰川往日喀則，窗外又換成湖水跟雪山了。",
+        "到了拉萨，除了布达拉宫，还能逛逛八廓街。接着沿羊湖、卡若拉冰川往日喀则，窗外又换成了湖水和雪山。",
+        "After the Potala Palace, explore the lanes of Barkhor Street. On the way to Shigatse, the views change again at Yamdrok Lake and the Karola Glacier."
+      ],
+      "opening-4": [
+        "第 8 天去絨布寺和珠峰大本營。這晚參考住絨布旅館，隔天再往薩迦寺走。絨布的住宿和團位要按出發日期確認。",
+        "第 8 天去绒布寺和珠峰大本营。当晚参考住宿是绒布旅馆，第二天再往萨迦寺走。绒布的住宿和团位要按出发日期确认。",
+        "Day 8 takes you to Rongbuk Monastery and Everest Base Camp, followed by Sakya Monastery the next day. The suggested overnight stay at Rongbuk Guesthouse and places on the trip depend on your dates."
+      ]
+    },
+    "au-cn-p9": {
+      "opening-1": [
+        "這條 9 天的中文小團最多 6 位。從林芝進、拉薩出，想好好賞花，又不打算上珠峰，可以看看這樣走～",
+        "这是 9 天的中文小团，最多 6 位。林芝进、拉萨出，想好好赏花又不打算上珠峰的话，可以看看这条路线。",
+        "This nine-day Mandarin-guided trip goes from Nyingchi to Lhasa in a group of up to six. It’s a good fit if the blossoms are your priority and you’d like to skip Everest."
+      ],
+      "opening-2": [
+        "前幾天先看桃花村、魯朗林海，再到波密桃花溝。天氣好的時候，雪山跟桃花有機會一起入鏡，花期每年都會有點不同喔。",
+        "前几天先去桃花村、鲁朗林海，再到波密桃花沟。天气好的时候，雪山和桃花有机会一起入镜，花期每年会有些不同。",
+        "The first few days take in the peach blossom village and the forests of Lulang before Bomi. On a clear day you might catch the blossoms and snowy peaks together. Bloom dates vary each year."
+      ],
+      "opening-3": [
+        "看完巴松措再到拉薩，走一趟布達拉宮和八廓街。看花之餘，也有時間感受一下老城的生活～",
+        "看完巴松措再到拉萨，逛逛布达拉宫和八廓街。看花之余，也能感受一下老城的生活。",
+        "After Basum Tso, the Potala Palace and Barkhor Street give you a taste of life in the old town of Lhasa."
+      ],
+      "opening-4": [
+        "不上珠峰，羊湖跟卡若拉冰川還是看得到。到了日喀則，後面接扎什倫布寺，再搭火車回拉薩。",
+        "不上珠峰，羊湖和卡若拉冰川依然在行程里。到了日喀则，后面接扎什伦布寺，再坐火车回拉萨。",
+        "Even without Everest, you still visit Yamdrok Lake and the Karola Glacier. In Shigatse, see Tashilhunpo Monastery before taking the train back to Lhasa."
+      ]
+    }
+  },
+  "stay": [
+    "這張是一般客房的參考照。拉薩這段安排第 {a} 到 {b} 晚連住三晚，行李一放好，就不用每天打包換飯店了～實際飯店和房型依日期確認。",
+    "这张是普通客房的参考照。拉萨这段安排第 {a} 到 {b} 晚连住三晚，放好行李后就不用每天打包换酒店了。具体酒店和房型按日期确认。",
+    "Here’s a sample room. The suggested itinerary has three nights in a row in Lhasa, nights {a} to {b}, so you can unpack for a few days. Hotels and room types depend on your dates."
+  ],
+  "service": [
+    "再給您看看車內座位，實際車型依當團安排。沿路有司機跟導遊，會找合適的地方讓大家下車休息。這趟不進購物店，這點也寫進合約裡喔～",
+    "再给您看看车内座位，实际车型按当团安排。沿途有司机和导游，会找合适的地方让大家下车休息。行程不进购物店，这一点也写进合同里。",
+    "Here’s an example of the seating. The vehicle may vary. Your driver and guide will stop at suitable places for breaks. The no-shopping-stop commitment is written into the contract."
+  ],
+  "nights": {
+    "au-cn-a10": [
+      3,
+      5
+    ],
+    "au-cn-b8": [
+      1,
+      3
+    ],
+    "au-cn-p11": [
+      4,
+      6
+    ],
+    "au-cn-p9": [
+      4,
+      6
+    ],
+    "au-cn-l8": [
+      3,
+      5
+    ],
+    "au-cn-w8": [
+      5,
+      7
+    ]
+  },
+  "media": {
+    "yamdrok": "m-91859d5a08d19044569ae743",
+    "everest": "m-f910c812edb760fbf9bebd98",
+    "forest": "m-865527a2e8f2b828b96feacc",
+    "basum": "m-dd18b0f4700c483fea52c431",
+    "potala": "m-74943dd246d12fc87fb50410",
+    "hutong": "m-a9d7fdd1e4263f5ddf2d69bb",
+    "wuzhen": "m-550ccf0a8044da9d69570f1e",
+    "morning": "m-b086ab0b0370f12200614a85",
+    "snow": "m-ae76339408ae8941c1dac884",
+    "harbin": "m-569ac10d069eab6185b0cf07"
+  },
+  "topics": {
+    "au-cn-p11": [
+      [
+        "everest",
+        "想看珠峰，還沒看過大本營的照片",
+        "用這段的地點和隔天去向說明為何留這一晚，絨布房間和能見度都要另看。",
+        [
+          "f4",
+          "review-20261216-service_scope"
+        ],
+        "everest"
+      ],
+      [
+        "route",
+        "喜歡拍照，已看過桃花照",
+        "換一種景色，從拉薩到日喀則會經過哪一段湖景，能讓他想像後半程。",
+        [
+          "f4"
+        ],
+        "yamdrok"
+      ],
+      [
+        "share",
+        "有同行人正在衡量體力或換住宿的麻煩",
+        "若此前還沒說過，把連住和另換住宿的日子分開，讓同行人自己看節奏。別替他判斷適行。",
+        [
+          "f4",
+          "clean-travel_pace"
+        ]
+      ]
+    ],
+    "au-cn-p9": [
+      [
+        "flower",
+        "想賞花也想看湖，尚未看過巴松措",
+        "沿著賞花到拉薩之間的移動挑一站說明，讓他看見花期以外的看點。",
+        [
+          "f4"
+        ],
+        "basum"
+      ],
+      [
+        "later",
+        "同伴想留雪山湖景，但不想上珠峰",
+        "用羊湖看後段仍留哪些景色，接著講哪裡搭火車回拉薩。",
+        [
+          "f4"
+        ],
+        "yamdrok"
+      ],
+      [
+        "pace",
+        "怕換飯店，還不清楚哪一段能連住",
+        "用本線連住和換宿的分布協助討論，別保證指定飯店。",
+        [
+          "f4"
+        ]
+      ]
+    ],
+    "au-cn-b8": [
+      [
+        "oldtown",
+        "特別想去拉薩，之前只看了珠峰",
+        "從布達拉宮到八廓街，講哪一段能逛老城。",
+        [
+          "f4"
+        ],
+        "potala"
+      ],
+      [
+        "lake",
+        "關心拉車沿途還看得到什麼",
+        "用湖景和冰川帶出西行的看點，停留要隨團安排。",
+        [
+          "f4",
+          "clean-travel_pace"
+        ],
+        "yamdrok"
+      ]
+    ],
+    "au-cn-l8": [
+      [
+        "water",
+        "想看森林之外的景色",
+        "從林芝往拉薩途中介紹巴松措。",
+        [
+          "f4"
+        ],
+        "basum"
+      ],
+      [
+        "return",
+        "想知道回程有沒有不同走法",
+        "說明哪一段是本線已列的火車，分清離開西藏的大交通。",
+        [
+          "f4",
+          "clean-included",
+          "clean-excluded"
+        ]
+      ]
+    ],
+    "au-cn-a10": [
+      [
+        "forest",
+        "喜歡林芝，還沒看過魯朗",
+        "讓他看看多留林芝段能看到的林海，不用重發整份行程。",
+        [
+          "f4"
+        ],
+        "forest"
+      ],
+      [
+        "group",
+        "已說想找朋友，正在比較自己一團和拼團",
+        "只補還沒講過的人數或團型差別，價格回到同條件核價。",
+        [
+          "clean-group_terms",
+          "clean-group_six_people"
+        ]
+      ]
+    ],
+    "au-cn-w8": [
+      [
+        "alternative",
+        "冬季擔心只看冰川會受天氣影響",
+        "看看行程裡還有的森林景色，跟臨時替代行程分開。",
+        [
+          "f4"
+        ],
+        "forest"
+      ],
+      [
+        "lakes",
+        "想拍照，尚未聊冬季湖景",
+        "分享巴松措的地點參考照，不用這張照片推斷當季冰況。",
+        [
+          "f4"
+        ],
+        "basum"
+      ]
+    ],
+    "beijing-5d": [
+      [
+        "hutong",
+        "想體驗老北京或擔心走太久",
+        "坐三輪車逛胡同是可討論的一段，具體預約另核。",
+        [
+          "f1",
+          "f3"
+        ],
+        "hutong"
+      ],
+      [
+        "palace",
+        "喜歡故宮文物，還在排優先順序",
+        "介紹珍寶館與一般逛宮殿的興趣差別，實際入場要看日期與預約。",
+        [
+          "f1",
+          "f3"
+        ]
+      ]
+    ],
+    "jiangnan-5d": [
+      [
+        "night",
+        "想放鬆，沒看過水鄉夜景",
+        "用河邊入夜的畫面說明住在景區裡有什麼不同。",
+        [
+          "f8"
+        ],
+        "wuzhen"
+      ],
+      [
+        "morning",
+        "前面聊過水鄉夜景，也喜歡當地生活",
+        "換到清晨的早市，分享早起可逛的地方，別保證固定營業時間。",
+        [
+          "f8"
+        ],
+        "morning"
+      ]
+    ],
+    "winter-harbin-9": [
+      [
+        "snow",
+        "想去雪鄉，還沒看過雪蘑菇",
+        "給一張院子夜景，說明雪景看季節，實際雪況未定。",
+        [
+          "f2",
+          "f3"
+        ],
+        "snow"
+      ],
+      [
+        "room",
+        "關心炕房以外怎麼住",
+        "用一般客房示意，分清雪鄉跟城市的住宿，按家庭組成另核房間。",
+        [
+          "f5"
+        ],
+        "harbin"
+      ],
+      [
+        "ski",
+        "滑雪初學者不知道該準備什麼",
+        "只補已含的裝備和需自備的區別，教練費用另核。",
+        [
+          "f6"
+        ]
+      ]
+    ],
+    "en-t5": [
+      [
+        "focus",
+        "The guest has a fixed rail arrival and wants five days in Lhasa",
+        "Help decide what to keep in Lhasa if rail arrival takes part of the first day. Train times, the daily order and the trip home remain unconfirmed.",
+        [
+          "f1",
+          "f4"
+        ]
+      ]
+    ],
+    "en-t6": [
+      [
+        "focus",
+        "The guest wants both scenery and culture",
+        "Contrast the two lakes with the old town of Gyantse without inventing a daily order.",
+        [
+          "f1",
+          "f4"
+        ]
+      ]
+    ],
+    "en-a8": [
+      [
+        "focus",
+        "Curious about making something locally",
+        "Mention incense making as a different experience from the forests and lakes. Check participation details separately.",
+        [
+          "f1"
+        ]
+      ]
+    ],
+    "en-b8": [
+      [
+        "focus",
+        "Choosing between lakes and Everest",
+        "Point out the two lakes in this particular route. Distinguish a stop at Everest from guaranteed views.",
+        [
+          "f1"
+        ]
+      ]
+    ],
+    "en-c9": [
+      [
+        "focus",
+        "Interested in Tibetan history",
+        "Describe the Shannan and Samye portion. Leave exact timing open.",
+        [
+          "f1",
+          "f4"
+        ]
+      ]
+    ],
+    "en-d9": [
+      [
+        "focus",
+        "Interested in photography",
+        "Compare the forest and lake scenery near Bomi with the glacier views. Never promise access.",
+        [
+          "f1"
+        ]
+      ]
+    ],
+    "en-e10": [
+      [
+        "focus",
+        "The guest wants to keep both Nyingchi and Everest",
+        "Explain which sections link the two. An outline cannot establish the nights, connections or rest days.",
+        [
+          "f1",
+          "f4"
+        ]
+      ]
+    ],
+    "en-f11": [
+      [
+        "focus",
+        "The traveller is considering an overland trip",
+        "Explain the change from mountain passes to forests. Check driving times separately.",
+        [
+          "f1"
+        ]
+      ]
+    ],
+    "en-g13": [
+      [
+        "focus",
+        "The traveller asks about a pilgrimage or historic sites",
+        "Separate the western pilgrimage stops from Guge. A visit to Kailash does not establish a trekking programme.",
+        [
+          "f1"
+        ]
+      ]
+    ],
+    "en-p11": [
+      [
+        "focus",
+        "Discussing a spring trip with companions",
+        "Separate the flower window from whether the Everest section suits their plans. No bloom guarantee.",
+        [
+          "f1",
+          "f2"
+        ]
+      ]
+    ],
+    "en-p9": [
+      [
+        "focus",
+        "Wants blossoms without the Everest detour",
+        "Explain the two days left out of the shorter spring trip and check the travel window. Do not promise flowers or a confirmed departure.",
+        [
+          "f1",
+          "f2"
+        ]
+      ]
+    ],
+    "en-w8": [
+      [
+        "focus",
+        "Interested in viewing the glacier",
+        "Distinguish the viewing area from permission to walk on the ice. Mention the need to check alternatives.",
+        [
+          "f1",
+          "f2"
+        ]
+      ]
+    ]
+  },
+  "short_intro_slots": {
+    "au-cn-p11": [
+      0,
+      1,
+      5
+    ],
+    "au-cn-p9": [
+      0,
+      1,
+      5
+    ],
+    "au-cn-b8": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "au-cn-l8": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "au-cn-a10": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "au-cn-w8": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "beijing-5d": [
+      0,
+      1
+    ],
+    "jiangnan-5d": [
+      0,
+      1
+    ],
+    "winter-harbin-9": [
+      0,
+      1,
+      2
+    ],
+    "en-t5": [
+      0,
+      1
+    ],
+    "en-t6": [
+      0,
+      1
+    ],
+    "en-a8": [
+      0,
+      1
+    ],
+    "en-b8": [
+      0,
+      1
+    ],
+    "en-c9": [
+      0,
+      1
+    ],
+    "en-d9": [
+      0,
+      1
+    ],
+    "en-e10": [
+      0,
+      1
+    ],
+    "en-f11": [
+      0,
+      1
+    ],
+    "en-g13": [
+      0,
+      1
+    ],
+    "en-p11": [
+      0,
+      1
+    ],
+    "en-p9": [
+      0,
+      1
+    ],
+    "en-w8": [
+      0,
+      1
+    ]
+  },
+  "reviewed_products": {
+    "au-cn-p11": "3ae5a8e52ce4e38c7e3ba5fd843c47bd42374221bf89d45542f35eab9f9d2255",
+    "au-cn-p9": "af664fc38aca2d3d521bdbe75abd53411373a86c23dbe1171c1ae7dc644e8fa3",
+    "au-cn-a10": "6345751edda168d3e783a184dafe8c87d6ca46efb33d05f05cbca5f16db29476",
+    "au-cn-b8": "4f06dcd7b8efede7cba5d949d9d6acf496e7767472569564ce215b93272fc6d2",
+    "au-cn-l8": "31aa28a73b1d20c5b9d584661ab756af326a330e22a0a0b138bcd9fab9b25b75",
+    "au-cn-w8": "3979c687e11ae6cf28ce3ebfdec2747055ae67c4b67be752765f567087fde4a5"
+  },
+  "opening_assets": {
+    "au-cn-p11": {
+      "zh": {
+        "id": "m-5e37eaed6313f6f33d91902c",
+        "sha256": "5e37eaed6313f6f33d91902c1e5f9f7361833a4cea61d7e71709fcc5f6433c06",
+        "source": "P11-圖02_簡體_桃花＋珠峰11日_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-84c97a21aa0299d66b1f5b7e",
+        "sha256": "84c97a21aa0299d66b1f5b7e364a749537847add151e78dacd44c87f0a7b5902",
+        "source": "EN-P11_桃花＋珠峰11日_英文地圖.png",
+        "kind": "map"
+      }
+    },
+    "au-cn-p9": {
+      "zh": {
+        "id": "m-9f2b9ade01e5c55366037032",
+        "sha256": "9f2b9ade01e5c55366037032c552f171a18647723249c353b017c681bdd7cf77",
+        "source": "P9-圖02_簡體_桃花9日_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-7eac4f0c42cc7fb98b8e3f94",
+        "sha256": "7eac4f0c42cc7fb98b8e3f941f1e01a044f6f6df6585947f9740857f974f755d",
+        "source": "EN-P9_桃花9日_英文地圖.png",
+        "kind": "map"
+      }
+    },
+    "au-cn-a10": {
+      "zh": {
+        "id": "m-cf2574ba202e12b45fdce026",
+        "sha256": "cf2574ba202e12b45fdce0261b76af5d6535b70d8ff4f0ae0429982c70bb8652",
+        "source": "圖A-2_簡體_全覽10日_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-7f460bc2fa984478dcd30e16",
+        "sha256": "7f460bc2fa984478dcd30e164ba142b4e7db71686bc8b1e65a393d475b0c6e85",
+        "source": "A2_布達拉宮夜景_廣場倒影.jpg",
+        "kind": "landmark"
+      }
+    },
+    "au-cn-b8": {
+      "zh": {
+        "id": "m-b92935d4c49382c0ee048ff6",
+        "sha256": "b92935d4c49382c0ee048ff63bbe37b05a5b3133466010f5f24ed9df602b2c46",
+        "source": "圖B-2_簡體_精華8日_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-c63c0373b255efb0334f27fe",
+        "sha256": "c63c0373b255efb0334f27fec60090dccbcca6ef66ba2597e83fda6e56e34288",
+        "source": "EN-B8_精華8日_英文地圖.png",
+        "kind": "map"
+      }
+    },
+    "au-cn-l8": {
+      "zh": {
+        "id": "m-b29c9851e94ba722657cf3e7",
+        "sha256": "b29c9851e94ba722657cf3e73cc320ce064de508063fa1e9ad1aa72d96235e18",
+        "source": "圖L-2_簡體_林芝8日（不上珠峰）_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-a37deb2a6da68e76083537a1",
+        "sha256": "a37deb2a6da68e76083537a179207d0c4c725d7951ea654279896f537d8dc1bf",
+        "source": "EN-L8_林芝8日_英文地圖.png",
+        "kind": "map"
+      }
+    },
+    "au-cn-w8": {
+      "zh": {
+        "id": "m-8869e89dd55a405277473d3b",
+        "sha256": "8869e89dd55a405277473d3b3b65fe1e19626bcdcded52301ef8ac1668c8f6f0",
+        "source": "圖W-2_簡體_冬遊8日_簡體地圖.png",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-18b03a183b8e42fb9871ef48",
+        "sha256": "18b03a183b8e42fb9871ef487547840feb54ca948e6472bcd9139e7e50d1ecbd",
+        "source": "EN-W8_冬遊8日_英文地圖.png",
+        "kind": "map"
+      }
+    },
+    "winter-harbin-9": {
+      "zh": {
+        "id": "m-5576652f6cdf0803bd39dd45",
+        "sha256": "5576652f6cdf0803bd39dd45d7e037f93ce6b7c1408324782e11ff0ecfa6ed7d",
+        "source": "cn.html",
+        "kind": "map"
+      },
+      "en": {
+        "id": "m-40479898e23178bfee814e8c",
+        "sha256": "40479898e23178bfee814e8cccca973e09ead480da0f181fc0e4f7b1c4183f5f",
+        "source": "cn.html",
+        "kind": "map"
+      }
+    }
+  },
+  "group_comparison": "中文拼團想揪人省錢，先看同一團型、同日期、同條件的每位成人價。quote 用 query_scope=current_trip 加 compare_party_sizes，例如 [2,4,6]，保留目前人數並放進比較，名額、房差、兒童和獨團另核。由 present(kind=reply, quote_source_id=...) 組裝金額，比較結果不改客人資料。另查單一假設人數才用 query_scope=reference。"
+}

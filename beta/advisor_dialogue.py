@@ -260,7 +260,7 @@ def practice_example(snapshot, mode, data, methods, product_id, requested):
                 or not snapshot['config']['modes'][mode]['proactive_contact']
                 or data.get('unfinished_help') or data.get('recorded_contact_invitations')
                 or data.get('image_review_pending') or data.get('communication')
-                or data.get('contact_review')):
+                or data.get('contact_review') or data.get('_invitation_permission')):
             continue
         if not {skill, method['name'], method['method_id']} & requested:
             # Automatic skills are often never explicitly loaded. Teach the

@@ -14,6 +14,9 @@ def simplified(snapshot, mode, args=None):
 
 
 def fare_text(quote, en, hans=False):
+    from beta.sales_quote_options import comparison_text
+    if comparison := comparison_text(quote, en, hans):
+        return comparison
     # Only summarize simple adult bands. All eligibility rules, exceptions and
     # multi-component calculations stay on the attached, unabridged card.
     rows = [row for key in ('offers','references','conditional_offers','conditional_references')

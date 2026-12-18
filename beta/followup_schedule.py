@@ -110,8 +110,18 @@ def finish_turn(db, origin, session, policy, response_id=None):
         session.payload={**session.payload,'followup':{**(session.payload.get('followup') or {}),**task.payload['schedule'],
             'job_id':task.id,'status':'pending','purpose':task.payload['purpose'],'source_revision':session.revision,
             'due_at':when.isoformat(),'response_id':response_id,'window':window,'rehearsal_only':True}}
+    # Only a receipt-backed automatic review may advance the finite sequence.
+    # An advisor grant or model-selected appointment does not start a chain.
+    if (policy.get('followup_opportunities') and origin.kind=='followup'
+            and origin.payload.get('opportunity') and not origin.payload.get('silence_evaluation_checked')
+            and origin.status=='completed' and origin.owner==session.id
+            and origin.payload.get('revision')==session.revision and not session.payload.get('handoff')):
+        from beta.followup_opportunities import schedule_review
+        origin.payload={**origin.payload,'silence_evaluation_checked':True}
+        snapshot=db.get(Record,session.payload['release_id']).payload
+        schedule_review(db,session,snapshot,origin,response_id)
+        return
     # Optional timing policy, not an intent classifier or a demand to send.
-    # A proactive/operator turn must not recursively schedule itself.
     # An inbound wait may include a closing acknowledgement. It ends this
     # exchange, without revoking consent or cancelling an explicit appointment.
     if (policy.get('silence_evaluation_enabled') and response_id and
@@ -127,6 +137,10 @@ def finish_turn(db, origin, session, policy, response_id=None):
                 response and response.kind=='message' and response.owner==session.id and response.payload.get('role')=='assistant'):
             origin.payload={**origin.payload,'silence_evaluation_checked':True}
             snapshot=db.get(Record,session.payload['release_id']).payload
+            if policy.get('followup_opportunities'):
+                from beta.followup_opportunities import schedule_review
+                schedule_review(db,session,snapshot,origin,response_id)
+                return
             when=due_time({'timing':'after_response','purpose':'value_followup'},policy,business_now(),
                           mode=snapshot['config']['modes'][session.payload['mode']])
             result=arrange(db,session,snapshot,{'purpose':'value_followup','timing':'explicit','due_at':when.isoformat()})

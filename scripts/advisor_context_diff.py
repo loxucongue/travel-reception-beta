@@ -78,7 +78,8 @@ def sales_inputs(folder):
                        business_time=case['turn_times'][i])
             system = system_text(snap, mode, ctx)
             body = system.split('Runtime context (data,',1)[1].splitlines()[1]
-            products = json.loads(body)['current_product_evidence']['products']
+            parsed = json.loads(body)
+            products = parsed.get('data',parsed)['current_product_evidence']['products']
             require([p['id'] for p in products]==[pid] and cfg['modes'][mode]['goal'] in system,
                     f'Inspect product/mode in {cid}/{i+1}')
             for state, signal in [('available', {}), ('prior_invitation', {'recorded_contact_invitations':[{}]}),

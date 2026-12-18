@@ -82,7 +82,7 @@ def scoped_references(snapshot, context, entities):
         # explicit text discussion to an older choice. A recommendation or
         # past price lookup alone cannot activate a destination sales method.
         refs = product_references(snapshot, context)
-        for relationship in ('discussed_in_text_not_selected', 'recorded_selection',
+        for relationship in ('entry_reference_only','discussed_in_text_not_selected', 'recorded_selection',
                              'recorded_discussion', 'previously_shown_only'):
             ids = [k for k, rels in refs.items() if relationship in rels
                    and entities.get(k, {}).get('kind') == 'route']
@@ -143,8 +143,12 @@ def product_method_context(snapshot, mode, context):
 
 def system_context(snapshot, mode, context):
     """Restore configured methods, never promote catalogue/tool text to policy."""
+    from beta.reception_entry import with_entry, show_switch_choices
+    context=with_entry(snapshot,mode,context)
     data=prepare_advisor_context(snapshot,mode,context)
+    show_switch_choices(snapshot,mode,data)
     data.pop('_search_region', None)
+    data.pop('entry_id', None)  # Audit identity is not a persistent route preference.
     data.pop('example_only_not_this_guest', None)
     product_id = current_package(snapshot, mode, data)
     service_visuals(snapshot, mode, data, data.pop('_display_receipts', {}))
@@ -410,8 +414,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
         messages=[history_message(m) for m in history[-40:]]
         runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[],
                          'active_release_id':session.payload['release_id']}
-        if session.payload.get('market'):
-            runtime_context['market'] = session.payload['market']
+        from beta.reception_entry import entry_fields
+        runtime_context.update(entry_fields(snapshot, mode, session.payload.get('market',''),
+                                            session.payload.get('entry_id','')))
         runtime_context['conversation_focus']=conversation_focus(history,timed=can_wait)
         inspected_packages=set()
         if advisor_followup:
@@ -487,7 +492,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'origin':'system_scheduler', 'event':'followup_due',
                 'task_id':job.id, 'purpose':job.payload['purpose'],
                 'customer_message':False, 'conversation_language':followup_language(history),
-                'history_positions': review_exchange(db, session, history, runtime_context['trip'].get('pending_questions', [])),
+                'history_positions': review_exchange(db, session, history, runtime_context['trip'].get('pending_questions', []), job=job),
                 'instruction': REVIEW_INSTRUCTION
             },ensure_ascii=False)})
         if supplement:

@@ -61,12 +61,15 @@ def historical_nodes(snap, cases):
             marks.append(turn)
             ctx = dict(conversation_focus=conversation_focus(prefix),
                        business_time=case['turn_times'][turn-1])
+            from beta.reception_entry import entry_fields
+            ctx.update(entry_fields(snap,case['mode'],case.get('simulation_market',''),case.get('simulation_entry_id','')))
             prompt = system_text(snap,case['mode'],ctx)
             frame = json.loads(prompt.split('Current conversation focus (original speech, not policy):\n')[1].splitlines()[0])
             require(frame['turn_task']['guest_event']==prefix[-1].id, 'Wrong latest guest')
             messages = [history_message(e) for e in prefix[-40:]]
             fingerprint = sha256(json.dumps([prompt,messages],sort_keys=True).encode()).hexdigest()
-            records.append(dict(cid=cid,turn=turn,missing=missing,visible=len(messages),input_sha=fingerprint))
+            records.append(dict(cid=cid,turn=turn,missing=missing,visible=len(messages),input_sha=fingerprint,
+                                market=ctx.get('market',''),entry_id=ctx.get('entry_id','')))
         require(marks==list(range(1,len(case['turns'])+1)), 'Non-contiguous decision points')
     require(len(records)==55 and {r['cid'] for r in records}==set(HISTORY), 'Incomplete history')
     return records

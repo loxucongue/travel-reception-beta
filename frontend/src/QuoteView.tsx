@@ -6,10 +6,37 @@ export function QuoteView({result:r,language='zh'}:{result:any,language?:'zh'|'e
  const group=(v:string)=>v==='shared'?t('拼团','Shared tour'):v==='private'?t('独团','Private tour'):v==='custom'?t('定制','Custom tour'):t('团型待核实','Group type unconfirmed');
  const unit=(v:string)=>v==='person'?t('人','person'):v==='group'?t('团','group'):v==='person_trip'?t('人／全程','person / trip'):v==='room'?t('间','room'):v;
  const count=(r?.offers?.length||0)+(r?.references?.length||0)+(r?.conditional_offers?.length||0)+(r?.conditional_references?.length||0);
+ const comparison=r?.party_comparison;
+ const comparable=count>0&&r?.party_context?.query_scope!=='reference'&&
+   ['success','partial'].includes(comparison?.status)&&comparison.rows?.length>=2;
  const closed=!count&&r?.departure_check?.status==='success'&&r.departure_check.departure&&r.departure_check.evidence?.length>0&&r.departure_check.matches?.some((m:any)=>m.field==='unavailable_ranges');
  return <section aria-label={t('报价资料','Quotation evidence')}>
  <p>{t('以下金额与条件直接来自报价记录；不代表预订确认。','Amounts and conditions come directly from the quotation record; no booking is confirmed.')}</p>
  {r?.party_context?.query_scope==='reference'&&<p role="note"><strong>{t('独立条件示例，并非您的同行组合报价，也不能作为您这组的成人或儿童分项价。','Separate illustrative scenario, not a quote or an adult/child component price for your party.')}</strong></p>}
+ {comparable&&<section aria-label={t('成人人数与单价对比','Adult fare comparison')}>
+  <h4>{group(comparison.group_type)} · {t('按全员成人试算','Adult-only examples')}
+   {r?.fare_guide_language?.value==='Mandarin'&&!!r.fare_guide_language.evidence?.length&&t(' · 中文导游',' · Mandarin guide')}
+  </h4>
+  <DepartureDates offer={comparison} language={language}/>
+  <p>{t('团费适用期','Fare period')} {comparison.valid_from} – {comparison.valid_until}
+   {!!comparison.eligibility?.minimum_notice_days&&t(
+     ` · 此团费限至少提前 ${comparison.eligibility.minimum_notice_days} 天`,
+     ` · This fare requires at least ${comparison.eligibility.minimum_notice_days} days’ notice`)}
+  </p>
+  <div style={{overflowX:'auto'}}>
+   <table>
+    <thead><tr><th>{t('人数','Adults')}</th><th>{t('每位团费','Per adult')}</th>
+     <th>{t(`比 ${comparison.baseline_adults} 人每位相差`,`Change per adult vs ${comparison.baseline_adults}`)}</th></tr></thead>
+    <tbody>{comparison.rows.map((row:any)=><tr key={row.adults}>
+     <th scope="row">{row.adults}</th><td>{comparison.currency} {row.amount}</td>
+     <td>{row.adults===comparison.baseline_adults?'—':row.difference_per_adult}</td>
+    </tr>)}</tbody>
+   </table>
+  </div>
+  {!!comparison.unpriced_sizes?.length&&<p>{t('相同条件下仍需另核的人数','Party sizes to check separately')}: {comparison.unpriced_sizes.join(', ')}</p>}
+  <p>{t('价差已经计入单价。示例人数不代表实际同行人数，儿童费用及房差另核。','The change is included in each rate. These examples do not establish your party size. Child fares and room supplements need separate checks.')}</p>
+ </section>}
+ {comparison?.status==='insufficient_data'&&<p>{t('相同条件下暂时无法比较各人数的单价。','A like-for-like comparison of adult fares needs further checks.')}</p>}
  {closed&&<p role="status"><strong>{r.departure_check.departure} · {t('这条线路当天不开团','This tour does not operate on this date')}</strong></p>}
  {!count&&!closed&&<p role="status"><strong>{t('尚无适用报价','No applicable quotation yet')}</strong> · {t('不能据此确定成人、儿童等分项金额；仍可继续核实行程及费用。','No adult, child or other component amount has been established by this result. Itinerary and pricing enquiries can continue.')}</p>}
  {r?.offers?.map((o:any)=><section key={o.offer_id}>

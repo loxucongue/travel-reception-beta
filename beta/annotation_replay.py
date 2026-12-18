@@ -88,6 +88,8 @@ def annotated_case(annotation):
             'value': claim['value'], 'state': claim['state'], 'sources': sources}
     return {
         'id': 'annotated-original', 'mode': snapshot['session']['data']['mode'],
+        **{'simulation_'+key:snapshot['session']['data'][key] for key in ('market','entry_id')
+           if snapshot['session']['data'].get(key)},
         'turns': [] if trigger else [events[start]['data']['content']],
         'rubric': annotation['reason'] + '\n' + annotation['expected'],
         'critical': True, 'held_out': False,

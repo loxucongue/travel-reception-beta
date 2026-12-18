@@ -31,7 +31,11 @@ def displayed_fare_scope(quotation):
                and any(f.get('status') == 'approved' and f.get('audience') == 'customer'
                        and isinstance(f.get('value'), str) for f in group.get('facts', ()))]
     if bands or covered:
+        comparison=quotation.get('party_comparison',{})
+        counts=[row['adults'] for row in comparison.get('rows',[])]
         return {'on_card':covered,'separate_bands':bands,
+                **({'adult_comparison_only':counts, 'missing_comparison_sizes':comparison.get('unpriced_sizes',[])}
+                   if counts else {}),
                 'other_services_confirmed_by_price':[],
                 'scope':'Keep each displayed range intact. The card handles the figures. '
                         'For a coverage question say what the price covers. Who arranges it, '

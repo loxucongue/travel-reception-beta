@@ -2,3 +2,6 @@
 seed/legacy/** -text
 docs/flash-hardening-20261205/contact-feedback-source.json -text whitespace=cr-at-eol
 docs/flash-hardening-20261206/intro-business-source.json -text
+# Keep byte-exact rehearsal sources for SHA-256 evidence across checkouts.
+seed/advisor-sales-alignment-20261218.json -text whitespace=cr-at-eol
+seed/reception-entry-20261218.json -text whitespace=cr-at-eol

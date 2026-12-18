@@ -109,10 +109,9 @@ async def run(args):
             raise ValueError('Frozen code changed: ' + name)
     case = next(c for c in manifest['cases'] if c['source_conversation_id'] == args.case)
     market = case.get('simulation_market')
-    if market:
-        config = read(OUT / 'configuration.json')
-        if market not in config['modes'][case['mode']].get('markets', {}):
-            raise ValueError('Unknown simulated market for this service mode')
+    from beta.reception_entry import entry_fields
+    config = read(OUT / 'configuration.json')
+    entry = entry_fields({'config':config},case['mode'],market or '',case.get('simulation_entry_id',''))
     if args.arm == 'A':
         spec = importlib.util.spec_from_file_location('frozen_baseline', OUT / 'baseline_context.py')
         old = importlib.util.module_from_spec(spec); spec.loader.exec_module(old)
@@ -140,7 +139,7 @@ async def run(args):
             trip = put(db, 'trip', TripNeeds(customer_id=customer.id).model_dump(mode='json'))
             session = put(db, 'session', {'release_id': manifest['release_id'], 'trip_id': trip.id,
                 'mode': case['mode'], 'evaluation': label, 'case_id': case['id'],
-                **({'market':market} if market else {})}, owner='evaluation:' + label)
+                **entry}, owner='evaluation:' + label)
             parent = Job(kind='evaluation', status='running', dedup_key=uid(), owner=session.id, payload={'release_id': manifest['release_id']})
             db.add(parent); db.flush(); sid, parent_id, checkpoint = session.id, parent.id, uid()
             save(db, checkpoint, parent_id, session_id=sid, dialogue=[], pending=None); db.commit()
