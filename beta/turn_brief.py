@@ -80,6 +80,8 @@ def tool_menu(contracts, config, context, *, comparison=None):
     The executor still receives the original frozen operation, never an
     unvalidated substitution. Choosing an introduction never sets a route.
     """
+    from beta.advisor_service import enabled, detail_tool, short_menu
+    desk=enabled(config)
     expand = _can_expand_plan(config, context)
     names = {item['function']['name'] for item in contracts}
     hidden = sorted(names & PLAN_ACTIONS) if not expand and 'load_skill' in names else []
@@ -102,9 +104,11 @@ def tool_menu(contracts, config, context, *, comparison=None):
             fn['description'] += (
                 ' When the guest has a concrete next step that another channel would simplify, '
                 'load contact to consider a voluntary exchange and see the available invitation IDs. '
-                'For a reply to your question alone, continue here.')
+                'For a reply to your question alone, continue here.' + (' Choose quick_reply when only a next question is useful.' if desk else ''))
         if name == 'present' and 'introduction' in props['kind']['enum']:
             if not context.get('human_control') and 'display_language' in props:
+                if desk and 'read_catalog' in names:
+                    out.append(detail_tool(deepcopy(props['display_language'])))
                 intro = {k: v for k, v in props.items() if k in INTRO_FIELDS}
                 intro['ids'] = {'type':'array', 'items':{'type':'string'}, 'minItems':1, 'maxItems':1}
                 out.append({'type':'function', 'function':{
@@ -139,6 +143,18 @@ def tool_menu(contracts, config, context, *, comparison=None):
                         'Answer or offer useful help here in this chat. Record any future promise in commitment. '
                         'Use present for verified fields and prices. For a channel exchange first load contact.')
                     props['customer_message']['description'] = 'A natural answer to the latest message in this chat.'
+        if desk and name in ('present','consult_guest'):
+            for key in ('commitment','other_commitments'):
+                props.pop(key,None)
+            if name=='consult_guest' and not context.get('human_control') and config['delivery_choices'].get('short_replies'):
+                quick=short_menu(config,props,context.get('_continuity'))
+                if quick['function']['parameters']['properties']['choice']['enum']:
+                    out.append(quick)
+            fn['description'] = fn['description'].replace('Attach commitment to promised work in free advice.', '').replace(
+                'Record any future promise in commitment.', '').replace('A future promise also needs commitment.', '')
+            if name=='present':
+                props.pop('invitation',None)
+                fn['description'] += ' Deliver prices on their own terms. A separate voluntary exchange belongs to consult_guest with a specific offer.'
         if name == 'present' and comparison:
             # The executor cannot attach arbitrary sentences to headcount
             # comparisons. Offer the valid path on the very next call.
@@ -155,7 +171,7 @@ def tool_menu(contracts, config, context, *, comparison=None):
     return out
 
 
-def decode_action(name, raw, offered):
+def decode_action(name, raw, offered, config=None):
     """Canonicalize only the operation name. Do not repair guest-facing text."""
     fn = next((tool['function'] for tool in offered if tool['function']['name'] == name), None)
     if not fn:
@@ -168,6 +184,19 @@ def decode_action(name, raw, offered):
         return name, None, dict(status='not_applicable', reason='invitation_not_offered',
             state_changed=False, displayed=False, retryable=True,
             correction='Nothing shown. Continue in this chat. Only a permitted contact skill can open invitation options.')
+    if name == 'quick_reply':
+        from beta.advisor_service import short_action
+        return short_action(raw,fn['parameters']['properties'],config or {})
+    if name == 'show_detail':
+        required={'product_id','section','display_language'}
+        if (not isinstance(raw,dict) or set(raw)-{'more_questions'}!=required or
+            not isinstance(raw.get('more_questions',False),bool) or
+            not all(isinstance(raw[k],str) and raw[k].strip() for k in required) or
+            raw['display_language'] not in fn['parameters']['properties']['display_language']['enum']):
+            return name,None,dict(status='invalid_arguments',reason='details_require_one_section',displayed=False)
+        return 'present',dict(kind='recommendation',ids=[raw['product_id']],detail_key=raw['section'],
+                              **({'more_questions':True} if raw.get('more_questions') else {}),
+                              display_language=raw['display_language']),None
     if name == 'show_introduction':
         schema = fn['parameters']
         if (not isinstance(raw,dict) or not set(raw) <= schema['properties'].keys()
@@ -269,7 +298,9 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
             'together, leave numbers and conditions to the records. Use quote to calculate first. '
             'If other topics need separate attention show the quote card and address what is missing. '
             'For standalone consultation use consult_guest. '
-            'Record real promises and questions with the answer. Only invitation requests contact once. '
+            + ('Use show_detail for a single requested picture section. Only immediate help is staffed here. '
+               if config['delivery_choices'].get('self_service') else 'Record real promises and questions with the answer. ')
+            + 'Only invitation requests contact once. '
             'Receipt of customer contact and assignment are different actions.')
     if 'search_catalog' in names:
         system.append('Find routes and knowledge by search_catalog. Inspect only relevant facts. '
@@ -290,6 +321,9 @@ def compose_brief(prefix, example, methods, data, focus):
         focus['available_introductions']['scope'] = (
             'No completed introduction in this window. If appropriate use show_introduction with one route. '
             'A price enquiry or comparison alone does not select a product.')
+    if focus.get('desk_now'):
+        from beta.advisor_service import desk_projection
+        data = desk_projection(data)
     facts = data.get('data',data).get('current_product_evidence',{}).get('products',[])
     products = [p for p in facts if p.get('kind')=='route']
     if products:

@@ -409,6 +409,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         tool_contracts = release_tool_contracts(snapshot)
         config=snapshot['config']; mode=session.payload['mode']; followup=job.kind=='followup'
         configured_rules=resolve_rules(snapshot.get('rules',[]),mode=mode)
+        quote_timer=bool(followup and job.payload.get('purpose')=='contact_invitation'
+                         and (config.get('delivery_choices') or {}).get('self_service'))
         supplement=job.payload.get('trigger')=='advisor_supplement'
         can_wait=followup or supplement
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
@@ -419,6 +421,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
             prompt_snapshot={**snapshot,'config':{**config,'tools':[t['function']['name'] for t in tool_contracts]}}
         history=list(db.scalars(select(Record).where(Record.owner==session.id,Record.kind=='message').order_by(Record.created_at,Record.id)))
         messages=[history_message(m) for m in history[-40:]]
+        continuity={}
+        if not followup and (config.get('delivery_choices') or {}).get('self_service'):
+            from beta.advisor_service import continuation
+            continuity=continuation(snapshot,mode,history)
         runtime_context={'business_time':business_now().isoformat(),'current_turn_actions':[], 'method_entity_ids':[],
                          'active_release_id':session.payload['release_id']}
         from beta.reception_entry import entry_fields
@@ -543,7 +549,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
             from beta.advisor_delivery import visible_contracts
             offered=visible_contracts(tool_contracts,config,mode,runtime_context)
             if guided:
-                offered = turn_brief.tool_menu(offered,config,runtime_context,comparison=comparison)
+                offered = turn_brief.tool_menu(offered,config,{**runtime_context,'_continuity':continuity},comparison=comparison)
+                if quote_timer:
+                    from beta.advisor_service import scheduled_menu
+                    offered=scheduled_menu(offered,config)
+                    execution_budget['task']='Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.'
                 if comparison:
                     execution_budget['comparison_to_present'] = comparison
                 if display_receipt:
@@ -599,7 +609,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     try:
                         raw = json.loads(call['arguments'])
                         if guided:
-                            name,raw,error = turn_brief.decode_action(call['name'],raw,offered)
+                            name,raw,error = turn_brief.decode_action(call['name'],raw,offered,config)
                             if error:
                                 prepared[index] = error
                                 continue
@@ -706,7 +716,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if first_effective is None and (call['name']=='present' or result.get('message_id')) and not result.get('already_presented'):
                                     first_effective=time.monotonic()-started
                             reply_complete=(call['name'] in ('present','wait') and result.get('turn_complete'))
-                            if result.get('status') == 'success' and (call['name'] == 'handoff' or call['name'] == 'wait' or reply_complete):
+                            shared_card=(call['name']=='present' and result.get('presentation_id')
+                                         and result.get('detail',{}).get('key')
+                                         and not parsed[i].get('more_questions'))
+                            if result.get('status') == 'success' and (call['name'] == 'handoff' or call['name'] == 'wait' or reply_complete or shared_card):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
                                 job.result = {'action': call['name'], 'reason': result.get('reason', ''),
@@ -716,6 +729,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                               'first_tool_result_seconds':first_tool,
                                               'first_effective_seconds':first_effective,
                                               'total_seconds': time.monotonic()-started}
+                                if shared_card:
+                                    job.result={**job.result,'action':'shared_card','presentation_id':result['presentation_id']}
                                 if reply_complete:
                                     reply=db.get(Record,result['message_id'])
                                     reply.payload={**reply.payload,'usage':usages,'model_calls':model_calls,'decision_start_id':decision_start_id}
@@ -740,7 +755,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     else:
                                         session.payload = {**session.payload, 'followup': {'status': 'waiting', 'reason': result['reason']}}
                                 if advisor_followup:session.payload={**session.payload,'advisor_followup':None}
-                                if followup and reply_complete:
+                                if followup and (reply_complete or shared_card):
                                     session.payload={**session.payload,'followup':{'status':'drafted','sent':False},'last_followup_at':business_now().isoformat()}
                                 from beta.followup_schedule import finish_turn
                                 finish_turn(db,job,session,config['policy'],job.result.get('message_id'))
@@ -833,6 +848,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             # read. Keep the complete audit record out of dialogue.
                             model_result={'status':'success','method_id':result['method_id'],
                                           'location':'Active configured methods in the system message'}
+                            if (config['delivery_choices'].get('self_service')
+                                    and parsed[i].get('name')=='contact' and result.get('instructions')):
+                                # A successful read is not a decision to invite. Return the
+                                # resolved decision aid next to the choice it informs.
+                                model_result['method']=result['instructions']
                         messages.append({'role':'tool','tool_call_id':call['id'],'content':json.dumps(model_result,ensure_ascii=False)})
                     index=end
                 if state_changed:
@@ -853,6 +873,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     # instruction/context frame; arbitrary tool text never does.
                     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
                 continue
+            if quote_timer:
+                raise ValueError('Scheduled invitation requires an explicit offer or wait decision')
             if not answer.strip(): raise ValueError('No completed response')
             with sessions() as db:
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)

@@ -156,6 +156,22 @@ class CatalogExecutor:
             if source:
                 validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
         args = contract.model_validate(validation).model_dump()
+        if (delivery.get('self_service') and origin and origin.kind=='followup'
+                and origin.payload.get('purpose')=='contact_invitation' and name not in ('wait','load_skill')):
+            from beta.advisor_delivery import edition
+            lang=edition(self.snapshot['config'],session.payload['mode'],args)
+            offers=[x['text'].get(lang) for x in delivery.get('short_replies',{}).values() if x.get('after_quote')]
+            if not (name=='present' and args.get('kind')=='consultation' and args.get('invitation')
+                    and args.get('customer_message') in offers and not args.get('follow_up')):
+                return dict(status='not_applicable',reason='choose_reviewed_offer_or_wait',displayed=False)
+        if name=='present' and args.get('detail_key') and (
+                not delivery.get('self_service') or limited or 'read_catalog' not in self.snapshot['config']['tools']):
+            return dict(status='not_applicable',reason='detail_unavailable',displayed=False)
+        if name=='present' and delivery.get('self_service') and (
+                args.get('commitment') or args.get('other_commitments') or
+                (args.get('invitation') and args['kind']!='consultation')):
+            return dict(status='not_applicable',reason='separate_immediate_service',state_changed=False,
+                        correction='Nothing shown. Offer what you can do here now. Only use a permitted consultation for a voluntary contact request.')
         if name=='present' and args.get('introduction_variant')=='full':
             args.pop('introduction_variant')
         if name == 'present' and 'related_advice' in args:
@@ -243,6 +259,11 @@ class CatalogExecutor:
                     result = language_gap(args['display_language'], exc.key)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'),guided=guided)
+                if delivery.get('self_service') and result.get('message_id') and args.get('display_language'):
+                    from beta.advisor_delivery import edition
+                    message=db.get(Record,result['message_id'])
+                    if message and message.owner==session.id and message.kind=='message':
+                        message.payload={**message.payload,'reply_locale':edition(self.snapshot['config'],session.payload['mode'],args)}
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
                 (result.get('operation')=='transit_estimate' or
@@ -388,6 +409,7 @@ class CatalogExecutor:
             from beta.locale_resources import available, language_gap
             from beta.locale_rendering import extra_pack, message as translated
             pack=None
+            lang=args['display_language']
             if self.snapshot['config'].get('locale_resources'):
                 lang=args['display_language']
                 rendered=args['kind'] in ('introduction','reply','quote','work_status','contact_receipt')
@@ -492,7 +514,21 @@ class CatalogExecutor:
                 source=db.get(Record,repeat_source)
                 if args['kind']!='introduction' or not repeat_reason.strip() or not source or source.kind!='message' or source.owner!=session.id or source.payload.get('role')!='user':
                     raise ValueError('Repeat requires a customer message in this conversation and a reason')
-            result = {**service().present(**args),'source_as_of':service().today.isoformat()}
+            if section:=args.pop('detail_key',None):
+                from beta.advisor_service import show
+                from beta.scoped_rules import permission_denied
+                if permission_denied(self.snapshot,'read_catalog',args['ids'],session.payload['mode']):
+                    return dict(status='not_applicable',reason='tool_permission_denied')
+                result=show(service(),args['ids'][0],lang,section,self.snapshot['config']['delivery_choices'].get('sections'))
+                if result.get('status')=='success':
+                    for prev in db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)):
+                        if (prev.payload.get('release_id')==session.payload['release_id']
+                                and prev.payload.get('source_revision')==session.revision
+                                and prev.payload.get('detail')==result['detail']):
+                            return dict(status='success',already_presented=True,kind='recommendation',cards=[])
+            else:
+                result=service().present(**args)
+            result={**result,'source_as_of':service().today.isoformat()}
             if result['status']!='success':return result
             if self.origin_job_id and result.get('cards'):
                 from beta.consultation import prior_display

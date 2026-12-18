@@ -362,6 +362,14 @@ def advisor_context(snapshot, mode, context, *, max_chars=18000):
             # quoted route's schedule, group terms and overnight evidence.
             product.pop('available_dimensions')
             product['not_loaded'].append('available_dimensions')
+        if id == prior_offer and _view_size(product)>capacity:
+            # Exact, sourced nights and adjacent stops take precedence over derived
+            # counts. The full sequence remains available through read_catalog.
+            sequence=product.get('overnight_sequence',{})
+            if sequence.get('night_labels'):
+                for key in ('different_label_from_previous_night_on_days','reference_label_changes','same_label_after_gap_nights'):
+                    sequence.pop(key,None)
+                sequence['scope']='Reference only. Unknowns break continuity. Returns possible. Actual hotels and moves unconfirmed.'
         if _view_size(product) > capacity:
             if (snapshot['config'].get('delivery_choices') or {}).get('guided_delivery'):
                 minimal = _commercial_boundary(item, minimal, capacity)

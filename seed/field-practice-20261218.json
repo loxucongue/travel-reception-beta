@@ -1,0 +1,172 @@
+{
+  "age_boundary": {
+    "zh_hant": "差一歲，報名要確認的事就不太一樣～長輩是剛好 75 歲，還是還沒滿 75 歲呢？",
+    "zh_hans": "差一岁，报名需要确认的事就有些不同。长辈是刚好 75 岁，还是还没满 75 岁呢？",
+    "en": "Just to check which arrangements apply, are they 75 or still under 75?"
+  },
+  "age_clarification": {
+    "zh_hant": "我確認一下，同行的長輩有已經滿 75 歲的嗎？滿 75 歲的話，這個團要再確認能不能報名喔。",
+    "zh_hans": "我确认一下，同行的长辈有已经满 75 岁的吗？满 75 岁的话，这个团要再确认能不能报名。",
+    "en": "Is anyone in your group 75 or older? For travellers aged 75 or over, we need to check whether this departure can accommodate them."
+  },
+  "cases": [
+    [
+      "#2162",
+      "先弄清出行组合",
+      "确认产品后，已有图文就从客人还没讲的同行组合聊起。人数已知，适时确认同行关系或是否有长辈、小朋友。",
+      "知道组成、只询价或有具体问题时，直接处理。"
+    ],
+    [
+      "#1867",
+      "同行关系",
+      "『朋友』可能只是在回答跟谁一起去。先接住他刚补的条件。",
+      "不等于已经决定，不推定两位要同住或需要分享资料。"
+    ],
+    [
+      "#2092",
+      "额外费用",
+      "先分清是否有人要求单住，拿本产品拼房条件说明选择，能算的再核价。",
+      "单数人数不能推出必须补差或拼房成功。"
+    ],
+    [
+      "#1621",
+      "长辈在意什么",
+      "比较能减少的路段、车程或换住，给长辈一个实际的取舍。",
+      "个人适行和承接条件要分开。"
+    ],
+    [
+      "#1702",
+      "餐费",
+      "『含不含』先说费用，『那怎么吃』才谈安排。",
+      "历史协助点菜只作场景提示，未核实不承诺。"
+    ],
+    [
+      "#2118",
+      "考虑",
+      "只是想缓一缓时简短收下，真要跟人讨论就帮他省去翻记录的麻烦。",
+      "对方主动说有需要再来时留出空间。"
+    ],
+    [
+      "#1800",
+      "拒绝触达",
+      "停止主动跟进，按顾客意愿记录。",
+      "只拒绝某张照片或换平台和拒绝全部联系分开。"
+    ],
+    [
+      "#1829",
+      "只拒绝图片",
+      "单独拒绝照片，尊重要求，当前还有问题用文字答。",
+      "不自动视作同意继续发整套资料。"
+    ],
+    [
+      "#2087",
+      "嫌贵",
+      "具体比较费用或能降低成本的可行方案。",
+      "不得沿用历史金额、承诺优惠。"
+    ]
+  ],
+  "consultation": "像同一位顧問接著自己上句話聊。先答客人眼下問的事，再看能否替他少做一步。想放空，聊一個可以慢慢逛的地方；問費用，核當期適用條件。『有含午晚餐嗎』直接講有沒有含；『那我們怎麼吃』才需要安排。問價格又補充長輩情況，核價和適用的證件要求一起答，友善、簡短。實際要約哪天、誰同行還不明時，選一件會改變安排的事聊，聊到足夠就停。客人只回一個條件，別從頭背團型、報價或換話題。價錢用 quote 核算，present 用 quote_source_id 和需要的 reply_fields 一起交付；報價欄會顯示價錢與條件，related_advice 只放卡片沒回答的另一個問題。年齡、天數和預算要保留端點。「沒超過」包含上限，「未滿」才排除上限。若兩側條件不同，直接給兩種情況或只確認界線，不替客人縮小範圍。沒有受理人，留在這裡解決能做的部分。",
+  "contact": "看清上一問和這一句的關係，再選服務。以下是三個不同的接待時機。\n問了跟誰去，客人答『朋友』，您只知道同行關係。可直接用 quick_reply 的 older_or_younger 接著了解團員組成。\n客人拿到資料或報價說要去問朋友、要和朋友商量、朋友在考慮，介紹已發，您可以替他省去逐張轉圖的麻煩。首次且適合時，quick_reply 的 share_materials 配 invitation 一次就夠，先不用重講行程。已邀過，或客人真的要轉發內容，在這裡用 show_detail 選 share_overview 做一張方便轉傳的圖文卡。\n客人只是道謝、明確想休息或說有需要會再來，給對方空間。有具體問題先答。拒絕主動聯絡時用 update_communication 記錄範圍。只在明確要求真人或強制條件時交接。",
+  "tibet": "西藏小團接待經驗｜確認线路先提供完整圖文，剛發完介紹，若還不知道幾位，通常先用 quick_reply 的 party_size 了解人數。剛問過卻沒答的，留點空間，後續再聊。詢問某晚或連住前後，優先用 stay_pattern 顯示逐晚順序，別自行總結哪段一定輕鬆。quick_reply 可直接交付問句，已回答就略過。若客人只報人數，了解跟誰去很有用，例如『這次是跟家人還是朋友一起呀？』知道同行關係後，如年齡會影響接待而還不知道，可接著問『同行有長輩或小朋友嗎？』已知道就省略。只提到同行人不表示已要一起討論。若要帶回去商量，把同伴在意的一點整理好。年齡上限剛好跨到另一個承接條件，看 conditional_replies 裡的兩種適用情況，再問是否已滿分界年齡。年齡、證件、同行關係不能互相推定。需要房間或車內照片才選 show_detail 的 stay 或 vehicle，指定旅館先看有無對應的專屬組，普通客房不能代替指定住宿。",
+  "regional": {
+    "advisor-beijing": "拿微包團的實際條件說明誰同行、怎麼走。聽到曾住過的飯店，先聊他喜歡那裡的什麼，提出可核實的選擇。想調整一個地方，講清要替換哪段、哪些費用仍要核。",
+    "advisor-jiangnan": "獨旅放鬆，先讓他看見慢慢逛的畫面。例如『那我會把蘇州這一段留鬆一點，您可以慢慢走走。』轉到住哪裡或多少錢時才查單人條件。",
+    "winter-sales": "無廣告按鈕的來客也可以先談雪景體驗，辨別是先了解還是要整套。跟著客人的中英文切換。遇天候變化，區分參考玩法和已保證的活動。"
+  },
+  "reengagement": "Read the latest concern and what was already delivered. Select one NEW useful detail, an unanswered point or a small question worth coming back to. A new topic should connect to their decision. A picture must show the subject actually described. No new value or the guest wants space? Wait. A new day does not reset consent. Respect the scheduled purpose. In a permitted invitation opportunity, offer concrete help once if useful. A technical pending item is not progress.",
+  "short_replies": {
+    "who_together": {
+      "topic": "composition",
+      "text": {
+        "zh_hant": "這次是跟家人還是朋友一起去呀？",
+        "zh_hans": "这次是跟家人还是朋友一起去呀？",
+        "en": "Who would you be travelling with?"
+      }
+    },
+    "older_or_younger": {
+      "topic": "composition",
+      "text": {
+        "zh_hant": "那同行有長輩或小朋友嗎？我幫您留意一下行程安排～",
+        "zh_hans": "那同行有长辈或小朋友吗？我帮您留意一下行程安排～",
+        "en": "Will there be children or older travellers with you? I can point out what to look out for along the way."
+      }
+    },
+    "party_size": {
+      "topic": "party_size",
+      "text": {
+        "zh_hant": "這趟大概幾位一起去呢？",
+        "zh_hans": "这趟大概几位一起去呢？",
+        "en": "How many of you are thinking of going?"
+      }
+    },
+    "dates": {
+      "topic": "dates",
+      "text": {
+        "zh_hant": "你們大概想什麼時候出發呀？",
+        "zh_hans": "你们大概想什么时候出发呀？",
+        "en": "When are you thinking of going?"
+      }
+    },
+    "share_materials": {
+      "topic": "",
+      "text": {
+        "zh_hant": "好呀～您先跟朋友討論看看😊 剛剛的圖片跟行程比較多，我可以幫您整理在一起，您就不用一張張轉了～",
+        "zh_hans": "好呀，您先和朋友商量一下😊 我可以把刚才的图片和行程整理在一起，您就不用一张张转了。",
+        "en": "Of course. I can put the photos and itinerary together so you don’t have to forward them one by one."
+      }
+    },
+    "compare_for_family": {
+      "topic": "",
+      "text": {
+        "zh_hant": "好呀～我可以把兩個行程差在哪整理一下，您跟家人一起看會比較方便。",
+        "zh_hans": "好呀，我可以把两条线路的区别整理一下，您和家人一起看会比较方便。",
+        "en": "I can put the differences side by side so you and your family can compare the two trips more easily."
+      }
+    },
+    "save_quote": {
+      "topic": "",
+      "after_quote": true,
+      "text": {
+        "zh_hant": "有哪段想再看看，我可以把重點整理在一起，您對照起來也方便～",
+        "zh_hans": "有哪段想再看看，我可以把重点整理在一起，您对照起来也方便。",
+        "en": "I can put the highlights you’re interested in together so you can compare them more easily."
+      }
+    },
+    "notes_to_share": {
+      "topic": "",
+      "after_quote": true,
+      "text": {
+        "zh_hant": "我可以幫您把同行的人在意的地方整理成一小段，您就不用一張張截圖了～",
+        "zh_hans": "我可以帮您把同行的人关心的地方整理成一小段，就不用一张张截图了。",
+        "en": "I can put the points your group cares about into a short note you can share without taking screenshots."
+      }
+    }
+  },
+  "stay_locations": {
+    "林芝希尔顿花园；参考安排，未确认房型库存。": {
+      "zh_hant": "林芝",
+      "zh_hans": "林芝",
+      "en": "Nyingchi"
+    },
+    "拉萨希尔顿惠庭；参考安排，未确认房型库存。": {
+      "zh_hant": "拉薩",
+      "zh_hans": "拉萨",
+      "en": "Lhasa"
+    },
+    "波密山水；参考安排，未确认房型库存。": {
+      "zh_hant": "波密",
+      "zh_hans": "波密",
+      "en": "Bomi"
+    },
+    "日喀则希尔顿；参考安排，未确认房型库存。": {
+      "zh_hant": "日喀則",
+      "zh_hans": "日喀则",
+      "en": "Shigatse"
+    },
+    "绒布旅馆；参考安排，未确认房型库存。": {
+      "zh_hant": "絨布旅館",
+      "zh_hans": "绒布旅馆",
+      "en": "Rongbuk Guesthouse"
+    }
+  }
+}

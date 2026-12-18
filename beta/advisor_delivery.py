@@ -60,9 +60,32 @@ class ServiceLine(BaseModel):
     # Optional actions belong to the selected wording, never to an inferred intent.
     ask_for: str = Field('', exclude_if=lambda v:not v)
     promise_here: bool = Field(False, strict=True, exclude_if=lambda v:not v)
+    fields_only: bool = Field(False, strict=True, exclude_if=lambda v:not v)
+    clarify_with: str = Field('',exclude_if=lambda v:not v)
+
+
+class ReviewedSection(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    product_id: str = Field(min_length=1)
+    modes: list[str] = Field(min_length=1)
+    fact_id: str = Field(min_length=1)
+    material_ids: list[str] = Field(min_length=1, max_length=4)
+    text: dict[Literal['zh','en'],str] = Field(min_length=1)
+    basis: str = Field(pattern='^[0-9a-f]{64}$')
+
+
+class ShortReply(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    text: Wording
+    topic: Literal['composition','party_size','dates','interests',''] = ''
+    after_quote: bool = Field(False,strict=True,exclude_if=lambda v:not v)
 
 
 class DeliveryChoices(BaseModel):
+    stay_locations: dict[str,Wording] = Field(default_factory=dict,exclude_if=lambda v:not v)
+    short_replies: dict[str,ShortReply] = Field(default_factory=dict,exclude_if=lambda v:not v)
+    sections: dict[str,ReviewedSection] = Field(default_factory=dict,exclude_if=lambda v:not v)
+    self_service: bool = Field(False, strict=True, exclude_if=lambda enabled:not enabled)
     combined_answers: bool = Field(False, exclude_if=lambda enabled: not enabled)
     guided_delivery: bool = Field(False, strict=True, exclude_if=lambda enabled: not enabled)
     model_config = ConfigDict(extra='forbid')
@@ -71,9 +94,24 @@ class DeliveryChoices(BaseModel):
 
     @model_validator(mode='after')
     def identifiers(self):
+        if self.stay_locations and not self.self_service:
+            raise ValueError('Reviewed maps belong to a self-service trial')
+        if any(r.after_quote and r.topic for r in self.short_replies.values()):
+            raise ValueError('A quote invitation cannot also be a discovery question')
+        if self.short_replies and (not self.self_service or any(not key.isidentifier() for key in self.short_replies)):
+            raise ValueError('Use named conversation options only on a self-service desk')
+        if self.self_service and (not self.guided_delivery or any(a.promise_here for a in self.answers.values())):
+            raise ValueError('Unstaffed trial requires guided actions without deferred promises')
         if self.guided_delivery and not self.combined_answers:
             raise ValueError('Guided delivery requires combined answers')
         for line in self.answers.values():
+            if line.clarify_with:
+                target=self.answers.get(line.clarify_with)
+                if not (self.self_service and target and line.fields_only and target.fields_only
+                        and line.ask_for and line.ask_for==target.ask_for and not target.clarify_with
+                        and line.product_id==target.product_id and line.public_digest==target.public_digest
+                        and line.fact_ids==target.fact_ids and line.modes==target.modes):
+                    raise ValueError('Clarification must have the same question, scope and sources')
             if line.ask_for or line.promise_here:
                 if not self.guided_delivery or (line.ask_for and line.promise_here):
                     raise ValueError('Choose one guided action for each service line')
@@ -123,6 +161,17 @@ class DeliveryPresent(Present):
 
 class GuidedPresent(DeliveryPresent):
     guided=True
+    detail_key: str = Field('',max_length=64,exclude_if=lambda s:not s)
+    more_questions: bool = Field(False,strict=True,exclude_if=lambda v:not v)
+
+    @model_validator(mode='after')
+    def exact_detail(self):
+        if self.more_questions and not self.detail_key:
+            raise ValueError('Only a reviewed photo section can continue for additional questions')
+        if self.detail_key and (self.kind!='recommendation' or len(self.ids)!=1 or
+                self.model_fields_set-{'ids','kind','display_language','detail_key','more_questions'}):
+            raise ValueError('Choose one approved section without custom caption or extra actions')
+        return self
 
     def commitment_texts(self):
         if self.kind=='reply' and not self.calendar_source_id and not self.local_span:
@@ -163,6 +212,19 @@ def check_options(snapshot):
     for channel in options['channels'].values():
         if any(not cfg['modes'].get(m,{}).get('proactive_contact') for m in channel['modes']):
             raise ValueError('Contact request offered outside the allowed service mode')
+    for key,section in options.get('sections',{}).items():
+        from beta.advisor_service import section_basis
+        if not options.get('self_service') or not key.startswith('extra_') or not key.isidentifier():
+            raise ValueError('Unexpected section key')
+        for mode in section['modes']:
+            pid=section['product_id']
+            if mode not in cfg['modes'] or any(permission_denied(snapshot,t,[pid],mode)
+                                               for t in ('read_catalog','present')):
+                raise ValueError('Unavailable group scope')
+            if mode not in services:
+                services[mode]=CatalogService(snapshot['catalog'],mode=mode)
+            if section_basis(services[mode],section)!=section['basis']:
+                raise ValueError('Recheck the photos, terms and copy together')
     for key,row in options['answers'].items():
         for mode in row['modes']:
             pid=row['product_id']
@@ -406,6 +468,7 @@ def service_options(item, snapshot, mode):
             covers=line['dimensions'], fact_ids=line['fact_ids'],
             meaning=line['text']['en'],
             **({'asks':line['ask_for']} if line.get('ask_for') else {}),
+            **({'composition':'verified fields only, no related_advice or follow_up'} if line.get('fields_only') else {}),
             **({'creates':'pending promise here, only if selected'} if line.get('promise_here') else {}))
     if not by_product:
         return {}
@@ -471,6 +534,9 @@ def advise(snapshot,mode,runtime,data,focus):
                             'correct me or change subject. Decide what still needs answering now. '
                             'In a recap use only current compatible facts. If the guest is pausing, '
                             'an offer is not an order to produce a summary.'}
+    if cfg['delivery_choices'].get('self_service'):
+        from beta.advisor_service import brief
+        brief(snapshot,mode,data,focus)
     permission=runtime.get('_invitation_permission') or contact.get('blocked')
     available=contact_choices(cfg,mode,data,permission)
     if available:

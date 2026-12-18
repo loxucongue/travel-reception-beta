@@ -178,6 +178,17 @@ def repeated_scheduled_fields(db, session, job_id, receipt):
 
 
 def present_reply(db, session, snapshot, service, args, job_id):
+    # A verified condition and a free preface can contradict each other.
+    # Reject the entire combination before a quote, task or message is committed.
+    answers = (snapshot['config'].get('delivery_choices') or {}).get('answers', {})
+    if (args.get('related_advice') or args.get('follow_up')) and any(
+            answers.get(key[7:], {}).get('fields_only')
+            for key in args.get('reply_fields', ()) if key.startswith('answer.')):
+        return dict(status='not_applicable', reason='reviewed_fields_only',
+                    retryable=True, state_changed=False, displayed=False,
+                    correction='Nothing sent. Combine approved reply_fields, including a clarification if needed, '
+                               'without related_advice or follow_up. Preserve any requested quote. '
+                               'Give conditional terms without assigning the guest to an unconfirmed category.')
     if ((snapshot['config'].get('delivery_choices') or {}).get('guided_delivery')
             and args.get('quote_source_id') and (args.get('related_advice') or args.get('follow_up'))):
         # Refuse the whole request before creating any card. Both successful
@@ -255,6 +266,13 @@ def present_reply(db, session, snapshot, service, args, job_id):
             itinerary=service.itinerary(product)
             sequence=itinerary['overnight_sequence']
             text=stay(pack,sequence) if pack else stay_text(sequence,en,hans)
+            locations=(snapshot['config'].get('delivery_choices') or {}).get('stay_locations')
+            if locations and not pack:
+                from beta.advisor_service import overnight_text
+                locale='en' if en else ('zh_hans' if hans else 'zh_hant')
+                order=overnight_text(itinerary,locations,locale)
+                if order:
+                    text=order
             if not pack and not text and service.entities[product]['kind']=='route' and sequence.get('reason')=='overnight_span_unconfirmed':
                 text=('I still need to check where you would stay each night before I can confirm '
                       'whether you can keep the same hotel.' if en else
