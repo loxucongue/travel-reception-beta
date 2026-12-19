@@ -274,14 +274,16 @@ def test_unfinished_wait_or_superseded_task_is_not_a_failure(tmp_path,monkeypatc
 
 
 @pytest.mark.parametrize('invalid', [None, 'hash', 'effect', 'misbound', 'same_job', 'unknown_job'])
-def test_reconnect_preserves_one_guest_with_two_separate_attempts(tmp_path, monkeypatch, invalid):
+@pytest.mark.parametrize('reason', ['ConnectError: internal-connection-detail',
+                                    'RemoteProtocolError: Server disconnected without sending a response.'])
+def test_reconnect_preserves_one_guest_with_two_separate_attempts(tmp_path, monkeypatch, invalid, reason):
     archive, tape = example(tmp_path, monkeypatch)
     path = tmp_path/'ten19b/frozen/D/11-B-1.json'
     row, = tape['dialogue']
     row.update(part_index=2, job_id='second-job')
     log = [dict(index=i, recorded_at=part['at'], job_id=job)
            for i, (part, job) in enumerate(zip(row['parts'], ['old', 'first-job']), 1)]
-    failed = dict(id='first-job', kind='reception', error='ConnectError: internal-connection-detail')
+    failed = dict(id='first-job', kind='reception', error=reason)
     tape.update(label='11-B-1', arrival_mode='timed', arrival_log=log, session_id='session',
                 failed_jobs=[failed])
     prior = deepcopy(tape)

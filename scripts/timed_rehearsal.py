@@ -199,9 +199,24 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
                 or last['job_status']!='failed' or last['job_id']!=data['failed_jobs'][-1]['id']):
             raise ValueError('No matching failed turn')
         if recover_connection:
-            if (last['error'].partition(':')[0] not in ('ConnectError','ConnectTimeout')
-                    or last.get('output') or last.get('terminal_action') or last['part_index']!=1
-                    or last.get('interrupted') or last.get('metrics',{}).get('draft','').strip()
+            # The failed job must be untouched. An earlier bubble may have
+            # been superseded. Keep its records and never execute it again.
+            prior_parts=last.get('interrupted',[])
+            count=last['part_index']
+            if not 1<=count<=index or len(prior_parts)!=count-1:
+                raise ValueError('Unexpected number of interrupted jobs')
+            if (last.get('parts')!=[dict(text=e['input'],at=e['timestamp']) for e in sequence[index-count:index]]
+                    or last['input']!='\n'.join(e['input'] for e in sequence[index-count:index])
+                    or any(r['job_status']!='cancelled' or r.get('output') or r.get('terminal_action')
+                           or r['job_id']!=log['job_id'] or r['source_turn']!=last['source_turn']
+                           or r['part_index']!=i or r['input']!=event['input']
+                           for i,(r,log,event) in enumerate(zip(prior_parts,
+                                 data['arrival_log'][index-count:index-1],sequence[index-count:index-1]),1))):
+                raise ValueError('Changed or delivered prior bubble')
+            if ((last['error'].partition(':')[0] not in ('ConnectError','ConnectTimeout')
+                 and last['error']!='RemoteProtocolError: Server disconnected without sending a response.')
+                    or last.get('output') or last.get('terminal_action')
+                    or last.get('metrics',{}).get('draft','').strip()
                     or data['arrival_log'][-1].get('failed_job_id')
                     or any(x['name'] not in ('read_catalog','search_catalog')
                            for x in last.get('tool_evidence',()))):
@@ -246,11 +261,22 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
                              (rec.kind in ('presentation','contact_invitation') and
                               rec.payload.get('source_revision')==owner.revision))):
                         raise ValueError('Prior delivery or state change')
+                for earlier in prior_parts:
+                    prior=db.get(Job,earlier['job_id'])
+                    if (not prior or prior.kind!='reception' or prior.owner!=sid
+                            or prior.status!='cancelled' or prior.payload['revision']>=owner.revision):
+                        raise ValueError('Invalid superseded bubble')
                 retry=Job(kind='reception',owner=sid,dedup_key='reconnect:'+failed.id,
                           status='queued',payload=dict(failed.payload))
                 db.add(retry)
                 db.flush()
                 rows.pop()
+                if prior_parts:
+                    # Restore the prefix for append_bubble. Only the latest
+                    # failed event is queued. Its guest and earlier tool effects
+                    # are already present in the unchanged trial database.
+                    rows.append(dict(prior_parts[-1], interrupted=prior_parts[:-1],
+                                     parts=last['parts'][:-1]))
                 data['arrival_log'][-1].update(job_id=retry.id,failed_job_id=failed.id)
                 queue.append((retry.id,sequence[index-1]))
             digest=sha256(previous).hexdigest()

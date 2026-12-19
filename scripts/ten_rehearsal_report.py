@@ -326,7 +326,9 @@ def recoveries(tape, path):
                 or previous['session_id'] != tape['session_id'] or len(log) != i
                 or log[-1]['recorded_at'] != part['recorded_at'] or log[-1]['job_id'] != old
                 or row['job_id'] != old or row['job_status'] != 'failed'
-                or not row['error'].startswith('ConnectError:') or jobs[0].get('error') != row['error']
+                or not (row['error'].startswith(('ConnectError:', 'ConnectTimeout:'))
+                        or row['error']=='RemoteProtocolError: Server disconnected without sending a response.')
+                or jobs[0].get('error') != row['error']
                 or row.get('output') or (row.get('metrics') or {}).get('message_id')
                 or any(t['name'] not in ('search_catalog','read_catalog') for t in row['tool_evidence'])):
             raise ValueError('Prior attempt does not match a read-only connection failure')
