@@ -1,5 +1,5 @@
 """Finite, receipt-based reviews. A due review gives no authority to send."""
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
@@ -33,28 +33,77 @@ def _focus(db, session):
     return ids[0]
 
 
-def _quote_receipt(db, session, snapshot, pid):
-    """An owned display, not a price lookup, draft, price gap or older turn."""
+def _quote_receipt(db, session, snapshot, pid, *, displayed_at=None):
+    """Latest owned display, for review only. Never grants authority to reuse a fare."""
+    revision = session.revision if displayed_at is None else displayed_at
     if not pid or not _permitted(snapshot, session.payload['mode'], pid, 'quote'):
         return None
     card = db.scalar(select(Record).where(
         Record.owner == session.id, Record.kind == 'presentation',
         Record.payload['kind'].as_string() == 'quote',
         Record.payload['release_id'].as_string() == session.payload['release_id'],
-        Record.payload['source_revision'].as_integer() == session.revision,
     ).order_by(Record.created_at.desc(), Record.id.desc()).limit(1))
-    if not card or card.payload.get('product_id') != pid or card.payload.get('status') != 'success':
+    if (not card or card.payload.get('source_revision') != revision
+            or card.payload.get('product_id') != pid or card.payload.get('status') != 'success'):
         return None
     source = owned_calculation(db, session, snapshot, card.payload.get('quote_source_id'))
     if not source:
         return None
     binding = source.payload['quote_binding']
     price = card.payload.get('quotation') or {}
-    if (source.payload['arguments']['product_id'] == pid and binding['source_revision'] == session.revision
+    if (source.payload['arguments']['product_id'] == pid and binding['source_revision'] == revision
             and binding['pricing_context'] == pricing_context(db, session)
             and price == source.payload['result'] and price.get('quote_kind') != 'unpriced'
             and any(price.get(k) for k in ('offers', 'references', 'conditional_offers', 'conditional_references'))):
         return card.id
+
+
+def _interrupted_quote(db, session, snapshot, pid, guest_id, response_id):
+    """One new decision after a guest burst interrupted a short review.
+
+    Only a real reply to that burst can qualify. A previous appointment is
+    evidence, never an executable job or a transferable invitation grant.
+    """
+    if not pid or not response_id:
+        return
+    prior = db.scalar(select(Job).where(
+        Job.kind == 'followup', Job.owner == session.id,
+        Job.payload['revision'].as_integer() < session.revision,
+    ).order_by(Job.created_at.desc(), Job.id.desc()).limit(1))
+    if (not prior or prior.status != 'cancelled' or not prior.available_at
+            or prior.result.get('reason') != 'customer_superseded'
+            or prior.payload.get('purpose') != 'contact_invitation'
+            or prior.payload.get('scheduling_source') != 'silence_policy'):
+        return
+    data = prior.payload.get('opportunity') or {}
+    if (data.get('stage') != 'short' or data.get('interrupted_review_id') or not data.get('quote_id')
+            or data.get('product_id') != pid or data.get('release_id') != session.payload['release_id']
+            or data.get('mode') != session.payload['mode'] or data.get('digest') != snapshot['digest']
+            or data.get('market') != session.payload.get('market', '')):
+        return
+    guest = db.get(Record, guest_id)
+    if (not guest or guest.owner != session.id or guest.kind != 'message'
+            or guest.payload.get('role') != 'user' or guest.payload.get('revision') != session.revision):
+        return
+    due = prior.available_at
+    try:
+        at = datetime.fromisoformat(guest.payload['occurred_at'])
+        if at.tzinfo is None or at >= (due if due.tzinfo else due.replace(tzinfo=timezone.utc)):
+            return
+    except (KeyError, ValueError, TypeError):
+        return
+    latest = db.scalar(select(Record.id).where(
+        Record.owner == session.id, Record.kind == 'message', Record.id != response_id,
+        Record.payload['role'].as_string() == 'assistant',
+    ).order_by(Record.created_at.desc(), Record.id.desc()).limit(1))
+    if not latest or latest != prior.payload.get('response_id'):
+        return
+    trip = db.get(Record, session.payload['trip_id'])
+    if any(q['session_id'] == session.id and q.get('product_id') in (pid, '')
+           and q['status'] in ('open', 'partial') for q in trip.payload.get('pending_questions', ())):
+        return
+    if _quote_receipt(db, session, snapshot, pid, displayed_at=prior.payload['revision']) == data['quote_id']:
+        return prior.id, data['quote_id']
 
 
 def _question_sources(db, session, pid):
@@ -157,7 +206,11 @@ def review_block(db, session, snapshot, job, guest_id):
         return 'invitation_already_displayed'
     if job.payload['purpose'] == 'contact_invitation':
         if data['quote_id']:
-            if _quote_receipt(db, session, snapshot, pid) != data['quote_id']:
+            if data.get('interrupted_review_id'):
+                proof = _interrupted_quote(db, session, snapshot, pid, guest_id, job.payload.get('response_id'))
+                if data['stage'] != 'short' or proof != (data['interrupted_review_id'], data['quote_id']):
+                    return 'interrupted_review_changed'
+            elif _quote_receipt(db, session, snapshot, pid) != data['quote_id']:
                 return 'priced_display_changed'
         else:
             sources = _question_sources(db, session, pid)
@@ -196,6 +249,11 @@ def schedule_review(db, session, snapshot, origin, response_id):
     now = business_now()
     local = now.astimezone(ZoneInfo(policy['timezone']))
     last = session.payload.get('last_followup_at')
+    interrupted = None
+    if invite and not quote_id and not previous and not last:
+        interrupted = _interrupted_quote(db, session, snapshot, pid, origin.payload['message_id'], response_id)
+        if interrupted:
+            quote_id = interrupted[1]
     purpose = 'contact_invitation' if quote_id else 'value_followup'
     when = due_time({'timing': 'after_response', 'purpose': purpose}, policy, now, mode=config['modes'][mode])
     stage = 'short'
@@ -220,6 +278,8 @@ def schedule_review(db, session, snapshot, origin, response_id):
             'mode': mode, 'market': session.payload.get('market', ''), 'product_id': pid,
             'guest_id': previous['guest_id'] if previous else origin.payload['message_id'],
             'quote_id': quote_id, 'question_sources': sources}
+    if interrupted:
+        data['interrupted_review_id'] = interrupted[0]
     result = arrange(db, session, snapshot, {'timing': 'explicit', 'purpose': purpose, 'due_at': when.isoformat()})
     if result.get('status') == 'success':
         task = db.get(Job, result['job_id'])

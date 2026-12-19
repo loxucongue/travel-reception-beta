@@ -72,7 +72,6 @@ def visible_product_receipts(db, session):
 
 def _displayed_adult_fares(db, session, card, snapshot):
     """Read the visible comparison, never transfer a prior calculation to a new turn."""
-    from decimal import Decimal
     from beta.quote_presentation import owned_calculation, pricing_context
     from beta.scoped_rules import permission_denied
 
@@ -103,20 +102,8 @@ def _displayed_adult_fares(db, session, card, snapshot):
             or source.payload['arguments'] != {k:v for k,v in card['query'].items()
                                                if k != 'party_comparison_scope'}):
         return
-    data = {k:deepcopy(comparison[k]) for k in (
-        'status', 'as_of', 'group_type', 'currency', 'departure', 'eligible_departure_dates',
-        'valid_from', 'valid_until', 'baseline_adults', 'unpriced_sizes') if k in comparison}
-    data['date_scope'] = 'Price eligibility only. Departure operation, availability and booking deadline remain unverified.'
-    data['rows'] = [{k:r[k] for k in ('adults','amount','difference_per_adult')}
-                    for r in comparison['rows']]
-    data['same_unit_fare_for_priced_examples'] = all(Decimal(r['difference_per_adult']) == 0 for r in data['rows'])
-    guide = quoted.get('fare_guide_language') or {}
-    if guide.get('evidence'):
-        data['guide_language'] = guide['value']
-    notice = (comparison.get('eligibility') or {}).get('minimum_notice_days')
-    if notice is not None:
-        data['minimum_notice_days_for_this_rate_only'] = notice
-    return data
+    from beta.presentation_context import adult_fare_comparison
+    return adult_fare_comparison(quoted)
 
 
 def introduction_context(db, session_id, *, snapshot=None):

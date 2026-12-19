@@ -18,7 +18,33 @@ METHODS = ROOT/'seed/continuous-service-20261219.json'
 QUESTIONS = ROOT/'seed/interest-questions-20261219.json'
 
 
-def build(*, interest_questions=False):
+DECISIONS = ROOT/'seed/decision-support-20261219.json'
+
+
+def support_decisions(cfg, previous, revisions):
+    """Replace the earlier method at its source, retaining the approved scope and exceptions."""
+    for name in ('consultation','contact','reengagement'):
+        row = (cfg['skills'][name] if name=='reengagement'
+               else cfg['scoped_methods']['sales_'+name])
+        text = row['instructions']
+        if not text.startswith(previous[name]):
+            raise ValueError('Unexpected practice baseline '+name)
+        text = revisions[name]+text[len(previous[name]):]
+        if name=='consultation':
+            if text.count(revisions['replace'])!=1:
+                raise ValueError('Review consultation guidance before editing')
+            text = text.replace(revisions['replace'], revisions['judgment'])
+        row['instructions'] = text
+        if 'evidence' in row:
+            row['evidence'].append(dict(source_id=DECISIONS.name,source_kind='operator_review',
+                pointer='/'+name,sha256=sha256(DECISIONS.read_bytes()).hexdigest()))
+    practice = cfg['delivery_choices']['practice']
+    for rule in practice:
+        rule.update(revisions['practice'])
+    practice.append(dict(products=revisions['other_products'],modes=['sales'],**revisions['practice']))
+
+
+def build(*, interest_questions=False, decision_support=False):
     baseline = read(TRIAL/PARENT[:12]/'candidate.json')
     if (not baseline['trial_only'] or baseline['digest'] != PARENT
             or digest({k:v for k,v in baseline.items() if k!='digest'}) != PARENT):
@@ -41,7 +67,9 @@ def build(*, interest_questions=False):
         if key in cfg['delivery_choices']['short_replies']:
             raise ValueError('Duplicate service '+key)
         cfg['delivery_choices']['short_replies'][key]=dict(text=text,topic='',after_quote=True)
-    if interest_questions:
+    if decision_support:
+        support_decisions(cfg, new, read(DECISIONS))
+    if interest_questions or decision_support:
         choices = cfg['delivery_choices']['short_replies']
         edits = read(QUESTIONS)
         for key, wording in edits['offer_text'].items():
@@ -72,7 +100,8 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--interest-questions', action='store_true')
-    snap = build(interest_questions=parser.parse_args().interest_questions)
+    parser.add_argument('--decision-support', action='store_true')
+    snap = build(**vars(parser.parse_args()))
     proof = verify(snap)
     folder = TRIAL/snap['digest'][:12]
     folder.mkdir(exist_ok=True)

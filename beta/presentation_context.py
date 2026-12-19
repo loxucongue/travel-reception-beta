@@ -13,6 +13,49 @@ from beta.catalog import FinancialTerm
 _TERM_KINDS = get_args(FinancialTerm.model_fields['kind'].annotation)
 
 
+_RATE_CALENDAR_SCOPE = (
+    'Dates match this rate only. Departure, seats and booking or permit deadlines are unverified. '
+    'A closer date needs a new check. For a price concern, mention timing only when it affects the choice.')
+
+
+def rate_calendar(rate):
+    """A tariff match never verifies inventory or sets a booking deadline."""
+    data = {}
+    if dates := rate.get('eligible_departure_dates'):
+        data['dates_matching_rate_only'] = list(dates)
+    notice = (rate.get('eligibility') or {}).get('minimum_notice_days')
+    if notice is not None:
+        data['minimum_notice_days_for_this_rate_only'] = notice
+    return data
+
+
+def adult_fare_comparison(quoted):
+    """Same public comparison in the lookup, visible receipt and later discussion."""
+    from decimal import Decimal
+    comparison = quoted.get('party_comparison') or {}
+    if (comparison.get('status') not in ('success','partial') or not comparison.get('rows')
+            or (quoted.get('party_context') or {}).get('query_scope')=='reference'):
+        return
+    data = {k:deepcopy(comparison[k]) for k in (
+        'status', 'as_of', 'group_type', 'currency', 'departure',
+        'valid_from', 'valid_until', 'baseline_adults', 'unpriced_sizes') if k in comparison}
+    data['rows'] = [{k:r[k] for k in ('adults','amount','difference_per_adult')}
+                    for r in comparison['rows']]
+    data['same_unit_fare_for_priced_examples'] = all(Decimal(r['difference_per_adult']) == 0 for r in data['rows'])
+    guide = quoted.get('fare_guide_language') or {}
+    if guide.get('evidence'):
+        data['guide_language'] = guide['value']
+    data.update(rate_calendar(comparison), date_scope=_RATE_CALENDAR_SCOPE)
+    data['cost_decision'] = (
+        ('Same adult rate for these headcounts. More people here do not lower it. '
+         if data['same_unit_fare_for_priced_examples'] else
+         'Use the signed per-person change against baseline_adults. Adjustments are included. ')
+        + 'When cost matters, check whether the budget is each or total and what it covers. '
+          'Show the known gap on that basis or offer a cost breakdown for companions. '
+          'Unpriced travel and room choices have no proven savings.')
+    return data
+
+
 def displayed_fare_scope(quotation):
     """Index displayed conditions, without another prose rendition of prices.
 
@@ -24,6 +67,7 @@ def displayed_fare_scope(quotation):
         for rate in quotation.get(key, ()):
             segment = {k:rate[k] for k in ('group_type','party_min','party_max',
                        'valid_from','valid_until','departure','unit','currency') if rate.get(k) is not None}
+            segment.update(rate_calendar(rate))
             if segment and segment not in bands:
                 bands.append(segment)
     covered = [k for k,group in quotation.get('fare_coverage', {}).items()
@@ -33,7 +77,9 @@ def displayed_fare_scope(quotation):
     if bands or covered:
         comparison=quotation.get('party_comparison',{})
         counts=[row['adults'] for row in comparison.get('rows',[])]
+        summary=adult_fare_comparison(quotation)
         return {'on_card':covered,'separate_bands':bands,
+                **({'shown_adult_comparison':summary} if summary else {'date_scope':_RATE_CALENDAR_SCOPE}),
                 **({'adult_comparison_only':counts, 'missing_comparison_sizes':comparison.get('unpriced_sizes',[])}
                    if counts else {}),
                 'other_services_confirmed_by_price':[],
@@ -487,13 +533,17 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                                      'A note alone does not start work.')
         if result.get('quote_kind')=='unpriced' and not result.get('supplement_scenarios'):
             view['room_cost_status']={'payable':None,'verify':'Actual room allocation and applicable terms, even for odd-sized parties.'}
+        comparison = adult_fare_comparison(result)
+        if comparison:
+            view['adult_fare_comparison'] = comparison
         view['fare_options'] = [
-            {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'),
+            {'basis':key, 'offer_id':o['offer_id'], 'group_type':o.get('group_type'), **rate_calendar(o),
              'applies_when':deepcopy(o.get('applies_when')),
              'unresolved_inputs':deepcopy(o.get('unresolved_customer_inputs', []))}
             for key in ('offers','references','conditional_offers','conditional_references')
             for o in result.get(key, []) if o.get('offer_id')]
         view['fare_scope'] = {
+            **({'date_scope':_RATE_CALENDAR_SCOPE} if not comparison and view['fare_options'] else {}),
             'base': 'Use the offer currency. No exchange rate was verified. Each option belongs to its own group type. A calculation does not confirm the guest has chosen it or that alternatives are unavailable. Keep reference and conditional amounts labelled with their party, service and eligibility.',
             'coverage': 'Use the included/excluded terms for what is priced. An exclusion alone never establishes self-booking, self-arrangement or a mandatory charge.',
             'charges': 'Each financial term applies under its own conditions. Party size does not establish room allocation or willingness to pay. Only supplement_scenarios records conditional combined calculations; this is not a booking.'}

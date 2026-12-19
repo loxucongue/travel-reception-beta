@@ -510,10 +510,12 @@ def compose_brief(prefix, example, methods, data, focus):
             task['contact'] = contact
         elif 'first_invitation' in contact and focus.get('contact_choices'):
             task['contact'] = {'available_if_useful':focus['contact_choices'],
-                'check':'Review prior invitations and wishes for space first. If they are weighing '
-                        'options and would benefit from saving the actual dates, costs or pictures, '
-                        'offer one useful thing and a convenient way to share it now. A reply to '
-                        'our question alone is not a signal to ask for contact.'}
+                'check':'Respect prior offers or a wish to come back on their own. Distinguish simply '
+                        'answering us from also saying they will review what we showed. For a first '
+                        'useful offer to save or share material, pair the real benefit with one optional '
+                        'invitation in the same consult_guest or quick_reply. Otherwise keep helping here.'
+                        if 'load_skill' not in focus['contact_choices'] else
+                        'If a voluntary channel exchange would help, load the method before offering it.'}
         focus['turn_task'] = task
     # Administrative provenance stays in the original, immutable release.
     active = [{key:value for key,value in method.items() if key not in ('evidence','replaces')

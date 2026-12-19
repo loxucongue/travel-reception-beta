@@ -1,7 +1,7 @@
 """Private 1.0 versus Flash review, with one independent tab per development run.
 
 Run from the Beta root:
-python -B -m scripts.ten_rehearsal_report <archive.zip> --notes private/ten19/notesD.json
+python -B -m scripts.ten_rehearsal_report <archive.zip> --notes private/ten19/notesG.json
 Notes are indexed by run name, then decimal conversation ID. Never concatenate attempts.
 """
 import argparse
@@ -23,6 +23,8 @@ TITLES = {1674: '火车进藏', 870: '朋友在考虑', 1813: '包团与留资',
           1535: '桃花与小费', 1276: '北京酒店', 1468: '冬游与拒联', 1658: '江南独旅',
           1979: '预算与同行', 1594: '长辈出行'}
 BLOB_DIR = ROOT / 'data/blobs'
+# E and other targeted diagnostics are not cohort versions.
+COHORTS = ('ten19a', 'ten19b', 'ten19c', 'ten19d', 'ten19g')
 
 
 def clock(raw):
@@ -446,6 +448,18 @@ def version(tape, by_turn, materials, blobs, images, recovered=None):
     return data
 
 
+def coverage(threads, stage):
+    """Count every frozen conversation and incoming bubble. Coverage is not a quality score."""
+    versions = [t['versions'][stage] for t in threads if stage in t['versions']]
+    complete = sum(v['complete'] for v in versions)
+    return dict(total=len(threads), complete=complete, partial=len(versions)-complete,
+                missing=len(threads)-len(versions), failed=sum(v['failed'] for v in versions),
+                reconnected=sum(v.get('reconnected', 0) for v in versions),
+                reviewed=sum(bool(v['note']) for v in versions),
+                recorded=sum('guest' in e for v in versions for e in v['events']),
+                expected=sum('guest' in e for t in threads for e in t['historical']['events']))
+
+
 def collect(archive, stages, notes, work, runs, blobs):
     cases, original = inputs(archive, work/'input')
     threads, parts, images, labels = {}, {}, {}, {}
@@ -457,7 +471,7 @@ def collect(archive, stages, notes, work, runs, blobs):
     if not stages or len(set(stages)) != len(stages):
         raise ValueError('Specify separate, unique replay stages')
     for stage in stages:
-        if not re.fullmatch('ten19[a-d]', stage):
+        if stage not in COHORTS:
             raise ValueError('Only ten-session development runs may be displayed')
         folder = runs/stage/'frozen'
         manifest = load(folder/'manifest.json')
@@ -485,7 +499,9 @@ def collect(archive, stages, notes, work, runs, blobs):
             raise ValueError(f'Mixed mode batch: {stage}')
         name = ('按到达时间' if True in modes else '顺序回放') if modes else '等待记录'
         labels[stage] = stage[-1].upper()+' · '+name
-    return dict(threads=list(threads.values()), stages=labels, images=images)
+    cohort = list(threads.values())
+    return dict(threads=cohort, stages=labels, images=images,
+                coverage={stage:coverage(cohort, stage) for stage in stages})
 
 
 def page(data):
@@ -496,6 +512,13 @@ def page(data):
 #cases button{padding:9px 10px;gap:7px;font-size:14px}
 #note .run{color:#486861;font-size:13px;margin:0 0 4px}
 #note .run:only-child{margin:0}
+#note .run{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#note .run .compare{display:flex;gap:3px;margin-left:auto;padding:2px;border-radius:9px;background:#e3ece8}
+#note .run .compare button{margin:0;background:transparent;color:#395b55;border-radius:7px}
+#note .run .compare button[aria-pressed=true]{background:white;color:var(--teal);font-weight:700}
+#cases .pending-run{background:#eef0f0;color:#586465;font-size:11px;padding:1px 5px;border-radius:12px;white-space:nowrap;margin-left:auto}
+#old[data-status=failed] h2::before{background:#ba4126}
+@media(max-width:680px){#note .run .compare{display:none}}
 #cases .failed{background:#ffe6dd;color:#983321;font-size:11px;padding:1px 6px;border-radius:12px;margin-left:auto;white-space:nowrap}
 #note .failed{font-size:13px;background:#fff1eb;color:#882b21;padding:6px 10px;border-radius:8px;margin:6px 0}
 #note .failed button{color:inherit;text-decoration:underline}
@@ -526,6 +549,11 @@ def page(data):
         ('</style>', style + '</style>'),
         ('顾问实测对照', '十段接待对照'),
         ("for(const id of stages){", "for(const id of [...stages].reverse()){"),
+        ("const stages=Object.keys(data.stages);", "const stages=Object.keys(data.stages);let compareD=false;"),
+        ("const original=panel.id==='old';", "const original=v===selected.historical;"),
+        ("phone($('old'),'1.0 · 历史对话',selected.historical);", """
+ const leftD=compareD&&stage==='ten19g'&&data.stages.ten19d&&!historyMode;
+ phone($('old'),leftD?'D · 上轮演练':'1.0 · 历史对话',leftD?selected.versions.ten19d:selected.historical);"""),
         ("if(row.guest)el(log,'div',row.guest,'bubble guest');", """
   if(row.part)el(log,'div',row.part,'arrival');
   if(row.guest){
@@ -551,8 +579,9 @@ def page(data):
         ('橙色为定时评估，等待和取消不会计作回复。', '定时评估与新消息打断均有提示。等待、取消和未展示的草稿不计作回复。'),
         ("v.complete?'recorded':'partial'", "v.failed?'failed':v.complete?'recorded':'partial'"),
         ("el(b,'span',t.title);", """el(b,'span',t.title);
-   const failed=t.versions[stage]?.failed;
-   if(!historyMode&&failed)el(b,'small','失败 '+failed,'failed');"""),
+   const entry=t.versions[stage];
+   if(!historyMode&&entry?.failed)el(b,'small','失败 '+entry.failed,'failed');
+   else if(!historyMode&&!entry?.complete)el(b,'small',entry?'未完成':'未测','pending-run');"""),
         ("if(missing)notice.parentElement.scrollTop=0;", """if(missing){
      const log=notice.parentElement;
      if(log.querySelector('.input-gap'))log.scrollTop=log.scrollHeight;
@@ -580,10 +609,21 @@ def page(data):
         ("if(row.seconds!=null)", "if(row.queue!=null)el(log,'div','排队 '+row.queue+' 秒','time');if(row.seconds!=null)"),
         ("'本轮 '+row.seconds+' 秒'", "(row.first!=null?'首个展示 '+row.first+' 秒 · ':'')+'处理 '+row.seconds+' 秒'"),
         ("if(!historyMode&&ver?.note)", """
- const ready=data.threads.filter(t=>t.versions[stage]?.complete).length;
+ const totals=data.coverage[stage];
  const status=selected.historical.humans?' · 原对话含 '+selected.historical.humans+' 条推断人工回复':'';
+ const stats=['完整回放 '+totals.complete+'/'+totals.total+' 段','客户消息 '+totals.recorded+'/'+totals.expected+' 条'];
+ if(totals.partial)stats.push(totals.partial+' 段未完成');
+ if(totals.missing)stats.push(totals.missing+' 段未测');
+ if(totals.failed)stats.push('任务失败 '+totals.failed+' 次');
+ if(totals.reconnected)stats.push('接续 '+totals.reconnected+' 次');
+ stats.push('有点评 '+totals.reviewed+'/'+totals.total+' 段');
  const run=el(note,'div',historyMode?'1.0 历史公开记录'+status:
-   data.stages[stage]+'　已回放 '+ready+'/'+data.threads.length+' 段'+status,'run');
+   data.stages[stage]+'　'+stats.join(' · ')+status,'run');
+ if(!historyMode&&stage==='ten19g'&&data.stages.ten19d){
+    const group=el(run,'div',null,'compare');
+    btn(group,'对照 1.0',!compareD,()=>{compareD=false;render()});
+    btn(group,'对照 D',compareD,()=>{compareD=true;render()});
+ }
  if(!historyMode&&ver?.failed){
    const state=ver.complete?(ver.reconnected?'整段已回放，含接续重试':'整段已回放'):ver.inputs_complete?'客户输入已回放，跟进观察未完成':'回放未完成';
    const box=el(note,'div',state+' · '+ver.failed+' 个任务失败','failed');
@@ -598,7 +638,7 @@ def page(data):
  }
  if(!historyMode&&ver?.interruptions?.length){
    const list=ver.interruptions;
-   const next=el(run,'button','定位打断 · '+list.length+' 次');
+   const next=el(run,'button','定位打断 · '+list.length+' 次','jump-interrupt');
    let index=0;
    next.onclick=()=>{
      const log=$('current').querySelector('.log'),i=index++%list.length;
@@ -621,10 +661,16 @@ def page(data):
 
 def build(archive, stages=None, notes=None, work=WORK, runs=HOME/'flash', blobs=BLOB_DIR):
     if stages is None:
-        stages = [f'ten19{k}' for k in 'abcd' if (runs/f'ten19{k}'/'frozen/manifest.json').is_file()]
+        stages = [s for s in COHORTS if (runs/s/'frozen/manifest.json').is_file()]
     stages = sorted(stages)
     previous = load(work/'notes.json') if (work/'notes.json').exists() else {}
-    merged = {k: {**previous.get(k, {}), **(notes or {}).get(k, {})} for k in stages}
+    merged = {}
+    for stage in stages:
+        if stage not in COHORTS:
+            raise ValueError('Only ten-session development runs may be displayed')
+        note_file = work / ('notes' + stage[-1].upper() + '.json')
+        saved = load(note_file).get(stage, {}) if note_file.is_file() else {}
+        merged[stage] = {**previous.get(stage, {}), **saved, **(notes or {}).get(stage, {})}
     report = collect(archive, stages, merged, work, runs, blobs)
     path = work/('十段顾问实测对照-' + stages[-1][-1].upper() + '.html')
     path.write_text(page(report), encoding='utf8')
@@ -635,6 +681,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--notes', type=Path)
-    parser.add_argument('--stages', nargs='+', default=['ten19a','ten19b','ten19c','ten19d'])
+    parser.add_argument('--stages', nargs='+', choices=COHORTS, default=COHORTS)
     args = parser.parse_args()
     print(build(args.archive, args.stages, load(args.notes) if args.notes else None))

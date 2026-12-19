@@ -331,9 +331,9 @@ def short_menu(config,props,previous=None,*,price_seen=False):
         'description':('Continue the outstanding condition in the guest language. No other question.' if condition else
                       'Deliver one complete short chat turn in the selected language (see reply_options). '
                       'Ideal for carrying on after the guest answers you or after a display. '
-                      'For an actual enquiry, answer it first. Choose a useful unanswered question. ' +
-                      ('A sharing offer requires a guest planning to discuss or forward material. '
-                       'Use one available invitation with a service offer.' if 'invitation' in fields else
+                      'For an actual enquiry, answer it first. Ask only what changes the advice. ' +
+                      ('An offer can help the guest review materials themselves or share them. '
+                       'Match the preview to what they need. Use one available invitation with a service offer.' if 'invitation' in fields else
                        'Stay in this chat. No contact request.')),
         'parameters':{'type':'object','properties':fields,'required':['choice','locale'],'additionalProperties':False}}}
 

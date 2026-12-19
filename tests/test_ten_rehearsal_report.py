@@ -349,3 +349,37 @@ def test_d_report_keeps_previous_html_and_notes(tmp_path, monkeypatch):
     versions = data['threads'][0]['versions']
     assert versions['ten19a']['note']=='original note'
     assert versions['ten19d']['note']=='new note'
+
+
+def test_g_report_keeps_d_review_preserves_output_and_does_not_load_partial_batches(tmp_path, monkeypatch):
+    archive,_=example(tmp_path,monkeypatch)
+    copytree(tmp_path/'ten19b',tmp_path/'ten19d')
+    copytree(tmp_path/'ten19b',tmp_path/'ten19g')
+    save(tmp_path/'ten19e/frozen/manifest.json',{'invalid':'single-target diagnostic'})
+    save(tmp_path/'notesD.json',{'ten19d':{'11':'prior assessment'}})
+    save(tmp_path/'notesG.json',{'ten19g':{'11':'latest assessment'}})
+    old=tmp_path/'十段顾问实测对照-D.html'
+    old.write_text('previous report', encoding='utf8')
+    path=report.build(archive, work=tmp_path, runs=tmp_path, blobs=tmp_path)
+    assert old.read_text('utf8')=='previous report'
+    assert path.name=='十段顾问实测对照-G.html'
+    data=json.loads(path.read_text('utf8').split('id="source">')[1].split('</script>')[0])
+    assert list(data['stages'])==['ten19a','ten19b','ten19d','ten19g']
+    versions=data['threads'][0]['versions']
+    assert versions['ten19d']['note']=='prior assessment'
+    assert versions['ten19g']['note']=='latest assessment'
+    assert data['coverage']['ten19g']==dict(total=1,complete=1,missing=0,partial=0,failed=0,
+                                         recorded=2,expected=2,reconnected=0,reviewed=1)
+    with pytest.raises(ValueError,match='ten-session'):
+        report.collect(archive,['ten19e'],{},tmp_path,tmp_path,tmp_path)
+
+
+def test_cohort_coverage_keeps_missing_and_unfinished_in_the_denominator():
+    history = dict(events=[dict(guest='a'),dict(items=[dict(text='advisor')]),dict(guest='b')])
+    finished = dict(complete=True,failed=1,reconnected=1,note='reviewed',events=history['events'])
+    partial = dict(complete=False,failed=0,note='',events=[dict(guest='a')])
+    rows = [dict(historical=history,versions={'ten19g':finished}),
+            dict(historical=history,versions={'ten19g':partial})]
+    rows.extend(dict(historical=history,versions={'ten19d':finished}) for _ in range(8))
+    assert report.coverage(rows,'ten19g')==dict(total=10,complete=1,missing=8,partial=1,failed=1,
+                                                recorded=3,expected=20,reconnected=1,reviewed=1)

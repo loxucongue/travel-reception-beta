@@ -92,6 +92,11 @@ def review_exchange(db, session, history, questions, *, job=None):
                 review['previously_displayed'] = 'A priced rehearsal card, possibly conditional. No current fare or booking is established.'
             else:
                 review['consultation_positions'] = sorted(guest[i] for i in data['question_sources'] if i in guest)
+            if data.get('interrupted_review_id'):
+                review['interrupted_by_guest'] = (
+                    'The guest asked or added something after seeing the estimate. Review the new exchange. '
+                    'Wait if the matter is still open, you are waiting for their answer, they want space, '
+                    'or no permitted service actually helps with that next step. No new consent.')
             review['decision'] = (
                 'Would one concrete service make it easier for this guest to take their next step now? '
                 'Consider one natural invitation only if that helps. No request, new consent or urgency '
