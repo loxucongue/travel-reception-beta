@@ -280,6 +280,11 @@ def source_context(db,session_id,snapshot,max_chars=SOURCE_CONTEXT_CHARS,*,mode=
         p=row.payload
         status=p.get('result',{}).get('status')
         if p.get('name') not in SOURCE_TOOLS:continue
+        # Rejected calls are retained verbatim for auditing (including raw
+        # JSON strings). Only a validated invocation can establish a missing
+        # fare or an inapplicable service. Never reload an unexecuted request.
+        if not isinstance(p.get('arguments'),dict) or p['result'].get('reason')=='action_not_open':
+            continue
         # A completed lookup can establish a gap or an inapplicable condition.
         # Keep that evidence across turns instead of restoring only earlier
         # success. Technical/permission failures are not catalogue evidence.

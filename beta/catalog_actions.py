@@ -1,7 +1,7 @@
 """Generic tool contracts and pure read dispatch for the v2 Agent."""
 from typing import Annotated, Any, ClassVar, Literal
 from datetime import date, timedelta
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 from beta.catalog_service import CatalogService
 from beta.communication import CommunicationUpdate
 from beta.domain import TravelDateChoices, TravelDateWindow, TravelDuration, GROUPED_TRIP_FIELDS
@@ -305,6 +305,15 @@ class CheckPlan(Arguments):
         description='Customer-provided available days, if known. Omit when undecided; the original route length is not the customer holiday limit. The tool can still calculate documented module duration and inspect missing connections.')
 
 
+_BUDGET_SHAPE = (
+    'Known budget value requires exactly amount, currency and unit. Keep scope in the customer quote, '
+    'not an extra key. If the unit or currency is unclear, do not guess it. A cost concern can be saved '
+    'as field=concerns with a topic and exact quote instead.')
+_DATE_SHAPE = (
+    'date_choices uses meaning, place, relation and alternatives only. Each alternative needs month. '
+    'Supply day and year only when stated. Omit unknown parts.')
+
+
 class UpdateTrip(NeedReference):
     request_review: bool = Field(False, description="For an unresolved known concern requiring internal verification (e.g. no applicable price), record a desk request against the exact guest words. Continue helping here. A request does not start work or change ownership.")
     feedback: Literal['resolved','withdrawn','corrected'] | None = Field(None,description='Only for an existing concerns topic: guest explicitly confirms resolution, withdraws or corrects it. Open a new topic separately if needed. A follow-up question reopens the same topic by updating without feedback.')
@@ -317,6 +326,27 @@ class UpdateTrip(NeedReference):
     source_id: str = Field(description='Customer event_id of the message that actually states this need or correction. It may be an earlier message; do not default to the newest message. Your recommendation or price example is not customer evidence.')
     quote: str = Field(min_length=1, description='Copy the complete relevant clause verbatim, including original line breaks and punctuation. Keep the action, qualifiers and uncertainty with the number. A generic acknowledgement does not establish assumptions from your own previous answer.')
     date_choices: 'TravelDateChoices | None' = Field(None, description='For dates only, instead of value. Each topic records one event/window/deadline with meaning, place and precision from customer evidence. Preserve the stated action, not a timetable inferred from it. For return use an exact place copied from quote, or leave place empty if unknown. Clarify the endpoint before calculating how long the guest can stay. A correction updates only its existing topic. Approximate dates keep the stated anchor; not_after/not_before keep an inclusive bound. Unknown year/day stays unknown. Dates do not change duration or confirm transport.')
+
+    @model_validator(mode='before')
+    @classmethod
+    def typed_input_hints(cls, data):
+        # Keep recoverable tool input errors out of the execution-failure path.
+        # Validate without rewriting the guest's evidence or dropping extra keys.
+        if not isinstance(data, dict):
+            return data
+        if data.get('field') == 'budget' and data.get('state') == 'known':
+            value = data.get('value')
+            if isinstance(value, dict) and set(value) == {'amount', 'currency', 'unit'}:
+                return data
+            path = ('value', 'basis') if isinstance(value, dict) and 'basis' in value else ('value',)
+            hint = _BUDGET_SHAPE
+        elif isinstance(data.get('date_choices'), dict) and 'precision' in data['date_choices']:
+            path = ('date_choices', 'precision')
+            hint = 'Remove precision. ' + _DATE_SHAPE
+        else:
+            return data
+        raise ValidationError.from_exception_data(cls.__name__, [
+            {'type': 'value_error', 'loc': path, 'input': data, 'ctx': {'error': ValueError(hint)}}])
 
     @model_validator(mode='after')
     def recorded_value(self):
@@ -345,7 +375,7 @@ class UpdateTrip(NeedReference):
         if self.field=='composition' and self.value is not None:
             raise ValueError('Use typed party_composition for counts, ages and room requests')
         if self.field=='dates' and self.value is not None:
-            raise ValueError('Use date_choices with the customer date meaning and precision')
+            raise ValueError('Omit value. ' + _DATE_SHAPE)
         if self.date_choices is not None:
             if self.field!='dates' or self.value is not None:
                 raise ValueError('date_choices is for dates only and replaces value')

@@ -130,6 +130,8 @@ def scheduled_menu(offered,config):
         choices=[key for key in props['choice']['enum'] if options.get(key,{}).get('after_quote')]
         if choices:
             props['choice']['enum']=choices
+            props['choice']['description']='Actual reviewed offers. Use only when the situation fits: '+ ' | '.join(
+                key+' = '+options[key]['text']['en'] for key in choices)
             schema['required'].append('invitation')
             fn['description']='Choose a reviewed benefit after a quote and one permitted invitation, or wait.'
             result.append(tool)
@@ -344,7 +346,7 @@ def practice_for_turn(rules, mode, data, focus, routes):
                 price_seen_before=quoted,method=rule[key])
 
 
-def prepare_contact_method(snapshot,mode,runtime):
+def prepare_contact_method(snapshot,mode,runtime,*,quote_timer=False):
     """Make an eligible service reachable after a displayed quote, without deciding to offer it."""
     from beta.advisor_delivery import contact_choices
     from beta.catalog_actions import read_call
@@ -358,9 +360,15 @@ def prepare_contact_method(snapshot,mode,runtime):
     ids={row['product_id'] for row in runtime.get('recent_quote_displays',[])
          if row.get('product_id') and row.get('has_price') is True
          and row.get('release_id')==runtime.get('active_release_id')}
-    cue=practice_for_turn(desk['practice'],mode,runtime,focus,[{'id':pid} for pid in ids])
-    if not cue or cue['stage']!='after_quote':
-        return False
+    if quote_timer:
+        # The scheduled job already checks revision, delay and eligibility. Only
+        # pre-read the method if this release actually delivered a priced quote.
+        if not ids:
+            return False
+    else:
+        cue=practice_for_turn(desk['practice'],mode,runtime,focus,[{'id':pid} for pid in ids])
+        if not cue or cue['stage']!='after_quote':
+            return False
     result=read_call(snapshot,'load_skill',{'name':'contact','entity_ids':[]},mode=mode)
     return result.get('status')=='success' and bool(result.get('instructions'))
 

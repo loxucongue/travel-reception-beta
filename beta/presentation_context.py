@@ -466,7 +466,16 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 view['gap_scope']=('This closes the conversation turn. Only use it if it answers the entire enquiry. '
                     'For a broader request, consult_guest can address the itinerary and other questions '
                     'together, mentioning that a price still needs checking. A note does not start work.')
-            if ((snapshot or {}).get('config', {}).get('delivery_choices') or {}).get('combined_answers'):
+            choices=(snapshot or {}).get('config',{}).get('delivery_choices') or {}
+            if choices.get('guided_delivery') and arguments.get('compare_party_sizes'):
+                # present_reply excludes unsourced additions even when no
+                # comparable price was calculated. Use the nonterminal card.
+                view['gap_scope']=(
+                    'Check every request in the guest message. For another question outside direct_answers, '
+                    'present kind=quote with these IDs and language, then answer the remaining needs via '
+                    'consult_guest this turn. Only use gap_reply (terminal) when the price gap and any '
+                    'selected reply_fields cover everything. No free additions or promise of future work.')
+            elif choices.get('combined_answers'):
                 view['gap_scope'] = ('For a missing fare and other needs, use gap_reply with related_advice '
                                      'for the rest of the answer. The fare line explains the gap. '
                                      'A note alone does not start work.')
@@ -523,8 +532,12 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         scope = displayed_fare_scope(result.get('quotation') or {})
         if scope and not result.get('already_presented'):
             receipt['displayed_fare_scope'] = scope
-        receipt['meaning'] += (' Use the displayed card for dates, prices, conditions and gaps. '
-                               'Continue with only the guest-specific implication or unanswered question.')
+        if (result.get('quotation') or {}).get('quote_kind')=='unpriced':
+            receipt['meaning'] += (' The card only explains the price gap. Address the other questions now. '
+                                   'No amount or action to verify the price is confirmed.')
+        else:
+            receipt['meaning'] += (' Use the displayed card for dates, prices, conditions and gaps. '
+                                   'Continue with only the guest-specific implication or unanswered question.')
     else:
         receipt['shown_cards'] = [
             {'id': card['id'], 'names': deepcopy(card['names']),

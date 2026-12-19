@@ -346,6 +346,18 @@ def visible_contracts(contracts, config, mode, runtime):
     choices=contact_choices(config,mode,runtime,runtime.get('_invitation_permission')) if delivery else {}
     active=[]
     for spec in contracts:
+        if spec['function']['name']=='update_trip' and delivery and delivery.get('guided_delivery'):
+            spec=deepcopy(spec)
+            schema=spec['function']['parameters']
+            props=schema['properties']
+            # Explain the supported shapes in the per-turn view. Do not change
+            # the stored tool schema of already frozen and reviewed releases.
+            from beta.catalog_actions import _BUDGET_SHAPE, _DATE_SHAPE
+            props['value']['description'] = props['value']['description'].replace(
+                'Budget is {amount,currency,unit};', _BUDGET_SHAPE)
+            props['date_choices']['description'] = props['date_choices']['description'].replace(
+                ' with meaning, place and precision from customer evidence.', '. '+_DATE_SHAPE)
+            schema['$defs']['TravelDateChoices']['description'] = 'One guest timing constraint, never a confirmed booking.'
         if spec['function']['name']=='present':
             spec=deepcopy(spec)
             props=spec['function']['parameters']['properties']
@@ -422,6 +434,11 @@ def visible_contracts(contracts, config, mode, runtime):
     return active
 
 
+def final_detail(args):
+    """A detail group includes its own reply unless more dialogue was explicitly requested."""
+    return bool(isinstance(args,dict) and args.get('detail_key') and not args.get('more_questions'))
+
+
 def defer_early_replies(calls, parsed, prepared):
     """Never let a terminal reply discard the rest of its tool batch.
 
@@ -430,15 +447,16 @@ def defer_early_replies(calls, parsed, prepared):
     their normal executor checks. The model can use the new tool results.
     """
     final = [i for i, call in enumerate(calls) if call['name']=='present'
-             and isinstance(parsed.get(i), dict) and parsed[i].get('kind') in
-             ('reply', 'consultation', 'work_status', 'contact_receipt', 'contact_invitation')]
+             and isinstance(parsed.get(i), dict) and (final_detail(parsed[i]) or parsed[i].get('kind') in
+             ('reply', 'consultation', 'work_status', 'contact_receipt', 'contact_invitation'))]
     if not final or final[0] == len(calls)-1:
         return
     for i in final:
         parsed.pop(i)
         prepared[i] = {'status':'not_applicable', 'reason':'reply_before_end_of_batch',
                        'correction':'This reply was not displayed. Inspect the other results and finish with '
-                                    'a single reply. Use related_advice for the other part of a sourced answer.'}
+                                    'a single reply. To show a detail before answering the remaining question, call '
+                                    'show_detail with more_questions=true first. Otherwise finish with the direct answer.'}
 
 
 def execution_call(name, arguments, offered):

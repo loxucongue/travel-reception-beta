@@ -255,7 +255,7 @@ def followup_language(history):
     return data
 
 
-def model_input(snapshot, mode, runtime_context):
+def model_input(snapshot, mode, runtime_context, *, resolved_methods=None):
     methods,data=system_context(snapshot,mode,runtime_context)
     from beta.advisor_dialogue import past_lookup_index
     from beta.operating_dates import documented_windows
@@ -277,8 +277,11 @@ def model_input(snapshot, mode, runtime_context):
     if snapshot['config'].get('delivery_choices'):
         from beta.advisor_delivery import advise, exchange_record
         exchange_record(focus or {}, methods)
-        advise(snapshot,mode,runtime_context,data,focus)
+        advise(snapshot,mode,{**runtime_context,'_resolved_methods':{m['name'] for m in methods
+            if m.get('instructions')}},data,focus)
     if turn_brief.guided(snapshot['config']):
+        if resolved_methods is not None:
+            resolved_methods.update(m['name'] for m in methods if m.get('instructions'))
         return turn_brief.compose_brief(prompt(snapshot,mode,runtime_context.get('market','')),
                                         example,methods,compact_evidence(data),focus)
     text=(prompt(snapshot,mode, runtime_context.get('market', ''))+
@@ -399,6 +402,16 @@ def prompt(snapshot, mode, market=''):
                                       and (not v['service_modes'] or mode in v['service_modes'])],
                     'applicable_rules':resolve_rules(snapshot.get('rules',[]),mode=mode),
                     'enabled_tools':cfg['tools']},ensure_ascii=False)])
+
+
+async def prepare_input(sessions, job_id, snapshot, mode, runtime_context):
+    # Build the public catalogue and turn context off the worker event loop.
+    # This only uses detached data. Verify the job again before a paid request.
+    active = set()
+    result = await asyncio.to_thread(model_input, snapshot, mode, runtime_context, resolved_methods=active)
+    with sessions() as db:
+        current(db, job_id)
+    return (*result, active)
 
 
 async def reception(sessions, job_id, provider_factory=Provider):
@@ -525,11 +538,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
             messages.append({'role':'user','content':json.dumps({'origin':'authenticated_operator','event':'advisor_supplement',
                 'customer_message':False, 'conversation_language':followup_language(history),'advisor_message_id':job.payload['advisor_message_id'],
                 'instruction':'Evaluate the remaining useful work after the advisor supplement. You may wait if nothing remains. This event is not customer speech or consent.'},ensure_ascii=False)})
-    if not can_wait and not followup and not supplement and not advisor_followup:
+    if not advisor_followup and (not can_wait or quote_timer):
         from beta.advisor_service import prepare_contact_method
-        if prepare_contact_method(snapshot,mode,runtime_context):
+        if prepare_contact_method(snapshot,mode,runtime_context,quote_timer=quote_timer):
             runtime_context['_prepared_contact']=True
-    system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
+    system,followup_scope,active_methods=await prepare_input(sessions,job_id,prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
     guided = turn_brief.guided(config)
@@ -545,6 +558,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
             if item.payload.get('role')=='user':
                 condition_sources.add(item.id)
     condition_retry=False
+    outreach_retry=False
     comparison = None
     from beta.advisor_wire import TurnEvidence, earlier_directories
     consultation=TurnEvidence() if config.get('consultation_closing') else None
@@ -575,11 +589,17 @@ async def reception(sessions, job_id, provider_factory=Provider):
             from beta.advisor_delivery import visible_contracts
             offered=visible_contracts(tool_contracts,config,mode,runtime_context)
             if guided:
-                offered = turn_brief.tool_menu(offered,config,{**runtime_context,'_continuity':continuity},comparison=comparison)
+                offered = turn_brief.tool_menu(offered,config,{**runtime_context,'_continuity':continuity,
+                    '_resolved_methods':active_methods},comparison=comparison)
                 if quote_timer:
                     from beta.advisor_service import scheduled_menu
                     offered=scheduled_menu(offered,config)
-                    execution_budget['task']='Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.'
+                    execution_budget['task']=(
+                        'Quote follow-up only. If saving or sharing the breakdown would help this guest decide, '
+                        'choose one permitted service via quick_reply. An approximate group size can be enough. '
+                        'If there is no fresh benefit or they want space, wait. No prose or sensitive data transfer.'
+                        if runtime_context.get('_prepared_contact') else
+                        'Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.')
                 if pending_condition:
                     detail=continuity['open_condition']
                     execution_budget['unfinished_question']=detail
@@ -771,9 +791,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if first_effective is None and (call['name']=='present' or result.get('message_id')) and not result.get('already_presented'):
                                     first_effective=time.monotonic()-started
                             reply_complete=(call['name'] in ('present','wait') and result.get('turn_complete'))
+                            from beta.advisor_delivery import final_detail
                             shared_card=(call['name']=='present' and result.get('presentation_id')
                                          and result.get('detail',{}).get('key')
-                                         and not parsed[i].get('more_questions'))
+                                         and final_detail(parsed.get(i)))
                             if result.get('status') == 'success' and (call['name'] == 'handoff' or call['name'] == 'wait' or reply_complete or shared_card):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
@@ -871,12 +892,19 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                               prior_display=prior_display,
                                               snapshot=snapshot,mode=mode,followup_scope=followup_scope,
                                               fare_option=fare_option,market=runtime_context.get('market','')),configured_rules)
-                        if call['name']=='quote' and model_result.get('presentation_arguments') and not prior_display:
-                            service['mixed_question_option']={
-                                'price_card':{**model_result['presentation_arguments'],'kind':'quote'},
-                                'when':'Only if another question needs a separate answer. This card keeps the turn open for it. Otherwise use the complete reply.',
-                                'covered_by_card':['prices','applicable windows','party conditions'],
-                                'next':'Let the card give the complete dates and figures. Answer only the remaining question separately.'}
+                        if call['name']=='quote' and not prior_display:
+                            # Both a price and the absence of a price can be shown on
+                            # their own, before the rest of a multi-part enquiry.
+                            card=model_result.get('presentation_arguments')
+                            if not card and guided:
+                                card=model_result.get('gap_reply')
+                            if card:
+                                missing=model_result.get('quote_kind')=='unpriced'
+                                service['mixed_question_option']={
+                                    'price_card':{**card,'kind':'quote'},
+                                    'when':'Use present with this card and display language if another question needs a separate answer. This keeps the turn open.',
+                                    'covered_by_card':['no confirmed fare'] if missing else ['prices','applicable windows','party conditions'],
+                                    'next':'Answer the remaining questions in this turn. Do not repeat the card or imply future checks are underway.'}
                         if call['name']=='search_catalog' and i in parsed:
                             from beta.search_evidence import discovery_view
                             model_result=discovery_view(model_result,parsed[i],search_trip,prompt_snapshot,mode)
@@ -926,7 +954,17 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 if methods_changed or state_changed:
                     # Only committed state and release-owned methods change this
                     # instruction/context frame; arbitrary tool text never does.
-                    system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
+                    system,followup_scope,active_methods=await prepare_input(sessions,job_id,prompt_snapshot,mode,runtime_context)
+                continue
+            # A lookup during outreach can end in ordinary prose. It has no
+            # reviewed service receipt. Give the advisor a single repair
+            # within the original time, cost, and tool-round allowance.
+            if ((value_timer or quote_timer) and not outreach_retry and not closing
+                    and round_index+1<config['policy']['max_rounds']):
+                messages.append({'role':'system','content':(
+                    'No action was taken from the last draft. Finish with one offered service tool '
+                    'or call wait with a reason. If nothing new fits, choose wait. No free text.')})
+                outreach_retry=True
                 continue
             if value_timer:
                 raise ValueError('Scheduled service requires a reviewed action or explicit wait')

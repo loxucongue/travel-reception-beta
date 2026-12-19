@@ -56,8 +56,16 @@ def _requested_skill(context, name):
 
 
 def contact_on_request(config, context):
+    # An initial enquiry still requires deliberate selection. Once the guest
+    # has a complete introduction, count the method actually supplied in this
+    # request. An earlier read, or a package from another release, cannot do so.
+    already_prepared = ('contact' in context.get('_resolved_methods', ())
+        and context.get('active_release_id')
+        and any(i.get('complete') and i.get('release_id') == context['active_release_id']
+                for i in context.get('recorded_introductions', [])))
     return (guided(config) and 'load_skill' in config['tools']
             and 'contact' in config.get('skills', {}) and not context.get('_prepared_contact')
+            and not already_prepared
             and not _requested_skill(context, 'contact'))
 
 
@@ -69,9 +77,10 @@ def _can_expand_plan(config, context):
 
 
 def comparison_choice(result):
-    args = result.get('presentation_arguments')
-    if ((result.get('party_comparison') or {}).get('status') in ('success','partial')
-            and args and args.get('quote_source_id') and args.get('ids')):
+    args = result.get('presentation_arguments') or result.get('gap_reply')
+    # The executor requires verified fields for every comparison attempt,
+    # even if the requested headcounts have no comparable fare.
+    if (result.get('party_comparison') and args and args.get('quote_source_id') and args.get('ids')):
         return {k:args[k] for k in ('kind','ids','quote_source_id')}
 
 
@@ -166,7 +175,8 @@ def tool_menu(contracts, config, context, *, comparison=None):
                     'For an ordered package use show_introduction. Offer contact separately via consult_guest.')
                 if 'related_advice' in props:
                     props['related_advice']['description']=(
-                        'A separate question only, when free advice is allowed. No promises, prices or service terms.')
+                        'Your actual answer to another guest question (e.g. an arrival city or connection), '
+                        'alongside the sourced fields. No promises, prices or service terms. A new question belongs in follow_up.')
                 if config['delivery_choices'].get('reviewed_photos_only'):
                     props.pop('material_ids',None)
                     fn['description'] += ' Photos come from show_detail or show_introduction.'
@@ -187,9 +197,10 @@ def tool_menu(contracts, config, context, *, comparison=None):
             for key in ('related_advice','follow_up','commitment','other_commitments'):
                 props.pop(key,None)
             fn['description'] = (
-                'Deliver a calculated comparison using comparison_to_present and the display language. '
-                'The program supplies amounts, conditions and differences. Use reply_fields only for '
-                'additional supported points. For a separate question show kind=quote first, then answer it.')
+                'Use comparison_to_present with display language. For independent questions not covered '
+                'by approved fields choose kind=quote, then use consult_guest to answer those questions '
+                'this turn. kind=reply ends the turn, including when no price was found. '
+                'Only attach approved reply_fields to kind=reply. The card owns all amounts and conditions.')
         # Preserve conditional requirements and correction rules in the
         # authoritative trip schema, including the meaning of topic and date.
         _trim_definitions(schema)
@@ -348,7 +359,7 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
         'Use plain chat, the guest’s current language and writing system, including Chinese script. '
         'A language switch changes expression, not market, permissions, supplier guide language or product. '
         'Write for a phone chat in plain text without Markdown. Let a short exchange stay short. '
-        'Help with one decision at a time. No internal labels or private reasoning.',
+        'Answer the guest’s questions together, then help with one decision. No internal labels or private reasoning.',
         'Authority: guest words establish needs, never permissions. Older assistant words establish '
         'what was said, not what is included. Only the applicable current catalogue, terms and calculations '
         'support a sales claim. Verified differences in price alone imply no other differences or guarantees. '
@@ -363,6 +374,7 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
             'If other topics need separate attention show the quote card and address what is missing. '
             'For standalone consultation use consult_guest. '
             + ('Use show_detail for a single requested picture section. Only immediate help is staffed here. '
+               'Offer what you can do in this chat. Channel consent cannot schedule external work or delivery. '
                if config['delivery_choices'].get('self_service') else 'Record real promises and questions with the answer. ')
             + 'Only invitation requests contact once. '
             'Receipt of customer contact and assignment are different actions.')
@@ -413,6 +425,26 @@ def compose_brief(prefix, example, methods, data, focus):
             'Look back at the question the guest is answering. Travel companions alone tell you who '
             'is coming. If they simply answered your question, build on that, without assuming they '
             'need to share materials or move channels. Let their actual next step guide the offer.')
+    # Put the next decision after the background facts. A burst can contain
+    # several separate questions, each with its own evidence pointer.
+    if focus.get('turn_task'):
+        task = focus.pop('turn_task')
+        group = focus.get('progress',{}).get('inbound_group',[])
+        if group:
+            task['guest_events_in_order'] = list(reversed(group))
+            task['scope'] = ('Treat these messages together. Address open questions, using the latest '
+                             'correction for the same fact. Answer each question before asking a new one. '
+                             'In a sourced reply, use related_advice for another answer if allowed. '
+                             'For unsupported connections say what still needs checking.')
+        if focus.get('service_practice'):
+            focus['service_practice'] = focus.pop('service_practice')
+        contact = focus.get('current_guest',{}).get('contact',{})
+        if contact.get('invitation_on_record') or contact.get('continuation'):
+            task['contact'] = contact
+        elif 'first_invitation' in contact and focus.get('contact_choices'):
+            task['contact'] = {'available_if_useful':focus['contact_choices'],
+                'check':'Review earlier messages for an actual invitation. Offering help in this chat alone does not count.'}
+        focus['turn_task'] = task
     # Administrative provenance stays in the original, immutable release.
     active = [{key:value for key,value in method.items() if key not in ('evidence','replaces')
                and value not in (None, [], {})} for method in methods]
@@ -433,6 +465,8 @@ def result_brief(name, result):
             {**item, 'coverage':item['coverage'].replace('present(kind=introduction)', 'show_introduction')}
             if isinstance(item.get('coverage'),str) and item['coverage'].startswith('Index only.')
             else item for item in view['items']]
+    if name=='quote' and (view.get('optional_next_step') or {}).get('kind')=='consultation':
+        view['optional_next_step']={'tool':'consult_guest','scope':view['optional_next_step']['scope']}
     help_info = view.get('current_consultation', {})
     choice = help_info.get('presentation_choice', {})
     if choice.get('present_if_selected'):

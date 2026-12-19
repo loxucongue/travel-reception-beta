@@ -990,7 +990,7 @@ def guest_focus(data, config, mode):
              for key,choice in [('channel_preference','alternate_channel'),('external_consent','allowed')]):
         progress['contact']={'continuation':'Follow the latest guest choice. Check consent separately from channel. '
                              'If the guest is fetching contact details, acknowledge and give them time. '
-                             'Keep this exchange about the channel only. No trip recap or new invitation needed.'}
+                             'If they chose the channel, ask only for the missing contact detail. Channel choice alone schedules no external delivery.'}
     elif data.get('recorded_contact_invitations'):
         progress['contact']={'invitation_on_record':True}
         receipt=data['recorded_contact_invitations'][0]
@@ -1403,13 +1403,6 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
     if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
         current['inbound_event']=statements[0]['event_id']
         from datetime import datetime
-        if len(statements)>1:
-            try:
-                latest,prior=(datetime.fromisoformat(s['occurred_at']) for s in statements[:2])
-                if latest.tzinfo and prior.tzinfo and latest>prior:
-                    current['guest_interval_hours']=int((latest-prior).total_seconds()//3600)
-            except (TypeError,ValueError):
-                pass  # Missing source clocks cannot establish elapsed time.
         # One decision can follow several consecutive bubbles. Retain only
         # references to whole visible statements from this unanswered group.
         pending=[]
@@ -1417,6 +1410,20 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
             if message.payload.get('role')!='user':
                 break
             pending.append(message.id)
+        # Measure a return from the start of this unanswered group. A
+        # second bubble seconds later cannot erase days away. Only reference
+        # delivered questions from the immediately preceding exchange.
+        if len(history)>len(pending):
+            previous_guest=next((m for m in reversed(history[:-len(pending)])
+                                 if m.payload.get('role')=='user'),None)
+            if previous_guest:
+                try:
+                    first=datetime.fromisoformat(history[-len(pending)].payload.get('occurred_at'))
+                    prior=datetime.fromisoformat(previous_guest.payload.get('occurred_at'))
+                    if first.tzinfo and prior.tzinfo and first>prior:
+                        current['guest_interval_hours']=int((first-prior).total_seconds()//3600)
+                except (TypeError,ValueError):
+                    pass  # Missing clocks cannot establish a return.
         if len(pending)>1:
             current['inbound_group']=[s['event_id'] for s in statements if s['event_id'] in pending]
             current['first_group']=len(pending)==len(history)
@@ -1439,7 +1446,7 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
                         'wrapped up, a redundant goodbye can use wait with close_after_reply_id=last_reply_id. Keep any actual question or request for help first.'}
         # Link, never reinterpret, the guest's next move after an actual question.
         recent={key:q['times_in_recent_history'] for key,q in current.get('already_asked',{}).items()
-                if q['later_guest_messages']==1}
+                if q['later_guest_messages']==len(pending)}
         if recent:
             current['last_exchange']={
                 'asked_before_this_guest_message':recent,'guest_event':statements[0]['event_id'],

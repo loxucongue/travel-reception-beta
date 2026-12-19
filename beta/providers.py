@@ -3,8 +3,25 @@ import json
 import math
 from contextlib import AsyncExitStack, asynccontextmanager
 import os
+from functools import lru_cache
+from threading import Lock
 
 import httpx
+
+
+_tls_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _trust_context(cafile, capath):
+    # httpx still applies its normal verification rules, including custom roots.
+    # Reuse trust material only, never sessions, headers, cookies or credentials.
+    return httpx.create_ssl_context()
+
+
+def model_tls_context():
+    with _tls_lock:
+        return _trust_context(os.getenv("SSL_CERT_FILE"), os.getenv("SSL_CERT_DIR"))
 
 
 class ModelUnavailable(RuntimeError):
@@ -148,11 +165,12 @@ class Provider:
         amount=None
         if prices:
             amount=((len(json.dumps(body,ensure_ascii=False).encode('utf8'))+4096)*prices['input']+max_tokens*prices['output'])/1e6
+        trust = model_tls_context()
         reservation=reserve(c, amount)
         calls = {}
         response_metadata = set()
         reasoning = '' # Ephemeral provider continuation; never an audit/log field.
-        async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10)) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10), verify=trust) as client:
             async with _open_model_stream(client, c["base_url"].rstrip("/") + path, headers, body) as response:
                 if response.status_code >= 400:
                     # Do not include credentials/request bodies in error logs.
