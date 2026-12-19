@@ -13,7 +13,7 @@ HOME = ROOT / 'private' / 'field-guide-20261218'
 CASES = {870: '同行朋友在考虑', 963: '年龄与费用', 899: '询价后再考虑', 1908: '误点与拒联'}
 STAGES = dict(control10='A · 改造前', service10='B · 图文与服务',
               verify10='C · 顾问经验', decision10='D · 决策复测',
-              focus10='E · 问答衔接')
+              focus10='E · 问答衔接', boundary10='F · 年龄复核')
 TOOL_MESSAGES = {
     'invalid_arguments': '参数不合规', 'not_applicable': '当前不适用',
     'insufficient_data': '资料不足', 'failed': '执行失败', 'error': '执行异常',
@@ -95,10 +95,16 @@ def trial(tape, materials, blobs, images):
     if len(events) > len(records):
         events.pop()
     quotes, receipts = {}, set()
+    gaps = {g['after_turn']:g for g in (tape.get('timing_audit') or {}).get('gaps',[])}
     for row, event in zip(records, events, strict=True):
         if 'input' in row:
             event['turn'] = row['source_turn']
             event['guest'] = redact(row['input'])
+            gap = gaps.get(row['source_turn'],{})
+            timing = {'before_first_result':'早于本轮首个有效结果',
+                      'possibly_interrupted':'早于本轮完整结束'}.get(gap.get('timing'))
+            if timing and isinstance(gap.get('gap_seconds'), (float,int)):
+                event['timing_warning'] = f"历史下一条消息相隔 {gap['gap_seconds']:.1f} 秒，{timing}。此处按顺序回放，实际可能被打断。"
         else:
             purpose = (row.get('background_task') or {}).get('purpose')
             event['timer'] = TIMER.get(purpose, '定时评估')
@@ -145,6 +151,28 @@ def trial(tape, materials, blobs, images):
                 failed=counts['failed'], build=tape['digest'][:12])
 
 
+def point_checks(home, tape, turn):
+    """Individual retries never count as conversations or replace a recorded turn."""
+    item, = [t for t in tape['dialogue'] if t.get('source_turn') == turn and 'input' in t]
+    groups = []
+    for stage, label in [('continuity10', 'G · 衔接上一问'), ('explain10', 'H · 补充适用条件'),
+                         ('guard10', 'I · 核对记忆和回复权限')]:
+        samples = []
+        for path in sorted((home/'flash'/stage/'points').glob('*/result.json')):
+            row = load(path)
+            if (row['digest'] != tape['digest'] or row['source'] != 'boundary10'
+                    or row['source_turn'] != turn or row['input'] != item['input']
+                    or row['history_verified'] is not True or row['job_status'] != 'completed'
+                    or row['metrics']['sent'] is not False
+                    or any(t['result'].get('sent') or t['result'].get('delivery_confirmed')
+                           for t in row['tool_evidence'])):
+                raise ValueError('Unverified point comparison')
+            samples.append(redact(row['output']) or '〔无文字回复〕')
+        if samples:
+            groups.append(dict(stage=stage, name=label, samples=samples))
+    return dict(input=redact(item['input']), groups=groups)
+
+
 def collect(groups, home=HOME, blobs=ROOT / 'data/blobs', notes=None):
     notes = notes or {}
     images = {}
@@ -185,6 +213,10 @@ def collect(groups, home=HOME, blobs=ROOT / 'data/blobs', notes=None):
             version = trial(tape, materials, blobs, images)
             version['note'] = redact(notes.get(stage, {}).get(str(cid), ''))
             thread['versions'][stage] = version
+            if cid == 963 and stage == 'boundary10' and len(actual) >= 5:
+                thread['probes'] = point_checks(home, tape, 5)
+                for group in thread['probes']['groups']:
+                    group['comment'] = redact(notes.get(group['stage'], {}).get(str(cid), ''))
     if not all('historical' in t for t in threads.values()):
         raise ValueError('No verified tape for one or more cases')
     return dict(threads=list(threads.values()), stages=stages, images=images)
@@ -224,6 +256,9 @@ h1{margin:0 0 0 4px;font-size:17px;border-left:1px solid var(--stroke);padding-l
 #jumps button:hover,#jumps button[aria-pressed=true]{color:white;background:var(--teal)}
 #guidance{font-size:13px;margin:0 0 10px;color:var(--muted)}
 #note{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:10px 14px;border-radius:10px;border:1px solid var(--stroke);margin-bottom:12px}
+#note details{margin-top:10px;border-top:1px solid var(--stroke);padding:10px 0 2px}
+#note summary{color:var(--teal);font-weight:650;cursor:pointer}
+#note .sample{margin:7px 0 12px;padding:10px 12px;background:#edf6f1;border-radius:10px}
 #note:empty{display:none}#note b{color:var(--teal);margin-right:10px}
 #pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .phone{overflow:hidden;border-radius:18px;background:white;border:1px solid var(--stroke);box-shadow:0 5px 12px #10363005}
@@ -277,7 +312,10 @@ dialog button{position:fixed;right:15px;top:15px;border-radius:99px;background:w
 <script>
 const $=id=>document.getElementById(id), data=JSON.parse($('source').textContent);
 const stages=Object.keys(data.stages);
-let stage=stages.at(-1), selected=data.threads.find(t=>t.versions[stage])||data.threads[0], historyMode=false, active=1;
+// The last whole cohort is the primary comparison. A targeted follow-up
+// stays accessible without substituting it for missing customer histories.
+let stage=data.stages.boundary10&&data.stages.focus10?'focus10':stages.at(-1),
+    selected=data.threads.find(t=>t.versions[stage])||data.threads[0], historyMode=false, active=1;
 function el(parent,tag,content,cls){
  const e=document.createElement(tag);if(cls)e.className=cls;if(content!=null)e.textContent=content;parent.append(e);return e;
 }
@@ -337,6 +375,7 @@ function phone(panel,title,v){
   if(row.failure)el(log,'div',row.failure,'problem');
   if(row.issues)el(log,'div','工具未执行或资料不足　'+row.issues,'problem');
   if(row.seconds!=null)el(log,'div','本轮 '+row.seconds+' 秒','time');
+  if(row.timing_warning)el(log,'div',row.timing_warning,'problem');
  }
  if(v.through)el(log,'div','观察至 '+v.through+(v.cancelled?' · 取消 '+v.cancelled+' 项任务':'')+(v.failed?' · '+v.failed+' 项失败':''),v.failed?'problem':'mark');
  const f=el(panel,'div',null,'tail');
@@ -359,6 +398,16 @@ function render(){
  for(let i=1;i<=selected.turns;i++)btn(js,i,i===active,()=>jump(i));
  const ver=selected.versions[stage];
  if(!historyMode&&ver?.note){el(note,'b','复核点评');note.append(ver.note)}
+ if(!historyMode&&selected.probes?.groups.length&&['focus10','boundary10'].includes(stage)){
+   const box=el(note,'details'),probes=selected.probes;
+   el(box,'summary','展开第 5 轮单独复测 · '+probes.input);
+   el(box,'p','各次使用 F 版第 4 轮结束后的同一段历史。以下是独立重试，整段对话在下方保持原样。');
+   for(const group of probes.groups){
+     el(box,'b',group.name);
+     if(group.comment)el(box,'p',group.comment);
+     group.samples.forEach((text,i)=>el(box,'div','第 '+(i+1)+' 次　'+text,'sample'));
+   }
+ }
  $('pair').classList.toggle('historical',historyMode);
  phone($('old'),'1.0 · 历史对话',selected.historical);
  phone($('current'),data.stages[stage],ver);

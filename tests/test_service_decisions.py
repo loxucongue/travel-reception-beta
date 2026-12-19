@@ -105,3 +105,48 @@ def test_proactive_stream_cannot_leak_unverified_drafts(env,bare):
     with sessions() as db:
         expected=[] if bare else ['How many?']
         assert [m.payload['content'] for m in messages(db)]==expected
+
+
+def test_open_condition_cannot_promote_a_guest_bound_to_a_personal_verdict(env):
+    from beta.db import put
+    sessions, _ = env
+    snap = candidate()
+    cfg = snap['config']
+    answers = cfg['delivery_choices']['answers']
+    answers['document'].update(fields_only=True)
+    answers['narrow'] = deepcopy(answers['document'])
+    answers['document']['clarify_with'] = 'narrow'
+    answers['terms']['fields_only'] = True
+    snap = compile_catalog_release(cfg,snap['catalog'],trial=True)
+    with sessions() as db:
+        db.get(Record,'r').payload=snap
+        earlier=agent(db,snap).execute('present',dict(kind='reply',ids=['route'],
+            display_language='en',reply_fields=['answer.narrow']),'last')
+        assert earlier['status']=='success'
+        put(db,'message',{'role':'user','content':'no more than 75'},owner='s',id='bound')
+        db.commit()
+    steps = [
+        ('present',dict(kind='reply',ids=['route'],display_language='en',
+                        reply_fields=['answer.terms'],follow_up='Your documents?')),
+        ('update_trip',dict(field='concerns',state='known',quote='no more than 75',source_id='bound',
+                            topic='eligibility',value='strictly under 75',concern_product='route')),
+        ('consult_guest',dict(purpose='other_subject',answer_to='eligibility',
+                              customer_message='You are under 75.')),
+        ('present',dict(kind='reply',ids=['route'],display_language='en',reply_fields=['answer.terms']))]
+    class Replay:
+        def __init__(self,profile): pass
+        async def stream(self,system,history,tools,*args,**kwargs):
+            assert 'open_condition' in system
+            if len(steps)<4:
+                assert 'consult_guest' not in {t['function']['name'] for t in tools}
+            name,args=steps.pop(0)
+            yield dict(type='tool',name=name,id='t'+str(len(steps)),arguments=json.dumps(args))
+    asyncio.run(reception(sessions,'j',Replay))
+    with sessions() as db:
+        assert not steps and db.get(Job,'j').status=='completed'
+        trip=db.get(Record,'t').payload
+        assert not trip['concerns'] and not trip['pending_questions']
+        assert len(messages(db))==2
+        assert messages(db)[-1].payload['content'].endswith('Terms for this route')
+        reasons={t.payload['result'].get('reason') for t in records(db,'tool')}
+        assert {'unverified_condition_claim','reviewed_fields_only','action_not_open'}<=reasons

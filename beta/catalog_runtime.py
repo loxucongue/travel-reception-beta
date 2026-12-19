@@ -535,6 +535,15 @@ async def reception(sessions, job_id, provider_factory=Provider):
     guided = turn_brief.guided(config)
     display_receipt = None
     pending_condition=guided and not can_wait and bool(continuity.get('open_condition'))
+    condition_sources=set()
+    if pending_condition:
+        # A clarification only applies to guest messages since that question.
+        # Earlier facts may still be recorded during the current turn.
+        for item in reversed(history):
+            if item.payload.get('role')=='assistant' and not item.payload.get('scheduled_service'):
+                break
+            if item.payload.get('role')=='user':
+                condition_sources.add(item.id)
     condition_retry=False
     comparison = None
     from beta.advisor_wire import TurnEvidence, earlier_directories
@@ -571,12 +580,17 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     from beta.advisor_service import scheduled_menu
                     offered=scheduled_menu(offered,config)
                     execution_budget['task']='Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.'
-                if continuity.get('open_condition') and not can_wait:
-                    execution_budget['unfinished_question']=continuity['open_condition']
+                if pending_condition:
+                    detail=continuity['open_condition']
+                    execution_budget['unfinished_question']=detail
                     execution_budget['decision']=(
-                        'If the guest is answering this, use the reviewed reply fields. '
-                        'If the reply still permits both outcomes, quick_reply with the clarify ID asks just the distinction. '
-                        'An inclusive upper bound still permits equality. For a new subject follow the guest.')
+                        'Respond by tool. An inclusive upper bound still permits equality. '
+                        'For a new subject address that request. For a social close use wait. '
+                        'For this condition select reviewed fields. If both outcomes remain possible, '
+                        + ('use quick_reply with the clarification.' if detail.get('clarify') else
+                           'use quick_reply for the distinguishing term. Leave the individual outcome open.'
+                           if detail.get('explanation') else
+                           'explain the relevant terms with present. This question was already asked.'))
                 if value_timer:
                     from beta.advisor_service import outreach_menu
                     offered=outreach_menu(offered,config)
@@ -589,10 +603,6 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     execution_budget['comparison_to_present'] = comparison
                 if display_receipt:
                     execution_budget['last_introduction'] = display_receipt
-                if pending_condition:
-                    execution_budget['pending_service']=dict(continuity['open_condition'],
-                        use='Use a tool for the response. If both sides of this boundary are possible, use the short clarification alone. '
-                            'For a different question answer that question. For social closure choose wait.')
                 if continuity.get('market_locale'):
                     execution_budget['writing_default']=continuity['market_locale']+' unless the guest writes or requests otherwise.'
                 # Stable prefix first. Put changing execution limits and the
@@ -648,7 +658,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     try:
                         raw = json.loads(call['arguments'])
                         if guided:
-                            name,raw,error = turn_brief.decode_action(call['name'],raw,offered,config)
+                            name,raw,error = turn_brief.decode_action(call['name'],raw,offered,config,
+                                condition=continuity['open_condition'] if pending_condition else None,
+                                condition_sources=condition_sources)
                             if error:
                                 prepared[index] = error
                                 continue
@@ -717,6 +729,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                            or result.get('reason')=='use_introduction_fields'):
                                 display_receipt=turn_brief.recovery(result)
                                 display_failure=(display_receipt if display_receipt['display']=='not_shown' else None)
+                            if pending_condition and result.get('reason')=='reviewed_fields_only':
+                                # Preserve the choice of a sourced reply after
+                                # a composition error. This expires at turn end.
+                                continuity['open_condition']['repair_fields']=True
                             operation=db.get(Record,trace_id)
                             if operation.payload.get('method_eligible'):
                                 # Only validated enum arguments select release-owned

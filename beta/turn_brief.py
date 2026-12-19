@@ -91,6 +91,7 @@ def tool_menu(contracts, config, context, *, comparison=None):
     open_on_request = ('load_skill' in names and contact_on_request(config, context)
                        and any('invitation' in t['function']['parameters']['properties'] for t in contracts))
     out = []
+    condition=context.get('_continuity',{}).get('open_condition')
     for item in contracts:
         name = item['function']['name']
         if name in hidden:
@@ -99,6 +100,9 @@ def tool_menu(contracts, config, context, *, comparison=None):
         fn = model['function']
         schema = fn['parameters']
         props = schema['properties']
+        if condition and name=='update_trip' and 'value' in props:
+            props['value']['description'] += (' During this open question use the exact guest quote for a '
+                'known travel_party or concern. Do not add an eligibility finding.')
         if name == 'load_skill' and hidden:
             fn['description'] += ' Load planning to open these tools now: ' + ', '.join(hidden) + '.'
         if name == 'load_skill' and open_on_request:
@@ -166,11 +170,14 @@ def tool_menu(contracts, config, context, *, comparison=None):
                 if config['delivery_choices'].get('reviewed_photos_only'):
                     props.pop('material_ids',None)
                     fn['description'] += ' Photos come from show_detail or show_introduction.'
-            condition=context.get('_continuity',{}).get('open_condition')
             if condition and name=='consult_guest':
+                if condition.get('repair_fields'):
+                    # The model already chose a verified reply. Repair that
+                    # delivery within this turn without falling back to prose.
+                    continue
                 fn['description']=(
                     'For an unrelated enquiry only. For an answer to the pending '
-                    'condition use quick_reply to clarify or present the relevant approved fields.')
+                    'condition use the reviewed fields or an available quick_reply.')
                 props['purpose']={'type':'string','enum':['other_subject'],
                                   'description':'No decision on the open condition is made by this action.'}
                 schema.setdefault('required',[]).append('purpose')
@@ -190,7 +197,7 @@ def tool_menu(contracts, config, context, *, comparison=None):
     return out
 
 
-def decode_action(name, raw, offered, config=None):
+def decode_action(name, raw, offered, config=None, *, condition=None, condition_sources=None):
     """Canonicalize only the operation name. Do not repair guest-facing text."""
     fn = next((tool['function'] for tool in offered if tool['function']['name'] == name), None)
     if not fn:
@@ -203,11 +210,39 @@ def decode_action(name, raw, offered, config=None):
         return name, None, dict(status='not_applicable', reason='invitation_not_offered',
             state_changed=False, displayed=False, retryable=True,
             correction='Nothing shown. Continue in this chat. Only a permitted contact skill can open invitation options.')
+    if name=='present' and isinstance(raw,dict) and raw.get('kind')=='consultation':
+        # The public tool catalogue separates sourced content and advice.
+        # Do not accept the internal executor spelling from the wire.
+        if 'consultation' not in fn['parameters']['properties']['kind']['enum']:
+            return name,None,dict(status='invalid_arguments',reason='unoffered_presentation_kind',
+                state_changed=False,displayed=False,retryable=True,
+                correction='Use an offered presentation kind. For service terms use reviewed reply_fields.')
+    if condition and isinstance(raw,dict):
+        pid=condition['product_id']
+        if (name=='update_trip' and raw.get('field') in ('travel_party','concerns')
+                and raw.get('state')=='known' and not raw.get('feedback')
+                and (condition_sources is None or raw.get('source_id') in condition_sources)
+                and (not raw.get('concern_product') or raw['concern_product']==pid)
+                and raw.get('value') is not None and raw['value']!=raw.get('quote')):
+            return name,None,dict(status='invalid_arguments',reason='unverified_condition_claim',
+                state_changed=False,displayed=False,retryable=True,
+                correction='Keep the exact guest quote for this pending question. Omit value for a concern. '
+                           'A personal interpretation is not a known customer fact.')
+        if name=='consult_guest':
+            asked=raw.get('asked_for') or []
+            ids=raw.get('ids') or []
+            if (not isinstance(asked,list) or not isinstance(ids,list) or
+                ((not ids or pid in ids) and (condition.get('repair_fields') or
+                    any(q in condition.get('reviewed_questions',[]) for q in asked)))):
+                return name,None,dict(status='not_applicable',reason='reviewed_condition_required',
+                    state_changed=False,displayed=False,retryable=True,
+                    correction='Nothing delivered. Use reviewed reply_fields or quick_reply for this condition. '
+                               'Keep a new price question in the quote tools.')
     if name=='consult_guest' and 'purpose' in fn['parameters']['properties']:
         if not isinstance(raw,dict) or raw.get('purpose')!='other_subject':
             return name,None,dict(status='invalid_arguments',reason='unresolved_service_question',displayed=False,
                 state_changed=False,retryable=True,
-                correction='If still uncertain, choose quick_reply with the supplied clarification. '
+                correction='If still uncertain, use the matching reviewed option when available. '
                            'Use verified reply_fields for the service conditions. For another subject state the purpose.')
         raw={k:v for k,v in raw.items() if k!='purpose'}
     if name == 'quick_reply':

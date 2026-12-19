@@ -205,20 +205,48 @@ def continuation(snapshot,mode,history):
     receipt=last.get('source_receipt') or {}
     if receipt.get('release_digest')!=snapshot.get('digest'):
         return result
-    answers=snapshot['config']['delivery_choices']['answers']
+    desk=snapshot['config']['delivery_choices']
+    answers=desk['answers']
+    # A clarification can itself be chosen first. The release compiler
+    # verifies the same product, source, modes and topic for both members.
+    alternatives={a['clarify_with'] for a in answers.values() if a.get('clarify_with')}
     for key,proof in receipt.get('fields',{}).items():
-        line=answers.get(key.removeprefix('answer.'),{})
-        if not line.get('clarify_with') or not isinstance(proof,dict) or not proof.get('question'):
+        name=key.removeprefix('answer.')
+        line=answers.get(name,{})
+        target=line.get('clarify_with')
+        if not target and desk.get('reviewed_service_actions') and name in alternatives:
+            target=name
+        if not target or not isinstance(proof,dict) or not proof.get('question'):
             continue
         pid=line['product_id']
         if (mode in line['modes'] and pid==receipt.get('product_id')
                 and proof.get('public_digest')==line['public_digest']
                 and not any(permission_denied(snapshot,t,[pid],mode) for t in ('read_catalog','present'))):
-            result['clarification']=line['clarify_with']
-            if snapshot['config']['delivery_choices'].get('reviewed_service_actions'):
+            result['clarification']=target
+            if desk.get('reviewed_service_actions'):
+                # A different label on free advice cannot make a question
+                # from the same approved source unrelated. Match by provenance,
+                # not by a guess about what the guest's words mean.
+                questions=sorted({item['ask_for'] for item in answers.values()
+                                  if item.get('fields_only') and item.get('ask_for')
+                                  and mode in item['modes'] and item['product_id']==pid
+                                  and item['public_digest']==line['public_digest']
+                                  and item['fact_ids']==line['fact_ids']})
                 result['open_condition']={'product_id':pid,'question':line['text']['en'],
-                                          'clarify':'answer.'+line['clarify_with'],
-                                          'followup':answers[line['clarify_with']]['text']['en']}
+                                          'reviewed_questions':questions}
+                if target==name:
+                    # Already asked the narrow question. The only shortcut left
+                    # is a single matching explanation, never a personal verdict.
+                    result.pop('clarification',None)
+                    matching=[k for k,item in answers.items() if item.get('fields_only')
+                              and not item.get('ask_for') and not item.get('promise_here')
+                              and all(item.get(x)==line.get(x) for x in
+                                      ('product_id','modes','public_digest','fact_ids','dimensions'))]
+                    if len(matching)==1:
+                        k=matching[0]
+                        result['open_condition'].update(explanation='answer.'+k,meaning=answers[k]['text']['en'])
+                else:
+                    result['open_condition'].update(clarify='answer.'+target,followup=answers[target]['text']['en'])
     return result
 
 
@@ -235,19 +263,26 @@ def short_menu(config,props,previous=None):
         fields['locale']['description']='Continue in '+previous['locale']+' unless the guest switches language or requests a change.'
         fields['locale']['enum'].insert(0,'same')
         fields['locale']['default']=previous['locale']
+    condition=previous.get('open_condition')
+    if condition:
+        fields['choice']['enum']=[]
+        if condition.get('explanation'):
+            fields['choice'].update(enum=[condition['explanation']],description=(
+                'Explain the condition without assigning the guest to a category: '+condition['meaning']))
     if previous.get('clarification'):
         key=previous['clarification']
         fields['choice']['enum'].insert(0,'answer.'+key)
         fields['choice']['description']=('If the last eligibility question remains open (a maximum includes its endpoint), '
             'choose answer.'+key+' to ask only the missing distinction: '+config['delivery_choices']['answers'][key]['text']['en'])
-    if 'invitation' in props:
+    if 'invitation' in props and not condition:
         fields['invitation']=props['invitation']
     return {'type':'function','function':{
         'name':'quick_reply',
-        'description':'Deliver one complete short chat turn in the selected language (see reply_options). '
+        'description':('Continue the outstanding condition in the guest language. No other question.' if condition else
+                      'Deliver one complete short chat turn in the selected language (see reply_options). '
                       'Ideal for carrying on after the guest answers you or after a display. '
                       'Choose a useful unanswered question. A sharing offer requires a guest planning to discuss or forward material. It may add one '
-                      'permitted invitation ID after loading contact. For an actual enquiry, answer it first.',
+                      'permitted invitation ID after loading contact. For an actual enquiry, answer it first.'),
         'parameters':{'type':'object','properties':fields,'required':['choice','locale'],'additionalProperties':False}}}
 
 
@@ -261,7 +296,7 @@ def short_action(raw,props,config):
     lang=props['locale'].get('default') if raw['locale']=='same' else raw['locale']
     if raw['choice'].startswith('answer.'):
         line=config['delivery_choices']['answers'].get(raw['choice'][7:])
-        if not line or not line.get('ask_for') or 'invitation' in raw:
+        if not line or not (line.get('ask_for') or line.get('fields_only')) or 'invitation' in raw:
             return invalid
         return 'present',dict(kind='reply',ids=[line['product_id']],reply_fields=[raw['choice']],
             display_language='en' if lang=='en' else 'zh',

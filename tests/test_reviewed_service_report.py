@@ -71,11 +71,14 @@ def test_private_phone_versions_mixed_media_and_missing_runs(tmp_path, monkeypat
     assert list(reply['items'][0]) == ['image']
     assert reply['items'][1:] == [dict(text='开头</script>'), dict(text='答复')]
     assert timer['timer'] == '沉默跟进' and timer['event'].startswith('等待')
-    tape.update(customer_tape_complete=False, tail=None)
+    tape.update(customer_tape_complete=False, tail=None,
+                timing_audit=dict(gaps=[dict(after_turn=1,timing='before_first_result',gap_seconds=33.0)]))
     save('decision10')
     new = build()
     assert list(new['stages'])[-1] == 'decision10'
     assert not new['threads'][0]['versions']['decision10']['complete']
+    warned, timed = new['threads'][0]['versions']['decision10']['events']
+    assert '33.0' in warned['timing_warning'] and 'timing_warning' not in timed
 
 
 def focus_fixture(tmp_path, monkeypatch):
@@ -192,3 +195,22 @@ def test_quote_card_coverage_uses_only_documented_public_facts():
     assert fares(dict(fare_coverage=scope)) == []
     assert fares(dict(offers=[dict(currency='CNY',amount=25)],fare_coverage=scope)) == [
         'CNY 25', '包含 · 酒店早餐（需核对适用条件）']
+
+
+def test_isolated_point_evidence_does_not_replace_failed_turn(tmp_path):
+    tape = dict(digest='pin', dialogue=[dict(source_turn=5, input='question', output='failed')])
+    folder = tmp_path/'flash'/'explain10'/'points'/'1'
+    folder.mkdir(parents=True)
+    check = dict(source_turn=5, input='question', output='sample@example.com', source='boundary10',
+                 job_status='completed', digest='pin', history_verified=True,
+                 metrics={'sent':False}, tool_evidence=[])
+    path = folder/'result.json'
+    path.write_text(json.dumps(check),'utf8')
+    samples = report.point_checks(tmp_path,tape,5)['groups'][0]['samples']
+    assert len(samples) == 1 and 'example.com' not in samples[0]
+    assert tape['dialogue'][0]['output'] == 'failed'
+    for change in [dict(input='changed'),dict(history_verified=False),dict(digest='other'),
+                   dict(source_turn=4),dict(metrics={'sent':True})]:
+        path.write_text(json.dumps({**check,**change}),'utf8')
+        with pytest.raises(ValueError,match='Unverified point'):
+            report.point_checks(tmp_path,tape,5)

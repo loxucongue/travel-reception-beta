@@ -133,6 +133,10 @@ def with_focus():
             del lines[key]
         elif key.startswith('clarify_age_review_'):
             lines[key]['text']=patch_data['ask_age']
+        elif key.startswith('boundary_age_review_'):
+            # This is a directly selectable line as well as a follow-up.
+            # No guest evidence is required to choose it, so cover both tails.
+            lines[key]['text']=patch_data['age_boundary']
     with patch.dict(os.environ,MODEL_PROFILES=json.dumps({cfg['provider']:previous['model_spec']}),PAID_MODELS_ENABLED='false'):
         snap=compile_catalog_release(cfg,previous['catalog'],trial=True)
     if snap['model_spec']!=previous['model_spec'] or snap['catalog']!=previous['catalog']:
