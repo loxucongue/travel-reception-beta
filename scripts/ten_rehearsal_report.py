@@ -305,6 +305,13 @@ def version(tape, by_turn, materials, blobs, images):
             kind = ('接待' if slot else '会话摘要' if (row.get('background_task') or {}).get('kind') == 'summary'
                     else '跟进')
             event['failure'] = kind + '任务失败'
+            # Explain verified failure types, never embed a raw exception or model draft.
+            error = row.get('error') or ''
+            if isinstance(error, str):
+                if error.startswith('BudgetExhausted: Model budget exhausted; no request sent'):
+                    event['failure'] += ' · 本次请求因预算不足未发出'
+                elif error.startswith('ModelUnavailable: Invalid tool envelope in message stream'):
+                    event['failure'] += ' · 模型返回的工具调用格式无效'
         elif event.get('superseded'):
             event.pop('failure', None)
         queued = row.get('queue_seconds')
@@ -315,6 +322,19 @@ def version(tape, by_turn, materials, blobs, images):
             event['first'] = round(first,1)
     # Playback coverage and job success are separate. All customer inputs and
     # the observation window can be present even when a follow-up failed.
+    recorded = sum(slot is not None for slot in slots)
+    total = sum(len(parts) for parts in by_turn.values())
+    if recorded < total:
+        # A customer bubble may have arrived but not yet have an outcome. Missing
+        # arrivals and missing outcomes are different, neither is a customer reply.
+        arrived = len(tape.get('arrival_log', ())) if tape.get('arrival_mode') == 'timed' else recorded
+        gaps = []
+        if arrived > recorded:
+            gaps.append(f'另有 {arrived-recorded} 条已到达，尚无执行记录')
+        if total > arrived:
+            span = f'第 {total} 条' if arrived+1 == total else f'第 {arrived+1} 至 {total} 条'
+            gaps.append(f'{span}未进入本次回放')
+        data['input_gap'] = f'客户消息已记录 {recorded}/{total} 条。' + '。'.join(gaps) + '。'
     data['inputs_complete'] = bool(tape.get('customer_tape_complete'))
     data['failed'] = failure_count(rows, tape.get('tail') or {})
     if tape.get('pending') or tape.get('failure'):
@@ -404,6 +424,13 @@ def page(data):
         ("el(b,'span',t.title);", """el(b,'span',t.title);
    const failed=t.versions[stage]?.failed;
    if(!historyMode&&failed)el(b,'small','失败 '+failed,'failed');"""),
+        ("if(missing)notice.parentElement.scrollTop=0;", """if(missing){
+     const log=notice.parentElement;
+     if(log.querySelector('.input-gap'))log.scrollTop=log.scrollHeight;
+     else log.scrollTop=0;
+   }"""),
+        ("if(v.through)", """if(!original&&v.input_gap)el(log,'div',v.input_gap,'problem input-gap');
+ if(v.through)"""),
         ("if(row.old_card)", "if(row.human)el(log,'div','人工回复（归档推断）','human');\n  if(row.old_card)"),
         ("if(row.failure)el(log,'div',row.failure,'problem');", """
   if(row.deferred?.length){

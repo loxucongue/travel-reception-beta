@@ -130,8 +130,7 @@ def scheduled_menu(offered,config):
         choices=[key for key in props['choice']['enum'] if options.get(key,{}).get('after_quote')]
         if choices:
             props['choice']['enum']=choices
-            props['choice']['description']='Actual reviewed offers. Use only when the situation fits: '+ ' | '.join(
-                key+' = '+options[key]['text']['en'] for key in choices)
+            props['choice']['description']=offer_descriptions(options,choices,props)
             schema['required'].append('invitation')
             fn['description']='Choose a reviewed benefit after a quote and one permitted invitation, or wait.'
             result.append(tool)
@@ -161,6 +160,7 @@ def outreach_menu(offered,config):
             props.pop('invitation',None)
             available=config['delivery_choices']['short_replies']
             props['choice']['enum']=[k for k in props['choice']['enum'] if available.get(k,{}).get('topic')]
+            props['choice'].pop('description',None)
             if props['choice']['enum']:
                 fn['description']='Choose a short, useful question only if it has not already been asked or answered.'
                 menu.append(item)
@@ -252,10 +252,24 @@ def continuation(snapshot,mode,history):
     return result
 
 
-def short_menu(config,props,previous=None):
+def offer_descriptions(options, keys, props):
+    # The words attached to an action matter. A choice ID alone cannot tell
+    # the model which details the customer will be assumed to have supplied.
+    language=props.get('locale',{}).get('default','en')
+    previews=[]
+    for key in keys:
+        item=options.get(key)
+        if item and not item.get('topic'):
+            wording=item['text']
+            previews.append(key+' = '+(wording.get(language) or wording['en']))
+    return 'Only choose offers that fit the guest’s own next step. Preview: '+' | '.join(previews)
+
+
+def short_menu(config,props,previous=None,*,price_seen=False):
     options=config['delivery_choices']['short_replies']
     fields={'choice':{'type':'string','enum':[key for key,item in options.items()
-                                if item['topic'] or 'invitation' in props]},
+                                if item['topic'] or ('invitation' in props and
+                                   (price_seen or not item.get('after_quote')))]},
             'locale':{'type':'string','enum':['zh_hant','zh_hans','en']}}
     previous=previous or {}
     if previous.get('market_locale') in fields['locale']['enum']:
@@ -278,13 +292,18 @@ def short_menu(config,props,previous=None):
             'choose answer.'+key+' to ask only the missing distinction: '+config['delivery_choices']['answers'][key]['text']['en'])
     if 'invitation' in props and not condition:
         fields['invitation']=props['invitation']
+        if any(not options[key]['topic'] for key in fields['choice']['enum'] if key in options):
+            current=fields['choice'].get('description','')
+            fields['choice']['description']=(current+' '+offer_descriptions(options,fields['choice']['enum'],fields)).strip()
     return {'type':'function','function':{
         'name':'quick_reply',
         'description':('Continue the outstanding condition in the guest language. No other question.' if condition else
                       'Deliver one complete short chat turn in the selected language (see reply_options). '
                       'Ideal for carrying on after the guest answers you or after a display. '
-                      'Choose a useful unanswered question. A sharing offer requires a guest planning to discuss or forward material. It may add one '
-                      'permitted invitation ID after loading contact. For an actual enquiry, answer it first.'),
+                      'For an actual enquiry, answer it first. Choose a useful unanswered question. ' +
+                      ('A sharing offer requires a guest planning to discuss or forward material. '
+                       'Use one available invitation with a service offer.' if 'invitation' in fields else
+                       'Stay in this chat. No contact request.')),
         'parameters':{'type':'object','properties':fields,'required':['choice','locale'],'additionalProperties':False}}}
 
 

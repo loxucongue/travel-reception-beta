@@ -111,6 +111,22 @@ def review_exchange(db, session, history, questions, *, job=None):
     return result
 
 
+def review_instruction(purpose, context):
+    """Keep an initial service offer distinct from sending another reminder."""
+    if purpose != 'contact_invitation':
+        return REVIEW_INSTRUCTION
+    if (context.get('_invitation_permission') or context.get('recorded_contact_invitations')
+            or context.get('invitation_history',{}).get('has_older')
+            or context.get('advisor_collaboration') or context.get('human_control')):
+        return 'Timer only. No new permission. Leave this invitation closed and wait.'
+    return ('Timer only. Check the actual exchange for an earlier invitation or a wish for space. '
+            'If either is present, wait. For a first offer, the benefit can be practical, not urgent. '
+            'Could the guest use the prices side by side, or their preferred stay and unresolved costs together? '
+            'An estimate can be worth saving even before the guest knows the final headcount. '
+            'Choose a service supported by the conversation and a permitted channel only when that helps. '
+            'An unanswered question is not consent. If the only reason is to get a contact, wait.')
+
+
 REVIEW_INSTRUCTION = (
     'Timer only, no new guest speech or consent. Compare the guest’s own words with replies '
     'and displays already given (1-based history positions; a reply does not prove resolution). '

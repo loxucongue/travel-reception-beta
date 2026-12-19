@@ -84,7 +84,16 @@ def comparison_choice(result):
         return {k:args[k] for k in ('kind','ids','quote_source_id')}
 
 
-def tool_menu(contracts, config, context, *, comparison=None):
+def single_gap(result):
+    """Only a fresh, displayable, single-quote gap can narrow the next menu."""
+    args = result.get('gap_reply')
+    if (result.get('quote_kind') == 'unpriced' and not result.get('party_comparison')
+            and args and args.get('ids') and args.get('quote_source_id') == result.get('quote_record_id')
+            and result.get('quote_record_id')):
+        return {k:args[k] for k in ('kind','ids','quote_source_id')}
+
+
+def tool_menu(contracts, config, context, *, comparison=None, gap=None):
     """A narrower introduction action and on-demand itinerary operations.
 
     The executor still receives the original frozen operation, never an
@@ -160,8 +169,33 @@ def tool_menu(contracts, config, context, *, comparison=None):
         if desk and name in ('present','consult_guest'):
             for key in ('commitment','other_commitments'):
                 props.pop(key,None)
+            if name=='consult_guest':
+                continuity=context.get('_continuity',{})
+                if 'invitation' in props:
+                    from beta.advisor_delivery import contact_question
+                    language=continuity.get('locale') or continuity.get('market_locale') or 'en'
+                    channels=config['delivery_choices']['channels']
+                    examples=[]
+                    for key in props['invitation']['enum']:
+                        line=contact_question(channels[key],language,config)
+                        if line:
+                            examples.append(key+' → '+line)
+                    if examples:
+                        props['invitation']['description']='Appended once after your text in the reply language. Preview: '+' | '.join(examples)
+                    props['customer_message']['description']=(
+                        'Your answer and concrete help. If inviting, finish with the benefit. '
+                        'The invitation field adds the request to exchange details.')
+                elif not open_on_request:
+                    fn['description']=('Reply here in the current chat. No invitation is available. '
+                        'Use present for verified fields and prices.')
+                    props['customer_message']['description']='Answer here, or let the guest consider the help already offered.'
             if name=='consult_guest' and not context.get('human_control') and config['delivery_choices'].get('short_replies'):
-                quick=short_menu(config,props,context.get('_continuity'))
+                # A pending gap or a lookup alone is not evidence of a price the guest saw.
+                recent=context.get('recent_quote_displays') or []
+                last=recent[0] if recent else {}
+                priced=bool(not gap and context.get('active_release_id') and last.get('product_id')
+                            and last.get('release_id')==context['active_release_id'] and last.get('has_price') is True)
+                quick=short_menu(config,props,context.get('_continuity'),price_seen=priced)
                 if quick['function']['parameters']['properties']['choice']['enum']:
                     out.append(quick)
             fn['description'] = fn['description'].replace('Attach commitment to promised work in free advice.', '').replace(
@@ -172,11 +206,11 @@ def tool_menu(contracts, config, context, *, comparison=None):
                     'Present verified reply_fields and/or a quote_source_id in one reply. '
                     'For fields-only answers and party comparisons select supported fields together, '
                     'omitting related_advice and follow_up. A lookup alone displays nothing. '
-                    'For an ordered package use show_introduction. Offer contact separately via consult_guest.')
+                    'For an ordered package use show_introduction.')
                 if 'related_advice' in props:
                     props['related_advice']['description']=(
-                        'Your actual answer to another guest question (e.g. an arrival city or connection), '
-                        'alongside the sourced fields. No promises, prices or service terms. A new question belongs in follow_up.')
+                        'An answer to another guest question in this chat alongside the sourced fields. '
+                        'No promises, prices or service terms. A new travel question belongs in follow_up.')
                 if config['delivery_choices'].get('reviewed_photos_only'):
                     props.pop('material_ids',None)
                     fn['description'] += ' Photos come from show_detail or show_introduction.'
@@ -201,6 +235,28 @@ def tool_menu(contracts, config, context, *, comparison=None):
                 'by approved fields choose kind=quote, then use consult_guest to answer those questions '
                 'this turn. kind=reply ends the turn, including when no price was found. '
                 'Only attach approved reply_fields to kind=reply. The card owns all amounts and conditions.')
+        elif name == 'present' and gap:
+            # A gap receipt cannot carry a new question. Never edit the
+            # submitted prose. Other tools still allow legitimate questions.
+            props.pop('asked_for', None)
+            props.pop('follow_up', None)
+            if 'related_advice' in props:
+                props['related_advice']['description'] = (
+                    'Optional independent answer only. No questions, prices, service terms or promises. '
+                    'Omit when using fields-only answers.')
+            fn['description'] = (
+                'The single fare_gap_reply ends this turn. Add only applicable approved reply_fields or '
+                'an independent answer via related_advice when permitted. For a separate reply or question, '
+                'display kind=quote with those IDs and language first, then consult_guest in this turn. '
+                'The missing fare confirms no work or booking.')
+        # Apply after specialized fare projections so a gap cannot replace
+        # the contact boundary on another writable part of the same reply.
+        if desk and name=='present':
+            for field in ('related_advice','follow_up'):
+                if field in props:
+                    props[field]['description'] += (
+                        ' Stay in this chat. No contact requests or promises to check back. '
+                        'An invitation is a separate action only when available.')
         # Preserve conditional requirements and correction rules in the
         # authoritative trip schema, including the meaning of topic and date.
         _trim_definitions(schema)

@@ -6,9 +6,10 @@ import os
 from unittest.mock import patch
 
 from beta.catalog_release import compile_catalog_release, release_tool_contracts
+from beta.catalog_service import CatalogService
 from beta.config import digest
 from scripts.field_candidate import ROOT, TRIAL, read
-from scripts.reviewed_service_trial import SOURCE, verify
+from scripts.reviewed_service_trial import SOURCE, signed_section, verify
 
 PARENT = 'e252934ae221540f6ac778bbfaffa5273e40a71f7d7aca862c1a8828966ccba0'
 METHODS = ROOT/'seed/continuous-service-20261219.json'
@@ -37,6 +38,12 @@ def build():
         if key in cfg['delivery_choices']['short_replies']:
             raise ValueError('Duplicate service '+key)
         cfg['delivery_choices']['short_replies'][key]=dict(text=text,topic='',after_quote=True)
+    sections = cfg['delivery_choices']['sections']
+    for key, row in new['sections'].items():
+        if key in sections:
+            raise ValueError('Duplicate service section '+key)
+        service = CatalogService(baseline['catalog'], mode=row['modes'][0])
+        sections[key] = signed_section(service, **row)
     cfg['name'] = '顾问演练 · 连续咨询与服务承接'
     profiles = json.dumps({cfg['provider']:baseline['model_spec']})
     with patch.dict(os.environ,MODEL_PROFILES=profiles,PAID_MODELS_ENABLED='false'):

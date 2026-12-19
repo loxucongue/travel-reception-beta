@@ -101,11 +101,13 @@ def audit_case(db, case, events, directory, manifest):
         "SELECT id,payload FROM records WHERE owner=? AND kind='message' ORDER BY created_at,id",(session,))
         if json.loads(p).get('role')=='user']
     checked=0
+    traced_jobs=set()
     for path in requests:
         traced=load(path)
         require(traced['job'] in jobs and traced['body']['model']==manifest['model_spec']['model']
                 and sha256(json.dumps(traced['body'],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
                 ==traced['body_sha256'],'Request trace mismatch')
+        traced_jobs.add(traced['job'])
         kind,_,job,_=jobs[traced['job']]
         if kind in ('reception','followup'):
             check_prefix(traced['body']['messages'],job['revision'],guest_events)
@@ -115,8 +117,14 @@ def audit_case(db, case, events, directory, manifest):
     failure=Counter(kind for kind,status,_,_ in jobs.values() if status=='failed' and kind!='evaluation')
     silent=Counter(o.get('terminal_action') or o['job_status'] for o in tape['dialogue']
                    if o.get('background_task',{}).get('kind')=='followup' and o['job_status']!='evaluation_pending')
+    # The observer captures the body before the budget reservation. A
+    # rejected final attempt is evidence of preparation only.
+    blocked={o['job_id'] for step in tape['dialogue'] for o in [*step.get('interrupted',[]),step]
+             if o.get('job_status')=='failed' and o.get('job_id') in traced_jobs
+             and (o.get('error') or '').startswith('BudgetExhausted:') and 'no request sent' in o['error']}
     return dict(customer_tape_complete=complete,messages=len(guests),rounds=len(turns),
-                requests=len(requests),checked_prefixes=checked,displayed=dict(committed),stale=dict(stale),intro=intro,
+                request_snapshots=len(requests),budget_rejected=len(blocked),requests=len(requests)-len(blocked),
+                checked_prefixes=checked,displayed=dict(committed),stale=dict(stale),intro=intro,
                 outcomes=dict(Counter(jobs[i][1] for i in ids)),followup=dict(silent),failures=dict(failure)),rows,logs
 
 
@@ -139,8 +147,12 @@ def audit(folder,events):
             arrivals.extend(logs)
         calls=db.execute("SELECT count(*) FROM records WHERE kind='cost'").fetchone()[0]
     complete=len(output)==len(cases) and all(record['customer_tape_complete'] for record in output.values())
+    requests=sum(item['requests'] for item in output.values())
+    require(requests==calls, 'Cannot reconcile traced requests and the billing ledger')
     return dict(digest=m['digest'],complete=complete,cases=output,
-                actual_requests=sum(item['requests'] for item in output.values()),cost_records=calls,
+                request_snapshots=sum(item['request_snapshots'] for item in output.values()),
+                budget_rejected=sum(item['budget_rejected'] for item in output.values()),
+                actual_requests=requests,cost_records=calls,
                 spent_cny=ledger['cost_and_reservations_cny'],unsettled=ledger['unresolved_request_count'],
                 arrival_lag_s=stats(a['lag_s'] for a in arrivals),
                 arrival_through_commit_s=stats(a['lag_s']+a['commit_s'] for a in arrivals if 'commit_s' in a),

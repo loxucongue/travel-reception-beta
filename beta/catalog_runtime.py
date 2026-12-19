@@ -148,6 +148,7 @@ def system_context(snapshot, mode, context):
     context=with_entry(snapshot,mode,context)
     data=prepare_advisor_context(snapshot,mode,context)
     show_switch_choices(snapshot,mode,data)
+    data.pop('_route_opening', None)
     data.pop('_search_region', None)
     data.pop('entry_id', None)  # Audit identity is not a persistent route preference.
     data.pop('example_only_not_this_guest', None)
@@ -282,6 +283,9 @@ def model_input(snapshot, mode, runtime_context, *, resolved_methods=None):
     if turn_brief.guided(snapshot['config']):
         if resolved_methods is not None:
             resolved_methods.update(m['name'] for m in methods if m.get('instructions'))
+        from beta.route_basis import route_basis
+        if focus and (basis := route_basis(snapshot, mode, runtime_context)):
+            focus['route_comparison'] = basis
         return turn_brief.compose_brief(prompt(snapshot,mode,runtime_context.get('market','')),
                                         example,methods,compact_evidence(data),focus)
     text=(prompt(snapshot,mode, runtime_context.get('market', ''))+
@@ -465,6 +469,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context['followup_timing_policy']={k:config['policy'][k] for k in ('timezone','followup_reply_delay_minutes','followup_alternative_delay_minutes','followup_daily_at') if k in config['policy']}
         runtime_context['proactive_contact_policy']={'stop_followups_after_contact_added':config['policy'].get('stop_followups_after_contact_added',False),
             'scope':'Applies to proactive tasks after customer_reports_added, not merely provided contact details. Does not prohibit replying to inbound questions; human control remains separate.'}
+        from beta.route_basis import opening_guest
+        if not can_wait and (opening := opening_guest(history)):
+            runtime_context['_route_opening'] = opening
         runtime_context['history_window']={
             'total_messages':len(history),'visible_messages':min(40,len(history)),
             'older_messages':max(0,len(history)-40),
@@ -520,7 +527,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         if source_results['sources'] or source_results['omitted_reload_if_needed'] or source_results['successful_tools']:
             runtime_context['retrieved_evidence']=source_results
         if followup:
-            from beta.followup_context import displayed_media, review_exchange, REVIEW_INSTRUCTION
+            from beta.followup_context import displayed_media, review_exchange, review_instruction
             runtime_context['_displayed_media'] = displayed_media(db, session)
             # A timer starts a new decision, not continuation of the previous
             # assistant response. The user wire role carries external input;
@@ -530,7 +537,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 'task_id':job.id, 'purpose':job.payload['purpose'],
                 'customer_message':False, 'conversation_language':followup_language(history),
                 'history_positions': review_exchange(db, session, history, runtime_context['trip'].get('pending_questions', []), job=job),
-                'instruction': REVIEW_INSTRUCTION
+                'instruction': review_instruction(job.payload['purpose'],runtime_context)
             },ensure_ascii=False)})
         if supplement:
             runtime_context['advisor_collaboration']={'control':'AI remains responsible','advisor_message_id':job.payload['advisor_message_id'],
@@ -560,6 +567,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
     condition_retry=False
     outreach_retry=False
     comparison = None
+    gap = None
+    refresh_gap = False
     from beta.advisor_wire import TurnEvidence, earlier_directories
     consultation=TurnEvidence() if config.get('consultation_closing') else None
     async with asyncio.timeout(config['policy']['timeout_seconds']):
@@ -590,14 +599,13 @@ async def reception(sessions, job_id, provider_factory=Provider):
             offered=visible_contracts(tool_contracts,config,mode,runtime_context)
             if guided:
                 offered = turn_brief.tool_menu(offered,config,{**runtime_context,'_continuity':continuity,
-                    '_resolved_methods':active_methods},comparison=comparison)
+                    '_resolved_methods':active_methods},comparison=comparison,gap=gap)
                 if quote_timer:
                     from beta.advisor_service import scheduled_menu
                     offered=scheduled_menu(offered,config)
                     execution_budget['task']=(
-                        'Quote follow-up only. If saving or sharing the breakdown would help this guest decide, '
-                        'choose one permitted service via quick_reply. An approximate group size can be enough. '
-                        'If there is no fresh benefit or they want space, wait. No prose or sensitive data transfer.'
+                        'Review this contact opportunity. Choose at most one helpful service via quick_reply, '
+                        'or wait. No free text. Do not transfer sensitive data.'
                         if runtime_context.get('_prepared_contact') else
                         'Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.')
                 if pending_condition:
@@ -621,6 +629,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         'No prose or external promises. If the customer needs space, wait.')
                 if comparison:
                     execution_budget['comparison_to_present'] = comparison
+                if gap:
+                    execution_budget['fare_gap_reply'] = gap
+                elif refresh_gap:
+                    execution_budget['fare_update'] = (
+                        'Trip details changed after the lookup. If showing the fare or its gap, '
+                        'quote again with the updated needs before presenting it.')
                 if display_receipt:
                     execution_budget['last_introduction'] = display_receipt
                 if continuity.get('market_locale'):
@@ -674,6 +688,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     {'id':c['id'],'type':'function','function':{'name':c['name'],'arguments':c['arguments']}} for c in calls]})
                 parsed={}; prepared=dict(prefetched)
                 display_failure = None
+                priced_in_batch = False
                 for index,call in enumerate(calls):
                     try:
                         raw = json.loads(call['arguments'])
@@ -920,8 +935,25 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         if guided:
                             if call['name']=='quote' and 'present' in config['tools']:
                                 comparison=turn_brief.comparison_choice(model_result)
+                                # One menu serves the entire batch. Do not narrow
+                                # an applicable priced reply for a different gap.
+                                priced_in_batch |= bool(model_result.get('presentation_arguments'))
+                                gap = None if priced_in_batch else turn_brief.single_gap(model_result)
+                                refresh_gap = False
                             elif call['name'] in ('update_trip','present') and result.get('status')=='success':
                                 comparison=None
+                                if call['name']=='update_trip':
+                                    from beta.quote_presentation import PRICE_NEEDS
+                                    if parsed[i].get('field') in PRICE_NEEDS:
+                                        refresh_gap = refresh_gap or bool(gap)
+                                        gap = None
+                                        priced_in_batch = False
+                                elif parsed[i].get('quote_source_id'):
+                                    gap = None
+                                    refresh_gap = False
+                            elif call['name']=='calculate_dates' and result.get('status')=='success':
+                                # A calendar reply has its own permitted question.
+                                gap = None
                             model_result=turn_brief.result_brief(call['name'],model_result)
                         if consultation:
                             model_result=consultation.project(call['name'],model_result,parsed.get(i,{}))

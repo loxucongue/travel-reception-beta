@@ -205,16 +205,25 @@ def test_timed_checkpoint_keeps_prefix_separate_and_no_phantom_timer(tmp_path,mo
         data=report.collect(archive,['ten19b'],{},tmp_path,tmp_path,tmp_path)
         return data['threads'][0]['versions']['ten19b']
     v=render()
-    assert v['complete'] and 'timer' not in v['events'][-1]
+    assert v['complete'] and 'timer' not in v['events'][-1] and 'input_gap' not in v
     with pytest.raises(ValueError):
         tape['arrival_log']=source[:1]
         render()
     cut=row['interrupted'][0]
     cut.update(arrival_mode='timed',parts=row['parts'][:1],requests=0,tool_evidence=[])
-    tape.update(dialogue=[cut],customer_tape_complete=False,pending={'stage':'reception'})
+    tape.update(dialogue=[cut],arrival_log=source,customer_tape_complete=False,pending={'stage':'reception'})
     v=render()
     assert not v['complete'] and len(v['events'])==1
     assert '未发起模型请求' in v['events'][0]['event']
+    assert '另有 1 条已到达，尚无执行记录' in v['input_gap']
+    tape['arrival_log']=source[:1]
+    cut.update(job_status='failed',metrics={},error='BudgetExhausted: Model budget exhausted; no request sent')
+    v=render()
+    assert v['input_gap']=='客户消息已记录 1/2 条。第 2 条未进入本次回放。'
+    assert '预算不足未发出' in v['events'][0]['failure']
+    cut.update(error='ModelUnavailable: Invalid tool envelope in message stream PRIVATE')
+    v=render()
+    assert '工具调用格式无效' in v['events'][0]['failure'] and 'PRIVATE' not in json.dumps(v)
     tape.update(customer_tape_complete=True)
     with pytest.raises(ValueError):
         render()

@@ -384,7 +384,9 @@ def visible_contracts(contracts, config, mode, runtime):
             speech = deepcopy(spec)
             fn = speech['function']
             fn['name'] = 'consult_guest'
-            mixed = ('For a mixed enquiry with a gap_reply use present with related_advice. '
+            mixed = ('For a missing fare, follow gap_scope. After displaying its card, address the remaining request here. '
+                     if config['delivery_choices'].get('guided_delivery') else
+                     'For a mixed enquiry with a gap_reply use present with related_advice. '
                      if config['delivery_choices'].get('combined_answers') else
                      'For a mixed enquiry without a listed fare, cover the other subjects '
                      'and mention the missing price in your own reply. ')

@@ -115,7 +115,7 @@ def test_timer_only_offers_reviewed_benefits_and_keeps_channel_scope():
     opts['save']={'topic':'','after_quote':True,'text':{'en':'A short note'}}
     wait={'function':{'name':'wait'}}
     assert scheduled_menu([short_menu(cfg,{}),wait],cfg)==[wait]
-    menu=scheduled_menu([short_menu(cfg,{'invitation':{'enum':['line']}}),wait],cfg)
+    menu=scheduled_menu([short_menu(cfg,{'invitation':{'enum':['line']}},price_seen=True),wait],cfg)
     assert menu[0]['function']['parameters']['properties']['choice']['enum']==['save']
     choice=dict(choice='save',locale='en')
     assert decode_action('quick_reply',choice,menu,cfg)[2]

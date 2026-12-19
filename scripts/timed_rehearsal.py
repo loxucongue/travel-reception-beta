@@ -145,7 +145,7 @@ def next_background(db, sid, now, cutoff, end):
 
 
 async def replay(sessions, target, manifest, case, source, *, make_provider=MeteredReplay,
-                 background_lock=None):
+                 background_lock=None, continue_failed=False):
     sequence=arrivals(case,source)
     if make_provider is MeteredReplay:
         # Trust-store setup precedes the simulation and any billing.
@@ -153,13 +153,24 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
     label=f"{case['source_conversation_id']}-B-1"
     output=target/(label+'.json')
     folder=target/'requests'/label
-    if output.exists():
-        raise ValueError('Do not replay an existing case')
-    folder.mkdir(parents=True,exist_ok=False)
+    if continue_failed:
+        previous=output.read_bytes()
+        saved=json.loads(previous)
+        if (saved['label']!=label or saved['case']!=case or saved['model_spec']!=manifest['model_spec']
+                or saved['digest']!=manifest['digest'] or saved.get('pending') or saved.get('tail')
+                or not saved.get('failure') or not saved.get('failed_jobs')):
+            raise ValueError('No closed failure from this version to continue')
+        sid,parent,key=saved['session_id'],saved['parent_id'],saved['checkpoint_id']
+    else:
+        if output.exists():
+            raise ValueError('Do not replay an existing case')
+        folder.mkdir(parents=True,exist_ok=False)
     with sessions.begin() as db:
-        sid,parent,key=new_session(db,case,manifest['release_id'],label)
+        if not continue_failed:
+            sid,parent,key=new_session(db,case,manifest['release_id'],label)
         snapshot=db.get(Record,manifest['release_id']).payload
-        if manifest['digest']!=snapshot['digest'] or case not in manifest['cases']:
+        if (manifest['digest']!=snapshot['digest'] or case not in manifest['cases']
+                or not snapshot.get('trial_only')):
             raise ValueError('Frozen case or configuration differs')
     policy=snapshot['config']['policy']
     zone=ZoneInfo(policy['timezone'])
@@ -174,6 +185,47 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
     queue=[]
     starts=Counter()
     requests=0
+    if continue_failed:
+        # Preserve the failed turn exactly. Consume only later historical input.
+        # This is not a retry, an automatic fall-back, or a way to pass a case.
+        data=saved
+        rows=data['dialogue']
+        index=len(data['arrival_log'])
+        delivered=[r for t in rows if 'input' in t for r in [*t.get('interrupted',[]),t]]
+        last=delivered[-1]
+        if (index>=len(sequence) or len(delivered)!=index or rows[-1] is not last
+                or last['job_status']!='failed' or last['job_id']!=data['failed_jobs'][-1]['id']
+                or last['error']!='ModelUnavailable: Invalid tool envelope in message stream'):
+            raise ValueError('Only a settled malformed tool response with more guest events is resumable')
+        now=timestamp(last['finished'])
+        if clocks[index]<=now:
+            raise ValueError('Unprocessed overlapping arrivals')
+        paths=sorted(folder.glob('*.json'))
+        requests=len(paths)
+        if [f.name for f in paths]!=[f'{i:03d}.json' for i in range(1,requests+1)]:
+            raise ValueError('Request archive gap')
+        with sessions.begin() as db:
+            owner=db.get(Record,sid)
+            parent_job=db.get(Job,parent)
+            failed=db.get(Job,last['job_id'])
+            observed=[(m.payload['content'],m.payload['occurred_at']) for m in db.scalars(
+                select(Record).where(Record.kind=='message',Record.owner==sid)
+                .order_by(Record.created_at,Record.id)) if m.payload['role']=='user']
+            if (owner.payload.get('evaluation')!=label or owner.payload['release_id']!=manifest['release_id']
+                    or parent_job.owner!=sid or parent_job.status!='paused' or parent_job.kind!='evaluation'
+                    or failed.owner!=sid or failed.status!='failed' or failed.error!=last['error']
+                    or db.get(Record,key).payload.get('dialogue')!=rows
+                    or observed!=[(i['input'],i['timestamp']) for i in sequence[:index]]):
+                raise ValueError('Previous run has changed')
+            digest=sha256(previous).hexdigest()
+            backup=target/(label+'.paused-'+str(index))
+            if backup.exists() and backup.read_bytes()!=previous:
+                raise ValueError('Different saved failure')
+            if not backup.exists():
+                backup.write_bytes(previous)
+            data.setdefault('continuations',[]).append(dict(sha256=digest,after=index,
+                previous_requests=requests,failure=data.pop('failure')))
+            parent_job.status='running'
     tail_start=None
     ongoing=None
     lock=background_lock or asyncio.Lock()

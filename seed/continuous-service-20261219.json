@@ -1,12 +1,12 @@
 {
-  "consultation": "先看客人這幾句一共想解決哪些事。一個項目需要核價，其他有把握的行程、證件或日期仍要當下說清楚。客人要算預算，分開講團費、明確另計項目和還差多少，沒說清楚費用範圍就保留原話。介紹後先聽對方的反應，聊興趣就聊一個合適的體驗。遇到顧慮只說能幫他判斷的一個實際差別。住宿順序只代表住哪，海拔、難度或適行要各有依據。條件不清時只問最有用的一件事。補充的行程或費用對照能在這裡做就現在做。",
-  "contact": "上句剛問跟誰去，客人答朋友，這是同行資訊。若他已看過圖文或團費，接下來要找朋友一起商量，主動讓他少轉幾次資料。先看前文有沒有邀過。適合的第一次就把具體幫忙和邀請放在同一則，例如 quick_reply 的 share_materials 搭配本模式可用的一個 invitation。已邀過或想在這裡聊，留一點空間，除非有新問題。只選了通訊軟體就簡單接下去，還缺什麼就問什麼。發送資料要有實際可執行的安排。",
+  "consultation": "先看客人這幾句一共想解決哪些事。一個項目需要核價，其他有把握的行程、證件或日期仍要當下說清楚。客人要算預算，分開講團費、明確另計項目和還差多少，沒說清楚費用範圍就保留原話。介紹後先聽對方的反應，聊興趣就聊一個合適的體驗。遇到顧慮只說能幫他判斷的一個實際差別。遇到行動不方便，按有依據的路段與台階說清實際難處，了解平常需要怎樣的協助。住宿表只能說明哪晚住哪裡，判斷最高一晚需要每晚海拔。上次住得滿意只是參考，可問這次想住同一間還是類似風格。條件不清時只問最有用的一件事。補充的行程或費用對照能在這裡做就現在做。",
+  "contact": "先分清楚對方剛補了什麼，以及接下來要做什麼。「朋友」只說明和誰同行，聊行程時可以接著幫他看安排。說到找朋友商量、轉傳或比較，才適合幫他把材料整理到一起。回想有沒有邀過。第一次若能省去轉圖或反覆核對的麻煩，把幫忙和一個可用的 invitation 放在同一則。表達要貼合他的語氣，別替他決定。邀過、想留在這裡或需要空間，簡短回應。有新問題先答，只說可實際提供的幫忙。",
   "reengagement": "Look for one useful addition the guest has not seen, related to a real open question or stated interest. A reviewed photo with its own explanation is enough. If an offer is pending or nothing new fits, let them decide in peace. Finish by selecting an available service or wait. A catalogue lookup by itself does not complete this task.",
   "services": {
     "compare_fares": {
-      "zh_hant": "我可以把不同人數的團費放在一起，您跟朋友一看就知道差多少了～",
-      "zh_hans": "我可以把不同人数的团费放在一起，您和朋友一看就知道差多少了。",
-      "en": "I can put the fares for each group size side by side so you can see the difference."
+      "zh_hant": "我可以把不同人數的團費列在一起，還沒報價的也另外標出來，您比較起來就方便多了～",
+      "zh_hans": "我可以把不同人数的团费列在一起，还没报价的也另外标出来，方便您比较。",
+      "en": "I can put the group sizes side by side with the available prices and mark any that still need checking."
     },
     "stay_preferences": {
       "zh_hant": "我可以幫您把想住的飯店和還要確認的費用整理在一起，方便您看～",
@@ -14,9 +14,67 @@
       "en": "I can put your hotel preferences and the costs that still need checking in one note for you."
     }
   },
+  "sections": {
+    "extra_water_town_morning": {
+      "product_id": "jiangnan-5d",
+      "modes": [
+        "sales"
+      ],
+      "fact_id": "jiangnan-5d-f8",
+      "material_ids": [
+        "m-cd7b830a7224b7974f6accae"
+      ],
+      "text": {
+        "zh": "這是烏鎮西柵。住在景區裡，隔天一早還能逛逛早市。想慢慢玩，我會留點時間逛逛、吃個早點，不用一早就趕著跑景點。",
+        "en": "This is Wuzhen’s West Scenic Zone. Staying inside means you can enjoy the morning market, too. For a slower start, I’d leave time to wander and have breakfast."
+      }
+    },
+    "extra_lake_slow_day": {
+      "product_id": "jiangnan-5d",
+      "modes": [
+        "sales"
+      ],
+      "fact_id": "jiangnan-5d-f9",
+      "material_ids": [
+        "m-e25392cba0fd694b5e4c4a4b"
+      ],
+      "text": {
+        "zh": "這張是杭州西湖。要是想留點時間放空，我會選杭州慢慢逛。坐船看看湖景，下船再到花港觀魚走走，沿著湖邊就很舒服～",
+        "en": "This is West Lake in Hangzhou. If you want some quiet time, I’d take the boat ride and leave time for a walk by the water at Flower Harbor."
+      }
+    },
+    "extra_hutong_ride": {
+      "product_id": "beijing-5d",
+      "modes": [
+        "sales"
+      ],
+      "fact_id": "beijing-5d-f1",
+      "material_ids": [
+        "m-a9d7fdd1e4263f5ddf2d69bb"
+      ],
+      "text": {
+        "zh": "想看老北京，又不想一路走，胡同這段可以考慮坐三輪車，沿路慢慢看。您想去的那天能不能安排，還要看預約。",
+        "en": "For a look at old Beijing with less walking, a rickshaw ride through the hutongs is an option. Availability depends on reservations for your date."
+      }
+    },
+    "extra_courtyard_tea": {
+      "product_id": "beijing-5d",
+      "modes": [
+        "sales"
+      ],
+      "fact_id": "beijing-5d-f1",
+      "material_ids": [
+        "m-6076f833b72c69c2e3b8aa5a"
+      ],
+      "text": {
+        "zh": "這是宮事頤庭下午茶的參考照。比起多趕一個景點，我會留點時間坐下來喝茶，看看院子裡的老建築。能不能約到要看日期喔。",
+        "en": "Here’s a photo of the courtyard tea experience. It’s a nice way to take in the architecture at a slower pace. Reservations depend on your date."
+      }
+    }
+  },
   "practice": {
     "after_question": "先看他有沒有補充新問題，連發幾句一起回。單純交代人數或關係時，依照還缺什麼、會改變什麼安排再決定問不問。能先用現有條件給有用的建議就先給，不必按順序打聽同行細節。",
-    "after_quote": "他看過團費後正準備做什麼？嫌貴或想多揪人，先比不同人數的實際費用，說清楚哪裡能省、哪裡不能。準備拿回去商量，第一次適合邀請就用 quick_reply 的 share_materials 搭一個 invitation，讓他不用自己整理圖文。邀過就留時間給他。有具體問題先答。",
+    "after_quote": "客人是在補一個條件、問新問題，還是準備採取行動？先處理眼前的事。嫌貴或想湊人省錢，對照人數和總預算，說清差額和換方案會犧牲的體驗。他準備商量時，若還沒邀過，主動提出把圖片或費用放在一起讓他方便轉給同行人，順勢邀請一次。已邀過就留點空間。",
     "after_return": "先聽這次想聊什麼。沒說為什麼猶豫，就別替同行人猜原因。若之前已經邀請，單純說還在想時可以簡單接住，或給一個實用的小建議。實際要做比較，再查兩邊相同條件的依據。"
   }
 }

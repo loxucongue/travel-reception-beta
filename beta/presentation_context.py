@@ -475,6 +475,12 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     'present kind=quote with these IDs and language, then answer the remaining needs via '
                     'consult_guest this turn. Only use gap_reply (terminal) when the price gap and any '
                     'selected reply_fields cover everything. No free additions or promise of future work.')
+            elif choices.get('guided_delivery'):
+                view['gap_scope'] = (
+                    'No confirmed fare. For a single reply use gap_reply with optional approved reply_fields. '
+                    'For another answer, add related_advice if permitted by the fields. No questions, '
+                    'follow_up, asked_for, price or promise. For a separate answer or question instead, display '
+                    'kind=quote with these IDs and language, then consult_guest this turn.')
             elif choices.get('combined_answers'):
                 view['gap_scope'] = ('For a missing fare and other needs, use gap_reply with related_advice '
                                      'for the rest of the answer. The fare line explains the gap. '
