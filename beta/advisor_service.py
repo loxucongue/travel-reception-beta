@@ -142,7 +142,22 @@ def reviewed_outreach(config,job):
                 and job and job.kind=='followup' and job.payload.get('purpose')=='value_followup')
 
 
-def outreach_menu(offered,config):
+def _outreach_fields(config, product_id, mode):
+    # A timer is allowed to share a single reviewed informational line, not
+    # eligibility, prices, promises, bookings, dates or requests for documents.
+    fields = {'stay_pattern':'Full overnight sequence only for a question about where they stay or moving hotels.'}
+    if not product_id or not mode:
+        return fields
+    safe = {'food','meals','included','excluded','group_terms','travel_pace','route_outline'}
+    for key,item in config['delivery_choices']['answers'].items():
+        dims=set(item['dimensions'])
+        if (item['product_id']==product_id and mode in item['modes'] and dims and dims<=safe
+                and not any(item.get(k) for k in ('ask_for','promise_here','clarify_with','fields_only'))):
+            fields['answer.'+key]=item['text']['en']
+    return fields
+
+
+def outreach_menu(offered,config,*,product_id=None,mode=None):
     """No new guest request. A service may be selected, never invented on a timer."""
     from copy import deepcopy
     menu=[]
@@ -152,42 +167,58 @@ def outreach_menu(offered,config):
         if name in ('wait','read_catalog','load_skill'):
             menu.append(item)
         elif name=='show_detail':
-            fn['parameters']['properties'].pop('more_questions',None)
-            fn['description']='Show one relevant new reviewed picture section. A single card completes this review.'
+            if mode and not product_id:
+                continue
+            props=fn['parameters']['properties']
+            props.pop('more_questions',None)
+            if product_id:
+                props['product_id']['enum']=[product_id]
+            fn['description']=('Select one new reviewed photo only when its existing caption directly helps '
+                               'with the guest’s question or interest. The caption is final. Otherwise wait.')
             menu.append(item)
         elif name=='quick_reply':
             props=fn['parameters']['properties']
             props.pop('invitation',None)
             available=config['delivery_choices']['short_replies']
             props['choice']['enum']=[k for k in props['choice']['enum'] if available.get(k,{}).get('topic')]
-            props['choice'].pop('description',None)
             if props['choice']['enum']:
+                props['choice']['description']=' '.join(
+                    f"{key}: {available[key]['text']['en']}" for key in props['choice']['enum'])
                 fn['description']='Choose a short, useful question only if it has not already been asked or answered.'
                 menu.append(item)
         elif name=='present' and 'reply' in fn['parameters']['properties']['kind']['enum']:
             props=fn['parameters']['properties']
-            if not {'ids','display_language','reply_fields'}<=props.keys():
+            if (mode and not product_id) or not {'ids','display_language','reply_fields'}<=props.keys():
                 continue
             props={k:v for k,v in props.items() if k in ('ids','display_language','chinese_script')}
+            if product_id:
+                props['ids']={'type':'array','items':{'type':'string','enum':[product_id]},'minItems':1,'maxItems':1}
+            fields=_outreach_fields(config,product_id,mode)
             props['kind']={'type':'string','enum':['reply']}
-            props['reply_fields']={'type':'array','items':{'type':'string','enum':['stay_pattern']},
+            props['reply_fields']={'type':'array','items':{'type':'string','enum':list(fields)},
+                                   'description':' '.join(f'{key}: {text}' for key,text in fields.items()),
                                    'minItems':1,'maxItems':1}
             fn['parameters']={'type':'object','properties':props,'additionalProperties':False,
                               'required':['kind','ids','display_language','reply_fields']}
-            fn['description']='Show the sourced overnight sequence for one relevant route if it resolves an open concern.'
+            fn['description']='Choose one new reviewed fact that directly helps with a guest decision. Otherwise wait.'
             menu.append(item)
     return menu
 
 
-def outreach_allowed(config,raw):
+def outreach_allowed(config,raw,*,product_id=None,mode=None):
     """Validate the action shape on the server too. No generated copy on this timer."""
     if not isinstance(raw,dict):
         return False
     shared={'kind','ids','display_language','chinese_script'}
+    if raw.get('kind') in ('reply','recommendation') and mode:
+        if not product_id or raw.get('ids')!=[product_id]:
+            return False
     if raw.get('kind')=='recommendation':
         return bool(raw.get('detail_key') and raw.keys() <= shared|{'detail_key'})
     if raw.get('kind')=='reply':
-        return raw.keys()<=shared|{'reply_fields'} and raw.get('reply_fields')==['stay_pattern']
+        fields=raw.get('reply_fields')
+        return (raw.keys()<=shared|{'reply_fields'} and isinstance(fields,list) and len(fields)==1
+                and isinstance(fields[0],str) and fields[0] in _outreach_fields(config,product_id,mode))
     if raw.get('kind')!='consultation' or not raw.keys()<=shared|{'customer_message','asked_for'}:
         return False
     locale='en' if raw.get('display_language')=='en' else {'Hant':'zh_hant','Hans':'zh_hans'}.get(raw.get('chinese_script'))

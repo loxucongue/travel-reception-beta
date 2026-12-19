@@ -241,7 +241,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
                  'release_digest':snapshot['digest'],'display_language':args['display_language'],
                  **calendar_binding(db,session)}
         return render_calendar(db,session,snapshot,args,job_id,result,receipt)
-    if args['calendar_source_id']:
+    if args['calendar_source_id'] and not args['reply_fields']:
         return calendar_reply(db,session,snapshot,args,job_id)
     mode = session.payload['mode']
     if not args['ids'] and args['reply_fields']==['local_start_needed']:
@@ -356,6 +356,10 @@ def present_reply(db, session, snapshot, service, args, job_id):
     if duplicate:
         return {'status':'success','kind':'reply','turn_complete':False,'already_presented':True,
                 'reason':'same_fields_in_silence','correction':'No new facts shown. Choose new value or wait.'}
+    if args['calendar_source_id']:
+        # A separate service question may use only the same approved product
+        # rendering above. Nothing is committed until both sources validate.
+        return calendar_reply(db,session,snapshot,args,job_id,other=(lines,receipt))
     if args['quote_source_id']:
         card = present_quote(db,session,snapshot,service,args,job_id)
         if card['status']!='success':
@@ -401,7 +405,7 @@ def calendar_text(result,en,hans=False):
     return f'如果從 {start} 算到 {end}，含頭尾是 {n} 天喔。實際能玩多久，還要看抵達和回程的時間。'
 
 
-def calendar_reply(db,session,snapshot,args,job_id):
+def calendar_reply(db,session,snapshot,args,job_id,*,other=None):
     source=db.get(Record,args['calendar_source_id'])
     if ('calculate_dates' not in snapshot['config']['tools'] or
             permission_denied(snapshot,'calculate_dates',[],session.payload['mode'])):
@@ -412,8 +416,19 @@ def calendar_reply(db,session,snapshot,args,job_id):
         return {'status':'not_applicable','reason':'calendar_context_changed',
                 'correction':'After recording relevant guest changes, calculate the intended date interval again.'}
     result=source.payload['result']
+    if other and (result.get('operation')!='transit_estimate' or args.get('calendar_questions')
+                  or args.get('timing_requirements_only') or args.get('quote_source_id')
+                  or not snapshot['config'].get('delivery_choices',{}).get('guided_delivery')):
+        return dict(status='not_applicable',reason='estimate_composition',state_changed=False,
+                    displayed=False,retryable=True,
+                    correction='Nothing shown. Only an outward estimate without a question can accompany '
+                               'reviewed reply_fields for a single product. Choose one supported action.')
     receipt={'calendar_source_id':source.id,'release_digest':snapshot['digest'],
              'source_revision':session.revision,'display_language':args['display_language']}
+    if other:
+        lines, fields=other
+        receipt.update(product_id=fields['product_id'],fields=fields['fields'])
+        return render_calendar(db,session,snapshot,args,job_id,result,receipt,extra_lines=lines)
     return render_calendar(db,session,snapshot,args,job_id,result,receipt)
 
 
@@ -446,7 +461,16 @@ def return_question(en,hans):
     return '您說的最晚回程，是指當天離開當地，還是當天要回到哪個城市呢？'
 
 
-def render_calendar(db,session,snapshot,args,job_id,result,receipt):
+def render_calendar(db,session,snapshot,args,job_id,result,receipt,*,extra_lines=()):
+    # An estimate is not a confirmed itinerary. Do not append model prose to
+    # calendar receipts or silently trim an invalid reply. Let the agent retry.
+    if args.get('related_advice'):
+        return dict(status='not_applicable',reason='calendar_fields_only',
+                    displayed=False,state_changed=False,retryable=True,
+                    correction='Nothing displayed. Retry the offered calendar presentation without '
+                               'related_advice. For a transit estimate use only the outbound range, '
+                               'optionally with the offered asked_for. A tour start, room for a return '
+                               'and the destination of a deadline need independent evidence.')
     pack=extra_pack(snapshot['config'],args['display_language'])
     requirements=args.get('timing_requirements_only')
     if requirements and result.get('operation')!='local_itinerary':
@@ -474,8 +498,15 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
                             'correction':'Use the estimate without a question. No unique earlier arrival conflict.'}
                 receipt['chronology_check']=pair
                 previous=pair['previous_arrival']['date']
-                lines=[message(pack,'date_conflict',previous=previous,start=start) if pack else
-                       connection_preview(previous,start,en,hans),estimate]
+                if pair['previous_arrival'].get('earliest_only'):
+                    if pack:
+                        return {'status':'not_applicable','reason':'window_translation_unavailable',
+                                'correction':'Use the estimate alone. Ask about the earlier leg separately.'}
+                    from beta.connection_review import window_question
+                    lines=[window_question(previous,start,en,hans),estimate]
+                else:
+                    lines=[message(pack,'date_conflict',previous=previous,start=start) if pack else
+                           connection_preview(previous,start,en,hans),estimate]
             else:
                 lines=[estimate, message(pack,'return_endpoint') if pack else return_question(en,hans)]
             receipt['calendar_question']=questions[0]
@@ -512,7 +543,7 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt):
             lines.append(message(pack,'return_endpoint') if pack else return_question(en,hans))
         return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     text=calendar(pack,result) if pack else calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode'],args))
-    return commit_reply(db,session,snapshot,args,job_id,[text],receipt)
+    return commit_reply(db,session,snapshot,args,job_id,[text,*extra_lines],receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):

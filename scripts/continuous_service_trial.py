@@ -15,7 +15,10 @@ PARENT = 'e252934ae221540f6ac778bbfaffa5273e40a71f7d7aca862c1a8828966ccba0'
 METHODS = ROOT/'seed/continuous-service-20261219.json'
 
 
-def build():
+QUESTIONS = ROOT/'seed/interest-questions-20261219.json'
+
+
+def build(*, interest_questions=False):
     baseline = read(TRIAL/PARENT[:12]/'candidate.json')
     if (not baseline['trial_only'] or baseline['digest'] != PARENT
             or digest({k:v for k,v in baseline.items() if k!='digest'}) != PARENT):
@@ -38,6 +41,17 @@ def build():
         if key in cfg['delivery_choices']['short_replies']:
             raise ValueError('Duplicate service '+key)
         cfg['delivery_choices']['short_replies'][key]=dict(text=text,topic='',after_quote=True)
+    if interest_questions:
+        choices = cfg['delivery_choices']['short_replies']
+        edits = read(QUESTIONS)
+        for key, wording in edits['offer_text'].items():
+            if choices[key].get('topic') or set(wording)!=set(choices[key]['text']):
+                raise ValueError('Expected a complete localized service offer')
+            choices[key]['text'] = wording
+        for key, question in edits['questions'].items():
+            if key in choices or question.get('topic')!='interests':
+                raise ValueError('Unexpected interest question '+key)
+            choices[key] = question
     sections = cfg['delivery_choices']['sections']
     for key, row in new['sections'].items():
         if key in sections:
@@ -55,7 +69,10 @@ def build():
 
 
 if __name__ == '__main__':
-    snap = build()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--interest-questions', action='store_true')
+    snap = build(interest_questions=parser.parse_args().interest_questions)
     proof = verify(snap)
     folder = TRIAL/snap['digest'][:12]
     folder.mkdir(exist_ok=True)

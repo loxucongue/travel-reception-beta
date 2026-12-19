@@ -99,6 +99,16 @@ def review_exchange(db, session, history, questions, *, job=None):
         elif data['stage'] == 'topic' or (guided and data['stage'] == 'short' and data['product_id']):
             from beta.followup_opportunities import remaining_topics
             review['options'] = remaining_topics(db, session, snapshot, data['product_id'])[:3]
+            if (snapshot['config'].get('delivery_choices') or {}).get('reviewed_service_actions'):
+                review['decision']=(
+                    'Compare each idea with this guest’s own words and the last exchange. Options are hints, '
+                    'not evidence of a need. Use only the available tools. An already reviewed short question '
+                    'may help clarify a decision. Select a reviewed field only for a relevant, unanswered point. '
+                    'Use show_detail only when the existing caption and image themselves address that point. '
+                    'Do not infer a wish for hotel details from age, walking difficulty or a travel companion. '
+                    'If none fits or an invitation is pending, wait. No contact requests.')
+                result['opportunity']=review
+                return result
             review['decision'] = (
                 'These are methods, not product claims. Choose at most one useful new angle or wait. '
                 'Use previously_shown_fact_ids only as background. A different photo by itself '

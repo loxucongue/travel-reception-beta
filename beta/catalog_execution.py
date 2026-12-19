@@ -153,6 +153,9 @@ class CatalogExecutor:
         contract = CONTRACTS[name][0]
         delivery=self.snapshot['config'].get('delivery_choices') or {}
         guided=bool(delivery.get('guided_delivery'))
+        if guided and name=='update_trip' and self.snapshot['config'].get('connection_review'):
+            from beta.catalog_actions import ConnectionUpdate
+            contract=ConnectionUpdate
         if name=='present' and self.snapshot['config'].get('delivery_choices'):
             from beta.advisor_delivery import DeliveryPresent, GuidedPresent
             contract=GuidedPresent if guided else DeliveryPresent
@@ -185,10 +188,12 @@ class CatalogExecutor:
         if name=='present' and origin and delivery.get('reviewed_service_actions'):
             from beta.advisor_service import reviewed_outreach, outreach_allowed
             if reviewed_outreach(self.snapshot['config'],origin):
-                if not outreach_allowed(self.snapshot['config'],arguments):
+                if not outreach_allowed(self.snapshot['config'],arguments,
+                        product_id=(origin.payload.get('opportunity') or {}).get('product_id'),
+                        mode=session.payload['mode']):
                     return dict(status='not_applicable',reason='choose_available_service_or_wait',
                                 displayed=False,state_changed=False,retryable=True,
-                                correction='Choose a reviewed section, stay_pattern, a short new question, or wait.')
+                                correction='Choose one offered reviewed field, section or question, or wait.')
                 if args['kind']=='consultation' and _repeated_outreach_question(db,session,delivery,args):
                     return dict(status='success',kind='consultation',already_presented=True,turn_complete=False,
                                 reason='same_question_since_guest',displayed=False,state_changed=False,
@@ -369,6 +374,11 @@ class CatalogExecutor:
                 old_source = db.get(Record, evidence['source_id'])
                 if old_source and event_time(old_source) > event_time(source):
                     raise ValueError('Older evidence cannot overwrite newer needs')
+            if 'replaces_event_id' in args:
+                from beta.connection_review import event_collision
+                collision = event_collision(args,old,value)
+                if collision:
+                    return collision
             evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=args['quote'])]
             if args.get('party_composition') is not None:
                 from beta.party_composition import merge_party

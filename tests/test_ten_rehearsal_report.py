@@ -1,6 +1,7 @@
 """Synthetic 1.0/2.0 receipt and privacy checks, offline only."""
 from copy import deepcopy
 from hashlib import sha256
+from shutil import copytree
 import json
 import zipfile
 
@@ -270,3 +271,81 @@ def test_unfinished_wait_or_superseded_task_is_not_a_failure(tmp_path,monkeypatc
     final=v['events'][-1]
     assert final['event']=='等待后续评估' and 'failure' not in final and 'timer' not in final
     assert len(final['deferred'])==2
+
+
+@pytest.mark.parametrize('invalid', [None, 'hash', 'effect', 'misbound', 'same_job', 'unknown_job'])
+def test_reconnect_preserves_one_guest_with_two_separate_attempts(tmp_path, monkeypatch, invalid):
+    archive, tape = example(tmp_path, monkeypatch)
+    path = tmp_path/'ten19b/frozen/D/11-B-1.json'
+    row, = tape['dialogue']
+    row.update(part_index=2, job_id='second-job')
+    log = [dict(index=i, recorded_at=part['at'], job_id=job)
+           for i, (part, job) in enumerate(zip(row['parts'], ['old', 'first-job']), 1)]
+    failed = dict(id='first-job', kind='reception', error='ConnectError: internal-connection-detail')
+    tape.update(label='11-B-1', arrival_mode='timed', arrival_log=log, session_id='session',
+                failed_jobs=[failed])
+    prior = deepcopy(tape)
+    tools = [dict(name='read_catalog', arguments={'private':'private-arg'}, result=dict(status='success'))]
+    if invalid == 'effect':
+        tools.append(dict(name='update_trip', result=dict(status='success')))
+    prior['dialogue'][0].update(job_id=failed['id'], job_status='failed', error=failed['error'],
+                                tool_evidence=tools, output='', metrics={'draft':'hidden-draft'})
+    paused = path.with_suffix('.paused-2')
+    save(paused, prior)
+    digest = sha256(paused.read_bytes()).hexdigest()
+    tape['continuations'] = [dict(after=2, sha256='mismatch' if invalid=='hash' else digest)]
+    log[-1].update(job_id='second-job', failed_job_id=failed['id'])
+    if invalid == 'misbound':
+        row['job_id']='wrong-job'
+    if invalid == 'same_job':
+        log[-1]['job_id']=failed['id']
+    if invalid == 'unknown_job':
+        tape['failed_jobs']=[]
+    save(path, tape)
+    if invalid:
+        with pytest.raises(ValueError):
+            report.collect(archive, ['ten19b'], {}, tmp_path, tmp_path, tmp_path)
+        return
+
+    data = report.collect(archive, ['ten19b'], {}, tmp_path, tmp_path, tmp_path)
+    v = data['threads'][0]['versions']['ten19b']
+    assert v['complete'] and v['reconnected']==v['failed']==1
+    previous, current = v['events']
+    assert previous.get('superseded') and 'retry' not in previous
+    assert current['ordinal']==2 and current['items']==[dict(text='final')]
+    assert current['retry']['steps']==['读取产品资料 · 操作成功']
+    assert '首次接待连接失败' in current['retry']['failure']
+    public = report.page(data)
+    for secret in ('first-job','second-job','private-arg','internal-connection-detail','hidden-draft'):
+        assert secret not in public
+
+
+def test_tools_distinguish_lookup_from_displayed_receipts_without_exposing_arguments():
+    data = {'tool_evidence':[
+        dict(name='quote', result=dict(status='success',quote_kind='unpriced')),
+        dict(name='present', result=dict(status='success',kind='quote',displayed=False)),
+        dict(name='present', result=dict(status='success',kind='introduction',presentation_id='one')),
+        dict(name='present', result=dict(status='success',kind='introduction',presentation_id='one')),
+        dict(name='present', result=dict(status='success',kind='contact_invitation',message_id='ack')),
+    ], 'metrics':{'message_id':'ack'}, 'output':'text'}
+    assert report.tool_steps(data, set()) == [
+        '核算费用 · 仍待核价', '费用卡 · 无新增展示记录', '图文介绍 · 已展示',
+        '图文介绍 · 此前已展示，未重复', '邀联 · 文字已记录',
+    ]
+
+
+def test_d_report_keeps_previous_html_and_notes(tmp_path, monkeypatch):
+    archive, _ = example(tmp_path, monkeypatch)
+    previous = tmp_path/'十段顾问实测对照.html'
+    previous.write_text('keep', encoding='utf8')
+    save(tmp_path/'notes.json', {'ten19a':{'11':'original note'}})
+    copytree(tmp_path/'ten19b',tmp_path/'ten19d')
+    path = report.build(archive, notes={'ten19d':{'11':'new note'}},
+                        work=tmp_path, runs=tmp_path, blobs=tmp_path)
+    assert path.name=='十段顾问实测对照-D.html'
+    assert previous.read_text('utf8')=='keep'
+    data = json.loads(path.read_text('utf8').split('id="source">')[1].split('</script>')[0])
+    assert list(data['stages'])[-1]=='ten19d'
+    versions = data['threads'][0]['versions']
+    assert versions['ten19a']['note']=='original note'
+    assert versions['ten19d']['note']=='new note'

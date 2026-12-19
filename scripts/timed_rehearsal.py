@@ -145,7 +145,7 @@ def next_background(db, sid, now, cutoff, end):
 
 
 async def replay(sessions, target, manifest, case, source, *, make_provider=MeteredReplay,
-                 background_lock=None, continue_failed=False):
+                 background_lock=None, continue_failed=False, recover_connection=False):
     sequence=arrivals(case,source)
     if make_provider is MeteredReplay:
         # Trust-store setup precedes the simulation and any billing.
@@ -153,6 +153,8 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
     label=f"{case['source_conversation_id']}-B-1"
     output=target/(label+'.json')
     folder=target/'requests'/label
+    if recover_connection and not continue_failed:
+        raise ValueError('Explicit offline continuation required')
     if continue_failed:
         previous=output.read_bytes()
         saved=json.loads(previous)
@@ -186,19 +188,28 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
     starts=Counter()
     requests=0
     if continue_failed:
-        # Preserve the failed turn exactly. Consume only later historical input.
-        # This is not a retry, an automatic fall-back, or a way to pass a case.
+        # Keep failed jobs, original tape and every cost. Connection recovery
+        # is an explicit new attempt in a trial, never a first-pass success.
         data=saved
         rows=data['dialogue']
         index=len(data['arrival_log'])
         delivered=[r for t in rows if 'input' in t for r in [*t.get('interrupted',[]),t]]
         last=delivered[-1]
-        if (index>=len(sequence) or len(delivered)!=index or rows[-1] is not last
-                or last['job_status']!='failed' or last['job_id']!=data['failed_jobs'][-1]['id']
-                or last['error']!='ModelUnavailable: Invalid tool envelope in message stream'):
+        if (index>len(sequence) or len(delivered)!=index or rows[-1] is not last
+                or last['job_status']!='failed' or last['job_id']!=data['failed_jobs'][-1]['id']):
+            raise ValueError('No matching failed turn')
+        if recover_connection:
+            if (last['error'].partition(':')[0] not in ('ConnectError','ConnectTimeout')
+                    or last.get('output') or last.get('terminal_action') or last['part_index']!=1
+                    or last.get('interrupted') or last.get('metrics',{}).get('draft','').strip()
+                    or data['arrival_log'][-1].get('failed_job_id')
+                    or any(x['name'] not in ('read_catalog','search_catalog')
+                           for x in last.get('tool_evidence',()))):
+                raise ValueError('Only untouched, read-only connection failures are recoverable')
+        elif index==len(sequence) or last['error']!='ModelUnavailable: Invalid tool envelope in message stream':
             raise ValueError('Only a settled malformed tool response with more guest events is resumable')
         now=timestamp(last['finished'])
-        if clocks[index]<=now:
+        if index<len(sequence) and clocks[index]<=now:
             raise ValueError('Unprocessed overlapping arrivals')
         paths=sorted(folder.glob('*.json'))
         requests=len(paths)
@@ -217,6 +228,31 @@ async def replay(sessions, target, manifest, case, source, *, make_provider=Mete
                     or db.get(Record,key).payload.get('dialogue')!=rows
                     or observed!=[(i['input'],i['timestamp']) for i in sequence[:index]]):
                 raise ValueError('Previous run has changed')
+            if recover_connection:
+                # A new job for the exact same inbound event. Preserve both task IDs.
+                guest=db.get(Record,failed.payload['message_id'])
+                if (failed.kind!='reception' or failed.owner!=sid or guest.owner!=sid
+                        or failed.payload['revision']!=owner.revision or guest.payload.get('revision')!=owner.revision
+                        or owner.payload.get('handoff') or failed.result!=last['metrics']
+                        or data['arrival_log'][-1]['job_id']!=failed.id
+                        or collect_turn(db,failed.id,sid,last['input'])['tool_evidence']!=last['tool_evidence']):
+                    raise ValueError('Guest or failed attempt changed')
+                for rec in db.scalars(select(Record).where(Record.owner==sid)):
+                    if rec.kind=='tool' and rec.id.startswith(failed.id+':'):
+                        if rec.payload.get('name') not in ('read_catalog','search_catalog'):
+                            raise ValueError('Prior tool effect')
+                    if (rec.kind not in ('model_call','tool') and
+                            (rec.payload.get('job_id')==failed.id or
+                             (rec.kind in ('presentation','contact_invitation') and
+                              rec.payload.get('source_revision')==owner.revision))):
+                        raise ValueError('Prior delivery or state change')
+                retry=Job(kind='reception',owner=sid,dedup_key='reconnect:'+failed.id,
+                          status='queued',payload=dict(failed.payload))
+                db.add(retry)
+                db.flush()
+                rows.pop()
+                data['arrival_log'][-1].update(job_id=retry.id,failed_job_id=failed.id)
+                queue.append((retry.id,sequence[index-1]))
             digest=sha256(previous).hexdigest()
             backup=target/(label+'.paused-'+str(index))
             if backup.exists() and backup.read_bytes()!=previous:

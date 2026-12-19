@@ -49,6 +49,14 @@ def check_prefix(messages, revision, guests):
     return len(observed)
 
 
+def same_reception(original, final):
+    """Completion can add the scheduler's checked flag to this exact payload."""
+    return (original==final or
+            ('silence_evaluation_checked' not in original and
+             final.get('silence_evaluation_checked') is True and
+             final=={**original,'silence_evaluation_checked':True}))
+
+
 def audit_case(db, case, events, directory, manifest):
     cid=case['source_conversation_id']
     label=f'{cid}-B-1'
@@ -68,7 +76,17 @@ def audit_case(db, case, events, directory, manifest):
     jobs={job:(kind,status,json.loads(payload),json.loads(result))
           for job,kind,status,payload,result in db.execute(
           'SELECT id,kind,status,payload,result FROM jobs WHERE owner=?',(session,))}
-    require(set(ids)=={i for i,j in jobs.items() if j[0]=='reception'} and len(set(ids))==len(ids),
+    recovered=[a for a in logs if a.get('failed_job_id')]
+    original={a['failed_job_id'] for a in recovered}
+    require(not original.intersection(ids) and len(original)==len(recovered),'Duplicated recovery')
+    for a in recovered:
+        old=a['failed_job_id']
+        backup=directory/(label+'.paused-'+str(a['index']))
+        link=next((j for j in tape['continuations'] if j['after']==a['index']),None)
+        require(link and sha256(backup.read_bytes()).hexdigest()==link['sha256']
+                and load(backup)['dialogue'][-1]['job_id']==old and jobs[old][1]=='failed'
+                and same_reception(jobs[old][2],jobs[a['job_id']][2]), 'Recovery is not bound to original failure')
+    require(set(ids)|original=={i for i,j in jobs.items() if j[0]=='reception'} and len(set(ids))==len(ids),
             'An arrival is not accounted for exactly once')
     for g,i in zip(guests,ids):
         require(jobs[i][2]['revision']==g['revision'], 'Guest job revision mismatch')
@@ -123,6 +141,7 @@ def audit_case(db, case, events, directory, manifest):
              if o.get('job_status')=='failed' and o.get('job_id') in traced_jobs
              and (o.get('error') or '').startswith('BudgetExhausted:') and 'no request sent' in o['error']}
     return dict(customer_tape_complete=complete,messages=len(guests),rounds=len(turns),
+                recovery_attempts=len(recovered),
                 request_snapshots=len(requests),budget_rejected=len(blocked),requests=len(requests)-len(blocked),
                 checked_prefixes=checked,displayed=dict(committed),stale=dict(stale),intro=intro,
                 outcomes=dict(Counter(jobs[i][1] for i in ids)),followup=dict(silent),failures=dict(failure)),rows,logs
@@ -150,6 +169,7 @@ def audit(folder,events):
     requests=sum(item['requests'] for item in output.values())
     require(requests==calls, 'Cannot reconcile traced requests and the billing ledger')
     return dict(digest=m['digest'],complete=complete,cases=output,
+                first_pass_complete=complete and not any(v['failures'] for v in output.values()),
                 request_snapshots=sum(item['request_snapshots'] for item in output.values()),
                 budget_rejected=sum(item['budget_rejected'] for item in output.values()),
                 actual_requests=requests,cost_records=calls,

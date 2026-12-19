@@ -357,7 +357,16 @@ def visible_contracts(contracts, config, mode, runtime):
                 'Budget is {amount,currency,unit};', _BUDGET_SHAPE)
             props['date_choices']['description'] = props['date_choices']['description'].replace(
                 ' with meaning, place and precision from customer evidence.', '. '+_DATE_SHAPE)
-            schema['$defs']['TravelDateChoices']['description'] = 'One guest timing constraint, never a confirmed booking.'
+            schema['$defs']['TravelDateChoices']['description'] = (
+                'One event. A window bounds that same event. Airport arrival, train departure, '
+                'first touring day and return are separate calls with different topics, even in one sentence.')
+            if config.get('connection_review'):
+                from beta.catalog_actions import ConnectionUpdate
+                props['replaces_event_id'] = ConnectionUpdate.model_json_schema()['properties']['replaces_event_id']
+            props['request_review']['description'] = (
+                'Only for an unresolved guest question needing verification. A local note cannot '
+                'start work or schedule a reply. Past experience alone belongs in interests, '
+                'not a request for the same arrangement.')
         if spec['function']['name']=='present':
             spec=deepcopy(spec)
             props=spec['function']['parameters']['properties']

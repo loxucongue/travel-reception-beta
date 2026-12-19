@@ -70,7 +70,56 @@ def visible_product_receipts(db, session):
     return {'release_id':release, 'products':products}
 
 
-def introduction_context(db, session_id):
+def _displayed_adult_fares(db, session, card, snapshot):
+    """Read the visible comparison, never transfer a prior calculation to a new turn."""
+    from decimal import Decimal
+    from beta.quote_presentation import owned_calculation, pricing_context
+    from beta.scoped_rules import permission_denied
+
+    quoted = card.get('quotation') or {}
+    comparison = quoted.get('party_comparison') or {}
+    product = card.get('product_id')
+    if (comparison.get('status') not in ('success', 'partial')
+            or not session or not snapshot or not snapshot['config'].get('party_comparison')
+            or card.get('release_id') != session.payload.get('release_id')
+            or card.get('execution_state') != 'recorded_for_rehearsal'
+            or not product or product != comparison.get('product_id')
+            or card.get('source_as_of') != business_date().isoformat()
+            or comparison.get('as_of') != card['source_as_of']):
+        return
+    mode = session.payload['mode']
+    if any(tool not in snapshot['config']['tools'] or permission_denied(snapshot, tool, [product], mode)
+           for tool in ('quote', 'present')):
+        return
+    source = owned_calculation(db, session, snapshot, card.get('quote_source_id'))
+    if not source:
+        return
+    binding = source.payload['quote_binding']
+    # A new message alone preserves this receipt. A repricing input, mode,
+    # market, calendar day or release change removes its figures entirely.
+    if (binding.get('source_revision') != card.get('source_revision')
+            or binding.get('pricing_context') != pricing_context(db, session)
+            or source.payload.get('result') != quoted
+            or source.payload['arguments'] != {k:v for k,v in card['query'].items()
+                                               if k != 'party_comparison_scope'}):
+        return
+    data = {k:deepcopy(comparison[k]) for k in (
+        'status', 'as_of', 'group_type', 'currency', 'departure', 'eligible_departure_dates',
+        'valid_from', 'valid_until', 'baseline_adults', 'unpriced_sizes') if k in comparison}
+    data['date_scope'] = 'Price eligibility only. Departure operation, availability and booking deadline remain unverified.'
+    data['rows'] = [{k:r[k] for k in ('adults','amount','difference_per_adult')}
+                    for r in comparison['rows']]
+    data['same_unit_fare_for_priced_examples'] = all(Decimal(r['difference_per_adult']) == 0 for r in data['rows'])
+    guide = quoted.get('fare_guide_language') or {}
+    if guide.get('evidence'):
+        data['guide_language'] = guide['value']
+    notice = (comparison.get('eligibility') or {}).get('minimum_notice_days')
+    if notice is not None:
+        data['minimum_notice_days_for_this_rate_only'] = notice
+    return data
+
+
+def introduction_context(db, session_id, *, snapshot=None):
     """Keep actual introduction execution independent of other display traffic.
 
     Filter before bounding the query. These are communication records, not
@@ -80,18 +129,29 @@ def introduction_context(db, session_id):
         Record.kind=='presentation', Record.owner==session_id,
         Record.payload['kind'].as_string()=='introduction')
         .order_by(Record.created_at.desc(), Record.id.desc()).limit(31)))
-    quotes = db.scalars(select(Record).where(
+    quotes = list(db.scalars(select(Record).where(
         Record.kind=='presentation', Record.owner==session_id,
         Record.payload['kind'].as_string()=='quote')
-        .order_by(Record.created_at.desc(),Record.id.desc()).limit(3))
+        .order_by(Record.created_at.desc(),Record.id.desc()).limit(3)))
     seen = [{'product_id':q.payload.get('product_id'),'release_id':q.payload.get('release_id'),
              'source_revision':q.payload.get('source_revision'),
              'query':q.payload.get('query'),'presentation_id':q.id,
              'quote_kind':(q.payload.get('quotation') or {}).get('quote_kind'),
              'has_price':any((q.payload.get('quotation') or {}).get(k) for k in
                              ('offers','references','conditional_offers','conditional_references'))} for q in quotes]
+    if quotes and snapshot:
+        session = db.get(Record, session_id)
+        for item, row in zip(seen, quotes):
+            if fares := _displayed_adult_fares(db, session, row.payload, snapshot):
+                item['shown_adult_comparison'] = fares
     displays = {'recent_quote_displays':seen,
-                'quote_history_scope':'Guest already saw these cards. A missing saved calculation does not mean the guest needs another card. Price again for a relevant change or request. Otherwise respond to the new detail.'} if seen else {}
+                'quote_history_scope':(
+                    'Cards already shown. Do not automatically resend. For what the guest saw, trust '
+                    'shown_adult_comparison over old prose. '
+                    'Each row is an adult example per person. A zero difference means the same fare, not a discount. '
+                    'Only the listed dates and terms apply. A rate notice is not a booking or permit deadline. '
+                    'No comparison here means no price difference can be inferred. For new terms or a new price '
+                    'request use quote. These receipts cannot authorize a quote, a reservation or a room charge.')} if seen else {}
     discussion = latest_discussion(db,session_id)
     return {**displays,'last_single_product_display':{} if discussion else latest_display(db,session_id),
         'last_text_discussion':discussion,

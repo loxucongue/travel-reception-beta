@@ -161,6 +161,7 @@ class LocalSpan(Arguments):
 
 
 class Present(AdvisorReply):
+    guided: ClassVar[bool] = False
     invitation_is_id: ClassVar[bool] = False
     local_span: LocalSpan | None = Field(None,description='For kind=reply, use the guest’s recorded local_service start (ISO date) and local_days to calculate and show the local finish and unverified connections in one step. No other sources or message required.')
     asked_for: list[Literal['dates','duration','party_size','composition','origin','budget',
@@ -223,10 +224,13 @@ class Present(AdvisorReply):
             raise ValueError('Timing requirements need an existing local calculation')
         if self.local_span and (self.calendar_source_id or self.invitation or bool(self.follow_up.strip())!=bool(self.asked_for)):
             raise ValueError('Use a standalone local_span or a previously calculated calendar_source_id')
-        if self.reply_fields and (self.kind!='reply' or self.calendar_source_id or self.local_span):
-            raise ValueError('Use reply_fields only for a product reply')
+        combined_transit = (self.guided and self.calendar_source_id and len(self.ids)==1
+                            and self.reply_fields and len(self.reply_fields)==len(set(self.reply_fields)))
+        if self.reply_fields and (self.kind!='reply' or self.local_span or
+                                  (self.calendar_source_id and not combined_transit)):
+            raise ValueError('Use reply_fields for one product only')
         if self.calendar_source_id or self.local_span:
-            if (self.kind!='reply' or self.ids or self.quote_source_id or self.customer_message or
+            if (self.kind!='reply' or (self.ids and not combined_transit) or self.quote_source_id or self.customer_message or
                     self.dimensions or self.reasons or self.material_ids or self.repeat_source_id or
                     self.repeat_reason or self.introduction_limit is not None):
                 raise ValueError('Calendar reply uses only calendar_source_id, display_language and optional follow_up')
@@ -386,6 +390,12 @@ class UpdateTrip(NeedReference):
         if self.state in ('known', 'inferred') and self.value is None and self.date_choices is None and self.party_composition is None and self.duration_details is None:
             raise ValueError('Known or inferred needs require an explicit value. Supply the sourced value; use undecided or declined only if that reflects the customer statement.')
         return self
+
+
+class ConnectionUpdate(UpdateTrip):
+    replaces_event_id: str | None = Field(None,min_length=1,description=(
+        'Only for a correction that changes what an existing date means. Copy the old guest event ID '
+        'from a date_event_conflict. For a different leg use a separate topic instead.'))
 
 
 class Skill(Arguments):

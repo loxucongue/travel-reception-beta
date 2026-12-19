@@ -434,6 +434,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                          and (config.get('delivery_choices') or {}).get('self_service'))
         from beta.advisor_service import reviewed_outreach
         value_timer=reviewed_outreach(config,job)
+        outreach_product=(job.payload.get('opportunity') or {}).get('product_id') if value_timer else None
         supplement=job.payload.get('trigger')=='advisor_supplement'
         can_wait=followup or supplement
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
@@ -494,7 +495,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
         # Unchanged for all tool batches within this turn. Never use a proposed
         # assistant date or today's earlier tool mutation as the prior plan.
         dates_before=deepcopy(trip.payload.get('dates', {}))
-        runtime_context.update(introduction_context(db,session.id))
+        runtime_context.update(introduction_context(db,session.id,snapshot=prompt_snapshot))
         runtime_context.update(invitation_context(db,session.id))
         if config.get('consultation_closing'):
             from beta.consultation_delivery import prior_closings, last_displayed_estimate
@@ -621,11 +622,12 @@ async def reception(sessions, job_id, provider_factory=Provider):
                            'explain the relevant terms with present. This question was already asked.'))
                 if value_timer:
                     from beta.advisor_service import outreach_menu
-                    offered=outreach_menu(offered,config)
+                    offered=outreach_menu(offered,config,product_id=outreach_product,mode=mode)
                     if 'this_turn' in execution_budget:
                         execution_budget['this_turn'].pop('use',None)
                     execution_budget['task']=('No new guest message. Choose one useful NEW reviewed service or wait. '
-                        'A picture already includes its words. For overnight locations use present with stay_pattern. '
+                        'Choose by the guest’s own concern. A picture already includes its words. '
+                        'A short question can clear a real uncertainty. An unrelated fact adds no value. '
                         'No prose or external promises. If the customer needs space, wait.')
                 if comparison:
                     execution_budget['comparison_to_present'] = comparison
@@ -980,7 +982,7 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]
                         focus_questions(runtime_context['trip'],session.id)
                         runtime_context.update(work_context(db,session))
-                        runtime_context.update(introduction_context(db,session.id))
+                        runtime_context.update(introduction_context(db,session.id,snapshot=prompt_snapshot))
                         if not can_wait:
                             runtime_context['_display_receipts'] = visible_product_receipts(db, session)
                 if methods_changed or state_changed:

@@ -1,7 +1,7 @@
 """Private 1.0 versus Flash review, with one independent tab per development run.
 
 Run from the Beta root:
-python -B -m scripts.ten_rehearsal_report <archive.zip> --notes private/ten19/notes.json
+python -B -m scripts.ten_rehearsal_report <archive.zip> --notes private/ten19/notesD.json
 Notes are indexed by run name, then decimal conversation ID. Never concatenate attempts.
 """
 import argparse
@@ -15,7 +15,7 @@ import zipfile
 
 from scripts.production_archive_check import check_tape, guest, public_ai
 from scripts.replay_chat import ROOT, load
-from scripts.reviewed_service_report import HOME, PAGE, fares, redact, trial
+from scripts.reviewed_service_report import HOME, PAGE, TOOL_MESSAGES, fares, redact, trial
 
 
 WORK = ROOT / 'private/ten19'
@@ -110,7 +110,56 @@ def archived(rows, case):
     return dict(events=events, complete=True, humans=humans), by_turn
 
 
-def visible(record):
+# Report only the effect of an operation. Raw arguments, drafts, internal
+# reasoning, resource IDs and customer details never enter the HTML payload.
+TOOL_NAMES = {
+    'read_catalog': '读取产品资料', 'search_catalog': '查找线路', 'compare_options': '比较方案',
+    'calculate_dates': '计算日期', 'quote': '核算费用', 'load_skill': '读取顾问经验',
+    'update_trip': '更新出行需求', 'update_communication': '更新沟通记录',
+    'read_history': '查阅对话', 'revise_plan': '调整参考行程', 'check_plan': '核对行程',
+    'present': '准备回复', 'wait': '等待', 'handoff': '交接', 'schedule': '安排跟进',
+}
+DISPLAY_NAMES = {
+    'introduction': '图文介绍', 'reply': '答复', 'recommendation': '推荐卡', 'quote': '费用卡',
+    'itinerary': '行程卡', 'comparison': '比较卡', 'contact_invitation': '邀联',
+}
+
+
+def tool_steps(record, seen):
+    """Use positive receipts for visible results. A lookup is never itself a response."""
+    steps = []
+    for t in record.get('tool_evidence', []):
+        name, result = t['name'], t.get('result') or {}
+        status = result.get('status')
+        label = TOOL_NAMES.get(name, '其他操作')
+        if status != 'success':
+            outcome = TOOL_MESSAGES.get(status, '无成功记录')
+        elif name == 'present':
+            label = DISPLAY_NAMES.get(result.get('kind'), '准备回复')
+            pid, mid = result.get('presentation_id'), result.get('message_id')
+            message = mid and mid == (record.get('metrics') or {}).get('message_id') and record.get('output')
+            if result.get('already_presented') or (pid and pid in seen):
+                outcome = '此前已展示，未重复'
+            elif pid and result.get('displayed') is not False:
+                seen.add(pid)
+                outcome = '已展示部分内容' if result.get('complete') is False else '已展示'
+            elif message:
+                outcome = '文字已记录'
+            else:
+                outcome = '无新增展示记录'
+        elif name == 'quote':
+            outcome = '查得费用依据' if result.get('quote_kind') != 'unpriced' else '仍待核价'
+        elif name == 'wait':
+            outcome = '未追加消息'
+        elif result.get('state_changed') is False and name in ('update_trip','update_communication'):
+            outcome = '未修改'
+        else:
+            outcome = '操作成功'
+        steps.append(label + ' · ' + outcome)
+    return steps
+
+
+def visible(record, seen):
     """Use committed messages and presentation receipts only, including partial ones."""
     metrics = record.get('metrics') or {}
     if metrics.get('sent'):
@@ -129,7 +178,7 @@ def visible(record):
                     and len(result['shown_indices']) != len(result['items'])):
                 raise ValueError('Introduction receipt does not match its display slice')
         tools.append(tool)
-    return dict(record, metrics=metrics, tool_evidence=tools,
+    return dict(record, metrics=metrics, tool_evidence=tools, steps=tool_steps(record, seen),
                 output=record.get('output') if metrics.get('message_id') else '')
 
 
@@ -168,9 +217,10 @@ def unfold(tape, by_turn):
     """Expand interrupted, merged and completed jobs without duplicating the last guest bubble."""
     visible_rows, slots, n = [], [], 0
     partial = False
+    seen = set()
     for row in fold_pending(tape['dialogue']):
         if 'input' not in row:
-            visible_rows.append(visible(row))
+            visible_rows.append(visible(row, seen))
             slots.append(None)
             continue
         n += 1
@@ -196,7 +246,7 @@ def unfold(tape, by_turn):
         jobs[len(parts)] = row
         for i, part in enumerate(parts, 1):
             job = jobs.get(i)
-            unit = visible(job) if job else dict(job_status='completed', tool_evidence=[])
+            unit = visible(job, seen) if job else dict(job_status='completed', tool_evidence=[])
             visible_rows.append(dict(unit, input=part['text'], source_turn=n, business_time=part['at']))
             slots.append((i, len(parts), job is None, timed))
     if tape.get('customer_tape_complete') and (partial or n != len(by_turn)):
@@ -250,8 +300,45 @@ def receipts(rows):
                 yield quote_excerpt(quote, result.get('display_language'))
 
 
-def version(tape, by_turn, materials, blobs, images):
+def recoveries(tape, path):
+    """Bind reconnects to a frozen, side-effect-free failure. Do not merge attempts."""
+    recovered = {}
+    seen = set()
+    for part in tape.get('arrival_log', []):
+        old = part.get('failed_job_id')
+        if not old:
+            continue
+        i = part['index']
+        links = [link for link in tape.get('continuations', []) if link['after'] == i]
+        jobs = [job for job in tape.get('failed_jobs', []) if job.get('id') == old]
+        backup = path.with_suffix(f'.paused-{i}')
+        if (len(links) != 1 or not backup.is_file()
+                or sha256(backup.read_bytes()).hexdigest() != links[0]['sha256']
+                or len(jobs) != 1 or jobs[0].get('kind') != 'reception'
+                or old in seen or old == part['job_id'] or not part['job_id']):
+            raise ValueError('Missing or inconsistent original failure record')
+        previous = load(backup)
+        row = previous['dialogue'][-1]
+        log = previous['arrival_log']
+        if (previous['digest'] != tape['digest'] or previous['case'] != tape['case']
+                or previous['session_id'] != tape['session_id'] or len(log) != i
+                or log[-1]['recorded_at'] != part['recorded_at'] or log[-1]['job_id'] != old
+                or row['job_id'] != old or row['job_status'] != 'failed'
+                or not row['error'].startswith('ConnectError:') or jobs[0].get('error') != row['error']
+                or row.get('output') or (row.get('metrics') or {}).get('message_id')
+                or any(t['name'] not in ('search_catalog','read_catalog') for t in row['tool_evidence'])):
+            raise ValueError('Prior attempt does not match a read-only connection failure')
+        recovered[i] = dict(job=part['job_id'], old=old, source_turn=row['source_turn'],
+                            part_index=row['part_index'], steps=visible(row, set())['steps'])
+        seen.add(old)
+    return recovered
+
+
+def version(tape, by_turn, materials, blobs, images, recovered=None):
     rows, slots, n = unfold(tape, by_turn)
+    recovered = recovered or {}
+    if set(recovered) != {part['index'] for part in tape.get('arrival_log', []) if part.get('failed_job_id')}:
+        raise ValueError('Missing original connection failures')
     timed = tape.get('arrival_mode') == 'timed' or any(s and s[3] for s in slots)
     if tape.get('arrival_mode') == 'timed':
         log = tape['arrival_log']
@@ -266,13 +353,26 @@ def version(tape, by_turn, materials, blobs, images):
     for card, excerpt in zip(cards, receipts(rows), strict=True):
         card.clear()
         card.update(excerpt)
-    hits = []
+    hits, ordinal = [], 0
     for event, row, slot in zip(data['events'], rows, slots, strict=True):
         event['at'] = clock(row.get('business_time'))
+        if row.get('steps'):
+            event['steps'] = row['steps']
         if slot:
             index, count, merged, realtime = slot
+            ordinal += 1
+            event['ordinal'] = ordinal
+            if ordinal in recovered:
+                prior = recovered[ordinal]
+                if (prior['job'] != row.get('job_id') or prior['source_turn'] != row['source_turn']
+                        or prior['part_index'] != index):
+                    raise ValueError('Resumed attempt differs from original source event')
+                event['retry'] = dict(steps=prior['steps'],
+                                      failure=f'第 {ordinal} 条消息首次接待连接失败，未展示回复')
             if realtime != timed:
                 raise ValueError('Mixed chronological and sequential run')
+            if count > 1:
+                event['part'] = f'同组 {index}/{count}'
             if index > 1:
                 event.pop('turn')
             if merged:
@@ -336,7 +436,10 @@ def version(tape, by_turn, materials, blobs, images):
             gaps.append(f'{span}未进入本次回放')
         data['input_gap'] = f'客户消息已记录 {recorded}/{total} 条。' + '。'.join(gaps) + '。'
     data['inputs_complete'] = bool(tape.get('customer_tape_complete'))
-    data['failed'] = failure_count(rows, tape.get('tail') or {})
+    prior_jobs = [dict(job_id=x['old'], job_status='failed') for x in recovered.values()]
+    data['failed'] = failure_count(rows + prior_jobs, tape.get('tail') or {})
+    if recovered:
+        data['reconnected'] = len(recovered)
     if tape.get('pending') or tape.get('failure'):
         data['complete'] = False
     data.update(recorded_turns=n, timed=timed, interruptions=hits)
@@ -354,7 +457,7 @@ def collect(archive, stages, notes, work, runs, blobs):
     if not stages or len(set(stages)) != len(stages):
         raise ValueError('Specify separate, unique replay stages')
     for stage in stages:
-        if not re.fullmatch('ten19[a-z]', stage):
+        if not re.fullmatch('ten19[a-d]', stage):
             raise ValueError('Only ten-session development runs may be displayed')
         folder = runs/stage/'frozen'
         manifest = load(folder/'manifest.json')
@@ -373,7 +476,7 @@ def collect(archive, stages, notes, work, runs, blobs):
             if (tape['digest'] != manifest['digest'] or tape['model_spec'] != manifest['model_spec']
                     or tape['case'] != case or not attempt):
                 raise ValueError(f'Mismatched attempt: {stage} #{cid}')
-            info = version(tape, parts[cid], materials, blobs, images)
+            info = version(tape, parts[cid], materials, blobs, images, recoveries(tape, path))
             if info['recorded_turns']:
                 modes.add(info['timed'])
             info['note'] = redact(notes.get(stage, {}).get(str(cid), ''))
@@ -399,6 +502,11 @@ def page(data):
 #current[data-status=failed] h2::before{background:#ba4126}
 .log .pending{margin:5px auto;max-width:97%;background:#ffffffbd}
 .log .pending p{font-variant-numeric:tabular-nums;white-space:pre-line}
+.log .work{margin:6px auto;padding:4px 9px;background:#ffffff88;font-size:12px;color:#456259}
+.log .work p{font-variant-numeric:tabular-nums}
+.log .arrival{font-size:12px;color:#425f62;text-align:left;margin:7px 0 -3px 3px}
+.log .interrupted{scroll-margin-top:10px}
+.log .time+.time{display:block}
 #note .run button{color:#754813;background:#fff1df;border-radius:10px;margin-left:7px;padding:4px 8px}
 .human{color:#49557b;text-align:right;margin:9px 4px 0;font-size:12px}
 .gap-card{font-size:13px;color:#754813;background:#fff6eb;border:1px solid #eed4b4;
@@ -408,7 +516,8 @@ def page(data):
 @media(max-width:680px){
  #cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
  #cases button{padding:6px 5px;font-size:12px;gap:5px}
- #versions span{display:inline}#versions button{font-size:12px}
+ #versions button{font-size:12px;flex:1 1 0;min-width:0}
+ #versions span{display:none}
  #note .run{font-size:12px}
  .phone h2 small{font-size:10px}
 }
@@ -416,6 +525,26 @@ def page(data):
     changes = [
         ('</style>', style + '</style>'),
         ('顾问实测对照', '十段接待对照'),
+        ("for(const id of stages){", "for(const id of [...stages].reverse()){"),
+        ("if(row.guest)el(log,'div',row.guest,'bubble guest');", """
+  if(row.part)el(log,'div',row.part,'arrival');
+  if(row.guest){
+      const guest=el(log,'div',row.guest,'bubble guest');
+      if(row.ordinal)guest.dataset.guest=row.ordinal;
+  }
+  if(row.retry){
+    const block=el(log,'div',null,'problem failed-job prior-failure');
+    el(block,'b',row.retry.failure);
+    for(const step of row.retry.steps)el(block,'div',step);
+    el(log,'div','同一条客户消息重新接待 · 以下为接续记录','mark clock');
+  }"""),
+        ('按公开展示记录还原图文和回复，', '按演练展示记录还原图文和回复。折叠的处理过程仅供复核，工具查询成功不会计为对客展示。'),
+        ("if(row.timing_warning)", """if(row.steps?.length){
+    const d=el(log,'details',null,'work');
+    el(d,'summary','查看处理过程 · '+row.steps.length+' 步');
+    row.steps.forEach((step,i)=>el(d,'p',(i+1)+'　'+step));
+  }
+  if(row.timing_warning)"""),
         ('1.0 为线上历史公开消息，保留未标记失败的 AI 消息及客户原话。',
          '1.0 保留客户原话及未标记失败的公开回复。归档推断来自人工的回复另行标明，不能据此判断旧版模型表现。'),
         ('连续输入在 2.0 可能合并为同一轮。', '同一轮可能包含多条客户消息。两侧按原始消息时间定位，2.0 的轮耗时另列。'),
@@ -440,7 +569,10 @@ def page(data):
   }
   if(row.failure)el(log,'div',row.failure,'problem failed-job');"""),
         ("if(row.event)el(log,'div',row.event,'time')",
-         "if(row.event)el(log,'div',row.event,row.superseded?'interrupted':'time')"),
+         """if(row.event){
+    const notice=el(log,'div',row.event,row.superseded?'interrupted':'time');
+    if(row.superseded&&row.ordinal)notice.dataset.interrupt=row.ordinal;
+  }"""),
         ("else if(item.prices){", """else if(item.gap){
        const card=el(log,'div',null,'gap-card');el(card,'b','费用卡 · 未确定金额');card.append(item.gap);
     }else if(item.prices){"""),
@@ -453,9 +585,9 @@ def page(data):
  const run=el(note,'div',historyMode?'1.0 历史公开记录'+status:
    data.stages[stage]+'　已回放 '+ready+'/'+data.threads.length+' 段'+status,'run');
  if(!historyMode&&ver?.failed){
-   const state=ver.complete?'整段已回放':ver.inputs_complete?'客户输入已回放，跟进观察未完成':'回放未完成';
+   const state=ver.complete?(ver.reconnected?'整段已回放，含接续重试':'整段已回放'):ver.inputs_complete?'客户输入已回放，跟进观察未完成':'回放未完成';
    const box=el(note,'div',state+' · '+ver.failed+' 个任务失败','failed');
-   if(ver.events.some(e=>e.failure)){
+   if(ver.events.some(e=>e.failure||e.retry)){
      const b=el(box,'button','定位失败记录');let index=0;
      b.onclick=()=>{
        const log=$('current').querySelector('.log'),items=log.querySelectorAll('.failed-job');
@@ -467,8 +599,14 @@ def page(data):
  if(!historyMode&&ver?.interruptions?.length){
    const list=ver.interruptions;
    const next=el(run,'button','定位打断 · '+list.length+' 次');
-   const turns=[...new Set(list)]; let index=0;
-   next.onclick=()=>jump(turns[index++%turns.length]);
+   let index=0;
+   next.onclick=()=>{
+     const log=$('current').querySelector('.log'),i=index++%list.length;
+     jump(list[i]);
+     const item=log.querySelectorAll('[data-interrupt]')[i];
+     if(item)log.scrollTop+=item.getBoundingClientRect().top-log.getBoundingClientRect().top-log.clientHeight*.55;
+     next.textContent='定位打断 · '+(i+1)+'/'+list.length;
+   };
  }
  if(!historyMode&&ver?.note)"""),
     ]
@@ -483,9 +621,12 @@ def page(data):
 
 def build(archive, stages=None, notes=None, work=WORK, runs=HOME/'flash', blobs=BLOB_DIR):
     if stages is None:
-        stages = sorted(p.name for p in runs.glob('ten19[a-z]') if (p/'frozen/manifest.json').exists())
-    report = collect(archive, stages, notes or {}, work, runs, blobs)
-    path = work/'十段顾问实测对照.html'
+        stages = [f'ten19{k}' for k in 'abcd' if (runs/f'ten19{k}'/'frozen/manifest.json').is_file()]
+    stages = sorted(stages)
+    previous = load(work/'notes.json') if (work/'notes.json').exists() else {}
+    merged = {k: {**previous.get(k, {}), **(notes or {}).get(k, {})} for k in stages}
+    report = collect(archive, stages, merged, work, runs, blobs)
+    path = work/('十段顾问实测对照-' + stages[-1][-1].upper() + '.html')
     path.write_text(page(report), encoding='utf8')
     return path
 
@@ -494,6 +635,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--notes', type=Path)
-    parser.add_argument('--stages', nargs='+')
+    parser.add_argument('--stages', nargs='+', default=['ten19a','ten19b','ten19c','ten19d'])
     args = parser.parse_args()
     print(build(args.archive, args.stages, load(args.notes) if args.notes else None))

@@ -644,6 +644,13 @@ def service_evidence(name, arguments, result, trip, focus):
         elif arguments.get('field') in ('party_size','dates','travel_party','duration'):
             evidence['change_scope']='This saved one detail. Read the rest of the same guest message before deciding what helps. A group size is not a confirmed departure or room assignment.'
         field=arguments.get('field')
+        if field=='concerns' and not arguments.get('feedback'):
+            evidence['guest_reference']={
+                'event':arguments.get('source_id'),'words':arguments.get('quote'),
+                'authority':'The guest’s exact words establish only what they said. Your question '
+                            'does not make their response a booking choice. If they mention a past '
+                            'experience, treat it as a comparison point. Find out what to keep or change '
+                            'before proposing the same service. Only sourced details can describe it.'}
         if field in ('party_size','travel_party','decision_participants','budget'):
             if (progress.get('trigger')=='guest_message' and progress.get('inbound_event')
                     and arguments.get('source_id')==progress['inbound_event']):
@@ -653,8 +660,9 @@ def service_evidence(name, arguments, result, trip, focus):
                     'current_message':arguments['source_id'],
                     'answered_topic':field if field in previous_subjects else None,
                     'asked_by_me_before':list(asked),
-                    'next':'If that is all they said, a simple personal response is enough. '
-                           'For a question in the same message, focus on that instead.'}
+                    'next':'Read the rest of this reply. Answering my question alone can be brief. '
+                           'If they also want time to decide, consider what they will need to compare '
+                           'or share, using what we have already discussed. Respect their contact choice.'}
             evidence['confirmed_by_this_write']={
                 'recorded_field':field,'message':arguments.get('source_id'),
                 'scope':{
@@ -768,12 +776,16 @@ def calendar_options(view, service, focus, enabled, *, connection_review=False):
         result={'presentation':plain, 'confirmed_return':None, 'spare_days':None,
                 'first_day_of_service':None, 'endpoint_unverified':bool(service.get('open_connection')),
                 'scope':'Use this estimate for an arrival question. The journey does not establish '
-                        'the first touring day, a return, or any available time.'}
+                        'the first touring day, a return, or any available time. Choose the plain estimate '
+                        'or one offered clarification. No related_advice, promises or follow_up. '
+                        'Show a separate price card or photo section first if another question needs one.'}
         pair=service.get('arrival_to_check') if connection_review else None
         if pair:
             result['if_arrival_must_precede_departure']={
                 **pair, 'presentation':dict(plain, asked_for=['dates']),
-                'use':'Decide from these guest events if they are connecting legs. For a change of '
+                'use':'First check whether this departure needs that earlier arrival. If so, '
+                      'resolve their order before offering a return. earliest_only is the lower bound '
+                      'of a window, never an exact arrival. For a change of '
                       'departure that conflicts with an earlier arrival plan, this one action explains '
                       'the conflict, asks if the earlier leg is changing and gives the conditional '
                       'estimate. For arrival at the destination use the estimate alone.'}

@@ -1,0 +1,32 @@
+{
+  "offer_text": {
+    "share_materials": {
+      "zh_hant": "好呀～我可以把剛剛的行程跟圖片整理在一起，您之後看就不用一直往上翻了😊",
+      "zh_hans": "好呀，我可以把刚才的行程和图片整理在一起，您之后看就不用一直往上翻了。",
+      "en": "I can put the itinerary and photos together so you won’t have to scroll back through the chat."
+    },
+    "compare_for_family": {
+      "zh_hant": "我可以把兩條行程不一樣的地方整理在一起，您看起來會比較方便～",
+      "zh_hans": "我可以把两条行程的差别整理在一起，方便您对照。",
+      "en": "I can put the differences between the two trips side by side for you."
+    }
+  },
+  "questions": {
+    "walking_or_steps": {
+      "topic": "interests",
+      "text": {
+        "zh_hant": "想安排得輕鬆一點的話，您比較希望少走些路，還是盡量避開階梯呢？",
+        "zh_hans": "想安排得轻松一点的话，您比较希望少走些路，还是尽量避开台阶呢？",
+        "en": "Would shorter walks or fewer stairs make the trip more comfortable for you?"
+      }
+    },
+    "view_or_photos": {
+      "topic": "interests",
+      "text": {
+        "zh_hant": "您喜歡慢慢逛、看看風景，還是想多留點時間拍照呀？",
+        "zh_hans": "您喜欢慢慢逛、看看风景，还是想多留点时间拍照呀？",
+        "en": "Would you prefer a leisurely walk or more time to stop for photos?"
+      }
+    }
+  }
+}

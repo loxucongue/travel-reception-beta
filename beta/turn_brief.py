@@ -249,6 +249,17 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
                 'an independent answer via related_advice when permitted. For a separate reply or question, '
                 'display kind=quote with those IDs and language first, then consult_guest in this turn. '
                 'The missing fare confirms no work or booking.')
+        if name=='present' and 'calendar_source_id' in props:
+            # The outward estimate can share a message with separately sourced
+            # service facts. A free preface cannot inherit the estimate receipt.
+            props['calendar_source_id']['description']=(
+                'Copy calendar_record_id. Calendar replies never take related_advice. '
+                'For transit estimates choose the offered presentation alone or an offered asked_for. '
+                'No follow_up, local tour dates or return conclusion. For a separate product question '
+                'use one ids entry with approved reply_fields instead of asked_for.')
+            if 'related_advice' in props:
+                props['related_advice']['description'] += (
+                    ' Never with calendar_source_id or local_span. Travel estimates cover only the outbound leg.')
         # Apply after specialized fare projections so a gap cannot replace
         # the contact boundary on another writable part of the same reply.
         if desk and name=='present':
@@ -499,7 +510,10 @@ def compose_brief(prefix, example, methods, data, focus):
             task['contact'] = contact
         elif 'first_invitation' in contact and focus.get('contact_choices'):
             task['contact'] = {'available_if_useful':focus['contact_choices'],
-                'check':'Review earlier messages for an actual invitation. Offering help in this chat alone does not count.'}
+                'check':'Review prior invitations and wishes for space first. If they are weighing '
+                        'options and would benefit from saving the actual dates, costs or pictures, '
+                        'offer one useful thing and a convenient way to share it now. A reply to '
+                        'our question alone is not a signal to ask for contact.'}
         focus['turn_task'] = task
     # Administrative provenance stays in the original, immutable release.
     active = [{key:value for key,value in method.items() if key not in ('evidence','replaces')
