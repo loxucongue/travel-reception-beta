@@ -275,6 +275,17 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
                 'an independent answer via related_advice when permitted. For a separate reply or question, '
                 'display kind=quote with those IDs and language first, then consult_guest in this turn. '
                 'The missing fare confirms no work or booking.')
+        if desk and config['delivery_choices'].get('single_delivery'):
+            if 'verification' in props and name in ('consult_guest','present'):
+                fn['description'] += (' When undertaking a concrete check now, include verification with the guest source. '
+                                      'Only its receipt records pending work. An optional offer creates no task.')
+            if name=='update_trip':
+                fn['description'] += (' Keep distinct travel events from the same message. A holiday span alone '
+                                      'is not a range of possible departures. When a date becomes open, set its '
+                                      'topic undecided without date_choices. See travel_timing_review.')
+            if name=='quote':
+                fn['description'] += (' Use a departure window only for possible starts. A fare_choice is an optional '
+                                      'reference, not proof of availability or of a price already sent.')
         if (name=='present' and 'reply_fields' in props
                 and (config.get('delivery_choices') or {}).get('single_delivery')):
             from beta.source_reply import UNCONFIRMED_CHARGES
@@ -384,6 +395,10 @@ def decode_action(name, raw, offered, config=None, *, condition=None, condition_
         return 'present', {'kind':'introduction', **raw}, None
     if name == 'present' and isinstance(raw,dict) and raw.get('kind') == 'introduction':
         return name, None, _intro_error(raw)
+    if name=='consult_guest':
+        from beta.verification_delivery import choice_error
+        if error := choice_error(raw,fn):
+            return name,None,error
     return name, raw, None
 
 
@@ -474,8 +489,11 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
     if 'present' in names:
         system.append('Use show_introduction for an ordered package when available. Check the receipt. '
             'Use present(kind=reply) to deliver verified fields or an existing quote. Select the supported answers '
-            'together, leave numbers and conditions to the records. Use quote to calculate first. '
-            'If other topics need separate attention show the quote card and address what is missing. '
+            'together, leave numbers and conditions to the records. '
+            + ('Use a current fare_choice if relevant, or call quote. '
+               if config['delivery_choices'].get('single_delivery') and config['delivery_choices'].get('self_service')
+               else 'Use quote to calculate first. ')
+            + 'If other topics need separate attention show the quote card and address what is missing. '
             'For standalone consultation use consult_guest. '
             + ('Use show_detail for a single requested picture section. Only immediate help is staffed here. '
                'Offer what you can do in this chat. Channel consent cannot schedule external work or delivery. '

@@ -132,14 +132,26 @@ def test_an_earlier_open_menu_cannot_authorize_contact_after_revocation(env):
         assert not messages(db) and not records(db,'contact_invitation')
 
 
+def sourced_tour_start(db,executor):
+    guest=db.get(Record,'u')
+    words='Please start the local itinerary on 2027-04-02.'
+    guest.payload={**guest.payload,'content':words}
+    db.flush()
+    result=executor.execute('update_trip',dict(field='dates',topic='start',state='known',source_id='u',
+        quote=words,date_choices=dict(meaning='local_service',relation='alternatives',
+            alternatives=[dict(year=2027,month=4,day=2)])),'travel-date')
+    assert result['status']=='success'
+
+
 def test_quote_delivery_needs_an_explicit_current_source_and_commits_card_with_text(env):
     snap=trial()
-    raw=dict(customer_message='Here is the comparison. Which date works?',ids=['route'],
+    raw=dict(customer_message='Here is the comparison. Which date works?',ids=['route'],verification=None,
              display_language='en',quote_source_id='calc')
     args=wire(snap,raw)
     with frozen_business_time('2027-02-16T12:00:00+08:00'),env[0].begin() as db:
         e=agent(db,snap)
-        e.execute('quote',deepcopy(QUERY),'calc')
+        sourced_tour_start(db,e)
+        assert e.execute('quote',deepcopy(QUERY),'calc')['quote_record_id']=='calc'
         assert not records(db,'presentation')
         for i,bad in enumerate([dict(args,attached_quote='unavailable'),dict(args,ids=['r']),
                                   dict(args,invitation='line',contact_excerpt='Which date works?')]):
@@ -158,11 +170,12 @@ def test_quote_delivery_needs_an_explicit_current_source_and_commits_card_with_t
 
 def test_stale_quote_blocks_both_parts_and_never_suppresses_ordinary_advice(env):
     snap=trial()
-    raw=dict(customer_message='Let’s compare the options.',ids=['route'],display_language='en')
+    raw=dict(customer_message='Let’s compare the options.',ids=['route'],display_language='en',verification=None)
     with env[0].begin() as db:
         e=agent(db,snap)
         with frozen_business_time('2027-02-16T12:00:00+08:00'):
-            e.execute('quote',QUERY,'calc')
+            sourced_tour_start(db,e)
+            assert e.execute('quote',QUERY,'calc')['quote_record_id']=='calc'
         with frozen_business_time('2027-02-17T12:00:00+08:00'):
             args=wire(snap,dict(raw,quote_source_id='calc'))
             assert e.execute('present',args,'old')['reason']=='quote_context_changed'

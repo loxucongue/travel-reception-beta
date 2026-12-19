@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 from beta.db import Record
 from beta.domain import TripNeeds, TravelDateChoices
+from beta.timing_evidence import bind_quote_timing, date_update_review, timing_review
 
 
 def compare_date(value, candidate):

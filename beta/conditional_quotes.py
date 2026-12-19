@@ -20,6 +20,9 @@ def conditional_quotes(service, product_id, departure, party_size, children,
     probes = set()
     for price in prices.values():
         if price.party_min is None or price.party_max is None: continue
+        # Incomplete rows cannot nominate an executable type. They must
+        # neither mask a valid sibling rate nor fail a contextual lookup.
+        if price.group_type == 'unknown': continue
         if group_type is not None and price.group_type != group_type: continue
         lower=max(price.party_min, children or 0, bounds.get('min') or 1)
         upper=min(price.party_max, bounds.get('max') or price.party_max)

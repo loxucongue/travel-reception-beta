@@ -86,6 +86,22 @@ def validate_services(snapshot):
             seen.add(key)
 
 
+def label_key(label):
+    import unicodedata
+    return ''.join(unicodedata.normalize('NFKC',label).casefold().split())
+
+
+def entry_label_evidence(snapshot, session, source, excerpt):
+    """A public product caption is not independent evidence of headcount."""
+    scope=session.payload
+    lines={label_key(line) for line in source.payload['content'].splitlines() if line.strip()}
+    quote=label_key(excerpt)
+    return any(label_key(text) in lines and quote in label_key(text)
+               for item in snapshot['config'].get('entry_points',{}).values()
+               if item['mode']==scope['mode'] and item['market']==scope.get('market','')
+               for text in item['labels'])
+
+
 def with_entry(snapshot, mode, context):
     """Only prefetch on a fresh inbound decision. Never modify trip or method_entity_ids."""
     entries = snapshot['config'].get('entry_points', {})
@@ -105,9 +121,6 @@ def with_entry(snapshot, mode, context):
     statements = focus.get('customer_statements_newest_first', [])
     if not statements or statements[0].get('event_id')!=frame['inbound_event']:
         return context
-    def label_key(label):
-        import unicodedata
-        return ''.join(unicodedata.normalize('NFKC',label).casefold().split())
     group = set(frame.get('inbound_group', [frame['inbound_event']]))
     labels = {label_key(line) for item in statements if item['event_id'] in group
               for line in item['content'].splitlines() if line.strip()}

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from beta.catalog_actions import Commitment, Present
 from beta.config import digest
+from beta.verification_delivery import Verification
 
 
 class Wording(BaseModel):
@@ -198,6 +199,7 @@ class GuidedPresent(DeliveryPresent):
 
 class SinglePresent(GuidedPresent):
     """Private executor fields. Only a checked consultation can populate these."""
+    verification: Verification | None = Field(None, exclude_if=lambda value:value is None)
     contact_excerpt: str = Field('',max_length=600,exclude_if=lambda s:not s)
     reviewed_offer: str = Field('',max_length=64,exclude_if=lambda s:not s)
     attached_quote: str = Field('',max_length=200,exclude_if=lambda s:not s)
@@ -361,6 +363,9 @@ def visible_contracts(contracts, config, mode, runtime):
     if not delivery and not config.get('locale_resources'):
         return contracts
     from copy import deepcopy
+    from beta.verification_delivery import offer, schema as verification_schema
+    verification = (delivery and delivery.get('single_delivery') and delivery.get('self_service')
+                    and offer(runtime, {tool['function']['name'] for tool in contracts}))
     choices=contact_choices(config,mode,runtime,runtime.get('_invitation_permission')) if delivery else {}
     active=[]
     for spec in contracts:
@@ -406,6 +411,8 @@ def visible_contracts(contracts, config, mode, runtime):
                 props['invitation']['enum']=sorted(choices)
             else:
                 props.pop('invitation',None)
+            if verification and 'display_language' in props:
+                props['verification'] = verification_schema()
             # Separate standalone advice from verified fields. Both schemas
             # resolve to the same transactional executor.
             speech = deepcopy(spec)
@@ -424,11 +431,14 @@ def visible_contracts(contracts, config, mode, runtime):
                 'A future promise also needs commitment. For dates, prices and direct_answers '
                 'instead use present to deliver the verified wording itself.')
             schema = fn['parameters']
-            allowed = {'ids','display_language','customer_message','chinese_script','asked_for',
+            allowed = {'ids','display_language','customer_message','chinese_script','asked_for','verification',
                        'commitment','other_commitments','invitation','answer_to','remaining'}
             schema['properties'] = {k:v for k,v in schema['properties'].items() if k in allowed}
             schema['required'] = ['customer_message']
             schema['properties']['ids']['description'] = 'Only the route IDs actually discussed, if any.'
+            if 'verification' in schema['properties']:
+                from beta.verification_delivery import require_choice
+                require_choice(schema)
             active.append(speech)
             if config.get('locale_resources') and 'display_language' not in props:
                 continue

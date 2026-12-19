@@ -434,6 +434,15 @@ def _guest_closing(name, args, *, service_groups):
                                    (name == 'wait' and args.get('acknowledgement')))
 
 
+def _review_timing(db,session,trip,context,history):
+    from beta.timing_check import timing_review
+    focus=context['conversation_focus']
+    if pending := timing_review(db,session,trip,recent=history):
+        focus['travel_timing_review']=pending
+    else:
+        focus.pop('travel_timing_review',None)
+
+
 async def reception(sessions, job_id, provider_factory=Provider):
     started=time.monotonic(); first=None; first_effective=None; first_tool=None
     decision_start_id=None
@@ -453,6 +462,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         outreach_product=(job.payload.get('opportunity') or {}).get('product_id') if value_timer else None
         supplement=job.payload.get('trigger')=='advisor_supplement'
         can_wait=followup or supplement
+        delivery=config.get('delivery_choices') or {}
+        sales_evidence=delivery.get('single_delivery') and delivery.get('self_service') and not can_wait
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
         advisor_followup=permitted_followup(db,session,job)
         prompt_snapshot=snapshot
@@ -510,6 +521,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication', {})))
         # Unchanged for all tool batches within this turn. Never use a proposed
         # assistant date or today's earlier tool mutation as the prior plan.
+        if sales_evidence:
+            _review_timing(db,session,trip,runtime_context,history)
         dates_before=deepcopy(trip.payload.get('dates', {}))
         runtime_context.update(introduction_context(db,session.id,snapshot=prompt_snapshot))
         runtime_context.update(invitation_context(db,session.id))
@@ -910,6 +923,10 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                 if call['name']=='read_catalog' and choice:
                                     for action in choice['presentation_choice']['present_if_selected']:
                                         inspected_packages.add(action['ids'][0])
+                            if sales_evidence and call['name'] in ('read_catalog','update_trip') and i in parsed:
+                                from beta.prepared_fares import fare_choice
+                                service.update(fare_choice(db,session,snapshot,call['name'],parsed[i],result,
+                                                           runtime_context,job_id=job_id,call_id=trace_id))
                             if call['name']=='quote' and result.get('quote_kind')=='unpriced':
                                 from beta.presentation_context import manual_fare_option
                                 if config.get('consultation_closing'):
@@ -1007,6 +1024,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         job,session=current(db,job_id)
                         trip=db.get(Record,session.payload['trip_id'])
                         runtime_context.update(consultation_state(trip.payload,session.payload.get('communication',{})))
+                        if sales_evidence:
+                            _review_timing(db,session,trip,runtime_context,history)
                         runtime_context['_invitation_permission']=invitation_permission(db,session,config,job_id)
                         runtime_context['reference_plans']=[r.payload for r in db.scalars(select(Record).where(
                             Record.owner==session.id,Record.kind=='travel_plan').order_by(Record.created_at,Record.id))]

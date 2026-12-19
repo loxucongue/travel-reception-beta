@@ -179,6 +179,12 @@ class CatalogExecutor:
             if source:
                 validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
         args = contract.model_validate(validation).model_dump()
+        verification = args.pop('verification', None) if name == 'present' else None
+        if verification:
+            from beta.verification_delivery import verify_request
+            error = verify_request(db, session, self.snapshot, origin, args, verification)
+            if error:
+                return error
         if args.get('attached_quote') and (
                 len(args['ids'])!=1 or not args.get('display_language') or args.get('invitation')
                 or limited or (origin and origin.kind=='followup')):
@@ -258,6 +264,20 @@ class CatalogExecutor:
             trip=db.get(Record,session.payload['trip_id'])
             if not trip or trip.kind!='trip':raise ValueError('Missing trip')
             effective,party_context,error=bind_quote_party(trip,args)
+            if not error and delivery.get('single_delivery') and delivery.get('self_service'):
+                from beta.timing_check import bind_quote_timing
+                service_mode=trip.payload.get('service_mode',{})
+                if (effective['query_scope']=='current_trip' and service_mode.get('state')=='known'
+                        and service_mode.get('value') in ('shared','private','custom')):
+                    if effective.get('group_type') not in (None,service_mode['value']):
+                        error=dict(status='invalid_arguments',reason='quote_group_not_bound_to_customer',
+                                   retryable=True,state_changed=False,
+                                   correction='Use the saved service type or save a sourced change. '
+                                              'Use query_scope=reference for an alternative group type.')
+                    effective['group_type']=service_mode['value']
+                    party_context['bound_service_mode']=service_mode['value']
+                if not error:
+                    error=bind_quote_timing(db,session,trip,effective,party_context)
             if error:
                 result=error
             else:
@@ -311,6 +331,9 @@ class CatalogExecutor:
                 except MissingTranslation as exc:
                     result = language_gap(args['display_language'], exc.key)
             if name=='present' and result.get('status')=='success' and not result.get('already_presented'):
+                if verification:
+                    from beta.verification_delivery import attach_receipt
+                    result = attach_receipt(db, session, self.snapshot, args, verification, result)
                 record_reply(db,session,args,result.get('message_id') or result.get('presentation_id'),guided=guided)
                 if delivery.get('self_service') and result.get('message_id') and args.get('display_language'):
                     from beta.advisor_delivery import edition
@@ -339,6 +362,7 @@ class CatalogExecutor:
         return result
 
     def _write(self, name, args):
+        delivery=self.snapshot['config'].get('delivery_choices') or {}
         db, session = self.db, self.session
         # Most receipts, waits and sourced field corrections have no
         # product dependency. No service is cached across writes.
@@ -357,6 +381,15 @@ class CatalogExecutor:
             if source.payload.get('guest_image'):
                 raise ValueError('An unparsed attachment cannot establish a travel fact')
             if args['quote'] not in source.payload['content']: raise SourceExcerptMismatch(source)
+            if (delivery.get('single_delivery') and delivery.get('self_service')
+                    and args['field'] in ('party_size','composition') and args['state'] in ('known','inferred')):
+                from beta.reception_entry import entry_label_evidence
+                if entry_label_evidence(self.snapshot,session,source,args['quote']):
+                    return dict(status='insufficient_data',reason='party_evidence_is_entry_label',
+                                state_changed=False,retryable=True,
+                                correction='The cited text is a configured product label. Keep party size open '
+                                           'unless the guest separately states their own number. '
+                                           'Conditional fares remain available without guessing it.')
             grouped = args['field'] in GROUPED_TRIP_FIELDS
             value = args['date_choices'] if args.get('date_choices') is not None else args['value']
             if args.get('duration_details') is not None:
@@ -393,6 +426,12 @@ class CatalogExecutor:
                 collision = event_collision(args,old,value)
                 if collision:
                     return collision
+            review_dates = (args['field']=='dates' and delivery.get('single_delivery')
+                            and delivery.get('self_service'))
+            if review_dates:
+                from beta.timing_check import date_update_review
+                if issue := date_update_review(db,session,args,source,old,value):
+                    return issue
             evidence=[Evidence(source_id=source.id,source_kind='customer_event',quote=args['quote'])]
             if args.get('party_composition') is not None:
                 from beta.party_composition import merge_party
@@ -413,6 +452,10 @@ class CatalogExecutor:
             put(db,'need_change',{'trip_id':trip.id,'field':args['field'],'topic':args['topic'],'before':old,'after':claim},owner=session.id)
             trip.payload=updated; trip.revision+=1
             result={'status':'success','claim':claim}
+            if review_dates:
+                from beta.timing_check import timing_review
+                if pending := timing_review(db,session,trip):
+                    result['timing_review']=pending
             if args['field'] in ('dates','party_size','composition','selected_route','duration','service_mode') and (
                     old.get('value')!=value or old.get('state')!=claim['state']):
                 from beta.consultation import rows

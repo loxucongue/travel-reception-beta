@@ -5,7 +5,7 @@ from beta.config import digest
 from beta.db import Job, Record, put
 from beta.business_clock import business_date
 
-PRICE_NEEDS = ('party_size', 'composition', 'travel_party', 'dates', 'duration', 'selected_route')
+PRICE_NEEDS = ('party_size', 'composition', 'travel_party', 'dates', 'duration', 'selected_route', 'service_mode')
 
 
 def pricing_context(db, session):
@@ -53,9 +53,13 @@ def owned_calculation(db,session,snapshot,source_id):
     # Identity only. Availability, grants, revision, business date, changed
     # input and duplicate checks remain mandatory at presentation time.
     source=db.get(Record,source_id) if isinstance(source_id,str) and source_id else None
-    if (source and source.kind=='tool' and source.owner==session.id
+    if (source and source.kind in ('tool', 'prepared_quote') and source.owner==session.id
             and source.payload.get('name')=='quote' and source.payload.get('quote_binding')
             and source.payload.get('release_digest')==snapshot['digest']):
+        if source.kind == 'prepared_quote':
+            from beta.prepared_fares import valid_preparation
+            if not source.payload.get('offered_for_display') or not valid_preparation(db, session, snapshot, source):
+                return
         return source
 
 
@@ -103,6 +107,18 @@ def present_quote(db, session, snapshot, service, args, job_id=None):
                 'reason':'same_quote_already_shown',
                 'correction':'Nothing was shown. For an explicit price request copy redisplay_only_if_price_requested_again from quote with its repeat_source_id and repeat_reason, plus other requested reply_fields. Otherwise address the new point without quote_source_id or wait.'}
     query = deepcopy(payload['arguments'])
+    party=payload['result'].get('party_context',{})
+    if party.get('bound_service_mode'):
+        query['group_type']=party['bound_service_mode']
+    if timing := party.get('time_basis'):
+        # The requested window is audit data. Only retain effective fare
+        # dates on the displayed card and in later consultation summaries.
+        effective = payload['result']['effective_query']
+        for key in ('departure_window','departure'):
+            query.pop(key,None)
+            if effective.get(key):
+                query[key] = deepcopy(effective[key])
+        query['time_basis'] = deepcopy(timing)
     comparison = payload['result'].get('party_comparison')
     if comparison:
         # Future turns see the query index, not the whole price record. The
