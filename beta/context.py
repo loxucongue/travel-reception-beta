@@ -67,6 +67,9 @@ def visible_product_receipts(db, session):
         for card in cards or []:
             if card.get('id') and card.get('material_ids'):
                 products.setdefault(card['id'], {}).setdefault('images', set()).update(card['material_ids'])
+                source=(card.get('field_provenance') or {}).get('reason') or {}
+                if source.get('group_scene') and source.get('verified') and source.get('key'):
+                    products[card['id']].setdefault('service_groups',set()).add(source['key'])
     return {'release_id':release, 'products':products}
 
 

@@ -312,6 +312,10 @@ def manual_fare_option(result, config, payload, *, timed, invited):
     from beta.communication import invitation_block_reason
     if invitation_block_reason(payload,config):
         return None
+    if (config.get('delivery_choices') or {}).get('single_delivery'):
+        return {'tool':'consult_guest',
+                'scope':'Discuss an unconfirmed fare here. For a first contact request use invitation '
+                        'with the actual excerpt of your own question. No price or contact is confirmed.'}
     if config.get('delivery_choices'):
         return {'tool':'present','kind':'consultation',
                 'scope':'Offer to clarify a cost that matters. When a first channel request would help, '
@@ -400,6 +404,11 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                 choices=service_options(item,snapshot,mode)
                 if choices:
                     item['direct_answers']=choices
+            if (presentation_enabled and snapshot and snapshot['config'].get('service_groups')
+                    and not followup_scope and item.get('id')):
+                from beta.service_groups import menu
+                if groups := menu(snapshot,item['id'],mode,market):
+                    item['service_groups'] = {'tool':'show_detail', 'sections':groups}
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
                 item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
             if delivery.get('reviewed_photos_only'):

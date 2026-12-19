@@ -21,11 +21,16 @@ def comparable_input(body):
     lines = data['messages'][0]['content'].split('\n')
     mi, fi = lines.index(METHODS)+1, lines.index(FOCUS)+1
     focus = json.loads(lines[fi])
-    focus['turn_task'].pop('advisor_method', None)
+    decision = focus['turn_task'].pop('advisor_method', None)
     focus.get('service_practice', {}).pop('method', None)
     focus['turn_task'].get('contact', {}).pop('check', None)
     methods = json.loads(lines[mi])
-    contact = next(m for m in methods if m['name'] == 'contact')
+    contact = next((m for m in methods if m['name'] == 'contact'), None)
+    if contact is None:
+        if not isinstance(decision, str):
+            raise ValueError('Missing contact method at both locations')
+        contact = dict(name='contact', instructions=decision)
+        methods.append(contact)
     _, delimiter, rest = contact['instructions'].partition('Record actual channel choice')
     if not delimiter:
         raise ValueError('Operational instructions missing')

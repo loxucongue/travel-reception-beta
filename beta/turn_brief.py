@@ -156,7 +156,7 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
             topics = tag.get('items',{}).get('enum',[])
             if 'channel' in topics:
                 topics.remove('channel')
-                if not open_on_request:
+                if not open_on_request and not config['delivery_choices'].get('single_delivery'):
                     tag['description'] += (' A channel invitation supplies and records its own question. '
                                            'Give only the helpful offer in your text when using it.')
             if open_on_request:
@@ -198,6 +198,32 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
                 quick=short_menu(config,props,context.get('_continuity'),price_seen=priced)
                 if quick['function']['parameters']['properties']['choice']['enum']:
                     out.append(quick)
+            if name=='consult_guest' and config['delivery_choices'].get('single_delivery'):
+                # quick_reply keeps the channel ID and reviewed wording above.
+                # A personal invitation has a different owner: the advisor.
+                if 'invitation' in props:
+                    props['invitation']={
+                        'type':'object','additionalProperties':False,'required':['option','excerpt'],
+                        'properties':{
+                            'option':{'type':'string','enum':props['invitation']['enum']},
+                            'excerpt':{'type':'string','minLength':1,'maxLength':600,
+                                'description':'Copy the actual request once from customer_message, in its original language.'}},
+                        'description':'Only when asking for contact. This records your own question. Nothing is appended.'}
+                    props['customer_message']['description']=(
+                        'Entire visible message, exactly as written. If inviting, write the helpful offer and '
+                        'one request in this message, and mark that request with invitation.')
+                    fn['description']=(
+                        'Give personal advice or a service offer. For a contact request use invitation with '
+                        'your own wording. Alternatively quick_reply can render an approved service and question.'
+                        if 'quick_reply' in {t['function']['name'] for t in out} else
+                        'Give personal advice or a service offer. An invitation records your own question.')
+                if 'quote' in names and not context.get('human_control') and not condition:
+                    props['quote_source_id']={
+                        'type':'string','minLength':1,'maxLength':200,
+                        'description':'To show a newly calculated fare with your advice, pass its quote_record_id '
+                                      'with one matching route in ids and display_language. This attaches the '
+                                      'card now. Omit for private research or a quote already shown. No invitation together.'}
+                    fn['description']+=' A calculation alone displays nothing. To show it with this answer set quote_source_id.'
             fn['description'] = fn['description'].replace('Attach commitment to promised work in free advice.', '').replace(
                 'Record any future promise in commitment.', '').replace('A future promise also needs commitment.', '')
             if name=='present':
@@ -249,6 +275,13 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
                 'an independent answer via related_advice when permitted. For a separate reply or question, '
                 'display kind=quote with those IDs and language first, then consult_guest in this turn. '
                 'The missing fare confirms no work or booking.')
+        if (name=='present' and 'reply_fields' in props
+                and (config.get('delivery_choices') or {}).get('single_delivery')):
+            from beta.source_reply import UNCONFIRMED_CHARGES
+            fields = props['reply_fields']
+            fields['description'] = (fields.get('description', '') + ' Fields-only for uncertain charges (' +
+                ', '.join(UNCONFIRMED_CHARGES) + '): select together with documented coverage if applicable, '
+                'omitting related_advice and follow_up.').strip()
         if name=='present' and 'calendar_source_id' in props:
             # The outward estimate can share a message with separately sourced
             # service facts. A free preface cannot inherit the estimate receipt.
@@ -325,7 +358,11 @@ def decode_action(name, raw, offered, config=None, *, condition=None, condition_
         raw={k:v for k,v in raw.items() if k!='purpose'}
     if name == 'quick_reply':
         from beta.advisor_service import short_action
-        return short_action(raw,fn['parameters']['properties'],config or {})
+        action,args,error=short_action(raw,fn['parameters']['properties'],config or {})
+        if (not error and args.get('invitation') and
+                ((config or {}).get('delivery_choices') or {}).get('single_delivery')):
+            args['reviewed_offer']=raw['choice']
+        return action,args,error
     if name == 'show_detail':
         required={'product_id','section','display_language'}
         if (not isinstance(raw,dict) or set(raw)-{'more_questions','chinese_script'}!=required or
@@ -443,8 +480,10 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
             + ('Use show_detail for a single requested picture section. Only immediate help is staffed here. '
                'Offer what you can do in this chat. Channel consent cannot schedule external work or delivery. '
                if config['delivery_choices'].get('self_service') else 'Record real promises and questions with the answer. ')
-            + 'Only invitation requests contact once. '
-            'Receipt of customer contact and assignment are different actions.')
+            + ('For contact, consult_guest writes the complete message and invitation records its actual request. '
+               'With quick_reply the reviewed offer and channel choice produce the whole message. '
+               if config['delivery_choices'].get('single_delivery') else 'Only invitation requests contact once. ')
+            + 'Receipt of customer contact and assignment are different actions.')
     if 'search_catalog' in names:
         system.append('Find routes and knowledge by search_catalog. Inspect only relevant facts. '
                       'For unquoted or uncertain claims, help with what is known and preserve the gap.')
@@ -455,6 +494,31 @@ def guidance(snapshot, mode, market, mode_view, summaries, destinations, knowled
         system.append('For itinerary revisions or travel feasibility use load_skill(name="planning") '
                       'to open additional planning operations when needed.')
     return '\n'.join([*system, packed(directory)])
+
+
+def place_contact_method(active, focus):
+    task = focus.get('turn_task')
+    matched = [m for m in active if m.get('at_contact_decision')]
+    if not task or not matched:
+        return active
+    if len(matched) != 1:
+        raise ValueError("Ambiguous decision guidance")
+    owner = matched[0]
+    # Keep the factual stage and availability, never two versions of advice.
+    focus.get('service_practice', {}).pop('method', None)
+    contact = task.get('contact', {})
+    if 'available_if_useful' in contact and 'load_skill' not in contact['available_if_useful']:
+        contact.pop('check', None)
+    history = focus.get('current_guest', {}).get('contact', {}).get('recent_endings_as_history', [])
+    last = focus.get('progress', {}).get('advisor_side', {}).get('last_reply_position')
+    if history and last and history[0].get('position') == last:
+        # A question label may be missing in public history. Quote the actual
+        # prior words as data, without upgrading them to a receipt or a fact.
+        item = history[0]
+        task['previous_words_as_history_only'] = {
+            key:item[key] for key in ('position', 'last_words', 'partial') if key in item}
+    task['advisor_method'] = owner['instructions']
+    return [m for m in active if m is not owner]
 
 
 def compose_brief(prefix, example, methods, data, focus):
@@ -520,6 +584,9 @@ def compose_brief(prefix, example, methods, data, focus):
     # Administrative provenance stays in the original, immutable release.
     active = [{key:value for key,value in method.items() if key not in ('evidence','replaces')
                and value not in (None, [], {})} for method in methods]
+    # Only a resolved, permission-checked method may own this decision. Keep
+    # scoped tool reads and the initial decision on the same source text.
+    active = place_contact_method(active, focus)
     pieces = [prefix]
     if example:
         pieces += ['Illustrative contrast only. Do not transfer facts, consent or claims.', packed(example)]

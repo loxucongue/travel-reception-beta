@@ -93,6 +93,7 @@ class SalesPractice(BaseModel):
 
 
 class DeliveryChoices(BaseModel):
+    single_delivery: bool = Field(False, strict=True, exclude_if=lambda v:not v)
     practice: list[SalesPractice] = Field(default_factory=list,exclude_if=lambda v:not v)
     stay_locations: dict[str,Wording] = Field(default_factory=dict,exclude_if=lambda v:not v)
     short_replies: dict[str,ShortReply] = Field(default_factory=dict,exclude_if=lambda v:not v)
@@ -108,6 +109,8 @@ class DeliveryChoices(BaseModel):
 
     @model_validator(mode='after')
     def identifiers(self):
+        if self.single_delivery and not self.self_service:
+            raise ValueError('Single-owner delivery requires a guided self-service trial')
         if self.stay_locations and not self.self_service:
             raise ValueError('Reviewed maps belong to a self-service trial')
         if any(r.after_quote and r.topic for r in self.short_replies.values()):
@@ -191,6 +194,21 @@ class GuidedPresent(DeliveryPresent):
         if self.kind=='reply' and not self.calendar_source_id and not self.local_span:
             return (self.related_advice, self.follow_up)
         return super().commitment_texts()
+
+
+class SinglePresent(GuidedPresent):
+    """Private executor fields. Only a checked consultation can populate these."""
+    contact_excerpt: str = Field('',max_length=600,exclude_if=lambda s:not s)
+    reviewed_offer: str = Field('',max_length=64,exclude_if=lambda s:not s)
+    attached_quote: str = Field('',max_length=200,exclude_if=lambda s:not s)
+
+    @model_validator(mode='after')
+    def one_author(self):
+        if (self.contact_excerpt or self.reviewed_offer or self.attached_quote) and self.kind!='consultation':
+            raise ValueError('Only a consultation supports a contact excerpt or a linked quote')
+        if (self.contact_excerpt or self.reviewed_offer) and not self.invitation:
+            raise ValueError('Contact evidence must have a selected channel')
+        return self
 
 
 def edition(config, mode, args):
@@ -478,7 +496,19 @@ def execution_call(name, arguments, offered):
     if (not fn or not isinstance(arguments,dict)
             or not set(arguments) <= fn['parameters']['properties'].keys()):
         raise ValueError('Use consult_guest only for the available counselling fields')
-    return 'present', {'kind':'consultation',**arguments}
+    props=fn['parameters']['properties']
+    args={'kind':'consultation',**arguments}
+    if 'quote_source_id' in args:
+        args['attached_quote']=args.pop('quote_source_id')
+        if not isinstance(args['attached_quote'],str) or not args['attached_quote'].strip():
+            raise ValueError('Supply an actual quote_record_id to show a fare')
+    if 'invitation' in args and props['invitation']['type']=='object':
+        invite=args['invitation']
+        if (not isinstance(invite,dict) or set(invite)!={'option','excerpt'} or
+                invite['option'] not in props['invitation']['properties']['option']['enum']):
+            raise ValueError('Choose one available option and the actual request excerpt')
+        args.update(invitation=invite['option'],contact_excerpt=invite['excerpt'])
+    return 'present', args
 
 
 def contact_action(config, mode, args):
@@ -495,6 +525,15 @@ def contact_action(config, mode, args):
                 'correction':'Nothing shown. Offer help in customer_message. Only an explicit request '
                              'for contact details uses one of this mode’s contact_choices IDs.'}
     lang=edition(config,mode,args)
+    if config['delivery_choices'].get('single_delivery'):
+        choice={'option':key,'channel':item['name'],'locale':lang}
+        if args.get('reviewed_offer'):
+            choice.update(owner='reviewed',offer=args['reviewed_offer'],
+                          question=contact_question(item,lang,config))
+        else:
+            choice.update(owner='advisor',question=args.get('contact_excerpt'))
+        args['contact_choice']=choice
+        return None
     args['invitation']=contact_question(item,lang,config)
     if not args['invitation']:
         from beta.locale_resources import MissingTranslation

@@ -144,7 +144,8 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
         # without going through present. The authored answer remains untouched.
         from beta.advisor_delivery import contact_question
         from beta.locale_resources import available
-        channel=snapshot['config']['delivery_choices']['channels'].get((choice or {}).get('option'))
+        delivery=snapshot['config']['delivery_choices']
+        channel=delivery['channels'].get((choice or {}).get('option'))
         locale=(choice or {}).get('locale')
         language='zh' if locale in ('zh_hant','zh_hans') else locale
         product=(source_receipt or {}).get('product_id')
@@ -152,10 +153,34 @@ def present_invitation(db, session, snapshot, text, job_id, *, source_receipt=No
                 and channel['name']==choice.get('channel')
                 and available(snapshot['config'],language,session.payload['mode'],session.payload.get('market',''),
                               [product] if product else discussed_route_ids)
-                and (question:=contact_question(channel,locale,snapshot['config']))
-                and question==choice.get('question')):
+                and (question:=contact_question(channel,locale,snapshot['config']))):
             return {'status':'not_applicable','reason':'contact_question_unverified'}
-        text += '\n'+question
+        if delivery.get('single_delivery'):
+            error=first_invitation_error(db,session,snapshot['config'],job_id)
+            if error:
+                return error
+            # An advisor-authored question is evidence within the submitted message.
+            # Only a named, reviewed service offer can ask the renderer to add text.
+            if choice.get('owner')=='advisor':
+                excerpt=choice.get('question')
+                if (not isinstance(excerpt,str) or not excerpt.strip() or text.count(excerpt)!=1
+                        or choice.get('offer')):
+                    return dict(status='invalid_arguments',reason='invalid_contact_excerpt',
+                                displayed=False,state_changed=False,retryable=True,
+                                correction='Nothing shown. Write one complete request in customer_message. '
+                                           'Copy its one exact excerpt into invitation.excerpt, or omit the invitation.')
+            elif choice.get('owner')=='reviewed':
+                offer=delivery.get('short_replies',{}).get(choice.get('offer'))
+                if (not offer or offer.get('topic') or offer['text'].get(locale)!=text
+                        or choice.get('question')!=question or question in text):
+                    return dict(status='not_applicable',reason='unverified_contact_offer',displayed=False)
+                text += '\n'+question
+            else:
+                return dict(status='not_applicable',reason='contact_author_required',displayed=False)
+        else:
+            if question!=choice.get('question'):
+                return {'status':'not_applicable','reason':'contact_question_unverified'}
+            text += '\n'+question
     permission=invitation_permission(db,session,snapshot['config'],job_id)
     if permission:
         return {'status':'not_applicable','reason':permission['blocked'], **permission}

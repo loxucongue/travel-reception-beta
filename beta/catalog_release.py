@@ -9,6 +9,7 @@ from beta.providers import public_profile, require_authorized_model
 from beta.domain import Evidence
 from beta.advisor_dialogue import AdvisorExample
 from beta.advisor_delivery import DeliveryChoices
+from beta.service_groups import ServiceGroup
 from beta.locale_resources import Language, LanguagePack, check_locales, language_contracts
 from typing import Literal
 
@@ -34,9 +35,12 @@ class ScopedMethod(BaseModel):
     evidence: list[Evidence] = Field(min_length=1)
     status: Literal['candidate', 'approved', 'retired'] = 'candidate'
     replaces_skill: str | None = None
+    at_contact_decision: bool = Field(default=False, exclude_if=lambda value: not value)
 
     @model_validator(mode='after')
     def scoped(self):
+        if self.at_contact_decision and self.replaces_skill != "contact":
+            raise ValueError("Only a scoped contact replacement can guide the contact decision")
         if not self.entity_ids and not self.service_modes:
             raise ValueError('A scoped method needs an entity or service-mode scope')
         if self.replaces_skill and (self.entity_ids or len(self.service_modes)!=1):
@@ -102,6 +106,7 @@ class ReceptionConfiguration(BaseModel):
     connection_review: bool = Field(False,strict=True,exclude_if=lambda v:not v)
     party_comparison: bool = Field(False,strict=True,exclude_if=lambda v:not v)
     consultation_closing: bool = Field(False,strict=True,exclude_if=lambda v:not v)
+    service_groups: dict[str, ServiceGroup] = Field(default_factory=dict, exclude_if=lambda v:not v)
     delivery_choices: DeliveryChoices | None = Field(None,exclude_if=lambda v:v is None)
 
     @model_validator(mode='after')
@@ -214,6 +219,9 @@ def compile_catalog_release(configuration, catalog, *, trial=False):
     if cfg.get('delivery_choices'):
         from beta.advisor_delivery import check_options
         check_options(body)
+    if cfg.get('service_groups'):
+        from beta.service_groups import validate
+        validate(body)
     validate_services(body)
     check_locales(body)
     body=json.loads(json.dumps(body,ensure_ascii=False))

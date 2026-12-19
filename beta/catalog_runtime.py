@@ -216,6 +216,8 @@ def system_context(snapshot, mode, context):
         methods.append({'name':args['name'],'method_id':result.get('method_id',args['name']),'instructions':result['instructions'],
             'entity_ids':scope,
             'service_modes':result.get('service_modes',[]),
+            **({'at_contact_decision': True} if snapshot['config'].get('scoped_methods', {}).get(
+                result.get('method_id'), {}).get('at_contact_decision') else {}),
             'activation':('mode_configuration' if args['name'] in core_names else
                           'selected_tool_method' if args['name'] in activated_names else 'agent_selected')})
     methods.extend(product_method_context(snapshot, mode, context))
@@ -280,6 +282,9 @@ def model_input(snapshot, mode, runtime_context, *, resolved_methods=None):
         exchange_record(focus or {}, methods)
         advise(snapshot,mode,{**runtime_context,'_resolved_methods':{m['name'] for m in methods
             if m.get('instructions')}},data,focus)
+        if snapshot['config'].get('service_groups'):
+            from beta.service_groups import advise_groups
+            advise_groups(snapshot,mode,runtime_context,data,focus)
     if turn_brief.guided(snapshot['config']):
         if resolved_methods is not None:
             resolved_methods.update(m['name'] for m in methods if m.get('instructions'))
@@ -416,6 +421,17 @@ async def prepare_input(sessions, job_id, snapshot, mode, runtime_context):
     with sessions() as db:
         current(db, job_id)
     return (*result, active)
+
+
+def _guest_closing(name, args, *, service_groups):
+    if not isinstance(args, dict):
+        return False
+    if name == 'present':
+        return args.get('kind') in ('consultation', 'reply', 'contact_receipt', 'work_status')
+    # A silent transfer or wait remains available. Never split an acknowledgment
+    # or a transfer message from its underlying action.
+    return service_groups and bool((name == 'handoff' and args.get('customer_message')) or
+                                   (name == 'wait' and args.get('acknowledgement')))
 
 
 async def reception(sessions, job_id, provider_factory=Provider):
@@ -690,10 +706,16 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     {'id':c['id'],'type':'function','function':{'name':c['name'],'arguments':c['arguments']}} for c in calls]})
                 parsed={}; prepared=dict(prefetched)
                 display_failure = None
+                guard_groups = guided and bool(config.get('service_groups'))
+                # Decode normalizes show_detail to present. Keep the wire index
+                # even when malformed JSON or a deferred call leaves no args.
+                details = {i for i,c in enumerate(calls) if c['name']=='show_detail'} if guard_groups else set()
                 priced_in_batch = False
                 for index,call in enumerate(calls):
                     try:
                         raw = json.loads(call['arguments'])
+                        if guard_groups and call['name']=='present' and isinstance(raw,dict) and raw.get('detail_key'):
+                            details.add(index)
                         if guided:
                             name,raw,error = turn_brief.decode_action(call['name'],raw,offered,config,
                                 condition=continuity['open_condition'] if pending_condition else None,
@@ -730,9 +752,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             job,session=current(db,job_id)
                             # A dependent closing statement must see a failed display
                             # before it can be composed. It cannot be sent speculatively.
-                            if (guided and display_failure and i in parsed and call['name']=='present'
-                                    and isinstance(parsed[i],dict)
-                                    and parsed[i].get('kind') in ('consultation','reply','contact_receipt','work_status')):
+                            if guided and display_failure and _guest_closing(
+                                    call['name'], parsed.get(i), service_groups=guard_groups):
                                 prepared[i] = dict(status='not_applicable',reason='review_failed_display',
                                                    state_changed=False,correction=display_failure['next'])
                                 parsed.pop(i)
@@ -762,10 +783,19 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     'arguments':parsed.get(i,call['arguments']),
                                     'result':result,'release_digest':snapshot['digest']},
                                     owner=session.id,id=trace_id)
-                            if guided and (turn_brief.is_intro(call['name'],parsed.get(i))
-                                           or result.get('reason')=='use_introduction_fields'):
-                                display_receipt=turn_brief.recovery(result)
-                                display_failure=(display_receipt if display_receipt['display']=='not_shown' else None)
+                            is_intro = guided and (turn_brief.is_intro(call['name'],parsed.get(i))
+                                                   or result.get('reason')=='use_introduction_fields')
+                            if is_intro or i in details:
+                                # A different successful display in this batch cannot
+                                # fix a prewritten closing. The next decision sees every
+                                # receipt. Detail cards never replace last_introduction.
+                                receipt = turn_brief.recovery(result)
+                                if is_intro:
+                                    display_receipt = receipt
+                                if receipt['display']=='not_shown':
+                                    display_failure = receipt
+                                elif not guard_groups:
+                                    display_failure = None
                             if pending_condition and result.get('reason')=='reviewed_fields_only':
                                 # Preserve the choice of a sourced reply after
                                 # a composition error. This expires at turn end.

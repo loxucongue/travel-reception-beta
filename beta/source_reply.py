@@ -198,13 +198,21 @@ def repeated_scheduled_fields(db, session, job_id, receipt):
     return seen
 
 
+# Each of these fields renders a qualification, never a determined charge.
+# Keep the same list for the wire contract and the executor.
+UNCONFIRMED_CHARGES = ('tip', 'room_supplement')
+
+
 def present_reply(db, session, snapshot, service, args, job_id):
     # A verified condition and a free preface can contradict each other.
     # Reject the entire combination before a quote, task or message is committed.
-    answers = (snapshot['config'].get('delivery_choices') or {}).get('answers', {})
-    if (args.get('related_advice') or args.get('follow_up')) and any(
-            answers.get(key[7:], {}).get('fields_only')
-            for key in args.get('reply_fields', ()) if key.startswith('answer.')):
+    delivery = snapshot['config'].get('delivery_choices') or {}
+    answers = delivery.get('answers', {})
+    fields = args.get('reply_fields', ())
+    restricted = any(answers.get(key[7:], {}).get('fields_only')
+                     for key in fields if key.startswith('answer.'))
+    unconfirmed = delivery.get('single_delivery') and any(k in UNCONFIRMED_CHARGES for k in fields)
+    if (args.get('related_advice') or args.get('follow_up')) and (restricted or unconfirmed):
         return dict(status='not_applicable', reason='reviewed_fields_only',
                     retryable=True, state_changed=False, displayed=False,
                     correction='Nothing sent. Combine approved reply_fields, including a clarification if needed, '
@@ -315,7 +323,7 @@ def present_reply(db, session, snapshot, service, args, job_id):
             lines.append(message(pack,key,text=fact['value']) if pack else
                          coverage_line(key,fact,args['display_language'],hans))
             continue
-        if key in ('room_supplement','tip'):
+        if key in UNCONFIRMED_CHARGES:
             applicable = [t['id'] for t in terms if t['kind']==key]
             if key=='tip' and applicable:
                 return {'status':'not_applicable','reason':'specific_terms_available',

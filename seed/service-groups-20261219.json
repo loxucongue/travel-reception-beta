@@ -1,0 +1,225 @@
+{
+  "service_private_trip": {
+    "product_id": "au-cn-a10",
+    "mode": "sales",
+    "markets": [
+      "",
+      "tw"
+    ],
+    "scene": "已明确想自己包团，介绍包团怎么安排，优先于拼团整套介绍。仅报人数、询价或比较不适用。若已有具体条件需继续答疑，先展示这组再答。",
+    "source": "China2Go 1.0 handbook 20261217 /routes/tibet_overview_10d/large_party/introduction_sequence with /groups/private_highlight, private_guests, private_advantage. Re-authored against the linked facts and media. No provenance for customer portraits or scouting claims.",
+    "passages": [
+      {
+        "material_id": "m-91859d5a08d19044569ae743",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-group_terms"
+        ],
+        "text": {
+          "zh_hant": "這是羊湖～你們自己一團的話，可以先拿這條10天的路線來討論，從林芝進、經過拉薩跟羊湖，再往珠峰去。",
+          "zh_hans": "这是羊湖～你们自己一团的话，可以先拿这条10天的路线来讨论，从林芝进、经过拉萨和羊湖，再往珠峰去。"
+        }
+      },
+      {
+        "material_id": "m-7f460bc2fa984478dcd30e16",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-travel_pace"
+        ],
+        "text": {
+          "zh_hant": "像布達拉宮這天，原本還會去大昭寺、逛八廓街。要是你們想在老街多逛一會兒，就可以先把這段挑出來，看時間怎麼調。",
+          "zh_hans": "像布达拉宫这天，原本还会去大昭寺、逛八廓街。要是你们想在老街多逛一会儿，就可以先把这段挑出来，看时间怎么调。"
+        }
+      },
+      {
+        "material_id": "m-550f0d06696a9b1289569d3b",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-travel_pace"
+        ],
+        "text": {
+          "zh_hant": "這張是客房參考照。原本拉薩就安排連住三晚，如果想換住宿，或在哪裡多留一點時間，包團都可以再一起討論。實際飯店要看日期喔～",
+          "zh_hans": "这张是客房参考照。原本拉萨就安排连住三晚，如果想换住宿，或在哪里多留一点时间，包团都可以再一起讨论。实际酒店要看日期。"
+        }
+      },
+      {
+        "material_id": "",
+        "fact_ids": [
+          "au-cn-a10-clean-group_terms"
+        ],
+        "text": {
+          "zh_hant": "4位起就可以問自己一團、挑想出發的日子了。能不能安排、每位多少錢，還得看實際日期和人數。",
+          "zh_hans": "4位起就可以问自己一团、挑想出发的日子了。能不能安排、每位多少钱，还得看实际日期和人数。"
+        }
+      }
+    ],
+    "basis": "79f54412333d1aa6cfdc0a9856eaa846cb90478e775e37e40720954c2d8059dc"
+  },
+  "service_private_trip_au": {
+    "product_id": "au-cn-a10",
+    "mode": "au_chinese",
+    "markets": [
+      ""
+    ],
+    "scene": "已明确想自己包团，介绍包团怎么安排，优先于拼团整套介绍。仅报人数、询价或比较不适用。若已有具体条件需继续答疑，先展示这组再答。",
+    "source": "China2Go 1.0 handbook 20261217 /routes/tibet_overview_10d/large_party/introduction_sequence with /groups/private_highlight, private_guests, private_advantage. Re-authored against the linked facts and media. No provenance for customer portraits or scouting claims.",
+    "passages": [
+      {
+        "material_id": "m-cf2574ba202e12b45fdce026",
+        "fact_ids": [
+          "au-cn-a10-f4"
+        ],
+        "text": {
+          "zh_hans": "这张是10天的路线图，先给你们一起选地方用～"
+        }
+      },
+      {
+        "material_id": "m-91859d5a08d19044569ae743",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-group_terms"
+        ],
+        "text": {
+          "zh_hans": "这是羊湖～你们自己一团的话，可以先拿这条10天的路线来讨论，从林芝进、经过拉萨和羊湖，再往珠峰去。"
+        }
+      },
+      {
+        "material_id": "m-7f460bc2fa984478dcd30e16",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-travel_pace"
+        ],
+        "text": {
+          "zh_hans": "像布达拉宫这天，原本还会去大昭寺、逛八廓街。要是你们想在老街多逛一会儿，就可以先把这段挑出来，看时间怎么调。"
+        }
+      },
+      {
+        "material_id": "m-550f0d06696a9b1289569d3b",
+        "fact_ids": [
+          "au-cn-a10-f4",
+          "au-cn-a10-clean-travel_pace"
+        ],
+        "text": {
+          "zh_hans": "这张是客房参考照。原本拉萨就安排连住三晚，如果想换住宿，或在哪里多留一点时间，包团都可以再一起讨论。实际酒店要看日期。"
+        }
+      },
+      {
+        "material_id": "",
+        "fact_ids": [
+          "au-cn-a10-clean-group_terms"
+        ],
+        "text": {
+          "zh_hans": "4位起就可以问自己一团、挑想出发的日子了。能不能安排、每位多少钱，还得看实际日期和人数。"
+        }
+      }
+    ],
+    "basis": "4eb65fc99083c41f66ba55bbc283c9854b946435c26a02bcd73c99f23e5d67f0"
+  },
+  "service_share_pace": {
+    "product_id": "au-cn-p11",
+    "mode": "sales",
+    "markets": [
+      "",
+      "tw"
+    ],
+    "scene": "客人明确想在这里拿一份精简行程与同行人讨论节奏时使用。仅提到朋友或还在考虑，不代表要看图。",
+    "source": "China2Go 1.0 handbook 20261217 /routes/peach_11d_2027. Adaptation for deciding together, based solely on current product facts.",
+    "passages": [
+      {
+        "material_id": "m-575a1ebed8d2b1873a2861e4",
+        "fact_ids": [
+          "au-cn-p11-f4"
+        ],
+        "text": {
+          "zh_hant": "前幾天先在林芝、波密賞桃花，到了拉薩，第4到第6晚連住三晚，不用天天換飯店。",
+          "zh_hans": "前几天先在林芝、波密赏桃花，到了拉萨，第4到第6晚连住三晚，不用天天换酒店。"
+        }
+      },
+      {
+        "material_id": "m-647c1d2962263336c00ad477",
+        "fact_ids": [
+          "au-cn-p11-f4"
+        ],
+        "text": {
+          "zh_hant": "這是絨布旅館以前的雙床房照片，給你們參考～第8晚安排住絨布，前後兩晚都在日喀則。你們可以一起看看，這一段來回的安排能不能接受。",
+          "zh_hans": "这是绒布旅馆以前的双床房照片，给你们参考～第8晚安排住绒布，前后两晚都在日喀则。你们可以一起看看，这一段来回的安排能不能接受。"
+        }
+      }
+    ],
+    "basis": "8b919c47c0afc29d828cacdf00f78250e260f41ebbe65a9e00700504efc95069"
+  },
+  "service_share_pace_au": {
+    "product_id": "au-cn-p11",
+    "mode": "au_chinese",
+    "markets": [
+      ""
+    ],
+    "scene": "客人明确想在这里拿一份精简行程与同行人讨论节奏时使用。仅提到朋友或还在考虑，不代表要看图。",
+    "source": "China2Go 1.0 handbook 20261217 /routes/peach_11d_2027. Adaptation for deciding together, based solely on current product facts.",
+    "passages": [
+      {
+        "material_id": "m-575a1ebed8d2b1873a2861e4",
+        "fact_ids": [
+          "au-cn-p11-f4"
+        ],
+        "text": {
+          "zh_hans": "前几天先在林芝、波密赏桃花，到了拉萨，第4到第6晚连住三晚，不用天天换酒店。"
+        }
+      },
+      {
+        "material_id": "m-647c1d2962263336c00ad477",
+        "fact_ids": [
+          "au-cn-p11-f4"
+        ],
+        "text": {
+          "zh_hans": "这是绒布旅馆以前的双床房照片，给你们参考～第8晚安排住绒布，前后两晚都在日喀则。你们可以一起看看，这一段来回的安排能不能接受。"
+        }
+      }
+    ],
+    "basis": "7b8f7a4c8f525a459dcc7aecf566309bb3153ad22ee4042268c6f8fa6fa30a85"
+  },
+  "service_return_rail": {
+    "product_id": "au-cn-p9",
+    "mode": "sales",
+    "markets": [
+      "",
+      "tw"
+    ],
+    "scene": "需要说明本产品行程内的火车段和返程顺序时使用。外地到林芝的交通另核，问外地交通本身不需要发图。",
+    "source": "Current nine-day itinerary and linked lake photo. Transfer the 1.0 habit of separating entry transport from included route days.",
+    "passages": [
+      {
+        "material_id": "m-91859d5a08d19044569ae743",
+        "fact_ids": [
+          "au-cn-p9-f4"
+        ],
+        "text": {
+          "zh_hant": "這是羊湖～第7天看過羊湖跟卡若拉冰川，當晚住日喀則。第8天再搭拉日鐵路回拉薩，第9天從拉薩送機或送火車。",
+          "zh_hans": "这是羊湖～第7天看过羊湖和卡若拉冰川，当晚住日喀则。第8天再搭拉日铁路回拉萨，第9天从拉萨送机或送火车。"
+        }
+      }
+    ],
+    "basis": "a69c6fa5e8b46d65c7f04c1d354c7917a46e71aeef6b248b9273ffae7d8821e9"
+  },
+  "service_return_rail_au": {
+    "product_id": "au-cn-p9",
+    "mode": "au_chinese",
+    "markets": [
+      ""
+    ],
+    "scene": "需要说明本产品行程内的火车段和返程顺序时使用。外地到林芝的交通另核，问外地交通本身不需要发图。",
+    "source": "Current nine-day itinerary and linked lake photo. Transfer the 1.0 habit of separating entry transport from included route days.",
+    "passages": [
+      {
+        "material_id": "m-91859d5a08d19044569ae743",
+        "fact_ids": [
+          "au-cn-p9-f4"
+        ],
+        "text": {
+          "zh_hans": "这是羊湖～第7天看过羊湖和卡若拉冰川，当晚住日喀则。第8天再搭拉日铁路回拉萨，第9天从拉萨送机或送火车。"
+        }
+      }
+    ],
+    "basis": "ec08e79db01bbcf3ef5de40275f536e0e8f9dee280bc825e65aac4e88564478d"
+  }
+}

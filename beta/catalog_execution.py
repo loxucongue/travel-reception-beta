@@ -157,8 +157,10 @@ class CatalogExecutor:
             from beta.catalog_actions import ConnectionUpdate
             contract=ConnectionUpdate
         if name=='present' and self.snapshot['config'].get('delivery_choices'):
-            from beta.advisor_delivery import DeliveryPresent, GuidedPresent
+            from beta.advisor_delivery import DeliveryPresent, GuidedPresent, SinglePresent
             contract=GuidedPresent if guided else DeliveryPresent
+            if delivery.get('single_delivery'):
+                contract=SinglePresent
             if (guided and isinstance(arguments,dict) and arguments.get('kind')=='introduction'
                     and (arguments.get('follow_up') or arguments.get('asked_for'))):
                 return {'status':'invalid_arguments','reason':'introduction_requires_separate_reply',
@@ -177,12 +179,20 @@ class CatalogExecutor:
             if source:
                 validation={**arguments,'ids':[source.payload['arguments']['product_id']]}
         args = contract.model_validate(validation).model_dump()
+        if args.get('attached_quote') and (
+                len(args['ids'])!=1 or not args.get('display_language') or args.get('invitation')
+                or limited or (origin and origin.kind=='followup')):
+            return dict(status='not_applicable',reason='separate_quote_delivery',displayed=False,
+                        state_changed=False,retryable=True,
+                        correction='Nothing shown. Use a current fare for one matching route in ids and a display_language. '
+                                   'A quote card cannot share a consultation with an invitation or a timed follow-up.')
         if (delivery.get('self_service') and origin and origin.kind=='followup'
                 and origin.payload.get('purpose')=='contact_invitation' and name not in ('wait','load_skill')):
             from beta.advisor_delivery import edition
             lang=edition(self.snapshot['config'],session.payload['mode'],args)
             offers=[x['text'].get(lang) for x in delivery.get('short_replies',{}).values() if x.get('after_quote')]
             if not (name=='present' and args.get('kind')=='consultation' and args.get('invitation')
+                    and (not delivery.get('single_delivery') or args.get('reviewed_offer'))
                     and args.get('customer_message') in offers and not args.get('follow_up')):
                 return dict(status='not_applicable',reason='choose_reviewed_offer_or_wait',displayed=False)
         if name=='present' and origin and delivery.get('reviewed_service_actions'):
@@ -274,6 +284,10 @@ class CatalogExecutor:
                                 any(line.get('promise_here') for line in lines)):
                     return {'status':'not_applicable','reason':'advisor_followup_permission_only'}
                 if guided and name=='present' and args.get('invitation') and 'channel' in (args.get('asked_for') or []):
+                    if delivery.get('single_delivery'):
+                        return dict(status='not_applicable',reason='duplicate_contact_question',
+                                    state_changed=False,retryable=True,displayed=False,
+                                    correction='The invitation already tags the contact question. Omit channel from asked_for.')
                     return {'status':'not_applicable','reason':'duplicate_contact_question',
                             'state_changed':False,'retryable':True,
                             'correction':'Nothing shown. Choose one action. For an invitation, supply the offer only '
@@ -535,11 +549,27 @@ class CatalogExecutor:
                         text+='\n'+args['invitation']
                     return present_invitation(db,session,self.snapshot,text,self.origin_job_id,
                                               discussed_route_ids=ids,choice=args.get('contact_choice'))
+                receipt={}
+                if args.get('attached_quote'):
+                    from beta.quote_presentation import present_quote
+                    card=present_quote(db,session,self.snapshot,service(),{
+                        'quote_source_id':args['attached_quote'],'ids':ids,'display_language':lang,
+                    },self.origin_job_id)
+                    if card.get('status')!='success' or card.get('already_presented'):
+                        return dict(status='not_applicable',reason=card.get('reason','quote_already_shown'),
+                                    state_changed=False,displayed=False,retryable=True,
+                                    correction=card.get('correction') or
+                                    'No new display or reply. Use the earlier card and answer without attaching it again.')
+                    receipt={'quote_source_id':card['quote_source_id'],'presentation_id':card['presentation_id'],
+                             'product_id':card['product_id'],'source_revision':session.revision,
+                             'release_digest':self.snapshot['digest'],'display_language':lang}
                 reply=put(db,'message',{'role':'assistant','content':args['customer_message'],'job_id':self.origin_job_id,
                     'release_id':session.payload['release_id'],'model':self.snapshot['config']['provider'],
                     'completion_scope':'ordinary','action':'consultation',
+                    **({'source_receipt':receipt} if receipt else {}),
                     **({'discussed_route_ids':ids} if ids else {})},owner=session.id)
-                return {'status':'success','message_id':reply.id,'turn_complete':True,'delivery_confirmed':False}
+                return {'status':'success','message_id':reply.id,'turn_complete':True,'delivery_confirmed':False,
+                        **receipt}
             if args['kind']=='contact_invitation':
                 from beta.communication import present_invitation
                 return present_invitation(db,session,self.snapshot,args['customer_message'],self.origin_job_id)
@@ -565,17 +595,42 @@ class CatalogExecutor:
                 from beta.scoped_rules import permission_denied
                 if permission_denied(self.snapshot,'read_catalog',args['ids'],session.payload['mode']):
                     return dict(status='not_applicable',reason='tool_permission_denied')
-                result=show(service(),args['ids'][0],lang,section,self.snapshot['config']['delivery_choices'].get('sections'))
+                if group := self.snapshot['config'].get('service_groups',{}).get(section):
+                    from beta.service_groups import show as show_group
+                    task = db.get(Job,self.origin_job_id) if self.origin_job_id else None
+                    if task and task.kind=='followup':
+                        return dict(status='not_applicable',reason='guest_request_only',displayed=False)
+                    mode = session.payload['mode']
+                    market = session.payload.get('market','')
+                    profile = self.snapshot['config']['modes'][mode]
+                    style = profile.get('markets',{}).get(market,{})
+                    spelling = requested_script or style.get('chinese_script') or profile.get('chinese_script')
+                    result=show_group(service(),args['ids'][0],lang,section,group,market,spelling)
+                else:
+                    result=show(service(),args['ids'][0],lang,section,self.snapshot['config']['delivery_choices'].get('sections'))
                 if result.get('status')=='success':
                     if requested_script:
                         # A preference cannot change the approved source text, media or dedup key.
                         result['requested_script']=requested_script
                         result['copy_form']='original_reviewed'
                     for prev in db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)):
-                        if (prev.payload.get('release_id')==session.payload['release_id']
-                                and prev.payload.get('source_revision')==session.revision
-                                and prev.payload.get('detail')==result['detail']):
-                            return dict(status='success',already_presented=True,kind='recommendation',cards=[])
+                        if (prev.payload.get('release_id')!=session.payload['release_id']
+                                or prev.payload.get('source_revision')!=session.revision):
+                            continue
+                        prior=prev.payload.get('detail') or {}
+                        if group:
+                            # Translations share the same approved passages and photos.
+                            if (prior.get('key')!=section or prior.get('version')!=group['basis']
+                                    or not any(c.get('id')==group['product_id'] for c in prev.payload.get('cards') or [])):
+                                continue
+                            if prior.get('locale')!=result['detail']['locale']:
+                                return dict(status='not_applicable',reason='group_already_presented_this_turn',
+                                            already_presented=True,kind='recommendation',cards=[],displayed=False,
+                                            previous_locale=prior.get('locale'),
+                                            correction='No new display or translation. Continue without repeating this group.')
+                        elif prior!=result['detail']:
+                            continue
+                        return dict(status='success',already_presented=True,kind='recommendation',cards=[])
             else:
                 result=service().present(**args)
             result={**result,'source_as_of':service().today.isoformat()}
