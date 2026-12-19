@@ -212,6 +212,15 @@ def additional_pictures(snapshot, item, context, mode):
     # The public read already checked usage permission. Exclude duplicates by hash too.
     blobs = {m['id']:m['sha256'] for m in snapshot.get('catalog',{}).get('materials', [])}
     seen = {blobs[mid] for mid in omit if mid in blobs}
+    choices=snapshot.get('config',{}).get('delivery_choices') or {}
+    if choices.get('reviewed_photos_only'):
+        extra=[{'section':key,'languages':list(row['text'])}
+               for key,row in choices.get('sections',{}).items()
+               if rid==row['product_id'] and mode in row['modes']
+               and all(blobs.get(mid) and blobs[mid] not in seen for mid in row['material_ids'])]
+        if extra:
+            return {'options':extra,'scope':'Optional new sections via show_detail. Use one only for a real need, or wait.'}
+        return
     options = []
     for pic in item.get('material_references', []):
         mid=pic['id']
@@ -510,7 +519,7 @@ def introduction_choice(name, arguments, result, context, tools, inspected=()):
         'present_if_selected':options,
         'scope':'A lookup or calculated fare is not a display. No complete introduction receipt in this window. '
                 'For a newly selected tour, present the ordered pictures first, then answer remaining questions. '
-                'A party size can accompany a selection. For one picture, use single_image_option and its correct translation. For price-only, comparison or a detail, just answer it.'}}
+                'A party size can accompany a selection. For one picture, use a listed picture option in its supported language. For price-only, comparison or a detail, just answer it.'}}
 
 
 def days_from_consultation(dates):
@@ -1393,6 +1402,14 @@ def conversation_focus(history, *, max_chars=10000, timed=False):
     current=progress(history,timed)
     if statements and not timed and history[-1].payload.get('role')=='user' and statements[0]['event_id']==history[-1].id:
         current['inbound_event']=statements[0]['event_id']
+        from datetime import datetime
+        if len(statements)>1:
+            try:
+                latest,prior=(datetime.fromisoformat(s['occurred_at']) for s in statements[:2])
+                if latest.tzinfo and prior.tzinfo and latest>prior:
+                    current['guest_interval_hours']=int((latest-prior).total_seconds()//3600)
+            except (TypeError,ValueError):
+                pass  # Missing source clocks cannot establish elapsed time.
         # One decision can follow several consecutive bubbles. Retain only
         # references to whole visible statements from this unanswered group.
         pending=[]

@@ -81,10 +81,24 @@ class ShortReply(BaseModel):
     after_quote: bool = Field(False,strict=True,exclude_if=lambda v:not v)
 
 
+class SalesPractice(BaseModel):
+    """Advice chosen by the last receipt, never by matching a guest's words."""
+    model_config = ConfigDict(extra='forbid',str_strip_whitespace=True)
+    products: list[str] = Field(min_length=1)
+    modes: list[str] = Field(min_length=1)
+    after_intro: str = Field(min_length=1,max_length=500)
+    after_question: str = Field(min_length=1,max_length=500)
+    after_quote: str = Field(min_length=1,max_length=500)
+    after_return: str = Field('',max_length=500,exclude_if=lambda v:not v)
+
+
 class DeliveryChoices(BaseModel):
+    practice: list[SalesPractice] = Field(default_factory=list,exclude_if=lambda v:not v)
     stay_locations: dict[str,Wording] = Field(default_factory=dict,exclude_if=lambda v:not v)
     short_replies: dict[str,ShortReply] = Field(default_factory=dict,exclude_if=lambda v:not v)
     sections: dict[str,ReviewedSection] = Field(default_factory=dict,exclude_if=lambda v:not v)
+    reviewed_service_actions: bool = Field(False, strict=True, exclude_if=lambda v:not v)
+    reviewed_photos_only: bool = Field(False, strict=True, exclude_if=lambda enabled:not enabled)
     self_service: bool = Field(False, strict=True, exclude_if=lambda enabled:not enabled)
     combined_answers: bool = Field(False, exclude_if=lambda enabled: not enabled)
     guided_delivery: bool = Field(False, strict=True, exclude_if=lambda enabled: not enabled)
@@ -169,7 +183,7 @@ class GuidedPresent(DeliveryPresent):
         if self.more_questions and not self.detail_key:
             raise ValueError('Only a reviewed photo section can continue for additional questions')
         if self.detail_key and (self.kind!='recommendation' or len(self.ids)!=1 or
-                self.model_fields_set-{'ids','kind','display_language','detail_key','more_questions'}):
+                self.model_fields_set-{'ids','kind','display_language','detail_key','more_questions','chinese_script'}):
             raise ValueError('Choose one approved section without custom caption or extra actions')
         return self
 
@@ -209,6 +223,23 @@ def check_options(snapshot):
     if not snapshot['trial_only'] or not cfg.get('consultation_closing') or not {'read_catalog','present'}<=set(cfg['tools']):
         raise ValueError('Unapproved delivery choices require the isolated consultation trial')
     services={}
+    if options.get('reviewed_service_actions') and not (options.get('reviewed_photos_only')
+            and options.get('short_replies') and 'wait' in cfg['tools']):
+        raise ValueError('Service actions need reviewed pictures, short replies and permission to wait')
+    if options.get('reviewed_photos_only') and not options.get('self_service'):
+        raise ValueError('Reviewed photo delivery needs the section tool')
+    assigned=set()
+    for rule in options.get('practice',[]):
+        for mode in rule['modes']:
+            if not options.get('self_service') or mode not in cfg['modes']:
+                raise ValueError('Practice requires a configured self-service scope')
+            if mode not in services:
+                services[mode]=CatalogService(snapshot['catalog'],mode=mode)
+            for pid in rule['products']:
+                if ((mode,pid) in assigned or services[mode].entities.get(pid,{}).get('kind')!='route'
+                        or permission_denied(snapshot,'read_catalog',[pid],mode)):
+                    raise ValueError('Ambiguous or unavailable sales practice')
+                assigned.add((mode,pid))
     for channel in options['channels'].values():
         if any(not cfg['modes'].get(m,{}).get('proactive_contact') for m in channel['modes']):
             raise ValueError('Contact request offered outside the allowed service mode')

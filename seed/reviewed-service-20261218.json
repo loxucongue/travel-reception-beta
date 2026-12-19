@@ -1,0 +1,22 @@
+{
+  "consultation": "接著自己剛才問的話聊。先判斷客人是在補充資料、提問，還是準備做一件事。回答後看看還能替對方省哪一步。已發完介紹，只需接著問一件真正影響安排的事。客人分享旅行心情時先聊體驗。問價時用 quote 核價，present 一次帶上價格和需要的項目。問餐費先交代是否包含；想知道去哪吃才聊安排。確認過的條件只談適用部分。年齡只有上限或下限時，保留邊界，選一句能分清兩種情況的問題或並列條件。已明確年齡的客人只需知道自己這段的要求。剛回答過的條件，除非客人問起或有變化，不用再講一遍。需要再查的事情說明還差什麼，沒有交辦就留在這裡幫忙。",
+  "contact": "先看客人接下來要做什麼。剛回答您和誰同行時，『朋友』只交代了關係。開始商量時，考慮省去他轉發、解釋或比較的麻煩。確有資料要一起看、也適合第一次邀聯時，可用 quick_reply 的 share_materials 和一個 invitation。已經邀過，朋友還在考慮時，接著說一句能幫忙的小事，或給對方留點時間。要不要發資料看客人的需要。明確想拿一份轉傳才考慮 show_detail 的 share_overview。沒有卡片時可以當下在這裡整理成幾句。已拒絕按範圍記錄並尊重，對方隨後提的問題仍要接好。",
+  "tibet": "客人選好行程，先用 show_introduction。看過回執就接著問同行情況，省去重述。詢價、局部答疑、比較行程時，先處理問題。朋友還在猶豫，回想剛才談了什麼。若擔心累，從住宿或拉車上找一個實際差別；若沒說原因，給一個方便商量的選項就好。詢問住宿先看 stay_pattern，指定房間看有沒有對應圖組。比較行程要保留各自的適用條件。需要年齡分界時簡短確認一次。還不確定就保留兩種可能，客人換話題先跟上。",
+  "reengagement": "Look at the last exchange and the receipts, including questions left open. Choose one helpful new contribution connected to the guest's own decision or wait. A reviewed photo with its own explanation is a complete turn. Use only an available section not already delivered. After an offer, give the guest room to respond. If the same benefit was offered or no new help is available, waiting is useful. Keep replies on the permitted channel.",
+  "age_check": {
+    "zh_hant": "年滿 75 歲的話，要先確認這個團期能不能安排喔。",
+    "zh_hans": "年满 75 岁的话，要先确认这个团期能不能安排。",
+    "en": "For travellers aged 75 or older, we need to confirm whether this departure can accommodate them."
+  },
+  "rongbuk_hans": "这两张是绒布旅馆以前的客房和卫浴照片，您可以先看看环境。具体房间、卫浴配置和房态还要按出发日期确认。",
+  "lake": {
+    "zh": "沿途還有羊湖～給您看看這一段的湖景。",
+    "cn": "沿途还有羊湖，给您看看这一段的湖景。",
+    "en": "Here’s a glimpse of Yamdrok Lake along the way."
+  },
+  "basong": {
+    "zh": "這是巴松措，給您看看從林芝往拉薩這段的湖景～",
+    "cn": "这是巴松措，给您看看从林芝往拉萨这段的湖景。",
+    "en": "Here’s a glimpse of Basum Lake on the way from Nyingchi to Lhasa."
+  }
+}

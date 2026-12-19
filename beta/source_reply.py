@@ -14,12 +14,20 @@ def simplified(snapshot, mode, args=None):
     return (snapshot or {}).get('config',{}).get('modes',{}).get(mode,{}).get('chinese_script')=='Hans'
 
 
+def _fare_notice_text(days, en, hans):
+    if en:
+        unit = 'day' if days == 1 else 'days'
+        return f'This rate applies at least {days} {unit} before departure. Closer dates need a separate quote.'
+    return (f'此团费限提前至少 {days} 天，临近出发另核价。' if hans else
+            f'此團費限提前至少 {days} 天，臨近出發另核價。')
+
+
 def fare_text(quote, en, hans=False):
     from beta.sales_quote_options import comparison_text
     if comparison := comparison_text(quote, en, hans):
         return comparison
-    # Only summarize simple adult bands. All eligibility rules, exceptions and
-    # multi-component calculations stay on the attached, unabridged card.
+    # Only summarize simple adult bands. Show the applicable fare notice in chat
+    # too. The unabridged card keeps the full eligibility and calculation.
     rows = [row for key in ('offers','references','conditional_offers','conditional_references')
             for row in quote.get(key, [])]
     if not rows:
@@ -56,6 +64,7 @@ def fare_text(quote, en, hans=False):
     else:
         note = ''
     lines = []
+    notices = []
     for row in rows:
         conditions = row.get('applies_when') or {}
         group = row.get('group_type')
@@ -80,6 +89,12 @@ def fare_text(quote, en, hans=False):
         if (group not in groups or row.get('unit')!='person' or not lo or not hi or
                 children!=0 or not row.get('currency') or not row.get('amount')):
             return detail
+        # Use this fare's own rule, never an operating date or permit deadline.
+        notice = (row.get('eligibility') or {}).get('minimum_notice_days', 0)
+        calculated = (row.get('notice_calculation') or {}).get('minimum_notice_days', notice)
+        if type(notice) is not int or notice < 0 or calculated != notice:
+            return detail
+        notices.append(notice)
         prefix = ''
         if dates is not None:
             if not dates:
@@ -103,12 +118,18 @@ def fare_text(quote, en, hans=False):
                      if en else f'{size} 位成人{groups[group][0]}，每位 {price}'))
     if len(lines)>3 or len(set(lines))!=len(lines):
         return detail
+    if any(notices):
+        if len(set(notices)) == 1:
+            lines.append(_fare_notice_text(notices[0], en, hans))
+        else:
+            lines = [line + ' · ' + _fare_notice_text(days, en, hans) if days else line
+                     for line, days in zip(lines, notices, strict=True)]
     if note:
         lines.insert(0,note)
-    if hans and not en:
-        return '适用团期的参考团费是\n' + '\n'.join(lines) + '，适用条件请看明细。'
-    return (('For eligible departures, the indicative fare is\n' if en else '適用團期的參考團費是\n')
-            + '\n'.join(lines) + ('\nSee the card for conditions.' if en else '，適用條件請看明細喔。'))
+    heading = ('For eligible departures, the indicative fare is' if en else
+               '适用团期的参考团费是' if hans else '適用團期的參考團費是')
+    tail = ('See the card for conditions.' if en else '适用条件请看明细。' if hans else '適用條件請看明細喔。')
+    return '\n'.join([heading, *lines]) + ('\n' if en or any(notices) else '，') + tail
 
 
 def approved_coverage(config,mode,product,lang):

@@ -57,7 +57,8 @@ def _requested_skill(context, name):
 
 def contact_on_request(config, context):
     return (guided(config) and 'load_skill' in config['tools']
-            and 'contact' in config.get('skills', {}) and not _requested_skill(context, 'contact'))
+            and 'contact' in config.get('skills', {}) and not context.get('_prepared_contact')
+            and not _requested_skill(context, 'contact'))
 
 
 def _can_expand_plan(config, context):
@@ -154,7 +155,25 @@ def tool_menu(contracts, config, context, *, comparison=None):
                 'Record any future promise in commitment.', '').replace('A future promise also needs commitment.', '')
             if name=='present':
                 props.pop('invitation',None)
-                fn['description'] += ' Deliver prices on their own terms. A separate voluntary exchange belongs to consult_guest with a specific offer.'
+                fn['description'] = (
+                    'Present verified reply_fields and/or a quote_source_id in one reply. '
+                    'For fields-only answers and party comparisons select supported fields together, '
+                    'omitting related_advice and follow_up. A lookup alone displays nothing. '
+                    'For an ordered package use show_introduction. Offer contact separately via consult_guest.')
+                if 'related_advice' in props:
+                    props['related_advice']['description']=(
+                        'A separate question only, when free advice is allowed. No promises, prices or service terms.')
+                if config['delivery_choices'].get('reviewed_photos_only'):
+                    props.pop('material_ids',None)
+                    fn['description'] += ' Photos come from show_detail or show_introduction.'
+            condition=context.get('_continuity',{}).get('open_condition')
+            if condition and name=='consult_guest':
+                fn['description']=(
+                    'For an unrelated enquiry only. For an answer to the pending '
+                    'condition use quick_reply to clarify or present the relevant approved fields.')
+                props['purpose']={'type':'string','enum':['other_subject'],
+                                  'description':'No decision on the open condition is made by this action.'}
+                schema.setdefault('required',[]).append('purpose')
         if name == 'present' and comparison:
             # The executor cannot attach arbitrary sentences to headcount
             # comparisons. Offer the valid path on the very next call.
@@ -184,17 +203,27 @@ def decode_action(name, raw, offered, config=None):
         return name, None, dict(status='not_applicable', reason='invitation_not_offered',
             state_changed=False, displayed=False, retryable=True,
             correction='Nothing shown. Continue in this chat. Only a permitted contact skill can open invitation options.')
+    if name=='consult_guest' and 'purpose' in fn['parameters']['properties']:
+        if not isinstance(raw,dict) or raw.get('purpose')!='other_subject':
+            return name,None,dict(status='invalid_arguments',reason='unresolved_service_question',displayed=False,
+                state_changed=False,retryable=True,
+                correction='If still uncertain, choose quick_reply with the supplied clarification. '
+                           'Use verified reply_fields for the service conditions. For another subject state the purpose.')
+        raw={k:v for k,v in raw.items() if k!='purpose'}
     if name == 'quick_reply':
         from beta.advisor_service import short_action
         return short_action(raw,fn['parameters']['properties'],config or {})
     if name == 'show_detail':
         required={'product_id','section','display_language'}
-        if (not isinstance(raw,dict) or set(raw)-{'more_questions'}!=required or
+        if (not isinstance(raw,dict) or set(raw)-{'more_questions','chinese_script'}!=required or
+            ('chinese_script' in raw and (raw.get('display_language')!='zh' or
+              raw['chinese_script'] not in ('Hans','Hant'))) or
             not isinstance(raw.get('more_questions',False),bool) or
             not all(isinstance(raw[k],str) and raw[k].strip() for k in required) or
             raw['display_language'] not in fn['parameters']['properties']['display_language']['enum']):
             return name,None,dict(status='invalid_arguments',reason='details_require_one_section',displayed=False)
         return 'present',dict(kind='recommendation',ids=[raw['product_id']],detail_key=raw['section'],
+                              **({'chinese_script':raw['chinese_script']} if 'chinese_script' in raw else {}),
                               **({'more_questions':True} if raw.get('more_questions') else {}),
                               display_language=raw['display_language']),None
     if name == 'show_introduction':

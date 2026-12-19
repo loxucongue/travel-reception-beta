@@ -168,6 +168,10 @@ def system_context(snapshot, mode, context):
               if automatic(name)]
     core_names={v['name'] for v in selected}
     activated_names=set()
+    if context.get('_prepared_contact'):
+        selected.append({'name':'contact','entity_ids':[]})
+        activated_names.add('contact')
+        data.pop('_prepared_contact',None)
     method_actions=list(context.get('current_turn_actions',[]))
     if sources.get('release_digest')==snapshot['digest']:
         # A successful load in the same decision survives any number of later
@@ -411,6 +415,8 @@ async def reception(sessions, job_id, provider_factory=Provider):
         configured_rules=resolve_rules(snapshot.get('rules',[]),mode=mode)
         quote_timer=bool(followup and job.payload.get('purpose')=='contact_invitation'
                          and (config.get('delivery_choices') or {}).get('self_service'))
+        from beta.advisor_service import reviewed_outreach
+        value_timer=reviewed_outreach(config,job)
         supplement=job.payload.get('trigger')=='advisor_supplement'
         can_wait=followup or supplement
         from beta.human_control import permitted_followup, ADVISOR_TOOLS
@@ -431,6 +437,11 @@ async def reception(sessions, job_id, provider_factory=Provider):
         runtime_context.update(entry_fields(snapshot, mode, session.payload.get('market',''),
                                             session.payload.get('entry_id','')))
         runtime_context['conversation_focus']=conversation_focus(history,timed=can_wait)
+        market_style=config['modes'][mode].get('markets',{}).get(runtime_context.get('market'),{})
+        if market_style.get('chinese_script') and not continuity.get('locale'):
+            continuity['market_locale']='zh_'+market_style['chinese_script'].lower()
+        if continuity.get('open_condition') and not can_wait:
+            runtime_context['conversation_focus']['open_condition']=continuity['open_condition']
         inspected_packages=set()
         if advisor_followup:
             runtime_context['human_control']={'owner':'advisor','permission':'one_light_followup_only',
@@ -514,11 +525,17 @@ async def reception(sessions, job_id, provider_factory=Provider):
             messages.append({'role':'user','content':json.dumps({'origin':'authenticated_operator','event':'advisor_supplement',
                 'customer_message':False, 'conversation_language':followup_language(history),'advisor_message_id':job.payload['advisor_message_id'],
                 'instruction':'Evaluate the remaining useful work after the advisor supplement. You may wait if nothing remains. This event is not customer speech or consent.'},ensure_ascii=False)})
+    if not can_wait and not followup and not supplement and not advisor_followup:
+        from beta.advisor_service import prepare_contact_method
+        if prepare_contact_method(snapshot,mode,runtime_context):
+            runtime_context['_prepared_contact']=True
     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
     provider=release_provider(provider_factory,snapshot)
     usages=[]; model_calls=[]; call_count=0
     guided = turn_brief.guided(config)
     display_receipt = None
+    pending_condition=guided and not can_wait and bool(continuity.get('open_condition'))
+    condition_retry=False
     comparison = None
     from beta.advisor_wire import TurnEvidence, earlier_directories
     consultation=TurnEvidence() if config.get('consultation_closing') else None
@@ -554,10 +571,30 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     from beta.advisor_service import scheduled_menu
                     offered=scheduled_menu(offered,config)
                     execution_budget['task']='Quote follow-up only. Decide to wait or load contact then choose one service via quick_reply. No free text, document collection, or health data transfer.'
+                if continuity.get('open_condition') and not can_wait:
+                    execution_budget['unfinished_question']=continuity['open_condition']
+                    execution_budget['decision']=(
+                        'If the guest is answering this, use the reviewed reply fields. '
+                        'If the reply still permits both outcomes, quick_reply with the clarify ID asks just the distinction. '
+                        'An inclusive upper bound still permits equality. For a new subject follow the guest.')
+                if value_timer:
+                    from beta.advisor_service import outreach_menu
+                    offered=outreach_menu(offered,config)
+                    if 'this_turn' in execution_budget:
+                        execution_budget['this_turn'].pop('use',None)
+                    execution_budget['task']=('No new guest message. Choose one useful NEW reviewed service or wait. '
+                        'A picture already includes its words. For overnight locations use present with stay_pattern. '
+                        'No prose or external promises. If the customer needs space, wait.')
                 if comparison:
                     execution_budget['comparison_to_present'] = comparison
                 if display_receipt:
                     execution_budget['last_introduction'] = display_receipt
+                if pending_condition:
+                    execution_budget['pending_service']=dict(continuity['open_condition'],
+                        use='Use a tool for the response. If both sides of this boundary are possible, use the short clarification alone. '
+                            'For a different question answer that question. For social closure choose wait.')
+                if continuity.get('market_locale'):
+                    execution_budget['writing_default']=continuity['market_locale']+' unless the guest writes or requests otherwise.'
                 # Stable prefix first. Put changing execution limits and the
                 # display receipt at the end, outside the guest transcript.
                 closing_system = system + '\nExecution capacity (runtime data):\n' + turn_brief.packed(execution_budget)
@@ -576,13 +613,15 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             if first is None: first=time.monotonic()-started
                             if round_first_text is None: round_first_text=time.monotonic()-started
                             answer+=event['text']
-                            job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
+                            if not (value_timer or quote_timer or pending_condition):
+                                job.result={'draft':answer,'first_visible_seconds':first,'round':round_index+1}
                         elif event['type']=='tool':
                             if closing:
                                 raise ValueError('Tool call forbidden during budget-limited closing response')
                             # Provider emits complete calls only. No speculative JSON parsing.
                             calls.append(event)
-                            job.result={'draft':answer,'activity':{'name':event['name'],'status':'requested'}}
+                            job.result={'draft':'' if value_timer or quote_timer or pending_condition else answer,
+                                        'activity':{'name':event['name'],'status':'requested'}}
                         elif event['type']=='usage': usages.append(event['usage'])
                         elif event['type']=='model_metadata':
                             metadata={**event['metadata'],'round':round_index+1}
@@ -873,8 +912,18 @@ async def reception(sessions, job_id, provider_factory=Provider):
                     # instruction/context frame; arbitrary tool text never does.
                     system,followup_scope=model_input(prompt_snapshot,mode,runtime_context)
                 continue
+            if value_timer:
+                raise ValueError('Scheduled service requires a reviewed action or explicit wait')
             if quote_timer:
                 raise ValueError('Scheduled invitation requires an explicit offer or wait decision')
+            if pending_condition:
+                # An unscoped text stream carries no source or action. Give
+                # the model one bounded opportunity to use the available tools.
+                if not closing and not condition_retry and round_index+1<config['policy']['max_rounds']:
+                    messages.append({'role':'system','content':'No message was delivered. Choose an offered action for this turn. A reviewed clarification is available for the pending condition.'})
+                    condition_retry=True
+                    continue
+                raise ValueError('Pending service requires a scoped response')
             if not answer.strip(): raise ValueError('No completed response')
             with sessions() as db:
                 job,session=current(db,job_id);db.refresh(session,with_for_update=True);current(db,job_id)

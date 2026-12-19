@@ -313,6 +313,7 @@ def localized_previews(view,key,snapshot,mode,market,result,product_id=None):
 
 
 def model_tool_result(name, arguments, result, *, presentation_enabled=True, prior_display=None, snapshot=None, mode=None, market='', followup_scope=None, fare_option=None, missing_local_start=False):
+    delivery=((snapshot or {}).get('config',{}).get('delivery_choices') or {})
     if (name == 'update_trip' and result.get('status') == 'success'
             and arguments.get('field') == 'concerns' and isinstance(result.get('claim'), dict)):
         return {**result, 'claim': concern_evidence(result['claim'])}
@@ -329,7 +330,7 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
         }.get((field,value))
         if cue:
             response = {**deepcopy(result),'service_now':cue}
-            if presentation_enabled and field == 'channel_preference' and value == 'alternate_channel':
+            if presentation_enabled and not delivery.get('self_service') and field == 'channel_preference' and value == 'alternate_channel':
                 response['if_promising_later_delivery'] = {
                     'tool':'present', 'kind':'consultation',
                     'commitment':{'channel':'external','excerpt':'Copy the promise verbatim from customer_message.'},
@@ -355,7 +356,17 @@ def model_tool_result(name, arguments, result, *, presentation_enabled=True, pri
                     item['direct_answers']=choices
             if presentation_enabled and len(item.get('available_introductions', [])) == 1:
                 item['introduction_arguments_if_requested'] = {'kind':'introduction','ids':[item['id']]}
-            if (presentation_enabled and item.get('id') and item.get('material_references')
+            if delivery.get('reviewed_photos_only'):
+                item.pop('material_ids',None)
+                item.pop('material_references',None)
+                if presentation_enabled and item.get('id') and 'materials' in arguments.get('dimensions',[]):
+                    from beta.catalog_service import CatalogService
+                    from beta.advisor_service import picture_menu
+                    from beta.scoped_rules import permission_denied
+                    if not any(permission_denied(snapshot,t,[item['id']],mode) for t in ('present','read_catalog')):
+                        service=CatalogService(snapshot['catalog'],mode=mode)
+                        item['picture_sections']=picture_menu(service,item['id'],delivery.get('sections',{}))
+            elif (presentation_enabled and item.get('id') and item.get('material_references')
                     and 'materials' in arguments.get('dimensions',[])):
                 item['single_image_option']={
                     'tool':'present','kind':'recommendation','ids':[item['id']],

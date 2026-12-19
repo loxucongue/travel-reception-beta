@@ -43,6 +43,32 @@ def test_display_receipts_belong_to_visible_turn_not_plans_or_private_metadata(t
         replay(dict(dialogue=[turn]),{},materials,tmp_path)
 
 
+def test_reviewed_card_replays_only_the_ordered_public_items(tmp_path):
+    materials={}
+    for mid in ('map','scene'):
+        data=b'\xff\xd8\xff'+mid.encode()
+        sha=hashlib.sha256(data).hexdigest()
+        materials[mid]=dict(sha256=sha,status='approved')
+        (tmp_path/sha).write_bytes(data)
+    card=dict(material_ids=['scene','map'],reason='internal combined',summary='internal',
+              material_references=[dict(id='map',caption='internal.jpg')],
+              display_items=[dict(kind='material',material_id='map'),
+                             dict(kind='text',value='First stop'),
+                             dict(kind='material',material_id='scene'),
+                             dict(kind='text',value='Contact guest@example.com')])
+    ordinary=dict(reason='Other recommendation',material_ids=[])
+    show=dict(name='present',result=dict(status='success',kind='recommendation',presentation_id='one',
+                                         cards=[card,dict(card,display_items=[]),ordinary]))
+    tape=dict(dialogue=[dict(input='Details?',tool_evidence=[show,show])])
+    items=replay(tape,{},materials,tmp_path)[0]['items']
+    assert items==[dict(image=materials['map']['sha256']),dict(text='First stop'),
+                   dict(image=materials['scene']['sha256']),dict(text='Contact 〔邮箱已隐藏〕'),
+                   dict(text='Other recommendation')]
+    materials['scene']['status']='pending'
+    with pytest.raises(ValueError,match='Unapproved material'):
+        replay(tape,{},materials,tmp_path)
+
+
 def test_quotation_requires_visible_receipt_and_matching_source(tmp_path):
     quote=dict(name='quote',record_id='rate',result=dict(
         conditional_offers=[dict(amount='900',currency='CNY',unit='person',party_min=3,internal='secret')]))

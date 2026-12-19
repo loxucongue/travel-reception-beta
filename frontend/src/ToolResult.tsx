@@ -24,7 +24,7 @@ function Qualifiers({items}:{items:any[]|undefined}){
  return items?.length?<div role="note" aria-label="关联限定"><strong>需同时理解的说明</strong><ul>{items.map(item=><li key={item.id}>{factValue(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul></div>:null;
 }
 const value=(v:any):React.ReactNode=>Array.isArray(v?.items)?<ul>{v.items.map((item:any)=><li key={item.fact_id}>{factValue(item.value)}<Qualifiers items={item.qualifying_facts}/></li>)}</ul>:v?.state==='unknown'||v?.value===null?'资料待确认':durationValue(v?.value)??(typeof v?.value==='object'?JSON.stringify(v.value):String(v?.value??'资料待确认'));
-function Material({id,reference,releaseId,introLanguage,role}:{id:string,reference:any,releaseId:string,introLanguage?:string,role?:string}){
+function Material({id,reference,releaseId,introLanguage,role,plain=false}:{id:string,reference?:any,releaseId:string,introLanguage?:string,role?:string,plain?:boolean}){
  const localized=!!introLanguage&&!['zh','en'].includes(introLanguage);
  const introLabel=role==='overview'
   ?(introLanguage==='en'?'Route overview':'行程概覽')
@@ -35,13 +35,21 @@ function Material({id,reference,releaseId,introLanguage,role}:{id:string,referen
  useEffect(()=>{const online=()=>{if(image.current?.complete&&!image.current.naturalWidth)retry()};window.addEventListener('online',online);return()=>window.removeEventListener('online',online)},[]);
  return <figure style={{margin:'16px 0'}}><img key={attempt} ref={image} style={{maxWidth:'100%'}} onError={()=>setFailed(true)} onLoad={()=>setFailed(false)}
  src={'/__reception_beta/api/releases/'+encodeURIComponent(releaseId)+'/materials/'+encodeURIComponent(id)+'/content'}
- alt={reference?.caption||(localized?'':'线路参考素材')}/>{failed&&<p role="status">图片暂未加载。<button type="button" onClick={retry}>重新加载图片</button></p>}<figcaption>
+ alt={plain?(introLanguage==='en'?'Trip photo':'行程图片'):reference?.caption||(localized?'':'线路参考素材')}/>{failed&&<p role="status">图片暂未加载。<button type="button" onClick={retry}>重新加载图片</button></p>}{!plain&&<figcaption>
  {localized?<span lang={introLanguage} dir="auto">{reference?.caption}</span>:role?<span title={reference?.caption}>{introLabel}</span>:<>
  {reference?.caption&&<span>{reference.caption} · </span>}参考展示
  {reference?.location?.state!=='known'&&'；拍摄地点未核实'}
  {reference?.season?.state!=='known'&&'；拍摄季节未核实'}
  </>}
- </figcaption></figure>;
+ </figcaption>}</figure>;
+}
+type DisplayItem={kind:'material',material_id:string}|{kind:'text',value:string};
+function ReviewedItems({items,releaseId,language}:{items:DisplayItem[],releaseId:string,language?:string}){
+ return <div className="intro-preview" lang={language}>
+  {items.map((item,i)=>item.kind==='material'
+    ?<Material key={i} plain id={item.material_id} releaseId={releaseId} introLanguage={language}/>
+    :item.kind==='text'?<p key={i} dir="auto" style={{whiteSpace:'pre-wrap'}}>{item.value}</p>:null)}
+ </div>;
 }
 function SourceDetail({dimension,data}:{dimension:string,data:any}){
  if(dimension!=='itinerary')return <div><strong>{dimensionLabel(dimension)}</strong>{value(data)}</div>;
@@ -55,13 +63,16 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  if(event.kind==='progress') return <details className="panel"><summary>查询进度 · 非正式回复</summary><p>{event.data.content}</p></details>;
  const {name:tool,result:r}=event.data;
  const localized=!!r?.display_language&&!['zh','en'].includes(r.display_language);
- return <article className="panel"><small>工具结果 · {tool} · {r?.status}</small>
+ const reviewed=tool==='present'&&r?.cards?.some((card:any)=>Array.isArray(card.display_items));
+ return <article className="panel">{!reviewed&&<small>工具结果 · {tool} · {r?.status}</small>}
  {r?.reason==='locale_resource_unavailable'&&<p role="status">当前语言资源不可用，未展示。请核对 {r.display_language} · {(r.missing_items||r.missing).join('、')}</p>}
  {tool==='present'&&r?.kind==='introduction'&&<section><h3>线路图文介绍 · 演练</h3>
  {r.total_items!=null&&<p>{r.introduction_variant==='switch'?'换线简版':'完整介绍'} · 本次展示第{r.shown_indices?.map((i:number)=>i+1).join('、')||`${r.start_item_index+1} 至 ${r.next_item_index}`}项，共{r.total_items}项。{r.complete?'本介绍已记录完整':'尚有未介绍内容，后续由接待判断是否继续'}。</p>}
  {r.already_presented?<p>本版本介绍已记录，本次不重复展示。</p>:<p>已记录演练内容；不代表真实渠道送达。</p>}
  <IntroductionPreview items={r.items||[]} image={item=><Material id={item.material_id} reference={item.reference} releaseId={releaseId} introLanguage={r.display_language} role={item.image_role}/>}/></section>}
- {tool==='present'&&r?.cards?.map((card:any)=><section key={card.id}>
+ {tool==='present'&&r?.cards?.map((card:any)=>Array.isArray(card.display_items)
+ ?<ReviewedItems key={card.id} items={card.display_items} releaseId={releaseId} language={r.detail?.language||r.display_language}/>
+ :<section key={card.id}>
  <h3>{name(card.names,card.id)}</h3><p>{card.summary}</p><p>{card.reason}</p>
  {card.duration_days?.state==='known'&&<p>{card.duration_days.value} 天</p>}
  {!!Object.keys(card.details||{}).length&&<section aria-label="资料原文"><h4>资料原文</h4>
@@ -80,6 +91,6 @@ export function ToolResult({event,releaseId}:{event:any,releaseId:string}){
  {tool==='check_plan'&&<><p>已知行程时长 {r?.known_days} 天 / 客户可用时间 {r?.holiday_days==null?'未确认':r.holiday_days+' 天'}；待确认 {r?.unknown?.length||0} 项，冲突 {r?.conflicts?.length||0} 项。参考方案尚未预订。</p>
  {r?.checks?.journey_to_and_from_itinerary?.status==='not_checked'&&<p>尚未核实出发地与行程起终点之间的往返交通，不能仅凭线路天数判断全程是否排得下。</p>}
  {!!r?.customer_conditions?.length?<section><h4>方案关联的客户条件</h4>{r.customer_conditions.map((c:any)=><p key={c.field}>{({party_size:'同行人数',duration:'可用天数',dates:'日期',budget:'预算',accessibility:'无障碍需求'} as Record<string,string>)[c.field]||(c.field.startsWith('dates:')?'日期条件':c.field)}：{c.status==='changed'?'已发生变化，需要重新评估':c.status==='unchanged'?'与当前记录一致':'尚不能对应当前需求记录'}<br/>方案记录：{c.field.startsWith('dates:')?<TripTiming claim={c.saved}/>:value(c.saved)}；当前记录：{c.field.startsWith('dates:')?<TripTiming claim={c.current}/>:value(c.current)}</p>)}<p>这里只核对已关联条件是否变化，不代表住宿、交通、价格或方案适合度已确认。</p></section>:<p>此方案尚未关联客户条件，不能据此判断已满足需求。</p>}</>}
- <details><summary>查看原始依据与执行记录</summary><pre>{JSON.stringify(event.data,null,2)}</pre></details>
+ {!reviewed&&<details><summary>查看原始依据与执行记录</summary><pre>{JSON.stringify(event.data,null,2)}</pre></details>}
  </article>
 }

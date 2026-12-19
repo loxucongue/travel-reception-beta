@@ -9,6 +9,7 @@ class MarketStyle(BaseModel):
     """Explicit rehearsal entry point, independent of guest language or passport."""
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     name: str = Field(min_length=1, max_length=80)
+    chinese_script: Literal['Hans','Hant'] | None = Field(None,exclude_if=lambda v:v is None)
     guidance: str = Field(min_length=1, max_length=1600)
     source: str = Field(min_length=1, max_length=240)
 

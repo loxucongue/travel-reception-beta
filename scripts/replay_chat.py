@@ -120,6 +120,14 @@ def itinerary_summary(card):
     return '\n'.join(['〔行程卡节选 · 已记录的每日活动〕',*lines]) if lines else ''
 
 
+def ordered_items(elements, images, materials, folder):
+    for element in elements:
+        if element['kind']=='material':
+            yield {'image':embed(element['material_id'],images,materials,folder)}
+        elif element['kind']=='text' and element.get('value'):
+            yield {'text':clean(element['value'])}
+
+
 def replay(tape, images, materials, folder):
     turns,quotes,seen = [],{},set()
     for record in resolved_rows(tape['dialogue']):
@@ -142,12 +150,12 @@ def replay(tape, images, materials, folder):
             if receipt:
                 seen.add(receipt)
             if result.get('kind')=='introduction':
-                for element in result['items']:
-                    if element['kind']=='material':
-                        items.append({'image':embed(element['material_id'],images,materials,folder)})
-                    elif element.get('value'):
-                        items.append({'text':clean(element['value'])})
+                items.extend(ordered_items(result['items'],images,materials,folder))
             for card in result.get('cards',[]):
+                if 'display_items' in card:
+                    # The audit fields on reviewed cards are not a second message.
+                    items.extend(ordered_items(card['display_items'],images,materials,folder))
+                    continue
                 if result.get('kind')=='itinerary' and (summary:=itinerary_summary(card)):
                     items.append({'text':summary})
                 if card.get('reason'):

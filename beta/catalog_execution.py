@@ -109,6 +109,24 @@ def scoped_catalog_read(snapshot, mode, trip, name, args, prepared, hint=None):
     return prepared if prepared is not None else read_call(snapshot, name, args, mode=mode)
 
 
+def _repeated_outreach_question(db, session, delivery, args):
+    """Under the session lock, compare one approved question across its translations."""
+    variants = {text for item in delivery['short_replies'].values()
+                if item.get('topic') and args.get('asked_for') == [item['topic']]
+                and args['customer_message'] in item['text'].values()
+                for text in item['text'].values()}
+    # Only committed conversation messages count. Progress and tool attempts
+    # cannot suppress the first actual question. put() orders session messages.
+    history = select(Record.payload['role'].as_string(), Record.payload['content'].as_string()).where(
+        Record.kind == 'message', Record.owner == session.id).order_by(Record.created_at.desc(), Record.id.desc())
+    for role, text in db.execute(history):
+        if role == 'user':
+            break
+        if role == 'assistant' and text in variants:
+            return True
+    return False
+
+
 class CatalogExecutor:
     def __init__(self, db, session, snapshot, expected_revision, origin_job_id=None):
         self.db, self.session, self.snapshot = db, session, snapshot
@@ -164,6 +182,22 @@ class CatalogExecutor:
             if not (name=='present' and args.get('kind')=='consultation' and args.get('invitation')
                     and args.get('customer_message') in offers and not args.get('follow_up')):
                 return dict(status='not_applicable',reason='choose_reviewed_offer_or_wait',displayed=False)
+        if name=='present' and origin and delivery.get('reviewed_service_actions'):
+            from beta.advisor_service import reviewed_outreach, outreach_allowed
+            if reviewed_outreach(self.snapshot['config'],origin):
+                if not outreach_allowed(self.snapshot['config'],arguments):
+                    return dict(status='not_applicable',reason='choose_available_service_or_wait',
+                                displayed=False,state_changed=False,retryable=True,
+                                correction='Choose a reviewed section, stay_pattern, a short new question, or wait.')
+                if args['kind']=='consultation' and _repeated_outreach_question(db,session,delivery,args):
+                    return dict(status='success',kind='consultation',already_presented=True,turn_complete=False,
+                                reason='same_question_since_guest',displayed=False,state_changed=False,
+                                correction='Already asked since the last guest message. Nothing shown. Wait or offer a new service.')
+        if name=='present' and delivery.get('reviewed_photos_only') and args.get('material_ids'):
+            return dict(status='not_applicable',reason='reviewed_photo_required',displayed=False,
+                        state_changed=False,retryable=True,
+                        correction='No image shown. Use an available show_detail section or the ordered introduction. '
+                                   'For a text-only recommendation omit material_ids.')
         if name=='present' and args.get('detail_key') and (
                 not delivery.get('self_service') or limited or 'read_catalog' not in self.snapshot['config']['tools']):
             return dict(status='not_applicable',reason='detail_unavailable',displayed=False)
@@ -263,7 +297,8 @@ class CatalogExecutor:
                     from beta.advisor_delivery import edition
                     message=db.get(Record,result['message_id'])
                     if message and message.owner==session.id and message.kind=='message':
-                        message.payload={**message.payload,'reply_locale':edition(self.snapshot['config'],session.payload['mode'],args)}
+                        message.payload={**message.payload,'reply_locale':edition(self.snapshot['config'],session.payload['mode'],args),
+                            **({'scheduled_service':True} if origin and origin.kind=='followup' else {})}
         binding={}
         if (name=='calculate_dates' and result.get('status')=='success' and
                 (result.get('operation')=='transit_estimate' or
@@ -410,6 +445,7 @@ class CatalogExecutor:
             from beta.locale_rendering import extra_pack, message as translated
             pack=None
             lang=args['display_language']
+            requested_script=args.get('chinese_script')
             if self.snapshot['config'].get('locale_resources'):
                 lang=args['display_language']
                 rendered=args['kind'] in ('introduction','reply','quote','work_status','contact_receipt')
@@ -521,6 +557,10 @@ class CatalogExecutor:
                     return dict(status='not_applicable',reason='tool_permission_denied')
                 result=show(service(),args['ids'][0],lang,section,self.snapshot['config']['delivery_choices'].get('sections'))
                 if result.get('status')=='success':
+                    if requested_script:
+                        # A preference cannot change the approved source text, media or dedup key.
+                        result['requested_script']=requested_script
+                        result['copy_form']='original_reviewed'
                     for prev in db.scalars(select(Record).where(Record.kind=='presentation',Record.owner==session.id)):
                         if (prev.payload.get('release_id')==session.payload['release_id']
                                 and prev.payload.get('source_revision')==session.revision

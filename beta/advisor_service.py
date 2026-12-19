@@ -15,8 +15,15 @@ def groups(intro):
     blocks = {}
     counts = Counter()
     picture = None
-    for item in intro['items']:
+    items = intro['items']
+    # Only split a photo-first package with unambiguous boundaries. Text-first
+    # galleries and consecutive images require explicit, source-bound sections.
+    if not items or items[0]['kind']!='material':
+        return {}
+    for item in items:
         if item['kind'] == 'material':
+            if picture:
+                return {}
             picture = item
             continue
         if not picture:
@@ -31,16 +38,20 @@ def groups(intro):
         key = role if counts[role]==1 else f'{role}_{counts[role]}'
         blocks[key] = dict(material_ids=[image['material_id']], fact_id=item['fact_id'],
                            text=item['value'], item_ids=[image['id'],item['id']])
-    # A portable, in-chat reference. Use only a matched map and scenic photo,
-    # in display order. No inferred flights, live prices or external delivery.
+    # Preserve the opening sequence, including its qualifications. A lead
+    # photograph need not be a map. Never reorder or skip intervening items.
     if 'overview' in blocks and 'scene' in blocks:
-        selected=[blocks['overview'],blocks['scene']]
-        if selected[0]['material_ids']!=selected[1]['material_ids']:
+        photos=[n for n,it in enumerate(items) if it['kind']=='material']
+        opening=items[:photos[2]] if len(photos)>2 else items
+        mids=[it['material_id'] for it in opening if it['kind']=='material']
+        lines=[it for it in opening if it['kind']!='material']
+        if (len(set(mids))==2 and mids==blocks['overview']['material_ids']+blocks['scene']['material_ids']
+                and all(it['kind']=='text' and it.get('fact_key')=='introduction_copy' and
+                        it.get('evidence') and not it.get('qualifying_facts') and
+                        isinstance(it.get('value'),str) and it['value'].strip() for it in lines)):
             blocks['share_overview']=dict(
-                material_ids=[v['material_ids'][0] for v in selected],
-                fact_id=selected[0]['fact_id'],fact_ids=[v['fact_id'] for v in selected],
-                text='\n\n'.join(v['text'] for v in selected),
-                item_ids=[i for v in selected for i in v['item_ids']])
+                material_ids=mids, fact_id=lines[0]['fact_id'],fact_ids=[it['fact_id'] for it in lines],
+                text='\n\n'.join(it['value'] for it in lines), item_ids=[it['id'] for it in opening])
     return blocks
 
 
@@ -74,6 +85,15 @@ def show(service, pid, lang, key, sections=None):
     if result.get('status')=='success':
         receipt = dict(key=key,package_id=intro['package_id'],version=intro['package_version'],
                        language=lang,**{k:v for k,v in block.items() if k!='text'},copy_digest=digest(block['text']))
+        # Only the public words and assets have a display position. The model
+        # and operator keep receipts separately from these chat messages.
+        if row:
+            order=[dict(kind='material',material_id=mid) for mid in block['material_ids']]
+            order.append(dict(kind='text',value=block['text']))
+        else:
+            order=[dict(kind='material',material_id=it['material_id']) if it['kind']=='material'
+                   else dict(kind='text',value=it['value']) for it in intro['items'] if it['id'] in block['item_ids']]
+        result['cards'][0]['display_items']=order
         result['detail'] = receipt
         result['cards'][0]['field_provenance']['reason'] = dict(origin='approved_section' if row else 'approved_introduction',verified=True,**receipt)
     return result
@@ -82,11 +102,13 @@ def show(service, pid, lang, key, sections=None):
 def detail_tool(lang):
     return {'type':'function','function':{
         'name':'show_detail',
-        'description':'Show a reviewed photo group with its own wording. This completes the reply. Set more_questions only if the guest also has another request. share_overview is a forwardable map and scenery card here (no price). '
+        'description':'Show a reviewed photo group with its own wording. This completes the reply. Set more_questions only if the guest also has another request. share_overview is a shareable route summary here (no price). Only promise a map if explicitly identified. '
                       'Choose an available section for a specific request or a helpful new topic. '
                       'For the entire route use show_introduction. After a receipt, avoid repeating its text.',
         'parameters':{'type':'object','properties':{
             'product_id':{'type':'string'},'more_questions':{'type':'boolean'},'section':{'type':'string','description':'Key in the route’s picture_sections.'},
+            'chinese_script':{'type':'string','enum':['Hans','Hant'],
+                              'description':'Preference for zh only. The reviewed original and image are preserved.'},
             'display_language':lang},'required':['product_id','section','display_language'],'additionalProperties':False}}}
 
 
@@ -114,10 +136,70 @@ def scheduled_menu(offered,config):
     return result
 
 
+def reviewed_outreach(config,job):
+    return bool((config.get('delivery_choices') or {}).get('reviewed_service_actions')
+                and job and job.kind=='followup' and job.payload.get('purpose')=='value_followup')
+
+
+def outreach_menu(offered,config):
+    """No new guest request. A service may be selected, never invented on a timer."""
+    from copy import deepcopy
+    menu=[]
+    for item in deepcopy(offered):
+        fn=item['function']
+        name=fn['name']
+        if name in ('wait','read_catalog','load_skill'):
+            menu.append(item)
+        elif name=='show_detail':
+            fn['parameters']['properties'].pop('more_questions',None)
+            fn['description']='Show one relevant new reviewed picture section. A single card completes this review.'
+            menu.append(item)
+        elif name=='quick_reply':
+            props=fn['parameters']['properties']
+            props.pop('invitation',None)
+            available=config['delivery_choices']['short_replies']
+            props['choice']['enum']=[k for k in props['choice']['enum'] if available.get(k,{}).get('topic')]
+            if props['choice']['enum']:
+                fn['description']='Choose a short, useful question only if it has not already been asked or answered.'
+                menu.append(item)
+        elif name=='present' and 'reply' in fn['parameters']['properties']['kind']['enum']:
+            props=fn['parameters']['properties']
+            if not {'ids','display_language','reply_fields'}<=props.keys():
+                continue
+            props={k:v for k,v in props.items() if k in ('ids','display_language','chinese_script')}
+            props['kind']={'type':'string','enum':['reply']}
+            props['reply_fields']={'type':'array','items':{'type':'string','enum':['stay_pattern']},
+                                   'minItems':1,'maxItems':1}
+            fn['parameters']={'type':'object','properties':props,'additionalProperties':False,
+                              'required':['kind','ids','display_language','reply_fields']}
+            fn['description']='Show the sourced overnight sequence for one relevant route if it resolves an open concern.'
+            menu.append(item)
+    return menu
+
+
+def outreach_allowed(config,raw):
+    """Validate the action shape on the server too. No generated copy on this timer."""
+    if not isinstance(raw,dict):
+        return False
+    shared={'kind','ids','display_language','chinese_script'}
+    if raw.get('kind')=='recommendation':
+        return bool(raw.get('detail_key') and raw.keys() <= shared|{'detail_key'})
+    if raw.get('kind')=='reply':
+        return raw.keys()<=shared|{'reply_fields'} and raw.get('reply_fields')==['stay_pattern']
+    if raw.get('kind')!='consultation' or not raw.keys()<=shared|{'customer_message','asked_for'}:
+        return False
+    locale='en' if raw.get('display_language')=='en' else {'Hant':'zh_hant','Hans':'zh_hans'}.get(raw.get('chinese_script'))
+    return any(item.get('topic') and raw.get('asked_for')==[item['topic']]
+               and locale and raw.get('customer_message')==item['text'][locale]
+               for item in config['delivery_choices']['short_replies'].values())
+
+
 def continuation(snapshot,mode,history):
     """A visible reviewed question can offer one scoped clarification, never a finding."""
     from beta.scoped_rules import permission_denied
-    last=next((msg.payload for msg in reversed(history) if msg.payload.get('role')=='assistant'),{})
+    # An intervening scheduled message must not answer our own question.
+    last=next((msg.payload for msg in reversed(history) if msg.payload.get('role')=='assistant'
+               and not msg.payload.get('scheduled_service')),{})
     locale=last.get('reply_locale')
     result={'locale':locale} if locale in ('zh_hant','zh_hans','en') else {}
     receipt=last.get('source_receipt') or {}
@@ -133,6 +215,10 @@ def continuation(snapshot,mode,history):
                 and proof.get('public_digest')==line['public_digest']
                 and not any(permission_denied(snapshot,t,[pid],mode) for t in ('read_catalog','present'))):
             result['clarification']=line['clarify_with']
+            if snapshot['config']['delivery_choices'].get('reviewed_service_actions'):
+                result['open_condition']={'product_id':pid,'question':line['text']['en'],
+                                          'clarify':'answer.'+line['clarify_with'],
+                                          'followup':answers[line['clarify_with']]['text']['en']}
     return result
 
 
@@ -142,6 +228,9 @@ def short_menu(config,props,previous=None):
                                 if item['topic'] or 'invitation' in props]},
             'locale':{'type':'string','enum':['zh_hant','zh_hans','en']}}
     previous=previous or {}
+    if previous.get('market_locale') in fields['locale']['enum']:
+        fields['locale']['default']=previous['market_locale']
+        fields['locale']['description']='The configured writing default is '+previous['market_locale']+'. Follow a guest language change.'
     if previous.get('locale') in fields['locale']['enum']:
         fields['locale']['description']='Continue in '+previous['locale']+' unless the guest switches language or requests a change.'
         fields['locale']['enum'].insert(0,'same')
@@ -192,6 +281,55 @@ def short_action(raw,props,config):
     return 'present',args,None
 
 
+def practice_for_turn(rules, mode, data, focus, routes):
+    """Only suggest a next move on the active, displayed product. No inferred intent."""
+    if focus.get('progress',{}).get('trigger')!='guest_message' or len(routes)!=1:
+        return
+    pid=routes[0].get('id')
+    rule=next((r for r in rules if mode in r['modes'] and pid in r['products']),None)
+    if not rule or not data.get('active_release_id'):
+        return
+    if not any(i.get('product_id')==pid and i.get('release_id')==data['active_release_id']
+               and i.get('complete') is True for i in data.get('recorded_introductions',[])):
+        return
+    prev=focus.get('progress',{}).get('advisor_side',{}).get('recent_replies',[])
+    if focus.get('open_condition'):
+        return
+    quoted=any(row.get('product_id')==pid and row.get('release_id')==data['active_release_id']
+               and row.get('has_price') is True for row in data.get('recent_quote_displays',[]))
+    questions=prev[0].get('questions',[]) if prev else []
+    gap=focus.get('progress',{}).get('guest_interval_hours',0)
+    if gap>=24 and rule.get('after_return'):
+        key='after_return'
+    elif questions and (not quoted or set(questions).intersection({'party_size','composition'})):
+        key='after_question'
+    else:
+        key='after_quote' if quoted else 'after_intro'
+    return dict(product_id=pid,stage=key,previous_question_topics=questions,
+                price_seen_before=quoted,method=rule[key])
+
+
+def prepare_contact_method(snapshot,mode,runtime):
+    """Make an eligible service reachable after a displayed quote, without deciding to offer it."""
+    from beta.advisor_delivery import contact_choices
+    from beta.catalog_actions import read_call
+    cfg=snapshot['config']
+    desk=cfg.get('delivery_choices') or {}
+    focus=runtime.get('conversation_focus',{})
+    if (not desk.get('reviewed_service_actions') or not desk.get('practice')
+            or 'load_skill' not in cfg['tools'] or 'contact' not in cfg.get('skills',{})
+            or not contact_choices(cfg,mode,runtime,runtime.get('_invitation_permission'))):
+        return False
+    ids={row['product_id'] for row in runtime.get('recent_quote_displays',[])
+         if row.get('product_id') and row.get('has_price') is True
+         and row.get('release_id')==runtime.get('active_release_id')}
+    cue=practice_for_turn(desk['practice'],mode,runtime,focus,[{'id':pid} for pid in ids])
+    if not cue or cue['stage']!='after_quote':
+        return False
+    result=read_call(snapshot,'load_skill',{'name':'contact','entity_ids':[]},mode=mode)
+    return result.get('status')=='success' and bool(result.get('instructions'))
+
+
 def desk_projection(data):
     """No automatic room analysis or group-size pitch after each answer.
     Public terms are still available by ID and through explicit read_catalog calls.
@@ -199,7 +337,21 @@ def desk_projection(data):
     """
     from copy import deepcopy
     view=deepcopy(data)
-    evidence=view.get('data',view).get('current_product_evidence',{})
+    body=view.get('data',view)
+    # A completed introduction already has a receipt. Keep every shown word,
+    # its source ID and order. Drop duplicate file metadata in the model view.
+    for src in body.get('retrieved_evidence',{}).get('sources',[]):
+        card=src.get('result',{})
+        if (src.get('tool')=='present' and not src.get('requested_now') and isinstance(card,dict)
+                and card.get('kind')=='introduction' and card.get('complete') and card.get('items')
+                and card.get('shown_indices')==list(range(len(card['items'])))
+                and any(i.get('id')==card.get('presentation_id') and i.get('id')
+                        and i.get('release_id')==body.get('active_release_id') and i.get('release_id')
+                        and i.get('product_id')==card.get('product_id') and i.get('complete') is True
+                        for i in body.get('recorded_introductions',[]))):
+            card['items']=[{k:it[k] for k in ('id','kind','fact_id','value','material_id','image_role','qualifying_facts')
+                            if k in it} for it in card['items']]
+    evidence=body.get('current_product_evidence',{})
     for product in evidence.get('products',[]):
         if product.get('kind')!='route':
             continue
@@ -251,6 +403,19 @@ def overnight_text(itinerary,locations,locale):
     return '參考住宿順序是'+ '、'.join(stops)+'。實際飯店和換房安排還要按團期確認。'
 
 
+def picture_menu(service, pid, sections):
+    """Use the same products, mode, language and keys as the actual presenter."""
+    variants={}
+    for language in ('zh','en'):
+        intro=service.introduce([pid],language)
+        for key,item in groups(intro).items():
+            variants.setdefault(key,{})[language]=item['text'][:55]
+    for key,item in sections.items():
+        if item['product_id']==pid and service.mode in item['modes']:
+            variants[key]={k:v[:55] for k,v in item['text'].items()}
+    return variants
+
+
 def brief(snapshot, mode, data, focus):
     """Only scoped public material already available in this release and mode."""
     from beta.catalog_service import CatalogService
@@ -282,17 +447,14 @@ def brief(snapshot, mode, data, focus):
             if eligible:
                 conditions[pid]=eligible
         # Only advertise the distinct supported language variants.
-        variants = {}
-        for language in ('zh','en'):
-            for key,item in groups(service.introduce([pid],language)).items():
-                variants.setdefault(key,{})[language]=item['text'][:35]
-        for key,item in snapshot['config']['delivery_choices'].get('sections',{}).items():
-            if item['product_id']==pid and mode in item['modes']:
-                variants[key]={k:v[:55] for k,v in item['text'].items()}
+        variants = picture_menu(service,pid,snapshot['config']['delivery_choices'].get('sections',{}))
         if variants:
             sections[pid]=variants
     if sections:
         focus['picture_sections']=sections
+    rules=snapshot['config']['delivery_choices'].get('practice',[])
+    if rules and (cue:=practice_for_turn(rules,mode,data,focus,routes)):
+        focus['service_practice']=cue
     if conditions:
         focus['conditional_replies']={
             'reply_fields_by_route':conditions,
@@ -303,7 +465,7 @@ def brief(snapshot, mode, data, focus):
         'reply_options':{k:v['text']['zh_hant'] for k,v in snapshot['config']['delivery_choices'].get('short_replies',{}).items() if v['topic']},
         'my_previous_question_topics':prior,
         'invitation_recorded':bool(data.get('recorded_contact_invitations') or data.get('invitation_history',{}).get('has_older')),
-        'work_in_this_chat':'If actually asked for a recap, show_detail with share_overview provides a forwardable card. An offer alone needs no recap. '
+        'work_in_this_chat':'Use a listed share_overview for a requested recap, or summarize verified points here. An offer alone needs no recap. '
                             'A price needs quote. For an unverified question record the gap if needed. '
                             'This trial has no assigned person for future checks. A request for review does not promise a reply.',
         'choice':'If the guest is answering my question, carry on with what is still useful. Read the last exchange. '
