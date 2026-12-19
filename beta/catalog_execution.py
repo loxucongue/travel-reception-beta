@@ -153,6 +153,17 @@ class CatalogExecutor:
         contract = CONTRACTS[name][0]
         delivery=self.snapshot['config'].get('delivery_choices') or {}
         guided=bool(delivery.get('guided_delivery'))
+        if (name=='wait' and delivery.get('closings') and not limited and
+                not (origin and (origin.kind=='followup' or origin.payload.get('trigger')=='advisor_supplement'))):
+            from beta.answer_scope import ClosingWait
+            contract=ClosingWait
+            social=arguments.get('acknowledgement') if isinstance(arguments,dict) else None
+            if social is not None:
+                if (not isinstance(social,dict) or not isinstance(social.get('choice'),str)
+                        or social['choice'] not in delivery['closings']):
+                    return dict(status='not_applicable', reason='choose_social_closing', displayed=False,
+                                correction='Nothing sent. For your own response choose consult_guest. '
+                                           'Use wait for a listed social closing or for silence.')
         if guided and name=='update_trip' and self.snapshot['config'].get('connection_review'):
             from beta.catalog_actions import ConnectionUpdate
             contract=ConnectionUpdate
@@ -794,8 +805,14 @@ class CatalogExecutor:
                 mode=session.payload['mode']
                 if review or 'present' not in self.snapshot['config']['tools'] or permission_denied(self.snapshot,'present',[],mode):
                     return dict(status='not_applicable',reason='inbound_reaction_only')
-                message=put(db,'message',dict(role='assistant',content=args['acknowledgement']['text'],
-                    reaction_language=args['acknowledgement']['language'],
+                reaction=args['acknowledgement']
+                if 'choice' in reaction:
+                    closing=self.snapshot['config']['delivery_choices']['closings'][reaction['choice']]
+                    reaction={'text':closing[reaction['locale']],'language':reaction['locale'].replace('_','-'),
+                              'choice':reaction['choice']}
+                message=put(db,'message',dict(role='assistant',content=reaction['text'],
+                    reaction_language=reaction['language'],
+                    **({'social_choice':reaction['choice']} if 'choice' in reaction else {}),
                     job_id=self.origin_job_id,release_id=session.payload['release_id'],
                     model=self.snapshot['config']['provider'],completion_scope='ordinary',
                     action='acknowledgement',in_reply_to=latest.id),owner=session.id)

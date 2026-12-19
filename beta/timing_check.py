@@ -71,7 +71,7 @@ def check_timing(db,session,trip,proposals,*,journey=None):
     for proposal in proposals:
         topic=proposal['topic'];claim=needs.dates.get(topic)
         item={'topic':topic,'candidate_date':proposal['candidate_date'].isoformat()}
-        if claim is None or claim.state in ('unknown','declined','superseded'):
+        if claim is None or not claim.value or claim.state in ('unknown','declined','superseded'):
             results.append({**item,'status':'insufficient_data','reason':'current_timing_constraint_unavailable'})
             continue
         # Check source ownership before exposing any claim or quotation.

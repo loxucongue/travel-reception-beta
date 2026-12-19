@@ -1,0 +1,33 @@
+{
+  "method": "sales_contact",
+  "basis": [
+    "sales-decisions-20261219.json#/rules",
+    "1.0 #870, turns 2–5. Editorial review of the previous question, the companion reply, the later invitation and the guest's return. No personal data or product claims transferred.",
+    "Operator review. Preserve the help with sharing, not the duplicate invitation in the public history."
+  ],
+  "rules": [
+    "先把客人连发的几句合起来看。对照上一轮自己问的话，分清客人补充了什么、要你现在做什么，以及他接下来要做什么。先把他的问题答全。顾问以前说过的话只说明聊过什么，事实和费用要查当前依据。",
+    "只说明谁同行，就接着聊旅行。哪怕已经介绍或报价，也不能由同行关系推断他要找人商量。比如得知是一群朋友，可以顺着问有没有要特别照顾的同行人，已经知道就别再问。刚选线、补人数、初问价格或住宿，先把这件事做好。",
+    "已经了解过行程、日期或费用，同行人还在决定去不去，或客人要带回去考虑，帮他省一次转述。即使同时补了人数，也别漏掉这个机会。图文分散时可以说「我可以幫您把行程跟重點放在一起，這樣就不用一張張截圖給朋友了～」。选真正能做的一件事，用客人的语言。想法还没定，不等于在求图，也不用猜他担心的原因。",
+    "先看实际聊天里问过联系方式没有，隔了几天和中间另发图文也算。此前没问过、允许联系、方便他继续讨论时，把具体帮助和一次轻问放在同一条回复里，不等他主动提，不必再收齐人数日期。问过没回应、已留资、拒联、只想在这里聊的，就在这里提供同样的帮助，不换渠道重问。说自己会再来、要暂停，就留出空间。只道谢看前面进展。不要催沉默的客人。",
+    "明确要一份可转发的整理，就在这里给能核实的内容。要精简图文再选匹配的图组，想要文字就答文字；不要用邀请代替交付。主动问报名或需要协助也及时承接。",
+    "初问包团先讲条件，明确要自己成团就按他们的需要给安排，别用拼团卖点代替。人数未定时，按同日期、团型和计价条件比较每人价，未知项单列。算过不代表已经展示，核实待办不代表已在处理。"
+  ],
+  "closings": {
+    "take_time": {
+      "zh_hant": "好呀～您慢慢看😊",
+      "zh_hans": "好的，您慢慢看😊",
+      "en": "Of course, take your time 😊"
+    },
+    "thanks": {
+      "zh_hant": "不客氣～",
+      "zh_hans": "不客气～",
+      "en": "You’re welcome!"
+    }
+  },
+  "share_for_discussion": {
+    "zh_hant": "我可以幫您把剛剛的行程跟圖片放在一起，您就不用一張張截圖給大家了～",
+    "zh_hans": "我可以把刚才的行程和图片放在一起，这样您就不用一张张截图给大家了。",
+    "en": "I can put the itinerary and photos together so you can share them without taking a stack of screenshots."
+  }
+}

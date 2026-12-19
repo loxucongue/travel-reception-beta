@@ -298,8 +298,12 @@ def offer_descriptions(options, keys, props):
 
 def short_menu(config,props,previous=None,*,price_seen=False):
     options=config['delivery_choices']['short_replies']
+    # A reviewed service can be offered in this conversation without asking
+    # for a channel. Keep priced follow-up actions bound to their own receipts.
+    advisor=config['delivery_choices'].get('advisor_decision')
     fields={'choice':{'type':'string','enum':[key for key,item in options.items()
-                                if item['topic'] or ('invitation' in props and
+                                if item['topic'] or (advisor and not item.get('after_quote'))
+                                or ('invitation' in props and
                                    (price_seen or not item.get('after_quote')))]},
             'locale':{'type':'string','enum':['zh_hant','zh_hans','en']}}
     previous=previous or {}
@@ -323,17 +327,23 @@ def short_menu(config,props,previous=None,*,price_seen=False):
             'choose answer.'+key+' to ask only the missing distinction: '+config['delivery_choices']['answers'][key]['text']['en'])
     if 'invitation' in props and not condition:
         fields['invitation']=props['invitation']
+    if ('invitation' in props or advisor) and not condition:
         if any(not options[key]['topic'] for key in fields['choice']['enum'] if key in options):
             current=fields['choice'].get('description','')
             fields['choice']['description']=(current+' '+offer_descriptions(options,fields['choice']['enum'],fields)).strip()
+    invitation_help=('An offer can help the guest review materials themselves or share them. '
+                     'Match the preview to what they need. Use one available invitation with a service offer.')
+    if advisor:
+        invitation_help=('A service can be offered here on its own. To invite for the first time, choose '
+                         'one channel with a relevant offer. Read prior exchanges, not just the last message. '
+                         'A travelling companion alone is not a sharing request.')
     return {'type':'function','function':{
         'name':'quick_reply',
         'description':('Continue the outstanding condition in the guest language. No other question.' if condition else
                       'Deliver one complete short chat turn in the selected language (see reply_options). '
                       'Ideal for carrying on after the guest answers you or after a display. '
                       'For an actual enquiry, answer it first. Ask only what changes the advice. ' +
-                      ('An offer can help the guest review materials themselves or share them. '
-                       'Match the preview to what they need. Use one available invitation with a service offer.' if 'invitation' in fields else
+                      (invitation_help if 'invitation' in fields else
                        'Stay in this chat. No contact request.')),
         'parameters':{'type':'object','properties':fields,'required':['choice','locale'],'additionalProperties':False}}}
 
@@ -396,8 +406,19 @@ def practice_for_turn(rules, mode, data, focus, routes):
                 price_seen_before=quoted,method=rule[key])
 
 
+def _guest_continuation(config, mode, focus):
+    """The scoped desk can prepare a choice. Only the advisor interprets the actual exchange."""
+    progress=focus.get('progress',{})
+    return bool((config.get('delivery_choices') or {}).get('advisor_decision')
+                and progress.get('trigger')=='guest_message' and progress.get('inbound_event')
+                and progress.get('advisor_side',{}).get('last_reply_id')
+                and not focus.get('open_condition')
+                and any(m.get('at_contact_decision') and m.get('service_modes')==[mode]
+                        and m.get('status')!='retired' for m in config.get('scoped_methods',{}).values()))
+
+
 def prepare_contact_method(snapshot,mode,runtime,*,quote_timer=False):
-    """Make an eligible service reachable after a displayed quote, without deciding to offer it."""
+    """Make an eligible service reachable, without deciding to offer it."""
     from beta.advisor_delivery import contact_choices
     from beta.catalog_actions import read_call
     cfg=snapshot['config']
@@ -415,7 +436,7 @@ def prepare_contact_method(snapshot,mode,runtime,*,quote_timer=False):
         # pre-read the method if this release actually delivered a priced quote.
         if not ids:
             return False
-    else:
+    elif not _guest_continuation(cfg,mode,focus):
         cue=practice_for_turn(desk['practice'],mode,runtime,focus,[{'id':pid} for pid in ids])
         if not cue or cue['stage']!='after_quote':
             return False
@@ -425,7 +446,7 @@ def prepare_contact_method(snapshot,mode,runtime,*,quote_timer=False):
 
 def desk_projection(data):
     """No automatic room analysis or group-size pitch after each answer.
-    Public terms are still available by ID and through explicit read_catalog calls.
+    Keep qualified group terms in releases that distinguish them from live status.
     Keep fresh tool results and the persisted records untouched.
     """
     from copy import deepcopy
@@ -454,7 +475,7 @@ def desk_projection(data):
             for key in ('different_label_from_previous_night_on_days','reference_label_changes','same_label_after_gap_nights'):
                 sequence.pop(key,None)
         facts=product.get('facts',[])
-        if any(f['key']=='group_terms' for f in facts):
+        if not product.get('group_evidence') and any(f['key']=='group_terms' for f in facts):
             product['facts']=[f for f in facts if f['key']!='group_terms']
             removed.append('group_terms')
         if removed:
@@ -519,6 +540,21 @@ def brief(snapshot, mode, data, focus):
     if not focus:
         return
     prior=focus.get('turn_task',{}).get('last_questions_only',[])
+    if focus.get('turn_task') and _guest_continuation(snapshot['config'],mode,focus):
+        # Move unindexed outreach into the same decision as the current guest.
+        # A missing receipt is not evidence that no question was asked. The
+        # caller still places the most recent reply beside the method itself.
+        task=focus['turn_task']
+        contact=focus.get('current_guest',{}).get('contact',{})
+        history=contact.get('recent_endings_as_history') or []
+        if 'first_invitation' in contact and len(history)>1:
+            task['earlier_endings_as_history_only']=history[1:]
+            contact['recent_endings_as_history']=history[:1]
+        task['decision']=(
+            'Read the whole exchange, including earlier outreach. No receipt does not mean no invitation. '
+            'An available action only shows permission. What will the guest do next? '
+            'Distinguish who is travelling, a joint decision, and an actual request to send something here. '
+            'Keep the offer useful even when the conversation stays here.')
     service = None
     for product in routes:
         pid = product.get('id')

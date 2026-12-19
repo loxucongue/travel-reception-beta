@@ -386,6 +386,9 @@ def calendar_binding(db,session):
 
 
 def calendar_text(result,en,hans=False):
+    if parts:=result.get('calendar_partition'):
+        from beta.travel_calendar import count_text
+        return count_text(parts,en,hans)
     if result.get('operation')=='transit_estimate':
         day,hours=result['assumed_departure'],result['assumed_hours']
         first,last=result['earliest_local_date'],result['latest_local_date']
@@ -433,6 +436,25 @@ def calendar_reply(db,session,snapshot,args,job_id,*,other=None):
                                'reviewed reply_fields for a single product. Choose one supported action.')
     receipt={'calendar_source_id':source.id,'release_digest':snapshot['digest'],
              'source_revision':session.revision,'display_language':args['display_language']}
+    desk=snapshot['config'].get('delivery_choices') or {}
+    if (desk.get('single_delivery') and desk.get('self_service') and result.get('operation')=='difference'
+            and not extra_pack(snapshot['config'],args['display_language'])):
+        # Rebuild from the current guest's words, not a supplied preview. A
+        # date-count display never authorizes local service, transfers or sales.
+        from beta.travel_calendar import date_count_option
+        trip=db.get(Record,session.payload['trip_id'])
+        choice=date_count_option(db,session,trip,result,
+            allow_endpoint=bool(desk.get('advisor_decision') and snapshot['config'].get('connection_review')))
+        if choice and 'presentation' in choice:
+            question=args.get('calendar_questions',[])
+            if (args.get('invitation') or args.get('follow_up','').strip()
+                    or (question and question!=choice.get('optional_question',{}).get('asked_for'))):
+                return dict(status='not_applicable',reason='date_count_only',displayed=False,
+                            correction='Use the calendar count alone or its offered endpoint clarification.')
+            if question:
+                receipt['calendar_question']=question[0]
+            receipt['calendar_partition']=choice['parts']
+            result={**result,'calendar_partition':choice['parts']}
     if other:
         lines, fields=other
         receipt.update(product_id=fields['product_id'],fields=fields['fields'])
@@ -551,7 +573,10 @@ def render_calendar(db,session,snapshot,args,job_id,result,receipt,*,extra_lines
             lines.append(message(pack,'return_endpoint') if pack else return_question(en,hans))
         return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
     text=calendar(pack,result) if pack else calendar_text(result,args['display_language']=='en',simplified(snapshot,session.payload['mode'],args))
-    return commit_reply(db,session,snapshot,args,job_id,[text,*extra_lines],receipt)
+    lines=[text,*extra_lines]
+    if receipt.get('calendar_partition') and receipt.get('calendar_question')=='return_endpoint':
+        lines.append(return_question(args['display_language']=='en',simplified(snapshot,session.payload['mode'],args)))
+    return commit_reply(db,session,snapshot,args,job_id,lines,receipt)
 
 
 def commit_reply(db,session,snapshot,args,job_id,lines,receipt):

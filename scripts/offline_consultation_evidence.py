@@ -115,12 +115,16 @@ def replay_one(db, archive, snap, rid, case, tape, recorded):
     return results
 
 
-def run():
+def run(*, advisor=False):
     base = TRIAL / 'flash' / 'ten19g'
     frozen = base / 'frozen' / 'D'
     manifest=read(frozen/'manifest.json')
     raw=read(ROOT/'private/ten19/input/messages.json')
-    snap=build('three')
+    if advisor:
+        from scripts.sales_decision_trial import build_advisor_trial
+        snap=build_advisor_trial()
+    else:
+        snap=build('three')
     if not snap['trial_only'] or manifest['digest']!=CONTROL:
         raise ValueError('Expected a frozen development release')
     data={'source':CONTROL,'candidate':snap['digest'],'cases':{}}
@@ -140,7 +144,7 @@ def run():
         finally:
             archive.close()
             engine.dispose()
-    dest=ROOT/'private/ten19/offline-evidence.json'
+    dest=ROOT/'private/ten19'/('four-evidence.json' if advisor else 'offline-evidence.json')
     dest.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
     print('offline',len(data['cases']),sum(map(len,data['cases'].values())),snap['digest'][:12])
 
@@ -148,4 +152,7 @@ def run():
 if __name__=='__main__':
     os.environ.update(PAID_MODELS_ENABLED='false',MODEL_PROFILES='{}')
     sys.addaudithook(offline)
-    run()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--advisor',action='store_true')
+    run(advisor=parser.parse_args().advisor)

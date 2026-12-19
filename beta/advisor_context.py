@@ -666,7 +666,8 @@ def service_evidence(name, arguments, result, trip, focus):
             evidence['confirmed_by_this_write']={
                 'recorded_field':field,'message':arguments.get('source_id'),
                 'scope':{
-                    'party_size':'Count only. Hotel brand, room sharing, actual departure and booking are separate facts.',
+                    'party_size':'Headcount only. It supplies no booking, hotel brand, room assignment, departure '
+                                 'status or likelihood. A short acknowledgment can be enough when the guest pauses.',
                     'travel_party':'Who travels. No new request to forward anything is implied.',
                     'decision_participants':'Who decides. Look for a practical way to make sharing easier. If they need time, leave space.',
                     'budget':'Amount only. Whether it includes fares is a separate question. Compare the known subtotal first.'
@@ -1197,6 +1198,23 @@ def prepare_advisor_context(snapshot, mode, context):
         trip['concerns'] = {key: concern_evidence(claim) for key, claim in trip['concerns'].items()}
     discussion = data.pop('last_text_discussion', {})
     prepared = advisor_context(snapshot, mode, context)
+    delivery = snapshot['config'].get('delivery_choices') or {}
+    if delivery.get('advisor_decision'):
+        # Keep the whole released condition with any shorter service summary.
+        # No number is parsed from prose, and a party count remains separate.
+        for product in prepared['products']:
+            if product['kind'] != 'route':
+                continue
+            terms = [f['id'] for f in product.get('facts', []) if f['key'] == 'group_terms']
+            if not terms and 'group_terms' not in product.get('available_dimensions', []):
+                continue
+            product['group_evidence'] = {
+                'condition_ids': terms,
+                'live_departure': {'confirmed': None, 'places_remaining': None, 'likelihood': None},
+                'scope': 'Sign-up, group minimum and maximum are separate terms. Neither a stated headcount '
+                         'nor a capacity limit predicts a particular departure. Use the full conditions only '
+                         'for a relevant question.' if terms else
+                         'Incomplete group summary. Read group_terms for this product before using a threshold.'}
     if data.get('conversation_focus'):
         consultation_options(data['conversation_focus'], prepared['products'], snapshot['config']['tools'])
         service_continuity(data['conversation_focus'], prepared['products'], snapshot, mode, data)

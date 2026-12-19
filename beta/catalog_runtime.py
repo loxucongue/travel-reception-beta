@@ -543,6 +543,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
         focus_questions(runtime_context['trip'],session.id)
         runtime_context.update(work_context(db,session))
         focus=runtime_context['conversation_focus']
+        if (sales_evidence and delivery.get('closings') and not advisor_followup and
+                (pause := focus['progress'].get('advisor_side',{}).get('end_exchange_option'))):
+            pause['acknowledgement']='Optional {choice, locale} social closing. For a personal reply use consult_guest.'
         if focus['progress']['other_seller_messages_without_receipts']:
             limits=candidate_boundaries(prompt_snapshot,mode,runtime_context,history)
             if limits:
@@ -596,6 +599,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                 condition_sources.add(item.id)
     condition_retry=False
     outreach_retry=False
+    from beta import answer_scope
+    active_guest = guided and answer_scope.guest_turn(config,scheduled=can_wait,advisor=advisor_followup)
+    partial_card = None
     comparison = None
     gap = None
     refresh_gap = False
@@ -658,9 +664,16 @@ async def reception(sessions, job_id, provider_factory=Provider):
                         'Choose by the guest’s own concern. A picture already includes its words. '
                         'A short question can clear a real uncertainty. An unrelated fact adds no value. '
                         'No prose or external promises. If the customer needs space, wait.')
-                if comparison:
+                check_fare = active_guest and answer_scope.needs_fare_choice(focus,consultation)
+                if active_guest:
+                    answer_scope.offer(offered,check_fare=check_fare,closings=delivery.get('closings'))
+                    if partial_card:
+                        execution_budget['partial_delivery']=partial_card
+                if check_fare and (comparison or gap):
+                    execution_budget['fare_delivery']=answer_scope.options(comparison or gap,offered,focus)
+                elif comparison:
                     execution_budget['comparison_to_present'] = comparison
-                if gap:
+                if gap and not check_fare:
                     execution_budget['fare_gap_reply'] = gap
                 elif refresh_gap:
                     execution_budget['fare_update'] = (
@@ -855,6 +868,14 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             shared_card=(call['name']=='present' and result.get('presentation_id')
                                          and result.get('detail',{}).get('key')
                                          and final_detail(parsed.get(i)))
+                            if (active_guest and call['name']=='present' and result.get('status')=='success'
+                                    and result.get('presentation_id') and not result.get('already_presented')
+                                    and (result.get('kind')=='quote' or parsed.get(i,{}).get('more_questions'))):
+                                partial_card={
+                                    'shown':result.get('detail',{}).get('key') or 'fare_card',
+                                    'presentation_id':result['presentation_id'],
+                                    'next':'You chose to continue. Address the part the guest still needs. '
+                                           'Do not repeat this card or promise unsupported work.'}
                             if result.get('status') == 'success' and (call['name'] == 'handoff' or call['name'] == 'wait' or reply_complete or shared_card):
                                 # These are completed decisions, not prompts to generate a customer message.
                                 job.status = 'completed'
@@ -915,6 +936,14 @@ async def reception(sessions, job_id, provider_factory=Provider):
                                     changes=changed_dates(dates_before,trip_row.payload.get('dates', {}))
                                     if changes:
                                         service['calendar_changes']=changes
+                                if (sales_evidence and call['name']=='calculate_dates' and result.get('status')=='success'
+                                        and 'present' in config['tools'] and not advisor_followup):
+                                    from beta.travel_calendar import date_count_option
+                                    if option := date_count_option(db,session,trip_row,result,recent=history,
+                                            allow_endpoint=bool(active_guest and config.get('connection_review'))):
+                                        service['date_count_option']=option
+                                        if 'presentation' in option:
+                                            result={**result,'calendar_partition':option['parts']}
                             if call['name'] in ('read_catalog','quote') and i in parsed:
                                 from beta.advisor_context import introduction_choice
                                 choice=introduction_choice(call['name'],parsed[i],result,runtime_context,
@@ -1003,6 +1032,9 @@ async def reception(sessions, job_id, provider_factory=Provider):
                             elif call['name']=='calculate_dates' and result.get('status')=='success':
                                 # A calendar reply has its own permitted question.
                                 gap = None
+                            if (active_guest and call['name']=='quote' and not prior_display and
+                                    answer_scope.needs_fare_choice(focus,consultation)):
+                                model_result=answer_scope.fare_view(model_result,offered,focus)
                             model_result=turn_brief.result_brief(call['name'],model_result)
                         if consultation:
                             model_result=consultation.project(call['name'],model_result,parsed.get(i,{}))

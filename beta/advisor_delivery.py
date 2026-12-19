@@ -94,6 +94,8 @@ class SalesPractice(BaseModel):
 
 
 class DeliveryChoices(BaseModel):
+    advisor_decision: bool = Field(False, strict=True, exclude_if=lambda v:not v)
+    closings: dict[str,Wording] = Field(default_factory=dict,exclude_if=lambda v:not v)
     single_delivery: bool = Field(False, strict=True, exclude_if=lambda v:not v)
     practice: list[SalesPractice] = Field(default_factory=list,exclude_if=lambda v:not v)
     stay_locations: dict[str,Wording] = Field(default_factory=dict,exclude_if=lambda v:not v)
@@ -110,6 +112,10 @@ class DeliveryChoices(BaseModel):
 
     @model_validator(mode='after')
     def identifiers(self):
+        if self.closings and (not self.advisor_decision or any(not k.isidentifier() for k in self.closings)):
+            raise ValueError('Use named social closings on the advisor trial')
+        if self.advisor_decision and not (self.single_delivery and self.self_service):
+            raise ValueError('The advisor trial requires single-owner self-service delivery')
         if self.single_delivery and not self.self_service:
             raise ValueError('Single-owner delivery requires a guided self-service trial')
         if self.stay_locations and not self.self_service:

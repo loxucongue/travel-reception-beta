@@ -168,6 +168,10 @@ def timing_review(db,session,trip,*,recent=()):
         review['place_unrecorded']=missing[:6]
     if transfers:
         review['same_day_events']=transfers
+    if recent:
+        from beta.travel_calendar import day_count, count_action
+        if parts:=day_count(db,session,trip,recent=recent):
+            review['day_count']={**parts,'calculate_dates':count_action(parts)}
     if review:
         review['scope']=('Check original clauses. Keep each relevant leg separate, including same-day transfers. '
                          'Use update_trip for a missing event or its stated place. Leaving a place does not establish '

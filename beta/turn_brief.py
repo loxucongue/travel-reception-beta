@@ -298,6 +298,7 @@ def tool_menu(contracts, config, context, *, comparison=None, gap=None):
             # service facts. A free preface cannot inherit the estimate receipt.
             props['calendar_source_id']['description']=(
                 'Copy calendar_record_id. Calendar replies never take related_advice. '
+                'For a date count, add only an explicitly offered optional_question. '
                 'For transit estimates choose the offered presentation alone or an offered asked_for. '
                 'No follow_up, local tour dates or return conclusion. For a separate product question '
                 'use one ids entry with approved reply_fields instead of asked_for.')
@@ -327,6 +328,11 @@ def decode_action(name, raw, offered, config=None, *, condition=None, condition_
             correction=('Use load_skill with name=planning and check the newly available tools.'
                         if name in PLAN_ACTIONS and any(t['function']['name']=='load_skill' for t in offered)
                         else 'No action taken. Select an available tool.'))
+    if name in ('present','show_detail'):
+        from beta.answer_scope import decode
+        raw,error = decode(fn,raw)
+        if error:
+            return name,None,error
     if (name in ('present','consult_guest') and isinstance(raw,dict) and raw.get('invitation')
             and 'invitation' not in fn['parameters']['properties']):
         return name, None, dict(status='not_applicable', reason='invitation_not_offered',
